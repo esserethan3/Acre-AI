@@ -128,6 +128,8 @@ def page_png(county: str, page_id: str, dpi: int = 110, link: str | None = None)
         return dest
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     rec = manifest_row(county, sid)
+    if not rec.get("format"):                                             # not counted yet: the name says what it is
+        rec["format"] = "pdf" if rec["path"].lower().endswith(".pdf") else "tiff"
     local = os.path.join(ROOT, "cad_local", "raw", county.lower(), rec["path"])
     with tempfile.TemporaryDirectory(dir=os.path.dirname(dest)) as tmp:
         if rec.get("format") == "pdf":

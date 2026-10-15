@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS pages (page_id TEXT PRIMARY KEY, source_id TEXT, pos 
 CREATE INDEX IF NOT EXISTS pages_src ON pages(source_id, pos);
 CREATE TABLE IF NOT EXISTS docs (doc_id TEXT PRIMARY KEY, source_id TEXT, kind TEXT, status TEXT, title TEXT, first_page TEXT, last_page TEXT,
     n_pages INTEGER, pages TEXT, boundary_start TEXT, boundary_end TEXT, boundary_confidence TEXT, ocr_conf REAL, text TEXT, extract TEXT,
-    date_first TEXT, date_last TEXT);
+    date_first TEXT, date_last TEXT, series TEXT, path TEXT, parties TEXT, index_types TEXT, index_ids TEXT, extra TEXT);
+CREATE INDEX IF NOT EXISTS docs_series ON docs(series);
 CREATE INDEX IF NOT EXISTS docs_src ON docs(source_id);
 CREATE TABLE IF NOT EXISTS fields (doc_id TEXT, key TEXT, value TEXT, value_iso TEXT, detail TEXT, page_id TEXT, lines TEXT, ocr_conf REAL, rule TEXT, review TEXT);
 CREATE INDEX IF NOT EXISTS fields_doc ON fields(doc_id);
@@ -32,7 +33,7 @@ CREATE INDEX IF NOT EXISTS fields_key ON fields(key, value);
 CREATE TABLE IF NOT EXISTS clauses (doc_id TEXT, type TEXT, text TEXT, detail TEXT, page_id TEXT, lines TEXT, ocr_conf REAL, rule TEXT, review TEXT);
 CREATE INDEX IF NOT EXISTS clauses_doc ON clauses(doc_id);
 CREATE VIRTUAL TABLE IF NOT EXISTS pages_fts USING fts5(text, content='pages', content_rowid='rowid', tokenize='porter unicode61');
-CREATE VIRTUAL TABLE IF NOT EXISTS docs_fts USING fts5(title, text, content='docs', content_rowid='rowid', tokenize='porter unicode61');
+CREATE VIRTUAL TABLE IF NOT EXISTS docs_fts USING fts5(title, parties, text, content='docs', content_rowid='rowid', tokenize='porter unicode61');
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 """
 
@@ -41,11 +42,25 @@ def db_path(county: str) -> str:
     return os.path.join(DB_DIR, f"{county}.sqlite")
 
 
+SCHEMA_VERSION = "2"                                                      # a cache: a file of another version is built again
+
+
 def connect(county: str) -> sqlite3.Connection:
     os.makedirs(DB_DIR, exist_ok=True)
-    c = sqlite3.connect(db_path(county), check_same_thread=False)
+    p = db_path(county)
+    if os.path.exists(p):
+        c = sqlite3.connect(p)
+        try:
+            v = c.execute("SELECT v FROM meta WHERE k='schema'").fetchone()
+        except sqlite3.Error:
+            v = None
+        c.close()
+        if not v or v[0] != SCHEMA_VERSION:
+            os.remove(p)
+    c = sqlite3.connect(p, check_same_thread=False)
     c.row_factory = sqlite3.Row
     c.executescript(SCHEMA)
+    c.execute("INSERT OR REPLACE INTO meta VALUES ('schema', ?)", (SCHEMA_VERSION,)); c.commit()
     return c
 
 
@@ -73,8 +88,10 @@ def build(county: str, force: bool = False) -> dict:
             cur.execute("DELETE FROM files")
             for line in open(man):
                 r = json.loads(line)
+                ext = os.path.splitext(r["name"])[1].lower()
+                fmt = r.get("format") or {".pdf": "pdf", ".tif": "tiff", ".tiff": "tiff", ".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png"}.get(ext, "other")
                 cur.execute("INSERT OR REPLACE INTO files VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-                            (r["source_id"], r["path"], r["series"], r["name"], r.get("format"), r.get("bytes"), r.get("pages"), r.get("page_error"),
+                            (r["source_id"], r["path"], r["series"], r["name"], fmt, r.get("bytes"), r.get("pages"), r.get("page_error"),
                              r.get("quickxor"), r.get("dup_of"), r.get("vol_from_name"), None))
                 n_files += 1
             cur.execute("INSERT OR REPLACE INTO meta VALUES ('manifest', ?)", (str(os.path.getmtime(man)),))
@@ -109,19 +126,41 @@ def build(county: str, force: bool = False) -> dict:
                     else:
                         old = [r[0] for r in cur.execute("SELECT rowid FROM docs WHERE source_id=?", (sid,))]
                         for rid in old:
-                            row = cur.execute("SELECT title, text FROM docs WHERE rowid=?", (rid,)).fetchone()
-                            cur.execute("INSERT INTO docs_fts(docs_fts, rowid, title, text) VALUES('delete', ?, ?, ?)", (rid, row[0] or "", row[1] or ""))
+                            row = cur.execute("SELECT title, parties, text FROM docs WHERE rowid=?", (rid,)).fetchone()
+                            cur.execute("INSERT INTO docs_fts(docs_fts, rowid, title, parties, text) VALUES('delete', ?, ?, ?, ?)", (rid, row[0] or "", row[1] or "", row[2] or ""))
                         for t in ("fields", "clauses"):
                             cur.execute(f"DELETE FROM {t} WHERE doc_id IN (SELECT doc_id FROM docs WHERE source_id=?)", (sid,))
                         cur.execute("DELETE FROM docs WHERE source_id=?", (sid,))
+                        fr = cur.execute("SELECT series, path FROM files WHERE source_id=?", (sid,)).fetchone()
+                        page_lines: dict = {}
+                        def span_text(spans: list) -> str:
+                            out = []
+                            for pid, a, b in spans:
+                                if pid not in page_lines:
+                                    row = cur.execute("SELECT lines FROM pages WHERE page_id=?", (pid,)).fetchone()
+                                    page_lines[pid] = json.loads(row[0] or "[]") if row else []
+                                out += [ln[5] for ln in page_lines[pid][a:b + 1]]
+                            return "\n".join(out)
                         for d in _gz_lines(p):
+                            if "text" not in d and d.get("spans"):                  # the text is kept once, with the pages it is on
+                                d["text"] = span_text(d["spans"])
                             dates = sorted(f["value_iso"] for f in d.get("fields", []) if f.get("value_iso"))
                             pg = d.get("pages") or []
-                            cur.execute("INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            idx = d.get("index") or []
+                            # the parties and kind as the county's index gives them, searchable beside the machine reading
+                            parties = "; ".join(sorted({n for e in idx for n in (e.get("grantors") or []) + (e.get("grantees") or [])}
+                                                       | {e["index_id"] for e in idx} | {e["inst_no"] for e in idx if e.get("inst_no")}))
+                            series, path = (fr[0], fr[1]) if fr else (d.get("tiff_folder", "").split("/")[0] or None, d.get("tiff_folder"))
+                            extra = {k: d[k] for k in ("index", "possible_unindexed_starts", "unread_pages", "duplicate_pages", "shares_text_with",
+                                                       "index_basis", "tiff_folder", "statement") if d.get(k)}
+                            cur.execute("INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                                         (d["doc_id"], sid, d["kind"], d.get("status"), d.get("title"), pg[0] if pg else None, pg[-1] if pg else None,
                                          len(pg), json.dumps(pg), d.get("boundary_start"), d.get("boundary_end"), d.get("boundary_confidence"),
-                                         d.get("ocr_conf"), d.get("text") or "", d.get("extract"), dates[0] if dates else None, dates[-1] if dates else None))
-                            cur.execute("INSERT INTO docs_fts(rowid, title, text) VALUES (last_insert_rowid(), ?, ?)", (d.get("title") or "", d.get("text") or ""))
+                                         d.get("ocr_conf"), d.get("text") or "", d.get("extract"), dates[0] if dates else None, dates[-1] if dates else None,
+                                         series, path, parties, "; ".join(sorted({e.get("type") or "" for e in idx} - {""})),
+                                         json.dumps(d.get("index_ids") or []), json.dumps(extra)))
+                            cur.execute("INSERT INTO docs_fts(rowid, title, parties, text) VALUES (last_insert_rowid(), ?, ?, ?)",
+                                        (d.get("title") or "", parties, d.get("text") or ""))
                             for f in d.get("fields", []):
                                 detail = {k: v for k, v in f.items() if k not in ("key", "value", "value_iso", "page_id", "lines", "ocr_conf", "rule", "review")}
                                 cur.execute("INSERT INTO fields VALUES (?,?,?,?,?,?,?,?,?,?)",
@@ -178,9 +217,9 @@ def search(county: str, q: str = "", series: str | None = None, kind: str | None
     try:
         where, args = [], []
         if series:
-            where.append("f.series = ?"); args.append(series)
+            where.append("d.series = ?"); args.append(series)
         if kind:
-            where.append("(d.title LIKE ? OR d.kind = ?)"); args += [f"%{kind}%", kind]
+            where.append("(d.title LIKE ? OR d.kind = ? OR d.index_types LIKE ?)"); args += [f"%{kind}%", kind, f"%{kind}%"]
         if status:
             where.append("(d.status = ? OR d.boundary_confidence = ?)"); args += [status, status]
         if date_from:
@@ -192,8 +231,8 @@ def search(county: str, q: str = "", series: str | None = None, kind: str | None
             where.append("d.doc_id IN (SELECT doc_id FROM fields WHERE key = ? AND value LIKE ?)"); args += [k, f"%{v}%"]
         fq = _fts_query(q) if q else ""
         sql = ("SELECT d.doc_id, d.kind, d.status, d.title, d.first_page, d.last_page, d.n_pages, d.boundary_confidence, d.ocr_conf, d.date_first, d.date_last, "
-               "f.series, f.path, " + ("snippet(docs_fts, 1, '[', ']', ' … ', 24) snip " if fq else "substr(d.text, 1, 240) snip ") +
-               "FROM docs d JOIN files f ON f.source_id = d.source_id " + ("JOIN docs_fts ON docs_fts.rowid = d.rowid " if fq else "") +
+               "d.series, d.path, d.parties, d.index_types, d.index_ids, " + ("snippet(docs_fts, 2, '[', ']', ' … ', 24) snip " if fq else "substr(d.text, 1, 240) snip ") +
+               "FROM docs d " + ("JOIN docs_fts ON docs_fts.rowid = d.rowid " if fq else "") +
                "WHERE " + " AND ".join((["docs_fts MATCH ?"] if fq else []) + where or ["1=1"]) +
                (" ORDER BY rank" if fq else " ORDER BY d.date_first") + " LIMIT ? OFFSET ?")
         rows = [dict(r) for r in c.execute(sql, ([fq] if fq else []) + args + [limit, offset])]
@@ -214,10 +253,11 @@ def search(county: str, q: str = "", series: str | None = None, kind: str | None
 def doc(county: str, doc_id: str) -> dict | None:
     c = connect(county)
     try:
-        d = c.execute("SELECT d.*, f.series, f.path FROM docs d JOIN files f ON f.source_id = d.source_id WHERE d.doc_id = ?", (doc_id,)).fetchone()
+        d = c.execute("SELECT * FROM docs WHERE doc_id = ?", (doc_id,)).fetchone()
         if d is None:
             return None
-        out = dict(d); out["pages"] = json.loads(out["pages"] or "[]")
+        out = dict(d); out["pages"] = json.loads(out["pages"] or "[]"); out["index_ids"] = json.loads(out["index_ids"] or "[]")
+        out.update(json.loads(out.pop("extra") or "{}"))
         out["fields"] = [{**dict(r), "detail": json.loads(r["detail"] or "{}"), "lines": json.loads(r["lines"] or "[]")}
                          for r in c.execute("SELECT * FROM fields WHERE doc_id = ?", (doc_id,))]
         out["clauses"] = [{**dict(r), "detail": json.loads(r["detail"] or "{}"), "lines": json.loads(r["lines"] or "[]")}

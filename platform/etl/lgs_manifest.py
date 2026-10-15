@@ -18,6 +18,7 @@ to the drive.
 """
 from __future__ import annotations
 import argparse, collections, hashlib, io, json, os, re, struct, sys, threading, time, urllib.error, urllib.request
+from typing import BinaryIO
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -250,7 +251,7 @@ def _pdf_pages_pypdf(f: RemoteFile) -> dict:
     return {"pages": n, "page_count_method": how, "pdf": info}
 
 
-def tiff_pages(f: RemoteFile) -> dict:
+def tiff_pages(f: "RemoteFile | BinaryIO") -> dict:
     """The image directories of a TIFF, walked by range: one per page; the first one's size,
     compression and resolution kept."""
     head = f.read(16)
@@ -357,6 +358,19 @@ def count(d: Drive, rec: dict) -> dict:
     return out
 
 
+def merge_counted(rows: list[dict], out_dir: str) -> list[dict]:
+    """Page counts read when a deferred file was processed (lgs_ocr.py writes counted_at_processing.jsonl)."""
+    p = os.path.join(out_dir, "counted_at_processing.jsonl"); later = {}
+    if os.path.exists(p):
+        for line in open(p):
+            try:
+                r = json.loads(line); later[r["source_id"]] = r
+            except json.JSONDecodeError:
+                pass
+    return [{**r, "pages": later[r["source_id"]]["pages"], "counted_at_processing": True} if r.get("pages") is None and r["source_id"] in later else r
+            for r in rows]
+
+
 def summarize(rows: list[dict]) -> dict:
     by = collections.defaultdict(lambda: collections.Counter())
     for r in rows:
@@ -390,7 +404,7 @@ def main() -> None:
     path = os.path.join(out_dir, "files.jsonl")
     old = {r["path"]: r for r in map(json.loads, open(path))} if os.path.exists(path) else {}
     if a.summary:
-        json.dump(summarize(list(old.values())), open(os.path.join(out_dir, "summary.json"), "w"), indent=1); return
+        json.dump(summarize(merge_counted(list(old.values()), out_dir)), open(os.path.join(out_dir, "summary.json"), "w"), indent=1); return
     d = Drive(a.link, a.county)
     if old and not a.relist:
         rows = list(old.values())
@@ -433,7 +447,7 @@ def main() -> None:
                 if done % 100 == 0 or done == len(todo):
                     save(); print(f"{done:,}/{len(todo):,} counted, {time.time() - t0:.0f}s", flush=True)
     save()
-    s = summarize(rows); json.dump(s, open(os.path.join(out_dir, "summary.json"), "w"), indent=1)
+    s = summarize(merge_counted(rows, out_dir)); json.dump(s, open(os.path.join(out_dir, "summary.json"), "w"), indent=1)
     print(json.dumps(s["total"]), flush=True)
 
 

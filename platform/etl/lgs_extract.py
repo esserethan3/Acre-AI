@@ -4,11 +4,18 @@ lgs_extract — the instruments in a scanned volume, assembled from its page rea
 the facts each one states pulled out by rule and every value tied to the page lines it came from.
     python3 platform/etl/lgs_extract.py --county Martin                  # every volume read so far, not yet extracted
     python3 platform/etl/lgs_extract.py --county Martin --source S206b2ce8a987
-Writes data/records/<county>/docs/<series>/<source_id>.jsonl.gz: one line per instrument (or per run of
-pages that could not be divided), with its pages, its boundary evidence, its text, its fields and its
+Writes data/records/<county>/docs/<series>/<source_id>.jsonl.gz (a folder of per-page TIFFs, one volume,
+is one unit: V<hash of the folder>.jsonl.gz): one line per instrument (or per run of pages that could
+not be divided), with its pages, its boundary evidence, its index entries, its text, its fields and its
 clauses.
 
-Boundaries: an instrument starts at a title line (WARRANTY DEED, OIL, GAS AND MINERAL LEASE, RELEASE ...)
+Boundaries, where the county's index has been located in the volume (lgs_reconcile.py writes the
+anchors): an instrument begins at the page its index entry gives and runs to the next one's; since 1993
+from the top of that page, before then under the filing stamp of the one before when they share a page.
+Entries listing one instrument under each of its parties are one instrument. A title after a filing
+stamp inside a range is listed as a possible instrument without an index entry, for review, not split.
+Where no index entry has been located (pages before the first, volumes not indexed), the text decides:
+an instrument starts at a title line (WARRANTY DEED, OIL, GAS AND MINERAL LEASE, RELEASE ...)
 or at "KNOW ALL MEN BY THESE PRESENTS" once the one before has reached its filing or recording stamp;
 the stamp ("FILED FOR RECORD", "RECORDED", "Filed ... County Clerk") ends it. A start without a stamp
 before it, or a stamp with no start after, makes the boundary uncertain: it is kept and marked for
@@ -25,13 +32,13 @@ confidence of those lines, the rule that found it and review status "machine, no
 document states, not what is so today.
 """
 from __future__ import annotations
-import argparse, gzip, json, os, re, sys, time
+import argparse, collections, gzip, json, os, re, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lgs_returnlog import parse_legal  # noqa: E402
 
-EXTRACT = "extract-1"
+EXTRACT = "extract-2"
 READABLE = {"transcribed", "partial"}
 
 TITLE_WORDS = (r"DEED|LEASE|ASSIGNMENT|RELEASE|AFFIDAVIT|TRUST|LIEN|AGREEMENT|RATIFICATION|EASEMENT|RIGHT[- ]OF[- ]WAY|POWER OF ATTORNEY|"
@@ -40,8 +47,28 @@ TITLE_WORDS = (r"DEED|LEASE|ASSIGNMENT|RELEASE|AFFIDAVIT|TRUST|LIEN|AGREEMENT|RA
                r"DECLARATION|RESTRICTIONS|DIVISION|STIPULATION|SURVEY|FIELD NOTES|DESIGNATION OF HOMESTEAD|ABSTRACT OF")
 TITLE = re.compile(rf"^[^a-z]{{0,6}}(?:[A-Z][A-Z,.&'/-]*\s+){{0,7}}(?:{TITLE_WORDS})\b[^a-z]{{0,40}}$")
 KNOW_ALL = re.compile(r"KNOW\s+ALL\s+(?:MEN|PERSONS)\s+BY\s+THESE\s+PRESENTS", re.I)
-END = re.compile(r"FILED\s+FOR\s+RECORD|^\s*FILED\s*[:;]|^\s*RECORDED\s*[:;]|DULY\s+RECORDED|Filed\s+for\s+record|"
-                 r"County\s+Clerk,?\s+Martin\s+County|OFFICIAL\s+PUBLIC\s+RECORDS?\s+OF|Recorded\s+(?:on|in)\s+(?:Volume|the)", re.I)
+# the clerk's filing or recording stamp. Not "recorded in Volume 982, Page 99" or "Official Public Records of":
+# those are how one instrument cites another, and they turn up mid-text
+END = re.compile(r"FILED\s+FOR\s+RECORD|^\s*FILED\s*[:;&]|^\s*RECORDED\s*[:;]|DULY\s+RECORDED|instrument\s+was\s+FILED|"
+                 r"County\s+Clerk,?\s+Martin\s+County", re.I)
+
+NOTICE = re.compile(r"NOTICE\s+OF\.?\s+CONFIDENTIALITY|CONFIDENTIALITY\s+RIGHTS", re.I)
+NOTICE_WORDS = re.compile(r"PUBLIC\s+RECORDS?|SOCIAL\s+SECURITY|BEFORE\s+IT\s+IS|DRIVER", re.I)
+
+
+def stamp_lines(lines: list | None) -> set:
+    """The lines of a page that carry a filing or recording stamp. The confidentiality notice printed at the
+    head of an instrument since 1990s ("... before it is filed for record in the public records ...") says
+    the same words and is not a stamp: a match in its words, within six lines after its heading, is left out."""
+    out, notice_until = set(), -1
+    for i, ln in enumerate(lines or []):
+        t = ln[5]
+        if NOTICE.search(t):
+            notice_until = i + 6
+        if END.search(t) and not (i <= notice_until and NOTICE_WORDS.search(t)):
+            out.add(i)
+    return out
+
 
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec"
 DATE = re.compile(rf"(?:(\d{{1,2}})(?:st|nd|rd|th)?\s+day\s+of\s+({MONTHS})\.?,?\s*(?:A\.?\s*D\.?,?\s*)?(\d{{4}})|({MONTHS})\.?\s+(\d{{1,2}}),?\s+(\d{{4}})|\b(\d{{1,2}})/(\d{{1,2}})/(\d{{2,4}})\b)", re.I)
@@ -62,16 +89,20 @@ CLAUSES = [
     ("exception", re.compile(r"save\s+and\s+except|excepting|less\s+and\s+except|SAVE\s*&\s*EXCEPT", re.I)),
     ("term", re.compile(r"primary\s+term|term\s+of\s+[a-z\-]+\s*\(?\d*\)?\s*(?:years?|months?)|as\s+long\s+thereafter", re.I)),
     ("pooling", re.compile(r"\bpool(?:ed|ing|s)?\b|\bunit(?:ize|ization)?\b", re.I)),
-    ("depth", re.compile(r"\bdepth|feet\s+below|formation|stratigraphic", re.I)),
+    ("depth", re.compile(r"\bdepths?\b|feet\s+below|\bformations?\b|stratigraphic|\bbelow\s+the\s+(?:base|top)\s+of", re.I)),
     ("surface_use", re.compile(r"surface\s+(?:use|damage|owner)|ingress\s+and\s+egress|use\s+of\s+the\s+surface", re.I)),
     ("water", re.compile(r"\bwater\b", re.I)),
-    ("access", re.compile(r"\baccess\b|\broad(?:way)?s?\b|right[- ]of[- ]way", re.I)),
-    ("restriction", re.compile(r"restrict(?:ion|ed|ive)|covenant", re.I)),
+    ("access", re.compile(r"\baccess\b|ingress|egress|right[- ]of[- ]way|\broads?\s+(?:across|over|on|upon|within|through)\b", re.I)),
+    ("restriction", re.compile(r"restrictive\s+covenant|deed\s+restriction|restrictions?\s+(?:of\s+record|applicable|on\s+the\s+use)|restricted\s+to\b|"
+                                r"covenants?\s+running\s+with\s+the\s+land|shall\s+(?:not\s+)?be\s+used\s+(?:only\s+)?for", re.I)),
     ("warranty", re.compile(r"warrant\s+and\s+forever\s+defend|special(?:ly)?\s+warrant|without\s+warranty", re.I)),
-    ("security", re.compile(r"\bpromissory\s+note|\bsecure[sd]?\b|vendor'?s\s+lien|deed\s+of\s+trust|\btrustee\b", re.I)),
-    ("maturity", re.compile(r"due\s+and\s+payable|maturity|matures?|on\s+or\s+before", re.I)),
-    ("release", re.compile(r"\brelease[sd]?\b|\bdischarge", re.I)),
-    ("assignment", re.compile(r"\bassign(?:s|ed|ment)?\b", re.I)),
+    ("security", re.compile(r"\bpromissory\s+note|vendor'?s\s+lien|\bto\s+secure\b|secur(?:es|ed|ing)\s+(?:the\s+)?(?:payment|indebtedness|note)|"
+                             r"superior\s+title|deed\s+of\s+trust\s+lien|in\s+trust\s+to\s+secure", re.I)),
+    ("maturity", re.compile(r"due\s+and\s+payable|\bmaturity\s+date|\bmatures?\s+on|final\s+(?:installment|payment)\s+(?:is\s+)?due", re.I)),
+    ("release", re.compile(r"(?:does\s+)?hereby\s+releases?|release[sd]?\s+(?:and\s+discharge|of\s+record|from\s+the\s+lien)|"
+                            r"\b(?:full|partial)\s+release|release\s+of\s+(?:lien|oil|the\s+lien|deed\s+of\s+trust)|\bdischarged?\s+(?:of|from)\b", re.I)),
+    # not "successors and assigns", which closes nearly every conveyance
+    ("assignment", re.compile(r"(?<!and\s)(?<!or\s)\bassign(?:ed|ment|or|ee)s?\b|hereby\s+(?:sells?,?\s+|transfers?,?\s+|grants?,?\s+)*assigns?\b", re.I)),
     ("pipeline", re.compile(r"pipe\s*line|pipeline", re.I)),
     ("dedication", re.compile(r"\bdedicat", re.I)),
     ("judgment", re.compile(r"\bjudg(?:e)?ment\b|\bdecree\b|ordered,\s+adjudged", re.I)),
@@ -143,6 +174,7 @@ def segment(pages: list[dict]) -> list[dict]:
             continue
         if cur and cur.get("kind") == "unread":
             close()
+        stamps = stamp_lines(pg.get("lines"))
         for i, ln in enumerate(pg.get("lines") or []):
             text = ln[5]
             starts = title_of(text) or bool(KNOW_ALL.search(text))
@@ -163,12 +195,128 @@ def segment(pages: list[dict]) -> list[dict]:
             cur["lines"].append((pg["page_id"], i, ln[4], text)); cur["n_lines"] += 1
             if "title" not in cur and title_of(text) and cur["n_lines"] <= 25:
                 cur["title"] = text.strip()
-            if END.search(text):
+            if i in stamps:
                 cur["ended"] = True; cur["end"] = [pg["page_id"], i]
     close()
     for s in segs:
         if s["kind"] == "instrument":
             s["boundary_confidence"] = "stamp-closed" if s.get("ended") and s["boundary_start"] in ("title line", "KNOW ALL MEN BY THESE PRESENTS") else "uncertain"
+    return segs
+
+
+def _cuts(pg: dict) -> list[int]:
+    """Lines of a page where an instrument could begin after another ended above it on the same page: a title
+    line or KNOW ALL MEN after a filing stamp."""
+    if pg.get("status") not in READABLE:
+        return []
+    out, ended, st = [], False, stamp_lines(pg.get("lines"))
+    for i, ln in enumerate(pg.get("lines") or []):
+        if ended and (title_of(ln[5]) or KNOW_ALL.search(ln[5])):
+            out.append(i); ended = False
+        if i in st:
+            ended = True
+    return out
+
+
+def starts_of(anchors: list[dict]) -> list[dict]:
+    """The index entries located in a volume, grouped into instrument starts. Entries with one instrument
+    number are one instrument. The index books list an instrument once under each party, so book entries at
+    one page that share a party surname, or are of one kind, are taken as one instrument listed several times."""
+    from lgs_reconcile import surnames
+    groups: list[dict] = []
+    for a in sorted(anchors, key=lambda a: (a["pos"], a["index_id"])):
+        kind = re.sub(r"[^a-z]", "", (a.get("type") or "").lower())
+        names = surnames((a.get("grantors") or []) + (a.get("grantees") or []))
+        for g in groups:
+            if g["pos"] != a["pos"]:
+                continue
+            if a.get("inst_no") or g["inst_no"]:
+                same = a.get("inst_no") == g["inst_no"]
+            else:
+                same = kind == g["kind"] or bool(names & g["names"])
+            if same:
+                g["entries"].append(a); g["names"] |= names; break
+        else:
+            groups.append({"pos": a["pos"], "inst_no": a.get("inst_no"), "kind": kind, "names": set(names), "entries": [a]})
+    return groups
+
+
+def segment_anchored(pages: list[dict], anchors: list[dict]) -> list[dict]:
+    """Instruments divided at the pages where the index says they begin (lgs_reconcile.py's anchors), each to
+    the next one; the text decides only where on a shared page one ends, and marks places inside a range
+    where an instrument without a located index entry may begin (a title after a filing stamp). Pages before
+    the first anchor are divided by the text alone."""
+    starts = starts_of(anchors)
+    if not starts:
+        return segment(pages)
+    pages = sorted(pages, key=lambda p: p["pos"]); by_pos = {p["pos"]: p for p in pages}
+    first = starts[0]["pos"]
+    segs = segment([p for p in pages if p["pos"] < first])
+    for sg in segs:
+        sg["index_basis"] = "before the first index entry located in this volume: divided by the text"
+    at: dict = collections.defaultdict(list)
+    for k, st in enumerate(starts):
+        at[st["pos"]].append(k)
+    cut: dict = {}
+    for pos, ks in at.items():
+        # since 1993 each instrument is recorded from the top of a fresh page (the return logs' entries carry an
+        # instrument number); before, one could begin under the stamp of the one before
+        c = [] if all(starts[k]["inst_no"] for k in ks) else _cuts(by_pos.get(pos, {}))
+        slots = c if (pos > pages[0]["pos"] and c) else [0] + c       # an instrument open from the page before may end on this one
+        for j, k in enumerate(ks):
+            if j < len(slots):
+                cut[k] = (pos, slots[j], "after the filing stamp of the instrument before it on this page" if slots[j] else "top of the page")
+            else:
+                cut[k] = (pos, cut[ks[j - 1]][1], "several index entries begin on this page and the division within it was not found: shares its text with the entry before")
+    order = sorted(range(len(starts)), key=lambda k: (cut[k][0], cut[k][1], k))
+    for n, k in enumerate(order):
+        a_pos, a_line, a_how = cut[k]
+        nxt = next(((cut[j][0], cut[j][1]) for j in order[n + 1:] if (cut[j][0], cut[j][1]) > (a_pos, a_line)), None)
+        entries = starts[k]["entries"]
+        seg = {"kind": "instrument", "pages": [], "lines": [], "n_lines": 0, "start": [by_pos[a_pos]["page_id"] if a_pos in by_pos else None, a_line],
+               "index_ids": [e["index_id"] for e in entries],
+               "index": [{x: e.get(x) for x in ("index_id", "inst_no", "type", "filed", "grantors", "grantees", "series", "volume", "page", "status", "how", "names_on_page")}
+                         for e in entries],
+               "boundary_start": f"index entry located: {entries[0]['how']} ({a_how})",
+               "boundary_end": "the next index entry" if nxt else "end of the volume",
+               "boundary_confidence": ("index-anchored; a party named in the index is on the page" if any(e["status"] == "confirmed" for e in entries)
+                                       else "index-anchored; page found by its number only"),
+               "possible_unindexed_starts": []}
+        prior = [starts[j]["entries"][0]["index_id"] for j in order[:n] if (cut[j][0], cut[j][1]) == (a_pos, a_line)]
+        if prior:
+            seg["shares_text_with"] = prior                                 # the same lines: its range ends where theirs does
+        ended = False
+        for p in pages:
+            pos = p["pos"]
+            if pos < a_pos or (nxt and (pos > nxt[0] or (pos == nxt[0] and nxt[1] == 0))):
+                continue
+            if p.get("status") == "duplicate":
+                seg["pages"].append(p["page_id"]); seg.setdefault("duplicate_pages", []).append({"page_id": p["page_id"], "duplicate_of": p.get("duplicate_of")}); continue
+            if p.get("status") not in READABLE:
+                seg["pages"].append(p["page_id"]); seg.setdefault("unread_pages", []).append({"page_id": p["page_id"], "status": p.get("status")}); continue
+            lines = p.get("lines") or []
+            lo = a_line if pos == a_pos else 0
+            hi = nxt[1] if nxt and pos == nxt[0] else len(lines)
+            if hi <= lo:
+                continue
+            seg["pages"].append(p["page_id"]); st = stamp_lines(lines)
+            for i in range(lo, hi):
+                t = lines[i][5]
+                if ended and seg["n_lines"] >= 3 and (title_of(t) or KNOW_ALL.search(t)):
+                    seg["possible_unindexed_starts"].append({"page_id": p["page_id"], "line": i, "text": t.strip()[:120]}); ended = False
+                seg["lines"].append((p["page_id"], i, lines[i][4], t)); seg["n_lines"] += 1
+                if "title" not in seg and seg["n_lines"] <= 25 and title_of(t):
+                    seg["title"] = t.strip()
+                if i in st:
+                    ended = True; seg["end"] = [p["page_id"], i]
+        # a running title (printed at the foot or head of every page) is not a new instrument
+        seen = collections.Counter(re.sub(r"[^A-Z]", "", t.upper()) for _, _, _, t in seg["lines"] if title_of(t))
+        seg["possible_unindexed_starts"] = [x for x in seg["possible_unindexed_starts"] if seen[re.sub(r"[^A-Z]", "", x["text"].upper())] < 2]
+        if not seg["possible_unindexed_starts"]:
+            del seg["possible_unindexed_starts"]
+        if not seg["lines"] and seg.get("duplicate_pages") and len(seg["duplicate_pages"]) == len(seg["pages"]):
+            seg["kind"] = "duplicate"
+        segs.append(seg)
     return segs
 
 
@@ -249,7 +397,13 @@ def extract(seg: dict) -> dict:
                 add("party_" + key, name, m.start(1), m.end(1), "party by role words", role=key)
     out = {k: v for k, v in seg.items() if k not in ("lines", "n_lines", "ended")}
     confs = [c for _, _, c, _ in lines]
-    out.update({"text": text, "chars": len(text), "ocr_conf": round(sum(confs) / len(confs)) if confs else None,
+    spans: list = []                                                     # where the text is: page, first and last line, in order
+    for pid, i, _, _ in lines:
+        if spans and spans[-1][0] == pid and spans[-1][2] == i - 1:
+            spans[-1][2] = i
+        else:
+            spans.append([pid, i, i])
+    out.update({"text": text, "spans": spans, "chars": len(text), "ocr_conf": round(sum(confs) / len(confs)) if confs else None,
                 "fields": fields, "clauses": clauses, "extract": EXTRACT, "extracted": time.strftime("%Y-%m-%dT%H:%M:%S"),
                 "statement": "What the instrument's machine-read text states; not reviewed, and not a finding of present title, status or balance."})
     return out
@@ -260,28 +414,71 @@ def doc_path(county: str, pages_path: str) -> str:
     return os.path.join(ROOT, "data", "records", county.lower(), "docs", rel)
 
 
-def run(county: str, only: str | None = None, force: bool = False) -> int:
-    base = os.path.join(ROOT, "data", "records", county.lower(), "pages"); n = 0
+def units(county: str) -> list[dict]:
+    """What is divided as one: a volume file, or a folder of per-page TIFFs (one volume, a file a page),
+    whose pages take their position from their file names."""
+    from lgs_reconcile import manifest, vol_of
+    import hashlib
+    base = os.path.join(ROOT, "data", "records", county.lower(), "pages")
+    man = manifest(county); out: dict = {}
     for root, _, files in os.walk(base):
         for f in sorted(files):
-            if not f.endswith(".jsonl.gz") or (only and not f.startswith(only)):
+            if not f.endswith(".jsonl.gz"):
                 continue
-            src = os.path.join(root, f); dest = doc_path(county, src)
-            if not force and os.path.exists(dest) and os.path.getmtime(dest) >= os.path.getmtime(src):
-                continue
-            pages = load_pages(src); sid = f.split(".")[0]
-            segs = segment(pages); out = []
-            for k, s in enumerate(segs, 1):
-                d = extract(s) if s["kind"] == "instrument" else {**s, "extract": EXTRACT}
-                d["doc_id"] = f"{sid}:d{k:04d}"; d["source_id"] = sid
-                out.append(d)
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-            with gzip.open(dest + ".tmp", "wt") as fh:
-                for d in out:
-                    fh.write(json.dumps(d, separators=(",", ":")) + "\n")
-            os.replace(dest + ".tmp", dest); n += 1
-            print(f"{os.path.relpath(src, base)}: {sum(1 for d in out if d['kind'] == 'instrument')} instruments, "
-                  f"{sum(1 for d in out if d['kind'] == 'unread')} unread runs", flush=True)
+            src = os.path.join(root, f); sid = f.split(".")[0]; rec = man.get(sid, {"path": ""})
+            _, _, tpos = vol_of(rec["path"])
+            if tpos is None:
+                out[sid] = {"id": sid, "files": [(src, sid, None)], "dest": doc_path(county, src)}
+            else:
+                folder = os.path.dirname(rec["path"]); uid = "V" + hashlib.sha1(folder.encode()).hexdigest()[:12]
+                u = out.setdefault(uid, {"id": uid, "files": [], "folder": folder,
+                                         "dest": os.path.join(ROOT, "data", "records", county.lower(), "docs", os.path.relpath(root, base), uid + ".jsonl.gz")})
+                u["files"].append((src, sid, tpos))
+    return list(out.values())
+
+
+def anchors_for(county: str, sids: list[str]) -> tuple[list[dict], float]:
+    adir = os.path.join(ROOT, "data", "records", county.lower(), "reconcile", "anchors"); out, newest = [], 0.0
+    for sid in sids:
+        p = os.path.join(adir, sid + ".json.gz")
+        if os.path.exists(p):
+            with gzip.open(p, "rt") as fh:
+                out += json.load(fh)["anchors"]
+            newest = max(newest, os.path.getmtime(p))
+    return out, newest
+
+
+def run(county: str, only: str | None = None, force: bool = False) -> int:
+    n = 0
+    for u in units(county):
+        if only and not (u["id"].startswith(only) or any(sid.startswith(only) for _, sid, _ in u["files"])):
+            continue
+        anchors, a_time = anchors_for(county, [sid for _, sid, _ in u["files"]])
+        dest = u["dest"]; newest = max([os.path.getmtime(src) for src, _, _ in u["files"]] + [a_time])
+        if not force and os.path.exists(dest) and os.path.getmtime(dest) >= newest:
+            continue
+        pages = []
+        for src, sid, tpos in u["files"]:
+            for pg in load_pages(src):
+                if tpos is not None:
+                    pg["pos"] = tpos
+                pages.append(pg)
+        pages.sort(key=lambda p: p["pos"])
+        segs = segment_anchored(pages, anchors) if anchors else segment(pages)
+        out = []
+        for k, sg in enumerate(segs, 1):
+            d = extract(sg) if sg["kind"] == "instrument" and sg.get("lines") is not None else {**{x: v for x, v in sg.items() if x not in ("lines", "n_lines")}, "extract": EXTRACT}
+            d["doc_id"] = f"{u['id']}:d{k:04d}"; d["source_id"] = u["id"] if "folder" in u else u["files"][0][1]
+            if "folder" in u: d["tiff_folder"] = u["folder"]
+            out.append(d)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with gzip.open(dest + ".tmp", "wt") as fh:
+            for d in out:                                                   # the text is the page readings' lines: kept once, with the pages
+                fh.write(json.dumps({k: v for k, v in d.items() if not (k == "text" and d.get("spans"))}, separators=(",", ":")) + "\n")
+        os.replace(dest + ".tmp", dest); n += 1
+        c = collections.Counter(d["kind"] for d in out)
+        print(f"{os.path.relpath(dest, ROOT)}: {c.get('instrument', 0)} instruments ({sum(1 for d in out if d.get('index_ids'))} index-anchored), "
+              f"{c.get('unread', 0)} unread runs, {c.get('duplicate', 0)} duplicate runs", flush=True)
     return n
 
 

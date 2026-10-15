@@ -315,9 +315,29 @@ def page_text(r: dict) -> str:
     return r.get("text") or "\n".join(l[5] for l in r.get("lines") or [])
 
 
+EXT_FORMAT = {".pdf": "pdf", ".tif": "tiff", ".tiff": "tiff", ".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png"}
+
+
 def manifest(county: str) -> list[dict]:
+    """The manifest's rows, with the page counts read at processing merged in; a row not counted yet
+    takes its format from its name (its page count stays unknown)."""
     p = os.path.join(ROOT, "data", "records", county.lower(), "manifest", "files.jsonl")
-    return [json.loads(l) for l in open(p)]
+    rows = [json.loads(l) for l in open(p)]
+    later = {}
+    if os.path.exists(counted_path(county)):
+        for line in open(counted_path(county)):
+            try:
+                r = json.loads(line); later[r["source_id"]] = r
+            except json.JSONDecodeError:
+                pass
+    for r in rows:
+        if r.get("pages") is None and r["source_id"] in later:
+            r.update({"pages": later[r["source_id"]]["pages"], "format": later[r["source_id"]]["format"], "counted_at_processing": True})
+            r.pop("page_error", None)
+        if not r.get("format"):
+            r["format"] = EXT_FORMAT.get(str(r.get("ext", "")).lower())
+            if r["format"]: r["format_from"] = "file name (not counted yet)"
+    return rows
 
 
 def known_hashes(county: str) -> dict:
@@ -337,11 +357,18 @@ def known_hashes(county: str) -> dict:
 
 def queue(county: str, only: list[str] | None = None) -> list[dict]:
     rows = [r for r in manifest(county) if r.get("format") in ("pdf", "tiff", "jpeg", "png") and r.get("pages")]
+    rows += [{**r, "format": "tiff"} for r in manifest(county)                  # the small per-page TIFFs: counted when read
+             if r.get("pages") is None and str(r.get("page_error", "")).startswith("deferred")]
     if only:
         rows = [r for r in rows if r["path"] in only]
     rank = {s: i for i, s in enumerate(SERIES_ORDER)}
     rows.sort(key=lambda r: (rank.get(r["series"], 99), r["format"] != "pdf", r["path"]))
     return [r for r in rows if not os.path.exists(result_path(county, r))]
+
+
+def counted_path(county: str) -> str:
+    """Page counts read at processing (the deferred small TIFFs), merged into the manifest summary."""
+    return os.path.join(ROOT, "data", "records", county.lower(), "manifest", "counted_at_processing.jsonl")
 
 
 def free_gb(path: str) -> float:
@@ -353,7 +380,7 @@ def process_file(county: str, rec: dict, drive, workers: int, known, keep: bool,
     """known is the HashStore (or a dict, in tests)."""
     os.makedirs(work_dir(), exist_ok=True)
     dest = result_path(county, rec)
-    if rec.get("dup_of"):
+    if rec.get("dup_of") and rec.get("pages"):
         canon = next((r for r in manifest(county) if r["source_id"] == rec["dup_of"]), None)
         if canon and os.path.exists(result_path(county, canon)):
             lines = [{"page_id": f"{rec['source_id']}#p{n}", "pos": n, "status": "duplicate", "duplicate_of": f"{canon['source_id']}#p{n}",
@@ -375,6 +402,15 @@ def process_file(county: str, rec: dict, drive, workers: int, known, keep: bool,
             except json.JSONDecodeError:
                 pass                                                 # a torn last line from an interruption: that page is read again
     fmt = rec["format"]
+    if rec.get("pages") is None:                                    # a deferred per-page TIFF: its page count is read now and kept
+        from lgs_manifest import tiff_pages
+        with open(local, "rb") as tf:
+            rec["pages"] = tiff_pages(tf)["pages"]
+        if not rec["pages"]:
+            raise RuntimeError(f"no TIFF pages readable in {rec['path']}")
+        with open(counted_path(county), "a") as cf:
+            cf.write(json.dumps({"source_id": rec["source_id"], "pages": rec["pages"], "format": "tiff", "counted": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                                 "how": "frames in the downloaded file"}) + "\n")
     imgs = pdf_image_list(local) if fmt == "pdf" else {}
     todo = [n for n in range(1, rec["pages"] + 1) if n not in done or done[n].get("status") == "failed" and done[n].get("tries", 1) < 3]
     with open(partial, "a") as fh, ProcessPoolExecutor(max_workers=workers) as ex:

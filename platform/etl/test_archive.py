@@ -87,6 +87,19 @@ try:
     check("the white page is blank by its image", rows[2]["status"] == "blank" and rows[2]["ink"] < 0.004, rows[2])
     O.process_page = real
 
+    # ---- the per-page TIFFs the manifest leaves uncounted are queued, and counted when read
+    old_root = O.ROOT; O.ROOT = os.path.join(tmp, "qroot")
+    md = os.path.join(O.ROOT, "data", "records", "q", "manifest"); os.makedirs(md)
+    with open(os.path.join(md, "files.jsonl"), "w") as fh:
+        fh.write(json.dumps({"source_id": "T1", "path": "Deed Trust/DT Vol 5/0001.tif", "series": "Deed Trust", "ext": ".tif", "bytes": 9,
+                             "pages": None, "page_error": "deferred: a small TIFF"}) + "\n")
+    q = O.queue("Q")
+    check("a deferred per-page TIFF is queued", [r["source_id"] for r in q] == ["T1"] and q[0]["format"] == "tiff", q)
+    with open(os.path.join(md, "counted_at_processing.jsonl"), "w") as fh:
+        fh.write(json.dumps({"source_id": "T1", "pages": 1, "format": "tiff"}) + "\n")
+    check("its page count, read when it was processed, joins the manifest", O.manifest("Q")[0]["pages"] == 1)
+    O.ROOT = old_root
+
     # ---- instrument boundaries
     def pg(pid, lines, status="transcribed"):
         return {"page_id": pid, "status": status, "lines": [[0, i * 40, 500, 30, 90, t] for i, t in enumerate(lines)]}
@@ -125,6 +138,47 @@ try:
     check("candidate series follow the instrument's kind", R.candidates({"book": "DR", "type_code": "Oil Lse"})[0] == "OGL"
           and R.candidates({"book": "DR", "type_code": "D/T"})[0] == "DT" and R.candidates({"book": "OPR"}) == ["OPR"])
 
+    # ---- printed pages: a digit misread on a run of pages does not outvote the order of the volume
+    vol = {p: {"label": str(p)} for p in range(100, 220)}
+    for p in range(150, 175, 2):
+        vol[p]["label"] = "4" + str(p)[1:]                                       # 152 read as 452, again and again
+    vol[180]["label"] = "177"                                                    # a misread that fits between its neighbours
+    vol[190]["label"] = "48"                                                     # a fragment
+    lm = R.label_map(vol)
+    check("a run of the same misread digit is not taken as the page", lm.get(152) and lm[152][0][0] == 152 and 452 not in lm, lm.get(452))
+    check("a misread that fits the order but breaks the count is set aside", lm.get(180) and lm[180][0][0] == 180 and lm.get(177) and lm[177][0][0] == 177, (lm.get(177), lm.get(180)))
+    check("a page whose count closes is numbered though its own reading is a fragment", lm.get(190) and lm[190][0][0] == 190 and "set aside" in lm[190][0][1], lm.get(190))
+    check("no printed page placed at two positions", all(len(h) == 1 for h in lm.values()))
+
+    # ---- the filing stamp, and instruments divided at the index's pages
+    notice = [[0, 0, 9, 9, 90, "NOTICE OF CONFIDENTIALITY RIGHTS: IF YOU ARE A NATURAL PERSON, YOU MAY"],
+              [0, 0, 9, 9, 90, "INSTRUMENT THAT TRANSFERS AN INTEREST IN REAL PROPERTY BEFORE IT IS"],
+              [0, 0, 9, 9, 90, "FILED FOR RECORD IN THE PUBLIC RECORDS: YOUR SOCIAL SECURITY NUMBER OR"],
+              [0, 0, 9, 9, 90, "recorded in Volume 982, Page 99, Official Public Records of Martin County"],
+              [0, 0, 9, 9, 90, "I hereby certify that this instrument was FILED on the date stamped hereon"]]
+    check("the confidentiality notice and a citation of another record are not filing stamps; the clerk's certificate is",
+          E.stamp_lines(notice) == {4}, E.stamp_lines(notice))
+    def vp(pos, lines, status="transcribed"):
+        return {"page_id": f"V#p{pos}", "pos": pos, "status": status, "lines": [[0, i * 40, 500, 30, 90, t] for i, t in enumerate(lines)]}
+    vpages = [vp(1, ["RATIFICATION OF", "DESIGNATION AND POOLING AGREEMENT", "Owners ratify"]), vp(2, ["more terms"]),
+              vp(3, ["instrument was FILED and recorded", "COUNTY CLERK, MARTIN COUNTY, TEXAS"]),
+              vp(4, ["RATIFICATION OF", "DESIGNATION AND POOLING AGREEMENT"]), vp(5, ["(cursive)"], "handwriting_unreadable"),
+              vp(6, ["FILED FOR RECORD June 1", "RELEASE OF LIEN", "the note is paid", "FILED FOR RECORD June 3"]),
+              vp(7, ["WARRANTY DEED", "That we, A. Cobb and B. Cobb", "FILED FOR RECORD"])]
+    anc = [{"index_id": "243401", "inst_no": "243401", "pos": 1, "page_id": "V#p1", "status": "confirmed", "how": "position taken as the page", "type": "RATIFICATION", "grantors": ["LEAN"]},
+           {"index_id": "243402", "inst_no": "243402", "pos": 4, "page_id": "V#p4", "status": "page_located", "how": "position taken as the page", "type": "RATIFICATION", "grantors": ["DOE"]},
+           {"index_id": "IB-a", "inst_no": None, "pos": 6, "page_id": "V#p6", "status": "confirmed", "how": "x", "type": "Rel.", "grantors": ["Bank of Stanton"], "grantees": ["Cobb, A."]},
+           {"index_id": "IB-b", "inst_no": None, "pos": 7, "page_id": "V#p7", "status": "confirmed", "how": "x", "type": "W.D.", "grantors": ["Cobb, A."], "grantees": ["Jones"]},
+           {"index_id": "IB-c", "inst_no": None, "pos": 7, "page_id": "V#p7", "status": "confirmed", "how": "x", "type": "Warranty Deed", "grantors": ["Cobb, B."], "grantees": ["Jones"]}]
+    sa = E.segment_anchored(vpages, anc)
+    got = [(d.get("index_ids"), [p.split("#")[1] for p in d["pages"]]) for d in sa]
+    check("an instrument runs from its index entry's page to the next one's, its stamp at the head of that page included; an unread page stays with it",
+          got[0] == (["243401"], ["p1", "p2", "p3"]) and got[1] == (["243402"], ["p4", "p5", "p6"]) and sa[1]["unread_pages"][0]["page_id"] == "V#p5", got)
+    check("on a page shared by two instruments the second begins under the first one's filing stamp",
+          got[2] == (["IB-a"], ["p6"]) and sa[2]["start"] == ["V#p6", 1] and sa[2]["title"] == "RELEASE OF LIEN", (got, sa[2].get("start")))
+    check("one instrument indexed under each of its parties is one instrument, not two", got[3] == (["IB-b", "IB-c"], ["p7"]), got)
+    check("an anchored instrument carries the index's own entries", sa[0]["index"][0]["inst_no"] == "243401" and "index-anchored" in sa[0]["boundary_confidence"])
+
     # ---- the archive: build from the results, search, coverage, a document with no tract
     import docarchive as A
     rec_dir = os.path.join(tmp, "archive_records", "test")
@@ -140,9 +194,18 @@ try:
             d = E.extract(s) if s["kind"] == "instrument" else s
             d.update({"doc_id": f"S1:d{k:04d}", "source_id": "S1"})
             fh.write(json.dumps(d) + "\n")
+    with gzip.open(os.path.join(rec_dir, "docs", "S", "Vfold.jsonl.gz"), "wt") as fh:      # a volume kept as a folder of page TIFFs
+        d = E.extract(sa[0]); d.update({"doc_id": "Vfold:d0001", "source_id": "Vfold", "tiff_folder": "Deed Trust/DT Vol 5"})
+        fh.write(json.dumps(d) + "\n")
     A._records = lambda county: rec_dir
     A.DB_DIR = os.path.join(tmp, "db")
     A.build("Test")
+    r = A.search("Test", q="LEAN")
+    check("an instrument is found by a party the index names, and by its instrument number",
+          [x["doc_id"] for x in r["docs"]] == ["Vfold:d0001"] and [x["doc_id"] for x in A.search("Test", q="243401")["docs"]] == ["Vfold:d0001"], r["docs"])
+    dv = A.doc("Test", "Vfold:d0001")
+    check("a document from a folder of page TIFFs opens, with its index entry and series",
+          dv and dv["series"] == "Deed Trust" and dv["index"][0]["inst_no"] == "243401" and dv["index_ids"] == ["243401"], dv and {k: dv[k] for k in ("series", "index_ids")})
     r = A.search("Test", q="royalty")
     check("full-text search finds the lease by a word in its clause", [x["title"] for x in r["docs"]] == ["OIL, GAS AND MINERAL LEASE"], r["docs"])
     check("the search states its coverage, and a file of unknown pages stops a claim of completeness",

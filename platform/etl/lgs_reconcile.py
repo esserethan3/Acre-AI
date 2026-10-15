@@ -1,30 +1,35 @@
 #!/usr/bin/env python3
 """
-lgs_reconcile — the county's indexes against the scans, both ways: each index entry (the 1993-on
-return logs, the index books before 1993) looked for in the delivered volumes, and each instrument
-assembled from a scanned volume looked for in the indexes.
-    python3 platform/etl/lgs_reconcile.py --county Martin
-Writes data/records/<county>/reconcile/index_links.jsonl.gz (one line per index entry with where it
-was found, or why not), unindexed.jsonl.gz (scanned instruments no index entry points at) and
-summary.json.
+lgs_reconcile — the county's indexes against the scans, both ways, volume by volume: each index entry
+(the 1993-on return logs, the index books before 1993) looked for in the delivered volumes, and each
+instrument assembled from a scanned volume looked for in the indexes.
+    python3 platform/etl/lgs_reconcile.py --county Martin                # anchors for every volume read, then the summary
+    python3 platform/etl/lgs_reconcile.py --county Martin --summary      # the summary from the anchors written
+Writes data/records/<county>/reconcile/anchors/<source_id>.json.gz (the index entries located in that
+volume, by position, with how they were located: what lgs_extract.py divides the volume by),
+index_links.jsonl.gz (one line per index entry located, or looked for in a volume read and not found;
+every entry, pending ones too, in cad_local/reconcile/<County>.index_links_all.jsonl.gz), unindexed.jsonl.gz
+(instruments assembled from the scans that no index entry starts) and summary.json.
 
-How a page is found: the index gives a book (record series) code, a volume and a printed page. The
-volume's scans carry their own printed page numbers, read off the pages (lgs_ocr.py); a page whose
-number was not read takes its neighbours' offset when they agree. The printed page is never taken to
-be the position in the file. An index-book row's book code says only "DR" for most rows, though the
+How a page is found: the index gives a book (record series) code, a volume and a page. A volume's
+scans carry their own printed page numbers, read off the pages (lgs_ocr.py); a page whose number
+was not read, or was misread, takes the offset most of its neighbours agree on. In a volume where no
+printed numbers were read at all (the 1993-on volumes print none), the position in the file is taken
+as the page, and that is said. Never assumed silently: a candidate page is confirmed only when a
+party named in the index (a surname of four letters or more) is on that page or the next; otherwise
+it is "page_located" with how. An index-book row's book code says only "DR" for most rows, though the
 ledgers index oil and gas leases and deeds of trust kept in their own volume series, so every series
-holding that volume number is a candidate, the instrument's kind deciding the order. A candidate
-page is confirmed when a party's surname from the index is on it (or the next page); found by page
-number alone it is "page located, party not read on it". Statuses:
+holding that volume number is a candidate, the instrument's kind deciding the order. Statuses:
     confirmed          the page is in the scans and a party named in the index is on it
     page_located       the page is in the scans, no party name found on it in the machine reading
     pending            a candidate volume is delivered but not read yet
-    page_not_found     the volume is read and no page carries that printed number
+    page_not_found     the volume is read and no page carries that page number
     not_delivered      no volume of that number in any candidate series was delivered
+    no_reference       the index entry gives no volume or page
 A repeated listing of one instrument (direct and reverse ledgers, merged when loaded) is one entry.
 """
 from __future__ import annotations
-import argparse, collections, gzip, json, os, re, sys, time
+import argparse, bisect, collections, gzip, json, os, re, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SERIES = {"Official Public Records": "OPR", "Deed Records": "DR", "Deed Trust": "DT", "OGL Records": "OGL", "Mechanics Lein": "MML",
@@ -33,6 +38,23 @@ SERIES = {"Official Public Records": "OPR", "Deed Records": "DR", "Deed Trust": 
 BOOK_CODES = {"OPR": ["OPR"], "MML": ["MML"], "MM": ["MML"], "MMC": ["MML"], "M": ["MML"], "MAL": ["MML"], "MR": ["MML"]}
 LEASEY = re.compile(r"\b(?:O\.?\s*&?\s*G|OIL|GAS|MINERAL\s+LEASE|O\.?\s*L\.?|LSE|LEASE|ROY|DIV(?:ISION)?\s+ORDER|POOL|UNIT)\b", re.I)
 TRUSTY = re.compile(r"\b(?:D\.?\s*/?\s*T\.?|DEED\s+OF\s+TRUST|MTG|MORTGAGE|LIEN|NOTE|TR\.?\s*(?:&|AND)?\s*ASSN|ASSN\s+(?:OF\s+)?LIEN)\b", re.I)
+STOP = {"estate", "trust", "company", "corp", "bank", "county", "state", "texas", "national", "first", "deceased", "heirs", "trustee", "etal",
+        "life", "limited", "partnership", "incorporated", "corporation", "operating", "energy", "resources", "petroleum", "minerals",
+        "royalty", "royalties", "holdings", "properties", "partners", "public", "american", "united", "martin", "midland",
+        # words of a business or a role, common to many parties: finding one on a page says nothing about which party
+        "indiv", "individually", "exploration", "trade", "trading", "employee", "drilling", "capital", "group", "production",
+        "producing", "development", "services", "investments", "investment", "family", "revocable", "living", "association",
+        "federal", "savings", "credit", "union", "mineral", "land", "lands", "ranch", "farms", "ventures", "management",
+        "executor", "executrix", "administrator", "administratrix", "independent", "order", "admitting", "will", "deed",
+        "release", "lease", "assignment", "lien", "note", "affidavit", "mortgage", "warranty", "special", "unknown", "with",
+        "from", "into", "their", "this", "that", "pipeline", "pipe", "line", "electric", "cooperative", "power", "light",
+        "water", "district", "city", "school", "lamesa", "stanton", "lubbock", "odessa", "dallas", "houston", "fort", "worth",
+        "west", "south", "north", "east", "central", "western", "southwestern", "farm", "home", "loan", "mortgage", "texas",
+        "oper", "prod", "expl", "corporation", "dec'd", "decd", "guardian", "receiver", "agent", "attorney", "fact"}
+
+
+def base_dir(county: str) -> str:
+    return os.path.join(ROOT, "data", "records", county.lower())
 
 
 def vol_of(path: str) -> tuple[str | None, str | None, int | None]:
@@ -48,61 +70,81 @@ def vol_of(path: str) -> tuple[str | None, str | None, int | None]:
     return code, vol, pos
 
 
-def load_pages(county: str) -> tuple[dict, dict]:
-    """(series, volume) -> {position: page record}, for every volume read so far."""
-    man = {json.loads(l)["source_id"]: json.loads(l) for l in open(os.path.join(ROOT, "data", "records", county.lower(), "manifest", "files.jsonl"))}
-    vols: dict = collections.defaultdict(dict)
-    base = os.path.join(ROOT, "data", "records", county.lower(), "pages")
-    for root, _, files in os.walk(base):
-        for f in files:
-            if not f.endswith(".jsonl.gz"):
-                continue
-            sid = f.split(".")[0]; rec = man.get(sid)
-            if not rec:
-                continue
-            code, vol, tpos = vol_of(rec["path"])
-            if not code or not vol:
-                continue
-            with gzip.open(os.path.join(root, f), "rt") as fh:
-                for line in fh:
-                    r = json.loads(line)
-                    pos = tpos if tpos else r["pos"]
-                    vols[(code, vol)][pos] = {"page_id": r["page_id"], "status": r["status"], "label": (r.get("printed_label") or {}).get("label"),
-                                             "text": (r.get("text") or "\n".join(l[5] for l in r.get("lines") or [])).upper(), "dup": r.get("duplicate_of")}
-    return vols, man
-
-
-def delivered_volumes(man: dict) -> set:
-    out = set()
-    for r in man.values():
-        code, vol, _ = vol_of(r["path"])
-        if code and vol:
-            out.add((code, vol))
-    return out
+def _one_edit(a: str, b: str) -> bool:
+    """One character changed, added or dropped: the usual misreading of a printed page number."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    s, t = (a, b) if len(a) < len(b) else (b, a)
+    return any(t[:i] + t[i + 1:] == s for i in range(len(t)))
 
 
 def label_map(pages: dict) -> dict:
-    """printed page -> [(position, how)]. A printed number is read off most pages but misread on some
-    (a 1 read as a 4), so a page's number is the offset most of its readable neighbours agree on: within
-    ten positions either side, at least two votes and three in five of them. A page whose own reading
-    disagrees with that is noted, and the neighbours' number is used."""
-    read = {pos: int(p["label"]) for pos, p in pages.items() if p.get("label") and p["label"].isdigit()}
-    rp = sorted(read)
-    import bisect
+    """printed page -> [(position, how)].
+    The printed numbers read off the pages are trusted where they form the longest chain rising with the
+    position (a misread, 452 for 152, cannot join the chain: it is out of order with the pages around it,
+    even when the same digit is misread on a run of pages). Between two trusted numbers whose difference
+    equals the difference in position the pages are numbered in between; where the two differ (pages
+    missing, or unnumbered pages inserted) only the pages whose own reading is one character from the
+    count from either side are numbered, and the rest are left without a number rather than guessed.
+    In a volume where (almost) no number was read, the position is taken as the page, and the how says so."""
+    read = {pos: int(p["label"]) for pos, p in pages.items() if p.get("label") and str(p["label"]).isdigit() and int(p["label"]) > 0}
     out: dict = collections.defaultdict(list)
-    for pos in sorted(pages):
-        lo, hi = bisect.bisect_left(rp, pos - 10), bisect.bisect_right(rp, pos + 10)
-        votes = collections.Counter(read[n] - n for n in rp[lo:hi] if n != pos)
-        if votes:
-            off, k = votes.most_common(1)[0]
-            if k >= 2 and k / sum(votes.values()) >= 0.6:
+    if len(read) < max(3, 0.05 * len(pages)):
+        for pos in pages:
+            out[pos].append((pos, "position taken as the page (no printed page numbers read in this volume)"))
+        return out
+    seq = sorted(read)                                   # positions in order; the longest chain of strictly rising numbers
+    tails: list[int] = []; tail_idx: list[int] = []; prev = [-1] * len(seq)
+    for i, pos in enumerate(seq):
+        v = read[pos]; j = bisect.bisect_left(tails, v)
+        if j == len(tails): tails.append(v); tail_idx.append(i)
+        else: tails[j] = v; tail_idx[j] = i
+        prev[i] = tail_idx[j - 1] if j else -1
+    chain = []; k = tail_idx[-1] if tail_idx else -1
+    while k >= 0:
+        chain.append(seq[k]); k = prev[k]
+    chain.reverse()
+    trusted = {pos: read[pos] for pos in chain}
+    changed = True                                       # a misread that fits the chain (72 for 75) breaks the count on both sides: drop it
+    while changed:
+        changed = False; tp = sorted(trusted)
+        for a_, b_, c_ in zip(tp, tp[1:], tp[2:]):
+            closes = lambda x, y: trusted[y] - trusted[x] == y - x
+            if not (closes(a_, b_) and closes(b_, c_)) and closes(a_, c_):
+                del trusted[b_]; changed = True; break
+    for pos, lab in trusted.items():
+        out[lab].append((pos, "printed number read, in order with the volume"))
+    def fill(pos: int, lab: int, how: str, closed: bool = False):
+        own = read.get(pos)
+        if own is None:
+            out[lab].append((pos, how))
+        elif _one_edit(str(own), str(lab)):
+            out[lab].append((pos, f"{how}; its own reading, {own}, taken as a misreading of {lab}"))
+        elif closed:                                     # the count between two trusted numbers closes: it outweighs a stray reading
+            out[lab].append((pos, f"{how}; its own reading, {own}, disagrees and is set aside"))
+    tp = sorted(trusted)
+    for a_, b_ in zip(tp, tp[1:]):
+        la, lb = trusted[a_], trusted[b_]
+        if lb - la == b_ - a_:
+            for pos in range(a_ + 1, b_):
+                fill(pos, la + pos - a_, f"numbered between the printed numbers read at positions {a_} and {b_}", closed=True)
+        else:
+            for pos in range(a_ + 1, b_):
                 own = read.get(pos)
-                how = ("printed number read, agreeing with its neighbours" if own == pos + off else
-                       f"neighbours' offset (this page's own reading, {own}, disagrees)" if own is not None else "offset from neighbouring printed numbers")
-                out[pos + off].append((pos, how))
-                continue
-        if pos in read:
-            out[read[pos]].append((pos, "printed number read (neighbours do not settle it)"))
+                for lab, side in ((la + pos - a_, a_), (lb - (b_ - pos), b_)):
+                    if own is not None and _one_edit(str(own), str(lab)) and la < lab < lb:
+                        out[lab].append((pos, f"counted from the printed number read at position {side}; its own reading, {own}, "
+                                              f"taken as a misreading of {lab} (the count between {a_} and {b_} does not close)"))
+                        break
+    if tp:                                              # before the first and after the last trusted number: counted on
+        for pos in range(min(pages), tp[0]):
+            if trusted[tp[0]] - (tp[0] - pos) > 0:
+                fill(pos, trusted[tp[0]] - (tp[0] - pos), f"counted back from the printed number read at position {tp[0]}")
+        for pos in range(tp[-1] + 1, max(pages) + 1):
+            if pos in pages:
+                fill(pos, trusted[tp[-1]] + pos - tp[-1], f"counted on from the printed number read at position {tp[-1]}")
     return out
 
 
@@ -110,7 +152,7 @@ def surnames(names: list[str]) -> set:
     out = set()
     for n in names:
         for w in re.findall(r"[A-Za-z]{4,}", n):
-            if w.lower() not in ("estate", "trust", "company", "corp", "bank", "county", "state", "texas", "national", "first", "deceased", "heirs", "trustee", "etal", "life"):
+            if w.lower() not in STOP:
                 out.add(w.upper())
     return out
 
@@ -127,84 +169,165 @@ def candidates(row: dict) -> list[str]:
     return ["DR", "OGL", "DT"]
 
 
-def run(county: str) -> dict:
-    vols, man = load_pages(county)
-    delivered = delivered_volumes(man)
-    maps = {k: label_map(v) for k, v in vols.items()}
+def _ref(r: dict) -> tuple[str, str]:
+    vol = str(r.get("volume") or "").strip().lstrip("0")
+    m = re.match(r"\d+", str(r.get("page") or "").strip())
+    return vol, (m.group(0) if m else "")
+
+
+def index_rows(county: str) -> dict:
     inst = json.load(open(os.path.join(ROOT, "cad_local", f"{county}.instruments.json")))
-    rows = [(k, r) for k, r in inst.items() if not k.startswith("_")]
-    out_dir = os.path.join(ROOT, "data", "records", county.lower(), "reconcile"); os.makedirs(out_dir, exist_ok=True)
-    # instrument start pages, for both directions
-    docs_by_page: dict = {}
-    dbase = os.path.join(ROOT, "data", "records", county.lower(), "docs")
-    all_docs = []
-    for root, _, files in os.walk(dbase):
+    return {k: r for k, r in inst.items() if not k.startswith("_")}
+
+
+def manifest(county: str) -> dict:
+    return {r["source_id"]: r for r in map(json.loads, open(os.path.join(base_dir(county), "manifest", "files.jsonl")))}
+
+
+def volume_pages(county: str, man: dict) -> dict:
+    """(series, volume, copy) -> [(result file, manifest row), ...] for every volume read so far. A volume can be
+    delivered twice (a PDF and a folder of per-page TIFFs): each copy is its own key, the TIFF folder one copy."""
+    vols = collections.defaultdict(list)
+    for root, _, files in os.walk(os.path.join(base_dir(county), "pages")):
+        for f in files:
+            if f.endswith(".jsonl.gz"):
+                rec = man.get(f.split(".")[0])
+                if rec:
+                    code, vol, tpos = vol_of(rec["path"])
+                    if code and vol:
+                        vols[(code, vol, os.path.dirname(rec["path"]) if tpos else rec["source_id"])].append((os.path.join(root, f), rec))
+    return vols
+
+
+def load_volume(files: list) -> dict:
+    pages = {}
+    for path, rec in files:
+        _, _, tpos = vol_of(rec["path"])
+        with gzip.open(path, "rt") as fh:
+            for line in fh:
+                r = json.loads(line)
+                pos = tpos if tpos else r["pos"]
+                pages[pos] = {"page_id": r["page_id"], "source_id": rec["source_id"], "status": r["status"],
+                              "label": (r.get("printed_label") or {}).get("label"),
+                              "text": (r.get("text") or "\n".join(l[5] for l in r.get("lines") or [])).upper()}
+    return pages
+
+
+def anchors(county: str, force: bool = False) -> int:
+    """For each volume read: the index entries located in it, written per source file."""
+    man = manifest(county); rows = index_rows(county)
+    by_vol = collections.defaultdict(list)                                   # (series, volume) -> index entries naming it
+    for k, r in rows.items():
+        vol, pg = _ref(r)
+        if vol and pg:
+            for code in candidates(r):
+                by_vol[(code, vol)].append(k)
+    out_dir = os.path.join(base_dir(county), "reconcile", "anchors"); os.makedirs(out_dir, exist_ok=True)
+    n = 0
+    for (code, vol, _copy), files in volume_pages(county, man).items():
+        newest = max(os.path.getmtime(p) for p, _ in files)
+        dests = {rec["source_id"]: os.path.join(out_dir, rec["source_id"] + ".json.gz") for _, rec in files}
+        if not force and all(os.path.exists(d) and os.path.getmtime(d) >= newest for d in dests.values()):
+            continue
+        pages = load_volume(files); lm = label_map(pages)
+        found = collections.defaultdict(list)
+        for k in by_vol.get((code, vol), []):
+            r = rows[k]; _, pg = _ref(r)
+            names = surnames((r.get("_grantors") or []) + (r.get("_grantees") or []))
+            best = None
+            for pos, how in lm.get(int(pg), []):
+                txt = pages[pos]["text"] + " " + pages.get(pos + 1, {}).get("text", "")
+                named = sorted(x for x in names if x in txt)
+                cand = {"index_id": k, "pos": pos, "page_id": pages[pos]["page_id"], "how": how, "names_on_page": named,
+                        "status": "confirmed" if named else "page_located", "series": code, "volume": vol, "page": pg,
+                        "inst_no": None if k.startswith("IB-") else k, "type": r.get("type_code"), "filed": r.get("file_date_raw"),
+                        "grantors": r.get("_grantors") or [], "grantees": r.get("_grantees") or [],
+                        "primary_series": candidates(r)[0] == code}
+                if best is None or (named and not best["names_on_page"]):
+                    best = cand
+            if best and (best["status"] == "confirmed" or best["primary_series"]):
+                found[pages[best["pos"]]["source_id"]].append(best)
+        basis = collections.Counter(h.split(" (")[0] for hits in lm.values() for _, h in hits).most_common(3)
+        for sid, dest in dests.items():
+            lst = sorted(found.get(sid, []), key=lambda a: (a["pos"], a["index_id"]))
+            with gzip.open(dest + ".tmp", "wt") as fh:
+                json.dump({"series": code, "volume": vol, "anchors": lst, "built": time.strftime("%Y-%m-%d %H:%M"), "page_number_basis": basis}, fh)
+            os.replace(dest + ".tmp", dest); n += 1
+    return n
+
+
+def summary(county: str) -> dict:
+    man = manifest(county); rows = index_rows(county)
+    delivered = {vol_of(r["path"])[:2] for r in man.values()} - {(None, None)}
+    read_vols = {(c, v) for c, v, _ in volume_pages(county, man)}
+    located: dict = {}
+    adir = os.path.join(base_dir(county), "reconcile", "anchors")
+    for f in os.listdir(adir) if os.path.isdir(adir) else []:
+        with gzip.open(os.path.join(adir, f), "rt") as fh:
+            for a in json.load(fh)["anchors"]:
+                cur = located.get(a["index_id"])
+                if cur is None or (a["status"] == "confirmed" and cur["status"] != "confirmed"):
+                    located[a["index_id"]] = a
+    doc_of: dict = {}; unindexed = []
+    for root, _, files in os.walk(os.path.join(base_dir(county), "docs")):
         for f in files:
             if f.endswith(".jsonl.gz"):
                 with gzip.open(os.path.join(root, f), "rt") as fh:
                     for line in fh:
                         d = json.loads(line)
-                        all_docs.append({"doc_id": d["doc_id"], "kind": d["kind"], "title": d.get("title"), "pages": d.get("pages") or [], "start": (d.get("start") or [None])[0]})
-                        for p in d.get("pages") or []:
-                            docs_by_page.setdefault(p, []).append(d["doc_id"])
-    st = collections.Counter(); hit_docs = set(); links = []
-    for key, r in rows:
-        vol = str(r.get("volume") or "").strip().lstrip("0"); pg = str(r.get("page") or "").strip()
-        pg = re.match(r"\d+", pg).group(0) if re.match(r"\d+", pg) else ""
-        entry = {"index_id": key, "book": r.get("book"), "volume": vol, "page": pg, "type": r.get("type_code"), "filed": r.get("file_date_raw")}
+                        for iid in d.get("index_ids") or []:
+                            doc_of[iid] = d["doc_id"]
+                        if d.get("kind") == "instrument" and not d.get("index_ids"):
+                            unindexed.append({"doc_id": d["doc_id"], "title": d.get("title"), "pages": (d.get("pages") or [])[:3],
+                                              "kind": "instrument divided by its text, no index entry located for it"})
+                        for x in d.get("possible_unindexed_starts") or []:
+                            unindexed.append({"doc_id": d["doc_id"], "title": x["text"], "pages": [x["page_id"]], "line": x["line"],
+                                              "kind": "possible instrument start inside the range of an indexed one (a title after a filing stamp): to review"})
+    st = collections.Counter(); links = []
+    for k, r in rows.items():
+        vol, pg = _ref(r)
+        e = {"index_id": k, "book": r.get("book"), "volume": vol, "page": pg, "type": r.get("type_code"), "filed": r.get("file_date_raw")}
         if not vol or not pg:
-            entry["status"] = "no volume or page in the index entry"; st[entry["status"]] += 1; links.append(entry); continue
-        names = surnames((r.get("_grantors") or []) + (r.get("_grantees") or []))
-        found = None; pending = []; any_delivered = False; read_not_found = []
-        for code in candidates(r):
-            k = (code, vol)
-            if k not in delivered:
-                continue
-            any_delivered = True
-            if k not in vols:
-                pending.append(code); continue
-            hits = maps[k].get(int(pg), [])
-            if not hits:
-                read_not_found.append(code); continue
-            for pos, how in hits:
-                p = vols[k][pos]; nxt = vols[k].get(pos + 1, {})
-                txt = p["text"] + " " + nxt.get("text", "")
-                named = sorted(n for n in names if n in txt)
-                cand = {"series": code, "page_id": p["page_id"], "pos": pos, "how": how, "page_status": p["status"], "names_on_page": named}
-                if named:
-                    found = {**cand, "status": "confirmed"}; break
-                found = found or {**cand, "status": "page_located"}
-            if found and found["status"] == "confirmed":
-                break
-        if found:
-            entry.update(found)
-            entry["docs"] = docs_by_page.get(found["page_id"], [])
-            hit_docs.update(entry["docs"])
-        elif pending:
-            entry.update({"status": "pending", "candidates_unread": pending})
-        elif read_not_found:
-            entry.update({"status": "page_not_found", "volumes_read": read_not_found})
+            e["status"] = "no_reference"
+        elif k in located:
+            a = located[k]
+            e.update({"status": a["status"], "series": a["series"], "page_id": a["page_id"], "pos": a["pos"], "how": a["how"],
+                      "names_on_page": a["names_on_page"], "doc_id": doc_of.get(k)})
         else:
-            entry["status"] = "not_delivered" if not any_delivered else "pending"
-        st[entry["status"]] += 1; links.append(entry)
-    with gzip.open(os.path.join(out_dir, "index_links.jsonl.gz"), "wt") as fh:
+            cands = [c for c in candidates(r) if (c, vol) in delivered]
+            unread = [c for c in cands if (c, vol) not in read_vols]
+            e["status"] = "not_delivered" if not cands else "pending" if unread else "page_not_found"
+            if unread: e["candidates_unread"] = unread
+        st[e["status"]] += 1; links.append(e)
+    out = os.path.join(base_dir(county), "reconcile"); os.makedirs(out, exist_ok=True)
+    # in the repository: the entries located in a volume or looked for and not found; the full list (pending ones too,
+    # which only restate the index) goes to the regenerable cache, so a cycle does not commit the whole index again
+    with gzip.open(os.path.join(out, "index_links.jsonl.gz"), "wt") as fh:
+        for e in links:
+            if e["status"] in ("confirmed", "page_located", "page_not_found"):
+                fh.write(json.dumps(e, separators=(",", ":")) + "\n")
+    cache = os.path.join(ROOT, "cad_local", "reconcile"); os.makedirs(cache, exist_ok=True)
+    with gzip.open(os.path.join(cache, f"{county}.index_links_all.jsonl.gz"), "wt") as fh:
         for e in links:
             fh.write(json.dumps(e, separators=(",", ":")) + "\n")
-    unindexed = [d for d in all_docs if d["kind"] == "instrument" and d["doc_id"] not in hit_docs]
-    with gzip.open(os.path.join(out_dir, "unindexed.jsonl.gz"), "wt") as fh:
+    with gzip.open(os.path.join(out, "unindexed.jsonl.gz"), "wt") as fh:
         for d in unindexed:
             fh.write(json.dumps(d, separators=(",", ":")) + "\n")
-    summary = {"built": time.strftime("%Y-%m-%d %H:%M"), "index_entries": len(links), "by_status": dict(st),
-               "volumes_read": len(vols), "volumes_delivered": len(delivered),
-               "instruments_assembled": sum(1 for d in all_docs if d["kind"] == "instrument"), "instruments_without_index_entry": len(unindexed),
-               "note": "an instrument without an index entry is counted only among volumes read; most index entries stay pending until their volumes are read"}
-    json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w"), indent=1)
-    return summary
+    s = {"built": time.strftime("%Y-%m-%d %H:%M"), "index_entries": len(links), "by_status": dict(st), "volumes_read": len(read_vols),
+         "volumes_delivered": len(delivered),
+         "scanned_without_index_entry": dict(collections.Counter(u["kind"].split(" (")[0].split(",")[0] for u in unindexed)),
+         "note": "entries stay pending until a candidate volume is read; an instrument without an index entry is counted among volumes read only"}
+    json.dump(s, open(os.path.join(out, "summary.json"), "w"), indent=1)
+    return s
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--county", required=True)
-    print(json.dumps(run(ap.parse_args().county), indent=1))
+    ap.add_argument("--summary", action="store_true"); ap.add_argument("--force", action="store_true")
+    a = ap.parse_args()
+    if not a.summary:
+        print(f"{anchors(a.county, a.force)} volume anchor files written", flush=True)
+    print(json.dumps(summary(a.county), indent=1))
 
 
 if __name__ == "__main__":

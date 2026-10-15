@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 168,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mrs. Evelyn Woodard et al",
+   "grantor": "Kyle, Raymond",
+   "kind": "2.C.D.",
+   "inst_date": "3 29 48",
+   "file_date": "4 1 48",
+   "file_time": "",
+   "book": "54",
+   "page": "419",
+   "remarks": "Lots 1, 2, + 3, Blk 84"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Kydd, et ux, George",
+   "kind": "R/W D.",
+   "inst_date": "9 24 49",
+   "file_date": "9 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "532",
+   "remarks": "out of N/2 Sec 13, Blk 35, T1N."
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Kydd, et ux, George",
+   "kind": "D Admn",
+   "inst_date": "8 14 50",
+   "file_date": "9 11 50",
+   "file_time": "",
+   "book": "19",
+   "page": "229",
+   "remarks": "N/2, Sec 13, B-35, T-1N"
+  }
+ ],
+ "notes": "Page number 97. Heading: Direct General Index to Deeds, Martin County, Texas. The page has no hour/minute filing columns. The No. of Acres or Lot or Bl'k column is blank. The remainder of the page is empty. The description of land is placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 433,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

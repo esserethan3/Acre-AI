@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 167,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gary B. Laughlin",
+   "grantor": "Kramer, M. C.",
+   "kind": "Min D.",
+   "inst_date": "9 17 50",
+   "file_date": "5 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "616",
+   "remarks": "SW/4, Sec. 40, B-37, T-1N"
+  }
+ ],
+ "notes": "Page 95 of the Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only the first ruled line has an entry; all other lines are blank. The No. of Acres or Lot or Blk column is blank on the entry. The Date of Filing columns have no hour or minute, so file_time is blank. The grantee, the land description and the kind of instrument are read from faint handwriting and are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 269,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

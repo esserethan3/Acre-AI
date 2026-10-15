@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 18,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Bennett, Susan",
+   "kind": "Affid",
+   "inst_date": "11 17 45",
+   "file_date": "2 5 46",
+   "file_time": "",
+   "book": "50",
+   "page": "586-87",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. J. Cook",
+   "grantor": "Beckman, Paul",
+   "kind": "W.D.",
+   "inst_date": "7 27 43",
+   "file_date": "2 16 46",
+   "file_time": "",
+   "book": "50",
+   "page": "625-26",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Connecticut Mutual Life Ins. Co.",
+   "grantor": "Bedwell, R.T.",
+   "kind": "Tr. of Ins.",
+   "inst_date": "11 21 45",
+   "file_date": "12 22 45",
+   "file_time": "",
+   "book": "51",
+   "page": "444-45",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Edmond Bond, et al",
+   "grantor": "Berry, Hattie M.",
+   "kind": "Partition M.D.",
+   "inst_date": "5 10 46",
+   "file_date": "5 16 46",
+   "file_time": "",
+   "book": "51",
+   "page": "557-559",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W. S. Bell",
+   "grantor": "Bell, Mary E.",
+   "kind": "W.D.",
+   "inst_date": "5 8 46",
+   "file_date": "5 27 46",
+   "file_time": "",
+   "book": "51",
+   "page": "575-576",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Bennett, Lee et ux",
+   "kind": "Homestead Designation",
+   "inst_date": "9 1 46",
+   "file_date": "9 18 46",
+   "file_time": "",
+   "book": "52",
+   "page": "319-320",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Jim Tom et al",
+   "grantor": "Beckman, Dr. P.",
+   "kind": "W.D.",
+   "inst_date": "5 16 47",
+   "file_date": "5 24 47",
+   "file_time": "",
+   "book": "52",
+   "page": "623-4",
+   "remarks": "Lot 6, Blk 26, Stanton"
+  },
+  {
+   "grantee": "W. A. Kaderli",
+   "grantor": "Beckman, Dr. P.",
+   "kind": "W.D.",
+   "inst_date": "5 24 47",
+   "file_date": "5 - 47",
+   "file_time": "",
+   "book": "53",
+   "page": "165",
+   "remarks": "Lot 10 + 14, Blk 19 Stanton"
+  },
+  {
+   "grantee": "Jim Tom",
+   "grantor": "Beckman, Dr. P.",
+   "kind": "W.D.",
+   "inst_date": "6 6 47",
+   "file_date": "8 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "281",
+   "remarks": "Lots 7+8, Blk 28 in Stanton"
+  },
+  {
+   "grantee": "S. M. Wilkinson",
+   "grantor": "Beckman, Dr. P.",
+   "kind": "W.D.",
+   "inst_date": "6 2 47",
+   "file_date": "8 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "109",
+   "remarks": "Lots 10+11, Blk 16, Stanton"
+  },
+  {
+   "grantee": "John H. Brunner",
+   "grantor": "Beasley, Homer",
+   "kind": "M.D.",
+   "inst_date": "1 10 41",
+   "file_date": "10 9 47",
+   "file_time": "",
+   "book": "53",
+   "page": "380",
+   "remarks": "Sec 47 Blk 36"
+  },
+  {
+   "grantee": "J. H. Hall et al Trustees Missionary Baptist Church of Stanton",
+   "grantor": "Beckman, Dr. Paul",
+   "kind": "W.D.",
+   "inst_date": "10 21 47",
+   "file_date": "11 4 47",
+   "file_time": "",
+   "book": "53",
+   "page": "418",
+   "remarks": "Lots 1+2 Blk 17 Stanton"
+  },
+  {
+   "grantee": "Adolpho Rajas",
+   "grantor": "Belarde, Lux. Eleutero",
+   "kind": "M.D.",
+   "inst_date": "11 15 47",
+   "file_date": "11 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "163",
+   "remarks": "Lots 4,5+6 Blk 14 - Arbuly"
+  },
+  {
+   "grantee": "W. A. Kaderli",
+   "grantor": "Beckmann, Dr. Paul",
+   "kind": "W.D.",
+   "inst_date": "11 17 47",
+   "file_date": "11 22 47",
+   "file_time": "",
+   "book": "54",
+   "page": "176",
+   "remarks": "Lots 10+14 Blk 19 Stanton"
+  },
+  {
+   "grantee": "J. S. Lamar",
+   "grantor": "Beckman, Paul",
+   "kind": "W.D.",
+   "inst_date": "11 28 47",
+   "file_date": "12 1 47",
+   "file_time": "",
+   "book": "54",
+   "page": "200",
+   "remarks": "Lots 7+8 Blk 29 in original town of Stanton"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas (The Dorsey Co., Dallas). Page has separate given-name columns. Rest of page blank. Some readings uncertain (e.g., Belarde entry).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1652,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

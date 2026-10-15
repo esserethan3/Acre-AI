@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 151,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Jester, Lillian Morgan",
+   "kind": "Affid",
+   "inst_date": "3 1 48",
+   "file_date": "3 15 48",
+   "file_time": "",
+   "book": "54",
+   "page": "360",
+   "remarks": "NW/4 of the N/2 of the"
+  },
+  {
+   "grantee": "Dale Kelly",
+   "grantor": "Jester, Exec, Lillian M.",
+   "kind": "W. D.",
+   "inst_date": "3 9 48",
+   "file_date": "3 15 48",
+   "file_time": "",
+   "book": "55",
+   "page": "50",
+   "remarks": "SW/4 Sec 35, Blk 36, T-1S; 150 acres"
+  },
+  {
+   "grantee": "T. J. Holloway",
+   "grantor": "Jeffcoat, et ux, Herman",
+   "kind": "ICD",
+   "inst_date": "6 17 48",
+   "file_date": "7 23 48",
+   "file_time": "",
+   "book": "54",
+   "page": "622",
+   "remarks": "S/150 ac of SW/4 Sec 7, Blk 36, T-1S"
+  },
+  {
+   "grantee": "J. D. Dyer",
+   "grantor": "Jennings, et vir, Mattie",
+   "kind": "2CD",
+   "inst_date": "1 19 49",
+   "file_date": "2 16 49",
+   "file_time": "",
+   "book": "56",
+   "page": "67",
+   "remarks": "N/2 Sec 33, Blk 35, T2N"
+  },
+  {
+   "grantee": "H. E. Guried",
+   "grantor": "Jeffcoat, et ux, Herman",
+   "kind": "ICD",
+   "inst_date": "2 3 49",
+   "file_date": "3 2 49",
+   "file_time": "",
+   "book": "56",
+   "page": "100",
+   "remarks": "N/10 ac of SW/4 Sec 7, B-36, T-1S; 10"
+  },
+  {
+   "grantee": "American Trading + Prod. Corp.",
+   "grantor": "Jester, et vir, Mrs. Lillian M.",
+   "kind": "O,G+M L",
+   "inst_date": "8 12 49",
+   "file_date": "9 23 49",
+   "file_time": "",
+   "book": "16",
+   "page": "595",
+   "remarks": "N. 3/4 of W/2 Sec 35, Blk 36, T1S; 230"
+  },
+  {
+   "grantee": "R. L. Cook",
+   "grantor": "Jeffcoat, et al, Cleo",
+   "kind": "OG+ML",
+   "inst_date": "2 8 50",
+   "file_date": "3 15 50",
+   "file_time": "",
+   "book": "17",
+   "page": "561",
+   "remarks": "SW/4 Sec 26, B-35, T-2N; 162.3"
+  },
+  {
+   "grantee": "James C. Jenkins, et al",
+   "grantor": "Jenkins, Pearl C.",
+   "kind": "W. D.",
+   "inst_date": "5 18 50",
+   "file_date": "5 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "222",
+   "remarks": "Several tracts See Record"
+  },
+  {
+   "grantee": "James C. Jenkins, et al",
+   "grantor": "Jenkins, Pearl C",
+   "kind": "W. D.",
+   "inst_date": "5 18 50",
+   "file_date": "5 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "222",
+   "remarks": ""
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Jenkins, et al, James C.",
+   "kind": "R/W D.",
+   "inst_date": "9 18 50",
+   "file_date": "10 14 50",
+   "file_time": "",
+   "book": "59",
+   "page": "374",
+   "remarks": "Pt of league 85, Waco C. Sch H, N/2"
+  },
+  {
+   "grantee": "Glen D. Peeler",
+   "grantor": "Jennings, et al, J. C.",
+   "kind": "Assign",
+   "inst_date": "10 11 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "15",
+   "remarks": "N/2 Sec 9, B-35, T-1N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Jenkins, et al, Annie Lait",
+   "kind": "QWE",
+   "inst_date": "2 8 51",
+   "file_date": "2 12 51",
+   "file_time": "",
+   "book": "60",
+   "page": "502",
+   "remarks": "NE/4 Survey 245, Dickens Co. School Land"
+  },
+  {
+   "grantee": "Jess Bohon",
+   "grantor": "Jennings, et al, J. C.",
+   "kind": "Assign",
+   "inst_date": "5 4 51",
+   "file_date": "6 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "372",
+   "remarks": "N/3 Sec 9, B-35, T-1N"
+  },
+  {
+   "grantee": "Mildred Jeter English, et al",
+   "grantor": "Jeter, Sarah B.",
+   "kind": "Min D.",
+   "inst_date": "7 30 51",
+   "file_date": "8 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "334",
+   "remarks": "See Record; 2255.5"
+  }
+ ],
+ "notes": "Page number 79. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten; no filing time column. Several readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1596,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

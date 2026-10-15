@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 256,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in deed index. It is a printed Cottco Universal Index subindex sheet titled 'Frequently Occurring Corporations, Firms, Etc.', with no grantor/grantee/instrument/date/book entries. The handwriting is a list of company names with page references in two columns: Column 2 has 'Sweetwater Cotton Oil Co.' (page 79). Column 1 has Shell Oil Corp'n 80; State of Texas 95; State Natl Bank, Big Spring 89; Sun Oil Company 91; Superior Oil Company 93; Standard Oil Co. 97; Texas Co., The 82; Texas, State of 95; Tide Water Associated Oil Co. 84; Seaboard Oil Co. 80-A; Standard Oil & Gas Co 97; United States of America 83; Woodley Petroleum Co. 85. The right-hand key table lists S (page 79), T (page 81), U V (page 83), W (page 85), and X Y Z (page 87). The page ends with printed instructions and the Geo. D. Barnhart Stationery Co., Dallas, Texas imprint. The scan is noisy and has punch holes.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 411,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 224,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jimmie Standefer, et al",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Partial Rel of O&G",
+   "inst_date": "8 25 48",
+   "file_date": "9 3 48",
+   "file_time": "",
+   "book": "14",
+   "page": "597",
+   "remarks": "SW/4 Sec. 5, Blk 38, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Mrs. B.F. Walker McCullough",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "",
+   "inst_date": "9 24 48",
+   "file_date": "10 4 48",
+   "file_time": "",
+   "book": "15",
+   "page": "108",
+   "remarks": "NE/4 Sec. 34, Blk 37, T-1N"
+  },
+  {
+   "grantee": "C. J. Sears, et ux",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Release",
+   "inst_date": "11 24 48",
+   "file_date": "12 1 48",
+   "file_time": "",
+   "book": "15",
+   "page": "299",
+   "remarks": "SW/4 Sec 12, Blk 36, T-2N; 160 acres"
+  },
+  {
+   "grantee": "A. C. Woodward, et ux",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Release O&G",
+   "inst_date": "12 22 49",
+   "file_date": "1 13 50",
+   "file_time": "",
+   "book": "17",
+   "page": "261",
+   "remarks": "W/2 Sec. 5, Blk. 36, T-2N"
+  },
+  {
+   "grantee": "Foy Webb, et al",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Rel O&G L",
+   "inst_date": "1 29 51",
+   "file_date": "2 1 51",
+   "file_time": "",
+   "book": "20",
+   "page": "456",
+   "remarks": "W/2, Sec 5, B-36, T-2N; 1/6 int"
+  },
+  {
+   "grantee": "C. B. Webb, et al",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Rel O&G L",
+   "inst_date": "1 29 51",
+   "file_date": "2 1 51",
+   "file_time": "",
+   "book": "20",
+   "page": "457",
+   "remarks": "W/2, Sec 5, B-36, T-2N"
+  },
+  {
+   "grantee": "B. P. Nead",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Rel O&G L",
+   "inst_date": "5 21 51",
+   "file_date": "6 21 51",
+   "file_time": "",
+   "book": "22",
+   "page": "352",
+   "remarks": "S/2, Sec 46, B-35, T-1N"
+  },
+  {
+   "grantee": "M. H. Hulsey, et ux",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Release",
+   "inst_date": "10 17 51",
+   "file_date": "10 22 51",
+   "file_time": "",
+   "book": "23",
+   "page": "295",
+   "remarks": "SE/4, Sec 24, B-36, T-3N; 160 acres"
+  },
+  {
+   "grantee": "A. C. Woodard, et ux",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Partial Rel",
+   "inst_date": "10 17 51",
+   "file_date": "10 22 51",
+   "file_time": "",
+   "book": "23",
+   "page": "296",
+   "remarks": "SE/4, SE/4 League 245; 279.10 acres"
+  },
+  {
+   "grantee": "A. C. Woodard, et ux",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Release",
+   "inst_date": "10 17 51",
+   "file_date": "10 22 51",
+   "file_time": "",
+   "book": "23",
+   "page": "297",
+   "remarks": "SW/4, Sec. 24, B-36, T-3N; 161.25 acres; S/126.55 acq"
+  },
+  {
+   "grantee": "E. E. Hatchett, et ux",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Par Rel",
+   "inst_date": "10 25 51",
+   "file_date": "11 10 51",
+   "file_time": "",
+   "book": "23",
+   "page": "313",
+   "remarks": "E/2, Sec 23 & pt Sec 23, B-36, T-3N"
+  },
+  {
+   "grantee": "Otto Bearden, et ux",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Release",
+   "inst_date": "10 25 51",
+   "file_date": "11 10 51",
+   "file_time": "",
+   "book": "23",
+   "page": "314",
+   "remarks": "SW/4, Sec 23, B-36, T-3N; several tracts"
+  },
+  {
+   "grantee": "Deep Rock Oil Corp",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Par Assign",
+   "inst_date": "10 10 51",
+   "file_date": "11 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "322",
+   "remarks": "See Record; min rts"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Waiver",
+   "inst_date": "12 10 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "350",
+   "remarks": "NW/4, Sec 6, B-36, T-2N; min rts"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Waiver",
+   "inst_date": "12 10 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "352",
+   "remarks": "NE/4, Sec 1, B-37, T-2N; min rts"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Waiver",
+   "inst_date": "12 10 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "353",
+   "remarks": "NW/4, Sec 15, B-36, T-3N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Waiver",
+   "inst_date": "12 10 51",
+   "file_date": "12 12 51",
+   "file_time": "",
+   "book": "64",
+   "page": "355",
+   "remarks": "SW/4, Sec 19, B-36, T-2N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Waiver",
+   "inst_date": "12 10 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "356",
+   "remarks": "NW/4, Sec 7, B-36, T-2N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Waiver",
+   "inst_date": "12 10 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "358",
+   "remarks": "SE/4, Sec 1, B-37, T-2N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Waiver",
+   "inst_date": "12 10 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "359",
+   "remarks": "NE/4, League 245, Dickens Co Sch Ld"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Waiver",
+   "inst_date": "12 10 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "261",
+   "remarks": "E/2, League 252, Wardco Sch Ld"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Ohio Oil Company, The",
+   "kind": "Waiver",
+   "inst_date": "12 10 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "364",
+   "remarks": "NW/4, Sec 19, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 105, Direct General Index to Deeds, Martin County, Texas. Grantor column filled by ditto marks after first two lines (Ohio Oil Company, The). Rest of page blank. Handwriting partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2568,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

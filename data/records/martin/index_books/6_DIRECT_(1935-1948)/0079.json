@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 79,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Du Bose, P. W.",
+   "kind": "Assn",
+   "inst_date": "7 13 45",
+   "file_date": "8 10 45",
+   "file_time": "",
+   "book": "12",
+   "page": "273-76",
+   "remarks": "NE/4 \u00a7 38 - Blk A See Rec"
+  },
+  {
+   "grantee": "J. D. Peacock",
+   "grantor": "Dunagan, W. L. et ux",
+   "kind": "W.D.",
+   "inst_date": "10 4 45",
+   "file_date": "10 5 45",
+   "file_time": "",
+   "book": "52",
+   "page": "177-178",
+   "remarks": "S/2 of NW/4 Sec 57 Blk See Record"
+  },
+  {
+   "grantee": "South Main St. Bk. Houston",
+   "grantor": "Dyer, Bonnie Eugenia et vir",
+   "kind": "Chg. Dep.",
+   "inst_date": "10 10 45",
+   "file_date": "10 20 45",
+   "file_time": "",
+   "book": "11",
+   "page": "388-389",
+   "remarks": ""
+  },
+  {
+   "grantee": "South Main St. Bk. Houston",
+   "grantor": "Dyer, Bonnie Eugenia et vir",
+   "kind": "Chg. Dep.",
+   "inst_date": "10 10 45",
+   "file_date": "10 20 45",
+   "file_time": "",
+   "book": "11",
+   "page": "390-391",
+   "remarks": "E 1/2 Sec. 42 - Blk 35 Dep. 3-n. See Rec"
+  },
+  {
+   "grantee": "Jim Tom",
+   "grantor": "Dyer, Eugenia et vir",
+   "kind": "W.D.",
+   "inst_date": "12 19 45",
+   "file_date": "1 23 46",
+   "file_time": "",
+   "book": "50",
+   "page": "542-44",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "James Woodward Campbell",
+   "grantor": "Dunagan, Ona Vesta et vir",
+   "kind": "W.D.",
+   "inst_date": "2 20 46",
+   "file_date": "2 23 46",
+   "file_time": "",
+   "book": "50",
+   "page": "638-39",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Castlebessy Campbell",
+   "grantor": "Dunagan, Ona Vesta",
+   "kind": "W.D.",
+   "inst_date": "2 20 46",
+   "file_date": "2 23 46",
+   "file_time": "",
+   "book": "51",
+   "page": "457-458",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Stanolind Oil Co",
+   "grantor": "Durham, Lynn D.",
+   "kind": "Assn.",
+   "inst_date": "2 25 46",
+   "file_date": "5 1 46",
+   "file_time": "",
+   "book": "13",
+   "page": "6-7",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Stanolind Oil Co.",
+   "grantor": "Durham, Lynn D.",
+   "kind": "Assn.",
+   "inst_date": "2 25 46",
+   "file_date": "5 1 46",
+   "file_time": "",
+   "book": "13",
+   "page": "7-8",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Stanolind Oil Co.",
+   "grantor": "Durham, Lynn D.",
+   "kind": "Assn.",
+   "inst_date": "2 25 46",
+   "file_date": "5 1 46",
+   "file_time": "",
+   "book": "13",
+   "page": "8-9",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "City Service Oil Co.",
+   "grantor": "Du Bose, P. W.",
+   "kind": "Assn.",
+   "inst_date": "5 20 46",
+   "file_date": "6 22 46",
+   "file_time": "",
+   "book": "12",
+   "page": "404-405",
+   "remarks": "See Rec. E-35 T-2-N"
+  },
+  {
+   "grantee": "City Service Oil Co.",
+   "grantor": "Du Bose, P. W.",
+   "kind": "Assn.",
+   "inst_date": "5 20 46",
+   "file_date": "6 22 46",
+   "file_time": "",
+   "book": "12",
+   "page": "405-406",
+   "remarks": "E/2 See Rec. E-35 T-2-N"
+  },
+  {
+   "grantee": "City Service Oil Co.",
+   "grantor": "Du Bose, P. W.",
+   "kind": "Assn.",
+   "inst_date": "5 23 46",
+   "file_date": "8 21 46",
+   "file_time": "",
+   "book": "12",
+   "page": "430-431",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Barnsdall Oil Co.",
+   "grantor": "Dyer, Bonnie Eugenia + husband",
+   "kind": "Assignment of Oil + Gas Lease",
+   "inst_date": "7 1 46",
+   "file_date": "2 10 47",
+   "file_time": "",
+   "book": "12",
+   "page": "48",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Cities Service Oil Co.",
+   "grantor": "Du Bose, P. W.",
+   "kind": "Oil G. Lease",
+   "inst_date": "2 19 47",
+   "file_date": "4 19 47",
+   "file_time": "",
+   "book": "12",
+   "page": "562",
+   "remarks": "N/2 & SE/4 & E/8 & SW/4, SE/4 NW/4 of Sec 10, Blk 34, T-3-N, T+P Ry Co. Surv"
+  },
+  {
+   "grantee": "Jim Tom",
+   "grantor": "Dyer, Eugenia et vir",
+   "kind": "Correction W.D.",
+   "inst_date": "5 12 47",
+   "file_date": "5 26 47",
+   "file_time": "",
+   "book": "52",
+   "page": "629-30",
+   "remarks": "Lot 16, Blk. 27 Stanton"
+  },
+  {
+   "grantee": "J. P. Pringle",
+   "grantor": "Du Bose, P. W.",
+   "kind": "Assign Dr. Lse",
+   "inst_date": "5 27 47",
+   "file_date": "6 23 47",
+   "file_time": "",
+   "book": "12",
+   "page": "601-2",
+   "remarks": "N/2 of NE/4 Sec. 5, Blk. 38 T-1-N T&P"
+  },
+  {
+   "grantee": "Cities Service Oil Co.",
+   "grantor": "Du Bose, P. W.",
+   "kind": "Assign Dr. Lse",
+   "inst_date": "7 9 47",
+   "file_date": "8 7 47",
+   "file_time": "",
+   "book": "13",
+   "page": "36-7",
+   "remarks": "NW/4 Sec 2, Blk 38, T-1-N"
+  },
+  {
+   "grantee": "Cities Service Oil Co.",
+   "grantor": "Du Bose, P. W.",
+   "kind": "Assign Dr. Lse",
+   "inst_date": "6 2 47",
+   "file_date": "11 22 47",
+   "file_time": "",
+   "book": "13",
+   "page": "253",
+   "remarks": "N/4 Sec 7 Blk 34 T-3-N"
+  },
+  {
+   "grantee": "R. R. Rhodes",
+   "grantor": "Dyer, et vir, Eugenia",
+   "kind": "D.D.",
+   "inst_date": "11 29 47",
+   "file_date": "12 8 47",
+   "file_time": "",
+   "book": "53",
+   "page": "460-1",
+   "remarks": "Sec 34, Blk 35 T-3-N"
+  }
+ ],
+ "notes": "Page 8 of General Index to Deeds - Grantors, Martin County, Texas. Handwritten; many readings uncertain. Inst_date/file_date assignment follows the two-line date cells (upper = instrument, lower = filing). Book/page upper numbers are start pages.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2332,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

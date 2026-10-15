@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 11,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Billy Ray Avery et ux",
+   "grantor": "Utchison, John et ux",
+   "kind": "W.D.",
+   "inst_date": "9 15 47",
+   "file_date": "9 22 47",
+   "file_time": "",
+   "book": "53",
+   "page": "374",
+   "remarks": "Lots 10, 11 + 12 Blk A-23, Stanton East Add."
+  },
+  {
+   "grantee": "C. D. Parker",
+   "grantor": "Autry, et ux L. L.",
+   "kind": "Rdwl.",
+   "inst_date": "10 28 47",
+   "file_date": "10 30 47",
+   "file_time": "",
+   "book": "53",
+   "page": "4078",
+   "remarks": "W/2 of NE/4 Sec 16 Blk 37 Twp 1-S0"
+  },
+  {
+   "grantee": "R. M. Inglehart",
+   "grantor": "Ashby, et vir Annie B.",
+   "kind": "mineral Deed",
+   "inst_date": "12 10 47",
+   "file_date": "12 13 47",
+   "file_time": "",
+   "book": "54",
+   "page": "2156",
+   "remarks": "1/2 Sec 65 SW/4 Blk 4 Bauer + Cockrell"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas (The Dorsey Co., Dallas). Only three entries; rest of page blank. Handwritten text is hard to read, so several readings are uncertain (the kind on line 2 and the descriptions on lines 2 and 3). Given names appear in the given-name columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 492,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

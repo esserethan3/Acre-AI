@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 44,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Charlie Carwile",
+   "grantor": "Carwile, Dessie",
+   "kind": "Will",
+   "inst_date": "6 27 31",
+   "file_date": "7 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "241",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dessie Carwile",
+   "grantor": "Carwile, Charlie",
+   "kind": "Will",
+   "inst_date": "6 31 47",
+   "file_date": "7 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "240-1",
+   "remarks": ""
+  },
+  {
+   "grantee": "Bart Davis",
+   "grantor": "Campbell, R. L. et ux",
+   "kind": "W.D.",
+   "inst_date": "4 16 47",
+   "file_date": "7 9 47",
+   "file_time": "",
+   "book": "53",
+   "page": "247-8",
+   "remarks": "SE/4 Sec 36, Blk 37, T-1-N"
+  },
+  {
+   "grantee": "Phillips Pet. Co.",
+   "grantor": "Campbell, K. F. et ux",
+   "kind": "Change of Depository",
+   "inst_date": "7 11 47",
+   "file_date": "8 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "31",
+   "remarks": "Sur. 3, League 321"
+  },
+  {
+   "grantee": "J. D. Cave",
+   "grantor": "Cave, E. M. et ux",
+   "kind": "W.D.",
+   "inst_date": "11 3 43",
+   "file_date": "8 11 47",
+   "file_time": "",
+   "book": "53",
+   "page": "288",
+   "remarks": "NW/4 Sec 7, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "E. M. Cave",
+   "grantor": "Cave, F. D. et ux",
+   "kind": "W.D.",
+   "inst_date": "11 3 47",
+   "file_date": "8 11 47",
+   "file_time": "",
+   "book": "53",
+   "page": "286",
+   "remarks": "NE/4 Sec 7, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "Fidelity Oil + Royalty Co.",
+   "grantor": "Carmichael, Darris",
+   "kind": "Change of Depository",
+   "inst_date": "8 13 47",
+   "file_date": "8 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "108",
+   "remarks": "161.75 a. of Sec 18, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "P. W. DuBose",
+   "grantor": "Cave, Fred D. et al",
+   "kind": "O.G.+M.L.",
+   "inst_date": "5 20 47",
+   "file_date": "9 4 47",
+   "file_time": "",
+   "book": "13",
+   "page": "95",
+   "remarks": "NW/4 Sec 7, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "Joe Cade",
+   "grantor": "Cade, C. H. et ux",
+   "kind": "W.D.",
+   "inst_date": "2 4 47",
+   "file_date": "9 16 47",
+   "file_time": "",
+   "book": "53",
+   "page": "368",
+   "remarks": "Labor 20, League 264; 177.12a."
+  },
+  {
+   "grantee": "Joe Cade",
+   "grantor": "Cargile, Lee et ux",
+   "kind": "W.D.",
+   "inst_date": "12 31 45",
+   "file_date": "9 16 47",
+   "file_time": "",
+   "book": "53",
+   "page": "369",
+   "remarks": "Labor 19, League 264, 177.12.a."
+  },
+  {
+   "grantee": "Amon G. Carter Foundation",
+   "grantor": "Carter, A. G. + Nenetta Burton Carter",
+   "kind": "Con. + Agre. Assignment",
+   "inst_date": "5 1 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "55",
+   "page": "1-49",
+   "remarks": ""
+  },
+  {
+   "grantee": "Midland Natl Bk. Midland",
+   "grantor": "Campbell, K. F. et ux",
+   "kind": "Change of Depository",
+   "inst_date": "7 11 47",
+   "file_date": "10 8 47",
+   "file_time": "",
+   "book": "13",
+   "page": "166-7",
+   "remarks": "Survey No. 3 League No. 321 Field Notes"
+  },
+  {
+   "grantee": "S. F. Mathis",
+   "grantor": "Castleberry, C. G.",
+   "kind": "Oil Lse.",
+   "inst_date": "11 17 47",
+   "file_date": "11 18 47",
+   "file_time": "",
+   "book": "54",
+   "page": "1723",
+   "remarks": "SW corner of Sec 35, Blk 36, T2N"
+  },
+  {
+   "grantee": "C. D. Wiley",
+   "grantor": "Castle, N. S. + Mary Mae",
+   "kind": "Min. Deed",
+   "inst_date": "12 11 47",
+   "file_date": "12 26 47",
+   "file_time": "",
+   "book": "53",
+   "page": "479-80",
+   "remarks": "NW/4 Sec 64, Carswell & Sauer"
+  },
+  {
+   "grantee": "Annie Myrtle Carroll, Est.",
+   "grantor": "Carroll, Emanuel, Deceased",
+   "kind": "Probate Pro.",
+   "inst_date": "12 12 47",
+   "file_date": "12 29 47",
+   "file_time": "",
+   "book": "53",
+   "page": "483-9",
+   "remarks": "E. 120 Ac. Sec 44, Blk 4, T-3-N"
+  },
+  {
+   "grantee": "G. L. Ikel",
+   "grantor": "Castle, N. S. et ux",
+   "kind": "Mineral Deed",
+   "inst_date": "12 11 47",
+   "file_date": "12 30 47",
+   "file_time": "",
+   "book": "53",
+   "page": "490-1",
+   "remarks": "NW/4 Sec 64, Blk A, Carswell & Sauer"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Columns include Lot/Block/Survey description. Handwriting in lower rows is hard to read, so some values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1827,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

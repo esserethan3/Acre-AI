@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 155,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Essie Martin",
+   "grantor": "Jones, J D",
+   "kind": "Deed",
+   "inst_date": "6 12 51",
+   "file_date": "7 17 51",
+   "file_time": "",
+   "book": "62",
+   "page": "536",
+   "remarks": "Sec 13, B-38, T-1S"
+  },
+  {
+   "grantee": "Yetta Louise Buttle",
+   "grantor": "Jones, J D",
+   "kind": "Deed",
+   "inst_date": "6 12 51",
+   "file_date": "7 17 51",
+   "file_time": "",
+   "book": "62",
+   "page": "538",
+   "remarks": "Sec 13, B-38, T-1S"
+  },
+  {
+   "grantee": "Carrie Mae Judon",
+   "grantor": "Jones, et al, W O",
+   "kind": "Dee + agree",
+   "inst_date": "8 - 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "462",
+   "remarks": "Sec 38, B-36, T-2N"
+  },
+  {
+   "grantee": "Rhodes Welding Co",
+   "grantor": "Jones, et ux, C B",
+   "kind": "Roy D.",
+   "inst_date": "10 8 51",
+   "file_date": "10 10 51",
+   "file_time": "",
+   "book": "63",
+   "page": "497",
+   "remarks": "NW/4, Sec 39, B-36, T-2N"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "Jones, et ux, Paul K",
+   "kind": "RWE",
+   "inst_date": "10 19 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "291",
+   "remarks": "NW/4, Sec 13, B-36, T-1S Martin Co; Sec 39, B-36, T-2S Howard"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Jones, et ux, C B",
+   "kind": "RWE",
+   "inst_date": "12 10 51",
+   "file_date": "12 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "390",
+   "remarks": "SW/4, Sec 19, B-36, T-2N"
+  },
+  {
+   "grantee": "James Walton",
+   "grantor": "Jones, et al, J D",
+   "kind": "O G Lse",
+   "inst_date": "6 19 51",
+   "file_date": "12 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "359",
+   "remarks": "Sec 13, B-38, T-1S"
+  }
+ ],
+ "notes": "Page 83, Direct General Index to Deeds, Martin County, Texas. Cott index form. Only 7 entries; rest blank. Kind of instrument on last row is hard to read (possibly O G Lse).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 824,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

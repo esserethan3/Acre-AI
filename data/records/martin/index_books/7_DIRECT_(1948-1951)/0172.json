@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 172,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pacific Western Oil Corp.",
+   "grantor": "Lambert, R.B.",
+   "kind": "Assign O&L",
+   "inst_date": "10 11 48",
+   "file_date": "11 8 48",
+   "file_time": "",
+   "book": "15",
+   "page": "230",
+   "remarks": "SW/4 Sec 10, Blk B, B+C Sur."
+  },
+  {
+   "grantee": "Tide Water Associated Oil Co.",
+   "grantor": "Lambert, R.B.",
+   "kind": "Assign O&L",
+   "inst_date": "10 21 48",
+   "file_date": "11 26 48",
+   "file_time": "",
+   "book": "15",
+   "page": "280",
+   "remarks": "N/2 Sec 10, Blk B, B+C Sur."
+  },
+  {
+   "grantee": "Tide Water Associated Oil Co.",
+   "grantor": "Lambert, R.B.",
+   "kind": "Assign O&L",
+   "inst_date": "9 25 48",
+   "file_date": "11 26 48",
+   "file_time": "",
+   "book": "15",
+   "page": "285",
+   "remarks": "E/2 Sec 2, Blk 36, T3N."
+  },
+  {
+   "grantee": "Warren Oil Corp.",
+   "grantor": "Lambert, R.B.",
+   "kind": "Assign O&L",
+   "inst_date": "10 11 48",
+   "file_date": "12 6 48",
+   "file_time": "",
+   "book": "15",
+   "page": "307",
+   "remarks": "SW/4 Sec 5, B-36, T-1S (m.m. units)"
+  },
+  {
+   "grantee": "Millie B. Pollock",
+   "grantor": "Lamar, J.S.",
+   "kind": "W.D.",
+   "inst_date": "12 1 48",
+   "file_date": "12 8 48",
+   "file_time": "",
+   "book": "55",
+   "page": "403",
+   "remarks": "Lot 106, Blk 62"
+  },
+  {
+   "grantee": "E.E. Everts, et ux",
+   "grantor": "Lambert, R.B.",
+   "kind": "Stipulation",
+   "inst_date": "2 25 49",
+   "file_date": "3 19 49",
+   "file_time": "",
+   "book": "16",
+   "page": "25",
+   "remarks": "Sec 19 - W/2 Sec 20 - NW/4 Sec 27, Blk 36, T3N."
+  },
+  {
+   "grantee": "John Hamilton",
+   "grantor": "Lamar, et ux, J.S.",
+   "kind": "W.D.",
+   "inst_date": "10 27 47",
+   "file_date": "6 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "291",
+   "remarks": "Lot 4 & S/2 of 3, Blk 6, Stanton"
+  },
+  {
+   "grantee": "L.A. Wren",
+   "grantor": "Lamar, Guardian, Est. J.S.",
+   "kind": "Guardian's Deed",
+   "inst_date": "9 16 49",
+   "file_date": "11 14 49",
+   "file_time": "",
+   "book": "56",
+   "page": "615",
+   "remarks": "Lot 6, Blk 11"
+  },
+  {
+   "grantee": "John W. Glahn",
+   "grantor": "Lambert, R.B.",
+   "kind": "Min D.",
+   "inst_date": "11 22 48",
+   "file_date": "7 5 50",
+   "file_time": "",
+   "book": "58",
+   "page": "369",
+   "remarks": "W/2 Sec 20, B-36, T-3N"
+  },
+  {
+   "grantee": "Gertrude C. Rodricks, et vir",
+   "grantor": "Laird, et ux, W.V.",
+   "kind": "W.D.",
+   "inst_date": "6 14 50",
+   "file_date": "7 13 50",
+   "file_time": "",
+   "book": "58",
+   "page": "411",
+   "remarks": "Lots 11+12, Blk 36, E/Addn, Stanton"
+  },
+  {
+   "grantee": "Jim Lacey",
+   "grantor": "Lacy, et al, Arcebelle",
+   "kind": "W.D.",
+   "inst_date": "8 1 50",
+   "file_date": "8 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "610",
+   "remarks": "N/2 Sec 30, B-36, T-2-N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Lacy, Sid",
+   "kind": "R/W E.",
+   "inst_date": "1 29 51",
+   "file_date": "1 29 51",
+   "file_time": "",
+   "book": "60",
+   "page": "461",
+   "remarks": "Sec 30, B-36, T-2N"
+  },
+  {
+   "grantee": "Re: Estate of Landenor Ladd",
+   "grantor": "Ladd, Francenia Wilcox",
+   "kind": "c/o Probate Record",
+   "inst_date": "9 17 48",
+   "file_date": "9 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "125",
+   "remarks": ""
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Lacy, et ux, Sidney J.",
+   "kind": "R.W.E.",
+   "inst_date": "12 12 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "365",
+   "remarks": "Sec 30, B-36, T-2N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Lacy, et ux, Sidney J.",
+   "kind": "R.W.E.",
+   "inst_date": "12 12 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "367",
+   "remarks": "NW/4, Sec 30, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 1 of Direct General Index to Deeds, Martin County, Texas. Remaining lines blank. Handwriting is hard to read, so some spellings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1726,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

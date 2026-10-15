@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 133,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Harding, etux, F. W.",
+   "kind": "Homestead Desig",
+   "inst_date": "3 21 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "62",
+   "page": "229",
+   "remarks": "S/200 ac of Sec 137, Abst 781, B-A, c c collins sur."
+  },
+  {
+   "grantee": "L. A. Tyson",
+   "grantor": "Harrell, etux, W. W.",
+   "kind": "Min D.",
+   "inst_date": "9 27 50",
+   "file_date": "5 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "103",
+   "remarks": "NE/4, Sec 13, B-36, T-1-S O+G"
+  },
+  {
+   "grantee": "Orve B. Webb",
+   "grantor": "Haward, etux, J. B.",
+   "kind": "Roy D.",
+   "inst_date": "5 - 51",
+   "file_date": "6 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "108",
+   "remarks": "Sec 23, B-37, T-1-S"
+  },
+  {
+   "grantee": "Clyde E. Thomas, Jr.",
+   "grantor": "Hardin, etux, J. O.",
+   "kind": "Roy D",
+   "inst_date": "6 7 51",
+   "file_date": "6 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "112",
+   "remarks": "M/2, NE/4, Sec 10, B-35, T-1-S; W/2, NE/4, Sec 10, B35, T-1-S"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Hardin, etux, J. O.",
+   "kind": "Easement",
+   "inst_date": "6 22 51",
+   "file_date": "7 14 51",
+   "file_time": "",
+   "book": "63",
+   "page": "258",
+   "remarks": "Pt Sec 10, B-35, T-1-S"
+  },
+  {
+   "grantee": "C. F. Randal",
+   "grantor": "Harper, etal, Q. E.",
+   "kind": "Q.C.D.",
+   "inst_date": "2 27 51",
+   "file_date": "7 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "561",
+   "remarks": "Lots 4+5, B-1, N/Stanton 3 tracts"
+  },
+  {
+   "grantee": "E. Van Arsdale",
+   "grantor": "Harman, Edw. C.",
+   "kind": "Assign",
+   "inst_date": "3 27 51",
+   "file_date": "8 2 51",
+   "file_time": "",
+   "book": "23",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ryan Consolidated Pet Corp",
+   "grantor": "Harman, Edw. C.",
+   "kind": "Assign",
+   "inst_date": "8 2 51",
+   "file_date": "8 13 51",
+   "file_time": "",
+   "book": "22",
+   "page": "535",
+   "remarks": "NE/4 of NE/4 + S/2 of NE/4; S/E/4, Sec 11, B-36, T-1N"
+  },
+  {
+   "grantee": "George O. Carr, et al",
+   "grantor": "Haward, Hayden",
+   "kind": "Roy D.",
+   "inst_date": "8 13 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "404",
+   "remarks": "S/2, Sec 16, B-36, T-2N"
+  },
+  {
+   "grantee": "W. N. Rhodes",
+   "grantor": "Harper, L. N. J.",
+   "kind": "Assigng Prod Pay",
+   "inst_date": "4 5 51",
+   "file_date": "8 29 51",
+   "file_time": "",
+   "book": "62",
+   "page": "411",
+   "remarks": "S/2, Sec 1, B-36, T-3N"
+  },
+  {
+   "grantee": "Argo Oil Corp",
+   "grantor": "Haward, Hayden",
+   "kind": "Roy D.",
+   "inst_date": "8 23 51",
+   "file_date": "9 4 51",
+   "file_time": "",
+   "book": "64",
+   "page": "66",
+   "remarks": "S/2, Sec 16, B-36, T-2N; S/240 ac of"
+  },
+  {
+   "grantee": "Guy B. Neas",
+   "grantor": "Haward, etux, J. B.",
+   "kind": "Roy D",
+   "inst_date": "10 12 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "64",
+   "page": "232",
+   "remarks": "Sec 23, B-37, T-1S; S/240 ac of"
+  },
+  {
+   "grantee": "H. A. Redman",
+   "grantor": "Haward, etux, J. B.",
+   "kind": "Roy D.",
+   "inst_date": "10 12 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "64",
+   "page": "235",
+   "remarks": "Sec 23, B-37, T-1S"
+  },
+  {
+   "grantee": "Pearl Hardy",
+   "grantor": "Hardy, Arthur",
+   "kind": "Assign+Rel",
+   "inst_date": "11 20 51",
+   "file_date": "11 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "325",
+   "remarks": "N/2, Sec 32, B-36, T-2N"
+  },
+  {
+   "grantee": "Florence Elliott Haward",
+   "grantor": "Haward, J. B.",
+   "kind": "Rel O.L.",
+   "inst_date": "11 29 51",
+   "file_date": "12 3 51",
+   "file_time": "",
+   "book": "23",
+   "page": "336",
+   "remarks": "B-3, High School Add"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Handwriting is hard to read; surnames are approximate (Haward/Harward variants). Acres column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1747,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

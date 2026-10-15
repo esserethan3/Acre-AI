@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 117,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C.W. DuBose",
+   "grantor": "Glendenning, N.E.",
+   "kind": "O.L.",
+   "inst_date": "6 25 45",
+   "file_date": "8 6 45",
+   "file_time": "",
+   "book": "11",
+   "page": "370-374",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Greene, Hazle, Executrix",
+   "kind": "assn O.L.",
+   "inst_date": "9 4 45",
+   "file_date": "9 7 45",
+   "file_time": "",
+   "book": "11",
+   "page": "428-429",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Greene, Hazle, Executrix",
+   "kind": "assn O.L.",
+   "inst_date": "9 7 45",
+   "file_date": "9 16 45",
+   "file_time": "",
+   "book": "11",
+   "page": "429-430",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Glaze, J L et ux",
+   "kind": "R. of Way Easement",
+   "inst_date": "10 21 45",
+   "file_date": "11 26 45",
+   "file_time": "",
+   "book": "50",
+   "page": "429-430",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "G.W. Alsup",
+   "grantor": "Gonzales, Martin et ux",
+   "kind": "W.D.",
+   "inst_date": "1 22 46",
+   "file_date": "1 23 46",
+   "file_time": "",
+   "book": "50",
+   "page": "546-47",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Amel A. Glaser",
+   "grantor": "Glaser, Cecil Dau.",
+   "kind": "Power of atty",
+   "inst_date": "4 13 46",
+   "file_date": "4 25 46",
+   "file_time": "",
+   "book": "51",
+   "page": "537-538",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Frank Goodson",
+   "grantor": "Goodson, Gladys May vs.",
+   "kind": "Divorce",
+   "inst_date": "9 9 35",
+   "file_date": "5 25 46",
+   "file_time": "",
+   "book": "51",
+   "page": "570",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "A. Emmett Pittman",
+   "grantor": "Glaze, J L",
+   "kind": "L.W.E.",
+   "inst_date": "7 20 46",
+   "file_date": "9 5 46",
+   "file_time": "",
+   "book": "52",
+   "page": "302",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Phillips Pet Co.",
+   "grantor": "Glendenning, N. E.",
+   "kind": "O.L.",
+   "inst_date": "9 10 46",
+   "file_date": "10 23 46",
+   "file_time": "",
+   "book": "42",
+   "page": "446-449",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Z.W. Cuskendall",
+   "grantor": "Good, J. H.",
+   "kind": "W.D.",
+   "inst_date": "10 14 1908",
+   "file_date": "11 26 46",
+   "file_time": "",
+   "book": "52",
+   "page": "417",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "A. D. Blackard",
+   "grantor": "Goss, George a.",
+   "kind": "Roy. Deed",
+   "inst_date": "4 19 44",
+   "file_date": "8 4 44",
+   "file_time": "",
+   "book": "49",
+   "page": "374-376",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "A. D. Blackard",
+   "grantor": "Goss, George a.",
+   "kind": "Roy. Deed",
+   "inst_date": "4 20 44",
+   "file_date": "8 4 44",
+   "file_time": "",
+   "book": "49",
+   "page": "376-378",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "A. D. Blackard",
+   "grantor": "Goss, George a.",
+   "kind": "Roy. Deed",
+   "inst_date": "4 19 44",
+   "file_date": "8 4 44",
+   "file_time": "",
+   "book": "49",
+   "page": "473-474",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "A D Blackard",
+   "grantor": "Goss, George a.",
+   "kind": "Roy. Deed",
+   "inst_date": "4 29 44",
+   "file_date": "8 4 44",
+   "file_time": "",
+   "book": "49",
+   "page": "478-479",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "G. I. Madison",
+   "grantor": "Glacer, Cecil",
+   "kind": "Quit C.D.",
+   "inst_date": "2 17 47",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "99-100",
+   "remarks": "Lots 9 & 10 Blk D - N. Stanton"
+  },
+  {
+   "grantee": "The Texas Co.",
+   "grantor": "Glynn, I.R. et ux",
+   "kind": "Admin?",
+   "inst_date": "12 10 47",
+   "file_date": "12 31 47",
+   "file_time": "",
+   "book": "13",
+   "page": "31-23",
+   "remarks": "SW/4 Sec 2 Blk 38 T-1-N"
+  }
+ ],
+ "notes": "Page heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Entries are handwritten. Several readings are uncertain, especially the last row's kind, book and page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1621,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 130,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Hamilton, Lela J.",
+   "kind": "Roy D",
+   "inst_date": "2 10 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "61",
+   "page": "417",
+   "remarks": "N/2, Sec 26, B-35, T-1S"
+  },
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Hamilton, Lela J.",
+   "kind": "Roy D",
+   "inst_date": "2 10 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "61",
+   "page": "418",
+   "remarks": "S/2, Sec 26, B-35, T-1S"
+  },
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Hamilton, et al, Cecil L.",
+   "kind": "Roy D",
+   "inst_date": "2 10 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "61",
+   "page": "421",
+   "remarks": "S/2, Sec 26, B-35, T-1S"
+  },
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Hamilton, Horace C.",
+   "kind": "Roy D",
+   "inst_date": "2 24 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "61",
+   "page": "423",
+   "remarks": "S/2, Sec 26, B-35, T-1S"
+  },
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Hamilton, Cecil L.",
+   "kind": "Roy D",
+   "inst_date": "2 10 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "61",
+   "page": "425",
+   "remarks": "SW/4 + S/2 of NW/4, Sec 24, B-35, T-1S"
+  },
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Hamilton, Lela J.",
+   "kind": "Roy D",
+   "inst_date": "2 10 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "61",
+   "page": "427",
+   "remarks": "SW/4 + S/2 of NW/4, Sec 24, B-35, T-1S"
+  },
+  {
+   "grantee": "Robert E. Stripling, et al",
+   "grantor": "Hamilton, Horace C.",
+   "kind": "Roy D",
+   "inst_date": "2 24 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "61",
+   "page": "428",
+   "remarks": "SW/4 + S/2 of NW/4, Sec 24, B-35, T-1S"
+  },
+  {
+   "grantee": "A. W. Wyatt",
+   "grantor": "Hamm, George Delmar",
+   "kind": "O,G+M L",
+   "inst_date": "2 20 51",
+   "file_date": "4 11 51",
+   "file_time": "",
+   "book": "21",
+   "page": "429",
+   "remarks": "NE/4, Sec 33, B-26, T-2N"
+  },
+  {
+   "grantee": "J. B. Yell, Jr",
+   "grantor": "Hammer, Jr, T. K.",
+   "kind": "W.D.",
+   "inst_date": "4 18 51",
+   "file_date": "4 18 51",
+   "file_time": "",
+   "book": "62",
+   "page": "155",
+   "remarks": "Lots 7+8, B-A10, E/add Stanton"
+  },
+  {
+   "grantee": "W. F. Stewart",
+   "grantor": "Hanks, L. L.",
+   "kind": "Rel O G L",
+   "inst_date": "4 16 51",
+   "file_date": "4 27 51",
+   "file_time": "",
+   "book": "21",
+   "page": "536",
+   "remarks": "Sec 8, B-37, T-2N"
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Hanson, Jr, L. R.",
+   "kind": "O G + M L",
+   "inst_date": "2 16 51",
+   "file_date": "5 7 51",
+   "file_time": "",
+   "book": "22",
+   "page": "195",
+   "remarks": "Several tracts, See Record"
+  },
+  {
+   "grantee": "B. L. McFarland",
+   "grantor": "Hammer, et al, E. M.",
+   "kind": "Roy D.",
+   "inst_date": "1 29 51",
+   "file_date": "6 8 51",
+   "file_time": "",
+   "book": "62",
+   "page": "436",
+   "remarks": "Several sections, Earl Powell Land, Lots in"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hamilton, et al, Nabye",
+   "kind": "Offid",
+   "inst_date": "9 25 51",
+   "file_date": "9 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "143",
+   "remarks": "Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "M. L. Smith",
+   "grantor": "Ham, et al, C. B.",
+   "kind": "W.D.",
+   "inst_date": "10 4 24",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "64",
+   "page": "231",
+   "remarks": "Lots 1,2+3, B-16, 1st addn Asbury"
+  }
+ ],
+ "notes": "Page number 53. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries, names starting Ham-. Land description and acres columns present; acres blank. No filing time column. Readings of some handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 1649,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

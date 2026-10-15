@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 1,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is an alphabetical surname subdivision (tab) index page for the letters A, B and C, not a page of deed entries. It has no GRANTOR/GRANTEE/kind/date columns. The printed sections give page numbers: Aa-Ak 1, Al 3, Am-Aq 5, Ar-Az 7, Ba 9, Be 11, Bi 13, Bl 15, Bo 17, Br 19, Bu 21, By 23, Ca 25, Ce/Ch/Ci 27, Cl 29, Co 31, Cr 33, Cu 35, Cy 37, Firms and Corporations A-C 39, Firms and Corporations B 41. Handwritten index notations (name and page number only, not transcribed as rows): Under Bo: 'Boone, Garrett' 43; 'Borden County' 45; 'Bodkins, J.D. (Bruce 9/22/38)' 49. Under Ca: 'Campbell, James, Guardian' 26C; 'Campbell, James Woodrow' 26C. Under Firms and Corporations A-C: 'Continental Oil Co.' 39; 'Atlantic Oil Co.' 39; 'Amarada Petro Corp.' 47; 'All' (ditto/unclear). Side margin letters A, B, C are printed. The header reads 'If the SURNAME for which you are searching DOES NOT APPEAR IN FULL under the appropriate section below, THEN LOOK on the PAGE INDICATED BY THE PROPER SUBDIVISION TABLE.'",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 542,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

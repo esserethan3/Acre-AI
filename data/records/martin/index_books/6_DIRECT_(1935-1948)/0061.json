@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 61,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wm. E. Read, Wheeler",
+   "grantor": "Casden Petroleum Co.",
+   "kind": "Rel. O.L.",
+   "inst_date": "1 14 44",
+   "file_date": "5 26 44",
+   "file_time": "",
+   "book": "9",
+   "page": "223-24",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "H. L. Brown & W. R. Wheeler",
+   "grantor": "Brown & Wheeler Inc",
+   "kind": "Convey. Cal.",
+   "inst_date": "6 30 44",
+   "file_date": "6 39 44",
+   "file_time": "",
+   "book": "49",
+   "page": "364-65",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jesse H. Elliott",
+   "grantor": "Atlantic Ref. Co.",
+   "kind": "O.L.",
+   "inst_date": "1 8 45",
+   "file_date": "1 25 45",
+   "file_time": "",
+   "book": "12",
+   "page": "13",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "G. E. Creswell",
+   "grantor": "Ackerley Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "4 12 45",
+   "file_date": "4 17 45",
+   "file_time": "",
+   "book": "50",
+   "page": "340-41",
+   "remarks": ""
+  },
+  {
+   "grantee": "Custer White",
+   "grantor": "Ackerley Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "4 10 45",
+   "file_date": "4 21 45",
+   "file_time": "",
+   "book": "51",
+   "page": "267",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Amicable Life Ins Co",
+   "kind": "Resolution",
+   "inst_date": "12 17 43",
+   "file_date": "1 29 44",
+   "file_time": "",
+   "book": "51",
+   "page": "5-3",
+   "remarks": "See"
+  },
+  {
+   "grantee": "New York Trust Co.",
+   "grantor": "Alder Oil Co.",
+   "kind": "Obg. Sep.",
+   "inst_date": "11 29 44",
+   "file_date": "7 11 45",
+   "file_time": "",
+   "book": "12",
+   "page": "210-211",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Bruce C. McKague",
+   "grantor": "Bonebrake Theological Seminary",
+   "kind": "O.L.",
+   "inst_date": "6 11 45",
+   "file_date": "10 8 45",
+   "file_time": "",
+   "book": "12",
+   "page": "378-382",
+   "remarks": "NE 1/4 Sec. 26 Blk. 36 Twp 1-S."
+  },
+  {
+   "grantee": "Dela Slaughter Wright",
+   "grantor": "Continental Oil Co.",
+   "kind": "Rel. O.L.",
+   "inst_date": "11 1 45",
+   "file_date": "12 5 45",
+   "file_time": "",
+   "book": "11",
+   "page": "446-447",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "H. J. McAdams",
+   "grantor": "Continental Oil Co.",
+   "kind": "Rel. O.L.",
+   "inst_date": "11 1 45",
+   "file_date": "12 5 45",
+   "file_time": "",
+   "book": "11",
+   "page": "448-450",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "C. C. Koger, et al",
+   "grantor": "Continental Oil Co.",
+   "kind": "Rel. O.L.",
+   "inst_date": "6 20 46",
+   "file_date": "7 24 46",
+   "file_time": "",
+   "book": "12",
+   "page": "410-411",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 40, General Index to Deeds - GRANTORS - Martin County, Texas. Rest of page blank. Columns on page are Grantors, Grantees, Kind, Recorded (Book, Page), Date of Instrument/Filing (Month Day Year); no time column. Dates are stacked: instrument date above, filing date below. Several readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1214,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

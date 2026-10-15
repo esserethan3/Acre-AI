@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 211,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Morrow, F.E.",
+   "kind": "Affid",
+   "inst_date": "5 23 42",
+   "file_date": "4 21 51",
+   "file_time": "",
+   "book": "61",
+   "page": "544",
+   "remarks": "Sec 14, B-35, T-1S"
+  },
+  {
+   "grantee": "Paul L Davis",
+   "grantor": "Morrow, F.E.",
+   "kind": "Ratif",
+   "inst_date": "3 31 51",
+   "file_date": "4 21 51",
+   "file_time": "",
+   "book": "21",
+   "page": "502",
+   "remarks": "S/2 of Sec 14, B-35, T-1S"
+  },
+  {
+   "grantee": "J. F. Epley",
+   "grantor": "Morgan, et ux, J. C.",
+   "kind": "Min D",
+   "inst_date": "3 30 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "61",
+   "page": "567",
+   "remarks": "SW/4, Sec 24, B-37, T-1S"
+  },
+  {
+   "grantee": "F. E. Charters",
+   "grantor": "Moore, J. Hiram",
+   "kind": "Roy D.",
+   "inst_date": "5 15 51",
+   "file_date": "5 18 51",
+   "file_time": "",
+   "book": "62",
+   "page": "84",
+   "remarks": "SW/4, Sec 9, B-34, T-1S"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "Morris, et ux, W R.",
+   "kind": "R W E.",
+   "inst_date": "10 20 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "67",
+   "page": "297",
+   "remarks": "SW/4, Sec 7, B-35, T-1S"
+  },
+  {
+   "grantee": "Mrs Leata Mowers",
+   "grantor": "Mowers, et ux, Wm. O.",
+   "kind": "W.D.",
+   "inst_date": "10 17 51",
+   "file_date": "11 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "317",
+   "remarks": "Lots 3+4, B-88, Stanton"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Morgan, et ux, J. C.",
+   "kind": "Waiver",
+   "inst_date": "",
+   "file_date": "6 3 53",
+   "file_time": "",
+   "book": "69",
+   "page": "120",
+   "remarks": "SW/4, Sec 24, B-37, T-1S"
+  }
+ ],
+ "notes": "Page number 47. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the remaining lines are blank. Some readings uncertain (e.g. book numbers 61/67, grantor spellings).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 826,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

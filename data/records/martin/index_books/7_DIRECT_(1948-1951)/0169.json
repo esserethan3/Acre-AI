@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 169,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Federal Nat'l Mtge Assn",
+   "grantor": "Key Investment Co.",
+   "kind": "",
+   "inst_date": "1 18 50",
+   "file_date": "1 19 50",
+   "file_time": "",
+   "book": "24",
+   "page": "438",
+   "remarks": "D/T"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Kentex Mineral Company",
+   "kind": "O,G+M L",
+   "inst_date": "4 4 50",
+   "file_date": "4 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "53",
+   "remarks": "E/2 of W/2, Sec 9, B-35, T-1S"
+  },
+  {
+   "grantee": "C. E. Marsh II",
+   "grantor": "Kopa Oil Company",
+   "kind": "Ray O.",
+   "inst_date": "5 11 50",
+   "file_date": "5 17 50",
+   "file_time": "",
+   "book": "58",
+   "page": "176",
+   "remarks": "Sec 10, B-38, T-1N"
+  },
+  {
+   "grantee": "Federal Natl Mtge Assn",
+   "grantor": "Key Investment Co",
+   "kind": "Assign of D/T",
+   "inst_date": "5 30 50",
+   "file_date": "5 31 50",
+   "file_time": "",
+   "book": "25",
+   "page": "51",
+   "remarks": "D/T"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Kentex Mineral Co",
+   "kind": "O,G+M L",
+   "inst_date": "8 1 50",
+   "file_date": "9 13 50",
+   "file_time": "",
+   "book": "19",
+   "page": "262",
+   "remarks": "W/2, Sec 3, B-38, T-2N"
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Kentex Mineral Co",
+   "kind": "O,G+M L",
+   "inst_date": "8 1 50",
+   "file_date": "9 20 50",
+   "file_time": "",
+   "book": "19",
+   "page": "304",
+   "remarks": "N/2, Sec 35, B-35, T-1N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Kentex Mineral Co",
+   "kind": "O,G+M L",
+   "inst_date": "8 25 50",
+   "file_date": "11 8 50",
+   "file_time": "",
+   "book": "19",
+   "page": "580",
+   "remarks": "NE/4, Sec 23, B-36, T-1N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Kentex Mineral Co",
+   "kind": "O,G+M L",
+   "inst_date": "8 25 50",
+   "file_date": "11 13 50",
+   "file_time": "",
+   "book": "19",
+   "page": "613",
+   "remarks": "NW/4, Sec 29, B-35, T-1N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Kentex Mineral Co",
+   "kind": "O,G+M L",
+   "inst_date": "8 25 50",
+   "file_date": "11 13 50",
+   "file_time": "",
+   "book": "19",
+   "page": "676",
+   "remarks": "NE/4, Sec 11, B-37, T-2N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Kentex Mineral Co",
+   "kind": "O,G+M L",
+   "inst_date": "8 25 50",
+   "file_date": "12 12 50",
+   "file_time": "",
+   "book": "20",
+   "page": "188",
+   "remarks": "NE/4, Sec 17, B-34, T-1N"
+  },
+  {
+   "grantee": "Phillips Pet Co",
+   "grantor": "Kerr-McGee Oil Industries, Inc.",
+   "kind": "Assign",
+   "inst_date": "10 27 50",
+   "file_date": "1 15 51",
+   "file_time": "",
+   "book": "20",
+   "page": "322",
+   "remarks": "NW/4, Sec 11, B-35, T-1N"
+  },
+  {
+   "grantee": "Phillips Pet Co",
+   "grantor": "Kerr-McGee Oil Industries, Inc.",
+   "kind": "Assign",
+   "inst_date": "12 28 50",
+   "file_date": "1 23 51",
+   "file_time": "",
+   "book": "20",
+   "page": "365",
+   "remarks": "SW/4, Sec 29, B-36, T-1N"
+  },
+  {
+   "grantee": "Phillips Pet Co",
+   "grantor": "Kerr-McGee Oil Industries, Inc.",
+   "kind": "Assign",
+   "inst_date": "3 9 51",
+   "file_date": "3 23 51",
+   "file_time": "",
+   "book": "21",
+   "page": "311",
+   "remarks": "NE/4, Sec 20, B-36, T-1S; pt of subs 8, 9 + 10 Johnson addn"
+  },
+  {
+   "grantee": "Phillips Pet Co",
+   "grantor": "Kerr-McGee Oil Industries, Inc.",
+   "kind": "Assign",
+   "inst_date": "12 1 50",
+   "file_date": "3 26 51",
+   "file_time": "",
+   "book": "21",
+   "page": "342",
+   "remarks": "Sec 14, B-36, T-1S; S/2 of"
+  },
+  {
+   "grantee": "Humble Oil + Ref Co",
+   "grantor": "Kentex Mineral Company",
+   "kind": "O,G+M L",
+   "inst_date": "3 14 51",
+   "file_date": "4 16 51",
+   "file_time": "",
+   "book": "21",
+   "page": "480",
+   "remarks": "NE/4, Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Humble Oil + Ref Co",
+   "grantor": "Kentex Mineral Company",
+   "kind": "O,G+M L",
+   "inst_date": "3 14 51",
+   "file_date": "5 2 51",
+   "file_time": "",
+   "book": "22",
+   "page": "176",
+   "remarks": "NW/4, Sec 17, B-34, T-1N; S/2 of"
+  },
+  {
+   "grantee": "Humble Oil + Ref Co",
+   "grantor": "Kentex Mineral Company",
+   "kind": "O,G+M L",
+   "inst_date": "3 14 51",
+   "file_date": "5 2 51",
+   "file_time": "",
+   "book": "22",
+   "page": "179",
+   "remarks": "W/2, Sec 1, B-35, T-1S; E/200 ac of N/2 of"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Kerr-McGee Oil Industries",
+   "kind": "Assign",
+   "inst_date": "5 3 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "22",
+   "page": "247",
+   "remarks": "Sec 6, B-36, T-2N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Kerr-McGee Oil Industries",
+   "kind": "Assign",
+   "inst_date": "5 3 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "22",
+   "page": "248",
+   "remarks": "S/2, Sec 8, B-37, T-2N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Kerr-McGee Oil Ind. Inc.",
+   "kind": "Assign",
+   "inst_date": "2 6 51",
+   "file_date": "6 4 51",
+   "file_time": "",
+   "book": "22",
+   "page": "297",
+   "remarks": "E/2 of W/2, Sec 36, B-35, T-1N"
+  }
+ ],
+ "notes": "Page number 109. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column holds the full name (no separate given name). Lines 13-14, 16-18 had ditto marks in grantor, expanded. No file times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2329,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

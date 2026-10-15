@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 157,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John Atchison",
+   "grantor": "Kaderli, et ux, W. A.",
+   "kind": "q c D.",
+   "inst_date": "3 3 51",
+   "file_date": "5 10 51",
+   "file_time": "",
+   "book": "62",
+   "page": "270",
+   "remarks": "SE/4, Sec 13, B-34, T-1-S"
+  },
+  {
+   "grantee": "R. G. Blair",
+   "grantor": "Kaderli, et ux, W. A.",
+   "kind": "W.D.",
+   "inst_date": "7 9 51",
+   "file_date": "7 19 51",
+   "file_time": "",
+   "book": "62",
+   "page": "546",
+   "remarks": "Lot 5, B-88, Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kaderli, W. A.",
+   "kind": "affid",
+   "inst_date": "7 19 51",
+   "file_date": "7 27 51",
+   "file_time": "",
+   "book": "62",
+   "page": "584",
+   "remarks": "Lots 4+5, B-4, N/Addn"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kaderli, W. A.",
+   "kind": "affid",
+   "inst_date": "9 27 51",
+   "file_date": "9 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "149",
+   "remarks": ""
+  },
+  {
+   "grantee": "Raymond Garcia",
+   "grantor": "Kaderli, et ux, W. A.",
+   "kind": "W.D.",
+   "inst_date": "11 6 51",
+   "file_date": "11 22 51",
+   "file_time": "",
+   "book": "64",
+   "page": "326",
+   "remarks": "Lot 6, B-72, Stanton"
+  }
+ ],
+ "notes": "Page number 85, heading 'Direct General Index to Deeds - Martin County, Texas'. Columns include Description of Land, and No. of Acres or Lot or Blk. There is no filing time column. A small handwritten mark above the first description reads 'Q+Q' or similar. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 610,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

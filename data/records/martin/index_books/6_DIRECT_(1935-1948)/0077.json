@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 77,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A. C. Ward, Exec.",
+   "grantor": "Dawdey, Eunice K.",
+   "kind": "Wll.",
+   "inst_date": "9 23 44",
+   "file_date": "10 5 44",
+   "file_time": "",
+   "book": "49",
+   "page": "501",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ben T. Rogers",
+   "grantor": "Doss, J. H.",
+   "kind": "Min. D.",
+   "inst_date": "1 5 45",
+   "file_date": "1 19 45",
+   "file_time": "",
+   "book": "52",
+   "page": "117-118",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "M. D. Self",
+   "grantor": "Doss, J. H.",
+   "kind": "Min. D.",
+   "inst_date": "1 5 45",
+   "file_date": "1 31 45",
+   "file_time": "",
+   "book": "51",
+   "page": "158-59",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. E. Dickinson",
+   "grantor": "Donham, C. H.",
+   "kind": "O.L.",
+   "inst_date": "12 1 44",
+   "file_date": "2 27 45",
+   "file_time": "",
+   "book": "11",
+   "page": "273-77",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "H. Rayford",
+   "grantor": "Douglas, Earl et ux",
+   "kind": "W.D.",
+   "inst_date": "5 7 45",
+   "file_date": "5 17 45",
+   "file_time": "",
+   "book": "50",
+   "page": "365-366",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Plymouth Oil Co.",
+   "grantor": "Droppleman, Pete",
+   "kind": "Assn. O.L.",
+   "inst_date": "2 15 45",
+   "file_date": "5 11 45",
+   "file_time": "",
+   "book": "11",
+   "page": "346-347",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Donham, C. H.",
+   "kind": "Chg. of Dep.",
+   "inst_date": "3 20 45",
+   "file_date": "5 18 45",
+   "file_time": "",
+   "book": "11",
+   "page": "347-348",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Downey, Frank",
+   "kind": "Assn. O.L.",
+   "inst_date": "9 11 45",
+   "file_date": "9 20 45",
+   "file_time": "",
+   "book": "12",
+   "page": "340-341",
+   "remarks": "W\u00bd Sec. 11-37-2N"
+  },
+  {
+   "grantee": "W. M. Wezercroft",
+   "grantor": "Dallas, J. M. et ux",
+   "kind": "W.D.",
+   "inst_date": "3 1 46",
+   "file_date": "3 9 46",
+   "file_time": "",
+   "book": "53",
+   "page": "95-1",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Jim Tom et al",
+   "grantor": "Dowdy, Eunice K. (Mrs)",
+   "kind": "W.D.",
+   "inst_date": "5 7 47",
+   "file_date": "5 23 47",
+   "file_time": "",
+   "book": "52",
+   "page": "623",
+   "remarks": "Lot 5, Blk. 26, Stanton"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Handwritten; page numbers and some readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1043,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

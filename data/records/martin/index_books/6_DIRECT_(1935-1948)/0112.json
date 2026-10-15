@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 112,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H S McDonald",
+   "grantor": "Garrett, L C",
+   "kind": "W.D.",
+   "inst_date": "12 4 44",
+   "file_date": "12 5 44",
+   "file_time": "",
+   "book": "49",
+   "page": "630-32",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Zelphia Ebbersol",
+   "grantor": "Garrett, Guy",
+   "kind": "2 C.D.",
+   "inst_date": "11 6 44",
+   "file_date": "12 20 44",
+   "file_time": "",
+   "book": "51",
+   "page": "137-38",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gaultney, Emma Lee et al",
+   "kind": "C.C. affi",
+   "inst_date": "12 2 44",
+   "file_date": "2 27 45",
+   "file_time": "",
+   "book": "51",
+   "page": "181-82",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Emma Lee Gaultney",
+   "grantor": "Gaultney, Charlie et al",
+   "kind": "W.D.",
+   "inst_date": "12 2 44",
+   "file_date": "2 27 45",
+   "file_time": "",
+   "book": "51",
+   "page": "182-86",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J E Dickinson",
+   "grantor": "Gaultney, Mrs C L",
+   "kind": "O.L.",
+   "inst_date": "12 1 44",
+   "file_date": "2 27 45",
+   "file_time": "",
+   "book": "11",
+   "page": "269-72",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Gaultney, Mrs Emma Lee",
+   "kind": "Trans + assn",
+   "inst_date": "3 20 45",
+   "file_date": "3 24 45",
+   "file_time": "",
+   "book": "51",
+   "page": "216-17",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Gaultney, Emma Lee",
+   "kind": "Lo & assn",
+   "inst_date": "7 3 45",
+   "file_date": "7 5 45",
+   "file_time": "",
+   "book": "52",
+   "page": "135-136",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Harry Billington",
+   "grantor": "Garrett, J C et ux",
+   "kind": "W.D.",
+   "inst_date": "9 27 45",
+   "file_date": "10 1 45",
+   "file_time": "",
+   "book": "52",
+   "page": "163-164",
+   "remarks": "D 1/2 Sec 14 Blk 35 Surv 37"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gault, Alton A",
+   "kind": "affi",
+   "inst_date": "10 17 45",
+   "file_date": "10 17 45",
+   "file_time": "",
+   "book": "51",
+   "page": "391-392",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mabel L Wright",
+   "grantor": "Garrett, B D",
+   "kind": "W.D.",
+   "inst_date": "12 31 45",
+   "file_date": "12 31 45",
+   "file_time": "",
+   "book": "52",
+   "page": "329-30",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "B G Grafa",
+   "grantor": "Gault, Alton A et ux",
+   "kind": "Assn.",
+   "inst_date": "5 31 46",
+   "file_date": "5 31 46",
+   "file_time": "",
+   "book": "11",
+   "page": "639-640",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "B G Grafa",
+   "grantor": "Gault, Alton",
+   "kind": "Assn.",
+   "inst_date": "10 9 46",
+   "file_date": "10 9 46",
+   "file_time": "",
+   "book": "12",
+   "page": "440-441",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Gathing, Julia",
+   "kind": "Oil Gas + Mineral Lease",
+   "inst_date": "2 8 47",
+   "file_date": "2 12 47",
+   "file_time": "",
+   "book": "12",
+   "page": "488",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Harry Billington",
+   "grantor": "Garrett, et ux, J C",
+   "kind": "Subord. Agree.",
+   "inst_date": "11 4 47",
+   "file_date": "11 29 47",
+   "file_time": "",
+   "book": "13",
+   "page": "2678",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 26, General Index to Deeds - Grantors, Martin County, Texas. Columns are laid out Recorded (Book, Page) before dates. Page numbers are written as a start page above and end page below. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1413,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

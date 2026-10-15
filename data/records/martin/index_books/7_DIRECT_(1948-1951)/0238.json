@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 238,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Pursiel, Mrs. S. A.",
+   "kind": "Affidavit",
+   "inst_date": "11 13 45",
+   "file_date": "11 1 48",
+   "file_time": "",
+   "book": "55",
+   "page": "256",
+   "remarks": ""
+  },
+  {
+   "grantee": "Public N. Bk. + Trust Co. of N. Y.",
+   "grantor": "Public N. Bk. + Trust Co., Trustee of N. Y.",
+   "kind": "Change of Depository",
+   "inst_date": "2 14 49",
+   "file_date": "2 24 49",
+   "file_time": "",
+   "book": "15",
+   "page": "594",
+   "remarks": "SW/4 Sec 10, Blk B, B+C Surv."
+  },
+  {
+   "grantee": "John M. FitzGerald",
+   "grantor": "Puckett, etal, Anna",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 17 49",
+   "file_date": "7 2 49",
+   "file_time": "",
+   "book": "16",
+   "page": "421",
+   "remarks": "Sec 8, B-HA; Cert. 6941; 783 acres"
+  },
+  {
+   "grantee": "Equitable Life Assurance Society of U.S.",
+   "grantor": "Pyeatt, Eva",
+   "kind": "Tr. V.L.",
+   "inst_date": "10 31 49",
+   "file_date": "11 1 49",
+   "file_time": "",
+   "book": "56",
+   "page": "593",
+   "remarks": "NW/4 Sec 34, Blk 35, T1N."
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Purser, J. W.",
+   "kind": "Ray D.",
+   "inst_date": "7 12 50",
+   "file_date": "7 18 50",
+   "file_time": "",
+   "book": "59",
+   "page": "104",
+   "remarks": "Sec 14, B-35, T-1N"
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Purser, J. W.",
+   "kind": "Assign",
+   "inst_date": "5 30 50",
+   "file_date": "8 23 50",
+   "file_time": "",
+   "book": "19",
+   "page": "134",
+   "remarks": "W/E, Sec 26, B-34, T-3-N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Purser, J. W.",
+   "kind": "Affid",
+   "inst_date": "11 9 50",
+   "file_date": "1 29 51",
+   "file_time": "",
+   "book": "20",
+   "page": "391",
+   "remarks": "W/2, Sec 29, B-35, T-2N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Purser, J. W.",
+   "kind": "Affid",
+   "inst_date": "2 6 51",
+   "file_date": "3 30 51",
+   "file_time": "",
+   "book": "22",
+   "page": "104",
+   "remarks": "SW/4, Sec 34, B-35, T-3N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Purser, J. W.",
+   "kind": "Affid",
+   "inst_date": "2 6 51",
+   "file_date": "3 30 51",
+   "file_time": "",
+   "book": "22",
+   "page": "106",
+   "remarks": "NW/4, Sec 29, B-35, T-2N"
+  },
+  {
+   "grantee": "J. R. Wilkinson",
+   "grantor": "Purser, J. W.",
+   "kind": "Assign",
+   "inst_date": "4 2 51",
+   "file_date": "4 16 51",
+   "file_time": "",
+   "book": "21",
+   "page": "478",
+   "remarks": "N/2, Sec 33, B-35, T-1N"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Puckett, Mrs Anna",
+   "kind": "O,G+M",
+   "inst_date": "7 13 51",
+   "file_date": "8 18 51",
+   "file_time": "",
+   "book": "23",
+   "page": "197",
+   "remarks": "Sec 10, B-HA, SR Lanier Surv."
+  }
+ ],
+ "notes": "Page 83, Direct General Index to Deeds, Martin County, Texas. Cotco Universal Index. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1237,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

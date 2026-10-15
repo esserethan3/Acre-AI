@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 12,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "D. E. Cross",
+   "grantor": "Amarado Petro Corp.",
+   "kind": "Rel",
+   "inst_date": "Jan 30 1937",
+   "file_date": "Feb 22 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "541",
+   "remarks": "NE 1/4 Sec 35 37-1N."
+  },
+  {
+   "grantee": "H. J. Herzog et ux",
+   "grantor": "Amarado Petro Corp.",
+   "kind": "Rel Oil",
+   "inst_date": "Feb 25 1937",
+   "file_date": "Apr 14 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "87",
+   "remarks": "Pt Sec 21 36-1B."
+  },
+  {
+   "grantee": "Wilner Jones et al",
+   "grantor": "Amarado Petro Corp.",
+   "kind": "Rel Oil",
+   "inst_date": "Feb 29 1937",
+   "file_date": "Apr 14 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "87",
+   "remarks": "SW 1/4 Sec 15 35-1B."
+  },
+  {
+   "grantee": "T. W. Gilliam",
+   "grantor": "Amarado Petro Corp.",
+   "kind": "Rel Oil",
+   "inst_date": "Feb 27 1937",
+   "file_date": "Apr 14 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "88",
+   "remarks": "NE 1/4 Sec 16 37-1B."
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Amerada Petroleum Corporation",
+   "kind": "Rel O&GL",
+   "inst_date": "10 8 47",
+   "file_date": "10 22 47",
+   "file_time": "",
+   "book": "13",
+   "page": "193",
+   "remarks": "Tract No. 40, E 1/2 of Sec 41, Blk 7 University Lands."
+  }
+ ],
+ "notes": "Page 47, General Index to Deeds\u2014Grantors, Martin County, Texas. Given-name columns are blank. Grantor names are written as Amarado/Amerada with ditto marks. Handwriting is hard to read, so some dates and descriptions are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 674,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 255,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a deed index page with grantor/grantee entries. It is a Cott Universal Index 'First Search Frequently Occurring Names Below' sheet, with a Key Table for Mixed Names. The columns are Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each followed by a PAGE column. The only entries are handwritten surname-to-page references in Column 1: 'Smith & Schmidt' 16, 'Tam' 36, 'Turner' 40, 'Vance' 42, 'Williams' 58, 'White' 62. None of these has a grantee, kind, dates or book, so no deed rows were transcribed. The printed footer reads 'To the Indexer: Assign the first set out name of this unit to page 89'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 270,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

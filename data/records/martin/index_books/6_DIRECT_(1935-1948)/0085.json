@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 85,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S. M. Wilkinson",
+   "grantor": "Ebbersol, N. R.",
+   "kind": "Rel. V/L",
+   "inst_date": "8 29 47",
+   "file_date": "9 2 47",
+   "file_time": "",
+   "book": "53",
+   "page": "328",
+   "remarks": ""
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Ebbersol, Chas + Lela Boyd",
+   "kind": "affida.",
+   "inst_date": "7 11 47",
+   "file_date": "9 10 47",
+   "file_time": "",
+   "book": "53",
+   "page": "342",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Ebbersol, heirs, Roland",
+   "kind": "O&G Lse",
+   "inst_date": "8 30 47",
+   "file_date": "10 11 47",
+   "file_time": "",
+   "book": "13",
+   "page": "176-9",
+   "remarks": "N 6/4 of Sec 64 Blk A, Smith Cockrell Surv."
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Elrod, J. W.",
+   "kind": "Change of Sp. + Pet. Unit Agmt.",
+   "inst_date": "10 21 47",
+   "file_date": "10 24 47",
+   "file_time": "",
+   "book": "13",
+   "page": "199-200",
+   "remarks": "E1/2 Sec 4 Blk 35 T.1N."
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Elrod, J. W.",
+   "kind": "Ratification Agreement",
+   "inst_date": "10 21 47",
+   "file_date": "10 24 47",
+   "file_time": "",
+   "book": "13",
+   "page": "200-1",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. M. Zimmerman",
+   "grantor": "Ebbersol, Mrs. Zelpha C.",
+   "kind": "Rel V.L.",
+   "inst_date": "10 30 47",
+   "file_date": "10 31 47",
+   "file_time": "",
+   "book": "53",
+   "page": "408-9",
+   "remarks": "N 60 ft. lots 1,2,3,4+5 Blk 30 Stanton"
+  },
+  {
+   "grantee": "G. T. Shell",
+   "grantor": "Ebbersol, N. C.",
+   "kind": "Tr. V.L.",
+   "inst_date": "6 17 47",
+   "file_date": "12 8 47",
+   "file_time": "",
+   "book": "53",
+   "page": "451-3",
+   "remarks": "Sec 2, Blk 35, T-1-S"
+  },
+  {
+   "grantee": "H. L. Shipp",
+   "grantor": "Eiland, Guy A.",
+   "kind": "Rel V.L. + D.T.",
+   "inst_date": "6 22 46",
+   "file_date": "12 11 47",
+   "file_time": "",
+   "book": "53",
+   "page": "464-5",
+   "remarks": "W1/2 lots 6,7,8,9, + 10 in Blk \"I\" North Stanton"
+  },
+  {
+   "grantee": "J. D. Barnhill, Jr.",
+   "grantor": "Edwards, Hubert Allen, Jr.",
+   "kind": "W.D.",
+   "inst_date": "12 15 47",
+   "file_date": "12 18 47",
+   "file_time": "",
+   "book": "53",
+   "page": "473-5",
+   "remarks": "Part Sec 24 Blk 36 T-1-S"
+  }
+ ],
+ "notes": "Page 12, General Index to Deeds \u2013 Grantors, Martin County, Texas. One line (Ebbersol, Chas / Dr. J. E. Moffitt) is struck through and marked 'error', omitted. Handwriting is hard to read; some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1122,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

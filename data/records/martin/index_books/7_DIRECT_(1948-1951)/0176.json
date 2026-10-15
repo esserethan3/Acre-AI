@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 176,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Deep Rock Oil Corp",
+   "grantor": "Lea, Ralph",
+   "kind": "Assign",
+   "inst_date": "10 4 51",
+   "file_date": "10 30 51",
+   "file_time": "",
+   "book": "22",
+   "page": "640",
+   "remarks": "Description in two lines: S/2 Sec 31233, B-35, T-1N (partly illegible); N/2 NE/4, Sec 36, B-36, T-1N"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 5 at top left. Only one entry on the page; all other lines are blank. The page has no Hour/Min filing columns, so file_time is empty. Right-margin tab marks (D) are printed and are not entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 255,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

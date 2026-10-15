@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 174,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Langley, dec C. W.",
+   "kind": "RWE",
+   "inst_date": "12 10 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "368",
+   "remarks": "Pt Sec 16, B-37, T-2N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Langley, dec C. W.",
+   "kind": "RWE",
+   "inst_date": "12 10 51",
+   "file_date": "12 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "391",
+   "remarks": "Pt of Sec 16, B-37, T-2-N"
+  },
+  {
+   "grantee": "E. L. Tipps",
+   "grantor": "Lane, W. D.",
+   "kind": "Min D.",
+   "inst_date": "- - 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "410",
+   "remarks": "Pt of Sec 17, B-35, T-1S"
+  },
+  {
+   "grantee": "Sam E. Hilburn",
+   "grantor": "Lane, W. D.",
+   "kind": "Min D.",
+   "inst_date": "1 29 51",
+   "file_date": "12 29 51",
+   "file_time": "",
+   "book": "64",
+   "page": "434",
+   "remarks": "Pt of SW/4 and NE/4 + S/2 of NW/4 Sec 17, B-35, T-1-S; 254.05 acres"
+  }
+ ],
+ "notes": "Page number 3. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column split into surname and given name. Only four entries; the rest of the page is blank. No filing time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 526,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

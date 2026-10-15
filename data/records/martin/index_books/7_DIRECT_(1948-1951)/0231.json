@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 231,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Pugh, et ux, N. D.",
+   "kind": "Affid",
+   "inst_date": "9 14 51",
+   "file_date": "9 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "118",
+   "remarks": "B-6 Link Addn in SE/4, Sec 14, B-36, T-4S"
+  },
+  {
+   "grantee": "R. O. Counts",
+   "grantor": "Petosky, Jack",
+   "kind": "Min D.",
+   "inst_date": "9 5 51",
+   "file_date": "9 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "144",
+   "remarks": "Sec 19, B-36, T-3N"
+  },
+  {
+   "grantee": "Paul K. Jones",
+   "grantor": "Pugh, et ux, N. D.",
+   "kind": "Roy D",
+   "inst_date": "10 3 51",
+   "file_date": "10 3 51",
+   "file_time": "",
+   "book": "64",
+   "page": "172",
+   "remarks": "NW/4, Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Peters, et al, John",
+   "kind": "Affid",
+   "inst_date": "10 30 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "574",
+   "remarks": "Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Grady Cluff & H. L. Keaton",
+   "grantor": "Pitman, et ux, I. J.",
+   "kind": "W. D.",
+   "inst_date": "12 21 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "406",
+   "remarks": "10 acres of SE cor Sec 43, B-36, T-4N"
+  }
+ ],
+ "notes": "Page number 75. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; surnames such as Pugh/Pitman and some grantee names are uncertain readings. Remaining lines are blank. No struck-through lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 634,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 328,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Michael E. Wurtz, Ex.",
+   "grantor": "Wurtz Estate, Charlotte H. W.",
+   "kind": "Photostat of Probate Court Order",
+   "inst_date": "6 30 49",
+   "file_date": "8 8 49",
+   "file_time": "",
+   "book": "56",
+   "page": "438",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. B. Hazard",
+   "grantor": "Wyatt, et ux, R. L.",
+   "kind": "W.D.",
+   "inst_date": "11 4 50",
+   "file_date": "11 13 50",
+   "file_time": "",
+   "book": "60",
+   "page": "96",
+   "remarks": "Lot in 3 Addn-Stanton"
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Wyatt, A. W.",
+   "kind": "Assign",
+   "inst_date": "3 12 51",
+   "file_date": "4 6 51",
+   "file_time": "",
+   "book": "21",
+   "page": "392",
+   "remarks": "SW/4, Sec 40, B-36, T-2-N"
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Wyatt, A. W.",
+   "kind": "Assign",
+   "inst_date": "3 13 51",
+   "file_date": "4 11 51",
+   "file_time": "",
+   "book": "21",
+   "page": "432",
+   "remarks": "NE/4, Sec 33, B-36, T-2-N"
+  },
+  {
+   "grantee": "F. L. Madison",
+   "grantor": "Wyatt, et ux, D. B.",
+   "kind": "W.D.",
+   "inst_date": "1 18 51",
+   "file_date": "6 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "115",
+   "remarks": "Lot 7, B-4, Ridglea Addn"
+  },
+  {
+   "grantee": "H. B. Dickenson",
+   "grantor": "Wyatt, A. W.",
+   "kind": "Assign",
+   "inst_date": "7 2 51",
+   "file_date": "7 17 51",
+   "file_time": "",
+   "book": "22",
+   "page": "448",
+   "remarks": "NE/4, Sec 33, B-36, T-2-N"
+  },
+  {
+   "grantee": "C. M. Pinkston",
+   "grantor": "Wyatt, et ux, D. B.",
+   "kind": "W.D.",
+   "inst_date": "11 4 51",
+   "file_date": "11 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "303",
+   "remarks": "Lot 6, B-4, Ridglea Addn"
+  }
+ ],
+ "notes": "Page 67, Direct General Index to Deeds, Martin County, Texas. Cottco Universal Index. Filing time columns are not present. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 823,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Xheau9WwMGTdN79xFjwxh3"
+ },
+ "read": "2026-10-15 06:22"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 188,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. A. Hitt Jr.",
+   "grantor": "Manning, et ux, J. S.",
+   "kind": "O,G+M Lse",
+   "inst_date": "8 24 50",
+   "file_date": "9 11 50",
+   "file_time": "",
+   "book": "19",
+   "page": "236",
+   "remarks": "Blks 7, 8 + 10 Graham Addn; Pt of Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Manning, J. S.",
+   "kind": "R/W D.",
+   "inst_date": "9 18 50",
+   "file_date": "10 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "392",
+   "remarks": "NE Cor of Leag 252, Ward Co Sch Ld"
+  },
+  {
+   "grantee": "T. A. Eiland",
+   "grantor": "Manning, Jr, et ux, J. S.",
+   "kind": "Min D. Reservship",
+   "inst_date": "10 17 50",
+   "file_date": "10 27 50",
+   "file_time": "",
+   "book": "59",
+   "page": "464",
+   "remarks": "Blks 6-7-8-9-10, Graham Addn; 320 ac of NW/4, Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Manning, Sr, etc, J. S.",
+   "kind": "Affid",
+   "inst_date": "7 23 51",
+   "file_date": "7 25 51",
+   "file_time": "",
+   "book": "62",
+   "page": "572",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kerr-McGee oil Ind Inc, et al",
+   "grantor": "Manning Jr, et al, J. S.",
+   "kind": "Amend O&L",
+   "inst_date": "7 15 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "23",
+   "page": "200",
+   "remarks": "Blks 6, 7, 8, 9 + 10 Graham Addn"
+  },
+  {
+   "grantee": "F. M. McLendon",
+   "grantor": "Manning, et al, J. S.",
+   "kind": "O,G+M Lse",
+   "inst_date": "6 28 51",
+   "file_date": "8 29 51",
+   "file_time": "",
+   "book": "23",
+   "page": "240",
+   "remarks": "B+9 W/2, Leag 252, Ward Co School Land B+9"
+  },
+  {
+   "grantee": "J. N. Brickston",
+   "grantor": "Manning, Jr, et ux, J. S.",
+   "kind": "W D",
+   "inst_date": "9 6 51",
+   "file_date": "9 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "101",
+   "remarks": "SW/4, Sec 11, B-36, T-1S"
+  }
+ ],
+ "notes": "Page 19, Direct General Index to Deeds, Martin County, Texas. All entries are grantor J. S. Manning. Rest of page blank. Handwriting is hard to read, so some descriptions are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 913,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

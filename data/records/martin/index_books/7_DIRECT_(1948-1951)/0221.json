@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 221,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Texas Company",
+   "grantor": "Newmont Oil Company",
+   "kind": "O&G+ML",
+   "inst_date": "8 25 48",
+   "file_date": "9 13 48",
+   "file_time": "",
+   "book": "14",
+   "page": "628",
+   "remarks": "NW/4 Sec 9, Blk 35, T2N"
+  },
+  {
+   "grantee": "Pacific Western Oil Corp",
+   "grantor": "North Central Texas Oil Co., The",
+   "kind": "Chg. of Dept",
+   "inst_date": "5 23 49",
+   "file_date": "5 26 49",
+   "file_time": "",
+   "book": "16",
+   "page": "255",
+   "remarks": "SW/4 Sec. 70, Blk \"B\", BrC Sur. (marginal note: error, See ?)"
+  },
+  {
+   "grantee": "Pacific Western Oil Corp",
+   "grantor": "North Central Texas Oil Co., Inc., The",
+   "kind": "Chg. of Dept",
+   "inst_date": "5 16 49",
+   "file_date": "5 26 49",
+   "file_time": "",
+   "book": "16",
+   "page": "256",
+   "remarks": "SW/4 Sec. 70, B \"B\" BrC Sur."
+  },
+  {
+   "grantee": "Emil Masbacher, Jr.",
+   "grantor": "North Central Texas Oil Co., Inc., The",
+   "kind": "M.D.",
+   "inst_date": "1 27 49",
+   "file_date": "9 20 49",
+   "file_time": "",
+   "book": "56",
+   "page": "513",
+   "remarks": "N1/2 + SW/4 Sec 69 - N1/2 + SW/4 Sec 70, Blk B, BrC Sur. (2 acres)"
+  },
+  {
+   "grantee": "L. B. Texas",
+   "grantor": "Newmont Oil Company",
+   "kind": "Roy. D.",
+   "inst_date": "7 17 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "638",
+   "remarks": "Secs 23, 39, 40, 41, 45+ 46, B-36, T-1S; 4518.5 acres"
+  },
+  {
+   "grantee": "O. D. Dillingham",
+   "grantor": "Northern Investment Co.",
+   "kind": "W. D.",
+   "inst_date": "3 31 53",
+   "file_date": "6 1 53",
+   "file_time": "",
+   "book": "69",
+   "page": "117",
+   "remarks": "N 8' Lot 8, Blk 9, B-42, Stanton"
+  }
+ ],
+ "notes": "Page 103 of Direct General Index to Deeds, Martin County, Texas. Grantor column not split into surname/given. Only six lines are filled; the rest are blank. Margin note on line 2 is partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 845,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

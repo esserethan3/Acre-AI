@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 21,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Earl Powell",
+   "grantor": "Blocker, H. S.",
+   "kind": "W.D.",
+   "inst_date": "11 18 44",
+   "file_date": "11 18 44",
+   "file_time": "",
+   "book": "49",
+   "page": "605",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "James T. Blocker",
+   "grantor": "Blocker, H. M.",
+   "kind": "W.D.",
+   "inst_date": "11 25 44",
+   "file_date": "12 11 44",
+   "file_time": "",
+   "book": "52",
+   "page": "93",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Cooperative Ref. Co.",
+   "grantor": "Black, Overton",
+   "kind": "Assy. O.L.",
+   "inst_date": "11 14 44",
+   "file_date": "12 12 44",
+   "file_time": "",
+   "book": "11",
+   "page": "46",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Richfield Oil Co.",
+   "grantor": "Black, Overton",
+   "kind": "Assy. O.L.",
+   "inst_date": "8 8 44",
+   "file_date": "12 28 44",
+   "file_time": "",
+   "book": "11",
+   "page": "70",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "L. B. Hedrick",
+   "grantor": "Bland, Cleo",
+   "kind": "W.D.",
+   "inst_date": "11 27 44",
+   "file_date": "1 18 45",
+   "file_time": "",
+   "book": "50",
+   "page": "256",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "A. D. Widner",
+   "grantor": "Blocker, H. S.",
+   "kind": "T.C.D.",
+   "inst_date": "1 24 45",
+   "file_date": "1 26 45",
+   "file_time": "",
+   "book": "50",
+   "page": "260",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "J. N. Wilson",
+   "grantor": "Blackford, J. S.",
+   "kind": "O.L.",
+   "inst_date": "2 20 45",
+   "file_date": "3 27 44",
+   "file_time": "",
+   "book": "11",
+   "page": "63",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "James A. Blocker",
+   "grantor": "Blocker, W. M. et ux",
+   "kind": "Q.C.D.",
+   "inst_date": "6 1 45",
+   "file_date": "6 6 45",
+   "file_time": "",
+   "book": "50",
+   "page": "387",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "James A. Blocker",
+   "grantor": "Blocker, W. M.",
+   "kind": "Rel. V.L.",
+   "inst_date": "6 1 45",
+   "file_date": "6 6 45",
+   "file_time": "",
+   "book": "50",
+   "page": "392",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Leon Arnett",
+   "grantor": "Blocker, James A. et ux",
+   "kind": "W.D.",
+   "inst_date": "6 1 45",
+   "file_date": "6 6 45",
+   "file_time": "",
+   "book": "50",
+   "page": "393",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Jack Jones",
+   "grantor": "Blocker, H. S.",
+   "kind": "W.D.",
+   "inst_date": "9 17 45",
+   "file_date": "10 6 45",
+   "file_time": "",
+   "book": "52",
+   "page": "179",
+   "remarks": "Lot 1 & N 1/2 of Lot 2 Blk 40 Stanton"
+  },
+  {
+   "grantee": "Y. D. McMurry",
+   "grantor": "Blandford, Mrs. C. C.",
+   "kind": "W.D.",
+   "inst_date": "4 9 46",
+   "file_date": "4 20 46",
+   "file_time": "",
+   "book": "51",
+   "page": "532",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "To The Public",
+   "grantor": "Blocker, J. W.",
+   "kind": "Affi.",
+   "inst_date": "5 14 46",
+   "file_date": "5 14 46",
+   "file_time": "",
+   "book": "51",
+   "page": "557",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Edmund Lom",
+   "grantor": "Blocker, J. W. et al",
+   "kind": "W.D.",
+   "inst_date": "1 16 46",
+   "file_date": "6 19 46",
+   "file_time": "",
+   "book": "51",
+   "page": "599",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Lewis M. McKee et ux",
+   "grantor": "Blagrave, C. S. et ux",
+   "kind": "W.D.",
+   "inst_date": "11 2 46",
+   "file_date": "11 2 46",
+   "file_time": "",
+   "book": "52",
+   "page": "329",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "W. A. Kaderli",
+   "grantor": "Blankenship, A. G.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "6 26 37",
+   "file_date": "1 21 47",
+   "file_time": "",
+   "book": "54",
+   "page": "33-4",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Albert Davis",
+   "grantor": "Blocker, H. S. et ux",
+   "kind": "W.D.",
+   "inst_date": "5 28 47",
+   "file_date": "5 29 47",
+   "file_time": "",
+   "book": "53",
+   "page": "144-5",
+   "remarks": "NE/4 Sec. 30, Blk 35, T-2-N 163 acres"
+  },
+  {
+   "grantee": "J. W. Angel",
+   "grantor": "Blankenship, W. L. et ux",
+   "kind": "Q.C. Deed",
+   "inst_date": "6 17 47",
+   "file_date": "8 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "273",
+   "remarks": "Lot 1, Blk 36, Stanton"
+  },
+  {
+   "grantee": "O. G. Brown et ux",
+   "grantor": "Black, Overton",
+   "kind": "Rel. O+G L.",
+   "inst_date": "12 14 47",
+   "file_date": "8 18 47",
+   "file_time": "",
+   "book": "13",
+   "page": "42",
+   "remarks": "E/2 Sec 25, Blk 36, T-1-N."
+  },
+  {
+   "grantee": "S. A. Wilson",
+   "grantor": "Bland, Cleo et ux",
+   "kind": "W.D.",
+   "inst_date": "9 18 47",
+   "file_date": "9 18 47",
+   "file_time": "",
+   "book": "53",
+   "page": "342-3",
+   "remarks": "Lots 1 & 2 in Blk. D North Stanton"
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Blagrave et al, A. B.",
+   "kind": "O.G.M.L.",
+   "inst_date": "9 19 47",
+   "file_date": "9 21 47",
+   "file_time": "",
+   "book": "13",
+   "page": "150",
+   "remarks": "Sec #?, Blk 34, Twp 2-N, T&P Ry Co. Survey"
+  }
+ ],
+ "notes": "Page 16, General Index to Deeds\u2014Grantors, Martin County, Texas. Surnames beginning Bl. Line 6 has a crossed-out/overwritten surname variant ('Blocker, Amy Bergie'), and the line has a second overwritten entry (W.D. 51 page 244/260, 3 27 44). Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2207,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BMor87LMpuZDawFPyDHK8k"
+ },
+ "read": "2026-10-15 06:22"
+}

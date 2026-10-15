@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 239,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. L. Stewart, et al",
+   "grantor": "Placid Oil Company",
+   "kind": "Rel O+G L",
+   "inst_date": "5 25 48",
+   "file_date": "6 3 48",
+   "file_time": "",
+   "book": "14",
+   "page": "209",
+   "remarks": "E/2 of SE/4 Sec 1, Blk 37, T-1S; 15 acres; See Lease Record Vol. 8, Page 356-9"
+  },
+  {
+   "grantee": "Eckstein Norton Est",
+   "grantor": "Plymouth Oil Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "3 17 49",
+   "file_date": "6 14 49",
+   "file_time": "",
+   "book": "16",
+   "page": "381",
+   "remarks": "Several tracts See Record; 160 acres"
+  },
+  {
+   "grantee": "Houston Oil Co of Texas",
+   "grantor": "Pan American Production Co, et al",
+   "kind": "Assignment of Rental Div",
+   "inst_date": "3 23 50",
+   "file_date": "4 12 50",
+   "file_time": "",
+   "book": "18",
+   "page": "84",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hunt Oil Co",
+   "grantor": "Pilot Oil + Gas Co",
+   "kind": "Assign of Dvs",
+   "inst_date": "11 10 50",
+   "file_date": "11 17 50",
+   "file_time": "",
+   "book": "19",
+   "page": "634",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 107, Direct General Index to Deeds, Martin County, Texas. Only four lines are filled in. The kind of instrument is partly unclear on rows 3 and 4. The grantor given-name column is empty throughout; names are written across both columns. Row 2's kind is a ditto mark, expanded from row 1.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 561,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

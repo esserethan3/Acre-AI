@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 216,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "L. A. Lewis, et ux",
+   "grantor": "Mid-Continent Pet. Corpn.",
+   "kind": "Rel Oil&Gas",
+   "inst_date": "1 7 48",
+   "file_date": "1 9 48",
+   "file_time": "",
+   "book": "15",
+   "page": "326",
+   "remarks": "S/2 Sec 42-T-4-N, Blk 36"
+  },
+  {
+   "grantee": "C. F. Sears",
+   "grantor": "Mid-Continent Petroleum Corp.",
+   "kind": "Rel Oil&Gas",
+   "inst_date": "5 29 49",
+   "file_date": "6 16 49",
+   "file_time": "",
+   "book": "16",
+   "page": "385",
+   "remarks": "NE/4 Sec 23, Blk 36, T2N, 160 acres"
+  },
+  {
+   "grantee": "C. F. Sears",
+   "grantor": "Mid-Continent Petroleum Corp.",
+   "kind": "Rel Oil&Gas",
+   "inst_date": "5 29 49",
+   "file_date": "6 16 49",
+   "file_time": "",
+   "book": "16",
+   "page": "384",
+   "remarks": "NE/4 Sec 39 + SE/4 Sec 20, Blk 35, T3N, 320 acres"
+  }
+ ],
+ "notes": "Page 111, Direct General Index to Deeds, Martin County, Texas (Cott Index). Only three lines are filled in. The first row is faint and hard to read, and its kind is read as 'Rel Oil&Gas' by comparison with the other rows. The third row uses ditto marks for grantor and grantee, and its kind is a ditto mark.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5296,
+  "output_tokens": 514,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

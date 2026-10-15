@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 87,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Roosevelt Williams",
+   "grantor": "Escobeda, Francisco et ux",
+   "kind": "W.D.",
+   "inst_date": "11 23 45",
+   "file_date": "11 23 45",
+   "file_time": "",
+   "book": "50",
+   "page": "418-419",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Joe Puga et ux",
+   "grantor": "Escobedas, Francisco et ux",
+   "kind": "W.D.",
+   "inst_date": "11 19 45",
+   "file_date": "11 20 45",
+   "file_time": "",
+   "book": "50",
+   "page": "414-415",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Epley, mrs Lenorah B.",
+   "kind": "affi",
+   "inst_date": "12 17 45",
+   "file_date": "12 17 45",
+   "file_time": "",
+   "book": "50",
+   "page": "459",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Albert B. Jack",
+   "grantor": "Equinoxe, Tomasa & Mike",
+   "kind": "W.D.",
+   "inst_date": "12 27 45",
+   "file_date": "12 27 45",
+   "file_time": "",
+   "book": "50",
+   "page": "484-5",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "D. E. Montez",
+   "grantor": "Equinones, Mike et al",
+   "kind": "W.D.",
+   "inst_date": "5 10 44",
+   "file_date": "12 30 45",
+   "file_time": "",
+   "book": "52",
+   "page": "221-222",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "James B. Gaston",
+   "grantor": "Escobedo, Francisco et ux",
+   "kind": "W.D.",
+   "inst_date": "10 31 45",
+   "file_date": "12 30 45",
+   "file_time": "",
+   "book": "52",
+   "page": "23-24",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Vidal Salles",
+   "grantor": "Escobedo, Francisco et ux",
+   "kind": "Pl.",
+   "inst_date": "2 7 45",
+   "file_date": "2 7 46",
+   "file_time": "",
+   "book": "50",
+   "page": "601-602",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Andrew Price et al",
+   "grantor": "Erwin, C. G. et ux",
+   "kind": "W.D.",
+   "inst_date": "2 20 46",
+   "file_date": "2 26 46",
+   "file_time": "",
+   "book": "51",
+   "page": "465-467",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Manuela Buturres Jaso",
+   "grantor": "Guinones, Mike",
+   "kind": "2 C.D.",
+   "inst_date": "2 22 46",
+   "file_date": "5 21 46",
+   "file_time": "",
+   "book": "52",
+   "page": "261",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Lucy Barker",
+   "grantor": "Equinones, Mike, et al",
+   "kind": "W.D.",
+   "inst_date": "11 3 45",
+   "file_date": "8 23 46",
+   "file_time": "",
+   "book": "53",
+   "page": "110-111",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Governor",
+   "grantor": "Epley, Mrs Lenorah B.",
+   "kind": "N.P. Bond",
+   "inst_date": "1 10 47",
+   "file_date": "1 11 47",
+   "file_time": "",
+   "book": "3",
+   "page": "563",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Epley, Lenorah B. + Ogal Avery",
+   "kind": "affidavit",
+   "inst_date": "1 28 47",
+   "file_date": "1 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "51-2",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "E. I. Jones et ux",
+   "grantor": "Escobedo, Francisco et ux",
+   "kind": "W.D.",
+   "inst_date": "7 14 47",
+   "file_date": "7 14 47",
+   "file_time": "",
+   "book": "53",
+   "page": "251-2",
+   "remarks": "Lots 7+8, Blk. 75 Stanton"
+  },
+  {
+   "grantee": "J. C. Scurlark",
+   "grantor": "Escobedo, Francisco et ux",
+   "kind": "W.D.",
+   "inst_date": "7 12 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "53",
+   "page": "264",
+   "remarks": "6, 75 Stanton"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Epley, Lenorah B. etal",
+   "kind": "affidavit",
+   "inst_date": "7 31 47",
+   "file_date": "7 31 47",
+   "file_time": "",
+   "book": "53",
+   "page": "268",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. D. Young",
+   "grantor": "Equinoney, mike",
+   "kind": "W.D.",
+   "inst_date": "3 3 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "53",
+   "page": "317",
+   "remarks": "Lots 7,8,9,10 + 11, Blk 94."
+  },
+  {
+   "grantee": "D. E. Montz",
+   "grantor": "Equinones, Mike",
+   "kind": "W.D.",
+   "inst_date": "6 28 47",
+   "file_date": "11 13 47",
+   "file_time": "",
+   "book": "54",
+   "page": "1589",
+   "remarks": "Lot 14 B 94 Stanton"
+  },
+  {
+   "grantee": "D. E. Montez",
+   "grantor": "Equinones, Mike + Tomasa M.",
+   "kind": "W.D.",
+   "inst_date": "12 5 47",
+   "file_date": "12 11 47",
+   "file_time": "",
+   "book": "53",
+   "page": "463-4",
+   "remarks": "Lot 5 Blk 94"
+  },
+  {
+   "grantee": "Mary E. Jens",
+   "grantor": "Equinones, Mike et ux",
+   "kind": "W.D.",
+   "inst_date": "7 29 47",
+   "file_date": "12 27 47",
+   "file_time": "",
+   "book": "54",
+   "page": "255",
+   "remarks": "Lot 12 Blk 94 Stanton"
+  }
+ ],
+ "notes": "Page number 14. Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Lower part of the page is blank. Some entries are hard to read, so the figures are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1922,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

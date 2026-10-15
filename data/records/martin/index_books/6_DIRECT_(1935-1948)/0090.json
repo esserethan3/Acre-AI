@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 90,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. F. Asey",
+   "grantor": "Eubanks, Eula",
+   "kind": "Rel.",
+   "inst_date": "11 15 45",
+   "file_date": "1 24 46",
+   "file_time": "",
+   "book": "51",
+   "page": "451-52",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Robert J. Edwards",
+   "grantor": "Etchison, Ralph",
+   "kind": "W.D.",
+   "inst_date": "7 13 46",
+   "file_date": "8 6 46",
+   "file_time": "",
+   "book": "53",
+   "page": "102-103",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. V. Tate",
+   "grantor": "Ezell, Mrs. Lela J - a widow",
+   "kind": "Trans. V.L.",
+   "inst_date": "9 14 46",
+   "file_date": "9 23 46",
+   "file_time": "",
+   "book": "52",
+   "page": "323-324",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Probate Proceedings",
+   "grantor": "Ezell, J. W. (Decd)",
+   "kind": "Will",
+   "inst_date": "2 14 20",
+   "file_date": "9 23 46",
+   "file_time": "",
+   "book": "52",
+   "page": "324-326",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mrs. Clyde Sims",
+   "grantor": "Evergreen Cemetery Association",
+   "kind": "W.D.",
+   "inst_date": "10 3 46",
+   "file_date": "11 4 46",
+   "file_time": "",
+   "book": "52",
+   "page": "392",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "E. L. Thomas",
+   "grantor": "Everett, C. N. et ux",
+   "kind": "W.D.",
+   "inst_date": "12 30 46",
+   "file_date": "1 6 47",
+   "file_time": "",
+   "book": "54",
+   "page": "10-11",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mizela Ballez",
+   "grantor": "Equinones, Joe",
+   "kind": "W.D.",
+   "inst_date": "12 31 29",
+   "file_date": "2 11 47",
+   "file_time": "",
+   "book": "54",
+   "page": "75",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "William Staas",
+   "grantor": "Ezell, Lela J.",
+   "kind": "Rel",
+   "inst_date": "1 31 47",
+   "file_date": "2 10 47",
+   "file_time": "",
+   "book": "54",
+   "page": "74",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "E. L. Thomas",
+   "grantor": "Everett, C. N.",
+   "kind": "Rel. V.L.",
+   "inst_date": "4 2 47",
+   "file_date": "4 9 47",
+   "file_time": "",
+   "book": "52",
+   "page": "560-561",
+   "remarks": "Lots 7-8-9-10-11 in Blk 35 in Stanton"
+  },
+  {
+   "grantee": "J. H. L. Johnson et ux",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "3 15 32",
+   "file_date": "7 25 47",
+   "file_time": "",
+   "book": "53",
+   "page": "261",
+   "remarks": "Lots 8 in Blk 43, Stanton Cem."
+  },
+  {
+   "grantee": "J. H. Currie",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "8 27 47",
+   "file_date": "8 29 47",
+   "file_time": "",
+   "book": "53",
+   "page": "321",
+   "remarks": "Lot 16, Blk 61."
+  },
+  {
+   "grantee": "W. D. Fortune",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "8 25 47",
+   "file_date": "11 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "166",
+   "remarks": "Lot 4-5 Blk 50"
+  },
+  {
+   "grantee": "Thelma E. Whitehead",
+   "grantor": "Evarts, E. E.",
+   "kind": "Lis Pen",
+   "inst_date": "12 10 47",
+   "file_date": "12 1 47",
+   "file_time": "",
+   "book": "54",
+   "page": "2013",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTORS - Martin County, Texas; section 16-A. Handwritten; several readings uncertain (e.g. last row kind and page, some surnames).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1359,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

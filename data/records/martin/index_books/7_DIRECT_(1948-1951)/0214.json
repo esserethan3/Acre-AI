@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 214,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "E.E. Everts",
+   "grantor": "Martin County",
+   "kind": "H.D.",
+   "inst_date": "9 30 48",
+   "file_date": "10 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grady Acuff + H.G. Kutos",
+   "grantor": "Murray Company, The",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "444",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Grady Acuff + H.G. Kutos",
+   "grantor": "Murray Company, The",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "445",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Grady Acuff + H.G. Kutos",
+   "grantor": "Murray Company, The",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "446",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Grady Acuff + H.G. Kutos",
+   "grantor": "Murray Company, The",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "447",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Grady Acuff + H.G. Kutos",
+   "grantor": "Murray Company, The",
+   "kind": "Release",
+   "inst_date": "12 9 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "448",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Grady Acuff + H.G. Kutos",
+   "grantor": "Murray Company, The",
+   "kind": "Release",
+   "inst_date": "1 25 50",
+   "file_date": "1 27 50",
+   "file_time": "",
+   "book": "57",
+   "page": "311",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Mabee Petroleum Corp",
+   "grantor": "Mabee Oil & Gas Company",
+   "kind": "Assign",
+   "inst_date": "9 1 50",
+   "file_date": "9 18 50",
+   "file_time": "",
+   "book": "19",
+   "page": "282",
+   "remarks": "Sec 14, B-39, T-2N"
+  },
+  {
+   "grantee": "Mabee Petroleum Corp",
+   "grantor": "Mabee Oil & Gas Company",
+   "kind": "Assign",
+   "inst_date": "9 1 50",
+   "file_date": "9 18 50",
+   "file_time": "",
+   "book": "19",
+   "page": "284",
+   "remarks": "Sec 11, B-39, T-1N"
+  },
+  {
+   "grantee": "H.W. Madison",
+   "grantor": "Martin County, Judge of",
+   "kind": "W.D.",
+   "inst_date": "4 24 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "61",
+   "page": "610",
+   "remarks": "Lot 2, B-21, Stanton 8 ac"
+  },
+  {
+   "grantee": "A.D. Thompson",
+   "grantor": "Martin County",
+   "kind": "Judgment",
+   "inst_date": "5 2 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "7",
+   "remarks": "SW/4, Sec 7, B-36, T-3N"
+  },
+  {
+   "grantee": "A.D. Thompson",
+   "grantor": "Martin County",
+   "kind": "Award of Jury of View",
+   "inst_date": "5 2 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "8",
+   "remarks": ""
+  },
+  {
+   "grantee": "W.C. Holcomb",
+   "grantor": "Martin County, et al, Judge of",
+   "kind": "Agree",
+   "inst_date": "4 5 51",
+   "file_date": "5 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "19",
+   "remarks": "N/2, Sec 7, B-35, T-3N"
+  },
+  {
+   "grantee": "G.W. Alsup",
+   "grantor": "Martin County Com's Court",
+   "kind": "Deed",
+   "inst_date": "7 23 51",
+   "file_date": "7 24 51",
+   "file_time": "",
+   "book": "62",
+   "page": "569",
+   "remarks": "Lot 5, Bl. 27, Stanton 61 acres"
+  },
+  {
+   "grantee": "Russell Maguire",
+   "grantor": "Maguire Industries, Inc",
+   "kind": "Roy D",
+   "inst_date": "4 20 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "575",
+   "remarks": "SE/4, Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Russell Maguire",
+   "grantor": "Maguire Industries, Inc",
+   "kind": "Roy D",
+   "inst_date": "4 20 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "577",
+   "remarks": "NE/4, Sec 1, B-36, T-1S NW/4 + N/2 of ?"
+  },
+  {
+   "grantee": "Russell Maguire",
+   "grantor": "Maguire Industries, Inc",
+   "kind": "Roy D",
+   "inst_date": "4 20 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "578",
+   "remarks": "NE/4, Sec 12, B-36, T-1S"
+  },
+  {
+   "grantee": "Russell Maguire",
+   "grantor": "Maguire Industries, Inc",
+   "kind": "Roy D.",
+   "inst_date": "4 20 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "580",
+   "remarks": "W/2, Sec 1, B-36, T-1S"
+  },
+  {
+   "grantee": "J.E. Mabee, et ux",
+   "grantor": "Mabee Petroleum Company",
+   "kind": "Release O,+G.L.",
+   "inst_date": "9 1 51",
+   "file_date": "12 21 51",
+   "file_time": "",
+   "book": "23",
+   "page": "371",
+   "remarks": "Sec. 11, B-39, T-1-N"
+  },
+  {
+   "grantee": "J.E. Mabee, et ux",
+   "grantor": "Mabee Petroleum Company",
+   "kind": "Release O,&G.L.",
+   "inst_date": "9 1 51",
+   "file_date": "12 21 51",
+   "file_time": "",
+   "book": "23",
+   "page": "372",
+   "remarks": "Sec. 14, B-39, T-2-N"
+  },
+  {
+   "grantee": "Federal Land Bank, Houston",
+   "grantor": "Midland Production Credit Ass'n.",
+   "kind": "Transfer + assign",
+   "inst_date": "10 10 51",
+   "file_date": "12 31 51",
+   "file_time": "",
+   "book": "MMN 3",
+   "page": "174",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 101 of Direct General Index to Deeds, Martin County, Texas. Grantor given as written in a single column (surname/given name not split). No struck-through lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2179,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

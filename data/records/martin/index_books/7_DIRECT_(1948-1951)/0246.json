@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 246,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bess K. Rider",
+   "grantor": "Rider, Charles R.",
+   "kind": "Ray D.",
+   "inst_date": "8 3 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "63",
+   "page": "352",
+   "remarks": "Several Sections, See Record"
+  },
+  {
+   "grantee": "Nathan R. Allen",
+   "grantor": "Rider, Charles R.",
+   "kind": "Ray D.",
+   "inst_date": "8 3 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "63",
+   "page": "354",
+   "remarks": "Several Sections, See Record"
+  },
+  {
+   "grantee": "John J. Redfern, et al",
+   "grantor": "Redfern, Jr, John J.",
+   "kind": "Ray D.",
+   "inst_date": "8 29 51",
+   "file_date": "8 30 51",
+   "file_time": "",
+   "book": "64",
+   "page": "52",
+   "remarks": "Sec 10, B-38, T-1N"
+  },
+  {
+   "grantee": "John J. Redfern, Jr",
+   "grantor": "Redfern, et al, John J.",
+   "kind": "Partition Gatty",
+   "inst_date": "7 3 48",
+   "file_date": "8 30 51",
+   "file_time": "",
+   "book": "64",
+   "page": "53",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ray Kelly, et ux",
+   "grantor": "Reed, Bunnie",
+   "kind": "W.D.",
+   "inst_date": "7 24 51",
+   "file_date": "9 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "105",
+   "remarks": "Pt of Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Gladys Holt Cowden",
+   "grantor": "Reiger, Paul J.",
+   "kind": "Q.C.D.",
+   "inst_date": "9 26 51",
+   "file_date": "9 29 51",
+   "file_time": "",
+   "book": "64",
+   "page": "153",
+   "remarks": "Sec 20+30, B-39, Sec 8+18, B-40, T-1N"
+  },
+  {
+   "grantee": "Nathan R. Allen",
+   "grantor": "Rider, Charles R.",
+   "kind": "Min D.",
+   "inst_date": "10 5 51",
+   "file_date": "10 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "217",
+   "remarks": "Labor 1, League 259, Borden Co. Sch Land"
+  },
+  {
+   "grantee": "Francis J. Allen",
+   "grantor": "Rider, Charles R.",
+   "kind": "Min D.",
+   "inst_date": "10 5 51",
+   "file_date": "10 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "218",
+   "remarks": "Labor 1, League 259, Borden Co. Sch Land"
+  },
+  {
+   "grantee": "Carl L. Maxey",
+   "grantor": "Rider, Charles R.",
+   "kind": "Min D.",
+   "inst_date": "10 5 51",
+   "file_date": "10 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "219",
+   "remarks": "Labor 1, League 259, Borden Co. Sch Land"
+  },
+  {
+   "grantee": "Bess K. Rider",
+   "grantor": "Rider, Charles R.",
+   "kind": "Min D.",
+   "inst_date": "10 5 51",
+   "file_date": "10 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "221",
+   "remarks": "Labor 1, League 259, Borden Co. Sch Land"
+  },
+  {
+   "grantee": "Gael Agan",
+   "grantor": "Rider, Charles R.",
+   "kind": "Min D.",
+   "inst_date": "10 5 51",
+   "file_date": "10 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "222",
+   "remarks": "Labor 1, League 259, Borden Co. Sch Land, E/80 ac of"
+  },
+  {
+   "grantee": "J. B. McReynolds, et al",
+   "grantor": "Richter, et vir, Ollie Belle",
+   "kind": "Min D.",
+   "inst_date": "6 5 51",
+   "file_date": "10 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "539",
+   "remarks": "Sec 5, B-OH, RN7 Survey"
+  }
+ ],
+ "notes": "Page numbered 91, Martin County, Texas. Handwriting is hard to read; some names and descriptions are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1333,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

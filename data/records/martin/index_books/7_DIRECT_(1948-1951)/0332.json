@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 332,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A. B. Ebbersol",
+   "grantor": "Zimmerman, H. M.",
+   "kind": "Transfer L.",
+   "inst_date": "9 18 45",
+   "file_date": "1 12 48",
+   "file_time": "",
+   "book": "54",
+   "page": "349",
+   "remarks": "Lot 12, Blk 85"
+  },
+  {
+   "grantee": "Ralph Hedrick",
+   "grantor": "Zimmerman, Mrs. Georgia M.",
+   "kind": "Cil V.L.",
+   "inst_date": "1 28 48",
+   "file_date": "2 9 48",
+   "file_time": "",
+   "book": "53",
+   "page": "559",
+   "remarks": "Lots 9+10 in Blk 85"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Zimmerman, etux, H. M.",
+   "kind": "OG+M L.",
+   "inst_date": "2 28 48",
+   "file_date": "5 4 48",
+   "file_time": "",
+   "book": "14",
+   "page": "64",
+   "remarks": "S/2 of N/2 Sec 31, Blk 36, T 1N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Zimmerman, etux, H. M.",
+   "kind": "Designation Homestead",
+   "inst_date": "4 4 49",
+   "file_date": "4 12 49",
+   "file_time": "",
+   "book": "56",
+   "page": "211",
+   "remarks": "N/2 Lots 1,2,3+4, Blk 30"
+  },
+  {
+   "grantee": "Eleanor Derrick Doern",
+   "grantor": "Zimmerman, etux, H. M.",
+   "kind": "Roy D.",
+   "inst_date": "11 2 50",
+   "file_date": "11 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "548",
+   "remarks": "S/2 200 ac, Sec 31, B-36, T-1N, 6 ac?"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Zimmerman, H. M.",
+   "kind": "RWE",
+   "inst_date": "2 21 51",
+   "file_date": "2 27 51",
+   "file_time": "",
+   "book": "60",
+   "page": "558",
+   "remarks": "N/60 ft of Sec 31, B-36, T-1N"
+  },
+  {
+   "grantee": "E. J. Arrington, et ux",
+   "grantor": "Zimmerman, et ux, H. M.",
+   "kind": "W.D.",
+   "inst_date": "2 17 51",
+   "file_date": "4 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "53",
+   "remarks": "Lots 1,2,3,4,5, B-30, Stanton; N/60 ft of Lots 1,2,3,4,5 in"
+  },
+  {
+   "grantee": "Jefferson Standard Life Ins Co",
+   "grantor": "Zimmerman, H. M.",
+   "kind": "Ex V.L.",
+   "inst_date": "3 1 51",
+   "file_date": "4 18 51",
+   "file_time": "",
+   "book": "62",
+   "page": "156",
+   "remarks": "B-30, Stanton; N/60 ft of Lots 1,2,3,4,5 in"
+  },
+  {
+   "grantee": "Jefferson Standard Life Ins Co",
+   "grantor": "Zimmerman, H. M.",
+   "kind": "Ex V.L. N.",
+   "inst_date": "5 12 51",
+   "file_date": "5 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "78",
+   "remarks": "Blk-30, Stanton; N/60 ft of Lots 1,2,3,4,5"
+  },
+  {
+   "grantee": "Jefferson Standard Life Ins Co",
+   "grantor": "Zimmerman, et ux, H. M.",
+   "kind": "Ex V.L.",
+   "inst_date": "- - 51",
+   "file_date": "6 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "421",
+   "remarks": "B-30, Stanton"
+  },
+  {
+   "grantee": "W. O. Rehmeyer",
+   "grantor": "Zimmerman, H. M.",
+   "kind": "Min D.",
+   "inst_date": "6 30 51",
+   "file_date": "? 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "532",
+   "remarks": "Pt. Sec 31, B-36, T-1-N"
+  }
+ ],
+ "notes": "Page 77 of Direct General Index to Deeds, Martin County, Texas (Cott index). All entries are grantor Zimmerman, H. M. Handwritten; some readings uncertain. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1382,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Xheau9WwMGTdN79xFjwxh3"
+ },
+ "read": "2026-10-15 06:22"
+}

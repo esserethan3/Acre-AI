@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 142,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. C. Thomas",
+   "grantor": "Holmes, Cora",
+   "kind": "Sub of/A",
+   "inst_date": "10 9 50",
+   "file_date": "11 6 50",
+   "file_time": "",
+   "book": "19",
+   "page": "571",
+   "remarks": "SE/4, Sec 25, B-35, T-1N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Holcomb, et ux, I.J.",
+   "kind": "R/W.D.",
+   "inst_date": "9 18 50",
+   "file_date": "12 6 50",
+   "file_time": "",
+   "book": "60",
+   "page": "136",
+   "remarks": "Sec 42, B-36, T-3N"
+  },
+  {
+   "grantee": "J. W. Muir",
+   "grantor": "Holloway, et ux, I.J.",
+   "kind": "W.D.",
+   "inst_date": "12 28 50",
+   "file_date": "12 28 50",
+   "file_time": "",
+   "book": "60",
+   "page": "287",
+   "remarks": "E/2, SW/4, Sec 47, B-36, T-1N; 1/15 of SW/4, Sec 2, B-36, T-1S; 1/24?"
+  },
+  {
+   "grantee": "C. B. Lawrence",
+   "grantor": "Hallas, Jr., Opal Billings",
+   "kind": "O&GL.",
+   "inst_date": "12 27 50",
+   "file_date": "1 20 51",
+   "file_time": "",
+   "book": "20",
+   "page": "355",
+   "remarks": "S/2, Sec 33, B-35, T-2N; int in"
+  },
+  {
+   "grantee": "Barbra Lue Billings",
+   "grantor": "Hallas, Jr., Opal Billings",
+   "kind": "Chattel Mortgage",
+   "inst_date": "1 25 51",
+   "file_date": "2 6 51",
+   "file_time": "",
+   "book": "61",
+   "page": "194",
+   "remarks": "S/2, Sec 33, B-35, T-2N"
+  },
+  {
+   "grantee": "City of Stanton",
+   "grantor": "Holloway, et al, I.J.",
+   "kind": "Easement",
+   "inst_date": "3 5 51",
+   "file_date": "3 10 51",
+   "file_time": "",
+   "book": "61",
+   "page": "359",
+   "remarks": "B-7, Links Addn; Pt of"
+  },
+  {
+   "grantee": "Lois Madison",
+   "grantor": "Holloway, et ux, I.J.",
+   "kind": "W.D.",
+   "inst_date": "3 9 51",
+   "file_date": "3 14 51",
+   "file_time": "",
+   "book": "60",
+   "page": "585",
+   "remarks": "SW/4, Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Chas. A. Houston",
+   "grantor": "Hague, Jr., et ux, W.J.",
+   "kind": "D.T.&M.L.",
+   "inst_date": "2 22 51",
+   "file_date": "3 21 51",
+   "file_time": "",
+   "book": "21",
+   "page": "291",
+   "remarks": "NW/4, Sec 31, B-36, T-4N"
+  },
+  {
+   "grantee": "C. E. McConghey",
+   "grantor": "Holcomb, et ux, E.B.",
+   "kind": "Roy D.",
+   "inst_date": "2 13 51",
+   "file_date": "3 21 51",
+   "file_time": "",
+   "book": "60",
+   "page": "605",
+   "remarks": "Sec 39+40, B-35, T-3N"
+  },
+  {
+   "grantee": "S. F. Hurlbut",
+   "grantor": "Hoblitzelle, Karl",
+   "kind": "Roy D.",
+   "inst_date": "3 19 51",
+   "file_date": "4 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "51",
+   "remarks": "Sec 47, B-34, T-3N; Pt of; marginal note 'Reverse'"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Holcomb, W. C.",
+   "kind": "R.W.E.",
+   "inst_date": "4 3 51",
+   "file_date": "4 10 51",
+   "file_time": "",
+   "book": "62",
+   "page": "96",
+   "remarks": "Sec 7, B-35, T-3N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hollandsworth, Dec'd, J. E.",
+   "kind": "Dec of Int.",
+   "inst_date": "4 19 51",
+   "file_date": "5 9 51",
+   "file_time": "",
+   "book": "63",
+   "page": "28",
+   "remarks": "S/2, Sec 3, B-35, T-2N"
+  },
+  {
+   "grantee": "J. N. Bartley",
+   "grantor": "Hoey, W. L.",
+   "kind": "Min D.",
+   "inst_date": "5 21 51",
+   "file_date": "5 28 51",
+   "file_time": "",
+   "book": "62",
+   "page": "378",
+   "remarks": "SE/4 of SE/4, Sec 27, B-35, T-1N; 40 ft plot in"
+  },
+  {
+   "grantee": "L. A. Wren",
+   "grantor": "Holder, et ux, Fred E.",
+   "kind": "W.D.",
+   "inst_date": "5 26 51",
+   "file_date": "6 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "431",
+   "remarks": "Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Claude L. Rawlin",
+   "grantor": "Holloway, et ux, I.J.",
+   "kind": "W.D.",
+   "inst_date": "9 1 51",
+   "file_date": "9 5 51",
+   "file_time": "",
+   "book": "64",
+   "page": "69",
+   "remarks": "N/2 of NW/4, B-7, Links Addn"
+  },
+  {
+   "grantee": "G. I. Madison, L. C. Madison, Archie Holmes",
+   "grantor": "Holder, et ux, L. P.",
+   "kind": "W.D.",
+   "inst_date": "9 10 51",
+   "file_date": "11 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "302",
+   "remarks": "Lots one & two in Block 4, in Ridgelea addition"
+  },
+  {
+   "grantee": "R. D. & J. M. Burleson",
+   "grantor": "Holloway, et ux, H. E.",
+   "kind": "W.D.",
+   "inst_date": "11 26 51",
+   "file_date": "11 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "322",
+   "remarks": "NW/4, Sec 2, B-36, T-1S"
+  }
+ ],
+ "notes": "Page number 65. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames Hol-; no hour/min columns. Lower page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1999,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

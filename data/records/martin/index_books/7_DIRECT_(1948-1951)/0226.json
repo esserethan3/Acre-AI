@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 226,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sydnor Oden, et al",
+   "grantor": "Parry, W E",
+   "kind": "Assign",
+   "inst_date": "11 6 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "13",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "Thomas Hopper",
+   "grantor": "Parker, et ux, Fred",
+   "kind": "Ray D.",
+   "inst_date": "10 2 50",
+   "file_date": "1 9 51",
+   "file_time": "",
+   "book": "60",
+   "page": "328",
+   "remarks": "N/2, Sec 47, B-A, B+C"
+  },
+  {
+   "grantee": "W. C. Kadeli, et ux",
+   "grantor": "Parrish, et ux, B.C.",
+   "kind": "W.D.",
+   "inst_date": "1 13 51",
+   "file_date": "1 18 51",
+   "file_time": "",
+   "book": "61",
+   "page": "100",
+   "remarks": "Lots 6+7, B-A, North Stanton"
+  },
+  {
+   "grantee": "Mrs Frank Graves",
+   "grantor": "Parker, et al, Byrda Robertson",
+   "kind": "Rel VL",
+   "inst_date": "12 1 50",
+   "file_date": "1 12 51",
+   "file_time": "",
+   "book": "60",
+   "page": "426",
+   "remarks": "Lot 1, B-5, Stanton"
+  },
+  {
+   "grantee": "Virginia Steinberger",
+   "grantor": "Parham, S. L.",
+   "kind": "Roy D",
+   "inst_date": "4 2 49",
+   "file_date": "1 24 51",
+   "file_time": "",
+   "book": "61",
+   "page": "113",
+   "remarks": "W/2, Sec 45, B-37, T-1N"
+  },
+  {
+   "grantee": "Virginia Steinberger",
+   "grantor": "Parham, S. L.",
+   "kind": "Min D.",
+   "inst_date": "3 13 50",
+   "file_date": "1 24 51",
+   "file_time": "",
+   "book": "61",
+   "page": "115",
+   "remarks": "NE/4 (Extra county), SE/4, Sec 5, B-41, T-2N"
+  },
+  {
+   "grantee": "Southland Royalty Co.",
+   "grantor": "Parham, S. L.",
+   "kind": "Min D.",
+   "inst_date": "1 24 51",
+   "file_date": "2 9 51",
+   "file_time": "",
+   "book": "61",
+   "page": "217",
+   "remarks": "Sec 22, Bl 37, T-1N"
+  },
+  {
+   "grantee": "Southland Royalty Co",
+   "grantor": "Parham, S. L.",
+   "kind": "Min D.",
+   "inst_date": "2 5 51",
+   "file_date": "2 14 51",
+   "file_time": "",
+   "book": "61",
+   "page": "226",
+   "remarks": "S/2, Sec 33, B-37, T-1-N"
+  },
+  {
+   "grantee": "Marshall & Winston, Inc",
+   "grantor": "Parham, S. L.",
+   "kind": "Min D.",
+   "inst_date": "2 5 51",
+   "file_date": "2 23 51",
+   "file_time": "",
+   "book": "60",
+   "page": "533",
+   "remarks": "Sec 32, B-37, T-1N"
+  },
+  {
+   "grantee": "V. P. Baker",
+   "grantor": "Parham, S. L.",
+   "kind": "Min D.",
+   "inst_date": "3 7 51",
+   "file_date": "3 13 51",
+   "file_time": "",
+   "book": "61",
+   "page": "366",
+   "remarks": "Sec 33, B-37, T-1N, 8 A?"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Patton, M M",
+   "kind": "RWE",
+   "inst_date": "3 22 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "617",
+   "remarks": "Sec 7, B-34, T-2N"
+  },
+  {
+   "grantee": "W. G. Hover",
+   "grantor": "Parker, S. A.",
+   "kind": "Roy D.",
+   "inst_date": "3 19 51",
+   "file_date": "4 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "479",
+   "remarks": "Sec 12, B-39, T-1N"
+  },
+  {
+   "grantee": "The Texas Co",
+   "grantor": "Parker, et ux, T. R.",
+   "kind": "OG&ML",
+   "inst_date": "4 25 51",
+   "file_date": "6 2 51",
+   "file_time": "",
+   "book": "23",
+   "page": "31",
+   "remarks": "NW/4, Sec 23, B-35, T-2N"
+  },
+  {
+   "grantee": "The Texas Co",
+   "grantor": "Parker, et ux, T. R.",
+   "kind": "OG&ML",
+   "inst_date": "4 25 51",
+   "file_date": "6 2 51",
+   "file_time": "",
+   "book": "53",
+   "page": "36",
+   "remarks": "NE/4, Sec 23, B-35, T-2N"
+  }
+ ],
+ "notes": "Page number 69. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor given-name column separate. Rest of page blank. Handwriting is hard to read; some values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1537,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

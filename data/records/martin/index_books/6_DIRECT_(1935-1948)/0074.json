@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 74,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The public",
+   "grantor": "Davenport, H. W.",
+   "kind": "affidavit",
+   "inst_date": "8 12 47",
+   "file_date": "8 15 47",
+   "file_time": "",
+   "book": "53",
+   "page": "295",
+   "remarks": "230 ft. 150 ft. in Lenorah"
+  },
+  {
+   "grantee": "J. R. Sharp",
+   "grantor": "Deats, Otto",
+   "kind": "assign o+g L.",
+   "inst_date": "7 25 47",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "13",
+   "page": "113",
+   "remarks": "Labor 3, League 259 Borden Co. Sch. Land. 177.12"
+  },
+  {
+   "grantee": "J. R. Sharp",
+   "grantor": "Deats, Otto",
+   "kind": "assign o+g L.",
+   "inst_date": "7 25 47",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "13",
+   "page": "114",
+   "remarks": "Labor 8+9, League 259 Borden Co. Sch. Land. (354.24)"
+  },
+  {
+   "grantee": "J. R. Sharp",
+   "grantor": "Deats, Otto",
+   "kind": "mineral",
+   "inst_date": "7 25 47",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "54",
+   "page": "110",
+   "remarks": "Labor 3, League 259, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "J. R. Sharp",
+   "grantor": "Deats, Otto",
+   "kind": "mineral",
+   "inst_date": "7 25 47",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "54",
+   "page": "111",
+   "remarks": "Labor 8+9, League 259 Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Dickenson, E. B.",
+   "kind": "o.g.+m L",
+   "inst_date": "9 2 47",
+   "file_date": "9 29 47",
+   "file_time": "",
+   "book": "13",
+   "page": "122",
+   "remarks": "S/2 Sec 10, Blk 37, 1-N."
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Rest of page blank. Surname of first entry read as Davenport (handwriting reads like 'Deavenport'); 'Deats' is a best reading of 'Deate'. Kind for rows 2-3 is 'assign' over 'o+g L.' and the ditto in rows 3 and 5 was expanded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 797,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

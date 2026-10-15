@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 248,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "O. C. Kelly et ux",
+   "grantor": "Ringener, et ux, H. A.",
+   "kind": "W.D.",
+   "inst_date": "11 14 49",
+   "file_date": "11 16 49",
+   "file_time": "",
+   "book": "56",
+   "page": "621",
+   "remarks": "Blk 16, Stanton Heights"
+  },
+  {
+   "grantee": "Fay Wade",
+   "grantor": "Rives, Ray Eugene",
+   "kind": "W.D.",
+   "inst_date": "5 30 50",
+   "file_date": "6 19 50",
+   "file_time": "",
+   "book": "58",
+   "page": "302",
+   "remarks": "E/2 of B-A16, East Addn, Stanton"
+  },
+  {
+   "grantee": "J. C. Clearman",
+   "grantor": "Rives, et ux, Ray Eugene",
+   "kind": "W.D.",
+   "inst_date": "10 13 50",
+   "file_date": "11 14 50",
+   "file_time": "",
+   "book": "59",
+   "page": "536",
+   "remarks": "W/2, B-A16, E Addn, Stanton, pt of"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Ringener, W. J.",
+   "kind": "RWE",
+   "inst_date": "2 16 51",
+   "file_date": "2 16 51",
+   "file_time": "",
+   "book": "60",
+   "page": "512",
+   "remarks": "SE/4, Sec 35, B-36, T-1-S; W/2 B-39, 1st addn"
+  },
+  {
+   "grantee": "Mrs Beatrice Strant",
+   "grantor": "Reynolds, et vir, Margaret Strant",
+   "kind": "Q.C.D.",
+   "inst_date": "1 4 40",
+   "file_date": "3 19 51",
+   "file_time": "",
+   "book": "61",
+   "page": "408",
+   "remarks": "S/2, Lot 16, B-27, Stanton"
+  },
+  {
+   "grantee": "Lewis B. Rix",
+   "grantor": "Rix, et al, Paul A.",
+   "kind": "W.D.",
+   "inst_date": "3 - 51",
+   "file_date": "4 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "475",
+   "remarks": "Lot 12, B-91, Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Rix, et al, W. W.",
+   "kind": "Heirship Affid",
+   "inst_date": "4 11 51",
+   "file_date": "4 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "135",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 93. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor split into surname and given name columns. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 817,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B2wXnhUGtYuXb9fWYPuwM8"
+ },
+ "read": "2026-10-15 06:22"
+}

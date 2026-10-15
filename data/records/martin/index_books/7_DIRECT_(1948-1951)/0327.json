@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 327,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gilbert G. Wright, Jr., etal",
+   "grantor": "Wright, Dela Slaughter",
+   "kind": "Mineral D.",
+   "inst_date": "12 30 47",
+   "file_date": "1 22 48",
+   "file_time": "",
+   "book": "55",
+   "page": "528-9",
+   "remarks": "NW/4 Sec 28, Blk 34, T-3-N; 160 A"
+  },
+  {
+   "grantee": "Gilbert G. Wright, Jr., etal",
+   "grantor": "Wright, Dela Slaughter",
+   "kind": "Min. D.",
+   "inst_date": "12 30 47",
+   "file_date": "1 24 48",
+   "file_time": "",
+   "book": "53",
+   "page": "584-5",
+   "remarks": "Several tracts; See Record"
+  },
+  {
+   "grantee": "Gilbert G. Wright, Jr., etal",
+   "grantor": "Wright, Dela Slaughter",
+   "kind": "W.D.",
+   "inst_date": "11 19 48",
+   "file_date": "11 26 48",
+   "file_time": "",
+   "book": "55",
+   "page": "373",
+   "remarks": "NW/4 Sec. 28, B-34-T-3N; 160"
+  },
+  {
+   "grantee": "Ben T. Rogers",
+   "grantor": "Wright, Jr., et al, Gilbert G.",
+   "kind": "O&GL",
+   "inst_date": "12 10 48",
+   "file_date": "1 18 49",
+   "file_time": "",
+   "book": "15",
+   "page": "495",
+   "remarks": "NE/4 and SW/4 of Sec. 7, Blk 37, T-1S; 320"
+  },
+  {
+   "grantee": "P. B. Davenport",
+   "grantor": "Wright, et ux, Ray",
+   "kind": "W.D.",
+   "inst_date": "1 18 49",
+   "file_date": "1 18 49",
+   "file_time": "",
+   "book": "55",
+   "page": "630",
+   "remarks": "Lot 12, Blk 85, Stanton"
+  },
+  {
+   "grantee": "Michael E. Wurtz",
+   "grantor": "Wurtz, Dec'd, Charlotte H. W.",
+   "kind": "Cert. Copy Pr. Pet.",
+   "inst_date": "2 14 49",
+   "file_date": "3 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "106",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gene Goff",
+   "grantor": "Wurtz, Michael E.",
+   "kind": "O&G Ms.",
+   "inst_date": "1 15 49",
+   "file_date": "3 26 49",
+   "file_time": "",
+   "book": "16",
+   "page": "53",
+   "remarks": "N/2 Sec 20, Blk 35, T-2N; 320"
+  },
+  {
+   "grantee": "L. B. Hedrick",
+   "grantor": "Wright, et ux, Ray",
+   "kind": "W.D.",
+   "inst_date": "6 23 48",
+   "file_date": "7 1 49",
+   "file_time": "",
+   "book": "56",
+   "page": "341",
+   "remarks": "Part Sec 24, Blk 36, T1S"
+  },
+  {
+   "grantee": "Michael E. Wurtz, Ex",
+   "grantor": "Wurtz Estate, Charlotte H. W.",
+   "kind": "Ph. Copy Pr. Court",
+   "inst_date": "6 30 49",
+   "file_date": "8 8 49",
+   "file_time": "",
+   "book": "56",
+   "page": "438",
+   "remarks": ""
+  },
+  {
+   "grantee": "G. W. Alsup",
+   "grantor": "Wren, et vir, Mrs. Ila",
+   "kind": "W.D.",
+   "inst_date": "8 9 49",
+   "file_date": "8 11 49",
+   "file_time": "",
+   "book": "56",
+   "page": "455",
+   "remarks": "Pt. of Lots 1, 2 & 3, Blk 7, Stanton"
+  },
+  {
+   "grantee": "L. Carroll",
+   "grantor": "Wright, et ux, Harold Vernon",
+   "kind": "Power of Atty",
+   "inst_date": "11 17 49",
+   "file_date": "12 22 49",
+   "file_time": "",
+   "book": "57",
+   "page": "153",
+   "remarks": "Blk 24, League 264, Kent Co. School Land"
+  },
+  {
+   "grantee": "Guy Wade",
+   "grantor": "Wright, Sarah Eunice Carroll",
+   "kind": "Ratif",
+   "inst_date": "12 23 49",
+   "file_date": "1 21 50",
+   "file_time": "",
+   "book": "57",
+   "page": "286",
+   "remarks": "Labor 24, League 264, Kent Co. School Ld.; 177.14"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co",
+   "grantor": "Wurtz, Michael E.",
+   "kind": "R/WE",
+   "inst_date": "4 28 50",
+   "file_date": "5 22 50",
+   "file_time": "",
+   "book": "59",
+   "page": "36",
+   "remarks": "N/2, Sec 20, B-35, T-2N"
+  },
+  {
+   "grantee": "Annie E. Thompson",
+   "grantor": "Wright, et ux, Edwin Clarence",
+   "kind": "QC/D",
+   "inst_date": "8 1 50",
+   "file_date": "8 22 50",
+   "file_time": "",
+   "book": "58",
+   "page": "681",
+   "remarks": "W/2, NE/4, Sec. 25, B-36, T-1-N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Wright, J. D.",
+   "kind": "Affid of Heirship",
+   "inst_date": "8 8 50",
+   "file_date": "10 30 50",
+   "file_time": "",
+   "book": "60",
+   "page": "36",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fred E. Alexander",
+   "grantor": "Wren, L. A.",
+   "kind": "W.D.",
+   "inst_date": "2 17 51",
+   "file_date": "2 17 51",
+   "file_time": "",
+   "book": "61",
+   "page": "242",
+   "remarks": "Lot 4, B-11, Orig town of Stanton"
+  },
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Wright, et vir, Annie L.",
+   "kind": "Ratif",
+   "inst_date": "4 4 51",
+   "file_date": "4 21 51",
+   "file_time": "",
+   "book": "21",
+   "page": "503",
+   "remarks": "Sec 14, B-35, T-1S; 80 A"
+  },
+  {
+   "grantee": "L. B. Hedrick",
+   "grantor": "Wright, et ux, Ray",
+   "kind": "Cor W.D.",
+   "inst_date": "5 9 51",
+   "file_date": "7 27 51",
+   "file_time": "",
+   "book": "62",
+   "page": "580",
+   "remarks": "Sec 24, B-36, T-1S"
+  }
+ ],
+ "notes": "Page 65, Direct General Index to Deeds, Martin County, Texas. Surnames Wright/Wurtz/Wren. Handwritten; some readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2110,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Xheau9WwMGTdN79xFjwxh3"
+ },
+ "read": "2026-10-15 06:22"
+}

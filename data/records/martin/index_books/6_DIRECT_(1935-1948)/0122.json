@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 122,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Green, W. A.",
+   "kind": "affi",
+   "inst_date": "7 8 47",
+   "file_date": "7 8 47",
+   "file_time": "",
+   "book": "53",
+   "page": "244",
+   "remarks": "Lot 3, Blk 88, Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Green, et ux, W. D.",
+   "kind": "Homestead Designation",
+   "inst_date": "7 24 47",
+   "file_date": "7 28 47",
+   "file_time": "",
+   "book": "53",
+   "page": "266",
+   "remarks": "NE/4 Sec 26, Blk 36, T-1-S"
+  },
+  {
+   "grantee": "Opal Maritha Peoples et vir",
+   "grantor": "Greenhard, et ux, W. C.",
+   "kind": "agreement",
+   "inst_date": "8 11 47",
+   "file_date": "8 15 47",
+   "file_time": "",
+   "book": "53",
+   "page": "295",
+   "remarks": ""
+  },
+  {
+   "grantee": "M. H. Nance",
+   "grantor": "Green, et ux, W. A.",
+   "kind": "W. D.",
+   "inst_date": "11 12 47",
+   "file_date": "11 17 47",
+   "file_time": "",
+   "book": "54",
+   "page": "170-1",
+   "remarks": "Lot 1 Blk 88 Stanton"
+  },
+  {
+   "grantee": "W. B. Collins",
+   "grantor": "Grantham, et ux, Ollie",
+   "kind": "O&G Lse",
+   "inst_date": "10 3 47",
+   "file_date": "12 1 47",
+   "file_time": "",
+   "book": "13",
+   "page": "273-7",
+   "remarks": "SW/4 of the NW/4 & the SE/4 Sec 30, Blk 34"
+  }
+ ],
+ "notes": "Page 34 of General Index to Deeds \u2013 Grantors, Martin County, Texas. Given-name columns are grouped (A-H, I-O, P-Z); initials are in the P-Z column. Handwriting in the last row is hard to read, so the kind, grantee, and remarks are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 637,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TU7PVYWZH6W5qSaEQeEr8b"
+ },
+ "read": "2026-10-15 06:22"
+}

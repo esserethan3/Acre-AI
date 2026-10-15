@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 323,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mrs Winnie Todd",
+   "grantor": "White, et ux, W.W.",
+   "kind": "Deed Cor.",
+   "inst_date": "2 24 51",
+   "file_date": "3 26 51",
+   "file_time": "",
+   "book": "61",
+   "page": "440",
+   "remarks": "Pt of N/part of SE/4, Sec 24, B-37, T-1S"
+  },
+  {
+   "grantee": "Marguerite Mathews Hunter",
+   "grantor": "White, et ux, B.F.",
+   "kind": "W D",
+   "inst_date": "5 31 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "63",
+   "page": "107",
+   "remarks": "N/29 ft of Lot 2 & S/31 ft of Lot 3, B-A, N/Stanton"
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "White, Lynn",
+   "kind": "Agree",
+   "inst_date": "7 11 51",
+   "file_date": "9 15 51",
+   "file_time": "",
+   "book": "22",
+   "page": "564",
+   "remarks": "SE/4 SW/4 of NE/4, Sec 15, B-35, T-1S"
+  },
+  {
+   "grantee": "O R Burden",
+   "grantor": "White, et al, James A.",
+   "kind": "Min D",
+   "inst_date": "9 14 51",
+   "file_date": "9 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "115",
+   "remarks": "Labor 21, Leag 259, Borden co Sch Land"
+  },
+  {
+   "grantee": "O R Burden",
+   "grantor": "White, et al, James A.",
+   "kind": "Min D",
+   "inst_date": "9 14 51",
+   "file_date": "9 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "116",
+   "remarks": "Labor 5, Leag 262, Borden co Sch Land"
+  },
+  {
+   "grantee": "O R Burden",
+   "grantor": "White, et al, James A.",
+   "kind": "Min D.",
+   "inst_date": "9 14 51",
+   "file_date": "9 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "117",
+   "remarks": "Labor 13, Leag 259, Borden co Sch Land"
+  },
+  {
+   "grantee": "R. G. Condra, et ux",
+   "grantor": "White, et ux, B.F.",
+   "kind": "W D.",
+   "inst_date": "9 26 51",
+   "file_date": "9 26 51",
+   "file_time": "",
+   "book": "63",
+   "page": "453",
+   "remarks": "Lot 13, B-1, Burden Addn"
+  },
+  {
+   "grantee": "Ivan White",
+   "grantor": "White, et al, Louisa",
+   "kind": "Cor W.D.",
+   "inst_date": "9 29 51",
+   "file_date": "10 11 51",
+   "file_time": "",
+   "book": "63",
+   "page": "517",
+   "remarks": "NE/4 of SE/4, Sec 19, B-36, T-1S; Pt of SW/4, Sec 20, B-36, T-1S"
+  },
+  {
+   "grantee": "Lynn White",
+   "grantor": "White, et al, Louisa",
+   "kind": "Power of atty",
+   "inst_date": "11 1 51",
+   "file_date": "11 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "582",
+   "remarks": "SW/4, Sec 20, & NE/4 of SE/4, Sec 19, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "White, et ux, Ivan",
+   "kind": "R.W.E.",
+   "inst_date": "10 20 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "293",
+   "remarks": "Pt of SE/4, Sec 19, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "White, et al, Louisa",
+   "kind": "R.W.E.",
+   "inst_date": "10 20 51",
+   "file_date": "11 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "295",
+   "remarks": "Pt of Sec 20, B-36, T-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "White, et al, Lyndon",
+   "kind": "Affid",
+   "inst_date": "6 15 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "64",
+   "page": "310",
+   "remarks": "Lot 16, B-31, Stanton"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantor surname White. Land description and acreage columns exist; descriptions placed in remarks. No time columns. Rest of page blank. Handwriting hard to read in places; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1470,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Xheau9WwMGTdN79xFjwxh3"
+ },
+ "read": "2026-10-15 06:22"
+}

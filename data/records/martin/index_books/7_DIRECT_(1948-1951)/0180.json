@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 180,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Shell Oil Co, et al",
+   "grantor": "Loggie, et al, Ruby Alta vs",
+   "kind": "Judgment",
+   "inst_date": "12 13 49",
+   "file_date": "3 3 50",
+   "file_time": "",
+   "book": "57",
+   "page": "407",
+   "remarks": "4 tracts, Sec 20, 21, 28, 629"
+  },
+  {
+   "grantee": "Robert F. Payne",
+   "grantor": "Lobdell, David S.",
+   "kind": "Roy D",
+   "inst_date": "2 17 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "614",
+   "remarks": "R-35, T-1S, 4 tracts in"
+  },
+  {
+   "grantee": "Sidney D. Blue",
+   "grantor": "Lobdell, David S.",
+   "kind": "Roy D",
+   "inst_date": "2 22 51",
+   "file_date": "3 30 51",
+   "file_time": "",
+   "book": "62",
+   "page": "28",
+   "remarks": "Blk 35, T-1S"
+  }
+ ],
+ "notes": "Page 11 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only three lines are filled in. The first entry is a lawsuit (Ruby Alta Loggie, et al vs Shell Oil Co, et al), and its surname 'Loggie' is uncertain. The kind 'Roy D' (probably royalty deed) and the land descriptions are hard to read. The 'No. of Acres' column is blank. The page has no time-of-filing column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 500,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AfhqtccEeSSqXmWt7RqSV6"
+ },
+ "read": "2026-10-15 06:22"
+}

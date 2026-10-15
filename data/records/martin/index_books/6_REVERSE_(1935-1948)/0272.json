@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 272,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a ledger of deed entries. It is the surname subdivision index (table of contents) for section S-T-U-V-W-X-Y-Z. The printed heading reads 'If the SURNAME for which you are searching DOES NOT APPEAR IN FULL under the appropriate section below, THEN LOOK on the PAGE INDICATED BY THE PROPER SUBDIVISION TABLE.' The grid lists letter groups with page numbers: Sa,Sc,Se 1; Sh,Si 3; Sk,Sl 5; Sm,Sn 7 (handwritten 'Smith 7'); So,Sp,Sq,Sr 9; Sta,Ste,Sti,Sto 11; Str,Stu,Sty 13; Su,Sw,Sy 15; Ta 17; Te,Th,Ti 19; To 21; Tr,Tu,Tw,Ty 23; U,V 25; Wa 27; We 29; Wh 31; Wi 33; Wo 35; Wr,Wu,Wy 37; X,Y,Z 39. At the bottom are 'Firms and Corporations S & T' (p. 41) and 'Firms and Corporations U-V-W-X-Y-Z' (p. 43). Handwritten firm entries with pages, S & T: Shell Petroleum Corporation 41; Tide Water Oil Co 45; Sun Oil Co 47; The Superior Oil Co 49; Tide Water Associated Oil Co. 45; Sunray Oil Co 41; Sun Oil Co 41; The Texas Company 51; Sissi(?) Oil Co (Oil struck through) 53; Texas, State of 53; Texas & Pacific Coal & oil Co 41. U-Z: Westbrook Oil Corp'n 43; W.T.W. Oil Co 43; Standard Oil & Gas Company 44; Texas Pipe Line Co 51(?). No grantee/grantor rows to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 688,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

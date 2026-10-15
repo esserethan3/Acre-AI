@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 322,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texas, State of",
+   "grantor": "Gulf Oil Corporation",
+   "kind": "Release",
+   "inst_date": "8 2 46",
+   "file_date": "8 17 46",
+   "file_time": "",
+   "book": "12",
+   "page": "425-426",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Texas, The State of",
+   "grantor": "Amerada Petroleum Corp.",
+   "kind": "Oil & Gas",
+   "inst_date": "10 8 47",
+   "file_date": "10 22 47",
+   "file_time": "",
+   "book": "13",
+   "page": "143",
+   "remarks": "Tract No. 40, E1/2 Sec 41, Blk 7, University Lands"
+  }
+ ],
+ "notes": "Page headed 'General Index to Deeds - GRANTEES - Martin County, Texas'. Printed by The Dorsey Co., Dallas. Only two entries; the rest of the page is blank. Columns on the page are Grantees, Grantors, Kind of Instrument, Recorded (Book, Page), Date of Instrument/Date of Filing (Month, Day, Year), and Brief Description of Property. There is no filing time column. The first entry's book and page are uncertain: page 425 is written above 426, and the book number is written once, so '12' and '425-426' are my best reading.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 419,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NvWKYNkue6ymz8Zzq7D3nF"
+ },
+ "read": "2026-10-15 15:33"
+}

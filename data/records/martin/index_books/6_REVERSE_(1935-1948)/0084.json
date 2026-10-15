@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 84,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Edwards, Hubert Allen et ux",
+   "grantor": "Leo W. Konz",
+   "kind": "Release",
+   "inst_date": "4 30 47",
+   "file_date": "5 13 47",
+   "file_time": "",
+   "book": "52",
+   "page": "609-10",
+   "remarks": ""
+  },
+  {
+   "grantee": "Edwards, Ova Mae (Estate)",
+   "grantor": "C. L. Williamson (Estate)",
+   "kind": "Cert. Copy Ass. Judgment Proceedings",
+   "inst_date": "5 ? 47",
+   "file_date": "6 21 47",
+   "file_time": "",
+   "book": "53",
+   "page": "221 inc",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwards, Ova Mae (Estate)",
+   "grantor": "Frank Williamson",
+   "kind": "W.D.",
+   "inst_date": "4 12 47",
+   "file_date": "7 15 47",
+   "file_time": "",
+   "book": "53",
+   "page": "252-7",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Edwards, Claude M.",
+   "grantor": "Mrs. Almira V. McClary",
+   "kind": "Rel V/L",
+   "inst_date": "8 6 47",
+   "file_date": "8 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "283",
+   "remarks": "NW/4 Sec 39, Blk 36, T-2-N"
+  },
+  {
+   "grantee": "Ebhersol, N. R.",
+   "grantor": "S. M. Wilkinson",
+   "kind": "W.D.",
+   "inst_date": "8 29 47",
+   "file_date": "9 2 47",
+   "file_time": "",
+   "book": "53",
+   "page": "331",
+   "remarks": "N/2 Lot 15, Blk 30 Stanton"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas (The Dorsey Co., Dallas). Columns on the page: Grantees (surname, given names), Grantors, Kind of Instrument, Recorded (Book, Page), Date of Instrument/Date of Filing (Month Day Year), Brief Description of Property. No filing time column. Some entries are hard to read; the second row's dates and page are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 695,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

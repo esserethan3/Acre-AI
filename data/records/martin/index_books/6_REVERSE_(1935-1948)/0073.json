@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 73,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Daniels, Mrs. Maggie",
+   "grantor": "A. L. Ridetus",
+   "kind": "W.D.",
+   "inst_date": "12 23 47",
+   "file_date": "12 30 47",
+   "file_time": "",
+   "book": "54",
+   "page": "238",
+   "remarks": "NW/4 Sec 23 Blk 35 T-2-N T&P"
+  }
+ ],
+ "notes": "Page headed 'General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas'. Only one entry; the rest of the page is blank. The grantor name and the property description are uncertain readings of the handwriting. The filing date has no time. The Given Names columns are empty, and the given name 'Mrs. Maggie' was written in the Given Names ABCDEFGH column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 256,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

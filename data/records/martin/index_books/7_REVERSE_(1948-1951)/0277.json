@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 277,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sweetwater Cotton Oil Co.",
+   "grantor": "D. A. Davenport, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 16 48",
+   "file_date": "2 17 48",
+   "file_time": "",
+   "book": "54",
+   "page": "350",
+   "remarks": "Part of Sec 34, Blk 36; Typ 2-7 (acres/lot column: 'Typ 2-7')"
+  },
+  {
+   "grantee": "Stanolind Oil + Gas Co. et al.",
+   "grantor": "J. E. Mabee et ux",
+   "kind": "O+G L",
+   "inst_date": "4 7 47",
+   "file_date": "2 28 48",
+   "file_time": "",
+   "book": "13",
+   "page": "446",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, Mary Anna",
+   "grantor": "American Republics Corp.",
+   "kind": "Rel O+G L",
+   "inst_date": "4 20 48",
+   "file_date": "4 8 49",
+   "file_time": "",
+   "book": "16",
+   "page": "80",
+   "remarks": "und. 1/20 int. S/2 of NE/4 Sec 38, Blk 35, T-1N; 42 A"
+  },
+  {
+   "grantee": "Sutphen, etal, Mary Anna",
+   "grantor": "American Republics Corp.",
+   "kind": "Rel O&G",
+   "inst_date": "11 30 50",
+   "file_date": "12 22 50",
+   "file_time": "",
+   "book": "21",
+   "page": "34",
+   "remarks": "NE/4, Sec 38, B-35, T-1N"
+  },
+  {
+   "grantee": "Sullivan, Charlie",
+   "grantor": "Pearl Sullivan",
+   "kind": "Min D",
+   "inst_date": "3 20 51",
+   "file_date": "4 12 51",
+   "file_time": "",
+   "book": "62",
+   "page": "117",
+   "remarks": "Sec 24, B-35, T-2N"
+  },
+  {
+   "grantee": "Swartz, Lulu",
+   "grantor": "Big Basin Lease + Roy Co., Inc",
+   "kind": "Assign",
+   "inst_date": "4 18 51",
+   "file_date": "4 19 51",
+   "file_time": "",
+   "book": "21",
+   "page": "498",
+   "remarks": "Lot 11, B-73, Stanton"
+  },
+  {
+   "grantee": "Sepulveda, etux, S. E.",
+   "grantor": "B. F. Horn",
+   "kind": "W.D.",
+   "inst_date": "8 7 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "390",
+   "remarks": "Lots 1&2, B-3, Park Place Addn"
+  },
+  {
+   "grantee": "Szenasy, etux, Tony A.",
+   "grantor": "J. B. Yell, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 19 51",
+   "file_date": "12 29 51",
+   "file_time": "",
+   "book": "64",
+   "page": "443",
+   "remarks": "Lot 2, B-87, Stanton"
+  }
+ ],
+ "notes": "Page 25, Reverse General Index to Deeds, Martin County, Texas. Handwritten entries, grantee surnames starting with S. Printed form has no time columns. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 998,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

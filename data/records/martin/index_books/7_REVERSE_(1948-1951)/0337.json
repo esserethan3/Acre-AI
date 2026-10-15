@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 337,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zack, Jim",
+   "grantor": "W. I. Broaddus",
+   "kind": "Min D.",
+   "inst_date": "5 23 50",
+   "file_date": "5 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "219",
+   "remarks": "N/2 of NW/4, Sec 47, B-35, T-1N; S/2 of SW/4, Sec 47, B-35, T-1N w/80 ac. of N/2 of"
+  },
+  {
+   "grantee": "Zack, Jim",
+   "grantor": "W. I. Broaddus",
+   "kind": "Rev. D.",
+   "inst_date": "10 14 50",
+   "file_date": "10 14 50",
+   "file_time": "",
+   "book": "60",
+   "page": "17",
+   "remarks": "Sec. 34, Blk. 36, T-2N"
+  }
+ ],
+ "notes": "Page 75 of Reverse General Index to Deeds, Martin County, Texas. Only two entries; the rest of the page is blank. The first grantee surname is written 'Zack' in a slightly different hand. The No. of Acres column is blank for both rows. Some land description text is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 362,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012kGh9HV2wjQWBcrjzabsSq"
+ },
+ "read": "2026-10-15 15:32"
+}

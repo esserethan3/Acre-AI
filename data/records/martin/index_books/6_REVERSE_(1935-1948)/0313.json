@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 313,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "L. O. Shurte (trustee)",
+   "kind": "O&G M L",
+   "inst_date": "8 20 47",
+   "file_date": "10 11 47",
+   "file_time": "",
+   "book": "13",
+   "page": "179-85",
+   "remarks": "S/2 Sec 4 Blk 34 Twp 2-No 330.66 Acres"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "J. H. Elrod",
+   "kind": "C. of D. + Ratification Agmt.",
+   "inst_date": "10 21 47",
+   "file_date": "10 24 47",
+   "file_time": "",
+   "book": "13",
+   "page": "199-248",
+   "remarks": "E 1/2 Sec 4 Blk 35 T 1 N"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "J. H. Elrod",
+   "kind": "Ratification Agreement",
+   "inst_date": "10 21 47",
+   "file_date": "10 24 47",
+   "file_time": "",
+   "book": "13",
+   "page": "200-1",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Federal Land Bank of Houston et al",
+   "kind": "Subordination Lien to O&G M L",
+   "inst_date": "10 10 47",
+   "file_date": "10 10 47",
+   "file_time": "",
+   "book": "53",
+   "page": "201-4",
+   "remarks": "Sec #43 Blk 34 Twp 3-1/6 T&P Ry Co. Survey"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Geraldine Allmond et al",
+   "kind": "Ratification Agreement",
+   "inst_date": "9 30 47",
+   "file_date": "10 29 47",
+   "file_time": "",
+   "book": "13",
+   "page": "204-6",
+   "remarks": "NW/4 Sec 41 Blk 34 Twp 3 N"
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Allie Mae Jeffcoat et vir",
+   "kind": "O&G M L",
+   "inst_date": "9 6 47",
+   "file_date": "11 1 47",
+   "file_time": "",
+   "book": "13",
+   "page": "210-15",
+   "remarks": "SW/4 Sec 41 Blk 34 Twp 3 North"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Dorothy Hale Davis et vir",
+   "kind": "Amendment",
+   "inst_date": "11 4 47",
+   "file_date": "11 19 47",
+   "file_time": "",
+   "book": "13",
+   "page": "248-9",
+   "remarks": "North 1/2 of W 1/2 of Sec 42 Blk 34 T-3-N"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "J. E. Hale et al",
+   "kind": "QCD",
+   "inst_date": "10 29 47",
+   "file_date": "11 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "428-30",
+   "remarks": "Parts Sec 42 Blk 34 T-3-N"
+  },
+  {
+   "grantee": "Sun Oil Company & Dorothy Hale Davis",
+   "grantor": "J. H. Hale et al",
+   "kind": "QCD",
+   "inst_date": "10 8 47",
+   "file_date": "11 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "430-2",
+   "remarks": "Parts Sec 42 Blk 34 T-3-N"
+  },
+  {
+   "grantee": "Sun Oil Company & J. E. Hale",
+   "grantor": "Joe Marsh Hale",
+   "kind": "QCD",
+   "inst_date": "10 14 47",
+   "file_date": "11 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "432-3",
+   "remarks": "E/2 Sec 36 Blk 35 T-3-N"
+  },
+  {
+   "grantee": "Sun Oil Company & J. E. Hale",
+   "grantor": "Joe Marsh Hale",
+   "kind": "QCD",
+   "inst_date": "10 14 47",
+   "file_date": "11 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "433",
+   "remarks": "W/2 Sec 36 Blk 35 T-3-N"
+  },
+  {
+   "grantee": "Sun Oil Company & J. O. Read",
+   "grantor": "Joe Marsh Hale",
+   "kind": "QCD",
+   "inst_date": "10 8 47",
+   "file_date": "11 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "433",
+   "remarks": "W/2 Sec 36 Blk 35 T-3-N"
+  },
+  {
+   "grantee": "Sun Oil Company & J. O. Read",
+   "grantor": "J. H. Hale et al",
+   "kind": "QCD",
+   "inst_date": "10 8 47",
+   "file_date": "11 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "434-5",
+   "remarks": "E/2 Sec 36 Blk 35 T-3-N"
+  },
+  {
+   "grantee": "Sun Oil Company & J. E. Hale",
+   "grantor": "J. H. Hale et al",
+   "kind": "QCD",
+   "inst_date": "11 19 47",
+   "file_date": "11 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "435-6",
+   "remarks": "SW/4 of Sec 24 Blk 35 T-3-N T&P"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Federal Land Bank",
+   "kind": "Subord. O&G M L",
+   "inst_date": "11 26 47",
+   "file_date": "12 3 47",
+   "file_time": "",
+   "book": "13",
+   "page": "277-9",
+   "remarks": "SW/4 of Sec 64 Blk A Bruce & Crockett Survey"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Federal Land Bank",
+   "kind": "Subord. O&G M L",
+   "inst_date": "8 27 47",
+   "file_date": "12 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "277-9",
+   "remarks": "SW/4 Sec 24 Blk 35 Twp 3-No"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Earnest Webb",
+   "kind": "O&G M L",
+   "inst_date": "12 26 47",
+   "file_date": "12 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "301-5",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 48, General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Handwriting is difficult; several readings are uncertain, especially dates, pages and descriptions. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2050,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

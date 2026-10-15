@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 284,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "South Gulf Oil Corp.",
+   "grantor": "Garrett Boone",
+   "kind": "Assn Oil & Gas",
+   "inst_date": "Feb 20 1936",
+   "file_date": "Feb 26 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "571",
+   "remarks": "SW1/4 of SW1/4 Sec 24 T 36-12"
+  },
+  {
+   "grantee": "Spiks, W. B.",
+   "grantor": "F. A. King",
+   "kind": "W.D.",
+   "inst_date": "7 20 1937",
+   "file_date": "7 27 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "204",
+   "remarks": "Lots 10 & 11 Blk 86 Stanton"
+  },
+  {
+   "grantee": "Spinks, W. B.",
+   "grantor": "F. A. King",
+   "kind": "Rel",
+   "inst_date": "12 15 39",
+   "file_date": "12 16 39",
+   "file_time": "",
+   "book": "45",
+   "page": "216-17",
+   "remarks": "Lots 10-11 in Blk 86"
+  },
+  {
+   "grantee": "Speckels, G. G.",
+   "grantor": "State of Texas",
+   "kind": "Rel",
+   "inst_date": "5 17 40",
+   "file_date": "5 24 40",
+   "file_time": "",
+   "book": "46",
+   "page": "46-97",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Sprawls, I. L.",
+   "grantor": "W. M. Wozencraft",
+   "kind": "S.L.",
+   "inst_date": "10 1 40",
+   "file_date": "10 3 40",
+   "file_time": "",
+   "book": "46",
+   "page": "161",
+   "remarks": ""
+  },
+  {
+   "grantee": "Springer, Grover, et al",
+   "grantor": "R. M. Deavenport",
+   "kind": "W.D.",
+   "inst_date": "10 16 42",
+   "file_date": "11 21 42",
+   "file_time": "",
+   "book": "49",
+   "page": "166",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Springer, F.",
+   "grantor": "Tom Lindsey",
+   "kind": "W.D.",
+   "inst_date": "6 18 43",
+   "file_date": "4 25 45",
+   "file_time": "",
+   "book": "51",
+   "page": "268-270",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "South, James L.",
+   "grantor": "William S. Barnhill",
+   "kind": "Assn of Rent",
+   "inst_date": "6 13 45",
+   "file_date": "6 19 45",
+   "file_time": "",
+   "book": "12",
+   "page": "179-180",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Springer, Grover",
+   "grantor": "R. M. Deavenport",
+   "kind": "W.D.",
+   "inst_date": "11 12 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "50",
+   "page": "494-95",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Southland Mortgage Company",
+   "grantor": "Investors Syndicate",
+   "kind": "Transfer",
+   "inst_date": "1 23 47",
+   "file_date": "2 23 47",
+   "file_time": "",
+   "book": "54",
+   "page": "79",
+   "remarks": "See Orig."
+  },
+  {
+   "grantee": "Springer, Grover et ux",
+   "grantor": "A. C. Fleming",
+   "kind": "W.D.",
+   "inst_date": "8 7 47",
+   "file_date": "8 9 47",
+   "file_time": "",
+   "book": "53",
+   "page": "285",
+   "remarks": "Lot 6 Sec 86 Stanton"
+  },
+  {
+   "grantee": "Southwestern Bell Telephone Co.",
+   "grantor": "M. H. Nance, et ux",
+   "kind": "Right of way easement",
+   "inst_date": "10 24 47",
+   "file_date": "11 14 47",
+   "file_time": "",
+   "book": "54",
+   "page": "161-1",
+   "remarks": "Part of Sec 23"
+  },
+  {
+   "grantee": "Spruill, Charles Eaker, Jr et ux",
+   "grantor": "A A Upchurch et ux",
+   "kind": "W.D.",
+   "inst_date": "12 22 47",
+   "file_date": "12 22 47",
+   "file_time": "",
+   "book": "54",
+   "page": "026-7",
+   "remarks": "Sec 37 T-1N"
+  }
+ ],
+ "notes": "Page number 9 at top right. Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Handwriting is difficult; several dates and remarks are uncertain. Grantee surname and given-name columns are mostly written together.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1373,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

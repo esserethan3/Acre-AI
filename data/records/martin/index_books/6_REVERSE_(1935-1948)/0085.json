@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 85,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eiland, J. D.",
+   "grantor": "J. S. Lamar et ux",
+   "kind": "W.D.",
+   "inst_date": "10 10 46",
+   "file_date": "7 2 47",
+   "file_time": "",
+   "book": "52",
+   "page": "543",
+   "remarks": ""
+  },
+  {
+   "grantee": "Eiland, Frances W. et vir",
+   "grantor": "Edgar S. Keefe",
+   "kind": "Q/C Deed",
+   "inst_date": "5 13 47",
+   "file_date": "5 29 47",
+   "file_time": "",
+   "book": "52",
+   "page": "537-8",
+   "remarks": "Lots 11, 12 & 10, Blk 6 Stanton"
+  }
+ ],
+ "notes": "Page heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. The page has two entries; the rest is blank. Each entry has two dates, with the instrument date above the filing date. Only the second entry has a property description, which is probably also meant for the first. The lot and block numbers in it are partly unclear, with small superscript marks above 12 and 10. The page has no filing-time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 352,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

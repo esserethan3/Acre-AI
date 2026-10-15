@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 319,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Texas Pipe Line Company",
+   "grantor": "J. Y. Robb",
+   "kind": "R.W. Grant",
+   "inst_date": "8 ? 47",
+   "file_date": "9 9 47",
+   "file_time": "",
+   "book": "53",
+   "page": "336",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page header: 'General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas', page number 54. Only one entry on the page; the rest of the ruled lines are blank. The day in the instrument date is struck through or overwritten and unclear (shown as '?'). The kind of instrument is abbreviated 'R.W./Grant' and the last word is hard to read. The Lot, Block and property description columns are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 244,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

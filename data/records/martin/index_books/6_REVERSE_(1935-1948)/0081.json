@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 81,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Du Bose, P.W.",
+   "grantor": "N.E. Glendening",
+   "kind": "O.L.",
+   "inst_date": "8 6 45",
+   "file_date": "8 29 45",
+   "file_time": "",
+   "book": "11",
+   "page": "370",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Du Bose, R.W.",
+   "grantor": "Geo. W. Foy",
+   "kind": "Sub. Agree.",
+   "inst_date": "7 16 45",
+   "file_date": "8 30 45",
+   "file_time": "",
+   "book": "53",
+   "page": "36",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Dunagan, Una Vetta et vir",
+   "grantor": "James Woodrow Campbell",
+   "kind": "W.D.",
+   "inst_date": "2 14 46",
+   "file_date": "2 23 46",
+   "file_time": "",
+   "book": "50",
+   "page": "635",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Dunagan, Una Vetta et vir",
+   "grantor": "James Campbell, Guardian",
+   "kind": "G.D.",
+   "inst_date": "2 14 46",
+   "file_date": "2 23 46",
+   "file_time": "",
+   "book": "50",
+   "page": "634",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Durham, Lynn D.",
+   "grantor": "Frances E. Mulkay, et al",
+   "kind": "O.L.",
+   "inst_date": "2 5 46",
+   "file_date": "3 25 46",
+   "file_time": "",
+   "book": "11",
+   "page": "589",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Durham, Lynn D.",
+   "grantor": "G.R. White, et al",
+   "kind": "O.L.",
+   "inst_date": "2 9 46",
+   "file_date": "3 26 46",
+   "file_time": "",
+   "book": "11",
+   "page": "593",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Durham, Lynn D.",
+   "grantor": "G.R. White, et al",
+   "kind": "O.L.",
+   "inst_date": "2 9 46",
+   "file_date": "3 26 46",
+   "file_time": "",
+   "book": "11",
+   "page": "597",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Durham, Lynn D.",
+   "grantor": "G.R. White Ex., et al",
+   "kind": "Stipulation",
+   "inst_date": "3 28 46",
+   "file_date": "5 24 46",
+   "file_time": "",
+   "book": "11",
+   "page": "634",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Durham, Lynn D.",
+   "grantor": "First Nat. Bank Midland",
+   "kind": "Ratification",
+   "inst_date": "4 4 46",
+   "file_date": "5 24 46",
+   "file_time": "",
+   "book": "11",
+   "page": "635",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Durham, Lynn D.",
+   "grantor": "G.R. White Ex. et al",
+   "kind": "Stipulation",
+   "inst_date": "3 28 46",
+   "file_date": "5 24 46",
+   "file_time": "",
+   "book": "11",
+   "page": "632",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Du Bose, P.W.",
+   "grantor": "O.W. Orson",
+   "kind": "O.L.",
+   "inst_date": "5 14 46",
+   "file_date": "6 14 46",
+   "file_time": "",
+   "book": "12",
+   "page": "400",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Du Bose, P.W.",
+   "grantor": "Frank Orson, Atty",
+   "kind": "O.L.",
+   "inst_date": "5 14 46",
+   "file_date": "6 14 46",
+   "file_time": "",
+   "book": "12",
+   "page": "403",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Du Bose, P.W.",
+   "grantor": "The Norton Properties",
+   "kind": "O.L.",
+   "inst_date": "4 17 46",
+   "file_date": "8 21 46",
+   "file_time": "",
+   "book": "12",
+   "page": "430",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Du Bose, P.W.",
+   "grantor": "Lester Brown et ux",
+   "kind": "O.G.&M.L.",
+   "inst_date": "4 10 47",
+   "file_date": "5 26 47",
+   "file_time": "",
+   "book": "12",
+   "page": "548-551",
+   "remarks": "W/2 of SE/4 & E/8 of SW/4 & SE/4 of NW/4 of Sec. 10, Blk 34, T&P 3N TrP."
+  },
+  {
+   "grantee": "Du Bose, P.W.",
+   "grantor": "Jefferson Davis",
+   "kind": "Assign. O.G.&M.L.",
+   "inst_date": "6 23 47",
+   "file_date": "7 3 47",
+   "file_time": "",
+   "book": "12",
+   "page": "600-1",
+   "remarks": "N/2 of NE/4 Sec. 5, Blk 38, T-2-N. TrP."
+  },
+  {
+   "grantee": "Du Bose, P.W.",
+   "grantor": "Jim Tom et al",
+   "kind": "O.G.&M.L.",
+   "inst_date": "8 7 47",
+   "file_date": "5 20 47",
+   "file_time": "",
+   "book": "13",
+   "page": "33",
+   "remarks": "NW/4 Sec 2, Blk 38, T-1-N."
+  },
+  {
+   "grantee": "Du Bose, P.W.",
+   "grantor": "Fred D. Cave et al",
+   "kind": "O.G.&M.L.",
+   "inst_date": "9 4 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "13",
+   "page": "45",
+   "remarks": "NW/4 Sec 7, Blk 34, 3-N."
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas; page marked (8a). Handwritten; the dates and page numbers are split over two lines in the Recorded and Date columns, so some pairings are uncertain. Ditto marks were expanded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1828,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

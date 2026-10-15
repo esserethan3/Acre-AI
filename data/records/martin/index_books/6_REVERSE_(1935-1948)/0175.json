@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 175,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lenorah Farmers Gin",
+   "grantor": "Texas Cotton Growers Gin",
+   "kind": "Rel",
+   "inst_date": "7 23 47",
+   "file_date": "8 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "289",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lewis, George et ux",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel O+G L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "12",
+   "page": "67",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lenorah Farmers Gin Corpn.",
+   "grantor": "Minutes",
+   "kind": "Cert. Copy",
+   "inst_date": "10 23 47",
+   "file_date": "10 27 47",
+   "file_time": "",
+   "book": "53",
+   "page": "391",
+   "remarks": "Minutes of a Meeting"
+  },
+  {
+   "grantee": "Lenorah Gin Company",
+   "grantor": "Hardwicke-Etter Co.",
+   "kind": "Rel",
+   "inst_date": "11 29 47",
+   "file_date": "12 6 47",
+   "file_time": "",
+   "book": "53",
+   "page": "447-8",
+   "remarks": ""
+  },
+  {
+   "grantee": "Liberty, Gearld H.",
+   "grantor": "Bessie Eugenia Liberty",
+   "kind": "Cert. Copy Decree",
+   "inst_date": "12 5 47",
+   "file_date": "12 10 47",
+   "file_time": "",
+   "book": "53",
+   "page": "456",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Printed columns are Grantees (surname/given names), Grantors, Kind of Instrument, Recorded (Book, Page), Date of Instrument and Date of Filing (Month Day Year), Brief Description of Property. Instrument date is the upper figure and filing date the lower in the date column. The first row's description column has dashes. No filing times are given. The remaining ~35 ruled lines are blank. Several readings are uncertain (grantor on the last row, kind on the last row).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 676,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

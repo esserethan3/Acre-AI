@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 312,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vore, Joe",
+   "grantor": "Mrs. Rosa Lee Phillips",
+   "kind": "Roy. D.",
+   "inst_date": "12 14 48",
+   "file_date": "1 13 49",
+   "file_time": "",
+   "book": "55",
+   "page": "621",
+   "remarks": "Pt. Sec. 38 & 39, Blk 34, T-3N"
+  },
+  {
+   "grantee": "Voll, Carl E.",
+   "grantor": "Big Basin Lease & Roy Co. Inc.",
+   "kind": "Assign.",
+   "inst_date": "2 20 51",
+   "file_date": "2 24 51",
+   "file_time": "",
+   "book": "20",
+   "page": "559",
+   "remarks": "Lot 9, B-93, Stanton"
+  },
+  {
+   "grantee": "Voorhies, Beatrice B.",
+   "grantor": "Ted Weiner",
+   "kind": "Roy. D.",
+   "inst_date": "9 1 50",
+   "file_date": "3 28 51",
+   "file_time": "",
+   "book": "61",
+   "page": "459",
+   "remarks": "Sec 33, 39, 40, 41, 45 & 46, B-36, T-1S, Sec 4, B-36, T-2S"
+  },
+  {
+   "grantee": "Vutech, Jr., Robt W.",
+   "grantor": "W. L. Clements, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 16 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "244",
+   "remarks": "NE/4, Sec 10, B-36, T-1N"
+  },
+  {
+   "grantee": "Voyles, et al, C. A.",
+   "grantor": "N. A. Robinson, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "5 22 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "62",
+   "page": "393",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47 of Reverse General Index to Deeds, Martin County, Texas (Cott index form). Only five entries; the rest of the page is blank. Description of land is recorded in remarks. Handwritten, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 669,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

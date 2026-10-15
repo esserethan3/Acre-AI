@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 90,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Farley, Geo E.",
+   "grantor": "Garrett Boone",
+   "kind": "Assn Oil Lse",
+   "inst_date": "Apr 9 1936",
+   "file_date": "Apr 30 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "98",
+   "remarks": "120 A 4 W\u00bd of E\u00bd 47; NE\u00bc of SE\u00bc 33-36-1N"
+  },
+  {
+   "grantee": "Farrington, D.E.",
+   "grantor": "W. O. Willingham",
+   "kind": "Rel & Lse",
+   "inst_date": "July 23 1936",
+   "file_date": "Oct 3 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "284",
+   "remarks": "SE\u00bc 3-36-1N"
+  },
+  {
+   "grantee": "Farmers Gin and Cotton Co",
+   "grantor": "Mrs Florence Konz",
+   "kind": "W.D.",
+   "inst_date": "11 30 37",
+   "file_date": "12 21 37",
+   "file_time": "",
+   "book": "42",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Gin and Cotton Co",
+   "grantor": "B. R. Donelson",
+   "kind": "W.D.",
+   "inst_date": "10 18 38",
+   "file_date": "10 24 38",
+   "file_time": "",
+   "book": "43",
+   "page": "466",
+   "remarks": "W\u00bd Blk 7, 1st Addn"
+  },
+  {
+   "grantee": "Farmer, Samuel, Mrs",
+   "grantor": "Samuel Farmer",
+   "kind": "Cert Copy Probate",
+   "inst_date": "2 27 39",
+   "file_date": "3 16 39",
+   "file_time": "",
+   "book": "44",
+   "page": "166",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmes, S.A.",
+   "grantor": "Tooby Lacey Nat Bk",
+   "kind": "State",
+   "inst_date": "3 23 39",
+   "file_date": "6 3 39",
+   "file_time": "",
+   "book": "44",
+   "page": "349",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Farmes, Ruth C - Ad of",
+   "grantor": "Samuel Farmer",
+   "kind": "Will",
+   "inst_date": "6 21 26",
+   "file_date": "6 3 39",
+   "file_time": "",
+   "book": "44",
+   "page": "350",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Farmes, S.A.",
+   "grantor": "Trenton Trust Co",
+   "kind": "State",
+   "inst_date": "3 24 39",
+   "file_date": "6 3 39",
+   "file_time": "",
+   "book": "44",
+   "page": "353",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Farmes, S.A.",
+   "grantor": "Farmers Exchange Bt",
+   "kind": "State",
+   "inst_date": "3 24 39",
+   "file_date": "6 3 39",
+   "file_time": "",
+   "book": "44",
+   "page": "354",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Fasken, A. & R. M. Baron",
+   "grantor": "Allan Hargrave",
+   "kind": "Assng",
+   "inst_date": "9 21 39",
+   "file_date": "9 25 39",
+   "file_time": "",
+   "book": "5",
+   "page": "387-93",
+   "remarks": ""
+  },
+  {
+   "grantee": "Faucro, J D",
+   "grantor": "Kate E Faucro",
+   "kind": "Cert Copy Probate",
+   "inst_date": "1 18 40",
+   "file_date": "1 25 40",
+   "file_time": "",
+   "book": "47",
+   "page": "67-70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farrington, D.E.",
+   "grantor": "Humble Oil & Ref Co",
+   "kind": "Rel O.&G.",
+   "inst_date": "3 2 43",
+   "file_date": "3 27 43",
+   "file_time": "",
+   "book": "6",
+   "page": "580-81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farrington, M.W.",
+   "grantor": "T. E. Powell",
+   "kind": "W.D.",
+   "inst_date": "12 6 43",
+   "file_date": "12 11 43",
+   "file_time": "",
+   "book": "51",
+   "page": "33",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Farrington, M.W.",
+   "grantor": "T. E. Powell",
+   "kind": "Conf Deed",
+   "inst_date": "4 21 44",
+   "file_date": "5 28 44",
+   "file_time": "",
+   "book": "50",
+   "page": "167-69",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Fasken, David et al",
+   "grantor": "Midland Farms",
+   "kind": "W.D.",
+   "inst_date": "11 25 44",
+   "file_date": "2 20 45",
+   "file_time": "",
+   "book": "51",
+   "page": "172-174",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Farmers Gin & Cotton Co",
+   "grantor": "Florence Konz",
+   "kind": "Cert Copy",
+   "inst_date": "10 16 44",
+   "file_date": "11 24 44",
+   "file_time": "",
+   "book": "49",
+   "page": "618-19",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Fasken, David et al",
+   "grantor": "Midland Farms Co",
+   "kind": "W.D.",
+   "inst_date": "11 24 44",
+   "file_date": "12 16 44",
+   "file_time": "",
+   "book": "52",
+   "page": "105-106",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Farm Security Admn",
+   "grantor": "Elma R. Nichols, Jr",
+   "kind": "Assn of Income Mtg Prop",
+   "inst_date": "5 17 46",
+   "file_date": "5 27 46",
+   "file_time": "",
+   "book": "11",
+   "page": "636-37",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Farrington, M.W.",
+   "grantor": "Fred Turner, Jr",
+   "kind": "Rel & O.&G.L. Assignment",
+   "inst_date": "3 20 47",
+   "file_date": "6 18 47",
+   "file_time": "",
+   "book": "12",
+   "page": "596",
+   "remarks": "N/2 Sec. 18 (save & except E/84 ac) Blk 37 T-2-N T&P Ry Sur"
+  },
+  {
+   "grantee": "Farmers Home Administration",
+   "grantor": "Ralph L. Flowers",
+   "kind": "Assn of Income",
+   "inst_date": "7 8 47",
+   "file_date": "7 8 47",
+   "file_time": "",
+   "book": "12",
+   "page": "615-17",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 17, General Index to Deeds - Grantees - Martin County, Texas. Several lines have faint pen strike-throughs on names (Farrington) but appear to be underlines; treated as entries. Dates in the instrument/filing columns are partly ambiguous.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2085,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

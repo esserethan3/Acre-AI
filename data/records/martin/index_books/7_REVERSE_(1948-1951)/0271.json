@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 271,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Smith, Mary J.",
+   "grantor": "John N. Poe et ux",
+   "kind": "W.D.",
+   "inst_date": "3 11 48",
+   "file_date": "4 8 48",
+   "file_time": "",
+   "book": "54",
+   "page": "437",
+   "remarks": "Part Sec 14, Blk 36, T-1-S; See Record for Metes & Bounds"
+  },
+  {
+   "grantee": "Smith, J. D.",
+   "grantor": "J. C. Scott, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 4 48",
+   "file_date": "12 4 48",
+   "file_time": "",
+   "book": "55",
+   "page": "398",
+   "remarks": "Blks A-22 & A-27, East Add. - Stanton"
+  },
+  {
+   "grantee": "Smith, Clara Read",
+   "grantor": "Est. of Wm E. Read",
+   "kind": "Cert. copy Lets. of Adm.",
+   "inst_date": "9 24 47",
+   "file_date": "3 24 48",
+   "file_time": "",
+   "book": "56",
+   "page": "163",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smyth, Robert E.",
+   "grantor": "Loyd Hasting, et ux",
+   "kind": "Min. D.",
+   "inst_date": "4 7 49",
+   "file_date": "5 28 49",
+   "file_time": "",
+   "book": "56",
+   "page": "280",
+   "remarks": "SW/4 Sec. 39, B-37, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Schmidt, Robert E.",
+   "grantor": "Maude Alexander",
+   "kind": "Agr't Sub.",
+   "inst_date": "5 18 49",
+   "file_date": "5 28 49",
+   "file_time": "",
+   "book": "16",
+   "page": "290",
+   "remarks": ""
+  },
+  {
+   "grantee": "Schmidt, Durwood",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel",
+   "inst_date": "7 18 49",
+   "file_date": "8 1 49",
+   "file_time": "",
+   "book": "16",
+   "page": "490",
+   "remarks": "N/4 Sec. 25, B-35, T-3N"
+  },
+  {
+   "grantee": "Smith, Peter M.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "96",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Smith, et ux, Floyd H.",
+   "grantor": "Mary J. Smith, et al",
+   "kind": "W.D.",
+   "inst_date": "12 21 49",
+   "file_date": "12 28 49",
+   "file_time": "",
+   "book": "57",
+   "page": "182",
+   "remarks": "Part of NE/4 Sec. 22, B-36, T-1S"
+  },
+  {
+   "grantee": "Smith, J. D.",
+   "grantor": "J. E. Scott",
+   "kind": "Rel-V.L.",
+   "inst_date": "12 23 49",
+   "file_date": "12 29 49",
+   "file_time": "",
+   "book": "57",
+   "page": "181",
+   "remarks": "Blocks \"A-22\" & \"A-27\" East Addn - Stanton"
+  },
+  {
+   "grantee": "Smith, Malcolm H.",
+   "grantor": "Shackelford Reeder",
+   "kind": "Ray D.",
+   "inst_date": "6 9 50",
+   "file_date": "7 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "467",
+   "remarks": "1/2 Sec 46, B-36, T-2N"
+  },
+  {
+   "grantee": "Smith, R. E.",
+   "grantor": "T. G. Halcomb, et ux",
+   "kind": "O&G Lse",
+   "inst_date": "8 4 50",
+   "file_date": "8 31 50",
+   "file_time": "",
+   "book": "19",
+   "page": "185",
+   "remarks": "S/2 Sec 43, B-36, T-4N"
+  },
+  {
+   "grantee": "Smyth, Robert E.",
+   "grantor": "Tant Lindsay, et ux",
+   "kind": "Ray D.",
+   "inst_date": "10 24 50",
+   "file_date": "10 31 50",
+   "file_time": "",
+   "book": "60",
+   "page": "40",
+   "remarks": "Sec 16, Blk-38, T-1N"
+  },
+  {
+   "grantee": "Smyth, Robert E.",
+   "grantor": "Tant Lindsay, et ux",
+   "kind": "Ray D.",
+   "inst_date": "10 24 50",
+   "file_date": "10 31 50",
+   "file_time": "",
+   "book": "59",
+   "page": "483",
+   "remarks": "Sec 17, B-38, T-1N"
+  },
+  {
+   "grantee": "Smith, P. A.",
+   "grantor": "Federal Land Bank",
+   "kind": "Par Rel",
+   "inst_date": "1 30 51",
+   "file_date": "2 2 51",
+   "file_time": "",
+   "book": "25",
+   "page": "446",
+   "remarks": "S/2 of NE/4, Sec 12, B-36, T-1S"
+  },
+  {
+   "grantee": "Smith, R. B.",
+   "grantor": "A. L. Rosa, et ux",
+   "kind": "Rel V.L.",
+   "inst_date": "1 29 51",
+   "file_date": "2 17 51",
+   "file_time": "",
+   "book": "61",
+   "page": "238",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, Edith",
+   "grantor": "Jefferson Davis",
+   "kind": "Ray D.",
+   "inst_date": "4 2 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "183",
+   "remarks": "E/2 Sec 2, B-35, T-1S"
+  },
+  {
+   "grantee": "Smith, Walter D.",
+   "grantor": "Murphy H. Baxter",
+   "kind": "Ray D.",
+   "inst_date": "4 20 51",
+   "file_date": "5 11 51",
+   "file_time": "",
+   "book": "62",
+   "page": "285",
+   "remarks": "W/2 Sec 15, B-35, T-1S"
+  },
+  {
+   "grantee": "Smith, M. L.",
+   "grantor": "C. B. Ham, et al",
+   "kind": "W.D.",
+   "inst_date": "10 4 26",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "64",
+   "page": "231",
+   "remarks": "Lots 1,2&3, B-16, Asbury"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas, page 16. Grantee surnames Smith/Smyth/Schmidt. Remaining lines blank. Columns include Description of Land and No. of Acres, put in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2045,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

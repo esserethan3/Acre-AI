@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 42,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Boone, Garrett",
+   "grantor": "Mamie B Miller",
+   "kind": "Receipt",
+   "inst_date": "Feb 10 1936",
+   "file_date": "Feb 13 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "553",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Boone, Garrett",
+   "grantor": "Belle Johnson",
+   "kind": "Receipt",
+   "inst_date": "Feb 8 1936",
+   "file_date": "Feb 13 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "554",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Boone, Garrett",
+   "grantor": "Mamie B Miller",
+   "kind": "Receipt",
+   "inst_date": "Feb 10 1936",
+   "file_date": "Feb 13 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "555",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Boone, Garrett",
+   "grantor": "J. H. Kelly",
+   "kind": "Receipt",
+   "inst_date": "Feb 12 1936",
+   "file_date": "Feb 12 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "615",
+   "remarks": "W\u00bd of E\u00bd Sec 25-136-1 D"
+  },
+  {
+   "grantee": "Boone, Garrett",
+   "grantor": "W. A. Thomason",
+   "kind": "Oil Lse",
+   "inst_date": "Mar 23 1936",
+   "file_date": "Mar 25 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "634",
+   "remarks": "W\u00bd of E\u00bd Sec 25-136-1 D"
+  },
+  {
+   "grantee": "Boone, Garrett Estate of",
+   "grantor": "C. L. Louderwetup",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "6 14 1937",
+   "file_date": "7 2 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, Garrett Estate of",
+   "grantor": "J. Y. Francis",
+   "kind": "Deed",
+   "inst_date": "7 16 1937",
+   "file_date": "7 17 1937",
+   "file_time": "",
+   "book": "42",
+   "page": "168",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, J E B",
+   "grantor": "W. D. Howell",
+   "kind": "O.L.",
+   "inst_date": "4 16 42",
+   "file_date": "5 16 42",
+   "file_time": "",
+   "book": "7",
+   "page": "47-51",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Boone, J E B",
+   "grantor": "B. J. Daniel",
+   "kind": "O.L.",
+   "inst_date": "4 20 42",
+   "file_date": "5 16 42",
+   "file_time": "",
+   "book": "7",
+   "page": "51-4",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas, page 44A. Rows 6-7 grantee given as 'Estate of' with ditto marks; 'M. H. ?' faintly written beneath. Dates partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 981,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

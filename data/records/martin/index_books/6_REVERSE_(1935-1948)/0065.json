@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 65,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a surname subdivision table (index guide) for the letters D, E, F and G, not a page of deed entries. It has no GRANTEE/GRANTOR/instrument rows. The printed heading reads 'If the SURNAME for which you are searching DOES NOT APPEAR IN FULL under the appropriate section below, THEN LOOK on the PAGE INDICATED BY THE PROPER SUBDIVISION TABLE.' The table maps surname ranges to pages: Da,DB-DD 1; De,Di,DF-DN 3; Do,Dr,DP-DT 5; Du,Dw,Dy,DV-DZ 7; Ea-Ek 9; El,Em,En,EO 11; Ep,Eq,Er,Es 13; Et-Ez 15; Fa,FB-FD 17; Fe,Fi,FF-FK 19; Fl,Fo,FM-FQ 21; Fr,Fu,FS-FZ 23; Ga,GB-GD 25; Ge,Gh,Gi,GF-GK 27; Gl,Go,GM-GQ 29; Gr,Gu,GS-GZ 31. At the bottom are handwritten lists of 'Firms and Corporations'. For D & E (page 33): Fidelity Oil & Royalty Company; First National Bank (35-19 & 33); Federal Land Bank (35-19 & 33); Devonian Oil Company (33, struck through). For F & G (page 35): General Crude Oil Co (35); Gerlig Co of Texas (35); Fidelity Union Life Ins. Co. (35). These are index directory notes, not deed entries, so no rows are transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 583,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

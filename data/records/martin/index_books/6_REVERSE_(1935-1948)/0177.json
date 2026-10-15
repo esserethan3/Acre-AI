@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 177,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Louder, Marshall",
+   "grantor": "R. W. Hairlp",
+   "kind": "W.D.",
+   "inst_date": "11 1 46",
+   "file_date": "11 12 46",
+   "file_time": "",
+   "book": "53",
+   "page": "399-400",
+   "remarks": "Lot 8 in Blk F, North Add. See Rec."
+  },
+  {
+   "grantee": "Loper, Clyde Howell, et al",
+   "grantor": "Alliance Trust Co. Ltd.",
+   "kind": "Power of attorney",
+   "inst_date": "6 5 45",
+   "file_date": "2 14 47",
+   "file_time": "",
+   "book": "54",
+   "page": "814",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Longcope, C. S.",
+   "grantor": "S. E. Cross, et al",
+   "kind": "O+G.L. Ratific",
+   "inst_date": "7 4 47",
+   "file_date": "7 9 47",
+   "file_time": "",
+   "book": "12",
+   "page": "614-5",
+   "remarks": "NW/4 of SW/4 Sec 1, Blk 37, Sep. 1-S."
+  }
+ ],
+ "notes": "Page number 34. Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Columns are Grantees, Grantors, Kind of Instrument, Recorded (Book, Page), Date of Instrument (Month, Day, Year), Brief Description of Property (Lot, Block, Survey/City/Addition). There is no filing time column. In the printed layout the Recorded columns come before the date columns, and the dates shown are the instrument date and the filing date. The rest of the page is blank. Some handwriting is uncertain, e.g. grantor 'R. W. Hairlp' and the 'Ratific' kind.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 565,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

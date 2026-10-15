@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 229,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pollock, G.B.",
+   "grantor": "J. E. Pollock",
+   "kind": "W.D.",
+   "inst_date": "1 1 46",
+   "file_date": "1 1 46",
+   "file_time": "",
+   "book": "50",
+   "page": "496-97",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Pollock, Willard et ux",
+   "grantor": "W. C. Everett",
+   "kind": "W.D.",
+   "inst_date": "1 1 46",
+   "file_date": "1 1 46",
+   "file_time": "",
+   "book": "50",
+   "page": "495-96",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Pollock, G.B.",
+   "grantor": "Willard Pollock",
+   "kind": "W.D.",
+   "inst_date": "1 1 46",
+   "file_date": "1 1 46",
+   "file_time": "",
+   "book": "50",
+   "page": "497-98",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Poe, J. H. et ux",
+   "grantor": "Earl Burns et ux",
+   "kind": "W.D.",
+   "inst_date": "1 28 46",
+   "file_date": "1 28 46",
+   "file_time": "",
+   "book": "50",
+   "page": "577-78",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Pollock, G. B. et ux",
+   "grantor": "Richfield Oil Co.",
+   "kind": "Quitclaim of O.L.",
+   "inst_date": "10 15 46",
+   "file_date": "10 18 46",
+   "file_time": "",
+   "book": "12",
+   "page": "443",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Pollock, G. B. et ux",
+   "grantor": "Richfield Oil Co.",
+   "kind": "Quitclaim of O.L.",
+   "inst_date": "10 15 46",
+   "file_date": "10 18 46",
+   "file_time": "",
+   "book": "12",
+   "page": "444",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Polson, E. J.",
+   "grantor": "N. R. Ebersol",
+   "kind": "Release",
+   "inst_date": "6 27 46",
+   "file_date": "4 18 47",
+   "file_time": "",
+   "book": "52",
+   "page": "574-575",
+   "remarks": ""
+  },
+  {
+   "grantee": "Polson, E. J.",
+   "grantor": "Hubert Allen Edwards",
+   "kind": "W.D.",
+   "inst_date": "4 21 47",
+   "file_date": "4 22 47",
+   "file_time": "",
+   "book": "52",
+   "page": "580-1",
+   "remarks": ""
+  },
+  {
+   "grantee": "Powell, Earl B. et ux",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. O.+G.L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "80",
+   "remarks": "Field notes"
+  },
+  {
+   "grantee": "Polk, Roy",
+   "grantor": "Louie Baker et ux",
+   "kind": "W.D.",
+   "inst_date": "11 7 47",
+   "file_date": "11 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "456",
+   "remarks": ""
+  },
+  {
+   "grantee": "Powell, Earl B.",
+   "grantor": "G. L. Hall",
+   "kind": "Assignment",
+   "inst_date": "11 10 47",
+   "file_date": "11 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "254",
+   "remarks": "N/2 SE/4 & N/2 SW/4 Sec 11 Blk 36 T-1-N"
+  },
+  {
+   "grantee": "Plymouth Oil Co., The",
+   "grantor": "King Warren & Dye",
+   "kind": "Assig O+G L",
+   "inst_date": "12 31 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "13",
+   "page": "313",
+   "remarks": "W/2 Sec 2 Blk 35 T-1-S"
+  },
+  {
+   "grantee": "Plymouth Oil Co., The",
+   "grantor": "King Warren & Dye",
+   "kind": "Assig O+G L",
+   "inst_date": "12 31 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "13",
+   "page": "314",
+   "remarks": "W/2 Sec 2 Blk 35 T-1-S"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Columns: Lot, Block, Survey/City/Addition remarks. Handwritten; some readings uncertain, and the Powell row 'Powell, Earl B.' surname partly unclear. Page numbers with two values are given as written (overwritten stacked numbers).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1404,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

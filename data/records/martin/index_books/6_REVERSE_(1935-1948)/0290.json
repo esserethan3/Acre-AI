@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 290,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stone, Charles T.",
+   "grantor": "Mrs. Oma Sutton Sermon",
+   "kind": "Bigge of Sale",
+   "inst_date": "3 29 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "26",
+   "page": "89-90",
+   "remarks": ""
+  },
+  {
+   "grantee": "Stimson, Morris J.",
+   "grantor": "Superior Oil Co",
+   "kind": "Rel. O+G L",
+   "inst_date": "2 31 47",
+   "file_date": "8 7 47",
+   "file_time": "",
+   "book": "13",
+   "page": "58",
+   "remarks": ""
+  },
+  {
+   "grantee": "St. Clair, Chas.",
+   "grantor": "The Texas Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 26 47",
+   "file_date": "1 31 47",
+   "file_time": "",
+   "book": "13",
+   "page": "108",
+   "remarks": "177.12 a. Labor 8, League 259, Garden Co. Sch. Land"
+  },
+  {
+   "grantee": "St. Clair, Curtis",
+   "grantor": "The Texas Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "9 10 47",
+   "file_date": "1 31 47",
+   "file_time": "",
+   "book": "13",
+   "page": "107",
+   "remarks": "177.12 a. Labor 3, League 259 Garden Co. Sch. Land"
+  },
+  {
+   "grantee": "Story, C. E.",
+   "grantor": "C. I. White et al",
+   "kind": "W. D.",
+   "inst_date": "9 2 47",
+   "file_date": "9 29 47",
+   "file_time": "",
+   "book": "54",
+   "page": "115",
+   "remarks": "488 1/4 a. Sec 4, Blk 35, 2 N and 488 1/4 a. Sec 10, Blk 35, 2-N."
+  },
+  {
+   "grantee": "Starr, J. H.",
+   "grantor": "L. H. Broadus",
+   "kind": "Royalty Deed",
+   "inst_date": "11 5 47",
+   "file_date": "11 13 47",
+   "file_time": "",
+   "book": "54",
+   "page": "185-6",
+   "remarks": "Sec 36 Blk 35 T-3-N, S/2 Sec 35 Blk 35 T-3-N, S/2 + NE/4 Sec 37 Blk 35 T-3-N"
+  },
+  {
+   "grantee": "Stafford, Mrs. E. Q.",
+   "grantor": "Magnolia Petroleum Co.",
+   "kind": "Oil Dr & L",
+   "inst_date": "11 8 47",
+   "file_date": "11 28 47",
+   "file_time": "",
+   "book": "13",
+   "page": "263",
+   "remarks": "7/27 Sec 29 Blk 34 T-3-N T&P"
+  },
+  {
+   "grantee": "State National Bank, Big Spring",
+   "grantor": "A. J. Pruble",
+   "kind": "Trust Dd",
+   "inst_date": "11 29 47",
+   "file_date": "11 29 47",
+   "file_time": "",
+   "book": "54",
+   "page": "196",
+   "remarks": "E/2 Sec 11 Blk 35 T-3-N T&P"
+  },
+  {
+   "grantee": "Standard Oil Co. of Texas",
+   "grantor": "B. F. Rhodes",
+   "kind": "R. D.",
+   "inst_date": "12 5 47",
+   "file_date": "4 8 47",
+   "file_time": "",
+   "book": "53",
+   "page": "448-9",
+   "remarks": "Sec 34 Blk 35 T-3-N"
+  },
+  {
+   "grantee": "Stanton Implement Company",
+   "grantor": "Gertrude W. DeVane Executrix",
+   "kind": "W. D.",
+   "inst_date": "12 1 47",
+   "file_date": "12 22 47",
+   "file_time": "",
+   "book": "54",
+   "page": "231-2",
+   "remarks": "W 40' of N 144' Lot 28, Stanton"
+  }
+ ],
+ "notes": "Page number 14, General Index to Deeds - GRANTEES, Martin County, Texas. Handwritten; date columns are hard to read and the first rows appear offset. In the first row the book is struck through and illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1258,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

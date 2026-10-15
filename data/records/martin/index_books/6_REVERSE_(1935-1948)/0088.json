@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 88,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eguinones, Mike",
+   "grantor": "Mrs Evelyn Woodard",
+   "kind": "W.D.",
+   "inst_date": "6 12 44",
+   "file_date": "6 13 44",
+   "file_time": "",
+   "book": "49",
+   "page": "366",
+   "remarks": "See"
+  },
+  {
+   "grantee": "Epley, Jno F.",
+   "grantor": "Mrs Florence Kacz",
+   "kind": "Rel V/L",
+   "inst_date": "5 1 44",
+   "file_date": "7 1 44",
+   "file_time": "",
+   "book": "49",
+   "page": "370-1",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Epley, Lenorah B.",
+   "grantor": "The Texas Co.",
+   "kind": "Rel O.L.",
+   "inst_date": "11 30 44",
+   "file_date": "12 14 44",
+   "file_time": "",
+   "book": "11",
+   "page": "150",
+   "remarks": "See Rec-"
+  },
+  {
+   "grantee": "Epley, W.T.",
+   "grantor": "The Texas Co.",
+   "kind": "Rel O.L.",
+   "inst_date": "11 30 44",
+   "file_date": "12 16 44",
+   "file_time": "",
+   "book": "11",
+   "page": "155",
+   "remarks": "See Rec-"
+  },
+  {
+   "grantee": "Escobedo, Denner Francisco",
+   "grantor": "Jefferson Davis",
+   "kind": "W.D.",
+   "inst_date": "7 13 45",
+   "file_date": "9 26 45",
+   "file_time": "",
+   "book": "53",
+   "page": "73",
+   "remarks": "all of Blk 58"
+  },
+  {
+   "grantee": "Escobedo, Francisco",
+   "grantor": "Joe Eguinones",
+   "kind": "W.D.",
+   "inst_date": "12 13 45",
+   "file_date": "10 31 45",
+   "file_time": "",
+   "book": "51",
+   "page": "410",
+   "remarks": "Lot 9, Blk 57 Stanton"
+  },
+  {
+   "grantee": "Escobedo, Francisco",
+   "grantor": "Jefferson Davis",
+   "kind": "W.D.",
+   "inst_date": "10 16 45",
+   "file_date": "11 26 45",
+   "file_time": "",
+   "book": "50",
+   "page": "429",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Estes, L M.",
+   "grantor": "Kent County",
+   "kind": "W.D.",
+   "inst_date": "6 11 45",
+   "file_date": "3 8 46",
+   "file_time": "",
+   "book": "51",
+   "page": "493",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Epley, Mrs. Lenorah B.",
+   "grantor": "E. Price, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 22 46",
+   "file_date": "5 7 46",
+   "file_time": "",
+   "book": "51",
+   "page": "551",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Epley, Mrs. Lenorah B.",
+   "grantor": "J. W. Mck, et ux",
+   "kind": "Mineral Deed",
+   "inst_date": "2 8 45",
+   "file_date": "8 19 46",
+   "file_time": "",
+   "book": "52",
+   "page": "289",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Epley, Lenorah B.",
+   "grantor": "M. A. Gilchrist",
+   "kind": "Q.C.D.",
+   "inst_date": "4 18 47",
+   "file_date": "4 19 47",
+   "file_time": "",
+   "book": "52",
+   "page": "578",
+   "remarks": "Lot 16, Blk 16, Stanton"
+  },
+  {
+   "grantee": "Equitable Life assurance Society",
+   "grantor": "Andrew J. Pirkle et ux",
+   "kind": "Home Design Aff. of Lien",
+   "inst_date": "5 30 47",
+   "file_date": "6 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "168-9",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Equitable Life assurance Society",
+   "grantor": "First Natl Bk Big Spg.",
+   "kind": "Aff. of Lien",
+   "inst_date": "4 24 47",
+   "file_date": "6 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "172-3",
+   "remarks": "E/2 Sec 25, Blk 35, 2-1-N."
+  },
+  {
+   "grantee": "Equitable Life assurance Society",
+   "grantor": "V. E. Jones",
+   "kind": "Aff. of Lien",
+   "inst_date": "4 24 47",
+   "file_date": "6 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "173-4",
+   "remarks": "E/2 Sec 25, Blk 35, 2-1-N."
+  },
+  {
+   "grantee": "Eguinones, Mike",
+   "grantor": "Mrs Evelyn Woodard et al",
+   "kind": "Q.C.D.",
+   "inst_date": "6 12 44",
+   "file_date": "6 28 47",
+   "file_time": "",
+   "book": "53",
+   "page": "230",
+   "remarks": "1 94 Stanton"
+  }
+ ],
+ "notes": "Page 14, General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Lower part of page blank. Some page/date readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1575,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

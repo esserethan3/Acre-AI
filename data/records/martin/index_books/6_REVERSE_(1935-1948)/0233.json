@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 233,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Quattelbaum, Alga",
+   "grantor": "Roy Quattelbaum, Dec'd",
+   "kind": "Prob. Pro.",
+   "inst_date": "4 4 41",
+   "file_date": "4 10 41",
+   "file_time": "",
+   "book": "45",
+   "page": "11",
+   "remarks": "See Plat; 5-08 written above the page number"
+  },
+  {
+   "grantee": "Quattelbaum, Alga",
+   "grantor": "Roy Quattelbaum",
+   "kind": "Dsg",
+   "inst_date": "5 19 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "Lots 1,2,8, Blk 166, Ackerly Cemetery"
+  },
+  {
+   "grantee": "Quinn, R. H.",
+   "grantor": "Ackerly Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "6 18 47",
+   "file_date": "7 24 47",
+   "file_time": "",
+   "book": "53",
+   "page": "195-6",
+   "remarks": "S/2 Sec 45, Blk 35-T-1-N."
+  },
+  {
+   "grantee": "Quinn, John B.",
+   "grantor": "R. R. Rhodes",
+   "kind": "R.D.",
+   "inst_date": "7 28 47",
+   "file_date": "7 28 47",
+   "file_time": "",
+   "book": "12",
+   "page": "637",
+   "remarks": ""
+  },
+  {
+   "grantee": "Quinn, John B.",
+   "grantor": "R. R. Rhodes",
+   "kind": "Assign O+G L.",
+   "inst_date": "7 24 47",
+   "file_date": "7 28 47",
+   "file_time": "",
+   "book": "13",
+   "page": "21",
+   "remarks": "NE/2 Sec 45, Blk 35, T-1-N."
+  }
+ ],
+ "notes": "Page 31 of General Index to Deeds - Grantees, Martin County, Texas. The row boundaries are partly uncertain because the handwriting is hard to read and some entries span lines. The first line appears overwritten. A trailing ditto row with no data was omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 639,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

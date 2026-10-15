@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 54,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Clark, Lewis F.",
+   "grantor": "Johnnie Sherman, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 14 45",
+   "file_date": "5 16 45",
+   "file_time": "",
+   "book": "50",
+   "page": "359-360",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Clements, B.W.",
+   "grantor": "N.R. Ebbersol",
+   "kind": "Rel. V.L.",
+   "inst_date": "10 5 45",
+   "file_date": "10 9 45",
+   "file_time": "",
+   "book": "52",
+   "page": "187-188",
+   "remarks": "W/2 of NW 1/2 Sec. 2 Blk. 36 Twp 1 S."
+  },
+  {
+   "grantee": "Clearman, T.C.",
+   "grantor": "L.B. McClain",
+   "kind": "W.D.",
+   "inst_date": "10 26 45",
+   "file_date": "11 6 45",
+   "file_time": "",
+   "book": "51",
+   "page": "419-420",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Clements, B.W.",
+   "grantor": "N.R. Ebbersol",
+   "kind": "Def. T.",
+   "inst_date": "12 6 45",
+   "file_date": "12 21 45",
+   "file_time": "",
+   "book": "50",
+   "page": "471-472",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Clements, B.W.",
+   "grantor": "Mrs. Mary Ann Ebbersol",
+   "kind": "W.D.",
+   "inst_date": "8 4 45",
+   "file_date": "12 29 45",
+   "file_time": "",
+   "book": "52",
+   "page": "117",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Clearman, T.C.",
+   "grantor": "L.B. McClain",
+   "kind": "Rel. V.L.",
+   "inst_date": "2 11 46",
+   "file_date": "3 14 46",
+   "file_time": "",
+   "book": "53",
+   "page": "91",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Clardy, Carl & H.G. Keaton",
+   "grantor": "R.L. Parks, Sr.",
+   "kind": "W.D.",
+   "inst_date": "4 20 46",
+   "file_date": "5 1 46",
+   "file_time": "",
+   "book": "51",
+   "page": "541-542",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Clements, H.L.",
+   "grantor": "J.E. Turner",
+   "kind": "W.D.",
+   "inst_date": "5 30 46",
+   "file_date": "6 4 46",
+   "file_time": "",
+   "book": "52",
+   "page": "264-265",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Clements, H.L.",
+   "grantor": "J.H. Perkston, Inf.",
+   "kind": "W.D.",
+   "inst_date": "6 6 46",
+   "file_date": "6 11 46",
+   "file_time": "",
+   "book": "51",
+   "page": "589-590",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Clements, B.W.",
+   "grantor": "L.N. Chesser et ux",
+   "kind": "W.D.",
+   "inst_date": "6 16 47",
+   "file_date": "8 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "284",
+   "remarks": "S/2 Sec 34, Blk 36, T-1-S."
+  },
+  {
+   "grantee": "Clements, B.W. et ux",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. O+G L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "73",
+   "remarks": "NW/4 Sec 11, Blk 36, 1-S."
+  },
+  {
+   "grantee": "Clark, L.W. et ux",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. O+G L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "81",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clayton, N.R. et ux",
+   "grantor": "G.I. Hall",
+   "kind": "Rel O+G L.",
+   "inst_date": "10 22 47",
+   "file_date": "10 22 47",
+   "file_time": "",
+   "book": "13",
+   "page": "195",
+   "remarks": "SE1/4 Sec 7, Blk 34, T-3-N."
+  },
+  {
+   "grantee": "Clardy, Carl (Stanton Implement Co.)",
+   "grantor": "Gertrude White Vance",
+   "kind": "W.D.",
+   "inst_date": "12 1 47",
+   "file_date": "12 22 47",
+   "file_time": "",
+   "book": "54",
+   "page": "231-2",
+   "remarks": "W 40' of Lots 14&15 Blk 28, Stanton"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas, page 30-A. Some check marks in margins. Two-line entries have the first page number above and the second below, combined here as a range. Dates are given as instrument date then filing date.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1543,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 308,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tom, Jim et al",
+   "grantor": "Mrs. Eunice K. Dowdy",
+   "kind": "W.D.",
+   "inst_date": "5 7 47",
+   "file_date": "5 23 47",
+   "file_time": "",
+   "book": "52",
+   "page": "623",
+   "remarks": "Lot 5, Blk 26, Stanton"
+  },
+  {
+   "grantee": "Tom, Jim et al",
+   "grantor": "Dr. P. Beckman",
+   "kind": "W.D.",
+   "inst_date": "5 16 47",
+   "file_date": "5 23 47",
+   "file_time": "",
+   "book": "52",
+   "page": "623-4",
+   "remarks": "6 26 Stanton"
+  },
+  {
+   "grantee": "Tom, Jim et al",
+   "grantor": "Eugenia Dyer et vir",
+   "kind": "Correction W.D.",
+   "inst_date": "5 12 47",
+   "file_date": "5 26 47",
+   "file_time": "",
+   "book": "52",
+   "page": "629-30",
+   "remarks": "Lot 16, Blk 27, Stanton"
+  },
+  {
+   "grantee": "Tom, Jim et al",
+   "grantor": "Dr. Paul Beckman",
+   "kind": "W.D.",
+   "inst_date": "6 6 47",
+   "file_date": "8 5 47",
+   "file_time": "",
+   "book": "53",
+   "page": "281",
+   "remarks": "Lots 7+8, Blk 28, in Stanton"
+  },
+  {
+   "grantee": "Toombs, H. H. et ux",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. O.&G.L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "63",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tom, Jim et al",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. O.&G.L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "66",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tom, Jim et al",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. O.&G.L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "75",
+   "remarks": "N/2 Sec 41; N/2 Sec 42 + N/2 Sec 43, Blk 35, 1-S."
+  },
+  {
+   "grantee": "Tom, Jim",
+   "grantor": "Harris Sneed",
+   "kind": "W.D.",
+   "inst_date": "10 17 47",
+   "file_date": "10 20 47",
+   "file_time": "",
+   "book": "54",
+   "page": "384-5",
+   "remarks": "78' of the S end of W/2 of NW/4 of Sec 46 Blk 36 Twp 1-S"
+  },
+  {
+   "grantee": "Tom, Jim",
+   "grantor": "C. E. Forrest",
+   "kind": "W.D.",
+   "inst_date": "10 17 47",
+   "file_date": "10 20 47",
+   "file_time": "",
+   "book": "54",
+   "page": "385-6",
+   "remarks": "77' N of the S end of E/2 of NW/4 of Sec 46 Blk 36 Twp 1-S"
+  },
+  {
+   "grantee": "Townsend, W. S.",
+   "grantor": "Guy Wade, trus.",
+   "kind": "W.D.",
+   "inst_date": "3 18 41",
+   "file_date": "10 29 47",
+   "file_time": "",
+   "book": "53",
+   "page": "404-5",
+   "remarks": "Lndr 11 League 263 Kent Co. School Lands"
+  },
+  {
+   "grantee": "Townsend, W. S.",
+   "grantor": "Kent County Texas",
+   "kind": "Rel. V.L.",
+   "inst_date": "10 3 47",
+   "file_date": "10 27 47",
+   "file_time": "",
+   "book": "53",
+   "page": "406-7",
+   "remarks": "Lndr 11 League 263 Kent County School Land"
+  }
+ ],
+ "notes": "Page header: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas; page number 22-?? at top right. Handwritten, hard to read; some surnames (Tom/Jom) and dates are uncertain. Date of instrument and filing are interleaved on lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1323,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

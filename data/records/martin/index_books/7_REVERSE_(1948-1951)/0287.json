@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 287,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sinclair Oil and Gas Co",
+   "grantor": "James Walton",
+   "kind": "Assign",
+   "inst_date": "7 13 51",
+   "file_date": "12 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "358",
+   "remarks": "Sec 13, B-38, T-1S"
+  },
+  {
+   "grantee": "Sinclair Oil and Gas Co",
+   "grantor": "James Walton",
+   "kind": "Assign",
+   "inst_date": "6 19 51",
+   "file_date": "12 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "363",
+   "remarks": "Sec 13, B-38, T-1S"
+  },
+  {
+   "grantee": "Sinclair Oil and Gas Co",
+   "grantor": "Hugh M. Foster, Jr.",
+   "kind": "O,G+M",
+   "inst_date": "6 26 51",
+   "file_date": "12 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "364",
+   "remarks": "Sec 13, B-38, T-1S"
+  },
+  {
+   "grantee": "Sinclair Oil and Gas Co",
+   "grantor": "J. D. Jones, et al",
+   "kind": "O,G+M",
+   "inst_date": "6 19 51",
+   "file_date": "12 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "367",
+   "remarks": "Sec 13, B-38, T-1S"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. The grantee is written in one cell across the surname and given name columns (Sinclair Oil and Gas Co). The page has no file time column, and the remaining lines are blank. The kind of instrument on lines 3 and 4 is abbreviated and hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 544,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 318,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lissi Co.",
+   "grantor": "Harris-Anderson",
+   "kind": "Assn",
+   "inst_date": "5 16 38",
+   "file_date": "6 24 38",
+   "file_time": "",
+   "book": "4",
+   "page": "639",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Lissa Co",
+   "grantor": "Harris-Anderson",
+   "kind": "Assn",
+   "inst_date": "5 16 38",
+   "file_date": "6 24 38",
+   "file_time": "",
+   "book": "5",
+   "page": "4",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Lissa Co",
+   "grantor": "W D Anderson",
+   "kind": "Assn",
+   "inst_date": "5 16 38",
+   "file_date": "6 24 38",
+   "file_time": "",
+   "book": "5",
+   "page": "8",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Lissa Co",
+   "grantor": "Harris-Anderson",
+   "kind": "Assn",
+   "inst_date": "5 27 38",
+   "file_date": "6 24 38",
+   "file_time": "",
+   "book": "5",
+   "page": "9",
+   "remarks": "SW1/4 Sec 44 Blk 36-2N."
+  },
+  {
+   "grantee": "Lissa Co",
+   "grantor": "W. D. Anderson",
+   "kind": "Assn",
+   "inst_date": "5 27 38",
+   "file_date": "6 24 38",
+   "file_time": "",
+   "book": "5",
+   "page": "15",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Lissa Co",
+   "grantor": "Harris-Anderson",
+   "kind": "Assn",
+   "inst_date": "5 16 38",
+   "file_date": "7 1 38",
+   "file_time": "",
+   "book": "5",
+   "page": "26",
+   "remarks": "NE1/4 Sec 7 Blk 36-1S."
+  },
+  {
+   "grantee": "Lissa Co",
+   "grantor": "W D Anderson",
+   "kind": "Assn",
+   "inst_date": "5 16 38",
+   "file_date": "7 1 38",
+   "file_time": "",
+   "book": "5",
+   "page": "26",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Stanolind Oil Co.",
+   "grantor": "F. A. Mooers et al",
+   "kind": "Tr & Assn",
+   "inst_date": "4 14 43",
+   "file_date": "4 19 43",
+   "file_time": "",
+   "book": "48",
+   "page": "358",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 53, General Index to Deeds \u2013 Grantees \u2013 Martin County, Texas. Handwritten. Grantee names (Lissi/Lissa Co, Stanolind) are uncertain readings of cursive. Book/page for the last row reads '48 358' with a trailing 9 possibly part of the page (3589).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 848,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

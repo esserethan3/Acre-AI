@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 272,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Springer, et ux, J.",
+   "grantor": "Harry Adams & L. H. Tipon",
+   "kind": "Rel O+GL",
+   "inst_date": "3 15 48",
+   "file_date": "3 20 48",
+   "file_time": "",
+   "book": "13",
+   "page": "506",
+   "remarks": "E. 80 A. on SW/4 Sec 18, Blk 37, T2N"
+  },
+  {
+   "grantee": "Springer, J.",
+   "grantor": "E. R. Browne et ux",
+   "kind": "W.D.",
+   "inst_date": "11 1 46",
+   "file_date": "3 26 48",
+   "file_time": "",
+   "book": "54",
+   "page": "391",
+   "remarks": "Part of SW/4 Sec 19, Blk 37 T2N See Record for Metes & Bounds"
+  },
+  {
+   "grantee": "Spencer, Floyd",
+   "grantor": "W. H. Huse et ux",
+   "kind": "W.D.",
+   "inst_date": "3 5 48",
+   "file_date": "5 19 48",
+   "file_time": "",
+   "book": "54",
+   "page": "490",
+   "remarks": "N/2 Sec 48, Blk 36, T4N"
+  },
+  {
+   "grantee": "Speck, Cecil",
+   "grantor": "R. C. Greaves",
+   "kind": "M.D.",
+   "inst_date": "6 4 48",
+   "file_date": "6 7 48",
+   "file_time": "",
+   "book": "54",
+   "page": "525",
+   "remarks": "Labor 25, League 267 Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "Sprawls, J. G.",
+   "grantor": "P. G. Smithson et ux",
+   "kind": "W.D.",
+   "inst_date": "6 30 48",
+   "file_date": "8 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "109",
+   "remarks": "Lots 14, 15 & 16, Blk 15"
+  },
+  {
+   "grantee": "Spangler, Adm., Carroll",
+   "grantor": "Estate of S. E. Hunt, Sr.",
+   "kind": "Probate",
+   "inst_date": "1 17 45",
+   "file_date": "11 12 48",
+   "file_time": "",
+   "book": "55",
+   "page": "336",
+   "remarks": ""
+  },
+  {
+   "grantee": "Spraberry, et al, Virgie",
+   "grantor": "Texas Gulf Producing Co.",
+   "kind": "Rel O+G",
+   "inst_date": "10 3 49",
+   "file_date": "10 13 49",
+   "file_time": "",
+   "book": "16",
+   "page": "617",
+   "remarks": "SW/4 Sec 31, Blk 35, T4N; 160 acres"
+  },
+  {
+   "grantee": "Springer, Grover",
+   "grantor": "W. C. Grenhaw, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 23 49",
+   "file_date": "7 31 50",
+   "file_time": "",
+   "book": "58",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Springer, Denver",
+   "grantor": "Grover Springer, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 23 49",
+   "file_date": "8 4 50",
+   "file_time": "",
+   "book": "58",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sprawls, et ux, J. G.",
+   "grantor": "American Republics Corp",
+   "kind": "Rel O+GL",
+   "inst_date": "1 24 51",
+   "file_date": "2 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "471",
+   "remarks": "SW/4, Sec 18, B-36, T-2N"
+  },
+  {
+   "grantee": "Springer, et ux, J.",
+   "grantor": "American Republics Corp",
+   "kind": "Rel O+GL",
+   "inst_date": "8 14 51",
+   "file_date": "8 17 51",
+   "file_time": "",
+   "book": "23",
+   "page": "190",
+   "remarks": "NE/4, Sec 27, B-37, T-2N; S/128 ac of"
+  },
+  {
+   "grantee": "Sprawls, et vir, Jean",
+   "grantor": "Ted Weiner",
+   "kind": "Rel O+GL",
+   "inst_date": "10 18 51",
+   "file_date": "11 1 51",
+   "file_time": "",
+   "book": "23",
+   "page": "311",
+   "remarks": "Sec 5, B-36, T-1N"
+  },
+  {
+   "grantee": "Spiller, et ux, Sherman",
+   "grantor": "Rachel B. Jasa",
+   "kind": "W.D.",
+   "inst_date": "6 27 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "64",
+   "page": "334",
+   "remarks": "Lots 10, 11, 12, B-76, Stanton"
+  }
+ ],
+ "notes": "Page 19 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surnames Spr-/Spe-/Spi-. No crossed-out lines. Last page number of the Grover Springer line is overwritten and partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1525,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

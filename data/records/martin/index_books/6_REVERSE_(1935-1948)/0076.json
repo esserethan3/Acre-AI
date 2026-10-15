@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 76,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dickens County",
+   "grantor": "",
+   "kind": "C.C.- Receipt",
+   "inst_date": "7 19 45",
+   "file_date": "1 25 46",
+   "file_time": "",
+   "book": "50",
+   "page": "557",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickens County",
+   "grantor": "M.H.P.",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dickenson, Wayne",
+   "grantor": "T. R. Hall et ux",
+   "kind": "W.D.",
+   "inst_date": "2 1 40",
+   "file_date": "2 18 46",
+   "file_time": "",
+   "book": "50",
+   "page": "628-629",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "Humble Oil & Ref Co.",
+   "kind": "Rel. O.L.",
+   "inst_date": "1 24 40",
+   "file_date": "12 13 46",
+   "file_time": "",
+   "book": "12",
+   "page": "459-460",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "Humble Oil & Ref Co.",
+   "kind": "Rel. O.L.",
+   "inst_date": "1 24 40",
+   "file_date": "12 13 46",
+   "file_time": "",
+   "book": "12",
+   "page": "460-461",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "Humble Oil & Ref. Co.",
+   "kind": "Rel. O.L.",
+   "inst_date": "1 24 40",
+   "file_date": "12 13 46",
+   "file_time": "",
+   "book": "12",
+   "page": "461",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Deats, Otto",
+   "grantor": "Lonnie D. Offutt et ux",
+   "kind": "M.D.",
+   "inst_date": "6 28 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "12",
+   "page": "635",
+   "remarks": "Labor 3, League 259"
+  },
+  {
+   "grantee": "Deats, Otto",
+   "grantor": "Lonnie D. Offutt et ux",
+   "kind": "O.G.+m.L.",
+   "inst_date": "6 28 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "17-20",
+   "remarks": "Labor 3, League 259"
+  },
+  {
+   "grantee": "Deats, Otto",
+   "grantor": "Homer L. Shook",
+   "kind": "M.D.",
+   "inst_date": "6 25 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "12",
+   "page": "630",
+   "remarks": "Labors 8+9, League 259"
+  },
+  {
+   "grantee": "Deats, Otto",
+   "grantor": "Homer L. Shook",
+   "kind": "O.G.+m.L.",
+   "inst_date": "6 25 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "12",
+   "page": "631",
+   "remarks": "Labors 8+9, Leagues 259"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "C. B. Parker et ux",
+   "kind": "W.D.",
+   "inst_date": "9 29 47",
+   "file_date": "11 18 47",
+   "file_time": "",
+   "book": "54",
+   "page": "171-2",
+   "remarks": "N/2 of NE/4 Sec 16 Blk B7 T-1-S"
+  },
+  {
+   "grantee": "Deats, Otto",
+   "grantor": "C. J. Harris Co Judge, et al Borden Co",
+   "kind": "Lse agree",
+   "inst_date": "7 14 47",
+   "file_date": "12 13 47",
+   "file_time": "",
+   "book": "13",
+   "page": "296-7",
+   "remarks": "Labor 3 League 259 Borden Co School Land"
+  },
+  {
+   "grantee": "Deats, Otto",
+   "grantor": "C. J. Harris Co Judge et al Borden Co",
+   "kind": "Lse agree",
+   "inst_date": "7 14 47",
+   "file_date": "12 13 47",
+   "file_time": "",
+   "book": "13",
+   "page": "298-9",
+   "remarks": "Labor 8, League 259 Borden Co. School Land"
+  },
+  {
+   "grantee": "Davenport Gin Co, H. W.",
+   "grantor": "Continental Gin Co.",
+   "kind": "Release CM",
+   "inst_date": "12 8 47",
+   "file_date": "12 20 47",
+   "file_time": "",
+   "book": "54",
+   "page": "224-5",
+   "remarks": "Party Sec 34 T-2-N"
+  },
+  {
+   "grantee": "Davenport Gin Co, H. W.",
+   "grantor": "Continental Gin Co.",
+   "kind": "Release CM",
+   "inst_date": "12 8 47",
+   "file_date": "12 20 47",
+   "file_time": "",
+   "book": "54",
+   "page": "225-6",
+   "remarks": "Party Sec 34 T-2-N"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTEES - Martin County, Texas. Printed form by The Dorsey Co., Dallas. Handwritten; some entries have overwritten/corrected page numbers. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1610,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

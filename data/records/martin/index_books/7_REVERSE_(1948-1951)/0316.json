@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 316,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Watson, et vir, Mrs. G.C.",
+   "grantor": "Sun Oil Company",
+   "kind": "Rel O+GL",
+   "inst_date": "11 27 48",
+   "file_date": "4 25 49",
+   "file_time": "",
+   "book": "16",
+   "page": "160",
+   "remarks": "N-140 ac off N-End of W/2 Sec 42, Blk 34, T3N; 140 acres"
+  },
+  {
+   "grantee": "Watson, H.H.",
+   "grantor": "W. B. Preston",
+   "kind": "Ray D.",
+   "inst_date": "3 22 50",
+   "file_date": "3 25 50",
+   "file_time": "",
+   "book": "57",
+   "page": "512",
+   "remarks": "Sec 10, Blk 38, T-1N; 10 acres"
+  },
+  {
+   "grantee": "Watts, E.F.",
+   "grantor": "The First Natl Bank Stanton",
+   "kind": "Rel of V L",
+   "inst_date": "4 15 50",
+   "file_date": "4 15 50",
+   "file_time": "",
+   "book": "57",
+   "page": "584",
+   "remarks": "Lots 9 and 10 in Stanton Heights, see Lot 10"
+  },
+  {
+   "grantee": "Watson, J.D.",
+   "grantor": "The First Natl Bank, Stanton",
+   "kind": "Rel V L",
+   "inst_date": "6 8 46",
+   "file_date": "6 12 50",
+   "file_time": "",
+   "book": "59",
+   "page": "63",
+   "remarks": "S/2 Lot 9, B-C, N/Stanton"
+  },
+  {
+   "grantee": "Washburn, D.C.",
+   "grantor": "Lamar Lunt",
+   "kind": "Ray D.",
+   "inst_date": "10 9 50",
+   "file_date": "11 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "552",
+   "remarks": "S/2, Sec 35, B-37, T-1N"
+  },
+  {
+   "grantee": "Watts, Allan J.",
+   "grantor": "Jefferson Davis",
+   "kind": "Ray D.",
+   "inst_date": "8 11 50",
+   "file_date": "11 15 50",
+   "file_time": "",
+   "book": "59",
+   "page": "542",
+   "remarks": "Sec 14, B-35, T-1N; 640 acres"
+  },
+  {
+   "grantee": "Watson, O.A.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Ray D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "61",
+   "page": "601",
+   "remarks": "Sec 42, B-35, T-1S"
+  },
+  {
+   "grantee": "Watson, O.A.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Ray D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "61",
+   "page": "602",
+   "remarks": "Sec 41, B-35, T-1S; Sec 43, B-35, T-1S"
+  },
+  {
+   "grantee": "Watson, O.A.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Ray D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "61",
+   "page": "604",
+   "remarks": "Sec 32, B-35, T-1S; Sec 48, B-36, T-1S"
+  },
+  {
+   "grantee": "Watson, O.A.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Ray D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "61",
+   "page": "605",
+   "remarks": "Sec 31, B-35, T-1S"
+  },
+  {
+   "grantee": "Watson, O.A.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Ray D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "61",
+   "page": "607",
+   "remarks": "Sec 30, B-35, T-1S"
+  },
+  {
+   "grantee": "Watson, O.A.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Ray D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "61",
+   "page": "608",
+   "remarks": "E/2, Sec 19, B-35, T-1S"
+  }
+ ],
+ "notes": "Page 53, Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres; descriptions placed in remarks. No file time column. Ditto marks expanded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1404,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

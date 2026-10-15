@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 187,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Macek, Millie R",
+   "grantor": "Elizabeth C. Kuhn etal",
+   "kind": "O/c Deed",
+   "inst_date": "4 26 45",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "104-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Madison, G.I.",
+   "grantor": "J.B. Harvard",
+   "kind": "Quit Claim Deed",
+   "inst_date": "2 26 47",
+   "file_date": "3 12 47",
+   "file_time": "",
+   "book": "52",
+   "page": "505-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Madison, N.W.",
+   "grantor": "P.I. Ross et ux",
+   "kind": "W.D.",
+   "inst_date": "3 20 47",
+   "file_date": "3 20 47",
+   "file_time": "",
+   "book": "52",
+   "page": "523-524",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mahoney, P.B.",
+   "grantor": "Mid-Cont. Pet.",
+   "kind": "Release",
+   "inst_date": "7 10 46",
+   "file_date": "4 5 47",
+   "file_time": "",
+   "book": "12",
+   "page": "530-531",
+   "remarks": "S1/2 Sec. 22, Blk 34, T1N T&P Ry Co. Sur."
+  },
+  {
+   "grantee": "Mann, Mrs. B.F.",
+   "grantor": "Ackerly Cem. Assn.",
+   "kind": "W.D.",
+   "inst_date": "4 12 47",
+   "file_date": "4 25 47",
+   "file_time": "",
+   "book": "52",
+   "page": "583-4",
+   "remarks": "Lots 1 to 8, Blk 90. Ackerly Cem. Assn."
+  },
+  {
+   "grantee": "Martin County School Board",
+   "grantor": "Martin L. Gibson",
+   "kind": "Land Agreement",
+   "inst_date": "6 14 47",
+   "file_date": "6 17 47",
+   "file_time": "",
+   "book": "53",
+   "page": "191-2",
+   "remarks": "Lots 7&8, Blk 49 Stanton"
+  },
+  {
+   "grantee": "Martin, John W.",
+   "grantor": "Borden County",
+   "kind": "Rel.",
+   "inst_date": "5 9 47",
+   "file_date": "6 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "202-3",
+   "remarks": "League #260 Borden Co. School land Martin Co. Tef."
+  },
+  {
+   "grantee": "Martin, Clyde I.",
+   "grantor": "Olin J. Martin",
+   "kind": "W.D.",
+   "inst_date": "7 1 47",
+   "file_date": "7 3 47",
+   "file_time": "",
+   "book": "53",
+   "page": "236-8",
+   "remarks": "Field notes"
+  },
+  {
+   "grantee": "Mayherry, W.E. (et ux)",
+   "grantor": "Opal maritha Peoples et vir",
+   "kind": "W.D.",
+   "inst_date": "8 13 47",
+   "file_date": "8 15 47",
+   "file_time": "",
+   "book": "53",
+   "page": "297",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mabee, J.E.",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. Or G.L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "59",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin, Mrs Euna",
+   "grantor": "Lynden White",
+   "kind": "W.D.",
+   "inst_date": "10 24 47",
+   "file_date": "10 25 47",
+   "file_time": "",
+   "book": "53",
+   "page": "390-1",
+   "remarks": "14 31 Stanton"
+  },
+  {
+   "grantee": "Martin, Clyde I. et ux",
+   "grantor": "Olin J. Martin",
+   "kind": "Rel V.L.",
+   "inst_date": "10 9 47",
+   "file_date": "10 28 47",
+   "file_time": "",
+   "book": "53",
+   "page": "403-4",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mayfield, H.C.",
+   "grantor": "R.L. Holler et ux",
+   "kind": "W.D.",
+   "inst_date": "10 23 47",
+   "file_date": "11 4 47",
+   "file_time": "",
+   "book": "53",
+   "page": "415",
+   "remarks": "SE/4 Sec 7, Blk 34, T3N T&P"
+  },
+  {
+   "grantee": "Martin, Finley",
+   "grantor": "Johnie Sherman et ux",
+   "kind": "W.D.",
+   "inst_date": "10 22 47",
+   "file_date": "11 13 47",
+   "file_time": "",
+   "book": "54",
+   "page": "157-8",
+   "remarks": "Part Sec 14 Blk 36 T1S metes & bounds"
+  },
+  {
+   "grantee": "Martin, Charlie",
+   "grantor": "J. Bishop, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 18 47",
+   "file_date": "12 30 47",
+   "file_time": "",
+   "book": "53",
+   "page": "492-3",
+   "remarks": "E/2 Lots 9&10 in Blk S, North Addition Stanton"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTEES - Martin County, Texas. Instrument/filing dates are paired on two lines per entry; the pairing is approximate. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1633,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

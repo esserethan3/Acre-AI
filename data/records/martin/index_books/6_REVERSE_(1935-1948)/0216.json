@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 216,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oxy, J. F.",
+   "grantor": "Eula Eubanks",
+   "kind": "Rel.",
+   "inst_date": "11 15 45",
+   "file_date": "1 24 46",
+   "file_time": "",
+   "book": "51",
+   "page": "451-52",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Orren, Pat, et ux",
+   "grantor": "John Holder",
+   "kind": "W.D.",
+   "inst_date": "2 19 46",
+   "file_date": "3 26 46",
+   "file_time": "",
+   "book": "51",
+   "page": "506-507",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Orson, Frank",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "8 9 46",
+   "file_date": "8 12 46",
+   "file_time": "",
+   "book": "52",
+   "page": "277",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Odell, Heighey",
+   "grantor": "W A Odell et al",
+   "kind": "W.D.",
+   "inst_date": "8 27 45",
+   "file_date": "8 30 45",
+   "file_time": "",
+   "book": "53",
+   "page": "37-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Odell, W. C.",
+   "grantor": "Paul R. Kong et al",
+   "kind": "W.D.",
+   "inst_date": "1 8 47",
+   "file_date": "1 22 47",
+   "file_time": "",
+   "book": "54",
+   "page": "389",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Orran, Pat",
+   "grantor": "Chas. Cobersol",
+   "kind": "Rel. of L.",
+   "inst_date": "2 25 47",
+   "file_date": "2 27 47",
+   "file_time": "",
+   "book": "54",
+   "page": "94",
+   "remarks": ""
+  },
+  {
+   "grantee": "Owner (or owners) of Record",
+   "grantor": "Limpia Royalties",
+   "kind": "Q.C. Deed",
+   "inst_date": "7 25 47",
+   "file_date": "8 4 47",
+   "file_time": "",
+   "book": "53",
+   "page": "270",
+   "remarks": "E/2 of W/2 Sec 9, Blk 33, T-1-S"
+  },
+  {
+   "grantee": "Olson, Sara Gerthmann et vir",
+   "grantor": "Richfield Oil Corp",
+   "kind": "O.&G. Lse.",
+   "inst_date": "9 3 47",
+   "file_date": "9 6 47",
+   "file_time": "",
+   "book": "13",
+   "page": "99-100",
+   "remarks": ""
+  },
+  {
+   "grantee": "Offett, L. D.",
+   "grantor": "Curtis E. St. Clair",
+   "kind": "W.D.",
+   "inst_date": "12 20 45",
+   "file_date": "9 10 47",
+   "file_time": "",
+   "book": "53",
+   "page": "338",
+   "remarks": "Labor 3, League 259, Borden Co. Sch. Land"
+  }
+ ],
+ "notes": "Page 20, General Index to Deeds - GRANTEES - Martin County, Texas. Kind of instrument for the Limpia Royalties line has an additional handwritten 'Surface/Lease' annotation, hard to read. Dates are partly overwritten and uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 970,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

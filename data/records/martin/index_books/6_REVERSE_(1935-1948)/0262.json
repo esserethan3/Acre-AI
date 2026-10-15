@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 262,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rhodes, W. H.",
+   "grantor": "E. L. Thomas et ux",
+   "kind": "W.D.",
+   "inst_date": "4 7 47",
+   "file_date": "4 10 47",
+   "file_time": "",
+   "book": "52",
+   "page": "562-563",
+   "remarks": "Lots 7, 8, 9, 10 and 11 Blk 35 Stanton"
+  },
+  {
+   "grantee": "Rhodes, B. R.",
+   "grantor": "Eugenia Dyer, et vir",
+   "kind": "R.D.",
+   "inst_date": "11 29 47",
+   "file_date": "12 8 47",
+   "file_time": "",
+   "book": "53",
+   "page": "450-1",
+   "remarks": "Sec 34, Blk 35 T-3-N"
+  }
+ ],
+ "notes": "Page headed 'General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas'. Only two entries; the rest of the page is blank. The grantee given-name column is split by letter groups; both names fall in the P-Z column. The page number for the first entry is written as 562 above 563. The handwriting is partly uncertain, notably the grantor 'Dyer', the kind 'R.D.' and the 'Blk 35' in the remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 393,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

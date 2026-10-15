@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 276,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Self, M. D.",
+   "grantor": "Frank E. Lewis",
+   "kind": "Min D.",
+   "inst_date": "10 28 46",
+   "file_date": "10 31 46",
+   "file_time": "",
+   "book": "52",
+   "page": "386-387",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Shoemaker, L. R.",
+   "grantor": "Federal Land Bank",
+   "kind": "Release",
+   "inst_date": "12 23 46",
+   "file_date": "1 7 47",
+   "file_time": "",
+   "book": "21",
+   "page": "200-201",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Shortes, R. J.",
+   "grantor": "Mid-Continent Pet.",
+   "kind": "O+G Lease",
+   "inst_date": "7 12 46",
+   "file_date": "4 5 47",
+   "file_time": "",
+   "book": "12",
+   "page": "531-32",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sheppard, Executrix, Willie Mae",
+   "grantor": "G. M. Hurley Est.",
+   "kind": "Probate",
+   "inst_date": "5 23 47",
+   "file_date": "5 30 47",
+   "file_time": "",
+   "book": "53",
+   "page": "151-8",
+   "remarks": ""
+  },
+  {
+   "grantee": "Scurlark, J. C.",
+   "grantor": "Francisco Escobedo",
+   "kind": "W.D.",
+   "inst_date": "7 12 47",
+   "file_date": "7 26 47",
+   "file_time": "",
+   "book": "53",
+   "page": "264",
+   "remarks": "6,75 Stanton"
+  },
+  {
+   "grantee": "Schenecker, E. M. et al",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. O.G.L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "61",
+   "remarks": ""
+  },
+  {
+   "grantee": "Schenecker, E. M. et al",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. O.G.L.",
+   "inst_date": "8 7 47",
+   "file_date": "8 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "60",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sharp, Otto",
+   "grantor": "Otto Davis",
+   "kind": "assign. O+G L.",
+   "inst_date": "7 25 47",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "13",
+   "page": "113",
+   "remarks": "Labor 3, League 259, Borden Co. Sch. Land. 177.12"
+  },
+  {
+   "grantee": "Sharp, Otto",
+   "grantor": "Otto Davis",
+   "kind": "assign. O+G L.",
+   "inst_date": "7 25 47",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "13",
+   "page": "114",
+   "remarks": "Labor 8+9, League 259, Borden sch. Land 354.24"
+  },
+  {
+   "grantee": "Sharp, Otto",
+   "grantor": "Otto Davis",
+   "kind": "Min. D.",
+   "inst_date": "7 25 47",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "54",
+   "page": "110",
+   "remarks": "Labor 3, League 259 Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Sharp, Otto",
+   "grantor": "Otto Davis",
+   "kind": "Min. D.",
+   "inst_date": "7 25 47",
+   "file_date": "9 23 47",
+   "file_time": "",
+   "book": "54",
+   "page": "111",
+   "remarks": "Labor 8+9, League 259 Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Seaboard Oil Co. of Delaware",
+   "grantor": "H. H. Hanselhart",
+   "kind": "Assg. Sig.",
+   "inst_date": "11 8 47",
+   "file_date": "11 12 47",
+   "file_time": "",
+   "book": "13",
+   "page": "227-8",
+   "remarks": "NE/4 Sec 13 Blk 36 T-1-S-"
+  },
+  {
+   "grantee": "Scott, J. C. et ux",
+   "grantor": "W. A. Kaderli et ux",
+   "kind": "W.D.",
+   "inst_date": "11 13 47",
+   "file_date": "11 24 47",
+   "file_time": "",
+   "book": "54",
+   "page": "181",
+   "remarks": "All of Blks A22 + A27 in Cate Addition"
+  },
+  {
+   "grantee": "Sanders, H. E.",
+   "grantor": "Robert Dengler, Henry Lithson",
+   "kind": "W.D.",
+   "inst_date": "9 2 47",
+   "file_date": "12 2 47",
+   "file_time": "",
+   "book": "54",
+   "page": "204-45",
+   "remarks": "Blk 16 Starks Heights"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds \u2013 GRANTEES \u2013 Martin County, Texas. Grantee surnames begin with S. Date columns are instrument date (1) and filing date (2) stacked in the same row pair. Some readings are uncertain (last row grantors and page).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1543,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

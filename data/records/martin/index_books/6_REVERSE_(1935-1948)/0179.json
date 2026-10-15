@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 179,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lenorah Gin Co",
+   "grantor": "Anderson-Clayton Co",
+   "kind": "Cancel. Cont.",
+   "inst_date": "1 25 37",
+   "file_date": "7 21 38",
+   "file_time": "",
+   "book": "43",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lincoln Natl Life Ins. Co",
+   "grantor": "J. W. McLenlon",
+   "kind": "Assn Note",
+   "inst_date": "2 28 39",
+   "file_date": "4 26 39",
+   "file_time": "",
+   "book": "44",
+   "page": "248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Land Bank Comm.",
+   "grantor": "Eberley Funeral Home",
+   "kind": "Tr. & Assig",
+   "inst_date": "5 9 39",
+   "file_date": "5 9 39",
+   "file_time": "",
+   "book": "44",
+   "page": "396",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Land Bank Comm.",
+   "grantor": "First National Bank",
+   "kind": "Assig",
+   "inst_date": "2 7 40",
+   "file_date": "2 7 40",
+   "file_time": "",
+   "book": "45",
+   "page": "232-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Land Bank Comm.",
+   "grantor": "H. B. Clements",
+   "kind": "Tr. & Assig",
+   "inst_date": "2 29 40",
+   "file_date": "3 1 40",
+   "file_time": "",
+   "book": "45",
+   "page": "236-37",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Land Bank Comm.",
+   "grantor": "W. G. Morrow",
+   "kind": "Tr. & Assig",
+   "inst_date": "2 28 40",
+   "file_date": "3 1 40",
+   "file_time": "",
+   "book": "45",
+   "page": "235-36",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Land Bank Comm.",
+   "grantor": "State Nat. Bank",
+   "kind": "Tr. & Assig",
+   "inst_date": "1 30 40",
+   "file_date": "1 31 40",
+   "file_time": "",
+   "book": "47",
+   "page": "93",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Limpia Royalties, a Trust Estate",
+   "grantor": "Mrs. J. E. Mitchell",
+   "kind": "Deed",
+   "inst_date": "7 22 40",
+   "file_date": "7 26 40",
+   "file_time": "",
+   "book": "45",
+   "page": "314-15",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Land Bank Commissioner",
+   "grantor": "J. R. Hastings, et al",
+   "kind": "Tr. V.L.",
+   "inst_date": "2 26 41",
+   "file_date": "3 3 41",
+   "file_time": "",
+   "book": "46",
+   "page": "235-236",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Land Bank Commissioner",
+   "grantor": "L. P. Brame",
+   "kind": "Tr. & Assg",
+   "inst_date": "2 14 42",
+   "file_date": "2 14 42",
+   "file_time": "",
+   "book": "49",
+   "page": "3-4",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Land Bank Commissioner",
+   "grantor": "J. R. Hall",
+   "kind": "Tr. V.L.",
+   "inst_date": "5 25 42",
+   "file_date": "5 26 42",
+   "file_time": "",
+   "book": "48",
+   "page": "100-1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Land Bank Commissioner",
+   "grantor": "Jim Tom et al",
+   "kind": "Tr. V.L.",
+   "inst_date": "2 15 43",
+   "file_date": "2 18 43",
+   "file_time": "",
+   "book": "48",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Levering, Jack",
+   "grantor": "Superior Oil Co.",
+   "kind": "Rel. O+G L.",
+   "inst_date": "8 7 47",
+   "file_date": "6 26 47",
+   "file_time": "",
+   "book": "13",
+   "page": "70",
+   "remarks": "Sec 36, Blk 36, 1-S"
+  }
+ ],
+ "notes": "Page 39, General Index to Deeds - Grantees, Martin County, Texas. Handwritten; no hour/min column used. Several readings uncertain (kinds, dates).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1333,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

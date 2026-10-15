@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 59,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Collins, W. B.",
+   "grantor": "D. F. Cook, et ux",
+   "kind": "O&G Lse",
+   "inst_date": "10 3 47",
+   "file_date": "12 2 47",
+   "file_time": "",
+   "book": "13",
+   "page": "290-3",
+   "remarks": "Sec 32 Blk 35 T-3N T&P"
+  },
+  {
+   "grantee": "Collins, W. B.",
+   "grantor": "Ola Grantham, et vir",
+   "kind": "O&G Lse",
+   "inst_date": "10 3 47",
+   "file_date": "12 2 47",
+   "file_time": "",
+   "book": "13",
+   "page": "323-7",
+   "remarks": "W/2 of the SE/4 Sec 30 Blk 34 T-3N"
+  },
+  {
+   "grantee": "Collins, W. B.",
+   "grantor": "E. C. Probert, et ux",
+   "kind": "O&G Lse",
+   "inst_date": "10 8 47",
+   "file_date": "12 29 47",
+   "file_time": "",
+   "book": "13",
+   "page": "306-9",
+   "remarks": "NW/4 Sec 35 Blk 35 T-2-N T&P"
+  },
+  {
+   "grantee": "Collins, W. B.",
+   "grantor": "E. C. Probert, et ux",
+   "kind": "O&G Lse",
+   "inst_date": "10 8 47",
+   "file_date": "12 29 47",
+   "file_time": "",
+   "book": "13",
+   "page": "309-",
+   "remarks": "NW/4 Sec 54 Blk A Bauer & Cockrell"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Given names are in the P-Z column. Handwriting is hard to read, so the grantors, kinds and descriptions are best guesses. Only 4 entries; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 568,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 264,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Scott, et ux, J.C.",
+   "grantor": "H. E. Lowery et ux",
+   "kind": "W.D.",
+   "inst_date": "11 10 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "55",
+   "page": "334",
+   "remarks": "Lots 11+12, Blk 10"
+  },
+  {
+   "grantee": "Scurlock, Cleophus",
+   "grantor": "Roosevelt Williams, Insp",
+   "kind": "W.D.",
+   "inst_date": "12 15 48",
+   "file_date": "12 21 48",
+   "file_time": "",
+   "book": "55",
+   "page": "463",
+   "remarks": "Lot 10, Blk N, Stanton"
+  },
+  {
+   "grantee": "Scott, J.C.",
+   "grantor": "Bernis Camp, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 17 49",
+   "file_date": "1 21 49",
+   "file_time": "",
+   "book": "56",
+   "page": "14",
+   "remarks": "S/7(7), 8, N/2(9), in Blk C, North Addn-Stanton, W/2"
+  },
+  {
+   "grantee": "Scott, et ux, J.C.",
+   "grantor": "G. I. Madison, Guardian",
+   "kind": "W.D.",
+   "inst_date": "10 1 49",
+   "file_date": "10 11 49",
+   "file_time": "",
+   "book": "56",
+   "page": "551",
+   "remarks": "Lots 9+10, Blk D-N. Stanton"
+  },
+  {
+   "grantee": "Scharf Oil, Inc.",
+   "grantor": "D. H. Hardwicke",
+   "kind": "Assign Oil Lse",
+   "inst_date": "9 6 49",
+   "file_date": "10 17 49",
+   "file_time": "",
+   "book": "16",
+   "page": "625",
+   "remarks": "Blk 19, Parmley Add-Ackerly"
+  },
+  {
+   "grantee": "Scharf, Fred",
+   "grantor": "D. H. Hardwicke",
+   "kind": "Assign Oil Lse",
+   "inst_date": "9 6 49",
+   "file_date": "10 17 49",
+   "file_time": "",
+   "book": "16",
+   "page": "626",
+   "remarks": "Blk 19, Parmley Add-Ackerly"
+  },
+  {
+   "grantee": "Scurlark, Cleo",
+   "grantor": "J. D. Young, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 31 49",
+   "file_date": "1 3 50",
+   "file_time": "",
+   "book": "57",
+   "page": "221",
+   "remarks": "Lots 10+11, Blk 94"
+  },
+  {
+   "grantee": "Scott, et al, W.",
+   "grantor": "Erastus Jones",
+   "kind": "Rel of V.L.",
+   "inst_date": "1 24 06",
+   "file_date": "4 24 50",
+   "file_time": "",
+   "book": "57",
+   "page": "631",
+   "remarks": "cert copy; Sec 50+51, B-A, B+C Sur, Pt of"
+  },
+  {
+   "grantee": "Scott, J. A.",
+   "grantor": "Marve Davis, et al",
+   "kind": "O+G L",
+   "inst_date": "5 10 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "22",
+   "page": "288",
+   "remarks": "E/2, Sec 36, B-35, T-1N, Pt of"
+  },
+  {
+   "grantee": "Scott, A.C.",
+   "grantor": "C. E. Leatherwood, Trdw",
+   "kind": "Roy D.",
+   "inst_date": "7 20 50",
+   "file_date": "6 18 51",
+   "file_time": "",
+   "book": "63",
+   "page": "143",
+   "remarks": "Sec 10, B-38, T-1N, Pt of"
+  },
+  {
+   "grantee": "Scott, A.C.",
+   "grantor": "C. E. Leatherwood, Trdw",
+   "kind": "Roy D.",
+   "inst_date": "8 10 50",
+   "file_date": "6 18 51",
+   "file_time": "",
+   "book": "63",
+   "page": "149",
+   "remarks": "Sec 10, B-38, T-1N, Pt of"
+  },
+  {
+   "grantee": "Scott, A.C.",
+   "grantor": "C. E. Leatherwood, Trdw",
+   "kind": "Roy D.",
+   "inst_date": "2 14 51",
+   "file_date": "6 18 51",
+   "file_time": "",
+   "book": "63",
+   "page": "156",
+   "remarks": "Sec 10, B-38, T-1N, N/2 of"
+  },
+  {
+   "grantee": "Scott, J. A.",
+   "grantor": "Marve Davis, et al",
+   "kind": "W.D.",
+   "inst_date": "7 2 51",
+   "file_date": "9 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "131",
+   "remarks": "NE/4, Sec 36, B-35, T-1N, S/240 ac of"
+  },
+  {
+   "grantee": "Scott, J. A.",
+   "grantor": "Marve Davis, et al",
+   "kind": "Deed",
+   "inst_date": "6 29 51",
+   "file_date": "9 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "134",
+   "remarks": "E/2, Sec 36, B-35, T-1N"
+  }
+ ],
+ "notes": "Page 5 of Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Sc-. Remaining lines blank. Filing time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1624,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

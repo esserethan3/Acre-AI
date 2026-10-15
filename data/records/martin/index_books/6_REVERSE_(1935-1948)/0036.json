@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 36,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Byerley, H.W.",
+   "grantor": "P. C. Cox et ux",
+   "kind": "W.D.",
+   "inst_date": "1 21 43",
+   "file_date": "1 23 43",
+   "file_time": "",
+   "book": "49",
+   "page": "140",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byerley, L.G.",
+   "grantor": "W.C. Odell",
+   "kind": "O.L.",
+   "inst_date": "2 22 43",
+   "file_date": "3 16 43",
+   "file_time": "",
+   "book": "6",
+   "page": "569-74",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Byerley, H.W.",
+   "grantor": "J B Harvard",
+   "kind": "W.D.",
+   "inst_date": "6 11 43",
+   "file_date": "6 17 43",
+   "file_time": "",
+   "book": "52",
+   "page": "6-7",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Byerley, L.G.",
+   "grantor": "B. Calloway et ux",
+   "kind": "O.L.",
+   "inst_date": "11 3 43",
+   "file_date": "12 18 43",
+   "file_time": "",
+   "book": "10",
+   "page": "167-70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byerley, Lota C.",
+   "grantor": "H. W. Byerley et ux",
+   "kind": "W.D.",
+   "inst_date": "1 21 44",
+   "file_date": "1 21 44",
+   "file_time": "",
+   "book": "49",
+   "page": "235",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Byerley, L.G.",
+   "grantor": "W. E. McKinney et ux",
+   "kind": "Oil Lse.",
+   "inst_date": "11 30 43",
+   "file_date": "2 4 44",
+   "file_time": "",
+   "book": "10",
+   "page": "406-9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byerley, L.G.",
+   "grantor": "W E McKinney, ux",
+   "kind": "Oil Lse.",
+   "inst_date": "11 3 43",
+   "file_date": "2 4 44",
+   "file_time": "",
+   "book": "10",
+   "page": "413-17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byerley, L.G.",
+   "grantor": "C. D Willingham",
+   "kind": "O.L.",
+   "inst_date": "1 19 44",
+   "file_date": "5 5 44",
+   "file_time": "",
+   "book": "8",
+   "page": "300-29x",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Byerley, L.G.",
+   "grantor": "J.F. Willingham",
+   "kind": "O.L.",
+   "inst_date": "11 20 43",
+   "file_date": "8 25 44",
+   "file_time": "",
+   "book": "9",
+   "page": "38-434",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Byerley, H.W.",
+   "grantor": "C. L. Coolbaugh",
+   "kind": "W.D.",
+   "inst_date": "5 8 44",
+   "file_date": "5 8 44",
+   "file_time": "",
+   "book": "50",
+   "page": "63-162",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Byerley, H.W.",
+   "grantor": "J. N. Woodyetux",
+   "kind": "W.D.",
+   "inst_date": "11 6 44",
+   "file_date": "11 6 44",
+   "file_time": "",
+   "book": "49",
+   "page": "579-580",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Byerley, H.W.",
+   "grantor": "J. B. Harvard",
+   "kind": "Rel. V.L.",
+   "inst_date": "2 22 46",
+   "file_date": "2 27 46",
+   "file_time": "",
+   "book": "51",
+   "page": "471-472",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Byerley, L.G.",
+   "grantor": "R. B. Blides",
+   "kind": "Royalty Deed",
+   "inst_date": "12 29 47",
+   "file_date": "12 30 47",
+   "file_time": "",
+   "book": "53",
+   "page": "489-50",
+   "remarks": "Sec 34, Blk 35 T-3-N"
+  }
+ ],
+ "notes": "Page 23 of General Index to Deeds - Grantees, Martin County, Texas. One crossed-out line (Byerley, L.G.) with no other entries was omitted. Handwriting is hard to read, so several values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1318,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rog2LAop7Vi7smzLh7BVfL"
+ },
+ "read": "2026-10-15 15:33"
+}

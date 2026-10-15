@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 261,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described deed index. It is a printed Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.', with a Column 2 / Page list, an 'Enter Names First in Column 1' / Page list, and a 'First Letter of First Principal Word' key table (S, T, U V, W, X Y Z). It has no Grantee, Grantor, Kind of Instrument, date, Book or Page columns, so there are no deed entries to transcribe. The handwritten name-to-page entries are: Column 2: Seaboard Oil Company 81; Standard Oil & Gas Co 79 & 89; Tide Water Associated Oil Co. 101; Texas Gulf Producing Co. 81-A. Column 1: Shell Oil Co. 80; Sinclair Prairie Oil Co. 82; Standard Oil Co. 89; Stanton, City of 91; State Natl Bank 93; Sun Oil Co. 95; Superior Oil Co. 97; Texas Co. The 99; Texas, State of 80?; Texas Electric Service Co. 81 A; United States Smelting, Refining & Mining Co. 83; Warren Oil Corp. 85; West Texas Gas Co. 85; Walker Oil Corp. 85. Printed instructions appear at the bottom, with the Geo. D. Barnard Stationery Co., Dallas, Texas imprint.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 497,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

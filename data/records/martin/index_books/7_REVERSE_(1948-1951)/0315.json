@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 315,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ward, et ux, Logan W.",
+   "grantor": "Magnolia Petroleum Co.",
+   "kind": "Ref. Do. G. L. 4c4",
+   "inst_date": "5 3 48",
+   "file_date": "5 5 48",
+   "file_time": "",
+   "book": "14",
+   "page": "71",
+   "remarks": "W/2 of NE/4 of Sec 9, Blk 36, T-1S; 80 acres"
+  },
+  {
+   "grantee": "Ward, et al Expas, J. W.",
+   "grantor": "W. E. Tyson",
+   "kind": "Inst. of V. L.",
+   "inst_date": "11 9 50",
+   "file_date": "11 10 50",
+   "file_time": "",
+   "book": "59",
+   "page": "524",
+   "remarks": "E/2, Sec 57, B-A, Bdc"
+  },
+  {
+   "grantee": "Ward, John W.",
+   "grantor": "S. W. Wheeler, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 11 51",
+   "file_date": "9 27 51",
+   "file_time": "",
+   "book": "63",
+   "page": "454",
+   "remarks": "Lot 2, B-5, Belvue Addn"
+  }
+ ],
+ "notes": "Page 51 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only three entries; the rest of the page is blank. Handwriting is hard to read in places, so the kind-of-instrument and description readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 467,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

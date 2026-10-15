@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 161,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Klappreth, Chas L. et al",
+   "grantor": "W. D. Green, et ux",
+   "kind": "O&G Lse",
+   "inst_date": "4 22 46",
+   "file_date": "4 8 47",
+   "file_time": "",
+   "book": "12",
+   "page": "536-540",
+   "remarks": "155 acres - Sec. 46, Blk 36, T&P 15"
+  },
+  {
+   "grantee": "Klappreth & Hamilton",
+   "grantor": "Federal Land Bank",
+   "kind": "Transfer of O&G Min Lease",
+   "inst_date": "5 1 46",
+   "file_date": "4 8 47",
+   "file_time": "",
+   "book": "12",
+   "page": "540-547",
+   "remarks": "155 acres - Sec. 46, Blk 36, T&P 15"
+  }
+ ],
+ "notes": "Page headed 'General Index to Deeds - GRANTEES - Martin County, Texas' (The Dorsey Co., Dallas). Printed columns are Grantees, Grantors, Kind of Instrument, Recorded (Book, Page), Date of Instrument, Date of Filing, and Brief Description of Property (Lot, Block, Survey). Only two entries are written on the page; the rest is blank. The handwriting is hard to read, so the grantee surname spelling is uncertain (Klappreth/Klaffrath), as are the kind of instrument on line 2 and the date columns. The filing date is given as 4 8 47 in the page's date columns, and the instrument dates are 4 22 46 and 5 1 46.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 497,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

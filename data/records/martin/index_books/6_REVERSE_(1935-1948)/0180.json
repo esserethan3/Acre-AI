@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 180,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is an index subdivision table, not a ledger page with grantee/grantor entries. It has no deed entries in the specified columns. The printed heading reads 'If the SURNAME for which you are searching DOES NOT APPEAR IN FULL under the appropriate section below, THEN LOOK on the PAGE INDICATED BY THE PROPER SUBDIVISION TABLE.' The side tab reads M N O P Q R. The printed subdivisions run Ma-MB p1, Mc p3, Me p5, Mi p7, Mo p9, Mu p11, My p13, Na/Ne/Ni p15, No/Nu/Ny p17, Oa-Oz p19, O'A-O'Z p21, Pa p23, Pe/Ph/Pi p25 (handwritten 25), Pl/Po p27, Pr p29, Q p31, Ra p33, Re/Rh/Ri p35, Ro/Ru/Ry p37. Firms and Corporations M&N&O is on p39 and P&Q&R on p41. Handwritten firm entries are listed at the bottom with page numbers. M&N&O: Maund Company 39; Mid-Continent Petroleum Corp. 45; Magnolia Petroleum Corp. 47; Ohio Oil Co 39(?); Martin Co (since March 38) 53. P&Q&R: Republic National Bank & Trust Co; Phillips Petr. Corp. 49; Pure Oil Co. 51; Republic Production Co 41; Richfield Oil Co 41. Under Pr there is a handwritten 'Public' with 43-48D (approximate reading).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 567,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M3KwjzyHqWhozNPp6iAE5D"
+ },
+ "read": "2026-10-15 15:33"
+}

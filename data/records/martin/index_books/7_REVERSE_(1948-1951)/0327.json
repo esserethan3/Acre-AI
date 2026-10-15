@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 327,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "White, Lynn",
+   "grantor": "G.A. Bridges",
+   "kind": "M.M.U.",
+   "inst_date": "12 6 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "M.M. 3",
+   "page": "170",
+   "remarks": "Lots 4,5,6, B-35 Stanton"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas'. Page number 62 is handwritten at top left. Only one entry; the rest of the page is blank. The kind of instrument is read as M.M.U. (possibly a misreading). The book is written 'M.M.' above '3'. The remarks cell is partly cut off: 'Lots 4,5,6, B-35 Stan...'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 259,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012kGh9HV2wjQWBcrjzabsSq"
+ },
+ "read": "2026-10-15 15:32"
+}

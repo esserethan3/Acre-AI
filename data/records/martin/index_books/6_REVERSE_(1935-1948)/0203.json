@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 203,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Marie Studer, et vir",
+   "kind": "OCD",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "122-3",
+   "remarks": "S/2 of SE/4 Sec. Blk 36 Twp 1-S"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Mathew J. Mundlock et ux",
+   "kind": "OCD",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "123-4",
+   "remarks": "S/2 of SE/4 Sec. Blk 36 Twp 1-S"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "William Mundlock",
+   "kind": "OCD",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "124",
+   "remarks": "Same as above"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Leo Mundlock",
+   "kind": "OCD",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "125",
+   "remarks": "Same as above"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Joseph Mundlock",
+   "kind": "OCD",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "125-6",
+   "remarks": "Same as above"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Rose Hartmann",
+   "kind": "OCD",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "126-7",
+   "remarks": "Same as above"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "James P. Mundlock",
+   "kind": "OCD",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "127-8",
+   "remarks": "Same as above"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Albert J. Mundlock",
+   "kind": "OCD",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "128-9",
+   "remarks": "Same as above"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Rosalie Pearce, et vir",
+   "kind": "OCD",
+   "inst_date": "8 26 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "129-30",
+   "remarks": "Same as above"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Joseph Mundlock",
+   "kind": "OCD",
+   "inst_date": "8 7 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "131-31",
+   "remarks": "Same as above"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Paul Peters et ux",
+   "kind": "OCD",
+   "inst_date": "9 2 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "131-32",
+   "remarks": "Same as above"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Ignatius Peters et ux",
+   "kind": "OCD",
+   "inst_date": "9 22 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "132-33",
+   "remarks": "S/2 of SE/4 Sec 1 Blk 36 Twp 1-S"
+  },
+  {
+   "grantee": "Mundlock, Margaret",
+   "grantor": "Kate Dawe & et vir",
+   "kind": "OCD",
+   "inst_date": "9 19 47",
+   "file_date": "10 11 47",
+   "file_time": "",
+   "book": "54",
+   "page": "136",
+   "remarks": "S/2 SE/4 Sec 1 Blk 36 Twp 1-S"
+  }
+ ],
+ "notes": "Page number 14. Heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Grantee column has surname Mundlock and given name Margaret in first row, ditto marks after. Handwriting is hard to read; some names and dates are uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1420,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JKoMyGss4tCq3CDVitoQcv"
+ },
+ "read": "2026-10-15 15:33"
+}

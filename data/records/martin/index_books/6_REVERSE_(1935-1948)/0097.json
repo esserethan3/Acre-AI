@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 97,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fleming, A.C.",
+   "grantor": "J.T. Willingham et ux",
+   "kind": "W.D.",
+   "inst_date": "11 8 45",
+   "file_date": "11 24 45",
+   "file_time": "",
+   "book": "50",
+   "page": "424-425",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Faulkner, A.F.",
+   "grantor": "G.C. Burk et ux",
+   "kind": "W.D.",
+   "inst_date": "11 28 45",
+   "file_date": "12 15 45",
+   "file_time": "",
+   "book": "50",
+   "page": "456",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Foreman, S.J.",
+   "grantor": "Dave Foreman et ux",
+   "kind": "W.D.",
+   "inst_date": "12 21 45",
+   "file_date": "12 31 45",
+   "file_time": "",
+   "book": "52",
+   "page": "339-41",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Forester, E.H. et ux",
+   "grantor": "A.D. Braun",
+   "kind": "Rel. O.L.",
+   "inst_date": "5 17 46",
+   "file_date": "5 25 46",
+   "file_time": "",
+   "book": "11",
+   "page": "636",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Free, L.O.",
+   "grantor": "Eura Belle Anderson",
+   "kind": "W.D.",
+   "inst_date": "2 18 47",
+   "file_date": "3 14 47",
+   "file_time": "",
+   "book": "52",
+   "page": "516-517",
+   "remarks": "All of Sec. 26, 35, + N\u00bd of 38, Blk 36 T&P RR"
+  },
+  {
+   "grantee": "Free, B.B.",
+   "grantor": "Byrda Robertson Parker",
+   "kind": "Rel.",
+   "inst_date": "4 5 47",
+   "file_date": "4 22 47",
+   "file_time": "",
+   "book": "52",
+   "page": "577-8",
+   "remarks": "SE/4 Sec 25, Blk 36"
+  },
+  {
+   "grantee": "Flowers, et ux, Ralph L.",
+   "grantor": "Wayne Dickenson",
+   "kind": "W.D.",
+   "inst_date": "7 8 47",
+   "file_date": "5 23 47",
+   "file_time": "",
+   "book": "53",
+   "page": "245-6",
+   "remarks": "field notes"
+  },
+  {
+   "grantee": "Foreman, S.J.",
+   "grantor": "Dave Foreman et ux",
+   "kind": "W.D.",
+   "inst_date": "8 28 47",
+   "file_date": "",
+   "file_time": "",
+   "book": "53",
+   "page": "318",
+   "remarks": ""
+  },
+  {
+   "grantee": "Forester, E.H.",
+   "grantor": "Ackerly Cemetery Association",
+   "kind": "W.D.",
+   "inst_date": "4 30 45",
+   "file_date": "10 4 47",
+   "file_time": "",
+   "book": "54",
+   "page": "135",
+   "remarks": "Lots 1 to 8 Blk 130 Ackerly Cemetery"
+  },
+  {
+   "grantee": "Fortune, H.D.",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "8 25 47",
+   "file_date": "11 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "166",
+   "remarks": "Lot 14 Blk ?"
+  },
+  {
+   "grantee": "Foster, et ux, Jim",
+   "grantor": "J.P. Lawdermilk et ux",
+   "kind": "W.D.",
+   "inst_date": "11 12 47",
+   "file_date": "? 7 47",
+   "file_time": "",
+   "book": "54",
+   "page": "167-8",
+   "remarks": "Lots 16-? Blk 24 Ackerly"
+  }
+ ],
+ "notes": "Page 22, General Index to Deeds - GRANTEES - Martin County, Texas. Handwriting is difficult; the date columns are interleaved between lines, so some assignments are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1188,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 302,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ulmer, et ux, M.H.",
+   "grantor": "Magnolia Petroleum Co",
+   "kind": "Rel of O&G",
+   "inst_date": "4 6 50",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "18",
+   "page": "114",
+   "remarks": "W/2, NE/4, Sec 9, B-35, T-1N"
+  },
+  {
+   "grantee": "Wyschunke, A.G.",
+   "grantor": "J. B. Harwood",
+   "kind": "Rel of V.L.",
+   "inst_date": "2 26 51",
+   "file_date": "3 14 51",
+   "file_time": "",
+   "book": "60",
+   "page": "588",
+   "remarks": "Sec 23, B-29, T-1S"
+  },
+  {
+   "grantee": "Usery, Hal, Mary",
+   "grantor": "Mrs Katie Watkins",
+   "kind": "Power of attorney",
+   "inst_date": "6 13 51",
+   "file_date": "6 13 51",
+   "file_time": "",
+   "book": "62",
+   "page": "461",
+   "remarks": "\u2014"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas, page number 41. Only three lines are filled in; the rest are blank. The Description of Land column is given under remarks. The grantee names in rows 2 and 3 are hard to read, so those readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 429,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX"
+ },
+ "read": "2026-10-15 15:32"
+}

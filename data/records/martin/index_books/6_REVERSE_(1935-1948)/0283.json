@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 283,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Snider, Mrs. Jewel R",
+   "grantor": "Lois E. Remley",
+   "kind": "Del.",
+   "inst_date": "11 29 44",
+   "file_date": "11 29 44",
+   "file_time": "",
+   "book": "",
+   "page": "109",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Snider, Mrs. Jewel R",
+   "grantor": "Lois E. Remley",
+   "kind": "W.D.",
+   "inst_date": "12 28 44",
+   "file_date": "12 28 44",
+   "file_time": "",
+   "book": "52",
+   "page": "110",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Small, Mary C.",
+   "grantor": "Small, J. W.",
+   "kind": "C.C. Prob.",
+   "inst_date": "2 22 45",
+   "file_date": "3 24 45",
+   "file_time": "",
+   "book": "50",
+   "page": "333, 334",
+   "remarks": ""
+  },
+  {
+   "grantee": "Small, J. H. Estate",
+   "grantor": "order Trip? + assigning",
+   "kind": "?",
+   "inst_date": "5 10 45",
+   "file_date": "8 14 45",
+   "file_time": "",
+   "book": "51",
+   "page": "346, 347",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Small, J. H. Estate",
+   "grantor": "order Trip? + assigning",
+   "kind": "?",
+   "inst_date": "8 10 45",
+   "file_date": "8 10 45",
+   "file_time": "",
+   "book": "",
+   "page": "348",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Smith, Jat",
+   "grantor": "State of Texas",
+   "kind": "Pat.",
+   "inst_date": "8 15 45",
+   "file_date": "1 15 46",
+   "file_time": "",
+   "book": "51",
+   "page": "519",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Sneed, W. H.",
+   "grantor": "E. M. Newton",
+   "kind": "Rel.",
+   "inst_date": "1 16 44",
+   "file_date": "2 28 46",
+   "file_time": "",
+   "book": "50",
+   "page": "20, 473",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Smith, J. L.",
+   "grantor": "O. G. Denton",
+   "kind": "W.D.",
+   "inst_date": "2 28 46",
+   "file_date": "2 28 46",
+   "file_time": "",
+   "book": "51",
+   "page": "474",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, Vivian Leatherberry",
+   "grantor": "R. E. Smith (Trustee)",
+   "kind": "Cor. O.L.",
+   "inst_date": "7 30 46",
+   "file_date": "8 23 46",
+   "file_time": "",
+   "book": "12",
+   "page": "431, 432",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Smith, Robert",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "11 6 41",
+   "file_date": "8 30 46",
+   "file_time": "",
+   "book": "52",
+   "page": "293, 294",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Smith, Ocie",
+   "grantor": "B. R. Greathouse",
+   "kind": "W.D.",
+   "inst_date": "11 7 46",
+   "file_date": "12 3 46",
+   "file_time": "",
+   "book": "52",
+   "page": "421, 429",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Sneed, Norris H.",
+   "grantor": "C.C. Forrest et ux",
+   "kind": "W.D.",
+   "inst_date": "12 31 46",
+   "file_date": "1 29 47",
+   "file_time": "",
+   "book": "54",
+   "page": "50-1",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Smith, Mrs. Mary J.",
+   "grantor": "Floyd Smith et ux et al",
+   "kind": "Power of attorney",
+   "inst_date": "1 18 47",
+   "file_date": "1 23 47",
+   "file_time": "",
+   "book": "54",
+   "page": "40-43",
+   "remarks": "N.W. 1/4 Sec 14 Blk 37"
+  },
+  {
+   "grantee": "Smith, J. F. et ux",
+   "grantor": "G. J. Hall",
+   "kind": "Release O+G Lease",
+   "inst_date": "3 10 47",
+   "file_date": "3 20 47",
+   "file_time": "",
+   "book": "12",
+   "page": "506",
+   "remarks": "Sep. 1 - So. J+P. Ry. Co. Sur."
+  },
+  {
+   "grantee": "Smith, Darrell",
+   "grantor": "A. C. Mayo et ux",
+   "kind": "W.D.",
+   "inst_date": "3 22 47",
+   "file_date": "3 22 47",
+   "file_time": "",
+   "book": "52",
+   "page": "529, 530",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, Lorena C",
+   "grantor": "John W. Smith",
+   "kind": "Power of attorney",
+   "inst_date": "5 5 47",
+   "file_date": "5 22 47",
+   "file_time": "",
+   "book": "52",
+   "page": "621-2",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, Jno. W et ux",
+   "grantor": "L. W. Clements et ux",
+   "kind": "W.D.",
+   "inst_date": "5 21 47",
+   "file_date": "5 27 47",
+   "file_time": "",
+   "book": "52",
+   "page": "635-6",
+   "remarks": "E/2 of SE/4 Sec 47, Blk 36, T-1-N"
+  }
+ ],
+ "notes": "Page 8, General Index to Deeds - Grantees, Martin County, Texas. Handwritten; many readings uncertain. Date columns carry two lines per entry (instrument date above, filing date below); the lower part of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1730,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XhNuU8eDknvqeDK6sHJtbC"
+ },
+ "read": "2026-10-15 15:33"
+}

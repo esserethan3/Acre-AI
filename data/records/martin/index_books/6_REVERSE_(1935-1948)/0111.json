@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 111,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gerrin, H. E. et al",
+   "grantor": "Ohio Oil Company",
+   "kind": "Release",
+   "inst_date": "4 25 47",
+   "file_date": "5 7 47",
+   "file_time": "",
+   "book": "12",
+   "page": "564",
+   "remarks": "So. 1/2 Sec. 10, Blk 35, T&P. 1-N T&P RR Co"
+  }
+ ],
+ "notes": "Page heading: General Index to Deeds\u2014GRANTEES\u2014Martin County, Texas. Only one entry is on the page; all other lines are blank. The surname is uncertain (it could be Gerrin, Genrin or Gurrin). The property description is hard to read: 'So. 1/2 Sec. 10, Blk 35, Twp. 1-N, T&P RR R'. The printed columns put the instrument date (1) and the filing date (2) in the same column group, so both dates are on the single line. There is no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 309,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

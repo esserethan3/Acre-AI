@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 86,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Empire Southern Gas Co",
+   "grantor": "Jim Tom Hal et al",
+   "kind": "",
+   "inst_date": "9 14 37",
+   "file_date": "7 20 39",
+   "file_time": "",
+   "book": "42",
+   "page": "346",
+   "remarks": "Sec 22 - Blk 36 Top 2 N See Rec"
+  },
+  {
+   "grantee": "Emersay, Fannye Kate",
+   "grantor": "Mrs. J. C. Loving",
+   "kind": "W.D.",
+   "inst_date": "7 22 39",
+   "file_date": "",
+   "file_time": "",
+   "book": "45",
+   "page": "59-60",
+   "remarks": ""
+  },
+  {
+   "grantee": "Elkin, Lula Bush",
+   "grantor": "E. A. Bradfaufley",
+   "kind": "E.D.",
+   "inst_date": "9 5 40",
+   "file_date": "9 9 40",
+   "file_time": "",
+   "book": "45",
+   "page": "382",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ellis, Delia",
+   "grantor": "H. W. Alwyp, Trus",
+   "kind": "WD",
+   "inst_date": "2 6 42",
+   "file_date": "2 13 42",
+   "file_time": "",
+   "book": "47",
+   "page": "455-56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elkin, Lula Bush",
+   "grantor": "Paul R. Karz",
+   "kind": "Rel.",
+   "inst_date": "10 23 42",
+   "file_date": "10 30 42",
+   "file_time": "",
+   "book": "48",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellsbury, Salome",
+   "grantor": "Angelina Shaw et al",
+   "kind": "Gift Deed",
+   "inst_date": "9 5 42",
+   "file_date": "12 31 42",
+   "file_time": "",
+   "book": "48",
+   "page": "538",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ely, Fred B.",
+   "grantor": "K. M. Regan",
+   "kind": "Min D.",
+   "inst_date": "10 3 44",
+   "file_date": "10 30 44",
+   "file_time": "",
+   "book": "49",
+   "page": "537-538",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "English, J. M.",
+   "grantor": "K. M. Regan",
+   "kind": "Min D.",
+   "inst_date": "11 4 44",
+   "file_date": "11 7 44",
+   "file_time": "",
+   "book": "49",
+   "page": "580-581",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Elliott, Jesse W.",
+   "grantor": "Atlantic Ref Co.",
+   "kind": "Rel. O.L.",
+   "inst_date": "1 8 45",
+   "file_date": "1 25 45",
+   "file_time": "",
+   "book": "52",
+   "page": "13",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Elrod, J. W.",
+   "grantor": "V. E. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 4 46",
+   "file_date": "5 4 46",
+   "file_time": "",
+   "book": "51",
+   "page": "549-550",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ebbersel, Chas.",
+   "grantor": "C. A. Casteberry etux",
+   "kind": "Trans. V.L. Note",
+   "inst_date": "11 27 45",
+   "file_date": "9 11 46",
+   "file_time": "",
+   "book": "52",
+   "page": "307-308",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Edwards, Hubert Allen",
+   "grantor": "R. R. Price",
+   "kind": "W.D.",
+   "inst_date": "10 1 46",
+   "file_date": "10 7 46",
+   "file_time": "",
+   "book": "52",
+   "page": "337-338",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Epley, Lenorah B.",
+   "grantor": "Chester O'Brien",
+   "kind": "W.D.",
+   "inst_date": "2 27 47",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "108",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Elrod, J. W.",
+   "grantor": "Nettie M. Brown etc",
+   "kind": "W.D.",
+   "inst_date": "5 8 47",
+   "file_date": "12 10 47",
+   "file_time": "",
+   "book": "52",
+   "page": "599-601",
+   "remarks": "Sec 4, Blk 35-2-1-N"
+  },
+  {
+   "grantee": "Ellsbury, Salome",
+   "grantor": "Effie Jewel Wilars, guardian",
+   "kind": "confirmation Deed",
+   "inst_date": "12 10 47",
+   "file_date": "12 20 47",
+   "file_time": "",
+   "book": "54",
+   "page": "201-2",
+   "remarks": "6/29 11/29 See 64 in Bowers Cockrell Surv."
+  }
+ ],
+ "notes": "Page 11 of General Index to Deeds - Grantees, Martin County, Texas. Many entries have two-line dates and pages; handwriting is hard to read, so some values are uncertain. Rows after the last entry are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1550,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RSNKpomiTrZJ1KU7BTWW8v"
+ },
+ "read": "2026-10-15 15:33"
+}

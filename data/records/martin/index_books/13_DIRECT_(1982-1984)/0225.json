@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 225,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "June Benet McCown, et al",
+   "grantor": "Knowles, et al, Gary Don",
+   "kind": "Promissory Marital Dkg. Agmt.",
+   "inst_date": "2 9 82",
+   "file_date": "4 12 82",
+   "file_time": "",
+   "book": "215",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E.B. White, Jr.",
+   "grantor": "Knapp, et al, Anneburg",
+   "kind": "Divorce",
+   "inst_date": "4 28 82",
+   "file_date": "6 21 82",
+   "file_time": "",
+   "book": "217",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Knox, George W., Atty-in-fact, et al",
+   "kind": "Right-of-Way Easement",
+   "inst_date": "6 29 82",
+   "file_date": "7 22 82",
+   "file_time": "",
+   "book": "218",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.",
+   "grantor": "Klepfer, et vir, Jan Rhodes",
+   "kind": "Assign. O&G L",
+   "inst_date": "12 7 82",
+   "file_date": "1 13 83",
+   "file_time": "",
+   "book": "223",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.",
+   "grantor": "Klepfer, et vir, Jan Rhodes",
+   "kind": "Assign. O&G L",
+   "inst_date": "12 7 82",
+   "file_date": "1 13 83",
+   "file_time": "",
+   "book": "223",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.",
+   "grantor": "Klepfer, et vir, Jan Rhodes",
+   "kind": "Assign. O&G L",
+   "inst_date": "12 7 82",
+   "file_date": "1 13 83",
+   "file_time": "",
+   "book": "223",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Knox, et al, George W., A-I-F",
+   "kind": "R/W Cont.",
+   "inst_date": "1 24 83",
+   "file_date": "2 24 83",
+   "file_time": "",
+   "book": "225",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wesley Chalfant",
+   "grantor": "Klepfer, Thomas J.",
+   "kind": "Assign. of O R Royalty",
+   "inst_date": "8 24 83",
+   "file_date": "8 25 83",
+   "file_time": "",
+   "book": "231",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Knox, et al, George W., A-I-F",
+   "kind": "Contract",
+   "inst_date": "9 15 83",
+   "file_date": "10 12 83",
+   "file_time": "",
+   "book": "233",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc., et al",
+   "grantor": "Knight, et ux, Donn W.",
+   "kind": "Ratif. of Royalty Deed",
+   "inst_date": "8 24 83",
+   "file_date": "10 26 83",
+   "file_time": "",
+   "book": "233",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Klusker, et al, Est. of Louise, Dec'd",
+   "kind": "Affid.",
+   "inst_date": "12 12 83",
+   "file_date": "12 19 83",
+   "file_time": "",
+   "book": "235",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brick P. Eisome, et al",
+   "grantor": "Kluthe, Joseph E., Susan A., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "1 16 84",
+   "file_date": "3 30 84",
+   "file_time": "",
+   "book": "238",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Klapproth, Charles L., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "7 19 84",
+   "file_date": "8 1 84",
+   "file_time": "",
+   "book": "243",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Klapproth, Charles L., Dec'd",
+   "kind": "Letters Testamentary",
+   "inst_date": "7 19 84",
+   "file_date": "8 1 84",
+   "file_time": "",
+   "book": "243",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atkins Petroleum Corp.",
+   "grantor": "Knox, et ux, Richard H.",
+   "kind": "O&G Lse",
+   "inst_date": "9 28 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Klein, et al, John J., Sep. Pro.",
+   "kind": "Ratif. & Corr. Assign.",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 91, Direct General Index to Deeds, Martin County, Texas. Grantor surnames K (Kn-, Kl-). Handwriting is hard to read; several readings are uncertain. Description of land column says 'See Record' on every row.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1746,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

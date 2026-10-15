@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 401,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Patricia Pollard Lighty, Ind-Co-Exec, etal",
+   "grantor": "Temple Oil Co.",
+   "kind": "MD",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "600",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Colletta Dale Ray (Marshall)",
+   "grantor": "Temple Oil Co.",
+   "kind": "MD",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dorothy Buchanan, Indiv & Ind. Exec, etal",
+   "grantor": "Temple Oil Co.",
+   "kind": "MD",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "606",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. L. McArthur",
+   "grantor": "Temple Oil Co.",
+   "kind": "MD",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First City Nat'l Bank, Houston, Trustee, etal",
+   "grantor": "Temple Oil Co.",
+   "kind": "MD",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "612",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Inez P. League, Indiv & Ind. Exec, etal",
+   "grantor": "Temple Oil Co.",
+   "kind": "MD",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Texas City Refining, Inc. etal, by A-I-F",
+   "kind": "Partial Rel. Det.",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81 handwritten top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor given as a single column entry (given name column blank). Kind of instrument on last row is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 794,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

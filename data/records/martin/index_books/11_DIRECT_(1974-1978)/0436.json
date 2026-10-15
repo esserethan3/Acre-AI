@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 436,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Young, et al, Judy Peterson",
+   "kind": "Asgmt",
+   "inst_date": "2 18 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "290",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James E. Rose",
+   "grantor": "Young, et al, Elsie Estelle",
+   "kind": "Convey.",
+   "inst_date": "6 9 60",
+   "file_date": "3 26 76",
+   "file_time": "",
+   "book": "167",
+   "page": "130",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cordia Mae Cotten, et al",
+   "grantor": "Young, et al, Bobby Duane",
+   "kind": "Deed",
+   "inst_date": "7 12 77",
+   "file_date": "8 26 77",
+   "file_time": "",
+   "book": "175",
+   "page": "203",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 73 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land or Addition (all 'See Record') and No. of Acres or Lot or Blk (blank). No hour/min columns for filing on this page. Grantor surname 'Young, et al' written in the surname column. Some words (e.g. 'Cotten', 'Asgmt') are uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 438,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

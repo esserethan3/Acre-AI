@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 438,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Zinn, Houston J.",
+   "kind": "O,G+M Lse",
+   "inst_date": "3 24 76",
+   "file_date": "4 29 76",
+   "file_time": "",
+   "book": "167",
+   "page": "477",
+   "remarks": "See Record; Ind. Exec."
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Zimmerman, etal, Johnnie, Indiv.",
+   "kind": "O,G+M Lse",
+   "inst_date": "10 13 76",
+   "file_date": "1 26 77",
+   "file_time": "",
+   "book": "171",
+   "page": "838",
+   "remarks": "See Record; Ind. Exec."
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Zimmerman, etal, Est. of H. M. dec'd",
+   "kind": "O,G+M Lse",
+   "inst_date": "10 13 76",
+   "file_date": "1 26 77",
+   "file_time": "",
+   "book": "171",
+   "page": "838",
+   "remarks": "See Record; Ind. Exec."
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Zimmerman, et al, Johnnie, Indiv.",
+   "kind": "O,G+M Lse",
+   "inst_date": "10 13 76",
+   "file_date": "1 26 77",
+   "file_time": "",
+   "book": "171",
+   "page": "840",
+   "remarks": "See Record; Ind. Exec."
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Zimmerman, et al, Est. of H. M. dec'd",
+   "kind": "O,G+M Lse",
+   "inst_date": "10 13 76",
+   "file_date": "1 26 77",
+   "file_time": "",
+   "book": "171",
+   "page": "840",
+   "remarks": "See Record; Ind. Exec."
+  },
+  {
+   "grantee": "Michigan Nat'l Bank",
+   "grantor": "Zwingelberg, Larry G., Substitute Trustee",
+   "kind": "Trustee's Deed",
+   "inst_date": "8 1 78",
+   "file_date": "8 4 78",
+   "file_time": "",
+   "book": "180",
+   "page": "345",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 77. Heading: Direct General Index to Deeds - Martin County, Texas. Handwritten; names partly uncertain. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 732,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

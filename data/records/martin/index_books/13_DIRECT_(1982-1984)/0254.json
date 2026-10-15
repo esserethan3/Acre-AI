@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 254,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "American Telephone & Telegraph Co.",
+   "grantor": "Maker, Guy + Lot Evon",
+   "kind": "R.W.E. Easement Lite",
+   "inst_date": "10 31 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alfredo Espinosa, et ux",
+   "grantor": "Madison, et al, Arnon Ansley, Indiv",
+   "kind": "N.D.",
+   "inst_date": "11 14 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alfredo Espinosa, et ux",
+   "grantor": "Madison, et al, Est. of Lois Calvin, Dec'd",
+   "kind": "N.D.",
+   "inst_date": "11 14 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alfredo Espinosa, et ux",
+   "grantor": "Madison, et al, Est. of Audrey Mae, Dec'd",
+   "kind": "N.D.",
+   "inst_date": "11 14 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alfredo Espinosa, et ux",
+   "grantor": "Madison, et al, Dick R., Trustee",
+   "kind": "N.D.",
+   "inst_date": "11 14 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brazos Petroleum Corp.",
+   "grantor": "MacDonald, Pattie Ann Garrity",
+   "kind": "Assgn. O+G L",
+   "inst_date": "11 21 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roy G. Madison, et ux",
+   "grantor": "Madison, Arnon Ansley, Indiv + Executor, Est. etal",
+   "kind": "W.D. with V.L.",
+   "inst_date": "12 13 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roy G. Madison, et ux",
+   "grantor": "Madison, Dick, etal, Lois Calvin",
+   "kind": "W.D. with V.L.",
+   "inst_date": "12 13 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roy G. Madison, et ux",
+   "grantor": "Madison, Dec'd, etal, Audrey Mae",
+   "kind": "W.D. with V.L.",
+   "inst_date": "12 13 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roy G. Madison, et ux",
+   "grantor": "Madison, et al, Dick, Trustee under the Will of Lois Calvin Madison",
+   "kind": "W.D. with V.L.",
+   "inst_date": "12 13 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "303",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17. Heading: Direct General Index to Deeds - Martin County, Texas. Handwritten; many readings are uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1163,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

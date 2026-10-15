@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 234,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Randall C Johnson, trustee",
+   "grantor": "KCMCo, et al",
+   "kind": "Assign. O+G L",
+   "inst_date": "7 5 84",
+   "file_date": "7 6 84",
+   "file_time": "",
+   "book": "242",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Randall C Johnson, trustee",
+   "grantor": "KCMCo, et al",
+   "kind": "Assign. O&G Mtg",
+   "inst_date": "6 28 84",
+   "file_date": "7 6 84",
+   "file_time": "",
+   "book": "242",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramcon Investments, Inc",
+   "grantor": "K+S Land Co, Inc",
+   "kind": "Partial Rel. Oil Lien",
+   "inst_date": "7 2 84",
+   "file_date": "7 6 84",
+   "file_time": "",
+   "book": "242",
+   "page": "438",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Larry A Hulsey + Co",
+   "grantor": "Kabrara Royalties, Inc",
+   "kind": "Assign. O G Roy. + O&G",
+   "inst_date": "7 1 84",
+   "file_date": "7 23 84",
+   "file_time": "",
+   "book": "243",
+   "page": "136",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill Properties, Ltd, et al",
+   "grantor": "KPO Trust, et al",
+   "kind": "Blanket Assign.",
+   "inst_date": "1 1 84",
+   "file_date": "8 28 84",
+   "file_time": "",
+   "book": "244",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kostert #1 Well-Henry Petroleum Corp (Darrell Quast)",
+   "kind": "Affidavit of Non-Prod.",
+   "inst_date": "10 1 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "270",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kent Co, TX - Notice to Bidders (Joplin Chronicle, M. Rickarus, Editor)",
+   "kind": "C/C Publisher's Affid.",
+   "inst_date": "9 11 84",
+   "file_date": "10 5 84",
+   "file_time": "",
+   "book": "246",
+   "page": "294",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vincent J. Duncan, et al",
+   "grantor": "Kimbark Oil + Gas Co, et al",
+   "kind": "Memorandum of Operating Agreement",
+   "inst_date": "8 27 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilton Oil Co.",
+   "grantor": "Kastman Oil Co, Partner, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilton Oil Co",
+   "grantor": "Kastman Family Tr. No. 1, Partner, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilton Oil Co.",
+   "grantor": "Kastman Family Tr. No. 2, Partner, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilton Oil Co.",
+   "grantor": "Kastman Oil Co., partner, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilton Oil Co.",
+   "grantor": "Kastman Family Trust No. 1, Partner, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilton Oil Co.",
+   "grantor": "Kastman Family Trust No. 2, Partner, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilton Oil Co.",
+   "grantor": "Kastman Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "9 1 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spectrum 7 1984-85 Private Drilling Partnership, et al",
+   "grantor": "Kimbark Oil + Gas Co, et al",
+   "kind": "Memo. Operating Agmt.",
+   "inst_date": "8 27 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Collier Diamond Cutside, Inc",
+   "grantor": "Kern Co",
+   "kind": "Partial Rel. O&G Mtg",
+   "inst_date": "9 28 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazel H. Koonce, et al",
+   "grantor": "Kayco, Inc",
+   "kind": "Contract for Improvements w/ Trans. Lien",
+   "inst_date": "11 7 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amon G. Carter Foundation",
+   "grantor": "Kilroy Co, & Partnership, et al",
+   "kind": "Rel. O&G+Mtg",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil + Gas Corp",
+   "grantor": "Kent Distributors, Inc",
+   "kind": "Assignment",
+   "inst_date": "10 1 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "427",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 109, Direct General Index to Deeds, Martin County, Texas. Grantor surname column only; K section. Handwritten, many readings uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2168,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

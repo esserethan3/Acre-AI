@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 246,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Parker & Parsley 82-II Ltd.",
+   "grantor": "Locker, et al, George R.",
+   "kind": "Assign.",
+   "inst_date": "1 19 83",
+   "file_date": "2 17 83",
+   "file_time": "",
+   "book": "225",
+   "page": "210",
+   "remarks": "See Record; 'Atty PIA' written above the grantor surname"
+  },
+  {
+   "grantee": "Parker & Parsley 82-II Ltd.",
+   "grantor": "Locker, et al, Mrs Elizabeth",
+   "kind": "Assign.",
+   "inst_date": "1 19 83",
+   "file_date": "2 17 83",
+   "file_time": "",
+   "book": "225",
+   "page": "210",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. Elizabeth Locker, et al",
+   "grantor": "Locker, et al, George R.",
+   "kind": "Assign.",
+   "inst_date": "8 1 79",
+   "file_date": "3 29 83",
+   "file_time": "",
+   "book": "226",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. Elizabeth Locker, et al",
+   "grantor": "Locker, et al, M. Elizabeth",
+   "kind": "Assign.",
+   "inst_date": "8 1 79",
+   "file_date": "3 29 83",
+   "file_time": "",
+   "book": "226",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mildred McPherson Wilson",
+   "grantor": "Loftis, et al, W. O.",
+   "kind": "Affid. of Heirship & County",
+   "inst_date": "5 18 83",
+   "file_date": "6 2 83",
+   "file_time": "",
+   "book": "228",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mildred McPherson Wilson",
+   "grantor": "Loftis, et al, Inez",
+   "kind": "Affid. of Heirship & County",
+   "inst_date": "5 18 83",
+   "file_date": "6 2 83",
+   "file_time": "",
+   "book": "228",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Locker, et al, Lois K.",
+   "kind": "O&G Lse.",
+   "inst_date": "12 30 83",
+   "file_date": "2 14 84",
+   "file_time": "",
+   "book": "237",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley 83-B Ltd.",
+   "grantor": "Locker, et al, George R., Atty-in-F",
+   "kind": "Assign.",
+   "inst_date": "6 8 84",
+   "file_date": "6 18 84",
+   "file_time": "",
+   "book": "241",
+   "page": "670",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley 83-B Ltd.",
+   "grantor": "Locker, et al, Mrs. Elizabeth",
+   "kind": "Assign.",
+   "inst_date": "6 8 84",
+   "file_date": "6 18 84",
+   "file_time": "",
+   "book": "241",
+   "page": "670",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Able Coy, et al",
+   "grantor": "Loftis, James Stewart",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "6 1 73",
+   "file_date": "6 19 84",
+   "file_time": "",
+   "book": "241",
+   "page": "689",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 11 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. Some readings are uncertain because of the handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1108,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

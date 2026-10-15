@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 421,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "George W. Wilkinson",
+   "grantor": "Wilkinson, S.M.",
+   "kind": "P.O.A.",
+   "inst_date": "1 26 78",
+   "file_date": "2 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Granville Graves",
+   "grantor": "Williams, et ux, W.D.",
+   "kind": "W.D.",
+   "inst_date": "2 29 78",
+   "file_date": "2 28 78",
+   "file_time": "",
+   "book": "178",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. Clyde Hamblin",
+   "grantor": "Williams, et al, Peeler Jr.",
+   "kind": "Amend. O&G L.",
+   "inst_date": "2 20 78",
+   "file_date": "3 8 78",
+   "file_time": "",
+   "book": "178",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Welch, et al, P.M. In Re: Adobe Corp = Adobe Oil & Gas Corp",
+   "kind": "Affid.",
+   "inst_date": "4 25 78",
+   "file_date": "5 2 78",
+   "file_time": "",
+   "book": "179",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Welch, et al, P.M. In Re: Adobe Corp, Adobe Oil Corp = Adobe Oil Co.",
+   "kind": "Affid.",
+   "inst_date": "4 25 78",
+   "file_date": "5 2 78",
+   "file_time": "",
+   "book": "179",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Welch, et al, P.M. In Re: Adobe Investment Corp, Adobe Oil Co, Adobe Corp",
+   "kind": "Affid.",
+   "inst_date": "4 25 78",
+   "file_date": "5 2 78",
+   "file_time": "",
+   "book": "179",
+   "page": "202",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op Inc.",
+   "grantor": "Williams, Wesley W. III",
+   "kind": "R/W Easmt",
+   "inst_date": "5 4 77",
+   "file_date": "5 8 78",
+   "file_time": "",
+   "book": "179",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles H. Godfrey et al",
+   "grantor": "Wilkinson, et al, Modean",
+   "kind": "M.M.&",
+   "inst_date": "4 11 78",
+   "file_date": "5 26 78",
+   "file_time": "",
+   "book": "8",
+   "page": "5",
+   "remarks": "See Record; book possibly 'mm 8'"
+  },
+  {
+   "grantee": "Sam H. Snoddy",
+   "grantor": "Wilson, et al, Annie A. Queen",
+   "kind": "O,G&M L.",
+   "inst_date": "5 4 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sam H. Snoddy",
+   "grantor": "Wilson, et al, Annie A. Queen",
+   "kind": "O,G&M L.",
+   "inst_date": "5 4 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sam H. Snoddy",
+   "grantor": "Wilson, et al, Annie A. Queen",
+   "kind": "O,G&M L.",
+   "inst_date": "5 4 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emma Faye Hawkins",
+   "grantor": "Welch, et al, Leola, Atty-in-fact, Ley Agent &",
+   "kind": "W.D.",
+   "inst_date": "6 17 78",
+   "file_date": "6 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn Holloway",
+   "grantor": "Welch, Leola",
+   "kind": "P.O.A.",
+   "inst_date": "6 22 78",
+   "file_date": "6 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Continental Oil Company",
+   "grantor": "Williams, et al, R. Ken",
+   "kind": "Assign.",
+   "inst_date": "3 1 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dick L. Madison, et ux",
+   "grantor": "Wells, et vir, Brenda Bizzell",
+   "kind": "W.D.",
+   "inst_date": "7 20 78",
+   "file_date": "8 25 78",
+   "file_time": "",
+   "book": "180",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Wilkinson, H.H. dec'd",
+   "kind": "Probate",
+   "inst_date": "8 24 78",
+   "file_date": "9 15 78",
+   "file_time": "",
+   "book": "181",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Wilkinson, Grace G. dec'd",
+   "kind": "Probate",
+   "inst_date": "8 24 78",
+   "file_date": "9 15 78",
+   "file_time": "",
+   "book": "181",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James W. Brock, et al",
+   "grantor": "Williamson, et al, J.C.",
+   "kind": "Partial Assign.",
+   "inst_date": "9 1 78",
+   "file_date": "10 9 78",
+   "file_time": "",
+   "book": "181",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe M. Parsley et al",
+   "grantor": "Williams, Marianna",
+   "kind": "O,G&M L.",
+   "inst_date": "10 5 78",
+   "file_date": "11 8 78",
+   "file_time": "",
+   "book": "181",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonita Mc Hart, et al",
+   "grantor": "Williams, et al, Marianna",
+   "kind": "M.D.",
+   "inst_date": "10 31 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "91",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor column split into surname and given name. Remaining lines blank. No hour/min columns on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2102,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

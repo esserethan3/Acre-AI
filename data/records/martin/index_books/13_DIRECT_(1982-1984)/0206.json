@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 206,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Raul Marquez, et al",
+   "grantor": "Home Savings & Loan Ass'n Big Spring Savings & Loan Assn",
+   "kind": "Mtge. D.T.",
+   "inst_date": "12 21 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. C. Bress, et al",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Pooling Unit",
+   "inst_date": "12 19 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "608",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 105 of the Direct General Index to Deeds, Martin County, Texas. The grantor column is not split into surname and given name on these lines. The kind-of-instrument entries are faint and overwritten, so the readings are uncertain. The grantor and grantee names are handwritten and partly uncertain. No lines are crossed out. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 349,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

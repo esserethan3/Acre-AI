@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 432,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First Natl Bank of Midland, Trustee, agent & atty in fact, et al",
+   "grantor": "Wood & Locker, Inc.",
+   "kind": "Release O & G L",
+   "inst_date": "1 28 77",
+   "file_date": "2 10 77",
+   "file_time": "",
+   "book": "172",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Walker Company, et al, The",
+   "kind": "Statement affid",
+   "inst_date": "1 28 77",
+   "file_date": "2 10 77",
+   "file_time": "",
+   "book": "172",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terry D. Smith",
+   "grantor": "Wolcott Gin, Inc.",
+   "kind": "Deed",
+   "inst_date": "6 15 77",
+   "file_date": "6 20 77",
+   "file_time": "",
+   "book": "174",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op Inc",
+   "grantor": "Williams Investments",
+   "kind": "Ob Esmt",
+   "inst_date": "6 15 77",
+   "file_date": "10 21 77",
+   "file_time": "",
+   "book": "175",
+   "page": "703",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy G. Reed, et ux",
+   "grantor": "West Texas Mote Company",
+   "kind": "WD",
+   "inst_date": "9 24 77",
+   "file_date": "10 31 77",
+   "file_time": "",
+   "book": "176",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myrl D. Mitchell",
+   "grantor": "W.J.W.S. Corporation",
+   "kind": "WD",
+   "inst_date": "10 21 77",
+   "file_date": "11 4 77",
+   "file_time": "",
+   "book": "176",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Co. et al",
+   "grantor": "Wiser Oil Co., The",
+   "kind": "Partial Assign",
+   "inst_date": "11 2 77",
+   "file_date": "11 22 77",
+   "file_time": "",
+   "book": "176",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Co. et al",
+   "grantor": "Wiser Oil Co., The",
+   "kind": "Partial Assign",
+   "inst_date": "11 2 77",
+   "file_date": "11 22 77",
+   "file_time": "",
+   "book": "176",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Co. et al",
+   "grantor": "Wiser Oil Co., The",
+   "kind": "Assign O & G L",
+   "inst_date": "11 22 77",
+   "file_date": "12 5 77",
+   "file_time": "",
+   "book": "176",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Co. et al",
+   "grantor": "Wiser Oil Co., The",
+   "kind": "Amend Assign O & G L",
+   "inst_date": "12 22 77",
+   "file_date": "1 3 78",
+   "file_time": "",
+   "book": "177",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Co. et al",
+   "grantor": "Wiser Oil Co., The",
+   "kind": "Amend Assign O & G L",
+   "inst_date": "12 22 77",
+   "file_date": "1 3 78",
+   "file_time": "",
+   "book": "177",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. R. Graves, et ux",
+   "grantor": "Williams Partnership, The",
+   "kind": "Release O & G L",
+   "inst_date": "1 - 78",
+   "file_date": "2 7 78",
+   "file_time": "",
+   "book": "177",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sweetwater Production Credit Assoc, et al",
+   "grantor": "Western Production Credit Assoc, et al",
+   "kind": "Agreement of Merger",
+   "inst_date": "8 31 77",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West Texas Building Systems, et al",
+   "grantor": "West Texas Building Systems, et al",
+   "kind": "Mm Trust Deed",
+   "inst_date": "5 12 78",
+   "file_date": "5 23 78",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Big Spring Savings Assn",
+   "grantor": "West Texas Building Systems, et al",
+   "kind": "Mm Trust Deed",
+   "inst_date": "5 12 78",
+   "file_date": "5 23 78",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re:",
+   "grantor": "Wolcott Gin, Inc.",
+   "kind": "Cert. of Dissolution",
+   "inst_date": "6 22 78",
+   "file_date": "9 13 78",
+   "file_time": "",
+   "book": "181",
+   "page": "30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Wes-Tex Drilling Co., et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Wes-Tex Drilling Co., et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 19 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Wes-Tex Drilling Co., et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "761",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85 at top left. Heading: Direct-General Index to Deeds \u2014 Martin County, Texas. Grantor entries are W names, in a single column (no separate given-name column used). Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1947,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

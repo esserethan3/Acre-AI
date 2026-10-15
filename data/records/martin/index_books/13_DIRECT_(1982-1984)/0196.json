@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 196,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cap Rock Elec. Coop., Inc.",
+   "grantor": "Hursh, Mark",
+   "kind": "R.O.W. Easmt.",
+   "inst_date": "2 7 83",
+   "file_date": "4 19 83",
+   "file_time": "",
+   "book": "227",
+   "page": "297",
+   "remarks": "In Re: Est. of James Casey Howard, decd."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Howard, Marcus",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "- - 83",
+   "file_date": "5 4 83",
+   "file_time": "",
+   "book": "227",
+   "page": "566",
+   "remarks": "In Re: Est. of ?"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Howard, James Casey",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "- - 83",
+   "file_date": "5 4 83",
+   "file_time": "",
+   "book": "227",
+   "page": "566",
+   "remarks": "In Re: Est. of Dick"
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Hutcheson, et al, Audrey D., agent",
+   "kind": "Lease",
+   "inst_date": "12 13 68",
+   "file_date": "8 8 83",
+   "file_time": "",
+   "book": "230",
+   "page": "493",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cap Rock Electric Coop. Inc.",
+   "grantor": "Hursh, Mark",
+   "kind": "R.O.E.",
+   "inst_date": "10 18 83",
+   "file_date": "1 31 84",
+   "file_time": "",
+   "book": "236",
+   "page": "550",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Hunt, Billie Smith",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 14 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "129",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hunt, et al, John Wilmont",
+   "kind": "C/C Affid. of Heirship not to Pub. Rec.",
+   "inst_date": "10 1 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "733",
+   "remarks": "In Re: James Wilmont Hunt"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hunt, et al, James Wilmont",
+   "kind": "C/C Affid. of Heirship not to Pub. Rec.",
+   "inst_date": "10 1 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "733",
+   "remarks": "In Re:"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hunt, et al, Billie Smith",
+   "kind": "C/C Affid. of Heirship not to Pub. Rec.",
+   "inst_date": "10 1 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "733",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hunt, et al, James Roland",
+   "kind": "C/C Affid. of Heirship not to Pub. Rec.",
+   "inst_date": "10 1 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "733",
+   "remarks": ""
+  },
+  {
+   "grantee": "Billie S. Hunt",
+   "grantor": "Hunt, et al, John Wilmont",
+   "kind": "C/C Deed",
+   "inst_date": "10 1 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "737",
+   "remarks": ""
+  },
+  {
+   "grantee": "Billie S. Hunt",
+   "grantor": "Hunt, et al, James Roland",
+   "kind": "C/C Deed",
+   "inst_date": "10 1 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "737",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas; page number 71. Handwritten entries; many readings uncertain. No file times given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1272,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

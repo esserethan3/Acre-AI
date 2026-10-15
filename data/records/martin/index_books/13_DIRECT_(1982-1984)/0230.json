@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 230,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John Elmer Leugh, etux",
+   "grantor": "Kuzmich, et al, K. W.",
+   "kind": "Rel. O&G Lz",
+   "inst_date": "2 6 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCH Exploration, Inc.",
+   "grantor": "Kuzmich, R. H.",
+   "kind": "Assgn. of Lse. in O&G Lse.",
+   "inst_date": "3 1 84",
+   "file_date": "5 2 84",
+   "file_time": "",
+   "book": "240",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum, Inc.",
+   "grantor": "Kyger, et al, Murray, ind. & as agent",
+   "kind": "O&G Lse.",
+   "inst_date": "7 30 84",
+   "file_date": "9 27 84",
+   "file_time": "",
+   "book": "246",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum, Inc.",
+   "grantor": "Kyger, et al, Melvin C.",
+   "kind": "O&G Lse.",
+   "inst_date": "7 30 84",
+   "file_date": "9 27 84",
+   "file_time": "",
+   "book": "246",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Energy Resources, Inc.",
+   "grantor": "Kubala, Helene J.",
+   "kind": "Assgn. Rty.",
+   "inst_date": "11 19 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kastmax Oil Co.",
+   "grantor": "Kyger, et al, Murray, ind. & as agent",
+   "kind": "O&G Lse.",
+   "inst_date": "10 16 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kastmax Oil Co.",
+   "grantor": "Kyger, et al, Melvin C.",
+   "kind": "O&G Lse.",
+   "inst_date": "10 16 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "697",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 97, Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. Several readings of names and kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 802,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011HNWijTqFYPgrN521rn24p"
+ },
+ "read": "2026-10-15 05:22"
+}

@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 404,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vernon Cox, et ux",
+   "grantor": "Valles, et ux, Juan Jose",
+   "kind": "W D",
+   "inst_date": "9 14 78",
+   "file_date": "9 19 78",
+   "file_time": "",
+   "book": "181",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William A. Wheeler",
+   "grantor": "Valles, et ux, Juan J.",
+   "kind": "W D",
+   "inst_date": "9 14 78",
+   "file_date": "9 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "242",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. The Description of Land column contains 'See Record' in both entries; the No. of Acres column is blank. The file_time column is not present on this page. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 290,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ZBoMmq9eDzRDVyrCvCiqE"
+ },
+ "read": "2026-10-15 05:22"
+}

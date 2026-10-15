@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 411,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ellis, Rudy",
+   "grantor": "Stoneburner, et al, Carl F.",
+   "kind": "Deed & Assign.",
+   "inst_date": "9 30 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "124",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis, Rudy",
+   "grantor": "Stoneburner, et al, Mildred K. Indiv & Exec.",
+   "kind": "Deed & Assign.",
+   "inst_date": "9 30 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "124",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'DIRECT GENERAL INDEX TO DEEDS \u2014 Martin County, Texas', handwritten page number 23 at top left. Only two entries; the rest of the page is blank. The Description of Land column contains 'See Record' on both lines (placed in remarks). The No. of Acres column is blank. The page has no hour/min columns. The grantor given name on line 2 reads 'Mildred K.' with 'Indiv & Exec.' beside it.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 380,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

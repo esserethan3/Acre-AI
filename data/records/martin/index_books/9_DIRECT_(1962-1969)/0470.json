@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 470,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Repp Oil Corporation",
+   "grantor": "Westerlund, etal, William N.",
+   "kind": "Suppl. assign.",
+   "inst_date": "10 18 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "117",
+   "page": "78",
+   "remarks": "See record"
+  }
+ ],
+ "notes": "Page headed 'DIRECT GENERAL INDEX TO DEEDS \u2014 Martin County, Texas', page number 59 at top left. Only one line is filled in; the rest are blank. The description of land column reads 'See record' and I put it in remarks. The grantor surname is read as 'Westerlund, etal' and the grantee as 'Repp Oil Corporation'; both are handwritten and uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 247,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TSeyEhjNegY13Lvs2AQf5C"
+ },
+ "read": "2026-10-15 06:02"
+}

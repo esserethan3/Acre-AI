@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 387,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Layton Oliver",
+   "grantor": "Shiner, et al, Corinne",
+   "kind": "M.D.",
+   "inst_date": "6 7 68",
+   "file_date": "10 21 68",
+   "file_time": "",
+   "book": "116",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corp.",
+   "grantor": "Sherwin, et al, Peter M.",
+   "kind": "Suppl. assign.",
+   "inst_date": "10 7 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "117",
+   "page": "63",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds - Martin County, Texas; page number 7 at top right. Only two entries; the rest of the page is blank. The grantor surnames are uncertain in the handwriting (Shiner/Shinier, Sherwin), the given name Corinne is a best guess, and the first kind of instrument is read as 'M.D.' but could be 'W.D.'. The Date of Filing columns have no hour/minute columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 355,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

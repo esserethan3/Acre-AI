@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 461,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gardner Trust Oil + Exploration Co.",
+   "grantor": "Michael, etal, Robert F.",
+   "kind": "amend.",
+   "inst_date": "6 19 68",
+   "file_date": "8 14 68",
+   "file_time": "",
+   "book": "115",
+   "page": "64",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds - Martin County, Texas', page number 5 at top right. Only one entry; the rest of the page is blank. A faint, illegible smudge appears on the line below the entry and is not treated as an entry. The grantee name is hard to read; 'Gardner Trust Oil + Exploration Co.' is a best guess. The 'Description of Land' column holds 'See Record', which is recorded in remarks. The 'No. of Acres' column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 278,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TSeyEhjNegY13Lvs2AQf5C"
+ },
+ "read": "2026-10-15 06:02"
+}

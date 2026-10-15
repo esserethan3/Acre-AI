@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 351,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Powell, H. J.",
+   "kind": "Easement",
+   "inst_date": "4 8 68",
+   "file_date": "5 1 68",
+   "file_time": "",
+   "book": "112",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Powell, H. J.",
+   "kind": "Easement",
+   "inst_date": "6 25 68",
+   "file_date": "7 6 68",
+   "file_time": "",
+   "book": "114",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Powell, H. J.",
+   "kind": "R/W Grant",
+   "inst_date": "7 19 68",
+   "file_date": "8 6 68",
+   "file_time": "",
+   "book": "114",
+   "page": "504",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack H. Polley, et al",
+   "grantor": "Polley, et al, Jack H.",
+   "kind": "Partial assign.",
+   "inst_date": "6 10 68",
+   "file_date": "9 21 68",
+   "file_time": "",
+   "book": "115",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "Phillips, et ux, Edgar",
+   "kind": "O,G+M L.",
+   "inst_date": "9 24 68",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George C. Gibson, et al",
+   "grantor": "Powell, et ux, George",
+   "kind": "Ratification of Lease",
+   "inst_date": "12 3 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "209",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Columns also include Description of Land (all 'See Record') and No. of Acres (blank). No file times. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 646,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

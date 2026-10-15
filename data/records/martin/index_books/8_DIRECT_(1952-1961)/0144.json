@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 144,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hebb Walker, Jr.",
+   "grantor": "Francis, John Y.",
+   "kind": "O+G L",
+   "inst_date": "5 22 61",
+   "file_date": "5 29 61",
+   "file_time": "",
+   "book": "33",
+   "page": "584",
+   "remarks": "Labor 2, League 260 Border Co. School Land; 177.12 acres"
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Franklin, et al, Jim",
+   "kind": "Subord.",
+   "inst_date": "4 24 61",
+   "file_date": "6 16 61",
+   "file_time": "",
+   "book": "34",
+   "page": "59",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Franklin, et ux, Jim",
+   "kind": "O,G+M L",
+   "inst_date": "4 12 61",
+   "file_date": "6 16 61",
+   "file_time": "",
+   "book": "34",
+   "page": "54",
+   "remarks": "N/2 Sec 11, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Froman, et ux, Walter",
+   "kind": "O,G+M L",
+   "inst_date": "6 9 61",
+   "file_date": "8 9 61",
+   "file_time": "",
+   "book": "34",
+   "page": "368",
+   "remarks": "SE/14 Sec 5, B-34, T-2N; 120 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Froman, et al, Bertha, et vir",
+   "kind": "O,G+M L",
+   "inst_date": "6 9 61",
+   "file_date": "8 11 61",
+   "file_time": "",
+   "book": "34",
+   "page": "385",
+   "remarks": "W/2 of SW/4 Sec 8, B-34, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Fryar, et vir, Venna Mae",
+   "kind": "O,G+M L",
+   "inst_date": "3 21 61",
+   "file_date": "8 11 61",
+   "file_time": "",
+   "book": "34",
+   "page": "396",
+   "remarks": "NW/4 Sec 23, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "H. C. Sanford, et al",
+   "grantor": "Fryar, Shirley",
+   "kind": "O,G+M L",
+   "inst_date": "8 4 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "36",
+   "remarks": "S/2 Sec 24, B-35, T-1N; 324.7 acres"
+  },
+  {
+   "grantee": "McAlester Fuel Co.",
+   "grantor": "Fraser, F. A.",
+   "kind": "Assign.",
+   "inst_date": "8 30 61",
+   "file_date": "9 18 61",
+   "file_time": "",
+   "book": "35",
+   "page": "158",
+   "remarks": "SE/4 Sec 17, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "D. S. Roberts",
+   "grantor": "Fryar, et ux, Clarence H.",
+   "kind": "O,G+M L",
+   "inst_date": "6 12 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "35",
+   "page": "230",
+   "remarks": "NE-16 Sec 23, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. S. Roberts",
+   "grantor": "Fryar, et ux, Clarence H.",
+   "kind": "Subord",
+   "inst_date": "9 20 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "35",
+   "page": "232",
+   "remarks": "NE-16 Sec 23, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Texaco, Inc.",
+   "grantor": "Fraser, F. A.",
+   "kind": "Assign",
+   "inst_date": "8 31 61",
+   "file_date": "9 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "260",
+   "remarks": "N/2 Sec 19, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Texaco, Inc.",
+   "grantor": "Fraser, F. A.",
+   "kind": "Assign O+G L",
+   "inst_date": "8 31 61",
+   "file_date": "9 29 61",
+   "file_time": "",
+   "book": "35",
+   "page": "265",
+   "remarks": "N/2 Sec 20, B-36, T-1N; 322.61 acres"
+  },
+  {
+   "grantee": "L. O. Free, et ux",
+   "grantor": "Free, Weldon B. + Alton B.",
+   "kind": "Q-C Deed",
+   "inst_date": "8 24 61",
+   "file_date": "10 10 61",
+   "file_time": "",
+   "book": "86",
+   "page": "527",
+   "remarks": "NW/4 Sec 2, B-35, T-1N"
+  },
+  {
+   "grantee": "Texas Co.",
+   "grantor": "Fraser, F. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "8 31 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "316",
+   "remarks": "pt. NE/4 + SE/4 Sec 19, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Texas Co.",
+   "grantor": "Fraser, F. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "9 7 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "317",
+   "remarks": "pt. NE-14 + SE-14 Sec 19, B-36, T-1N; 130 acres"
+  },
+  {
+   "grantee": "Texas Co.",
+   "grantor": "Fraser, F. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "8 31 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "320",
+   "remarks": "pt. NE-14 + SE-14 Sec 19, B-36, T-1N; 130 acres"
+  },
+  {
+   "grantee": "Texas Co.",
+   "grantor": "Fraser, F. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "8 31 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "330",
+   "remarks": "pt. SE-14 + NE-14 Sec 19, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Texas Co.",
+   "grantor": "Fraser, F. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "9 7 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "331",
+   "remarks": "See Record; 290 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Froman, et al, Bertha, et vir",
+   "kind": "O,G+M L",
+   "inst_date": "6 9 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "35",
+   "page": "399",
+   "remarks": "SE part of Survey 42, B-34, T-3N; 100 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Frankel, et al, J. R.",
+   "kind": "Gas Contract Ratification of Lease",
+   "inst_date": "8 22 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cities Service Pet Co.",
+   "grantor": "Frazier, Nell",
+   "kind": "Ratification of Lease",
+   "inst_date": "10 26 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "568",
+   "remarks": "SW/4 Sec 37, B-35, T-1N"
+  },
+  {
+   "grantee": "Cities Service Pet Co.",
+   "grantor": "Frazier, et al, Bruce",
+   "kind": "O+G L",
+   "inst_date": "10 11 61",
+   "file_date": "11 21 61",
+   "file_time": "",
+   "book": "35",
+   "page": "598",
+   "remarks": "SW/4 Sec 37, B-35, T-1N; 160 acres"
+  }
+ ],
+ "notes": "Page numbered 27, Martin County, Cottco Universal Index. Handwritten entries, 1961. Description and acreage columns put in remarks. Some readings uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2629,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

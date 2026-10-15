@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 135,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "5 24 51",
+   "file_date": "3 15 52",
+   "file_time": "",
+   "book": "23",
+   "page": "542",
+   "remarks": "S/2, Sec 3, B-35, T-2N"
+  },
+  {
+   "grantee": "C. S. Langcope",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "5 24 51",
+   "file_date": "3 15 52",
+   "file_time": "",
+   "book": "23",
+   "page": "543",
+   "remarks": "S/2, Sec 3, B-35, T-2N"
+  },
+  {
+   "grantee": "A. W. Wyatt",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "2 26 51",
+   "file_date": "3 15 52",
+   "file_time": "",
+   "book": "23",
+   "page": "545",
+   "remarks": "NE/4, Sec 33, B-36, T-2N"
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "3 9 51",
+   "file_date": "3 15 52",
+   "file_time": "",
+   "book": "23",
+   "page": "547",
+   "remarks": "W/2, Sec 33, B-36, T-2N"
+  },
+  {
+   "grantee": "C. B. Lawrence",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "4 24 51",
+   "file_date": "3 15 52",
+   "file_time": "",
+   "book": "23",
+   "page": "548",
+   "remarks": "S/2, Sec 48, B-A, B&C"
+  },
+  {
+   "grantee": "J. W. Greene",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "3 6 51",
+   "file_date": "3 15 52",
+   "file_time": "",
+   "book": "23",
+   "page": "550",
+   "remarks": "Pt of Labor 16 & 22, League 260, Bastrop Co. Sch. Land"
+  },
+  {
+   "grantee": "Union Oil + Gas Corp of La.",
+   "grantor": "Feaster, et ux, Lawrence",
+   "kind": "O&G ML",
+   "inst_date": "6 30 56",
+   "file_date": "7 31 56",
+   "file_time": "",
+   "book": "27",
+   "page": "472",
+   "remarks": "SW1/4 Sec. 39, B-36, T-2N; 16 acres"
+  },
+  {
+   "grantee": "Peter O. Fleet",
+   "grantor": "Fields, James H.",
+   "kind": "Min. D.",
+   "inst_date": "6 10 58",
+   "file_date": "6 13 58",
+   "file_time": "",
+   "book": "77",
+   "page": "258",
+   "remarks": "E1/2 Sec. 41, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Sinclair Oil + Gas Co.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Sub. of Lien to Oil, Mo.",
+   "inst_date": "6 3 58",
+   "file_date": "7 5 58",
+   "file_time": "",
+   "book": "29",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerry Covington",
+   "grantor": "Fields, James H.",
+   "kind": "O&G ML",
+   "inst_date": "4 17 58",
+   "file_date": "9 11 58",
+   "file_time": "",
+   "book": "29",
+   "page": "543",
+   "remarks": "E1/2 Sec. 41, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "J. L. Gloze",
+   "grantor": "Fields, etal Queenie Gloze",
+   "kind": "Deed",
+   "inst_date": "3 12 60",
+   "file_date": "3 14 60",
+   "file_time": "",
+   "book": "81",
+   "page": "501",
+   "remarks": "SW1/4 Sec. 10, B-37, T-2N; 160 acres"
+  },
+  {
+   "grantee": "N. M. Doair, et ux",
+   "grantor": "Fields Trusty Alyon",
+   "kind": "Rel.",
+   "inst_date": "2 15 60",
+   "file_date": "3 25 60",
+   "file_time": "",
+   "book": "31",
+   "page": "521",
+   "remarks": "W 220 ac. N1/2 Sec. 13, B-34, T-3N"
+  },
+  {
+   "grantee": "",
+   "grantor": "Fellowship Baptist Church",
+   "kind": "Resolution",
+   "inst_date": "12 14 60",
+   "file_date": "2 14 61",
+   "file_time": "",
+   "book": "84",
+   "page": "151",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 17 of Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index). Handwritten; the rest of the page is blank. Ditto marks in the grantor column expanded to Federal Land Bank of Houston. Some readings are uncertain (names, book numbers).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1542,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

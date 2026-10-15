@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 449,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Urban Renewal Agency of The City of Stanton, Texas",
+   "grantor": "Villa, et ux, Clemente",
+   "kind": "W.D.",
+   "inst_date": "11 4 66",
+   "file_date": "12 1 66",
+   "file_time": "",
+   "book": "104",
+   "page": "141",
+   "remarks": "Lot 5, Blk 96, O.T. Stanton"
+  },
+  {
+   "grantee": "Urban Renewal Agency of The City of Stanton, Texas",
+   "grantor": "Villa, et ux, Felipe",
+   "kind": "W.D.",
+   "inst_date": "5 15 67",
+   "file_date": "7 7 67",
+   "file_time": "",
+   "book": "107",
+   "page": "202",
+   "remarks": "Lots 5,6,7 & 8, Blk 71, O.T. Stanton"
+  },
+  {
+   "grantee": "Texas Electric Service Company",
+   "grantor": "Vinson, et al, Martha McReynolds",
+   "kind": "Easement and R/W",
+   "inst_date": "7 26 67",
+   "file_date": "10 1 67",
+   "file_time": "",
+   "book": "110",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe B. McReynolds, Jr.",
+   "grantor": "Vinson, et al, Martha",
+   "kind": "W.D.",
+   "inst_date": "2 20 63",
+   "file_date": "2 28 68",
+   "file_time": "",
+   "book": "111",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Midland, Tex. Trustee",
+   "grantor": "Vidal, et vir, Clona S.",
+   "kind": "W.D.",
+   "inst_date": "2 22 68",
+   "file_date": "3 9 68",
+   "file_time": "",
+   "book": "111",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Vepsin, et al",
+   "grantor": "Vepsin, et al, William",
+   "kind": "Partial assign. O&G L",
+   "inst_date": "2 5 68",
+   "file_date": "4 6 68",
+   "file_time": "",
+   "book": "112",
+   "page": "136",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45. Heading: Direct General Index to Deeds, Martin County, Texas. Cottco Universal Index. Rest of page blank. Some handwriting uncertain (kind of last row, surnames).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 744,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TSeyEhjNegY13Lvs2AQf5C"
+ },
+ "read": "2026-10-15 06:02"
+}

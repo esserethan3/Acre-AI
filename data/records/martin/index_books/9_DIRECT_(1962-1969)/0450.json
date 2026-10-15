@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 450,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mercedes Oil Corp. et al",
+   "grantor": "Vess, et al, D. H.",
+   "kind": "Unitization Agreement",
+   "inst_date": "3 30 62",
+   "file_date": "4 19 62",
+   "file_time": "",
+   "book": "88",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Herrian",
+   "grantor": "Vess, et al, D. H.",
+   "kind": "Assign.",
+   "inst_date": "2 10 62",
+   "file_date": "4 25 62",
+   "file_time": "",
+   "book": "88",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joy C. Morgan, et ux",
+   "grantor": "Vaight, et ux, Charlie S.",
+   "kind": "W.D.",
+   "inst_date": "1 21 64",
+   "file_date": "1 28 64",
+   "file_time": "",
+   "book": "94",
+   "page": "442",
+   "remarks": "Lot 7, S 29.1 ft. lot 6, B-3, Belmar Addn, Stanton"
+  },
+  {
+   "grantee": "Union Prod. Co.",
+   "grantor": "Vogler, et ux, Lawrence H.",
+   "kind": "OG&M L",
+   "inst_date": "7 29 65",
+   "file_date": "9 2 65",
+   "file_time": "",
+   "book": "41",
+   "page": "510",
+   "remarks": "SE/4 sec. 32, Blk-36, T-4N, 160 acres"
+  }
+ ],
+ "notes": "Page 47 of Direct General Index to Deeds, Martin County, Texas. Only four lines are filled in; the rest of the page is blank. Handwritten entries are partly hard to read (surnames Vess/Vaight/Vogler are uncertain). The file_time column is not present on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 558,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TSeyEhjNegY13Lvs2AQf5C"
+ },
+ "read": "2026-10-15 06:02"
+}

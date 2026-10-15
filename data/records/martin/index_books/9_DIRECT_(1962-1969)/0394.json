@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 394,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Self, et al, Gerald E. Trustee",
+   "kind": "O+GL",
+   "inst_date": "9 26 68",
+   "file_date": "10 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "5",
+   "remarks": "SE/4 Sec 34, Blk 35, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Self, et al, Est. of Essie, Dec'd",
+   "kind": "O+GL",
+   "inst_date": "9 26 68",
+   "file_date": "10 9 68",
+   "file_time": "",
+   "book": "116",
+   "page": "5",
+   "remarks": "SE/4 Sec 34, Blk 35, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Pennzoil United Inc.",
+   "grantor": "Sieber, et al, Estate of Harry C. Dec'd",
+   "kind": "O+GL",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "119",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United Inc.",
+   "grantor": "Sieber, et al, Emma R.",
+   "kind": "O+GL",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United Inc.",
+   "grantor": "Sieber, et al, E. Hayes Indiv. + attorney-in-fact",
+   "kind": "O+GL",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United Inc.",
+   "grantor": "Sieber, et al, Marian K. Indiv. + Exec.",
+   "kind": "O+GL",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United Inc.",
+   "grantor": "Sieber, et al, Estate of Jerome J. Dec'd",
+   "kind": "O+GL",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United Inc.",
+   "grantor": "Sieber, et al, Marian K. Indiv. + Exec.",
+   "kind": "Ratificate of Lease",
+   "inst_date": "11 19 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United Inc.",
+   "grantor": "Sieber, et al, Estate of Jerome J. Dec'd",
+   "kind": "Ratificate of Lease",
+   "inst_date": "11 18 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. Hayes Sieber",
+   "grantor": "Sieber, et al, Marian K. Indiv. + Exec.",
+   "kind": "Power of attorney",
+   "inst_date": "6 13 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. Hayes Sieber",
+   "grantor": "Sieber, et al, Estate of Jerome J. Jr. Dec'd",
+   "kind": "Power of attorney",
+   "inst_date": "6 13 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Sieber, Harry C. Dec'd",
+   "kind": "C/c Probate",
+   "inst_date": "11 22 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "221",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 11 at top right. Pages carry no filing times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1357,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

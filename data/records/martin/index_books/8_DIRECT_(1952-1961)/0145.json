@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 145,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gulf Oil Corp",
+   "grantor": "Furr, Roy",
+   "kind": "Chg of Depositary",
+   "inst_date": "5 8 52",
+   "file_date": "5 16 52",
+   "file_time": "",
+   "book": "22",
+   "page": "605",
+   "remarks": "1/2, Sec 19, B-38, T-1N"
+  },
+  {
+   "grantee": "Annie Catherine Odell",
+   "grantor": "Fuller, et al, Betty Mae",
+   "kind": "Power of Atty.",
+   "inst_date": "3 9 54",
+   "file_date": "4 16 54",
+   "file_time": "",
+   "book": "70",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Fuller, et al, Betty Mae",
+   "kind": "OG & ML",
+   "inst_date": "5 5 54",
+   "file_date": "6 9 54",
+   "file_time": "",
+   "book": "25",
+   "page": "267",
+   "remarks": "N1/2 of NE1/4, Sec 3, B-36, T-1N; 80 acres"
+  },
+  {
+   "grantee": "L. A. Curtell",
+   "grantor": "Fuller, A. P.",
+   "kind": "Roy D.",
+   "inst_date": "6 19 54",
+   "file_date": "6 22 54",
+   "file_time": "",
+   "book": "71",
+   "page": "147",
+   "remarks": "S1/2 of 530 B38, T-1N T&P Ry Survey; 213 1/3 acres"
+  },
+  {
+   "grantee": "G. A. Eiland",
+   "grantor": "Fuller, et al, Oakie",
+   "kind": "OG & ML",
+   "inst_date": "6 23 54",
+   "file_date": "7 9 54",
+   "file_time": "",
+   "book": "25",
+   "page": "302",
+   "remarks": "N1/2 of SW1/4, Sec 10, B-36, T-1N; 80.85 acres"
+  },
+  {
+   "grantee": "G. A. Eiland",
+   "grantor": "Fuller, et al, Merle",
+   "kind": "OG & ML",
+   "inst_date": "6 23 54",
+   "file_date": "7 9 54",
+   "file_time": "",
+   "book": "25",
+   "page": "302",
+   "remarks": "N1/2 of SW1/4, Sec 10, B-36, T-1N; 80.85 acres"
+  },
+  {
+   "grantee": "John Davis",
+   "grantor": "Fuller, et al, Betty Mae",
+   "kind": "OG & ML",
+   "inst_date": "7 28 54",
+   "file_date": "8 31 54",
+   "file_time": "",
+   "book": "25",
+   "page": "371",
+   "remarks": "SW1/4, Sec 3, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "G. A. Eiland",
+   "grantor": "Fuller, et al, Mrs. Oakie",
+   "kind": "OG & ML",
+   "inst_date": "6 23 54",
+   "file_date": "9 14 54",
+   "file_time": "",
+   "book": "25",
+   "page": "388",
+   "remarks": "N1/2 of SW1/4, Sec 10, B-36, T-1N; 80.85 acres"
+  },
+  {
+   "grantee": "Phillips Pet. Co.",
+   "grantor": "Fuller, et al, Betty Mae",
+   "kind": "Change of Depositary",
+   "inst_date": "3 7 57",
+   "file_date": "3 25 57",
+   "file_time": "",
+   "book": "28",
+   "page": "219",
+   "remarks": "NW1/4, Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Beacon Building Corp et al",
+   "grantor": "Fulton, R. H.",
+   "kind": "Assgn",
+   "inst_date": "3 12 57",
+   "file_date": "5 11 57",
+   "file_time": "",
+   "book": "28",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Plains Energie Pet. Co., Inc.",
+   "grantor": "Fuller, R. P.",
+   "kind": "Roy D.",
+   "inst_date": "8 27 54",
+   "file_date": "5 29 57",
+   "file_time": "",
+   "book": "75",
+   "page": "403",
+   "remarks": "S1/3, Sec 20, B-38, T-1N; 7 1/2"
+  },
+  {
+   "grantee": "J. V. Bristow",
+   "grantor": "Fulkerson, J. B.",
+   "kind": "M. D.",
+   "inst_date": "9 3 57",
+   "file_date": "9 6 57",
+   "file_time": "",
+   "book": "76",
+   "page": "22",
+   "remarks": "N1/2 Lot 1, B-12, ?"
+  },
+  {
+   "grantee": "Herbert A. Bailey, Sr.",
+   "grantor": "Furmax, et al, McLover, et ux",
+   "kind": "Deed Partition",
+   "inst_date": "9 1 56",
+   "file_date": "11 14 57",
+   "file_time": "",
+   "book": "76",
+   "page": "220",
+   "remarks": "Labors 8 & 9, League 259, Borden Co. School land; 354.24 acres"
+  },
+  {
+   "grantee": "Leroy Odell",
+   "grantor": "Fuller, et al, Betty Mae",
+   "kind": "Deed",
+   "inst_date": "9 30 58",
+   "file_date": "12 4 58",
+   "file_time": "",
+   "book": "79",
+   "page": "16",
+   "remarks": "N1/2 & SW1/4, Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Mike Simons",
+   "grantor": "Fussell, et al, Thomas D., Betty Minnie M",
+   "kind": "Deed",
+   "inst_date": "12 31 58",
+   "file_date": "4 7 59",
+   "file_time": "",
+   "book": "79",
+   "page": "196",
+   "remarks": "SW1/4, Sec 34, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Martin, Williams & Judson",
+   "grantor": "Funkhauser, E. M.",
+   "kind": "OG & ML",
+   "inst_date": "9 28 60",
+   "file_date": "11 19 60",
+   "file_time": "",
+   "book": "33",
+   "page": "56",
+   "remarks": "Sec 36, E/2 Sec 25, Blk 36, T-1S; 960 acres"
+  }
+ ],
+ "notes": "Page 29, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Grantor surnames Fu-. Remaining lines blank. No struck-through lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1974,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

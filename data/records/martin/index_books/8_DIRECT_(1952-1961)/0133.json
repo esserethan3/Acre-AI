@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 133,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. C. Mott, et ux",
+   "grantor": "Fahrlender, et al, Eugene",
+   "kind": "W.D.",
+   "inst_date": "1 22 56",
+   "file_date": "2 1 56",
+   "file_time": "",
+   "book": "70",
+   "page": "286",
+   "remarks": "S\u00bd of NE\u00bc of SW\u00bc + W\u00bd + NE\u00bc of SE\u00bc, S\u00bc of NE\u00bc Sec. 22, B-36, T-1S; 270 acres"
+  },
+  {
+   "grantee": "J. C. Mott, et ux",
+   "grantor": "Fahrlender, et al, Eugene",
+   "kind": "W.D.",
+   "inst_date": "1 22 56",
+   "file_date": "2 9 56",
+   "file_time": "",
+   "book": "70",
+   "page": "325",
+   "remarks": "Cor. S\u00bd + NE\u00bc of SW\u00bc + W\u00bd + NE\u00bc of SE\u00bc, S\u00bc of NE\u00bc Sec. 22, B-36, T-1S; 270 acres"
+  },
+  {
+   "grantee": "R. O. Anderson",
+   "grantor": "Falls, et ux, Neal D.",
+   "kind": "W.D.",
+   "inst_date": "3 14 57",
+   "file_date": "3 26 57",
+   "file_time": "",
+   "book": "75",
+   "page": "267",
+   "remarks": "Lots 4+5, B-5, Clary add'n"
+  },
+  {
+   "grantee": "E. P. White",
+   "grantor": "Falls, et al, Minnie Eiland",
+   "kind": "W.D.",
+   "inst_date": "10 29 57",
+   "file_date": "11 6 57",
+   "file_time": "",
+   "book": "76",
+   "page": "175",
+   "remarks": "Lot 5, B-C, North Stanton"
+  }
+ ],
+ "notes": "Page number 13. Heading: Direct General Index to Deeds, Martin County, Texas. Only four entries; the rest of the page is blank. Dates in the second entry are hard to read (instrument year may be 56, filing 2 9 56). Handwriting is uncertain in places. The filing time columns are not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 645,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

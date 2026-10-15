@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 485,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Yater, etux, Travis",
+   "kind": "R/W",
+   "inst_date": "2 24 65",
+   "file_date": "4 28 65",
+   "file_time": "",
+   "book": "98",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yater, etal, Travis",
+   "kind": "Affidavit",
+   "inst_date": "4 27 65",
+   "file_date": "4 28 65",
+   "file_time": "",
+   "book": "M M 5",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edward Lewis Blaw, etal",
+   "grantor": "Yater, etal, J. M.",
+   "kind": "W.D.",
+   "inst_date": "5 20 65",
+   "file_date": "6 2 65",
+   "file_time": "",
+   "book": "98",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edward Lewis Blaw, etal",
+   "grantor": "Yater, etal, Carrol",
+   "kind": "W.D.",
+   "inst_date": "5 20 65",
+   "file_date": "6 2 65",
+   "file_time": "",
+   "book": "98",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yater, etux, Carrol",
+   "kind": "Affid.",
+   "inst_date": "8 2 66",
+   "file_date": "8 2 66",
+   "file_time": "",
+   "book": "102",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yater, etux, J. M.",
+   "kind": "Affid.",
+   "inst_date": "8 2 66",
+   "file_date": "8 2 66",
+   "file_time": "",
+   "book": "102",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yater, etal, Lorraine",
+   "kind": "Affid.",
+   "inst_date": "8 25 66",
+   "file_date": "9 1 66",
+   "file_time": "",
+   "book": "103",
+   "page": "98",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, etal",
+   "grantor": "Yell, etux, M. I.",
+   "kind": "O,G+M L",
+   "inst_date": "9 21 66",
+   "file_date": "12 16 66",
+   "file_time": "",
+   "book": "44",
+   "page": "142",
+   "remarks": "N/2 of NE/4 sec 18, Blk-37, T-15; 80 acres"
+  },
+  {
+   "grantee": "Hettie Emma Riker, etal",
+   "grantor": "Yates, etal, Mollie J.",
+   "kind": "W.D.",
+   "inst_date": "2 2 67",
+   "file_date": "2 7 67",
+   "file_time": "",
+   "book": "105",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City of Stanton, Texas",
+   "grantor": "Yater, etux, Travis",
+   "kind": "R/W Easement",
+   "inst_date": "7 6 67",
+   "file_date": "9 11 67",
+   "file_time": "",
+   "book": "108",
+   "page": "98",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City of Stanton, Texas",
+   "grantor": "Yater, etux, Travis",
+   "kind": "R/W Easement",
+   "inst_date": "7 6 67",
+   "file_date": "9 11 67",
+   "file_time": "",
+   "book": "108",
+   "page": "100",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City of Stanton, Texas",
+   "grantor": "Yater, etux, P. G.",
+   "kind": "R/W Easement",
+   "inst_date": "7 15 67",
+   "file_date": "9 11 67",
+   "file_time": "",
+   "book": "108",
+   "page": "152",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. M. Yater, et al",
+   "grantor": "Yater, etal, J. M.",
+   "kind": "Mutual Rel. Lien Contract",
+   "inst_date": "10 6 67",
+   "file_date": "10 20 67",
+   "file_time": "",
+   "book": "109",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. M. Yater, et al",
+   "grantor": "Yater, etal, Carrol",
+   "kind": "Mutual Rel. Lien Contract",
+   "inst_date": "10 6 67",
+   "file_date": "10 20 67",
+   "file_time": "",
+   "book": "109",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Yarbrough, etux, Paris",
+   "kind": "O,G+M L",
+   "inst_date": "8 30 67",
+   "file_date": "12 12 67",
+   "file_time": "",
+   "book": "45",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lone Star Producing Co.",
+   "grantor": "Yater, Arminda Jane",
+   "kind": "O,G+M L",
+   "inst_date": "4 18 67",
+   "file_date": "2 28 68",
+   "file_time": "",
+   "book": "45",
+   "page": "423",
+   "remarks": "SE/4 sec 38, Blk-36, T-4N; 160 acres"
+  },
+  {
+   "grantee": "Est. of Ralph Lowe, Dec'd",
+   "grantor": "Yater, Arminda Jane",
+   "kind": "O,G+M L",
+   "inst_date": "2 29 68",
+   "file_date": "3 30 68",
+   "file_time": "",
+   "book": "45",
+   "page": "511",
+   "remarks": "SA/4 sec 38, Blk-36, T-4N; 160 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yeager, W. A. (Sharon McAdams Hamburg Gresfoss)",
+   "kind": "Affid.",
+   "inst_date": "7 26 68",
+   "file_date": "7 30 68",
+   "file_time": "",
+   "book": "114",
+   "page": "475",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yater, Milt, Director of Martin Co. Underground Water Conservation Dist. No. 1",
+   "kind": "Affidavit",
+   "inst_date": "8 31 68",
+   "file_date": "8 31 68",
+   "file_time": "",
+   "book": "115",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yater, etal, Milton (Est. George Thomas Flippo, Dec'd)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "8 13 68",
+   "file_date": "10 17 68",
+   "file_time": "",
+   "book": "116",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Pipe Line Company",
+   "grantor": "Yater, Mae",
+   "kind": "R/W",
+   "inst_date": "10 18 68",
+   "file_date": "10 22 68",
+   "file_time": "",
+   "book": "116",
+   "page": "233",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71. Heading: Direct General Index to Deeds, Martin County, Texas. Filing time column absent. Grantor surnames Yater/Yates/Yell spelled as read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2200,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TSeyEhjNegY13Lvs2AQf5C"
+ },
+ "read": "2026-10-15 06:02"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 141,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mark S. Carter, Sub. Trustee",
+   "grantor": "First Nat'l Bank, Stanton, TX",
+   "kind": "Appoint. of Sub. Trustee",
+   "inst_date": "11 2 87",
+   "file_date": "11 3 87",
+   "file_time": "",
+   "book": "290",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steven L. Montrose",
+   "grantor": "Federal Deposit Ins. Corp",
+   "kind": "Limited Power of Atty",
+   "inst_date": "11 6 87",
+   "file_date": "11 9 87",
+   "file_time": "",
+   "book": "290",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "P. E. Lynch, et al",
+   "grantor": "Federal Deposit Ins. Corp, et al",
+   "kind": "Removal of Trustee & appoint. Sub. Trustee",
+   "inst_date": "11 6 87",
+   "file_date": "11 9 87",
+   "file_time": "",
+   "book": "290",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lancaster Co",
+   "grantor": "Federal Diversified Services Inc.",
+   "kind": "Rental Income Sales Contract & M.L. Lien",
+   "inst_date": "10 31 86",
+   "file_date": "11 19 87",
+   "file_time": "",
+   "book": "MWL 9",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe (Resources Corp)",
+   "grantor": "First Republic Bank Midland N.A., formerly First Republic Bank First Nat'l Midland, et al, In Re:",
+   "kind": "Quit Claim",
+   "inst_date": "10 22 87",
+   "file_date": "11 19 87",
+   "file_time": "",
+   "book": "290",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Federal Nat'l Mortgage Assn, et al",
+   "kind": "Affid.",
+   "inst_date": "12 1 87",
+   "file_date": "12 1 87",
+   "file_time": "",
+   "book": "290",
+   "page": "702",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Franklin Fox, Inc, et al",
+   "grantor": "Franklin Fox, Inc, et al",
+   "kind": "99 year Lease",
+   "inst_date": "10 21 87",
+   "file_date": "12 4 87",
+   "file_time": "",
+   "book": "291",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerry N. Harkin, et ux",
+   "grantor": "First Bankers Trust & Savings Assn",
+   "kind": "W.D.",
+   "inst_date": "12 4 87",
+   "file_date": "12 8 87",
+   "file_time": "",
+   "book": "291",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Allar Co.",
+   "grantor": "Forest Oil Corp, et al",
+   "kind": "Rel. Lns. O&G+M",
+   "inst_date": "12 1 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "In Re: Frontier Fuels Inc. et al",
+   "kind": "Statement of Fact",
+   "inst_date": "11 12 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crump Petroleum (Corp, et al)",
+   "grantor": "First City Nat'l Bank of Houston, Trustee of the Houston Oil Trust, (Inc)",
+   "kind": "Assign. & Bill of Sale",
+   "inst_date": "11 1 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles Golden, Jr., et al",
+   "grantor": "First City Nat'l Bank of Houston, Trustee of the Houston Oil Trust, et al",
+   "kind": "Assign. & Bill of Sale",
+   "inst_date": "11 1 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kenneth Schulke, et ux",
+   "grantor": "Federal Land Bank of Texas",
+   "kind": "Spec. W.D.",
+   "inst_date": "12 16 87",
+   "file_date": "12 28 87",
+   "file_time": "",
+   "book": "292",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "?",
+   "grantor": "?",
+   "kind": "?",
+   "inst_date": "12 30 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 181 handwritten top left. Heading: Direct General Index to Deeds, Martin County, Texas. Last line is very faint and mostly illegible, with no book/page. Many entries are hard to read from the handwriting, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1592,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01JpBmkcJ1wXa8SzzDYpEbGu"
+ },
+ "read": "2026-10-15 06:02"
+}

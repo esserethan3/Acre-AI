@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 443,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mae Ellen Franklin, Exec. et al",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "12 18 67",
+   "file_date": "4 2 68",
+   "file_time": "",
+   "book": "45",
+   "page": "525",
+   "remarks": "SE/4 Sec 41, Blk-36, T-1 N, 160 acres"
+  },
+  {
+   "grantee": "Kenneth D. Holcombe, et ux",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "3 20 68",
+   "file_date": "4 30 68",
+   "file_time": "",
+   "book": "112",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John H. Martin, et al",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "3 20 68",
+   "file_date": "4 30 68",
+   "file_time": "",
+   "book": "112",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank B. Jones, Jr. et al",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "3 10 68",
+   "file_date": "6 1 68",
+   "file_time": "",
+   "book": "114",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J.C. Sale, Exec. Estate of E.B. Dickenson, Deceased",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "5 6 68",
+   "file_date": "6 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "204",
+   "remarks": "E/2 Sec 5, Blk 37-T-1S, 320 acres"
+  },
+  {
+   "grantee": "Irwin Snell, et ux",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "8 12 64",
+   "file_date": "6 21 68",
+   "file_time": "",
+   "book": "114",
+   "page": "214",
+   "remarks": "Lots 11 + 19, League 260, Borden CSL, 367 acres"
+  },
+  {
+   "grantee": "TransOcean Oil, Inc. et al",
+   "grantor": "TransOcean Oil, Inc. et al",
+   "kind": "Conveyance",
+   "inst_date": "7 1 68",
+   "file_date": "7 9 68",
+   "file_time": "",
+   "book": "114",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J C Sale, Indiv. Exec. of Est. of E.B. Dickenson, Dec'd",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "5 6 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe A. Bayes, et al",
+   "grantor": "Texota Oil Company",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 13 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gay Wade, et al",
+   "grantor": "Texas Crude Oil Company, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "7 26 68",
+   "file_date": "8 28 68",
+   "file_time": "",
+   "book": "115",
+   "page": "200",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curtis Powell, et ux",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "9 15 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minnie McCarter",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "9 11 68",
+   "file_date": "10 17 68",
+   "file_time": "",
+   "book": "116",
+   "page": "141",
+   "remarks": "SW/4 + W/2 of NW/4 Sec 8, Blk-37, T-1S"
+  },
+  {
+   "grantee": "Ralph D. Hedrick",
+   "grantor": "Texas Electric Service Company",
+   "kind": "Special W.D.",
+   "inst_date": "10 25 68",
+   "file_date": "11 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Venna Mae Fryar, et vir",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "3 20 67",
+   "file_date": "11 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "133",
+   "remarks": "NW/4 Sec 23, Blk-35, T-2N, 160 acres"
+  },
+  {
+   "grantee": "Cities Service Oil Company",
+   "grantor": "Tom Brown Drilling Co, Inc. et al",
+   "kind": "Assign.",
+   "inst_date": "1 24 68",
+   "file_date": "11 25 68",
+   "file_time": "",
+   "book": "117",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co. et al",
+   "grantor": "Texas Electric Service Co. et al",
+   "kind": "Easement",
+   "inst_date": "9 21 68",
+   "file_date": "12 10 68",
+   "file_time": "",
+   "book": "117",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Texas Crude Oil Company, et al",
+   "kind": "Release",
+   "inst_date": "11 7 68",
+   "file_date": "12 28 68",
+   "file_time": "",
+   "book": "117",
+   "page": "483",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor given-name column is blank throughout. No hour/minute columns on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1828,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

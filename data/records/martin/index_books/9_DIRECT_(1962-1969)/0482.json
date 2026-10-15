@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 482,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Petrofunds, Inc.",
+   "grantor": "Hex-Tex Drilling Company",
+   "kind": "assign.",
+   "inst_date": "10 10 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petrofunds, Inc.",
+   "grantor": "Hex-Tex Drilling Company",
+   "kind": "assign.",
+   "inst_date": "10 10 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petrofunds, Inc.",
+   "grantor": "Hex-Tex Drilling Company",
+   "kind": "assign.",
+   "inst_date": "10 10 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petrofunds, Inc.",
+   "grantor": "Hex-Tex Drilling Company",
+   "kind": "assign.",
+   "inst_date": "10 10 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petrofunds, Inc.",
+   "grantor": "Hex-Tex Drilling Company",
+   "kind": "assign.",
+   "inst_date": "10 10 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petrofunds, Inc.",
+   "grantor": "Hex-Tex Drilling Company",
+   "kind": "assign.",
+   "inst_date": "10 10 68",
+   "file_date": "11 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Whitney Museum of American Arts, et al",
+   "kind": "Suppl. Assign.",
+   "inst_date": "10 10 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "117",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Wentworth Company, et al",
+   "kind": "Suppl. Assign.",
+   "inst_date": "10 18 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "117",
+   "page": "78",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column has surname/given name split but names are written across both columns. No filing time column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 858,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TSeyEhjNegY13Lvs2AQf5C"
+ },
+ "read": "2026-10-15 06:02"
+}

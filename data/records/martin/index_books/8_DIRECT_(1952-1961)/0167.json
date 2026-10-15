@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 167,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Glass, Georg H., Trustee and Monta J. Glass, Trust 1,2,3",
+   "grantee": "Texaco Inc.",
+   "kind": "Change of Depositary",
+   "inst_date": "12 23 60",
+   "file_date": "1 26 61",
+   "file_time": "",
+   "book": "33",
+   "page": "262",
+   "remarks": ""
+  },
+  {
+   "grantor": "Glaze, et ux, Olivia V.",
+   "grantee": "E. Price",
+   "kind": "M+M Lien",
+   "inst_date": "3 17 61",
+   "file_date": "3 21 61",
+   "file_time": "",
+   "book": "MM 4",
+   "page": "257",
+   "remarks": "E/2 NE/4 Sec 24, Blk 37, T-2N"
+  },
+  {
+   "grantor": "Glynn, et al, George S., Wm R. & James R.",
+   "grantee": "Shell Oil Co.",
+   "kind": "OG+MX",
+   "inst_date": "6 14 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "34",
+   "page": "300",
+   "remarks": "S/2 Sec 44, B-36, T-2N; 322.5 acres"
+  },
+  {
+   "grantor": "Glascock, et ux, Raymond",
+   "grantee": "Shell Oil Co.",
+   "kind": "OG+MX",
+   "inst_date": "7 28 61",
+   "file_date": "9 2 61",
+   "file_time": "",
+   "book": "35",
+   "page": "6",
+   "remarks": "SA/4 Sec 17, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantor": "Glascock, et ux, Raymond",
+   "grantee": "S. A. Fraser",
+   "kind": "OG+MX",
+   "inst_date": "8 26 61",
+   "file_date": "9 18 61",
+   "file_time": "",
+   "book": "35",
+   "page": "156",
+   "remarks": "SE/4 Sec 17, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantor": "Glascock, et ux, Raymond",
+   "grantee": "S. A. Fraser",
+   "kind": "OG+MX",
+   "inst_date": "8 26 61",
+   "file_date": "9 29 61",
+   "file_time": "",
+   "book": "35",
+   "page": "264",
+   "remarks": "N/2 Sec 20, B-36, T-1N; 322.66 acres"
+  },
+  {
+   "grantor": "Glascock, Ira, Jr.",
+   "grantee": "The Public",
+   "kind": "Affid",
+   "inst_date": "10 4 61",
+   "file_date": "11 3 61",
+   "file_time": "",
+   "book": "86",
+   "page": "435",
+   "remarks": ""
+  },
+  {
+   "grantor": "Glascock, Bernice I. w/s",
+   "grantee": "Ira Glascock, Jr.",
+   "kind": "S/C Property Settlement Agreement Judgment",
+   "inst_date": "9 29 61",
+   "file_date": "11 3 61",
+   "file_time": "",
+   "book": "86",
+   "page": "436",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page numbered 39, Martin County, Texas. Heading 'Direct General Index to Deeds'. Columns include Description of Land and No. of Acres. Handwritten entries; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 977,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

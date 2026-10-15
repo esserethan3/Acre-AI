@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 375,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Marshall H. Wilburn",
+   "grantor": "Russell, et al, Wilma, et vir",
+   "kind": "O+G L",
+   "inst_date": "12 12 63",
+   "file_date": "1 15 64",
+   "file_time": "",
+   "book": "40",
+   "page": "105",
+   "remarks": "NW/4 Sec 48, B-37, T-1-N, 160 acres"
+  },
+  {
+   "grantee": "Marshall H. Wilburn",
+   "grantor": "Russell, et al, Wilma, et vir",
+   "kind": "O+G L",
+   "inst_date": "12 12 63",
+   "file_date": "1 15 64",
+   "file_time": "",
+   "book": "40",
+   "page": "109",
+   "remarks": "SW/4 Sec 48, B-37, T-1-N, 160 acres"
+  },
+  {
+   "grantee": "Marshall H. Wilburn",
+   "grantor": "Russell, et al, Wilma, et vir",
+   "kind": "O+G L",
+   "inst_date": "12 12 63",
+   "file_date": "1 29 64",
+   "file_time": "",
+   "book": "40",
+   "page": "125",
+   "remarks": "NW 1/4 of Sec 47, B-37, T-1-N"
+  },
+  {
+   "grantee": "L. C. Hazlewood, et al",
+   "grantor": "Russell, et al, Wilma Hazlewood, et vir",
+   "kind": "Deed",
+   "inst_date": "2 12 64",
+   "file_date": "3 12 64",
+   "file_time": "",
+   "book": "95",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Russell, et ux, E. J.",
+   "kind": "R/W",
+   "inst_date": "3 24 64",
+   "file_date": "4 1 64",
+   "file_time": "",
+   "book": "95",
+   "page": "313",
+   "remarks": "E 20 ft N/2 Sec 47, B-37, T-1-N"
+  },
+  {
+   "grantee": "John M. Burleson",
+   "grantor": "Rubio, et ux, Trinidad",
+   "kind": "W.D.",
+   "inst_date": "10 14 64",
+   "file_date": "10 14 64",
+   "file_time": "",
+   "book": "97",
+   "page": "15",
+   "remarks": "N. 30 ft Lot 1 & 2, Blk 49, O.J. Stanton"
+  },
+  {
+   "grantee": "Carruth Trucking Co. Inc.",
+   "grantor": "Russell, et ux, C. L.",
+   "kind": "W.D.",
+   "inst_date": "10 27 66",
+   "file_date": "11 18 66",
+   "file_time": "",
+   "book": "104",
+   "page": "29",
+   "remarks": "Part Sec 31, Blk 36, T-2N, 1 acre"
+  },
+  {
+   "grantee": "Lenorah B. Epley, et al",
+   "grantor": "Russell, et al, Wilma Hazlewood",
+   "kind": "Q.C. Deed",
+   "inst_date": "12 20 66",
+   "file_date": "1 18 67",
+   "file_time": "",
+   "book": "104",
+   "page": "531",
+   "remarks": "NW/4 Sec 2, Blk 37, T-1N"
+  },
+  {
+   "grantee": "L. B. Hazlewood, et al",
+   "grantor": "Russell, et al, Wilma Hazlewood",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. T. Welch, et ux",
+   "grantor": "Russell, et al, E. J.",
+   "kind": "W.D.",
+   "inst_date": "2 18 67",
+   "file_date": "2 23 67",
+   "file_time": "",
+   "book": "105",
+   "page": "218",
+   "remarks": "N/2 Sec 47, Blk 37, T-1N"
+  },
+  {
+   "grantee": "Earl Newcomer",
+   "grantor": "Ruggles, et ux, Alpha",
+   "kind": "W.D.",
+   "inst_date": "10 28 65",
+   "file_date": "6 21 67",
+   "file_time": "",
+   "book": "107",
+   "page": "144",
+   "remarks": "See Record, 9 acres"
+  },
+  {
+   "grantee": "Earl Newcomer",
+   "grantor": "Ruggles, et ux, Alpha",
+   "kind": "Rel V.L.",
+   "inst_date": "7 3 67",
+   "file_date": "7 7 67",
+   "file_time": "",
+   "book": "107",
+   "page": "189",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 97 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Printed form has no hour/min columns; file_time left blank. Grantor surnames Russell, Rubio, Ruggles. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1456,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

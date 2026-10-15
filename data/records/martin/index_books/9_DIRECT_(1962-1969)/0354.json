@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 354,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Midwest Oil Corp.",
+   "grantor": "Puckett, C.O.",
+   "kind": "Assign. O+G L",
+   "inst_date": "7 5 66",
+   "file_date": "10 14 66",
+   "file_time": "",
+   "book": "44",
+   "page": "40",
+   "remarks": "S/2 of NW/4 Sec 55, Blk A, B+C"
+  },
+  {
+   "grantee": "Midwest Oil Corp.",
+   "grantor": "Puckett, C.O.",
+   "kind": "Assign. O+G L",
+   "inst_date": "7 5 66",
+   "file_date": "10 14 66",
+   "file_time": "",
+   "book": "44",
+   "page": "44",
+   "remarks": "N/2 of NW/4 Sec 55, Blk A, B+C"
+  },
+  {
+   "grantee": "Glenn Smith",
+   "grantor": "Purser, J.H.",
+   "kind": "Assign. of Overriding Roy. Int.",
+   "inst_date": "12 22 66",
+   "file_date": "12 23 66",
+   "file_time": "",
+   "book": "104",
+   "page": "309",
+   "remarks": "N/2 Sec 65, Blk A, B+C"
+  },
+  {
+   "grantee": "Glenn Smith",
+   "grantor": "Purser, J.H.",
+   "kind": "Assign. of Overriding Roy. Int.",
+   "inst_date": "12 22 66",
+   "file_date": "12 23 66",
+   "file_time": "",
+   "book": "104",
+   "page": "310",
+   "remarks": "S/2 Sec 65, Blk A, B+C"
+  },
+  {
+   "grantee": "Glenn Smith",
+   "grantor": "Purser, J.H.",
+   "kind": "Assign. of Overriding Roy. Int.",
+   "inst_date": "12 22 66",
+   "file_date": "12 23 66",
+   "file_time": "",
+   "book": "104",
+   "page": "311",
+   "remarks": "S/2 Sec 65, Blk A, B+C"
+  },
+  {
+   "grantee": "R. V. Middleton",
+   "grantor": "Purser, J.H.",
+   "kind": "Assign. O+G L",
+   "inst_date": "7 13 67",
+   "file_date": "1 17 68",
+   "file_time": "",
+   "book": "45",
+   "page": "371",
+   "remarks": "E/2 Sec 16, Blk 35, T-3N"
+  },
+  {
+   "grantee": "B. J. Penehouse",
+   "grantor": "Purser, J.H.",
+   "kind": "Min. Deed",
+   "inst_date": "1 11 68",
+   "file_date": "1 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "34",
+   "remarks": "W/2 Sec 3, Blk 36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "B. J. Penehouse",
+   "grantor": "Purser, J.H.",
+   "kind": "Min. Deed",
+   "inst_date": "1 11 68",
+   "file_date": "1 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "35",
+   "remarks": "N/2 of NE/4 Sec 3, Blk 36, T-1N; 80 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Purser, J.H. (Est. Jack Hale, et ux)",
+   "kind": "Affid. of Non-Development",
+   "inst_date": "3 11 68",
+   "file_date": "3 13 68",
+   "file_time": "",
+   "book": "111",
+   "page": "436",
+   "remarks": "275 ac. out of East Part Sec 43, Blk 34, T-3N"
+  }
+ ],
+ "notes": "Page number 83 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the first two grantor names read Puckett (could be Luckett). No time-of-filing column. Readings of some descriptions are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1148,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

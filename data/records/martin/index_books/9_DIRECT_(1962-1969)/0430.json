@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 430,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "St. Louis Terminal Warehouse Co, et al",
+   "grantor": "Thompson, et al, George, III, Partner dba BACK Feeders",
+   "kind": "Lease",
+   "inst_date": "9 25 67",
+   "file_date": "1 20 68",
+   "file_time": "",
+   "book": "110",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Thompson, et al, Marie Hild",
+   "kind": "O,G+M L",
+   "inst_date": "3 7 68",
+   "file_date": "4 2 68",
+   "file_time": "",
+   "book": "112",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Thompson, et al, James Elton III",
+   "kind": "O,G+M L",
+   "inst_date": "3 7 68",
+   "file_date": "4 2 68",
+   "file_time": "",
+   "book": "112",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Thompson, et al, Estate of James Elton",
+   "kind": "Affid. of Heirship",
+   "inst_date": "8 20 68",
+   "file_date": "8 28 68",
+   "file_time": "",
+   "book": "115",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Thompson, et al, Estate of James Elton, Jr.",
+   "kind": "Affid. of Heirship",
+   "inst_date": "8 20 68",
+   "file_date": "8 28 68",
+   "file_time": "",
+   "book": "115",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Thompson, Thomas Arthur",
+   "kind": "O,G+M L",
+   "inst_date": "8 31 68",
+   "file_date": "9 11 68",
+   "file_time": "",
+   "book": "115",
+   "page": "247",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 38 at top right. Only six lines are filled in; the rest of the page is blank. Grantor given-name cells contain additional notes (Partner, Estate of).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 687,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

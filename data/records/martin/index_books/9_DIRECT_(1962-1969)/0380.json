@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 380,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ripp Oil Corporation",
+   "grantor": "Saiber, Samuel S.",
+   "kind": "assign.",
+   "inst_date": "3 15 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "113",
+   "page": "86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J Woodford Sale",
+   "grantor": "Sale, Beulah D.",
+   "kind": "Power of atty.",
+   "inst_date": "7 22 68",
+   "file_date": "7 23 68",
+   "file_time": "",
+   "book": "114",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peter L. Saltman, et al",
+   "grantor": "Saltman, et al, Peter L.",
+   "kind": "Partial assign.",
+   "inst_date": "2 5 68",
+   "file_date": "8 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peter L. Saltman, et al",
+   "grantor": "Saltman, et al, Pauline",
+   "kind": "Partial assign.",
+   "inst_date": "2 5 68",
+   "file_date": "8 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peter L. Saltman, et al",
+   "grantor": "Saltman, et al, Peter L.",
+   "kind": "Partial assign.",
+   "inst_date": "6 10 68",
+   "file_date": "8 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peter L. Saltman, et al",
+   "grantor": "Saltman, et al, Pauline",
+   "kind": "Partial assign.",
+   "inst_date": "6 10 68",
+   "file_date": "8 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Sale, et al, Lula Mae, Indiv. + Exec.",
+   "kind": "O+G L",
+   "inst_date": "9 30 68",
+   "file_date": "10 26 68",
+   "file_time": "",
+   "book": "116",
+   "page": "263",
+   "remarks": "sec 14, Blk 37, T-1N; 671 acres"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Sale, et al, Est. of J.C., Dec'd",
+   "kind": "O+G L",
+   "inst_date": "9 30 68",
+   "file_date": "10 26 68",
+   "file_time": "",
+   "book": "116",
+   "page": "263",
+   "remarks": "sec 14, Blk 37, T-1N; 671 acres"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas; page number 1. Printed form has no time column. Description of land and acres are put in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 889,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

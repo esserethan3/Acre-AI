@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 401,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lloyd Hanson",
+   "grantor": "Snow, Ruby",
+   "kind": "W.D.",
+   "inst_date": "9 26 68",
+   "file_date": "10 30 68",
+   "file_time": "",
+   "book": "116",
+   "page": "281",
+   "remarks": "Lot 7, Blk 5, Belvue addit. Stanton"
+  },
+  {
+   "grantee": "Veterans Land Board, State of Texas",
+   "grantor": "Smith, et al, Floyd H.",
+   "kind": "W.D.",
+   "inst_date": "10 18 68",
+   "file_date": "10 31 68",
+   "file_time": "",
+   "book": "116",
+   "page": "286",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veterans Land Board, State of Texas",
+   "grantor": "Smith, et al, Floyd H.",
+   "kind": "W.D.",
+   "inst_date": "10 18 68",
+   "file_date": "10 31 68",
+   "file_time": "",
+   "book": "116",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weldon Brice",
+   "grantor": "Smith, et al, Floyd",
+   "kind": "W.D.",
+   "inst_date": "11 1 68",
+   "file_date": "11 1 68",
+   "file_time": "",
+   "book": "116",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wayne D. Strand",
+   "grantor": "Smith, et al, Floyd",
+   "kind": "W.D.",
+   "inst_date": "11 1 68",
+   "file_date": "11 1 68",
+   "file_time": "",
+   "book": "116",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. D. Strand, et ux",
+   "grantor": "Smith, et al, Floyd",
+   "kind": "W.D.",
+   "inst_date": "11 1 68",
+   "file_date": "11 1 68",
+   "file_time": "",
+   "book": "116",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myrtle Fay Rhodes",
+   "grantor": "Smith, et al, Billie Fay",
+   "kind": "Mineral Deed",
+   "inst_date": "8 16 68",
+   "file_date": "11 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myrtle Fay Rhodes",
+   "grantor": "Smith, et al, Billie Fay",
+   "kind": "Deed",
+   "inst_date": "8 16 68",
+   "file_date": "11 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "450",
+   "remarks": "Lot 18, Blk 41, Stanton, Texas"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 15 handwritten at top right. Filing time column not present; remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 868,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ASWW2EcHa6ZwE8bmZQWLM"
+ },
+ "read": "2026-10-15 06:02"
+}

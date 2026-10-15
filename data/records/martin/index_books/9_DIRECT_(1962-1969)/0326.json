@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 326,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Nichols, et ux, Elvin",
+   "kind": "Ratification, Rental Div. Order",
+   "inst_date": "1 19 67",
+   "file_date": "2 8 67",
+   "file_time": "",
+   "book": "44",
+   "page": "298",
+   "remarks": "Description of land: See record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 57 at top left. Only one entry on the page; the remaining ruled lines are blank. The kind of instrument is written in three small lines and read as 'Ratification / Rental / Div. Order'. The grantor surname was read as 'Nichols' and the given name as 'Elvin', both uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 250,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 168,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rafael Gonzales",
+   "grantor": "Gonzales, Pascual R.",
+   "kind": "W.D.",
+   "inst_date": "3 25 52",
+   "file_date": "3 26 52",
+   "file_time": "",
+   "book": "65",
+   "page": "455",
+   "remarks": "W/80 ft of Lot 9, B-78, Stanton"
+  },
+  {
+   "grantee": "Fermin Gonzales",
+   "grantor": "Gonzales, Pascual R.",
+   "kind": "W.D.",
+   "inst_date": "3 25 52",
+   "file_date": "4 16 52",
+   "file_time": "",
+   "book": "66",
+   "page": "77",
+   "remarks": "W/80 ft of Lots 10 & 11, B-78, Lot 263, B-97 Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gobble, et al, Ora Bell Lindley",
+   "kind": "Affidavit",
+   "inst_date": "- - -",
+   "file_date": "1 6 54",
+   "file_time": "",
+   "book": "70",
+   "page": "215",
+   "remarks": ""
+  },
+  {
+   "grantee": "D L Rasberry",
+   "grantor": "Gobble, et al, Ora Bell Lindley",
+   "kind": "W.D.",
+   "inst_date": "- - -",
+   "file_date": "1 6 54",
+   "file_time": "",
+   "book": "70",
+   "page": "218",
+   "remarks": "Lots 1, 2, 3, B-16, Ackerly"
+  },
+  {
+   "grantee": "James Smith, et al",
+   "grantor": "Gobble, et al, Ray",
+   "kind": "Judgment",
+   "inst_date": "1 6 54",
+   "file_date": "1 6 54",
+   "file_time": "",
+   "book": "70",
+   "page": "221",
+   "remarks": "Lots 2, 3, B-16, Ackerly; vs."
+  },
+  {
+   "grantee": "Candelaria Equiniones",
+   "grantor": "Gonzales, Fermin",
+   "kind": "W.D.",
+   "inst_date": "11 21 56",
+   "file_date": "11 22 56",
+   "file_time": "",
+   "book": "74",
+   "page": "5??",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Herbert A. Bailey, Sr.",
+   "grantor": "Goker, et al, Alix B.",
+   "kind": "Deed",
+   "inst_date": "9 1 56",
+   "file_date": "11 14 57",
+   "file_time": "",
+   "book": "76",
+   "page": "205",
+   "remarks": "Lots 8 & 9, League 259, Borden Co. School Land; 354.24 acres"
+  },
+  {
+   "grantee": "Jose Padilla",
+   "grantor": "Gonzales, Fermin",
+   "kind": "W.D.",
+   "inst_date": "7 3 54",
+   "file_date": "5 12 58",
+   "file_time": "",
+   "book": "77",
+   "page": "170",
+   "remarks": "W 80 ft. Lot 10, B-78, Stanton"
+  },
+  {
+   "grantee": "Michael E. Hurtz",
+   "grantor": "Goldston, Estate of H. L., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "2 10 59",
+   "file_date": "3 7 59",
+   "file_time": "",
+   "book": "30",
+   "page": "285",
+   "remarks": "NE1/4 Sec. 20, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "J. A. McCrary, et al",
+   "grantor": "Goldston, Estate of H. L., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "1 20 60",
+   "file_date": "2 8 60",
+   "file_time": "",
+   "book": "31",
+   "page": "387",
+   "remarks": "S1/2 Sec. 21, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Jones & Lyons",
+   "grantor": "Goldberg, et al, Ruth Stein",
+   "kind": "O&G L",
+   "inst_date": "7 21 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "108",
+   "remarks": "NE/4 Sec. 7, B-35, T-2N; 160 acres"
+  }
+ ],
+ "notes": "Page 41, Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1308,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

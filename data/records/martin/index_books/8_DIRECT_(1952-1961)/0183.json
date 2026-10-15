@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 183,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Gordon Street, Inc.",
+   "grantee": "Martin, Williams + Judson",
+   "kind": "Part. Assign. O,G+M L.",
+   "inst_date": "11 28 60",
+   "file_date": "12 3 60",
+   "file_time": "",
+   "book": "33",
+   "page": "122",
+   "remarks": "W/2 sec 32, Blk 35, T-1S; 320 acres"
+  },
+  {
+   "grantor": "Gordon Street, Inc.",
+   "grantee": "Texas Nat'l Petroleum Co, et al",
+   "kind": "Assign.",
+   "inst_date": "1 20 61",
+   "file_date": "1 27 61",
+   "file_time": "",
+   "book": "83",
+   "page": "504",
+   "remarks": ""
+  },
+  {
+   "grantor": "Guitar Trust Estate, Trustee",
+   "grantee": "Virginia Guitar Witherspoon, et al",
+   "kind": "Deed",
+   "inst_date": "4 7 61",
+   "file_date": "4 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "454",
+   "remarks": "part of sec 75, Blk B"
+  },
+  {
+   "grantor": "Tarkay Investment Company, et al",
+   "grantee": "Wayne Chandler, Jr.",
+   "kind": "N.D.",
+   "inst_date": "3 23 61",
+   "file_date": "4 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "469",
+   "remarks": "Bauer + Cockrell Survey"
+  },
+  {
+   "grantor": "Great Western Drilling Co, et al",
+   "grantee": "Chas. D. Green, Jr.",
+   "kind": "Rel + G.L.",
+   "inst_date": "4 13 61",
+   "file_date": "5 24 61",
+   "file_time": "",
+   "book": "33",
+   "page": "570",
+   "remarks": "NE/4 sec 40, Blk 37, T-1N; 168 acres"
+  },
+  {
+   "grantor": "Great Western Drilling Co, et al",
+   "grantee": "Chas. D. Green, Jr.",
+   "kind": "Rel + G.L.",
+   "inst_date": "4 13 61",
+   "file_date": "5 24 61",
+   "file_time": "",
+   "book": "33",
+   "page": "572",
+   "remarks": "NW/4 sec 40, Blk 37, T-1N; 161 acres"
+  },
+  {
+   "grantor": "Great Western Drilling Co, et al",
+   "grantee": "Chas. D. Green, Jr.",
+   "kind": "Rel + G.L.",
+   "inst_date": "4 13 61",
+   "file_date": "5 24 61",
+   "file_time": "",
+   "book": "33",
+   "page": "574",
+   "remarks": "SE/4 sec 40, Blk 37, T-1N; 168 acres"
+  },
+  {
+   "grantor": "Great Western Drilling Co, et al",
+   "grantee": "Louise Lake",
+   "kind": "Rel + G.L.",
+   "inst_date": "4 13 61",
+   "file_date": "5 24 61",
+   "file_time": "",
+   "book": "33",
+   "page": "576",
+   "remarks": "NW/4 sec 40, Blk 37, T-1N; 168 acres"
+  },
+  {
+   "grantor": "Great Western Drilling Co, et al",
+   "grantee": "Louise Lake",
+   "kind": "Rel + G.L.",
+   "inst_date": "4 13 61",
+   "file_date": "5 24 61",
+   "file_time": "",
+   "book": "33",
+   "page": "578",
+   "remarks": "NE/4 sec 40, Blk 37, T-1N; 168 acres"
+  },
+  {
+   "grantor": "Great Western Drilling Co, et al",
+   "grantee": "Louise Lake",
+   "kind": "Rel + G.L.",
+   "inst_date": "4 13 61",
+   "file_date": "5 24 61",
+   "file_time": "",
+   "book": "33",
+   "page": "580",
+   "remarks": "SE/4 sec 40, Blk 37, T-1N; 168 acres"
+  },
+  {
+   "grantor": "Gordon Street, Inc.",
+   "grantee": "Gordon P. Street",
+   "kind": "Assign. Royalty",
+   "inst_date": "9 14 59",
+   "file_date": "6 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "179",
+   "remarks": "SW/4 sec 21, B-35, T-1S"
+  },
+  {
+   "grantor": "Great Western Drilling Co, etc",
+   "grantee": "United States Smelting Refining + Mining Co.",
+   "kind": "Rel. + G.L.",
+   "inst_date": "6 26 61",
+   "file_date": "7 12 61",
+   "file_time": "",
+   "book": "34",
+   "page": "165",
+   "remarks": "SE/4 sec 40, B-37, T-1N; 168 acres"
+  },
+  {
+   "grantor": "Great Western Drilling Co, etc",
+   "grantee": "United States Smelting Refining + Mining Co.",
+   "kind": "Rel. + G.L.",
+   "inst_date": "6 26 61",
+   "file_date": "7 12 61",
+   "file_time": "",
+   "book": "34",
+   "page": "167",
+   "remarks": "NW/4 sec 40, B-37, T-1N; 168 acres"
+  },
+  {
+   "grantor": "Great Western Drilling Co, etc",
+   "grantee": "United States Smelting Refining + Mining Co.",
+   "kind": "Rel + G.L.",
+   "inst_date": "8 8 61",
+   "file_date": "8 26 61",
+   "file_time": "",
+   "book": "34",
+   "page": "504",
+   "remarks": "NW/4 sec 39, B-37, T-1N; 160 acres"
+  }
+ ],
+ "notes": "Page number 103 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. The top line (Tarkay Investment Company to Wayne Chandler Jr., Assign., 10 19 59, filed 9 2 60, book 40 page 309) is struck through, with a note above reading 'error on Deed of Trust Record'; omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1796,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

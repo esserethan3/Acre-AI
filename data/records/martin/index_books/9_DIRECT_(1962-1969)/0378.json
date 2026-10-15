@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 378,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in deed index. It is a blank printed Cott Universal Index sheet, No. 1-4, titled 'Frequently Occurring Corporations, Firms, Etc.' None of the ruled lines carries an entry, so there are no rows to transcribe. The column headings are 'Column 2', 'PAGE', 'Enter Names First in Column 1', and 'PAGE'. The right-hand margin lists the letter groups S (Page 79), T (Page 81), U and V (Page 83), W (Page 85) and X, Y, Z (Page 87). Two handwritten notes in the margin read 'For University Land check \"General Land Office\" index also'; the second copy ends with a struck-out word. The bottom of the page has printed instructions for the Cott Universal index. The edge tab reads 'S to Z Corporations, Firms'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 299,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01G9s619zXNV9Qn7DG7xkvEN"
+ },
+ "read": "2026-10-15 06:02"
+}

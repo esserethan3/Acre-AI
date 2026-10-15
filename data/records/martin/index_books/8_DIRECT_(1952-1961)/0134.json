@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 134,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Standard Oil & Gas Co",
+   "grantor": "Faskin, et ux, David",
+   "kind": "Assg of Oxp",
+   "inst_date": "4 28 52",
+   "file_date": "5 31 52",
+   "file_time": "",
+   "book": "23",
+   "page": "620",
+   "remarks": "Numerous tracts See Record"
+  },
+  {
+   "grantee": "First Federal Savings & Loan Assn",
+   "grantor": "Faulkner, B.J.",
+   "kind": "Trans. Lien",
+   "inst_date": "3 2 54",
+   "file_date": "3 4 54",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "444",
+   "remarks": "Lot 3, B-1, Park Place addn"
+  },
+  {
+   "grantee": "G. A. Eiland",
+   "grantor": "Farrington, et ux, D. E.",
+   "kind": "OG & MZ",
+   "inst_date": "3 15 54",
+   "file_date": "4 2 54",
+   "file_time": "",
+   "book": "25",
+   "page": "119",
+   "remarks": "SE\u00bc Sec. 3, B-36, T-1S"
+  },
+  {
+   "grantee": "First Federal Savings & Loan Assn of Big Spring",
+   "grantor": "Faulkner, B.J.",
+   "kind": "Assgn of Lien",
+   "inst_date": "4 10 54",
+   "file_date": "4 16 54",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "453",
+   "remarks": "Lots 7, 8 & 9, B-15, orig. town, Stanton"
+  },
+  {
+   "grantee": "G. A. Eiland",
+   "grantor": "Farrington, et ux, D. E.",
+   "kind": "OG & ML",
+   "inst_date": "3 15 54",
+   "file_date": "6 4 54",
+   "file_time": "",
+   "book": "25",
+   "page": "199",
+   "remarks": "\u00bd of SE\u00bc Sec. 3, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Falis, J. C.",
+   "kind": "Affidavit",
+   "inst_date": "9 21 54",
+   "file_date": "9 23 54",
+   "file_time": "",
+   "book": "71",
+   "page": "349",
+   "remarks": "N\u00bd Sec. 11, Bk 35, T-2-N, T&P"
+  },
+  {
+   "grantee": "A. L. Houston, et ux",
+   "grantor": "Faulkner, B.J. d/b/a Pioneer Builders",
+   "kind": "Rel. M & M L",
+   "inst_date": "4 14 55",
+   "file_date": "4 14 55",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "633",
+   "remarks": "N\u00bd Lot 14, B-27, orig. town"
+  },
+  {
+   "grantee": "A. L. Houston, et ux",
+   "grantor": "Faulkner, B.J. d/b/a Pioneer Builders",
+   "kind": "Correct Affidavit",
+   "inst_date": "4 14 55",
+   "file_date": "4 14 55",
+   "file_time": "",
+   "book": "72",
+   "page": "409",
+   "remarks": ""
+  },
+  {
+   "grantee": "John Penkaton",
+   "grantor": "Farrington, D. E.",
+   "kind": "W.D.",
+   "inst_date": "10 16 56",
+   "file_date": "10 18 56",
+   "file_time": "",
+   "book": "74",
+   "page": "426",
+   "remarks": "SE\u00bc Sec. 3, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "George W. Glass",
+   "grantor": "Fambro, et al, Betty Cecile & Billy Jean",
+   "kind": "Power of Atty",
+   "inst_date": "9 15 58",
+   "file_date": "9 19 58",
+   "file_time": "",
+   "book": "77",
+   "page": "617",
+   "remarks": "N\u00bd Sec. 39, B-38, T-1N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Fambro, et al, Betty Cecile & Billy Jean",
+   "kind": "OG & ML",
+   "inst_date": "9 24 58",
+   "file_date": "11 5 58",
+   "file_time": "",
+   "book": "30",
+   "page": "55",
+   "remarks": "N\u00bd"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Fambro, et al, Betty Cecile",
+   "kind": "Rental Div Order",
+   "inst_date": "12 26 58",
+   "file_date": "3 18 59",
+   "file_time": "",
+   "book": "30",
+   "page": "299",
+   "remarks": "N\u00bd Sec. 39, B-38, T-1N; 321.6 acres"
+  },
+  {
+   "grantee": "Texaco Inc",
+   "grantor": "Fasken, et al, David & Inez G.",
+   "kind": "Agreement",
+   "inst_date": "8 25 59",
+   "file_date": "10 21 59",
+   "file_time": "",
+   "book": "80",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "I. G. Peters, et ux",
+   "grantor": "Farrington, et ux, D. E.",
+   "kind": "Q-C D",
+   "inst_date": "11 19 59",
+   "file_date": "12 16 59",
+   "file_time": "",
+   "book": "81",
+   "page": "169",
+   "remarks": "Sec. 3, B-36, T-1S"
+  },
+  {
+   "grantee": "Brutus B. Hanks, et ux",
+   "grantor": "Faulkner, B.J.",
+   "kind": "W.D.",
+   "inst_date": "1 13 60",
+   "file_date": "1 18 60",
+   "file_time": "",
+   "book": "81",
+   "page": "273",
+   "remarks": "Lot 3, B-2, Ridglea addn"
+  },
+  {
+   "grantee": "Donald W. Karns, et ux",
+   "grantor": "Faulkner, B.J.",
+   "kind": "W.D.",
+   "inst_date": "1 6 60",
+   "file_date": "1 19 60",
+   "file_time": "",
+   "book": "81",
+   "page": "284",
+   "remarks": "Lot 7, B-2, Ridglea addn"
+  },
+  {
+   "grantee": "Delton M. Costlow, et ux",
+   "grantor": "Faulkner, B.J.",
+   "kind": "W.D.",
+   "inst_date": "3 21 60",
+   "file_date": "4 8 60",
+   "file_time": "",
+   "book": "81",
+   "page": "605",
+   "remarks": "Lots 13 & 14, B-3, Ridglea addn"
+  },
+  {
+   "grantee": "David Fasken, et al",
+   "grantor": "Fasken, et al, David",
+   "kind": "Designation of Pooled Unit",
+   "inst_date": "6 14 61",
+   "file_date": "9 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David Fasken",
+   "grantor": "Fasken, Inez G.",
+   "kind": "Power of Attorney Assign",
+   "inst_date": "8 21 61",
+   "file_date": "11 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "479",
+   "remarks": "SE\u00bc Sec. 27, B-36, T-1S"
+  },
+  {
+   "grantee": "Richard S. Brooks",
+   "grantor": "Fasken, David",
+   "kind": "D&DT",
+   "inst_date": "11 9 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "35",
+   "page": "575",
+   "remarks": "SE\u00bc Sec. 27, B-36, T-1S"
+  }
+ ],
+ "notes": "Page number 15, Cottco Universal Index; Martin County, Texas. Handwritten entries. Several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2278,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CHNQR4kC3hMTbj5FkkoSip"
+ },
+ "read": "2026-10-15 06:02"
+}

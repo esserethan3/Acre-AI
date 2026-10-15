@@ -105,8 +105,10 @@ first page in the same volume; the log carries no page count.
   perfect either, so part of each gap is the reference's. Sonnet 5.5 through the Message Batches API
   (half price) reads the rest: `lgs_htr.py --batch` submits a book in batches of 64 pages, logged in
   `data/records/martin/index_book_batches.json` (in the repository, so any session can collect them),
-  and `lgs_htr.py --collect` writes the finished pages. Books 14 (pages 141 on), 13, 12 (fetched again:
-  435 pages), 11, 10, 9, 8, 7, 6, 4&5, 2&3 and 1 are submitted, about 4,965 pages, near 2 cents a page.
+  and `lgs_htr.py --collect` writes the finished pages. Done 2026-10-15: books 14 (pages 141 on), 13,
+  12 (fetched again: 435 pages), 11, 10, 9, 8, 7, 6, 4&5, 2&3 and 1, 4,967 pages in 85 batches, 151,912
+  rows, no page failed; 26.6 million input and 16.6 million output tokens, $109.52 at the batch price.
+  Every DIRECT book is now read: 5,828 pages, 175,542 rows, 1883 to 1992.
   A spot check (book 14 page 144) has every book, page and date right; the errors left are mostly a
   cursive capital read as its neighbour ("Dill" for "Gill" on the G tab). The key sheets and tab
   dividers come back as pages with no rows, as in the hand-read books.
@@ -136,16 +138,17 @@ first page in the same volume; the log carries no page count.
   instruments file rebuilds from the drive in minutes; rendered pages and transcriptions need a
   home of their own (a bucket, or the machine the portal runs on).
 
-## Counts (build of 2026-10-15)
+## Counts (build of 2026-10-15, after the index-book run)
 
 | | |
 |---|---|
-| Instruments in `Martin.instruments.json` | 154,035: 134,676 with file numbers 1993 through August 2026, plus 19,359 index-book rows 1985–1992 (the (1A) and 15 DIRECT books, the first page of book 14, and the gold page) |
+| Instruments in `Martin.instruments.json` | 310,218: 134,676 with file numbers 1993 through August 2026, plus 175,542 index-book rows 1883–1992 (every page of the thirteen DIRECT books, 5,828 pages) |
 | From the numeric return logs (Word, 1993 to 2019) | 1993 to 1995 and 1996 to 2019, one document a year to 2011 and one a month after |
 | From the numeric index PDFs (the vendor's web print, 2020 to 2026) | 2020 to August 2026, one a month |
 | Added from the yearly grantor index PDFs | 1,158, almost all in 2017, where the monthly logs miss two months |
-| Legal description parsed to a survey unit | 90,924 (59%; the index books carry no legal description, every row of theirs is "See Record") |
-| "SEE RECORD" or another entry that names no land | 33,451 "SEE RECORD" (22%; 14,135 in the vendor's index, 19,316 in the index books), plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references |
+| Legal description parsed to a survey unit | 90,924 (68% of the 1993-on rows; the index books carry no legal description, every row of theirs is "See Record") |
+| "SEE RECORD" or another entry that names no land | 14,135 "SEE RECORD" in the vendor's index, plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references; every index-book row names no land |
+| Property files (`cad_local/property_files/Martin`) | 459 tracts, 292 MB: 471,096 instrument links (48,903 EXACT, 12,617 ABSTRACT, 409,576 NAME ONLY, 281,733 of them index-book rows on 315 tracts), 260 probate causes on 135 tracts, 1,920 land suits on 305 tracts; 14 tracts with no instrument |
 | Duplicate file numbers across overlapping monthly prints | 9,495, the later print kept |
 | Without a party | 18 |
 

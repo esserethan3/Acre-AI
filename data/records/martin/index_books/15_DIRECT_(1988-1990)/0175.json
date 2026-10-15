@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Innerarity, L. Edward, Jr.",
@@ -411,9 +411,9 @@
    "page": "102"
   },
   {
-   "grantor": "Ingram, Marya? M., Sec'y of TMC? Petro. Corp.",
+   "grantor": "Ingram, Marya M., Sec'y of UMC Petroleum Corp.",
    "surname": "Ingram",
-   "given": "Marya? M., Sec'y of TMC? Petro. Corp.",
+   "given": "Marya M., Sec'y of UMC Petroleum Corp.",
    "grantee": "The Public",
    "legal": "See Record",
    "acres": "",

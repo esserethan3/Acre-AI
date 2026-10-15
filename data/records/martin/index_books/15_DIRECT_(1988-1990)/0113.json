@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Franklin, W. E., A-I-F, et al",
@@ -102,7 +102,7 @@
    "grantor": "Franklin, W. E., A-I-F, et al",
    "surname": "Franklin, et al",
    "given": "W. E., A-I-F",
-   "grantee": "Wilson? Energy, Inc., et al",
+   "grantee": "Wilson Energy, Inc., et al",
    "legal": "See Record",
    "acres": "",
    "kind": "Assign. + Bill of Sale",

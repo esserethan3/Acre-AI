@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 105,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Duff, I. J.",
+   "grantor": "L. A. Duff",
+   "kind": "W D",
+   "inst_date": "Dec 28 33",
+   "file_date": "June 25 34",
+   "file_time": "10 - am",
+   "book": "37",
+   "page": "547-8",
+   "remarks": "SE1/4 Sec 39-36-6 N"
+  },
+  {
+   "grantee": "Dechir, John D.",
+   "grantor": "H. B. Clements",
+   "kind": "W D",
+   "inst_date": "Apr 23 34",
+   "file_date": "July 18 34",
+   "file_time": "5 01 PM",
+   "book": "37",
+   "page": "598",
+   "remarks": "W1/2 Sec 6-35-1 N"
+  },
+  {
+   "grantee": "Donham, C. H.",
+   "grantor": "C. L. Gaultney",
+   "kind": "W D",
+   "inst_date": "Feb 1 34",
+   "file_date": "July 31 34",
+   "file_time": "6 21 PM",
+   "book": "37",
+   "page": "612-613",
+   "remarks": "N1/2 Sec 33-35-3 N"
+  },
+  {
+   "grantee": "Davenport, A. F.",
+   "grantor": "Paul Ackerly",
+   "kind": "W D",
+   "inst_date": "Feb 24 31",
+   "file_date": "Aug 1 34",
+   "file_time": "5 PM",
+   "book": "37",
+   "page": "618-20",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Darsey, E. M.",
+   "grantor": "Milt Yater, Sheriff",
+   "kind": "Sh. Deed",
+   "inst_date": "Oct 2 34",
+   "file_date": "Oct 10 34",
+   "file_time": "11 01 AM",
+   "book": "38",
+   "page": "116-17",
+   "remarks": "S W1/2 Sec 9-35-2 N"
+  },
+  {
+   "grantee": "Dodd, A. H.",
+   "grantor": "Borden County",
+   "kind": "W D",
+   "inst_date": "June 13 33",
+   "file_date": "Dec 10 34",
+   "file_time": "2 PM",
+   "book": "38",
+   "page": "200-5",
+   "remarks": "Lohorb League 260"
+  },
+  {
+   "grantee": "Davis, J. T.",
+   "grantor": "Ruth Ward Adams",
+   "kind": "W D",
+   "inst_date": "Dec 31 34",
+   "file_date": "Dec 31 34",
+   "file_time": "3 30 PM",
+   "book": "38",
+   "page": "240-41",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Diebold, Frank Jr.",
+   "grantor": "Frank L. Diebold",
+   "kind": "Appt Tr",
+   "inst_date": "July 23 30",
+   "file_date": "Feb 21 35",
+   "file_time": "10 20 AM",
+   "book": "38",
+   "page": "402-4",
+   "remarks": ""
+  },
+  {
+   "grantee": "Dehnam, S. A.",
+   "grantor": "M. J. Humphreys, Ux",
+   "kind": "W D",
+   "inst_date": "Jan 26 35",
+   "file_date": "Mar 6 35",
+   "file_time": "11 AM",
+   "book": "38",
+   "page": "423-4",
+   "remarks": "Lots 4+5 Blk A-N Addn"
+  },
+  {
+   "grantee": "Dunham, Grover C., Virgil A. Noble",
+   "grantor": "S. E. Wright & Ralph Scott",
+   "kind": "Assn Oil Lse",
+   "inst_date": "Jan 24 35",
+   "file_date": "Mar 20 35",
+   "file_time": "9 30 AM",
+   "book": "38",
+   "page": "444",
+   "remarks": "W1/2 Sec 14-37-1 B"
+  },
+  {
+   "grantee": "Darsey, E. M.",
+   "grantor": "Ben O'Daniel by Sh",
+   "kind": "Sh Deed",
+   "inst_date": "May 7 35",
+   "file_date": "May 14 35",
+   "file_time": "9 AM",
+   "book": "38",
+   "page": "484-6",
+   "remarks": "S1/2 Sec 9-35-3 N"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "Bob Slaughter",
+   "kind": "Deed",
+   "inst_date": "June 20 35",
+   "file_date": "July 11 35",
+   "file_time": "9 AM",
+   "book": "38",
+   "page": "548-9",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "R. C. McCarter",
+   "kind": "W D",
+   "inst_date": "July 2 35",
+   "file_date": "July 22 35",
+   "file_time": "10 AM",
+   "book": "38",
+   "page": "559",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "Mrs. Dela Slaughter Wright",
+   "kind": "W D",
+   "inst_date": "July 15 35",
+   "file_date": "July 22 35",
+   "file_time": "10 01 AM",
+   "book": "38",
+   "page": "560",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "Geo. D. Elliott",
+   "kind": "J.C.D",
+   "inst_date": "July 22 35",
+   "file_date": "July 24 35",
+   "file_time": "10 AM",
+   "book": "38",
+   "page": "562-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dowdy, Eunice K.",
+   "grantor": "J. A. Dowdy",
+   "kind": "W D",
+   "inst_date": "Sept 7 35",
+   "file_date": "Sept 9 35",
+   "file_time": "8 AM",
+   "book": "39",
+   "page": "46",
+   "remarks": "Lots 6-7 Blk J March"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "J. B. Mahue & W. M. Pyle",
+   "kind": "W D",
+   "inst_date": "Aug 8 35",
+   "file_date": "Aug 23 35",
+   "file_time": "11 AM",
+   "book": "39",
+   "page": "81-2",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "J. B. Mahue & W. M. Pyle",
+   "kind": "W D",
+   "inst_date": "Aug 8 35",
+   "file_date": "Aug 23 35",
+   "file_time": "11 01 AM",
+   "book": "39",
+   "page": "82-4",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dickenson, E. B.",
+   "grantor": "Nelle Slaughter DeLoache",
+   "kind": "W D",
+   "inst_date": "Sept 5 35",
+   "file_date": "Sept 23 35",
+   "file_time": "5 PM",
+   "book": "39",
+   "page": "85",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Donaldson, C. L.",
+   "grantor": "L. N. Johnson",
+   "kind": "Mar. D",
+   "inst_date": "Dec 3 30",
+   "file_date": "Oct 4 35",
+   "file_time": "9 AM",
+   "book": "39",
+   "page": "113",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Davenport, H. W.",
+   "grantor": "A. W. Keisling, et al",
+   "kind": "W D",
+   "inst_date": "Feb 9 35",
+   "file_date": "Oct 4 35",
+   "file_time": "11 AM",
+   "book": "39",
+   "page": "117-18",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Davidson, Mike",
+   "grantor": "R. O. Mentoe, et al",
+   "kind": "W D",
+   "inst_date": "Oct 4 35",
+   "file_date": "Oct 15 35",
+   "file_time": "5 PM",
+   "book": "39",
+   "page": "134-5",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014REVERSE'; columns printed are Grantee then Grantor (reverse index). No lines struck through, though 'Mc Carter' name is partly overwritten/scribbled and 'Geo D Elliott' underlined/scribbled; kept as entries. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2484,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01E1GRGdw13TAU2WK1DcDiDX"
+ },
+ "read": "2026-10-15 07:13"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 104,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Public",
+   "grantor": "Davenport, A. F. ux",
+   "kind": "Homestead Designation",
+   "inst_date": "Nov. 17 34",
+   "file_date": "Nov. 24 34",
+   "file_time": "11 30 am",
+   "book": "38",
+   "page": "178",
+   "remarks": "N 200 ac of W\u00bd 14-34-4N"
+  },
+  {
+   "grantee": "H. B. Clements",
+   "grantor": "DeArmond, J. M. Tr.",
+   "kind": "W.D.",
+   "inst_date": "Nov. 26 34",
+   "file_date": "Dec 6 34",
+   "file_time": "5 PM",
+   "book": "38",
+   "page": "191-2",
+   "remarks": "SE\u00bc Sec 18-35-2N"
+  },
+  {
+   "grantee": "Joe & W. S. McNew",
+   "grantor": "Dodd, A. H.",
+   "kind": "W.D.",
+   "inst_date": "Dec 11 34",
+   "file_date": "Dec 14 34",
+   "file_time": "10 01 am",
+   "book": "38",
+   "page": "215",
+   "remarks": "Labor 6 League 260"
+  },
+  {
+   "grantee": "L. I. Stewart",
+   "grantor": "Davenport, A. F. et ux",
+   "kind": "W.D.",
+   "inst_date": "Oct 8 34",
+   "file_date": "Jan 2 35",
+   "file_time": "4 PM",
+   "book": "38",
+   "page": "272-3",
+   "remarks": "Pt Blk 24 Ackerly"
+  },
+  {
+   "grantee": "Guy A. Eiland",
+   "grantor": "Donelbow, B. A. et ux",
+   "kind": "W.D.",
+   "inst_date": "Jan 21 35",
+   "file_date": "Jan 22 35",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "297-8",
+   "remarks": "W\u00bd Blk E N. Stanton"
+  },
+  {
+   "grantee": "Fidelity & Columbia Tr Co",
+   "grantor": "Darden, R. D. et ux",
+   "kind": "W.D.",
+   "inst_date": "Feb 2 35",
+   "file_date": "Feb 16 35",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "401-2",
+   "remarks": "SE\u00bc 11-36-1N"
+  },
+  {
+   "grantee": "Frank Deckers Jr",
+   "grantor": "Diebold, Frank L.",
+   "kind": "Appt Tr",
+   "inst_date": "July 23 30",
+   "file_date": "Feb 21 35",
+   "file_time": "10 20 am",
+   "book": "38",
+   "page": "402-4",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "H. B. Clements",
+   "grantor": "DeArmond, J. M.",
+   "kind": "W.D.",
+   "inst_date": "Jan 25 35",
+   "file_date": "Jan 22 35",
+   "file_time": "3 PM",
+   "book": "38",
+   "page": "406-7",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Land Bank Comr.",
+   "grantor": "Daniel, A. A.",
+   "kind": "Tr. Assn",
+   "inst_date": "Oct 25 35",
+   "file_date": "June 10 35",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "516-17",
+   "remarks": "Mtge"
+  },
+  {
+   "grantee": "Eunice K. Dowdy",
+   "grantor": "Dowdy, J. A.",
+   "kind": "W.D.",
+   "inst_date": "Sept 7 35",
+   "file_date": "Sept 9 35",
+   "file_time": "8 am",
+   "book": "39",
+   "page": "46",
+   "remarks": "Lots 6-7 Blk J"
+  },
+  {
+   "grantee": "Mrs. Georgia A. McMurray J C D",
+   "grantor": "Dowdy, Eunice K. et al",
+   "kind": "W.D.",
+   "inst_date": "Sept 7 35",
+   "file_date": "Sept 20 35",
+   "file_time": "11 02 am",
+   "book": "39",
+   "page": "75-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "E. S. Dickerson",
+   "grantor": "DeLeache, Nelle Slaughter",
+   "kind": "W.D.",
+   "inst_date": "Sept 5 35",
+   "file_date": "Sept 23 35",
+   "file_time": "5 PM",
+   "book": "39",
+   "page": "85",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "C. M. Watson",
+   "grantor": "Dashier, J. S. et ux",
+   "kind": "W.D.",
+   "inst_date": "Sept 7 35",
+   "file_date": "Oct 1 35",
+   "file_time": "4 30 PM",
+   "book": "39",
+   "page": "89-90",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. W. Watson",
+   "grantor": "Dashier, John S.",
+   "kind": "Frs. V. L.",
+   "inst_date": "Sept 6 35",
+   "file_date": "Oct 1 35",
+   "file_time": "4 31 PM",
+   "book": "39",
+   "page": "90-1",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Douglas, Mrs. W. A.",
+   "kind": "Cont.",
+   "inst_date": "Sept 27 35",
+   "file_date": "Nov 3 35",
+   "file_time": "11 15 am",
+   "book": "39",
+   "page": "110-11",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Lawrence McNely",
+   "grantor": "Donaldson, C. L.",
+   "kind": "Min D",
+   "inst_date": "Aug 29 35",
+   "file_date": "Nov 4 35",
+   "file_time": "9 01 am",
+   "book": "39",
+   "page": "114",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Davidson, Alex et al",
+   "kind": "Cont.",
+   "inst_date": "Sept 26 35",
+   "file_date": "Nov 18 35",
+   "file_time": "4 30 PM",
+   "book": "39",
+   "page": "141",
+   "remarks": "See Rec; Cont. appears struck through"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Douglas, Mrs. W. A. et al",
+   "kind": "Oil Lse",
+   "inst_date": "Sept 27 35",
+   "file_date": "Nov 20 35",
+   "file_time": "5 02 PM",
+   "book": "39",
+   "page": "201-5",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Grantee names for some rows appear struck through (Stewart, Deckers, Clements, Boone) but lines are kept as entries. Remaining ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2033,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01E1GRGdw13TAU2WK1DcDiDX"
+ },
+ "read": "2026-10-15 07:13"
+}

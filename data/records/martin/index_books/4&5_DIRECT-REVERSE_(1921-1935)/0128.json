@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 128,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Edwards, Cloud",
+   "grantor": "Mrs Mabye Hamilton",
+   "kind": "W D",
+   "inst_date": "Nov 8 34",
+   "file_date": "Nov 17 34",
+   "file_time": "8 am",
+   "book": "38",
+   "page": "161-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ethersol, Chas",
+   "grantor": "W F Rogers et al",
+   "kind": "Tr of L",
+   "inst_date": "May 5 30",
+   "file_date": "May 20 34",
+   "file_time": "8 02 am",
+   "book": "38",
+   "page": "167-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Eiland Motor Co",
+   "grantor": "J. Fred Cooke",
+   "kind": "W D.",
+   "inst_date": "Oct 20 34",
+   "file_date": "Dec 14 34",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "214",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Eiland, Guy A.",
+   "grantor": "H. H. Eiland",
+   "kind": "W D",
+   "inst_date": "Jan 16 35",
+   "file_date": "Jan 18 35",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "294-5",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Eiland, Guy A",
+   "grantor": "B A Donelson",
+   "kind": "W D",
+   "inst_date": "Jan 21 35",
+   "file_date": "Jan 22 35",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "297-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ex Parte",
+   "grantor": "C. D. Williams",
+   "kind": "Cert Copy",
+   "inst_date": "Feb 8 35",
+   "file_date": "Feb 9 35",
+   "file_time": "8 am",
+   "book": "38",
+   "page": "388",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ethersol, Chas.",
+   "grantor": "J. E. Moffett",
+   "kind": "Ext Lien",
+   "inst_date": "Apr. 9 35",
+   "file_date": "Apr 10 35",
+   "file_time": "5 pm",
+   "book": "38",
+   "page": "457-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Equinones, Joe",
+   "grantor": "G. B. Pallock",
+   "kind": "W D",
+   "inst_date": "Feb 12 30",
+   "file_date": "Feb 16 35",
+   "file_time": "8 45 am",
+   "book": "38",
+   "page": "462-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Equinones, Joe",
+   "grantor": "H. Hamilton",
+   "kind": "W D",
+   "inst_date": "Aug 12 31",
+   "file_date": "Aug 16 35",
+   "file_time": "9 am",
+   "book": "38",
+   "page": "463-4",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Eakin, W. D.",
+   "grantor": "B. F. Eakin",
+   "kind": "W D",
+   "inst_date": "June 25 35",
+   "file_date": "June 28 35",
+   "file_time": "5 pm",
+   "book": "38",
+   "page": "529-30",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Empire Southern Gas Co",
+   "grantor": "B F Robbins",
+   "kind": "Agreement",
+   "inst_date": "July 10 35",
+   "file_date": "Sept 6 35",
+   "file_time": "9 am",
+   "book": "39",
+   "page": "44-5",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Empire Southern Gas Co",
+   "grantor": "J. E Brigham",
+   "kind": "Agreement",
+   "inst_date": "July 10 35",
+   "file_date": "Sept 6 35",
+   "file_time": "9 01 am",
+   "book": "39",
+   "page": "45-6",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014REVERSE. The Description of Property column reads 'See Rec' on the first line, with ditto marks after that. In line 1 the grantor name is partly struck through. The rest of the page is blank. Some readings are uncertain, e.g. the grantor 'Brigham' and the book 38 page on the Ethersol line, which is overwritten.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1320,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01E1GRGdw13TAU2WK1DcDiDX"
+ },
+ "read": "2026-10-15 07:13"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 199,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Joyner, miss Ida et al",
+   "grantor": "J. C. Martin",
+   "kind": "V. D",
+   "inst_date": "Feb 11 1920",
+   "file_date": "Mar 5 1920",
+   "file_time": "12 05 Pm",
+   "book": "18",
+   "page": "495-497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joiner, J. R. Sr",
+   "grantor": "F. F. Gary & M. F. Burns",
+   "kind": "Rel V. L.",
+   "inst_date": "April 3 1920",
+   "file_date": "Apr 6 1920",
+   "file_time": "1 Pm",
+   "book": "18",
+   "page": "541-542",
+   "remarks": "Lots 1-2 Blk a Stanton"
+  },
+  {
+   "grantee": "Johnson, W. M",
+   "grantor": "P. G. Stokes",
+   "kind": "Cancellation of Lease",
+   "inst_date": "May 10 1920",
+   "file_date": "June 2 1920",
+   "file_time": "1 Pm",
+   "book": "18",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnson, R. L.",
+   "grantor": "J. L. Hart",
+   "kind": "Rel V L",
+   "inst_date": "Jan 9 1921",
+   "file_date": "Jan 22 1921",
+   "file_time": "11 05 AM",
+   "book": "19",
+   "page": "132-3",
+   "remarks": "Sec 14 Blk 35 Tp 3 N"
+  },
+  {
+   "grantee": "Jones, C. G.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Nov 12 1921",
+   "file_date": "Nov 19 1921",
+   "file_time": "1 12 Pm",
+   "book": "1",
+   "page": "13",
+   "remarks": "See assign Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS---REVERSE. Columns are Grantee then Grantor on this page. Rest of page is blank. Some readings uncertain (e.g. the book/page of the last entry and the first grantee name).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 653,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 220,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Public",
+   "grantor": "Kaderli, N. & A. Straub",
+   "kind": "Agreement",
+   "inst_date": "May 16 1921",
+   "file_date": "May 16 1921",
+   "file_time": "11 30 AM",
+   "book": "19",
+   "page": "215-16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Hyers",
+   "grantor": "Kaderli, W. A.",
+   "kind": "W.D.",
+   "inst_date": "Dec 15 1920",
+   "file_date": "July 1 1921",
+   "file_time": "4 PM",
+   "book": "15",
+   "page": "608",
+   "remarks": "Pt Blk no 3 in 3rd addition Stanton"
+  },
+  {
+   "grantee": "J. H. T. Johnson",
+   "grantor": "Kong, Adam",
+   "kind": "Rel. V.L.",
+   "inst_date": "July 15 1921",
+   "file_date": "July 18 1921",
+   "file_time": "11 AM",
+   "book": "19",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. A. Douglass",
+   "grantor": "Kidwell, Mrs. J. R. et vir",
+   "kind": "Extension",
+   "inst_date": "June 1 1921",
+   "file_date": "June 16 1921",
+   "file_time": "11 AM",
+   "book": "19",
+   "page": "337-8",
+   "remarks": "N.E.1/4 of S.W.1/4 Sec 26 Blk 36 Twp 1 S."
+  },
+  {
+   "grantee": "J. H. T. Johnson",
+   "grantor": "Kong, Adam",
+   "kind": "Rel. V.L.N.",
+   "inst_date": "Aug 5 1921",
+   "file_date": "Aug 6 1921",
+   "file_time": "3 PM",
+   "book": "19",
+   "page": "347-8",
+   "remarks": "Pt Sec no 24 Blk 36 Twp 1 S."
+  },
+  {
+   "grantee": "Mrs. Mollie Robertson",
+   "grantor": "Kloh, Alphonse et al",
+   "kind": "Rel. V.L.",
+   "inst_date": "Apr 14 1915",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 06",
+   "book": "19",
+   "page": "357-8",
+   "remarks": "Sur. no. 35 Blk no. 36 Twp 1 N"
+  },
+  {
+   "grantee": "Mrs. Mollie Robertson",
+   "grantor": "Kloh, Alphonse et al",
+   "kind": "Rel. V.L.N.",
+   "inst_date": "Apr 10 1916",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 07",
+   "book": "19",
+   "page": "358-9",
+   "remarks": "Sur. no. 33 Blk 36 Twp 1 N"
+  },
+  {
+   "grantee": "Mrs. Mollie Robertson",
+   "grantor": "Kloh, Alphonse et al",
+   "kind": "Rel. V.L.N.",
+   "inst_date": "Apr 10 1916",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 08",
+   "book": "19",
+   "page": "359-60",
+   "remarks": "N1/2 Sur no 31 Blk 36 Twp 1 N"
+  },
+  {
+   "grantee": "Mrs. Mollie Robertson",
+   "grantor": "Kloh, Alphonse et al",
+   "kind": "Rel. V.L.N.",
+   "inst_date": "Apr 20 1917",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 09",
+   "book": "19",
+   "page": "360-61",
+   "remarks": "Sur. no. 39 Blk 36 Twp 1 N"
+  },
+  {
+   "grantee": "J. H. Dewdye et ux",
+   "grantor": "Kong, Mrs. Florence",
+   "kind": "Extension",
+   "inst_date": "Sept 9 1921",
+   "file_date": "Sept 30 1921",
+   "file_time": "6",
+   "book": "19",
+   "page": "388",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. H. Toombs",
+   "grantor": "Kong, Mrs. Florence",
+   "kind": "Rel. V.L.",
+   "inst_date": "Oct 28 1921",
+   "file_date": "Nov 7 1921",
+   "file_time": "1",
+   "book": "19",
+   "page": "513",
+   "remarks": "S1/2 Sec 12 Blk 36 T-1S"
+  },
+  {
+   "grantee": "T. R. Abbott",
+   "grantor": "Kaderli, W. A.",
+   "kind": "Deed",
+   "inst_date": "Feb 2 1921",
+   "file_date": "Oct 21 1924",
+   "file_time": "1 30",
+   "book": "15",
+   "page": "613",
+   "remarks": "See Sud Record"
+  },
+  {
+   "grantee": "A. J. Graham",
+   "grantor": "Kong, Mrs. Florence et vir",
+   "kind": "Rel. V.L.",
+   "inst_date": "Oct 12 1921",
+   "file_date": "Oct 17 1921",
+   "file_time": "10 AM",
+   "book": "19",
+   "page": "415-16",
+   "remarks": "N.E.1/4 of Sec no 19 Blk 36 Twp 1 S."
+  },
+  {
+   "grantee": "C. M. Houston",
+   "grantor": "Kiser, J. R. & wife",
+   "kind": "W.D.",
+   "inst_date": "Dec 8 1926",
+   "file_date": "Jan 10 1927",
+   "file_time": "11 00 AM",
+   "book": "27",
+   "page": "46",
+   "remarks": "Sec 26, Blk 35 T&P Ry Co. sur 640"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Rest of page blank. Page numbers like 46 partly cut off at right edge; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1765,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

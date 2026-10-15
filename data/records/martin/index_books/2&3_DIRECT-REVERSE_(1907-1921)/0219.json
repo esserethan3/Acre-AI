@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 219,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. M. Price",
+   "grantor": "Klepper, J. F. et ux",
+   "kind": "W. D.",
+   "inst_date": "Aug 11 1920",
+   "file_date": "Sept 24 1920",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "25-26",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "W. O. Kent",
+   "grantor": "Kaderli, N. F. Tolleson W. B.",
+   "kind": "R. V. L.",
+   "inst_date": "Sept 20 1920",
+   "file_date": "Sept 25 1920",
+   "file_time": "9 AM",
+   "book": "19",
+   "page": "27-28",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "A. Straub",
+   "grantor": "Kaderli, W. A.",
+   "kind": "W. D.",
+   "inst_date": "Oct 8 1920",
+   "file_date": "Oct 9 1920",
+   "file_time": "8 AM",
+   "book": "15",
+   "page": "585",
+   "remarks": "Lots 1-2-3-4-5-6 in Blk A or C Addition"
+  },
+  {
+   "grantee": "H. Forbes Morgan",
+   "grantor": "Kloh, Alphonse et al",
+   "kind": "W. D.",
+   "inst_date": "July 10 1920",
+   "file_date": "Nov 6 1920",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "54-55",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "H. Forbes Morgan",
+   "grantor": "Kloh, Alphonse et al",
+   "kind": "W. D.",
+   "inst_date": "July 10 1920",
+   "file_date": "Nov 6 1920",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "53-54",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "J. H. Trail",
+   "grantor": "Kloh, Alphonse et al",
+   "kind": "W. D.",
+   "inst_date": "Aug 30 1920",
+   "file_date": "Nov 2 1920",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "51-52",
+   "remarks": "Sur no 1 - Blk 39 Top-1 S"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Kaderli, W. A.",
+   "kind": "affid",
+   "inst_date": "Oct 12 1920",
+   "file_date": "Nov 29 1920",
+   "file_time": "9 AM",
+   "book": "19",
+   "page": "62-63",
+   "remarks": "Lots 9+10 Blk 85, E 1/4 of Sec no-23"
+  },
+  {
+   "grantee": "C. L. Louder",
+   "grantor": "King, F. A.",
+   "kind": "W. D.",
+   "inst_date": "Jan 3 1921",
+   "file_date": "Jan 4 1921",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "114",
+   "remarks": "Blk-36 Top-1 S"
+  },
+  {
+   "grantee": "Hamilton & Wickelf",
+   "grantor": "Kory, Mrs. Florence",
+   "kind": "Rel V. L.",
+   "inst_date": "Jan 5 1921",
+   "file_date": "Jan 5 1921",
+   "file_time": "4 PM",
+   "book": "19",
+   "page": "126",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Herman P. Faris",
+   "grantor": "Kenner, William Buckner",
+   "kind": "Homestead Designation",
+   "inst_date": "Jan 29 1921",
+   "file_date": "Feb 4 1921",
+   "file_time": "3:48 PM",
+   "book": "19",
+   "page": "139",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds---Direct. Handwritten, some entries uncertain; surnames Klepper/Kloh/Kory/Kenner are best readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1164,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

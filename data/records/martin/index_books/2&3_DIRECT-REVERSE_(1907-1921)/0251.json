@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 251,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McCall J S.",
+   "grantor": "T. O. Stoneroad Trustee",
+   "kind": "Trustee Deed",
+   "inst_date": "Apr 7 1919",
+   "file_date": "Apr 3 1919",
+   "file_time": "2 P M",
+   "book": "18",
+   "page": "193-194",
+   "remarks": "S\u00bd & N E\u00bc Sec 44 Blk 36, Twp 1 N T&P Ry"
+  },
+  {
+   "grantee": "McGowen B. F. et ux",
+   "grantor": "A. L. Huston Trustee",
+   "kind": "Release",
+   "inst_date": "April 11 1919",
+   "file_date": "April 16 1919",
+   "file_time": "9 a m",
+   "book": "18",
+   "page": "232",
+   "remarks": "See Deed Book"
+  },
+  {
+   "grantee": "McKinney J. C.",
+   "grantor": "H. C. Odle",
+   "kind": "W. D.",
+   "inst_date": "Jan 1 1919",
+   "file_date": "May 9 1919",
+   "file_time": "1 P M",
+   "book": "18",
+   "page": "250-251",
+   "remarks": "S.E.\u00bc Sur no 22, Block No 35 Twp 2 N"
+  },
+  {
+   "grantee": "McClane William C. et ux",
+   "grantor": "Herman P. Ferris",
+   "kind": "Satisfaction Lien",
+   "inst_date": "Oct 15 1919",
+   "file_date": "Oct 25 1919",
+   "file_time": "11 a m",
+   "book": "18",
+   "page": "351",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "McCraney Bros",
+   "grantor": "Mrs A. E. McCraney",
+   "kind": "Deed",
+   "inst_date": "Aug 16 1919",
+   "file_date": "Nov 17 1919",
+   "file_time": "8 a m",
+   "book": "18",
+   "page": "363",
+   "remarks": "Lots 4 & 5, Blk 2 N Stanton"
+  },
+  {
+   "grantee": "McCord, J. E.",
+   "grantor": "Mrs W. E. Willingham",
+   "kind": "Notes",
+   "inst_date": "Nov 24 1919",
+   "file_date": "Dec 18 1919",
+   "file_time": "9 a m",
+   "book": "18",
+   "page": "372",
+   "remarks": "Lots 4,5,6,7,8 & 9 Block no 15"
+  },
+  {
+   "grantee": "McWhorter S. D.",
+   "grantor": "J. W. Richards",
+   "kind": "W. D.",
+   "inst_date": "Nov 1 1917",
+   "file_date": "Jan 2 1920",
+   "file_time": "3 P M",
+   "book": "15",
+   "page": "524",
+   "remarks": "N.E.\u00bc Sec 31, Blk 35, Twp 1 N"
+  },
+  {
+   "grantee": "McCall J. S.",
+   "grantor": "N. H. Brennand et ux",
+   "kind": "R.L.D.",
+   "inst_date": "Dec 29 1919",
+   "file_date": "Jan 13 1920",
+   "file_time": "2 P M",
+   "book": "18",
+   "page": "403",
+   "remarks": "W\u00bd of N 2/4 Sec 2044, Blk 36 Twp"
+  },
+  {
+   "grantee": "McClane William C.",
+   "grantor": "Herman P. Faris",
+   "kind": "Satisfaction of Lien",
+   "inst_date": "Feb 7 1920",
+   "file_date": "Feb 12 1920",
+   "file_time": "1 P M",
+   "book": "18",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McClane W. C.",
+   "grantor": "J. E. McCord et ux",
+   "kind": "W. D.",
+   "inst_date": "Nov 5 1919",
+   "file_date": "Mar 2 1920",
+   "file_time": "10 a m",
+   "book": "18",
+   "page": "487-488",
+   "remarks": "Lots nos. 4,5,6,7,8 & 9 Block no 15, Stanton"
+  },
+  {
+   "grantee": "McConnell",
+   "grantor": "J. B. Snell",
+   "kind": "assign oil & gas lease",
+   "inst_date": "Dec 8 1919",
+   "file_date": "April 8 1920",
+   "file_time": "1 05 P M",
+   "book": "18",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McElhannon W. W.",
+   "grantor": "D. M. Witt",
+   "kind": "assign Oil & Gas lease",
+   "inst_date": "April 17 1920",
+   "file_date": "April 26 1920",
+   "file_time": "1 P M",
+   "book": "18",
+   "page": "554-555",
+   "remarks": "E\u00bc of the S\u00bd of Sec 2, Blk 35 Twp-1-N"
+  },
+  {
+   "grantee": "McWhorter S. D.",
+   "grantor": "N. G. Allen et ux",
+   "kind": "W. D.",
+   "inst_date": "April 1 1920",
+   "file_date": "April 29 1920",
+   "file_time": "8 a m",
+   "book": "18",
+   "page": "582",
+   "remarks": "E\u00bd of Sec No 32, Blk 35 Twp-1-N"
+  },
+  {
+   "grantee": "McClane W. C.",
+   "grantor": "J. E. McCord",
+   "kind": "R. V. L.",
+   "inst_date": "Nov - 1920",
+   "file_date": "Nov 11 1920",
+   "file_time": "2 P M",
+   "book": "19",
+   "page": "55-56",
+   "remarks": "Lots 4,5,6,7,8,9 Blk 15 Stanton"
+  },
+  {
+   "grantee": "McCarty A. J.",
+   "grantor": "Cox Realization Co",
+   "kind": "assign",
+   "inst_date": "July 1 1920",
+   "file_date": "Dec 13 1920",
+   "file_time": "8 a m",
+   "book": "19",
+   "page": "94-95",
+   "remarks": "Lots 679-680 League 245 Dickens Co"
+  },
+  {
+   "grantee": "McCullough J. I.",
+   "grantor": "J. L. McCullough et ux",
+   "kind": "W. D.",
+   "inst_date": "Dec 27 1920",
+   "file_date": "Dec 31 1920",
+   "file_time": "1 P M",
+   "book": "15",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McReynolds J. B.",
+   "grantor": "G. W. Arledge et ux",
+   "kind": "W. D.",
+   "inst_date": "Dec 20 1920",
+   "file_date": "Dec 20 1920",
+   "file_time": "4 P M",
+   "book": "15",
+   "page": "593",
+   "remarks": "Sec 4, Blk 37, Twp 1 South"
+  },
+  {
+   "grantee": "McIver W. B.",
+   "grantor": "Jno McCullough et ux",
+   "kind": "W. D.",
+   "inst_date": "Oct 22 1920",
+   "file_date": "Oct 31 1920",
+   "file_time": "11 a m",
+   "book": "19",
+   "page": "111-112",
+   "remarks": "S\u00bd of N W\u00bc Sec No 31, Blk 35 Twp-1-N"
+  },
+  {
+   "grantee": "McCord J. E.",
+   "grantor": "John Glynn",
+   "kind": "Rel V.L.",
+   "inst_date": "Jan 10 1921",
+   "file_date": "Jan 12 1921",
+   "file_time": "8 05 a m",
+   "book": "19",
+   "page": "128-129",
+   "remarks": "N\u00bd Sec 9, Blk 36 Twp 1 North"
+  },
+  {
+   "grantee": "McLaughlin Mon",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1 23 P M",
+   "book": "1",
+   "page": "24",
+   "remarks": "See assign Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS--REVERSE (grantee listed first, columns Grantee then Grantor). Entries are all McC- names. Remaining lines blank. Handwriting is hard to read, some values uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2451,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

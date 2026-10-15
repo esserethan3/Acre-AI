@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 256,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "T. B. Eaton",
+   "grantor": "McIver, W. B. et ux",
+   "kind": "W. D.",
+   "inst_date": "Nov 2 1921",
+   "file_date": "Nov 3 1921",
+   "file_time": "11 Am",
+   "book": "19",
+   "page": "397",
+   "remarks": "S1/2 of N.W. 1/4 of Sec no 31 Blk 35 Twp 1 N"
+  },
+  {
+   "grantee": "T. B. Eaton",
+   "grantor": "McCullough, Jno.",
+   "kind": "Tr. D. L.",
+   "inst_date": "Mar 26 1921",
+   "file_date": "Nov 3 1921",
+   "file_time": "11 05 Am",
+   "book": "19",
+   "page": "398",
+   "remarks": "\" \" \" \""
+  },
+  {
+   "grantee": "F. A. King",
+   "grantor": "McCord, J. E.",
+   "kind": "W. D.",
+   "inst_date": "Nov 19 1921",
+   "file_date": "Nov 19 1921",
+   "file_time": "4 30 P.m",
+   "book": "15",
+   "page": "619",
+   "remarks": "Lot no 3 Blk no ? in the town of Sundon"
+  },
+  {
+   "grantee": "Paul K. Jones",
+   "grantor": "McClane, W. C. et ux",
+   "kind": "W. D.",
+   "inst_date": "Nov 21 1921",
+   "file_date": "Dec 2 1921",
+   "file_time": "11 30 a.m",
+   "book": "15",
+   "page": "628",
+   "remarks": "E1/2 of the S.W. 1/4 Sec no 40 Blk 36 Twp 2 N"
+  },
+  {
+   "grantee": "Paul K. Jones",
+   "grantor": "McClane, W. C. et ux",
+   "kind": "W. D.",
+   "inst_date": "Oct 25 1921",
+   "file_date": "Dec 2 1921",
+   "file_time": "11 40 a.m",
+   "book": "15",
+   "page": "629",
+   "remarks": "W1/2 of S.W. 1/4 Sec no 40 Blk 36 Twp 2 N"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Printer's imprint: Dallas, Tex. Remaining lines blank. In row 3 the remarks contain a crossed-out/overwritten word in the block number. Rows 4 and 5 year ditto marks are assumed as 1921.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 743,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017uqnFk16bmaKMYJDUqrhjT"
+ },
+ "read": "2026-10-15 10:44"
+}

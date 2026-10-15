@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 265,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Walter C. Hubbard",
+   "grantor": "Leach, et al, William O.",
+   "kind": "O&G M&L",
+   "inst_date": "5 10 61",
+   "file_date": "6 21 61",
+   "file_time": "",
+   "book": "34",
+   "page": "84",
+   "remarks": "sec 15, BLK 35, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Walter C. Hubbard",
+   "grantor": "Leach, et al, William O.",
+   "kind": "O&G M&L",
+   "inst_date": "5 10 61",
+   "file_date": "6 21 61",
+   "file_time": "",
+   "book": "34",
+   "page": "86",
+   "remarks": "sec 15, BLK 35, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Leibrock, et al, Robert M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 28 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Leibrock, et al, Otto",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 28 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Leibrock, et al, Manilla",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 28 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Robinson Bros. Oil Producers",
+   "grantor": "Lea, Ralph",
+   "kind": "Assign O&G L",
+   "inst_date": "7 14 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "34",
+   "page": "229",
+   "remarks": "sec 42, B-35, T-1N; 645.6 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co., Inc.",
+   "grantor": "Likins, et al, Ruth Norwood",
+   "kind": "O&G M&L",
+   "inst_date": "6 1 61",
+   "file_date": "8 1 61",
+   "file_time": "",
+   "book": "34",
+   "page": "284",
+   "remarks": "sec 26, B-35, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Vernon K. Pettis",
+   "grantor": "Lea, Ralph",
+   "kind": "Assign Overriding Royalty",
+   "inst_date": "7 14 61",
+   "file_date": "8 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "71",
+   "remarks": "NE/4 sec 42, B-35, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Leibrock, et al, Robert M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "10 30 61",
+   "file_date": "11 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "559",
+   "remarks": "NW/4 sec 17, B-36, T-1S"
+  }
+ ],
+ "notes": "Page number 5. Heading: Direct General Index to Deeds, Martin County, Texas. Printed form has no hour/min columns. Handwritten entries, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1067,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

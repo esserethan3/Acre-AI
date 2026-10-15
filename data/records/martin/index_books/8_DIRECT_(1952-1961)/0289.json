@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 289,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Elmo D. Pinkerton, etux",
+   "grantor": "McCombs, etux, Tom",
+   "kind": "W.D.",
+   "inst_date": "6 3 61",
+   "file_date": "6 6 61",
+   "file_time": "",
+   "book": "85",
+   "page": "182",
+   "remarks": "Lot 11, Blk 1, Burleson Addit"
+  },
+  {
+   "grantee": "",
+   "grantor": "McCreless, Estate of J. D. Deceased",
+   "kind": "Affidavit Mortgage 2nd Apprais.",
+   "inst_date": "5 15 61",
+   "file_date": "6 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "191",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jones & Lyons",
+   "grantor": "McCreless, Beatrice",
+   "kind": "OG&M L",
+   "inst_date": "4 12 61",
+   "file_date": "6 16 61",
+   "file_time": "",
+   "book": "34",
+   "page": "46",
+   "remarks": "C 1/2 Sec. 24, B-36, T-2N; 322.9 acres"
+  },
+  {
+   "grantee": "In Re: Estate of J.D. Deceased",
+   "grantor": "McCreless, Beatrice",
+   "kind": "Order Inheritance Tax",
+   "inst_date": "6 8 61",
+   "file_date": "6 19 61",
+   "file_time": "",
+   "book": "85",
+   "page": "270",
+   "remarks": ""
+  },
+  {
+   "grantee": "Estate of:",
+   "grantor": "McCreless, J.D., Dec'd",
+   "kind": "Ap Receipt",
+   "inst_date": "6 23 61",
+   "file_date": "6 26 61",
+   "file_time": "",
+   "book": "85",
+   "page": "373",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "McCullough, etal, G. H.",
+   "kind": "Unitized Gas Contract",
+   "inst_date": "6 13 61",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "72",
+   "remarks": "see Record"
+  },
+  {
+   "grantee": "Estate of:",
+   "grantor": "McConnell, M. V., Dec'd",
+   "kind": "c/c Probate",
+   "inst_date": "9 22 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "242",
+   "remarks": "see Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 27 at top right. Handwritten entries; the rest of the page is blank. Some kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 802,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

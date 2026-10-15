@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 316,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "O. C. Hazlewood, et ux",
+   "grantor": "Magnolia Petroleum Co.",
+   "kind": "Cd. Del.",
+   "inst_date": "7 3 51",
+   "file_date": "7 25 51",
+   "file_time": "",
+   "book": "29",
+   "page": "438",
+   "remarks": "S1/2 Sec. 33, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Bruce Frazier, et al",
+   "grantor": "Magnolia Petroleum Co.",
+   "kind": "Cd. Del.",
+   "inst_date": "9 11 58",
+   "file_date": "10 17 58",
+   "file_time": "",
+   "book": "30",
+   "page": "22",
+   "remarks": "W1/2 Sec. 41, B-37, T-1S; 336.4 acres"
+  }
+ ],
+ "notes": "Page numbered 103, headed 'Direct General Index to Deeds \u2013 Martin County, Texas' (Cottco Universal Index No. 1-4). The grantor column is a single column and not split into surname and given name. The 'kind' entries are abbreviated and hard to read (probably 'Cd. Del.' or similar). The second row's grantor is a ditto mark. The rest of the page is blank. A faint, illegible smudge appears below row 2 and is not counted as an entry. The year of the first instrument date is read as 51.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 436,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

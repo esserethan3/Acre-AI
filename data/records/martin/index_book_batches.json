@@ -1627,7 +1627,12 @@
    64
   ],
   "submitted": "2026-10-15 05:06",
-  "collected": null
+  "collected": "2026-10-15 06:52",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 2008,
+  "input_tokens": 342770,
+  "output_tokens": 206890
  },
  {
   "id": "msgbatch_0161rCa3XVvArv1PDUYGLpk5",
@@ -3700,7 +3705,12 @@
    320
   ],
   "submitted": "2026-10-15 06:00",
-  "collected": null
+  "collected": "2026-10-15 06:52",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 1813,
+  "input_tokens": 342501,
+  "output_tokens": 210372
  },
  {
   "id": "msgbatch_014PT1j3iZt8FUFNRzte2DSM",

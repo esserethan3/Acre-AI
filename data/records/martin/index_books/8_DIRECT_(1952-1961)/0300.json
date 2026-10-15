@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 300,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mike Equinoves",
+   "grantor": "Minguez, Juy Clements",
+   "kind": "W.D.",
+   "inst_date": "10 6 52",
+   "file_date": "11 5 52",
+   "file_time": "",
+   "book": "67",
+   "page": "453",
+   "remarks": "Lot 1, B-97, Stanton"
+  },
+  {
+   "grantee": "Monis Delgadillo",
+   "grantor": "Mendoza, et ux Santos",
+   "kind": "W.D.",
+   "inst_date": "7 7 54",
+   "file_date": "8 13 55",
+   "file_time": "",
+   "book": "73",
+   "page": "57",
+   "remarks": "Lot 3, B-H, Moore addn.-Howard Co."
+  },
+  {
+   "grantee": "Herbert A. Bailey, Sr.",
+   "grantor": "Minchez, et al W. F.",
+   "kind": "Deed",
+   "inst_date": "9 1 56",
+   "file_date": "11 14 57",
+   "file_time": "",
+   "book": "76",
+   "page": "220",
+   "remarks": "Labor 8+9, League 259, Borden Co. Sch. land, NE 74; 354.24 acres"
+  },
+  {
+   "grantee": "Phillips Pet Co.",
+   "grantor": "Mims, et ux Ernest",
+   "kind": "O&G L",
+   "inst_date": "1 8 58",
+   "file_date": "4 25 58",
+   "file_time": "",
+   "book": "29",
+   "page": "217",
+   "remarks": "Sec. 44, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Webb Walker, Jr.",
+   "grantor": "Mims, Maurine, Ind. + Exec.",
+   "kind": "O&G L",
+   "inst_date": "5 22 59",
+   "file_date": "6 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "589",
+   "remarks": "Labor 2, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Webb Walker, Jr.",
+   "grantor": "Mims, et al P. J. Dec'd",
+   "kind": "O&G L",
+   "inst_date": "5 22 59",
+   "file_date": "6 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "589",
+   "remarks": "Labor 2, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Webb Walker, Jr.",
+   "grantor": "Mims, et al James N.",
+   "kind": "Ratification of Lease",
+   "inst_date": "6 15 59",
+   "file_date": "9 4 59",
+   "file_time": "",
+   "book": "31",
+   "page": "118",
+   "remarks": "Labor 2, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "William H. Mehtin, etal",
+   "grantor": "Mims, et ux Ernest",
+   "kind": "O&G+M L",
+   "inst_date": "10 3 60",
+   "file_date": "11 30 60",
+   "file_time": "",
+   "book": "33",
+   "page": "97",
+   "remarks": "SW/4 sec 44, Blk 36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "William H. Mehtin, etal",
+   "grantor": "Mims, et ux Ernest",
+   "kind": "O&G+M L",
+   "inst_date": "10 3 60",
+   "file_date": "11 30 60",
+   "file_time": "",
+   "book": "33",
+   "page": "98",
+   "remarks": "SW/4 sec 44, Blk 36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Webb Walker, Jr.",
+   "grantor": "Mims, Maurine Ind + Indep. Exec. of Estate of P. J. Mims, Dec.",
+   "kind": "O+G L",
+   "inst_date": "3 13 61",
+   "file_date": "4 26 61",
+   "file_time": "",
+   "book": "33",
+   "page": "470",
+   "remarks": "Labor 6, League 261, Borden Co. School land; 190.42 acres"
+  },
+  {
+   "grantee": "Webb Walker, Jr.",
+   "grantor": "Mims, Maurine, Ind + Indep. Exec. of Estate of P. J. Mims, Dec.",
+   "kind": "O+G L",
+   "inst_date": "3 13 61",
+   "file_date": "4 26 61",
+   "file_time": "",
+   "book": "33",
+   "page": "470",
+   "remarks": "190.42 acres"
+  },
+  {
+   "grantee": "Webb Walker, Jr.",
+   "grantor": "Mims, et al, James W.",
+   "kind": "Ratification of Lease",
+   "inst_date": "4 18 61",
+   "file_date": "5 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "522",
+   "remarks": "Labor 6, League 261, Borden Co. School Land"
+  },
+  {
+   "grantee": "Martin, Williams + Judson",
+   "grantor": "Mintz, George",
+   "kind": "O&G+M L",
+   "inst_date": "5 17 61",
+   "file_date": "7 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "190",
+   "remarks": "SW/4 Sec. 44, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Mims, et ux, B. G.",
+   "kind": "O&G+M L",
+   "inst_date": "7 7 61",
+   "file_date": "9 13 61",
+   "file_time": "",
+   "book": "35",
+   "page": "80",
+   "remarks": "S/2 Sec 47, B-36, T-2N; 200 acres"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Mims, et al Charlie Frances Matthews",
+   "kind": "Amend. of O&G L",
+   "inst_date": "8 25 61",
+   "file_date": "11 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "459",
+   "remarks": "N/2 of NE/16, Sec. 34, B-36, T-1S"
+  },
+  {
+   "grantee": "Frankfort oil Co.",
+   "grantor": "Mints, et al Mrs. Lovie",
+   "kind": "O&G+M L",
+   "inst_date": "10 14 61",
+   "file_date": "11 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "474",
+   "remarks": "SW/4 Sec. 12, B-36, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Cities Service Pet Co.",
+   "grantor": "Mims, et ux, Loyd",
+   "kind": "O+G+M L",
+   "inst_date": "10 6 61",
+   "file_date": "11 20 61",
+   "file_time": "",
+   "book": "35",
+   "page": "595",
+   "remarks": "N/2 of N/2, Sec 21, B-35, T-2N; 160 acres"
+  }
+ ],
+ "notes": "Page 41 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 2-4). Grantor surnames are MIM-type entries. Handwritten; the remainder of the page is blank. File time column is not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2146,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

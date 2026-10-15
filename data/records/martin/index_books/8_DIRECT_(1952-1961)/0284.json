@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 284,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. W. White",
+   "grantor": "Mayfield, A. L.",
+   "kind": "W.D.",
+   "inst_date": "4 14 51",
+   "file_date": "1 3 53",
+   "file_time": "",
+   "book": "68",
+   "page": "51",
+   "remarks": "Lots 7,8,9,10,11,12, East Addition Stanton B-A-25"
+  },
+  {
+   "grantee": "C. B. Taylor",
+   "grantor": "Mayfield, et ux, R. P.",
+   "kind": "W.D.",
+   "inst_date": "10 31 52",
+   "file_date": "2 25 53",
+   "file_time": "",
+   "book": "68",
+   "page": "165",
+   "remarks": "NE1/4 Sec 19, B-34, T-3N"
+  },
+  {
+   "grantee": "Equitable Life Assur. Soc.",
+   "grantor": "Mayfield, R. P.",
+   "kind": "Lien",
+   "inst_date": "3 5 53",
+   "file_date": "3 10 53",
+   "file_time": "",
+   "book": "68",
+   "page": "189",
+   "remarks": "NE1/4 Sec 19, B-34"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Mayfield, et al, Mrs. Ray",
+   "kind": "Cht Dg.",
+   "inst_date": "7 10 53",
+   "file_date": "7 23 53",
+   "file_time": "",
+   "book": "24",
+   "page": "283",
+   "remarks": "NE1/4 Sec 10, B-35, T-2N"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Mayfield, et ux, H. C.",
+   "kind": "Homest. Affid.",
+   "inst_date": "9 27 54",
+   "file_date": "10 1 54",
+   "file_time": "",
+   "book": "71",
+   "page": "387",
+   "remarks": "Lot 11, B-5, main Addn, Lamesa"
+  },
+  {
+   "grantee": "Pan American Prod. Co. et al",
+   "grantor": "Maxey, et al, Carl L.",
+   "kind": "Unitization Agreement",
+   "inst_date": "6 8 56",
+   "file_date": "8 29 56",
+   "file_time": "",
+   "book": "74",
+   "page": "352",
+   "remarks": "In Record"
+  },
+  {
+   "grantee": "",
+   "grantor": "Mayfield, Estate of Mrs. Ray, deceased",
+   "kind": "Letters Testm.",
+   "inst_date": "? 13 56",
+   "file_date": "11 21 56",
+   "file_time": "",
+   "book": "74",
+   "page": "515",
+   "remarks": ""
+  },
+  {
+   "grantee": "Anne Beal Arnett, et al",
+   "grantor": "Maxey, et al, Robert E.",
+   "kind": "Release O&G L",
+   "inst_date": "6 4 57",
+   "file_date": "7 13 57",
+   "file_time": "",
+   "book": "28",
+   "page": "365-368",
+   "remarks": ""
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Mayfield, et ux, H. C.",
+   "kind": "R.W.E.",
+   "inst_date": "8 23 57",
+   "file_date": "10 29 57",
+   "file_time": "",
+   "book": "76",
+   "page": "159",
+   "remarks": "Pt. SE1/4 Sec 7, B-30, T-3N; 3.403 acres"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Mayfield, et ux, R. P.",
+   "kind": "R.W.E.",
+   "inst_date": "8 23 57",
+   "file_date": "10 29 57",
+   "file_time": "",
+   "book": "76",
+   "page": "161",
+   "remarks": "Pt. SE1/4 Sec 7, B-34, T-3N; 3.193 acres"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Mayfield, et ux, H. C.",
+   "kind": "Affid. Desig. Homest.",
+   "inst_date": "9 15 57",
+   "file_date": "3 7 58",
+   "file_time": "",
+   "book": "76",
+   "page": "566",
+   "remarks": "Lot 11, B-5, main Addn, Lamesa"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Mayfield, et al, Henry",
+   "kind": "Affid. of Heirship",
+   "inst_date": "- - -",
+   "file_date": "5 7 58",
+   "file_time": "",
+   "book": "77",
+   "page": "149",
+   "remarks": ""
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Mayfield, et ux, R. P.",
+   "kind": "O&G+ML",
+   "inst_date": "1 15 60",
+   "file_date": "5 27 60",
+   "file_time": "",
+   "book": "32",
+   "page": "168",
+   "remarks": "N1/2 of SE1/4 Sec 18, B-34, T-3N; 80 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Mayfield, et ux, H. C.",
+   "kind": "O&G+ML",
+   "inst_date": "1 15 60",
+   "file_date": "6 11 60",
+   "file_time": "",
+   "book": "32",
+   "page": "188",
+   "remarks": "SE1/4 Sec 7, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "",
+   "grantor": "Mayfield, et al, H. C., dec.",
+   "kind": "Subord",
+   "inst_date": "4 28 60",
+   "file_date": "6 11 60",
+   "file_time": "",
+   "book": "32",
+   "page": "191",
+   "remarks": "SE1/4 Sec 7, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Mayfield, et al, H. W. Ed",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "1 17 61",
+   "file_date": "4 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "431",
+   "remarks": "NE1/4 Sec 32, SE1/4 Sec 29, SW1/4 Sec 29, SE1/4 Sec 32, Ter 36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Mayfield, et al, Harve H. Ed",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "3 17 61",
+   "file_date": "6 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "205",
+   "remarks": "NW1/4 Sec 29, Ter 36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Mayfield, et al, Harve H. Ed",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 28 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. Paul Recker",
+   "grantor": "Mayfield, et ux, R. P.",
+   "kind": "O&G+ML",
+   "inst_date": "7 20 61",
+   "file_date": "8 18 61",
+   "file_time": "",
+   "book": "34",
+   "page": "452",
+   "remarks": "NE1/4 Sec 19, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Mayfield, et ux, R. P.",
+   "kind": "O&G+ML",
+   "inst_date": "4 4 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "34",
+   "page": "474",
+   "remarks": "SW1/4 Sec 7, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "John M. Clark, et al",
+   "grantor": "Mayfield, Harve H.",
+   "kind": "Partial Assign O&G ML",
+   "inst_date": "10 24 61",
+   "file_date": "10 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "413",
+   "remarks": "NW1/4 Sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Mayfield, et al, Harve H.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "10 30 61",
+   "file_date": "11 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "559",
+   "remarks": "NW1/4 Sec 18, B-36, T-1S"
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds, Martin County, Texas, page 25. Grantor surname/given columns are mostly combined; all entries are Mayfield (a couple Maxey). Handwriting partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2661,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

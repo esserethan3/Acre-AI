@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 304,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Forest Oil Corp, et al",
+   "grantor": "Montgomery, et al, Jeff",
+   "kind": "Assgn. O&GL",
+   "inst_date": "2 4 57",
+   "file_date": "11 18 57",
+   "file_time": "",
+   "book": "28",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Moncrief, W.A., Jr. (Aff?)",
+   "kind": "Affid.",
+   "inst_date": "6 29 60",
+   "file_date": "7 8 60",
+   "file_time": "",
+   "book": "82",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Moncrief, W.A., Jr. (Aff?)",
+   "kind": "Affid.",
+   "inst_date": "6 29 60",
+   "file_date": "7 8 60",
+   "file_time": "",
+   "book": "82",
+   "page": "466",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "",
+   "grantor": "Moffett, Gertrude W. Inre of",
+   "kind": "Cert of Probate Proceedings",
+   "inst_date": "8 26 60",
+   "file_date": "9 7 60",
+   "file_time": "",
+   "book": "83",
+   "page": "17",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "",
+   "grantor": "Moffett, Gertrude W.",
+   "kind": "Cert of Last Will and Testament",
+   "inst_date": "7 7 60",
+   "file_date": "9 7 60",
+   "file_time": "",
+   "book": "83",
+   "page": "25",
+   "remarks": ""
+  },
+  {
+   "grantee": "Montex Drilling Co, et al",
+   "grantor": "Moncrief, Jr., W.A.",
+   "kind": "Part. Assign. O&GL",
+   "inst_date": "8 29 60",
+   "file_date": "9 21 60",
+   "file_time": "",
+   "book": "83",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jim Walter Corp",
+   "grantor": "Montez, et ux, Jesus, Jr.",
+   "kind": "M&ML",
+   "inst_date": "9 2 60",
+   "file_date": "9 24 60",
+   "file_time": "",
+   "book": "4",
+   "page": "232",
+   "remarks": "Lt 8, Blk 80, town of Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Moore, James W., Jr.",
+   "kind": "Affid.",
+   "inst_date": "6 28 61",
+   "file_date": "6 29 61",
+   "file_time": "",
+   "book": "85",
+   "page": "380",
+   "remarks": "Est. J.E. Kelly, Decd.; See Record"
+  },
+  {
+   "grantee": "Lela Clasby, et al",
+   "grantor": "Moore, et al, Joyce",
+   "kind": "Pooling Agreement",
+   "inst_date": "2 27 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "480",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Alma Thornton",
+   "grantor": "Moffett, Mary Sue",
+   "kind": "W.D.",
+   "inst_date": "9 5 61",
+   "file_date": "9 22 61",
+   "file_time": "",
+   "book": "86",
+   "page": "195",
+   "remarks": "Lot 3, B-10, Town of Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Monk, Aloeta Puckett",
+   "kind": "Affid.",
+   "inst_date": "11 3 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "86",
+   "page": "447",
+   "remarks": ""
+  },
+  {
+   "grantee": "George H. Echols",
+   "grantor": "Moore, et al, Joyce Kathryn, et vir",
+   "kind": "Assmnt O&GL",
+   "inst_date": "10 5 61",
+   "file_date": "11 13 61",
+   "file_time": "",
+   "book": "35",
+   "page": "547",
+   "remarks": "N 3/4 of NE1/4 Sec 27, B-36, T-1S; 120 acres"
+  },
+  {
+   "grantee": "L. F. Graves",
+   "grantor": "Moore, et al, Joyce, et vir",
+   "kind": "Roy D",
+   "inst_date": "11 24 61",
+   "file_date": "11 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "567",
+   "remarks": "N 3/4 of NE1/4 Sec 27, B-36, T-1S"
+  }
+ ],
+ "notes": "Page numbered 45. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten; some readings uncertain. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1399,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

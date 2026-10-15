@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 54,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lamesa Nat'l Bank",
+   "grantor": "Casarez, et al, Atilano",
+   "kind": "Transfer",
+   "inst_date": "4 19 78",
+   "file_date": "4 21 78",
+   "file_time": "",
+   "book": "178",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Nat'l Bank",
+   "grantor": "Casarez, et al, Juan",
+   "kind": "Transfer",
+   "inst_date": "4 19 78",
+   "file_date": "4 21 78",
+   "file_time": "",
+   "book": "178",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert C. Koger, et al",
+   "grantor": "Caughman, et al, O. T., Trustee",
+   "kind": "Tr Deed",
+   "inst_date": "5 26 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert C. Koger, et al",
+   "grantor": "Cave, et al, Fred, Trustee",
+   "kind": "Tr Deed",
+   "inst_date": "5 26 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maralo, Inc.",
+   "grantor": "Catto, et al, Ed-Dela Wright (wife of)",
+   "kind": "O&G L",
+   "inst_date": "6 26 78",
+   "file_date": "8 14 78",
+   "file_time": "",
+   "book": "180",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re' Est of",
+   "grantor": "Cawthorn, Virginia Smith, decd.",
+   "kind": "Probate",
+   "inst_date": "8 17 78",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joel G. Fletcher, et al",
+   "grantor": "Cave, et al, Jerry Wayne",
+   "kind": "M&M L",
+   "inst_date": "10 5 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "73",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Surnames beginning Ca-. Handwritten entries; some kind-of-instrument readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 783,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

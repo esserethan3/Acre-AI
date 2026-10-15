@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 293,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R.R. Patterson, et al",
+   "grantor": "McHargue, Paul",
+   "kind": "O G M L",
+   "inst_date": "9 28 61",
+   "file_date": "12 20 61",
+   "file_time": "",
+   "book": "36",
+   "page": "168",
+   "remarks": "E/2 of SE/4 Sec 33, Blk 35 T1N, 80 acres"
+  }
+ ],
+ "notes": "Page number 35. Heading: Direct General Index to Deeds - Martin County, Texas. Only one entry on the page; all other lines are blank. The kind of instrument is hard to read and is probably an oil, gas and mineral lease. The description and acreage (80) are given in the remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 228,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

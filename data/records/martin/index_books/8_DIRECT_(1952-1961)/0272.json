@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 272,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Long, etvir, Bertie Bew",
+   "kind": "ROW",
+   "inst_date": "5 23 61",
+   "file_date": "6 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "188",
+   "remarks": ""
+  },
+  {
+   "grantee": "George Walcott Knox",
+   "grantor": "Lovelady, A.W.",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 21 61",
+   "file_date": "6 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "136",
+   "remarks": "NE/4 Sec. 35, B-38, T-1N"
+  },
+  {
+   "grantee": "George Walcott Knox",
+   "grantor": "Lovelady, A.W.",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 21 61",
+   "file_date": "6 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "137",
+   "remarks": "NW/4 Sec. 35, B-38, T-1N"
+  },
+  {
+   "grantee": "Martin, Williams & Judson",
+   "grantor": "Loper, etal, Gibson, etvir, Barbara Ann",
+   "kind": "OG&M L",
+   "inst_date": "6 6 61",
+   "file_date": "8 9 61",
+   "file_time": "",
+   "book": "34",
+   "page": "362",
+   "remarks": "S/2 Sec. 9, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Leaser, etal, Alice Lane, etvir",
+   "kind": "OG&M L",
+   "inst_date": "6 8 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "34",
+   "page": "481",
+   "remarks": "NW/4 sec. 31, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Loving, Sarah Elizabeth",
+   "kind": "OG&M L",
+   "inst_date": "7 18 61",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "34",
+   "page": "493",
+   "remarks": "Sec. 16, B-36, T-1N; 644.8 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al.",
+   "grantor": "Lloyd, etux, Arnold",
+   "kind": "OG&M L",
+   "inst_date": "6 6 61",
+   "file_date": "9 30 61",
+   "file_time": "",
+   "book": "35",
+   "page": "366",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Audrey Mae Lauder",
+   "grantor": "Lauder, etux, Henry",
+   "kind": "Easement + ROW",
+   "inst_date": "8 4 61",
+   "file_date": "10 6 61",
+   "file_time": "",
+   "book": "86",
+   "page": "310",
+   "remarks": "Part SE/4, sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Fannie K. Glascock",
+   "grantor": "Loving, Sarah Elizabeth",
+   "kind": "Power of Attorney",
+   "inst_date": "10 27 61",
+   "file_date": "10 28 61",
+   "file_time": "",
+   "book": "86",
+   "page": "421",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lota Carter Cravatt, et al",
+   "grantor": "Long, etvir, Myrtle Carter",
+   "kind": "Deed",
+   "inst_date": "11 22 61",
+   "file_date": "11 28 61",
+   "file_time": "",
+   "book": "86",
+   "page": "575",
+   "remarks": "SE/4 of SE/4 sec. 9, B-35, T-1N"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Lloyd, etux, Arnold",
+   "kind": "OG&M L",
+   "inst_date": "6 6 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "36",
+   "page": "105",
+   "remarks": "W/80 of E160 of W 215 S/2 sec 48, B-A-B+C; 80 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Loper, etal, Barbara Ann Gibson, etvir",
+   "kind": "Affidavit with Wills",
+   "inst_date": "11 15 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "26",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin L. Gibson",
+   "grantor": "Loper, etal, Barbara Ann Gibson, etvir",
+   "kind": "Power of Attorney",
+   "inst_date": "11 15 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "36",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Lauder, etux, A. L.",
+   "kind": "Amendment O+G L",
+   "inst_date": "11 13 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "121",
+   "remarks": "N/2 of NE/4, SE/4 of NE/4 sec. 35, B-36, T-1S"
+  },
+  {
+   "grantee": "Bertie Bew Long, et al",
+   "grantor": "Long, etal, Bertie Bew, etvir",
+   "kind": "Modification O+G L",
+   "inst_date": "12 16 60",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "123",
+   "remarks": "see record"
+  }
+ ],
+ "notes": "Page number 13. Heading: Direct General Index to Deeds, Martin County, Texas. Remainder of page blank. Description column has remarks included in remarks field.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1758,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

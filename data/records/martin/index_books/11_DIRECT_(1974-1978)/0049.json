@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 49,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, John F., Co-Trustee",
+   "kind": "R/W Ease",
+   "inst_date": "3 15 77",
+   "file_date": "3 22 77",
+   "file_time": "",
+   "book": "172",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, u/w Kenneth L. (Dec'd) by Co-Trustee",
+   "kind": "R/W Ease",
+   "inst_date": "3 15 77",
+   "file_date": "3 22 77",
+   "file_time": "",
+   "book": "172",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William H. Lee, et ux",
+   "grantor": "Cain, et ux, William L., Jr.",
+   "kind": "W D",
+   "inst_date": "4 4 77",
+   "file_date": "4 4 77",
+   "file_time": "",
+   "book": "172",
+   "page": "804",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herman Wayne Cain",
+   "grantor": "Cain, et ux, Herman",
+   "kind": "W D",
+   "inst_date": "4 27 77",
+   "file_date": "4 27 77",
+   "file_time": "",
+   "book": "173",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Campbell, John F.",
+   "kind": "R/W Ease",
+   "inst_date": "4 18 77",
+   "file_date": "4 27 77",
+   "file_time": "",
+   "book": "173",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. Hansen",
+   "grantor": "Campbell, et ux, Richard Bobby",
+   "kind": "Assmt",
+   "inst_date": "3 23 77",
+   "file_date": "5 31 77",
+   "file_time": "",
+   "book": "174",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Campbell, Richard Bobby",
+   "kind": "Affid.",
+   "inst_date": "3 28 77",
+   "file_date": "5 31 77",
+   "file_time": "",
+   "book": "174",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Jack Cook, et ux",
+   "grantor": "Cain, et al, William L., Jr.",
+   "kind": "W D",
+   "inst_date": "5 26 77",
+   "file_date": "6 8 77",
+   "file_time": "",
+   "book": "174",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruby Campbell",
+   "grantor": "Cagle, et al, Durita Kay, Indiv. & Co-Trustee",
+   "kind": "W D",
+   "inst_date": "10 31 77",
+   "file_date": "12 1 77",
+   "file_time": "",
+   "book": "176",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, Elsie Wolcott",
+   "kind": "R/W Ease",
+   "inst_date": "12 6 77",
+   "file_date": "1 4 78",
+   "file_time": "",
+   "book": "177",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, John F., Co-Trustee",
+   "kind": "R/W Ease",
+   "inst_date": "12 6 77",
+   "file_date": "1 4 78",
+   "file_time": "",
+   "book": "177",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, u/w Kenneth L. (Dec'd) by Co-Trustee",
+   "kind": "R/W Ease",
+   "inst_date": "12 6 77",
+   "file_date": "1 4 78",
+   "file_time": "",
+   "book": "177",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Victor Arismendez, et al",
+   "grantor": "Calvio, et al, Guadalupe",
+   "kind": "Resolution & Agreement",
+   "inst_date": "1 12 78",
+   "file_date": "1 18 78",
+   "file_time": "",
+   "book": "177",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Callaway, B",
+   "kind": "R/W Ease",
+   "inst_date": "2 23 78",
+   "file_date": "6 16 78",
+   "file_time": "",
+   "book": "179",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Cade, et ux, Leo S.",
+   "kind": "Assmt",
+   "inst_date": "2 3 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "187",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Remainder of page blank. Surnames Campbell/Cain/Cagle/Cade section C.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1642,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

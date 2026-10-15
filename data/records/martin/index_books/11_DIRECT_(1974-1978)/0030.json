@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 30,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pioneer Natural Gas Co.",
+   "grantor": "Blackwell, Don",
+   "kind": "G/W Esse.",
+   "inst_date": "5 11 78",
+   "file_date": "5 23 78",
+   "file_time": "",
+   "book": "179",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. L. Straub, et ux",
+   "grantor": "Blaylock, et al, Lela Joan",
+   "kind": "W D",
+   "inst_date": "8 29 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "768",
+   "remarks": "See Record; Gdy Ind. Exec."
+  },
+  {
+   "grantee": "Grover Liddle",
+   "grantor": "Blackerby, et al, Est. of J. O. Decd",
+   "kind": "W D",
+   "inst_date": "9 14 78",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Granville Graves",
+   "grantor": "Blackwell, A. D.",
+   "kind": "W D",
+   "inst_date": "9 21 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Granville Graves",
+   "grantor": "Blackwell, Don",
+   "kind": "W D",
+   "inst_date": "9 21 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Black, et al, Dan P. partner",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Black, et al, W. H. Jr. partner",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Black, et al, Dan P. partner",
+   "kind": "Partial Assign",
+   "inst_date": "10 19 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Black, et al, W. H. Jr. Partner",
+   "kind": "Partial Assign",
+   "inst_date": "10 19 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Black, et al, Dan P. partner",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Black, et al, W. H. Jr. partner",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Blakney, Nell Rook, decd",
+   "kind": "C/C Probate",
+   "inst_date": "11 8 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Blakney, William Lester, decd",
+   "kind": "C/C Probate",
+   "inst_date": "11 8 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "797",
+   "remarks": "See Record; In Re: AKA Mrs. CC Blandford"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Blandford, et al, Beulah McMurray, decd",
+   "kind": "Affid",
+   "inst_date": "12 5 78",
+   "file_date": "12 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "867",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp., et al",
+   "grantor": "Blandford, Charles D.",
+   "kind": "Ratif. Rent. DO",
+   "inst_date": "10 26 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp.",
+   "grantor": "Blandford, Charles D.",
+   "kind": "O&M L",
+   "inst_date": "10 17 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp., et al",
+   "grantor": "Blandford, et al, Beulah McMurray, decd",
+   "kind": "Ratif. Rent. DO",
+   "inst_date": "10 24 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "27",
+   "remarks": "See Record; W/W Gdy Ind. Exec."
+  },
+  {
+   "grantee": "MGF Oil Corp.",
+   "grantor": "Blandford, et al, Beulah McMurray, decd",
+   "kind": "O&M L",
+   "inst_date": "10 17 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "30",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 21, Direct General Index to Deeds, Martin County, Texas. Blackwell\u2013Blandford surnames. No filing times given. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1866,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WMzYoebXu4GHd7geDMwKGU"
+ },
+ "read": "2026-10-15 06:52"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 259,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a grantor/grantee deed index page. It is a Cottco Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.' (The Geo. D. Barnard Company, Dallas, Texas). It has no deed columns (grantee, kind, dates, book). Its columns are 'Column 2', 'PAGE', 'Enter Names First in Column 1', and 'PAGE', with letter sections L (Page 99), M (Page 101), N (Page 113; 103 is struck through), O (Page 105), P-Q (Page 107), and R (Page 109). Three handwritten entries appear in Column 1 with page references: 'Martin County Const. Co.' p. 101; 'Magnolia Petroleum Co.' p. 103; 'Mid-Continent Pet. Corp.' pp. 101 & 103. These are name-index entries, not deed records, so none are transcribed as rows. The bottom of the sheet holds printed instructions.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 345,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9ikv49b4iNt7ZXyLSBRHH"
+ },
+ "read": "2026-10-15 06:52"
+}

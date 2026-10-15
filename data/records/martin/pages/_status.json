@@ -1,6 +1,6 @@
 {
  "pipeline": "pages-2",
- "built": "2026-10-15 21:14",
+ "built": "2026-10-15 21:46",
  "by_series": {
   "ACL": {
    "files": 22,
@@ -30,35 +30,48 @@
   },
   "Deed Trust": {
    "files": 32573,
-   "page_occurrences": 97581,
+   "page_occurrences": 148739,
    "pages in progress": 0,
-   "pages awaiting": 97581,
-   "paged_files_unknown_count": 32432
+   "pages awaiting": 148739,
+   "paged_files_unknown_count": 32367
   },
   "District Court Minutes": {
    "files": 65,
-   "paged_files_unknown_count": 65
+   "page_occurrences": 50583,
+   "pages in progress": 0,
+   "pages awaiting": 50583
   },
   "Federal Tax Lein": {
    "files": 2,
-   "paged_files_unknown_count": 2
+   "page_occurrences": 652,
+   "pages in progress": 0,
+   "pages awaiting": 652
   },
   "Field Notes": {
    "files": 2137,
-   "paged_files_unknown_count": 2137
+   "paged_files_unknown_count": 2132,
+   "page_occurrences": 2132,
+   "pages in progress": 0,
+   "pages awaiting": 2132
   },
   "Index Books": {
    "files": 10559,
-   "paged_files_unknown_count": 10559
+   "page_occurrences": 10535,
+   "pages in progress": 0,
+   "pages awaiting": 10535,
+   "paged_files_unknown_count": 10533
   },
   "Mechanics Lein": {
    "files": 6,
-   "paged_files_unknown_count": 6
+   "page_occurrences": 4096,
+   "pages in progress": 0,
+   "pages awaiting": 4096
   },
   "OGL Records": {
    "files": 45,
-   "paged_files_unknown_count": 44,
-   "page_occurrences": 640,
+   "page_occurrences": 26734,
+   "pages in progress": 0,
+   "pages awaiting": 26094,
    "files_done": 1,
    "pages transcribed": 584,
    "pages partial": 54,
@@ -66,21 +79,24 @@
   },
   "OPR Index": {
    "files": 751,
-   "paged_files_unknown_count": 323,
-   "files_not_paged": 428
+   "page_occurrences": 15866,
+   "pages in progress": 0,
+   "pages awaiting": 15866,
+   "files_not_paged": 428,
+   "paged_files_unknown_count": 165
   },
   "Official Public Records": {
    "files": 1123,
-   "page_occurrences": 5694,
-   "files_done": 6,
-   "pages transcribed": 4601,
-   "pages partial": 227,
-   "pages handwriting_unreadable": 55,
-   "pages blank": 4,
-   "pages image_mostly": 7,
-   "pages in progress": 262,
-   "pages awaiting": 538,
-   "paged_files_unknown_count": 1116
+   "page_occurrences": 8103,
+   "files_done": 9,
+   "pages transcribed": 6829,
+   "pages partial": 354,
+   "pages handwriting_unreadable": 98,
+   "pages blank": 6,
+   "pages image_mostly": 15,
+   "pages in progress": 183,
+   "pages awaiting": 618,
+   "paged_files_unknown_count": 1113
   },
   "Plats Vol 1-5": {
    "files": 35,
@@ -106,16 +122,16 @@
  },
  "total": {
   "files": 52155,
-  "page_occurrences": 352228,
-  "pages in progress": 262,
-  "pages awaiting": 345793,
+  "page_occurrences": 515753,
+  "pages in progress": 183,
+  "pages awaiting": 506989,
   "files_not_paged": 477,
-  "files_done": 8,
-  "pages handwriting_unreadable": 664,
-  "pages image_mostly": 38,
-  "pages blank": 5,
-  "paged_files_unknown_count": 51175,
-  "pages transcribed": 5185,
-  "pages partial": 281
+  "files_done": 11,
+  "pages handwriting_unreadable": 707,
+  "pages image_mostly": 46,
+  "pages blank": 7,
+  "paged_files_unknown_count": 50801,
+  "pages transcribed": 7413,
+  "pages partial": 408
  }
 }

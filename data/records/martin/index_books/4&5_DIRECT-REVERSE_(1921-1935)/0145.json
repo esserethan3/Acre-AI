@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 145,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Flint Rock Co",
+   "grantor": "B. A. Reynolds",
+   "kind": "Oil Lease",
+   "inst_date": "Feb 2 1928",
+   "file_date": "Aug 15 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "35-36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flint Rock Co",
+   "grantor": "O. L. Difner et al",
+   "kind": "Oil Lease Correct",
+   "inst_date": "Feb 2 28",
+   "file_date": "Aug 15 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "36-37",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fambrough, Carl N.",
+   "grantor": "Raymond F. Lyon",
+   "kind": "Royalty Deed",
+   "inst_date": "Aug 20 28",
+   "file_date": "Aug 31 28",
+   "file_time": "9:00 am",
+   "book": "31",
+   "page": "68-69",
+   "remarks": ""
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Scharbauer Cattle Co",
+   "kind": "Transfer assign",
+   "inst_date": "Aug 30 28",
+   "file_date": "Sept 21 28",
+   "file_time": "11:30 am",
+   "book": "31",
+   "page": "113",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fraser, J. F.",
+   "grantor": "N. R. Ebbersol",
+   "kind": "Release",
+   "inst_date": "Nov 3 28",
+   "file_date": "Nov 3 28",
+   "file_time": "2:00 PM",
+   "book": "31",
+   "page": "200",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flynt, Ella",
+   "grantor": "Texana Cox et vir",
+   "kind": "J. C. 15 Second Lien",
+   "inst_date": "Oct 20 28",
+   "file_date": "Nov 7 28",
+   "file_time": "10:00 AM",
+   "book": "31",
+   "page": "206-207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Scharbauer Cattle Co.",
+   "kind": "Second Lien Agreement Transfer",
+   "inst_date": "Nov 15 28",
+   "file_date": "Nov 17 28",
+   "file_time": "8:00 AM",
+   "book": "31",
+   "page": "218-219",
+   "remarks": "S\u00bd Sec. 33, Blk. Twp. 1-N."
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Scharbauer Cattle Co.",
+   "kind": "Second Lien Second Lien Agreement",
+   "inst_date": "Nov 1 28",
+   "file_date": "Nov 26 28",
+   "file_time": "3:00 PM",
+   "book": "31",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "A. J. Wimberley",
+   "kind": "Agreement",
+   "inst_date": "Nov 24 28",
+   "file_date": "Nov 30 28",
+   "file_time": "11:00 AM",
+   "book": "31",
+   "page": "266",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fed. Land Bank",
+   "grantor": "F. A. King",
+   "kind": "Transfer assig",
+   "inst_date": "Dec 10 28",
+   "file_date": "Dec 20 28",
+   "file_time": "3:00 PM",
+   "book": "31",
+   "page": "351-352",
+   "remarks": ""
+  },
+  {
+   "grantee": "First Nat Bank, Midland",
+   "grantor": "Mrs Hazel Rippy",
+   "kind": "D.T.L.",
+   "inst_date": "Apr 17 28",
+   "file_date": "Jan 5 29",
+   "file_time": "9: am",
+   "book": "31",
+   "page": "392-3",
+   "remarks": "N\u00bd Sec 12-39-1-N"
+  },
+  {
+   "grantee": "First Nat Bank Midland",
+   "grantor": "Rayford Jones",
+   "kind": "Tr D L",
+   "inst_date": "Apr 17 28",
+   "file_date": "Jan 5 29",
+   "file_time": "9:02 am",
+   "book": "31",
+   "page": "394",
+   "remarks": "S\u00bd Sec 12-39-1-N"
+  },
+  {
+   "grantee": "Federal Land Bank, Houston",
+   "grantor": "W. M. Halland Admr",
+   "kind": "Transsig",
+   "inst_date": "Dec 26 28",
+   "file_date": "Jan 5 29",
+   "file_time": "11:03 am",
+   "book": "31",
+   "page": "396",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'. Column order on the page is Grantee then Grantor (reverse index). Handwriting is hard to read in places, so some values are best guesses. The first row's instrument year is written '1928'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1484,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M8JyWbbmy7hWFZeasgMMtx"
+ },
+ "read": "2026-10-15 07:23"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 146,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Evergreen Cemetery",
+   "grantee": "J. D. McCleskey",
+   "kind": "WD",
+   "inst_date": "Oct 7 35",
+   "file_date": "Oct 14 35",
+   "file_time": "11 AM",
+   "book": "39",
+   "page": "801",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Page headed 'General Index of Deeds\u2014Direct'. Only one entry, on the first line; the rest of the page is blank. The word 'Open' is written small above the grantor name. The page number is partly cut off at the edge and reads as 801, which is uncertain. The 'See Rec.' text is in the Description of Property column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 218,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01M8JyWbbmy7hWFZeasgMMtx"
+ },
+ "read": "2026-10-15 07:23"
+}

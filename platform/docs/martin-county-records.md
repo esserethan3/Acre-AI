@@ -84,21 +84,50 @@ first page in the same volume; the log carries no page count.
   run); it needs an `ANTHROPIC_API_KEY` in the environment. Without one the pages are read in the
   session, page by page, which is how the first book was done.
 
-  Done: **(1A) DIRECT (1991-1992)**, all 316 pages (two printed key-table sheets, eight blank
-  sheets and one tab divider carry no rows): 7,759 rows, 7,694 into OPR volumes 1 to 24, 65 into
-  the mechanics-lien book MML 10. **15 DIRECT (1988-1990)**, all 404 pages (two key sheets, a
-  divider and its key sheets carry no rows): 11,518 rows into deed-record volumes 292 to 325 and
-  the mechanics-lien books MML 9 and 10; rows the clerk struck "Error" are left out and noted on
-  their page with where the entry was made again. **14 DIRECT (1985-1987)** is under way. Plus one gold page (page 40 of 1 DIRECT-REVERSE 1883-1907,
-  43 rows) read as the check sample. The desk reads the ledgers' name order both ways ("Yater
-  Willa Jo" and "Willa Jo Yater" are the same party), so an index-book row reaches a tract
-  through its parties like any other "SEE RECORD" row.
+  Done by hand in the session: **(1A) DIRECT (1991-1992)**, all 316 pages (7,759 rows, 7,694 into OPR
+  volumes 1 to 24, 65 into the mechanics-lien book MML 10); **15 DIRECT (1988-1990)**, all 404 pages
+  (11,518 rows into deed-record volumes 292 to 325 and MML 9 and 10); **14 DIRECT (1985-1987)** pages 1
+  to 140; and one gold page (page 40 of 1 DIRECT-REVERSE 1883-1907, 43 rows). Rows the clerk struck
+  "Error" are left out and noted on their page with where the entry was made again. The desk reads
+  the ledgers' name order both ways ("Yater Willa Jo" and "Willa Jo Yater" are the same party).
 
-  To do, newest first: the rest of the DIRECT books 1883-1987 (14, 13, 12, 11, 10, 9, 8, 7, 6,
-  4&5, 2&3, 1: about 5,100 pages, downloaded to `cad_local/raw/martin/Index Books/`; book 12's
-  download is short of its listed size and is fetched again before it is read), then the REVERSE
-  books (the same instruments by grantee: a cross-check, not new instruments). At the rate of the
-  first two books (about 25 to 28 rows a page) that is roughly 130,000 rows.
+  **The rest of the DIRECT books by the API (2026-10-15).** A pilot read the same 20 hand-read pages
+  (744 rows) with three models and scored them against the hand readings with
+  `platform/etl/lgs_htr_compare.py`:
+
+  | Model | Right book and page | Book, page and both names | Missed / invented rows | $ a page |
+  |---|---|---|---|---|
+  | Sonnet 5.5 (effort low) | 91% | 74% | 1 / 1 | 0.05 |
+  | Haiku 5.5 | 86% | 51% | 20 / 20 | 0.005 |
+  | Haiku 4.5 | 6% | 0% | invents most rows (it sees the page at 1568 px) | 0.02 |
+
+  On the 1883-1907 page Sonnet held 86% / 60%, Haiku 5.5 63% / 23%. The hand readings are not
+  perfect either, so part of each gap is the reference's. Sonnet 5.5 through the Message Batches API
+  (half price) reads the rest: `lgs_htr.py --batch` submits a book in batches of 64 pages, logged in
+  `data/records/martin/index_book_batches.json` (in the repository, so any session can collect them),
+  and `lgs_htr.py --collect` writes the finished pages. Books 14 (pages 141 on), 13, 12 (fetched again:
+  435 pages), 11, 10, 9, 8, 7, 6, 4&5, 2&3 and 1 are submitted, about 4,965 pages, near 2 cents a page.
+  A spot check (book 14 page 144) has every book, page and date right; the errors left are mostly a
+  cursive capital read as its neighbour ("Dill" for "Gill" on the G tab). The key sheets and tab
+  dividers come back as pages with no rows, as in the hand-read books.
+
+  Not read: the eleven REVERSE books (1935-1992, by grantee: the same instruments, a cross-check, not
+  new ones; about 1,400 pages).
+- **Probate and court indexes.** `platform/etl/lgs_courtindex.py` reads the clerk's probate index (the
+  newest "PROBATE INDEX THRU" workbook: 1,945 causes, guardianships left out) and the district civil
+  index (five workbooks: 4,527 land causes, by plaintiff-defendant pair) into `cad_local/Martin.probate.json`
+  and `cad_local/Martin.court.json`. Only land suits are read (real property, title, trespass to try
+  title, tax suits, condemnation, partition, declaratory judgments, liens, leases, easements, forcible
+  detainer); divorces, custody, child support (Title IV-D), protective orders, injuries and debts are not.
+  A cause reaches a tract when a name on it is a party in the tract's chain or the owner on the roll.
+- **Property files.** `platform/etl/property_files.py --county Martin` gathers, for every tract in
+  `cad_local/Martin.json`, everything recorded that runs with it: the instruments (1993 on) with their
+  match label and why, the index-book rows before 1993, the probate causes and land suits, the surveys
+  it lies in and the roll owner, into `cad_local/property_files/Martin/<apn>.json`. The desk serves a
+  tract from its file (a couple of milliseconds) while the file was built from the current instrument,
+  probate and court files, and matches live otherwise; rebuild after `Martin.instruments.json` is
+  rebuilt. The match also ties records by the roll owner now, and reads index-book names as the ledgers
+  write them (capacities, "et al" and notes in brackets set aside).
 - **The instrument text itself.** Every volume page can be read the same way: tesseract for
   typed pages (free, slow: on the order of days of CPU for the whole county), a vision model
   for handwritten pages (paid per page). The reader already pulls terms and flags from page

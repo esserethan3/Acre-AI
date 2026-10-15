@@ -176,6 +176,7 @@ def write_page(fn: str, county: str, book: str, page: int, side: str, record_boo
 
 
 # Batches (--batch, --collect): half the price, answers within 24 hours. Each submitted batch is logged in
+# cad_local/<county>.index_book_batches.json as it happens, and --sync-log copies the log into
 # data/records/<county>/index_book_batches.json (in the repository, so a new session can collect it); a
 # request's custom_id carries its page and side, so the log needs only the book.
 BATCH_BYTES = 180_000_000      # the API takes 256 MB a batch; one page is about 2 MB
@@ -185,24 +186,43 @@ def batch_log_path(county: str) -> str:
     return os.path.join(ROOT, "data", "records", county.lower(), "index_book_batches.json")
 
 
+def live_log_path(county: str) -> str:
+    """The log as submits and collects write it, outside the repository; sync_log copies it in."""
+    return os.path.join(ROOT, "cad_local", f"{county.lower()}.index_book_batches.json")
+
+
+def _merge(*logs: list[dict]) -> list[dict]:
+    by: dict = {}
+    for log in logs:
+        for e in log:
+            cur = by.get(e["id"])
+            if cur is None or (e.get("collected") and not cur.get("collected")): by[e["id"]] = e
+    return list(by.values())
+
+
 def load_log(county: str) -> list[dict]:
-    p = batch_log_path(county)
-    return json.load(open(p)) if os.path.exists(p) else []
+    return _merge(*[json.load(open(p)) for p in (batch_log_path(county), live_log_path(county)) if os.path.exists(p)])
+
+
+def sync_log(county: str) -> bool:
+    """Write the repository's copy of the log when it differs from the live one; True when it changed."""
+    p = batch_log_path(county); merged = load_log(county)
+    if os.path.exists(p) and json.load(open(p)) == merged:
+        return False
+    with open(p + ".tmp", "w") as fh: json.dump(merged, fh, indent=1)
+    os.replace(p + ".tmp", p)
+    return True
 
 
 def save_log(county: str, log: list[dict]) -> None:
     """Write the log merged with what is on disk, under a lock: a submit and a collect can run at the same
     time, and neither may drop the other's batches or its "collected" marks."""
     import fcntl
-    p = batch_log_path(county); os.makedirs(os.path.dirname(p), exist_ok=True)
-    lock = os.path.join(ROOT, "cad_local", f".batchlog-{county.lower()}.lock"); os.makedirs(os.path.dirname(lock), exist_ok=True)
+    p = live_log_path(county); os.makedirs(os.path.dirname(p), exist_ok=True)
+    lock = os.path.join(ROOT, "cad_local", f".batchlog-{county.lower()}.lock")
     with open(lock, "w") as lf:
         fcntl.flock(lf, fcntl.LOCK_EX)
-        by = {e["id"]: e for e in (json.load(open(p)) if os.path.exists(p) else [])}
-        for e in log:
-            cur = by.get(e["id"])
-            if cur is None or (e.get("collected") and not cur.get("collected")): by[e["id"]] = e
-        merged = list(by.values())
+        merged = _merge(load_log(county), log)
         with open(p + ".tmp", "w") as fh: json.dump(merged, fh, indent=1)
         os.replace(p + ".tmp", p)
     log[:] = merged
@@ -281,7 +301,10 @@ def main() -> None:
     ap.add_argument("--record-book", default=None, help="the record book the index points into: DR (deed records, the default) or OPR (the 1991-1992 book)")
     ap.add_argument("--batch", action="store_true", help="submit the pages as Message Batches (half price, answers within 24 hours) instead of reading them now")
     ap.add_argument("--collect", action="store_true", help="write the pages of every finished batch in the county's batch log")
+    ap.add_argument("--sync-log", action="store_true", help="copy the live batch log into the repository's copy (data/records/<county>/index_book_batches.json)")
     a = ap.parse_args()
+    if a.sync_log:
+        print("batch log copied into the repository" if sync_log(a.county) else "batch log unchanged"); return
     client = None
     if not a.dry_run:
         key = api_key()

@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 199,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Heritage Trust, June 1, 1980, et al",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign of O&G Lease; mechanics lien contract",
+   "inst_date": "11 14 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hernandez, et al, Freddy, Jr.",
+   "grantor": "Freddy Hernandez, Jr., et al",
+   "kind": "D.T. and gas lien",
+   "inst_date": "12 21 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "345",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column has surname and given name columns. The kind of instrument entry on the first row is hard to read, with an overlapping mechanics lien contract note. No time of filing is given. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 348,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

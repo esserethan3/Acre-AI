@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 221,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Manika, et al, Dr. Robert W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "12 15 76",
+   "file_date": "1 9 79",
+   "file_time": "",
+   "book": "183",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manulil, et al, A. J.",
+   "grantor": "Patrick Petroleum Corp. of Michigan",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 25 79",
+   "file_date": "11 8 79",
+   "file_time": "",
+   "book": "189",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, Corene Cook",
+   "grantor": "Eva Metcalf of Michigan",
+   "kind": "Spec. W.D.",
+   "inst_date": "3 27 80",
+   "file_date": "4 1 80",
+   "file_time": "",
+   "book": "194",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manulil, et al, A. J.",
+   "grantor": "Patrick Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "2 18 80",
+   "file_date": "4 21 80",
+   "file_time": "",
+   "book": "195",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manika, et al, Robert W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign. O&G Lse.",
+   "inst_date": "8 25 80",
+   "file_date": "8 26 80",
+   "file_time": "",
+   "book": "200",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, et al, Mrs. Corene Cook",
+   "grantor": "Cities Service Co, et al",
+   "kind": "Partial Rel. O&G Lse.",
+   "inst_date": "9 26 80",
+   "file_date": "10 22 80",
+   "file_time": "",
+   "book": "201",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manning, et al, Mrs. Corene Cook",
+   "grantor": "Tom Brown, Inc, et al",
+   "kind": "O&G Lse.",
+   "inst_date": "12 10 80",
+   "file_date": "12 17 80",
+   "file_time": "",
+   "book": "202",
+   "page": "647",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 19. Description of land column holds 'See Record'; acres column blank. Handwritten; some readings uncertain (surnames Manika/Manulil).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 832,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

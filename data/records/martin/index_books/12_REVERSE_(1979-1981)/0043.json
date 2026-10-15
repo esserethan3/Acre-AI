@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 43,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Carter, et al, John L. Jr.",
+   "grantor": "MGF 80, Ltd, et al",
+   "kind": "Pooling agree",
+   "inst_date": "10 23 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carleton, Jonathan Charles",
+   "grantor": "Alice H Carleton, et vir",
+   "kind": "Mineral Deed",
+   "inst_date": "10 27 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carroll, et al, Joe",
+   "grantor": "L. D. Snell",
+   "kind": "Mineral Deed",
+   "inst_date": "7 1 81",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carroll, et al, Joe",
+   "grantor": "L. D. Snell",
+   "kind": "Mineral Deed",
+   "inst_date": "7 1 81",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carter, George F., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "authenticated certification notary",
+   "inst_date": "12 18 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "135",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 41 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Car-. Handwritten; the 'Carleton' surname has an overwritten correction. The rest of the page is blank. Description of land column reads 'See Record' on each entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 596,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

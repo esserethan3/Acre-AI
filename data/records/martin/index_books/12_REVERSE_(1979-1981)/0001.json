@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not have the expected grantee/grantor columns. It is a printed Cott Universal Index sheet headed 'First Search Frequently Occurring Names Below', with columns labelled Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each paired with a PAGE column. A Key Table for Mixed Names (alphabet divisions A through D, pages 1 to 75) is printed on the right. All ruled lines are blank. The only handwriting is at the bottom, in the last Dx-Dy-Dz / D block: a name that looks like 'Donovan' with the page number '75'. It is an index reference, not a deed entry, so I left it out of rows. A section letter 'A' is marked at the top left, and 'A to D Corporations, Firms and Special' is printed at the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 284,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

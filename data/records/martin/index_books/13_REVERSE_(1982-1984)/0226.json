@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 226,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jalonick, George W., III",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate Proceeding",
+   "inst_date": "2 10 82",
+   "file_date": "3 5 82",
+   "file_time": "",
+   "book": "214",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, Georgia Dell",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate Proceeding",
+   "inst_date": "5 28 82",
+   "file_date": "6 2 82",
+   "file_time": "",
+   "book": "217",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, et al A.D.A.-I-F",
+   "grantor": "Exchange Oil & Gas Corp, et al",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "8 1 83",
+   "file_date": "9 22 83",
+   "file_time": "",
+   "book": "232",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, et al Irene",
+   "grantor": "Ida Turner",
+   "kind": "Mineral Deed",
+   "inst_date": "10 12 83",
+   "file_date": "11 3 83",
+   "file_time": "",
+   "book": "233",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, et al Irene",
+   "grantor": "Ida Turner",
+   "kind": "Mineral Deed",
+   "inst_date": "3 28 84",
+   "file_date": "4 17 84",
+   "file_time": "",
+   "book": "239",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, et al Irene",
+   "grantor": "Ida Turner",
+   "kind": "Mineral Deed",
+   "inst_date": "4 25 84",
+   "file_date": "4 30 84",
+   "file_time": "",
+   "book": "240",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, et al. Irene",
+   "grantor": "Ida Turner, et al.",
+   "kind": "Correction M. D.",
+   "inst_date": "6 29 84",
+   "file_date": "7 18 84",
+   "file_time": "",
+   "book": "242",
+   "page": "733",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77, Reverse General Index to Deeds, Martin County, Texas. Grantee column is split into surname and given name. The filing month on the second row is overwritten and hard to read; I read it as 6 2 82. The kind of instrument entries are cramped and partly illegible. No crossed-out lines. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 801,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

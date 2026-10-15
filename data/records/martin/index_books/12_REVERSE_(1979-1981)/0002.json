@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 2,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed Cott Universal index form, 'Frequently Occurring Corporations, Firms, Etc.' (Cottco Universal Index No. 1-4, 1961, made by The Cott Index Company, Columbus, Ohio). It is not a grantee/grantor deed ledger page, and none of the ruled lines carry an entry. Column headings are 'Column 2', 'PAGE', 'Enter Names First in Column 1' and 'PAGE'. The right-hand mixed-group block lists A (Page 77), B (Page 79), C (Page 81) and D (Page 83). The lower part of the page holds printed instructions, and the right edge is tabbed 'A to D Corporations, Firms and Special'. A 'B' mark appears in the left margin. The scan has black punch-hole and edge noise.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 289,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

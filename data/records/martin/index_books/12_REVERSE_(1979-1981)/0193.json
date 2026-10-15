@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 193,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Klepproth, et al, Chas L.",
+   "grantor": "Amoco Production Co, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "8 29 79",
+   "file_date": "8 31 79",
+   "file_time": "",
+   "book": "187",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluthe, et al Est of, Joseph G., Dec'd",
+   "grantor": "Laura L. Kluthe, Co-Personally, et al",
+   "kind": "Deed of Distribution",
+   "inst_date": "10 1 79",
+   "file_date": "11 16 79",
+   "file_time": "",
+   "book": "189",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluthe, Joseph G., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "10 19 79",
+   "file_date": "11 16 79",
+   "file_time": "",
+   "book": "189",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klein, et al, Marian",
+   "grantor": "John L. Cox, et al",
+   "kind": "Rel O&G L",
+   "inst_date": "12 3 79",
+   "file_date": "1 10 80",
+   "file_time": "",
+   "book": "191",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George W., atty-in-fact",
+   "grantor": "George W. Knox, a-i-f, et al",
+   "kind": "Amend. O&G L",
+   "inst_date": "7 18 80",
+   "file_date": "7 24 80",
+   "file_time": "",
+   "book": "199",
+   "page": "184",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George W., atty-in-fact",
+   "grantor": "George W. Knox, a-i-f, et al",
+   "kind": "Amend. O&G L",
+   "inst_date": "8 7 80",
+   "file_date": "8 12 80",
+   "file_time": "",
+   "book": "199",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et vir, Kitta Belle",
+   "grantor": "Cities Service Co, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 30 80",
+   "file_date": "10 27 80",
+   "file_time": "",
+   "book": "201",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, George W.",
+   "grantor": "Kitta Belle Knox, et vir",
+   "kind": "W.D.",
+   "inst_date": "12 1 80",
+   "file_date": "1 16 81",
+   "file_time": "",
+   "book": "203",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George W., a-i-f",
+   "grantor": "George W. Knox, a-i-f, et al",
+   "kind": "Elec. Trans. Easement",
+   "inst_date": "10 20 80",
+   "file_date": "2 4 81",
+   "file_time": "",
+   "book": "203",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George W., a-i-f",
+   "grantor": "George W. Knox, a-i-f, et al",
+   "kind": "Elec. Trans. Easement",
+   "inst_date": "10 - 80",
+   "file_date": "2 4 81",
+   "file_time": "",
+   "book": "203",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George W.",
+   "grantor": "Kitta Belle Knox, et al",
+   "kind": "Correction Deed",
+   "inst_date": "12 1 80",
+   "file_date": "4 24 81",
+   "file_time": "",
+   "book": "206",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, Richard H.",
+   "grantor": "Kitta Belle Knox, et al",
+   "kind": "Correction Deed",
+   "inst_date": "12 1 80",
+   "file_date": "4 24 81",
+   "file_time": "",
+   "book": "206",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, Kitta Belle",
+   "grantor": "Kitta Belle Knox, et al",
+   "kind": "Correction Deed",
+   "inst_date": "12 1 80",
+   "file_date": "4 24 81",
+   "file_time": "",
+   "book": "206",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klein, et ux, Robert Earl",
+   "grantor": "Mary Ruth Hall, et al",
+   "kind": "W.D.",
+   "inst_date": "3 10 81",
+   "file_date": "5 6 81",
+   "file_time": "",
+   "book": "206",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, Kitta Belle",
+   "grantor": "Kitta Belle Knox, et al",
+   "kind": "R/W Agree.",
+   "inst_date": "3 20 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "222",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klepfer, et al, Thomas",
+   "grantor": "Stringer Oil & Gas, et al, Stringer Joint Venture DBA",
+   "kind": "Assign. O&G M L Acree",
+   "inst_date": "5 4 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klepfer, et al, Thomas F.",
+   "grantor": "Stringer Joint Venture, Stringer Oil + Gas, et al",
+   "kind": "C/H Gas Cont.",
+   "inst_date": "4 2 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klepfer, et al, Thomas F.",
+   "grantor": "Bob L. Bales",
+   "kind": "Assign O,G&M L",
+   "inst_date": "5 29 81",
+   "file_date": "7 15 81",
+   "file_time": "",
+   "book": "208",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klepfer, et al, Thomas F.",
+   "grantor": "Bob L. Bales",
+   "kind": "Assign of O&G",
+   "inst_date": "6 24 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George W.",
+   "grantor": "George W. Knox, atty-in-fact, et al",
+   "kind": "Ratif. + Extension O&G L",
+   "inst_date": "11 6 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knoulton, et al, Beth",
+   "grantor": "Nora Landerdale",
+   "kind": "Royalty Deed",
+   "inst_date": "11 11 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "576",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 91. Handwritten entries; the land description column reads 'See Record' on every line. No crossed-out lines. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2267,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

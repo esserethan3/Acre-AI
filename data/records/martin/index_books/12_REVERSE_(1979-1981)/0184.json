@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 184,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Juni, C.N.",
+   "grantor": "C.P.L. Ltd. 1980/A, et al",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "11 12 80",
+   "file_date": "3 16 80",
+   "file_time": "",
+   "book": "204",
+   "page": "927",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "Atlantic Richfield Co, et al",
+   "kind": "Partial Assign. O&G L.",
+   "inst_date": "2 1 81",
+   "file_date": "4 16 81",
+   "file_time": "",
+   "book": "206",
+   "page": "200",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "Martin, Williams & Judson, et al",
+   "kind": "Assign. O&G L.",
+   "inst_date": "5 7 81",
+   "file_date": "5 15 81",
+   "file_time": "",
+   "book": "207",
+   "page": "147",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "Martin, Williams & Judson, et al",
+   "kind": "Assignment for Contract",
+   "inst_date": "2 5 81",
+   "file_date": "5 26 81",
+   "file_time": "",
+   "book": "207",
+   "page": "383",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Jones, et al, Gayle Rowan",
+   "grantor": "J. R. Rowan, et ux",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "1 8 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "165",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Jones, et al, Gayle Rowan",
+   "grantor": "J. R. Rowan, ex ux",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "1 5 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "167",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 83. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten margin note 'Wrong page' beside the last two lines, with a mark at the right edge. The fifth and sixth lines look struck through, but I kept them because the marks are ambiguous. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 770,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 317,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Reed, Edgar P., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "6 22 81",
+   "file_date": "7 7 81",
+   "file_time": "",
+   "book": "208",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ricker, et al, Jerry",
+   "grantor": "Henry Petroleum Corp",
+   "kind": "Assignment",
+   "inst_date": "7 9 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rice, et al, Lola Noleta",
+   "grantor": "Lola James",
+   "kind": "Conveyance of Royalty",
+   "inst_date": "7 30 81",
+   "file_date": "8 4 81",
+   "file_time": "",
+   "book": "209",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rice, et al, Lola Noleta",
+   "grantor": "Lola James",
+   "kind": "W.D.",
+   "inst_date": "7 30 81",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reid, et al, Stanley",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree.",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reid, et al, Stanley E.",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree.",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reeves, et al, Norma Jo Landerdale",
+   "grantor": "Nora Landerdale",
+   "kind": "Royalty Deed",
+   "inst_date": "11 11 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reid, et al, Gary E",
+   "grantor": "Gary E Reid, et al",
+   "kind": "Mechanics Lien Contract",
+   "inst_date": "12 17 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reid, et ux, Gary",
+   "grantor": "Lynn White",
+   "kind": "W.D.",
+   "inst_date": "2 2 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reid, et ux, Gary E",
+   "grantor": "John E Epley, Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "12 17 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "27",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 91 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Remainder of page blank. Handwritten entries; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1034,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

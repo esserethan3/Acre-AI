@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 10,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Atchison, et al, C. Hayden",
+   "grantor": "R. L. Burns Corp.",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "4 17 79",
+   "file_date": "4 23 79",
+   "file_time": "",
+   "book": "185",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atchison, Jerry M.",
+   "grantor": "Donald E. Nagle",
+   "kind": "W.D.",
+   "inst_date": "7 19 79",
+   "file_date": "7 25 79",
+   "file_time": "",
+   "book": "166",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atchison, et al, Clelon D.",
+   "grantor": "Marjorie E. Bentley, et vir",
+   "kind": "OG+M Lse.",
+   "inst_date": "1 30 80",
+   "file_date": "3 4 80",
+   "file_time": "",
+   "book": "193",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atchison, et al, Gertie Marie",
+   "grantor": "Marjorie E. Bentley, et vir",
+   "kind": "OG+M Lse.",
+   "inst_date": "1 30 80",
+   "file_date": "3 4 80",
+   "file_time": "",
+   "book": "193",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Averitt, et ux, Joe Bill",
+   "grantor": "Tom Carl Glynn, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 7 80",
+   "file_date": "4 8 80",
+   "file_time": "",
+   "book": "195",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Athens, et al, Dess",
+   "grantor": "Cities Service Co.",
+   "kind": "P&A Release? Lien & Provision? P.&A.",
+   "inst_date": "6 30 80",
+   "file_date": "7 16 80",
+   "file_time": "",
+   "book": "198",
+   "page": "696",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Avery, Donald C.",
+   "grantor": "Lottie B. Avery, By Agent & a-i-f, etal",
+   "kind": "W.D.",
+   "inst_date": "7 11 80",
+   "file_date": "10 27 80",
+   "file_time": "",
+   "book": "201",
+   "page": "555",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 9. Grantee index, A names (Atchison, Athens, Avery). Remainder of page blank. Several handwritten readings are uncertain, notably the kind of instrument on the Athens line and the grantee spellings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 830,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

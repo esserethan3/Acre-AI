@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 128,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dardenhire, Belva L, decid.",
+   "grantor": "Invli. Est of",
+   "kind": "Cert. Heirship no Adm. Sandal",
+   "inst_date": "5 11 79",
+   "file_date": "5 14 79",
+   "file_time": "",
+   "book": "185",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gates, et al, Ted R.",
+   "grantor": "Ted R. Gates, et al",
+   "kind": "M+M L",
+   "inst_date": "6 28 79",
+   "file_date": "6 29 79",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gates, et al, Ted R",
+   "grantor": "Ted R. Gates, et al",
+   "kind": "M+M L",
+   "inst_date": "8 13 79",
+   "file_date": "8 14 79",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaskins, et al, Grady",
+   "grantor": "Amoco Production Co, by Atty-in-Fact",
+   "kind": "Rel. O&G+M L",
+   "inst_date": "8 27 79",
+   "file_date": "8 29 79",
+   "file_time": "",
+   "book": "187",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gates, et al, Ted R.",
+   "grantor": "Ted R. Gates, et al",
+   "kind": "M+M L",
+   "inst_date": "8 27 79",
+   "file_date": "8 28 79",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garza, et al, Lupe",
+   "grantor": "Lupe Garza, et al",
+   "kind": "M+M L Assign",
+   "inst_date": "9 14 79",
+   "file_date": "9 13 79",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gates, et al, Ted R, et ux",
+   "grantor": "Ted R. Gates, et al",
+   "kind": "M+M L",
+   "inst_date": "9 29 79",
+   "file_date": "10 1 79",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaultney, et al, John R.",
+   "grantor": "Amoco Production Co, et al",
+   "kind": "Rel. O&G+M L",
+   "inst_date": "11 16 79",
+   "file_date": "11 26 79",
+   "file_time": "",
+   "book": "189",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaultney, et al, LeRoy",
+   "grantor": "Amoco Production Co, et al",
+   "kind": "Rel. O&G+M L",
+   "inst_date": "11 16 79",
+   "file_date": "11 26 79",
+   "file_time": "",
+   "book": "189",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gates, et al, Ted R, et ux",
+   "grantor": "Ted R. Gates, et al",
+   "kind": "M+M L",
+   "inst_date": "1 2 80",
+   "file_date": "1 22 80",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garcia, et ux, Alfonso G.",
+   "grantor": "Jack Allred, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 28 80",
+   "file_date": "1 21 80",
+   "file_time": "",
+   "book": "191",
+   "page": "771",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garnat, et al, Diane M",
+   "grantor": "N. W. Womack, et ux",
+   "kind": "Deed",
+   "inst_date": "2 28 80",
+   "file_date": "3 5 80",
+   "file_time": "",
+   "book": "193",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garza, et ux, Adolph",
+   "grantor": "First Nat'l Bank, Stanton, ?",
+   "kind": "Rel.",
+   "inst_date": "3 12 80",
+   "file_date": "3 12 80",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garner, Dortheil",
+   "grantor": "Dortheil Garner, Ind. Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "6 18 80",
+   "file_date": "6 27 80",
+   "file_time": "",
+   "book": "198",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garner, et al, C. R.",
+   "grantor": "Cities Service Co.",
+   "kind": "Pooling Agreement",
+   "inst_date": "6 30 80",
+   "file_date": "7 16 80",
+   "file_time": "",
+   "book": "198",
+   "page": "698",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garrett, et vir, Eleanor",
+   "grantor": "MG F oil corp",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 17 80",
+   "file_date": "9 25 80",
+   "file_time": "",
+   "book": "200",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garcia, et ux, Alfonso G.",
+   "grantor": "Guy H. Spinks",
+   "kind": "Rel. Lien",
+   "inst_date": "7 1 80",
+   "file_date": "2 3 81",
+   "file_time": "",
+   "book": "203",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gault, et al, Robert H.",
+   "grantor": "Howard W. Aiken, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "4 28 81",
+   "file_date": "4 29 81",
+   "file_time": "",
+   "book": "206",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaultney, et al, R. Kent",
+   "grantor": "Stinger Oil & Gas, et al, Stringer Joint Venture DBA",
+   "kind": "Assign O,G+M Acre.",
+   "inst_date": "5 4 81",
+   "file_date": "5 18 81",
+   "file_time": "",
+   "book": "207",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaultney, et al, R. Kent",
+   "grantor": "Stringer Oil + Gas, et al",
+   "kind": "Tax Cont. C/H",
+   "inst_date": "4 2 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garza, et ux, Lupe",
+   "grantor": "United Savings Assoc",
+   "kind": "Release & M+M L",
+   "inst_date": "7 14 81",
+   "file_date": "7 27 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "425",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 33, Reverse General Index to Deeds, Martin County, Texas (grantee index, G names). One line (Garza, J.H., Trust / RK Petroleum Corp, 10 30 79, filed 12 10 79, Book 190 p 173) is struck through and marked Error; omitted. Handwriting is hard to read in places; some values are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2265,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

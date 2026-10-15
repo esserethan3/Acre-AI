@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 192,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kennedy, et al, Hall",
+   "grantor": "Hall Kennedy, et al",
+   "kind": "Correct Deed",
+   "inst_date": "2 17 76",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "565",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 89 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only one line has an entry; the rest are blank. The description of land column reads 'See Record', which is given in remarks. The kind of instrument is written as 'Correct Deed' across two lines. Margin tab marks are printed on the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 225,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

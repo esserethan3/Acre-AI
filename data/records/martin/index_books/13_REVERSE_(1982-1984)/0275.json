@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 275,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Larry O. Hulsey & Co., et al",
+   "grantor": "Larry O. Hulsey & Co.",
+   "kind": "Assign of O&G L Royalty & O/R",
+   "inst_date": "7 1 84",
+   "file_date": "8 2 84",
+   "file_time": "",
+   "book": "243",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ladd Petroleum Corp.",
+   "grantor": "J. H. Purvin",
+   "kind": "Assign of O/R Int.",
+   "inst_date": "3 14 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Federal Savings & Loan Association",
+   "grantor": "Johnny J. Hill, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 10 84",
+   "file_date": "8 8 84",
+   "file_time": "",
+   "book": "244",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lantern Petroleum Corp., et al",
+   "grantor": "J. H. Crouch, Jr., et al",
+   "kind": "Storage Lease Agree",
+   "inst_date": "3 1 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Nat'l Bank, et al",
+   "grantor": "Porter Lumber Co. Inc., et al",
+   "kind": "Mechanics Materialmans Lien Contract & Assign",
+   "inst_date": "12 4 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "335",
+   "remarks": "See Record; Lamesa, TX written above grantee"
+  },
+  {
+   "grantee": "Lyntegar Electric Cooperative, Inc.",
+   "grantor": "Odie L. Harris",
+   "kind": "Easement & Right-of-Way",
+   "inst_date": "11 26 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "485",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 99 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Two lines struck through/marked Error and omitted: the 4th line (Elkin, et al Ruth Hancock? / Sage Energy Co., Extension of O&G L, 5 2 84, filed 8 30 84, 245/10) and the 5th line (Lamesa Nat'l Bank Trustee / John C. Hansen, OGML Tank, 8 1 84, filed 9 19 84, 245/639).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 857,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

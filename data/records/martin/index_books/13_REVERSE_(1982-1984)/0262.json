@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 262,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Longford, et al, Al G.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assgn O&G Lse & Reversionary working Int.",
+   "inst_date": "8 23 84",
+   "file_date": "8 24 84",
+   "file_time": "",
+   "book": "244",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lanson, Edward Campbell, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "9 26 84",
+   "file_date": "10 10 84",
+   "file_time": "",
+   "book": "246",
+   "page": "426",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lane, Carolyn Manning",
+   "grantor": "Carlne Manning",
+   "kind": "Mineral Deed",
+   "inst_date": "5 15 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langford, et al, Al G.",
+   "grantor": "Henry Petroleum Corp et al",
+   "kind": "Assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lawrence, et al, Howard F.",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lawrence, et al, Fred, Trustee",
+   "grantor": "Small Business Admin",
+   "kind": "Removal and appointment of Sub Trustee",
+   "inst_date": "10 22 84",
+   "file_date": "10 23 84",
+   "file_time": "",
+   "book": "246",
+   "page": "745",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langford, et al, Al G.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign of O/R & Working Int. Renunciation",
+   "inst_date": "10 23 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langford, et al, Al G.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign of O&GL",
+   "inst_date": "10 23 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "771",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Late, et al, Steve",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Late, et al, Steve",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Late, et al, Steve",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Late, et al, Steve",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Landreth, et al, Gladys",
+   "grantor": "Billie Joe Webb",
+   "kind": "W.D.",
+   "inst_date": "11 15 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langford, et al, Al G.",
+   "grantor": "TST Paraffin Service",
+   "kind": "Assignment of well & equipment",
+   "inst_date": "11 13 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Langford, et al, Al G.",
+   "grantor": "T.S.T. Paraffin Service Co.",
+   "kind": "General W.D.",
+   "inst_date": "11 16 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Landenberger, et al, R. W., Jr.",
+   "grantor": "R. W. Landenberger, Jr., et al",
+   "kind": "Assign Fairmont Agmt",
+   "inst_date": "10 10 84",
+   "file_date": "12 6 84",
+   "file_time": "",
+   "book": "248",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Landenberger, et al, R. W., Jr.",
+   "grantor": "R. W. Landenberger, Jr., et al",
+   "kind": "Assign Fairmont Agmt",
+   "inst_date": "10 9 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laufer, et ux, Douglas R.",
+   "grantor": "William C. Eiland",
+   "kind": "Mineral Deed",
+   "inst_date": "11 16 84",
+   "file_date": "12 19 84",
+   "file_time": "",
+   "book": "249",
+   "page": "367",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 3 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Two struck-through lines marked Error were omitted: Lawen, et al, F.R. & A.J.F. / Dixie Oil Co (Release of O&G ML, 5 11 84, filed 10 29 84, 247/119) and Layne, et al, Peggy Robb / Betty Robb Independent Executrix etc (Release of K Dower?, 10 15 84, filed 11 7 84, 247/243).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2034,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

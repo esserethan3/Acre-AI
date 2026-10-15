@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 268,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lewis, Salim J. Decd",
+   "grantor": "In Re Est of",
+   "kind": "Probate Proceeding",
+   "inst_date": "7 9 82",
+   "file_date": "8 2 84",
+   "file_time": "",
+   "book": "243",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, Charles B.",
+   "grantor": "James B. Lewis",
+   "kind": "W.D.",
+   "inst_date": "11 16 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, et al Kathleen M., Co-Trustee",
+   "grantor": "James B. Lewis",
+   "kind": "W.D.",
+   "inst_date": "12 28 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "668",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis, et al Charles B., Co-Trustee",
+   "grantor": "James B. Lewis",
+   "kind": "W.D.",
+   "inst_date": "12 28 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "668",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 9 at top left. The Description of Land column holds 'See Record' for every entry. The first row's kind is written as 'Probate Proceeding' (partly unclear). Acreage column blank. No time columns on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 495,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

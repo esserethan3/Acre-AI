@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 110,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Falkner, et al, Herbert N.",
+   "grantor": "Raymond O. Falkner, et al",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Falkner, et al, Raymond O.",
+   "grantor": "Raymond O. Falkner, et al",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Falkner, et al, Jimmy Allen",
+   "grantor": "Raymond O. Falkner, et al",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Falkner, et al, Dale Edward",
+   "grantor": "Raymond O. Falkner, et al",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Falkner, et al, Bobby Truman",
+   "grantor": "Raymond O. Falkner, et al",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Falkner, et al, Michael Wive",
+   "grantor": "Raymond O. Falkner, et al",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Falk, Danny",
+   "grantor": "Dan Saunders, Sheriff, Martin Co., Texas",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 24 81",
+   "file_date": "10 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Falkner, et ux, Herbert N.",
+   "grantor": "Charles A. Falkner, et ux",
+   "kind": "W.D",
+   "inst_date": "3 12 81",
+   "file_date": "11 4 81",
+   "file_time": "",
+   "book": "211",
+   "page": "791",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 23. Grantee split into surname and given name columns. Description column reads 'See Record'; I put it in remarks. No filing time column. Handwriting is hard to read, so some years and pages (78 vs 76, 716 vs 176) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 939,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

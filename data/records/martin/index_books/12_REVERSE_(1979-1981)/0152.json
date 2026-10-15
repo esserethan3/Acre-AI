@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 152,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hannah, Margaret Patter",
+   "grantor": "Mildred Mills Patter",
+   "kind": "General Deed",
+   "inst_date": "12 10 80",
+   "file_date": "3 12 81",
+   "file_time": "",
+   "book": "204",
+   "page": "707",
+   "remarks": "Refiled"
+  },
+  {
+   "grantee": "Hamilton, etux, Clark S.",
+   "grantor": "Ruth Gibson",
+   "kind": "N.D.",
+   "inst_date": "3 18 81",
+   "file_date": "3 27 81",
+   "file_time": "",
+   "book": "205",
+   "page": "303",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hambrick, etal, Bill",
+   "grantor": "Albert Pitman, atty in fact, etal",
+   "kind": "O,G&M",
+   "inst_date": "3 30 81",
+   "file_date": "4 28 81",
+   "file_time": "",
+   "book": "206",
+   "page": "489",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hambrick, etal, Bill",
+   "grantor": "Glynel Spell, etux",
+   "kind": "O,G&M",
+   "inst_date": "7 25 80",
+   "file_date": "4 28 81",
+   "file_time": "",
+   "book": "206",
+   "page": "493",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hambrick, etal, Bill",
+   "grantor": "Three League Gin Co., etal",
+   "kind": "O,G&M",
+   "inst_date": "3 5 81",
+   "file_date": "4 28 81",
+   "file_time": "",
+   "book": "206",
+   "page": "497",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hamilton, et al, James N.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O&G L",
+   "inst_date": "4 28 81",
+   "file_date": "4 29 81",
+   "file_time": "",
+   "book": "206",
+   "page": "525",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hambrick, et al, Bill",
+   "grantor": "James Mitchell, et al",
+   "kind": "Assign. O&G M",
+   "inst_date": "4 3 81",
+   "file_date": "6 18 81",
+   "file_time": "",
+   "book": "208",
+   "page": "15",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hansen, John",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Power of atty.",
+   "inst_date": "3 24 71",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "237",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hancock, Andrew",
+   "grantor": "Nora Mae Davis",
+   "kind": "O,G&M",
+   "inst_date": "5 18 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "473",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hamilton, etal, James Clark",
+   "grantor": "Clark Hamilton, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 - 81",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "599",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hanson, Jake L.",
+   "grantor": "W. C. Anthony",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 2 81",
+   "file_date": "10 2 81",
+   "file_time": "",
+   "book": "210",
+   "page": "703",
+   "remarks": ""
+  },
+  {
+   "grantee": "Haney, et al, Jolene",
+   "grantor": "F. E. Snell, et al",
+   "kind": "Div. & ant. conv.",
+   "inst_date": "11 3 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "546",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hamblin, etal, C. Clyde",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign. of overriding Royalty",
+   "inst_date": "11 30 81",
+   "file_date": "12 4 81",
+   "file_time": "",
+   "book": "212",
+   "page": "577",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 53 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee columns are Surname and Given Name. Rest of page blank. Several handwritten entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1297,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

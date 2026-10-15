@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 274,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oil Properties Investment Co., etal",
+   "grantor": "Texaco Petroleum Corp., etal",
+   "kind": "Assign. O&G L.",
+   "inst_date": "12 31 78",
+   "file_date": "4 19 79",
+   "file_time": "",
+   "book": "185",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osprey Investment Co., etal - Richard O. Hancock et al",
+   "grantor": "Richard O. Hancock et al / Osprey Investment Co., etal",
+   "kind": "Assign.",
+   "inst_date": "6 19 99",
+   "file_date": "7 25 79",
+   "file_time": "",
+   "book": "186",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olympia Oil Co., Inc., etal",
+   "grantor": "Harken Oil + Gas, Inc., etal",
+   "kind": "Assign.",
+   "inst_date": "2 22 80",
+   "file_date": "2 25 80",
+   "file_time": "",
+   "book": "193",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Offshore Logistics, Inc.",
+   "grantor": "Laguna Petroleum Co., etal",
+   "kind": "Assign. O&G L.",
+   "inst_date": "9 29 80",
+   "file_date": "10 2 80",
+   "file_time": "",
+   "book": "200",
+   "page": "786",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "9 3 80",
+   "file_date": "11 3 80",
+   "file_time": "",
+   "book": "201",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "9 10 80",
+   "file_date": "11 3 80",
+   "file_time": "",
+   "book": "201",
+   "page": "664",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "9 23 80",
+   "file_date": "11 3 80",
+   "file_time": "",
+   "book": "201",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oppenheimer Oil + Gas, Inc., etal",
+   "grantor": "West Texas Oil + Gas Corp.",
+   "kind": "Assign. O&G L.",
+   "inst_date": "2 17 81",
+   "file_date": "2 19 81",
+   "file_time": "",
+   "book": "204",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Opco Oil Development, Inc., etal",
+   "grantor": "West Texas Oil + Gas Corp.",
+   "kind": "Assign. O&G L.",
+   "inst_date": "2 17 81",
+   "file_date": "2 19 81",
+   "file_time": "",
+   "book": "204",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oppenheimer Oil + Gas, Inc., etal",
+   "grantor": "West Texas Oil + Gas Corp.",
+   "kind": "Assign. O&G L.",
+   "inst_date": "3 2 81",
+   "file_date": "3 3 81",
+   "file_time": "",
+   "book": "204",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Opco Oil Development, Inc.",
+   "grantor": "West Texas Oil + Gas Corp.",
+   "kind": "Assign. O&G L.",
+   "inst_date": "3 2 81",
+   "file_date": "3 3 81",
+   "file_time": "",
+   "book": "204",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "10 8 80",
+   "file_date": "3 18 81",
+   "file_time": "",
+   "book": "205",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "10 16 80",
+   "file_date": "3 18 81",
+   "file_time": "",
+   "book": "205",
+   "page": "52",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "11 21 80",
+   "file_date": "3 18 81",
+   "file_time": "",
+   "book": "205",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "10 10 80",
+   "file_date": "3 18 81",
+   "file_time": "",
+   "book": "205",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "10 21 80",
+   "file_date": "3 18 81",
+   "file_time": "",
+   "book": "205",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "10 13 80",
+   "file_date": "3 18 81",
+   "file_time": "",
+   "book": "205",
+   "page": "72",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "10 21 80",
+   "file_date": "3 18 81",
+   "file_time": "",
+   "book": "205",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "10 23 80",
+   "file_date": "4 16 81",
+   "file_time": "",
+   "book": "206",
+   "page": "198",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oxy Petroleum, Inc.",
+   "grantor": "R. V. Pepper",
+   "kind": "Assign. O&G L.",
+   "inst_date": "10 8 80",
+   "file_date": "7 14 81",
+   "file_time": "",
+   "book": "208",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oklahoma Nat'l Bank, Duncan, Okla., etal",
+   "grantor": "Rufus J. Gregsunter, etal",
+   "kind": "Ratif. Rental Div. order",
+   "inst_date": "9 30 81",
+   "file_date": "12 23 81",
+   "file_time": "",
+   "book": "213",
+   "page": "57",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 105, Reverse General Index to Deeds, Martin County, Texas. Handwritten; Grantee surname/given columns are not separated. Kind of instrument column is hard to read and the entries are approximate. Some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2276,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

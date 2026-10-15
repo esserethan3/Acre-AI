@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 59,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Craddick, et al, Thomas R.",
+   "grantor": "Staley Gas Co, Inc",
+   "kind": "assign of O&GL",
+   "inst_date": "8 11 81",
+   "file_date": "8 18 81",
+   "file_time": "",
+   "book": "209",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craddick, et al, Thomas R.",
+   "grantor": "Staley Gas Co, Inc",
+   "kind": "assign O&GL",
+   "inst_date": "9 11 81",
+   "file_date": "9 15 81",
+   "file_time": "",
+   "book": "210",
+   "page": "420",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craven, et al, Randolph Searcy (trustee)",
+   "grantor": "Ruth Searcy Craven",
+   "kind": "assign. O&G Mnl",
+   "inst_date": "1 26 80",
+   "file_date": "9 22 81",
+   "file_time": "",
+   "book": "210",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craven, et al, Joseph Lyle (trustee)",
+   "grantor": "Ruth Searcy Craven",
+   "kind": "assign. O&G Mnl",
+   "inst_date": "1 26 80",
+   "file_date": "9 22 81",
+   "file_time": "",
+   "book": "210",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craddick, et al, Thomas R.",
+   "grantor": "J. H. Purvis",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 25 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cravatt, et al, Nelson",
+   "grantor": "MGF 80, Ltd, et al",
+   "kind": "Pooling agree",
+   "inst_date": "10 23 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cravatt, et al, Sidney",
+   "grantor": "MGF 80, Ltd, et al",
+   "kind": "Pooling agree",
+   "inst_date": "10 23 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cravatt, et al, James",
+   "grantor": "MGF 80, Ltd, et al",
+   "kind": "Pooling agree",
+   "inst_date": "10 23 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cravatt, et al, Howard",
+   "grantor": "MGF 80, Ltd, et al",
+   "kind": "Pooling agree",
+   "inst_date": "10 23 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crim, et al, Clyton R.",
+   "grantor": "MGF Oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "7 22 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Creech, et ux, Manning Shead",
+   "grantor": "J. W. Heidelberg Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "10 22 81",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "404",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craddick, et al, Thomas R.",
+   "grantor": "Tamarack Petro Co Inc, et al",
+   "kind": "amend agree",
+   "inst_date": "10 7 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "442",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns. Rest of page blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1299,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 474,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Villa, Manuel",
+   "grantor": "John Leslie Deavenport trustee, et al",
+   "kind": "W.D",
+   "inst_date": "1 17 78",
+   "file_date": "2 16 82",
+   "file_time": "",
+   "book": "214",
+   "page": "181",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vest, David",
+   "grantor": "Newlin C. James, et ux",
+   "kind": "W. D.",
+   "inst_date": "6 11 82",
+   "file_date": "6 15 82",
+   "file_time": "",
+   "book": "217",
+   "page": "537",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vest, etux, David",
+   "grantor": "Domingo N Silva etux",
+   "kind": "W.D.",
+   "inst_date": "8 26 82",
+   "file_date": "9 1 82",
+   "file_time": "",
+   "book": "219",
+   "page": "733",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vinson, et al, M.C",
+   "grantor": "M.C Vinson et al",
+   "kind": "easement",
+   "inst_date": "7 29 82",
+   "file_date": "9 2 82",
+   "file_time": "",
+   "book": "219",
+   "page": "739",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vest, David",
+   "grantor": "First Nat'l Bank Stanton",
+   "kind": "Release of Lien",
+   "inst_date": "8 31 82",
+   "file_date": "9 3 82",
+   "file_time": "",
+   "book": "219",
+   "page": "797",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vinson, et al, M.C.",
+   "grantor": "Cap Rock Electric Coop Inc",
+   "kind": "Disclaimer Part.",
+   "inst_date": "9 21 82",
+   "file_date": "10 7 82",
+   "file_time": "",
+   "book": "221",
+   "page": "84",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vinson, M.C.",
+   "grantor": "Gene Marx Oil Co. Trustee",
+   "kind": "Rel",
+   "inst_date": "2 8 82",
+   "file_date": "12 10 82",
+   "file_time": "",
+   "book": "222",
+   "page": "598",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vinson, M.C.",
+   "grantor": "Margaret A. Stinson et al",
+   "kind": "Rel of Lien",
+   "inst_date": "3 11 83",
+   "file_date": "4 8 83",
+   "file_time": "",
+   "book": "226",
+   "page": "777",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vinson, M.C.",
+   "grantor": "Elizabeth Stinson Bunley",
+   "kind": "Rel of Lien",
+   "inst_date": "3 11 83",
+   "file_date": "4 8 83",
+   "file_time": "",
+   "book": "226",
+   "page": "779",
+   "remarks": ""
+  },
+  {
+   "grantee": "Villa, etux, Clemente M. Sr",
+   "grantor": "First Nat'l Bank Stanton, Tex",
+   "kind": "Release",
+   "inst_date": "4 11 84",
+   "file_date": "4 24 84",
+   "file_time": "",
+   "book": "MML 239",
+   "page": "279",
+   "remarks": ""
+  },
+  {
+   "grantee": "Villareal, etux, Seferino",
+   "grantor": "Glen Baldwin, et ux",
+   "kind": "Rel of Lien",
+   "inst_date": "2 22 84",
+   "file_date": "5 15 84",
+   "file_time": "",
+   "book": "240",
+   "page": "564",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vest, et al, Sam, General Partner",
+   "grantor": "Sam Vest, Indiv & Trustee",
+   "kind": "Mineral Deed",
+   "inst_date": "1 1 83",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "746",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vetch, et al, Nancy B. Trustee Dated April 14, 1978 Co-Trustee",
+   "grantor": "Jean B Watkins Trust, et al",
+   "kind": "Amend",
+   "inst_date": "10 14 83",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "153",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vetch, et al, Nancy B. Trustee",
+   "grantor": "Jean B. Watkins Trust, et al",
+   "kind": "Amend",
+   "inst_date": "10 14 83",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "153",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vetch, et al, Christopher D., A-I-F",
+   "grantor": "Jean B Watkins Trust, et al",
+   "kind": "Amend",
+   "inst_date": "10 14 83",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "153",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 45. Heading: Reverse General Index to Deeds - Martin County, Texas. Two struck-through lines marked Error (Vinson, et al, Robert L. and Lawrence F., grantor Small Business Admin, Removal of trustee & appointment of substitute trustee, 10 22 84, filed 10 23 84, book 246 page 745) were omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1569,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

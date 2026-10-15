@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 251,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kuzmick, etal, Clinton J.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 1 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, John J.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 1 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, R.W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 1 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, Stephen W.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 1 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, Thomas M.",
+   "grantor": "R.K. Petroleum corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 1 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, Mary ann",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of OR Roy Int",
+   "inst_date": "11 14 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, Clinton J.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of OR Roy Int",
+   "inst_date": "11 14 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, Thomas M.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of OR Roy Int",
+   "inst_date": "11 14 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, Clinton J.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, John J.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, Mary ann",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, R.W.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, Stephen W.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuzmick, etal, Thomas M.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "352",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas; page number 97 at top right. Description column reads 'See Record' on every line. The file day of the first row is unclear (written like '87'; probably 8).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1554,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

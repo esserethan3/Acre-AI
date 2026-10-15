@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 170,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hunter, L.S.",
+   "grantor": "M.S. Standifer",
+   "kind": "W.D.",
+   "inst_date": "2 8 79",
+   "file_date": "2 28 79",
+   "file_time": "",
+   "book": "184",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et ux, Victor R.",
+   "grantor": "A.F. Grothe, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 11 79",
+   "file_date": "9 17 79",
+   "file_time": "",
+   "book": "187",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hurah, et ux, Mark",
+   "grantor": "John F. Shanks, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 31 80",
+   "file_date": "3 31 80",
+   "file_time": "",
+   "book": "194",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Husz, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial Assign. Oil & Gas",
+   "inst_date": "5 30 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "233",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71 of Reverse General Index to Deeds, Martin County, Texas. A faint, illegible scribble appears below the last entry and is not counted as an entry. Surnames and the kind of instrument on the last line are uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 481,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

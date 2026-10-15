@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 277,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Madison, Glen et ux",
+   "grantor": "Arlin McCoulskey A-I-F et al",
+   "kind": "Rel of Lien",
+   "inst_date": "1 31 84",
+   "file_date": "2 13 84",
+   "file_time": "",
+   "book": "237",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mabry, et al, Grant",
+   "grantor": "County of Martin, et al",
+   "kind": "Sub-Lease",
+   "inst_date": "11 14 83",
+   "file_date": "2 13 84",
+   "file_time": "",
+   "book": "237",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, etal N.W., Well #1",
+   "grantor": "Sabine Corporation, etal",
+   "kind": "Designation and pooled unit acreage",
+   "inst_date": "3 12 84",
+   "file_date": "3 13 84",
+   "file_time": "",
+   "book": "238",
+   "page": "326",
+   "remarks": "See Record; Designation Description"
+  },
+  {
+   "grantee": "Madison, etal N.W., Well #2",
+   "grantor": "Sabine Corporation, etal",
+   "kind": "Designation and pooled unit acreage",
+   "inst_date": "3 12 84",
+   "file_date": "3 13 84",
+   "file_time": "",
+   "book": "238",
+   "page": "326",
+   "remarks": "See Record; Designation Description"
+  },
+  {
+   "grantee": "Mabee et al, Joseph Guy",
+   "grantor": "Joseph Guy Mabee et al",
+   "kind": "Saltwater Disposal agreement",
+   "inst_date": "4 30 84",
+   "file_date": "5 2 84",
+   "file_time": "",
+   "book": "240",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Malone, William, et al",
+   "grantor": "J. Brian Martin et al",
+   "kind": "Resignation of Trustee",
+   "inst_date": "7 29 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "805",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Malone, etal Phillip V.",
+   "grantor": "Gary Mauro, commissioner of the General Land office",
+   "kind": "Judgment",
+   "inst_date": "6 6 84",
+   "file_date": "9 18 84",
+   "file_time": "",
+   "book": "245",
+   "page": "609",
+   "remarks": "See Record; grantee note: erroneously referred to as Phillip G Malone; O/C Final"
+  },
+  {
+   "grantee": "MacDonald, Pattie I.",
+   "grantor": "TR Gas, Inc.",
+   "kind": "Assign. Lease",
+   "inst_date": "9 2 84",
+   "file_date": "10 3 84",
+   "file_time": "",
+   "book": "246",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MacDonald, Pattie I.",
+   "grantor": "TR Gas, Inc.",
+   "kind": "Assign. ORR",
+   "inst_date": "9 2 84",
+   "file_date": "10 3 84",
+   "file_time": "",
+   "book": "246",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mabee-Flynt Lease Trust, etal",
+   "grantor": "Mabee-Flynt Lease Trust, etal",
+   "kind": "Assign of O&GL",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, et ux Roy G.",
+   "grantor": "Orman Ansley Madison Indiv Illinois Ind Exec et al",
+   "kind": "W.D. with Vendors Lien",
+   "inst_date": "12 13 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "303",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 17, Reverse General Index to Deeds, Martin County, Texas. One line (MacFarlane, etal Wayne H. / Henry Holding Co, Partial assign of O/R, 5 9 84, filed 5 11 84, book 240 page 426) is struck through and omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1287,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

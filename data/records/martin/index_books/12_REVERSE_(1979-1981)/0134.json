@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 134,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glynn, James L.",
+   "grantor": "Veterans' Land Board of State of Texas",
+   "kind": "Deed",
+   "inst_date": "3 14 80",
+   "file_date": "4 1 80",
+   "file_time": "",
+   "book": "195",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Richard",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "4 30 80",
+   "file_date": "5 5 80",
+   "file_time": "",
+   "book": "196",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Richard",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "5 23 80",
+   "file_date": "7 10 80",
+   "file_time": "",
+   "book": "198",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Richard L. & Topsy J.",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "10 3 80",
+   "file_date": "10 15 80",
+   "file_time": "",
+   "book": "201",
+   "page": "248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Richard L. & Topsy J.",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "12 4 80",
+   "file_date": "1 9 81",
+   "file_time": "",
+   "book": "203",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Richard L. & Topsy J.",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "10 2 80",
+   "file_date": "1 16 81",
+   "file_time": "",
+   "book": "203",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Richard L. & Topsy J.",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Corr. Assign. O&G Lse",
+   "inst_date": "10 2 80",
+   "file_date": "2 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "71",
+   "remarks": "See Record; Re-file"
+  },
+  {
+   "grantee": "Glantz, et al, Richard",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "10 23 80",
+   "file_date": "3 25 81",
+   "file_time": "",
+   "book": "205",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Richard",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "6 2 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glynn, et ux, George T.",
+   "grantor": "First Fed Savings & Loan Assoc. of Big Spring",
+   "kind": "Release",
+   "inst_date": "7 28 81",
+   "file_date": "8 3 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Richard",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign. Ovrd. O&G Lse",
+   "inst_date": "7 1 80",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "732",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Rest of page blank. Kind of instrument entries are partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1230,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

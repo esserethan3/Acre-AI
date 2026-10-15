@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 475,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vogler, John A. Trustee",
+   "grantor": "Monsanto Co. By A-I-F, et al",
+   "kind": "assign of overriding Roy. Int.",
+   "inst_date": "3 3 82",
+   "file_date": "3 9 82",
+   "file_time": "",
+   "book": "214",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogel, et al A. J.",
+   "grantor": "Barytech Inc",
+   "kind": "assign",
+   "inst_date": "10 18 82",
+   "file_date": "10 29 82",
+   "file_time": "",
+   "book": "221",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vutech, et al Bobby",
+   "grantor": "Ben Herring",
+   "kind": "Deed",
+   "inst_date": "9 14 83",
+   "file_date": "9 20 83",
+   "file_time": "",
+   "book": "232",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al Ed A.",
+   "grantor": "Texas Oil Corp",
+   "kind": "assign w/ Rev. & Convey. 9 O&G",
+   "inst_date": "10 19 83",
+   "file_date": "11 23 83",
+   "file_time": "",
+   "book": "234",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vass, et al Steve C.",
+   "grantor": "Goldking Properties Co, et al",
+   "kind": "assigng Int in O&GL",
+   "inst_date": "7 6 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vass, et al Steve C.",
+   "grantor": "Goldking Properties Co, et al",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al Ed A.",
+   "grantor": "Texaco Inc, et al",
+   "kind": "O&GL",
+   "inst_date": "9 17 84",
+   "file_date": "9 19 84",
+   "file_time": "",
+   "book": "245",
+   "page": "423",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47 of Reverse General Index to Deeds, Martin County, Texas. Description column holds 'See Record'; No. of Acres blank. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 769,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

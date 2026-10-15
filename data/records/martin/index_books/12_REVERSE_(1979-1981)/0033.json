@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 33,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bruno, Earl R.",
+   "grantor": "Mobil Oil Corp, etal",
+   "kind": "Assign. & Bill of Sale",
+   "inst_date": "4 1 79",
+   "file_date": "4 10 79",
+   "file_time": "",
+   "book": "184",
+   "page": "827",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Bruno, Earl R.",
+   "grantor": "R. J. Deathrage, ind. & conser., etal",
+   "kind": "O G & M",
+   "inst_date": "11 6 80",
+   "file_date": "11 20 80",
+   "file_time": "",
+   "book": "202",
+   "page": "157",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Bruno, Earl R.",
+   "grantor": "N. B. League, Jus",
+   "kind": "O G & M",
+   "inst_date": "10 10 80",
+   "file_date": "1 7 81",
+   "file_time": "",
+   "book": "203",
+   "page": "79",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Brumley, Charles W. & Betty J.",
+   "grantor": "Central Nat'l Bank of San Angelo",
+   "kind": "Release of Lien",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "687",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page 35 of Reverse General Index to Deeds, Martin County, Texas (Cott index form). Columns include Description of Land, No. of Acres or Lot or Blk (blank), Kind of Instrument. Grantee is split into Surname and Given Name. No file time column is filled in. Handwriting is hard to read in places; the grantor in row 2 and the book prefix in row 4 are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 574,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 313,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ray, Mrs. Nora Lee, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "5 9 79",
+   "file_date": "9 18 79",
+   "file_time": "",
+   "book": "187",
+   "page": "581",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ray, et al, Joen",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Rel. O&G Lse",
+   "inst_date": "11 16 79",
+   "file_date": "11 26 79",
+   "file_time": "",
+   "book": "189",
+   "page": "589",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ray, et al, E. F., Jr.",
+   "grantor": "Ladd Petroleum Corp.",
+   "kind": "Rel. O&G Lse",
+   "inst_date": "2 18 80",
+   "file_date": "3 13 80",
+   "file_time": "",
+   "book": "194",
+   "page": "18",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ray, et al, E. F., Jr.",
+   "grantor": "E. F. Ray, Sr.",
+   "kind": "Power Atty.",
+   "inst_date": "7 10 75",
+   "file_date": "4 1 80",
+   "file_time": "",
+   "book": "194",
+   "page": "997",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Rindle, et al, Thomas L., co-trustee",
+   "grantor": "Wilbourn S. Gibbs, Ind. & Ex., et al",
+   "kind": "Partnership Agrmt.",
+   "inst_date": "8 1 74",
+   "file_date": "6 26 80",
+   "file_time": "",
+   "book": "198",
+   "page": "246",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ray, Ruth L., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Inheritance tax correction",
+   "inst_date": "9 9 80",
+   "file_date": "9 15 80",
+   "file_time": "",
+   "book": "200",
+   "page": "524",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Rasmussen, et al, Carl C., Jr.",
+   "grantor": "Carl C. Rasmussen, et ux",
+   "kind": "Min. D.",
+   "inst_date": "9 15 80",
+   "file_date": "9 29 80",
+   "file_time": "",
+   "book": "200",
+   "page": "751",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Rappenecker, et al, Peggy Burdine",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Rel. O&G Lse",
+   "inst_date": "2 5 81",
+   "file_date": "2 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "97",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ray, Ruth, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "5 8 80",
+   "file_date": "7 17 81",
+   "file_time": "",
+   "book": "208",
+   "page": "675",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Rowan, et al, Randall",
+   "grantor": "J. R. Rowan, et ux",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "1 8 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "165",
+   "remarks": "Description: See Record; surname Rowan written over Randall"
+  },
+  {
+   "grantee": "Rayons, et al, Ruby",
+   "grantor": "Carrie Flynn, et al",
+   "kind": "Ext. Trust Agree.",
+   "inst_date": "2 27 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "675",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 89 of Reverse General Index to Deeds, Martin County, Texas (grantee index, R names). Handwritten; some entries hard to read. Columns for No. of Acres and filing time are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1275,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

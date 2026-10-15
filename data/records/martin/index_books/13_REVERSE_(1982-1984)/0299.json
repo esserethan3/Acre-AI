@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 299,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Moore, et al Dennis H. b/b/a Moore Moore Partnership",
+   "grantor": "Bob Veretto, et al",
+   "kind": "assign of O/R Int",
+   "inst_date": "8 7 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, et al Monta J.",
+   "grantor": "Bob Veretto, et al",
+   "kind": "assign of O/R Int",
+   "inst_date": "8 7 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Montgomery, Kenneth F.",
+   "grantor": "Joe Melton Drilling Co. Inc",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "9 10 84",
+   "file_date": "9 12 84",
+   "file_time": "",
+   "book": "245",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Montgomery, Haile D.",
+   "grantor": "Joe Melton Drilling Co. Inc",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "9 10 84",
+   "file_date": "9 12 84",
+   "file_time": "",
+   "book": "245",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, Ken E.",
+   "grantor": "Clifford V. Coon",
+   "kind": "assign of O&GL",
+   "inst_date": "9 1 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, Ken E.",
+   "grantor": "A. Lightfoot Walker",
+   "kind": "assign of O&GL",
+   "inst_date": "9 1 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Montgomery, Mrs. L. E.",
+   "grantor": "Elenora Caldwell",
+   "kind": "W.D.",
+   "inst_date": "4 25 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Montgomery, Elton M.",
+   "grantor": "Montgomery First Corp.",
+   "kind": "assign of O&GL Royalty & O/R",
+   "inst_date": "7 1 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, Jay H. Oil Property Trust",
+   "grantor": "John H. Moore",
+   "kind": "assign of O/R Roy",
+   "inst_date": "9 1 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, Jay H. Oil Property Trust",
+   "grantor": "John H. Moore",
+   "kind": "assign of O/R Roy",
+   "inst_date": "9 1 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, Jay H. Oil Property Trust",
+   "grantor": "John H. Moore",
+   "kind": "assign of O/R Roy",
+   "inst_date": "8 1 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, et al Welton R.",
+   "grantor": "Welton R. Moore et al",
+   "kind": "Builder & Mechanics Lien contract",
+   "inst_date": "12 13 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "339",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. Description of land column reads 'See Record' on every entry (placed in remarks).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1302,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

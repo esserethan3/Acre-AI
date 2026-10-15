@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 511,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young, Rosie",
+   "grantor": "Cleo Sembeck, t ux",
+   "kind": "W.D.",
+   "inst_date": "2 15 82",
+   "file_date": "2 17 82",
+   "file_time": "",
+   "book": "214",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "York, F.R. (Ron)",
+   "grantor": "Jones + Lyons",
+   "kind": "Assign. O+G Lse.",
+   "inst_date": "10 22 79",
+   "file_date": "6 23 82",
+   "file_time": "",
+   "book": "218",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "York, F.R. (Ron)",
+   "grantor": "Jones + Lyons",
+   "kind": "Assign. O+G Lse.",
+   "inst_date": "10 22 79",
+   "file_date": "6 23 82",
+   "file_time": "",
+   "book": "218",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "York, F.R.",
+   "grantor": "Jones + Lyons",
+   "kind": "Assign. O+G Lse.",
+   "inst_date": "10 15 79",
+   "file_date": "6 23 82",
+   "file_time": "",
+   "book": "218",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "York, F.R.",
+   "grantor": "Jones + Lyons",
+   "kind": "Assign. O+G Lse.",
+   "inst_date": "10 15 79",
+   "file_date": "6 23 82",
+   "file_time": "",
+   "book": "218",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.T. Jr",
+   "grantor": "J.T. Young Sr, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "8 19 82",
+   "file_date": "8 19 82",
+   "file_time": "",
+   "book": "219",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, Joseph",
+   "grantor": "Willie B. Greenwood etal",
+   "kind": "Gift Deed",
+   "inst_date": "9 27 82",
+   "file_date": "10 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "York, et al, Norma Jean",
+   "grantor": "John N. Hill et al",
+   "kind": "Assign of O&GL",
+   "inst_date": "12 2 82",
+   "file_date": "1 10 83",
+   "file_time": "",
+   "book": "223",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Jacob C.",
+   "grantor": "Discovery operating Inc",
+   "kind": "Assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Jacob L. Jr.",
+   "grantor": "Discovery operating, Inc",
+   "kind": "Assign",
+   "inst_date": "1 20 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "R.K. Petex Corp.",
+   "kind": "Assign of OR Roy Int.",
+   "inst_date": "11 14 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "235",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2013 Martin County, Texas, page 73. Columns include Description of Land, No. of Acres (blank). Rest of page empty. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1136,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

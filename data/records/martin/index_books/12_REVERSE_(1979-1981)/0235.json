@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 235,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Middleton, Louise McMillan Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Ck Probate proceeding",
+   "inst_date": "7 7 81",
+   "file_date": "10 29 81",
+   "file_time": "",
+   "book": "211",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Milhollan, etal, Nettie Est, etal",
+   "grantor": "MGF oil Corp.",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "743",
+   "remarks": "See Record; Ced. Trust"
+  },
+  {
+   "grantee": "Milhollan, etal, Nettie Est, etal",
+   "grantor": "MGF oil Corp.",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "747",
+   "remarks": "See Record; Ced. Trust"
+  },
+  {
+   "grantee": "Milhollan, etal, Nettie Est, etal",
+   "grantor": "MGF oil Corp.",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Milhollan, etal, Nettie Ed. Trust Est",
+   "grantor": "MGF oil Corp.",
+   "kind": "Pooling agree",
+   "inst_date": "7 22 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Milhollan, etal, Nettie, Ed. Tr. Est",
+   "grantor": "MGF oil Corp, etal",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Meek, etal, Medin",
+   "grantor": "John L. Cox",
+   "kind": "Designation of Pooled unit",
+   "inst_date": "6 30 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Meek, etal, J. M.",
+   "grantor": "John L. Cox",
+   "kind": "Designation of Pooled unit",
+   "inst_date": "6 30 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "211",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Meek, etal, C",
+   "grantor": "John L. Cox",
+   "kind": "Designation of Pooled unit",
+   "inst_date": "6 30 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, etux, M. A.",
+   "grantor": "J. W. Heidelberg Jr., trustee",
+   "kind": "W.D",
+   "inst_date": "10 22 81",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, Jesse M.",
+   "grantor": "Jim Tom, Inc.",
+   "kind": "W.D",
+   "inst_date": "9 24 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "339",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten, partly hard to read; remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1182,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

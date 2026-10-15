@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 275,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Painter, et ux, C. G.",
+   "grantor": "Gulf Oil Corp, et al",
+   "kind": "Rel.",
+   "inst_date": "12 8 78",
+   "file_date": "2 9 79",
+   "file_time": "",
+   "book": "183",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Painter, et ux, C. G.",
+   "grantor": "Gulf Oil Corp, et al",
+   "kind": "Rel.",
+   "inst_date": "12 8 78",
+   "file_date": "2 9 79",
+   "file_time": "",
+   "book": "183",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Panzer, et al, Harold J.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial assign. O&G Lse",
+   "inst_date": "5 30 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "233",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 67 of Reverse General Index to Deeds, Martin County, Texas. The fourth line (Palomino Oil Company, grantor J. M. Muck et al, O&G Lse, 5 20 81, filed 7 30 81, Book 209 Page 163) is struck through and marked 'Wrong Page', so it is left out. The kind for line 3 is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 439,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

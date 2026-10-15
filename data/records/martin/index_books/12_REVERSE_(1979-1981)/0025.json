@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 25,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Black, et al, W H Jr.",
+   "grantor": "Murray Foakes",
+   "kind": "assign",
+   "inst_date": "1 7 81",
+   "file_date": "9 4 81",
+   "file_time": "",
+   "book": "210",
+   "page": "231",
+   "remarks": "See Record; 'a Partnership' written above grantee"
+  },
+  {
+   "grantee": "Blackman, etal, James R",
+   "grantor": "Staley Gas Co, Inc",
+   "kind": "O&GL",
+   "inst_date": "9 11 81",
+   "file_date": "9 5 81",
+   "file_time": "",
+   "book": "210",
+   "page": "420",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blacker, et al, Spencer",
+   "grantor": "Myrl D Mitchell, dec",
+   "kind": "Contract of Sale & Purchase of land",
+   "inst_date": "7 1 81",
+   "file_date": "10 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blomquist, etal, H L III",
+   "grantor": "Palomino Oil Co",
+   "kind": "assign overriding Royalty int",
+   "inst_date": "10 28 81",
+   "file_date": "10 30 81",
+   "file_time": "",
+   "book": "211",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blomquist, etal, H L III",
+   "grantor": "Palomino Oil Co",
+   "kind": "assign overriding Royalty int",
+   "inst_date": "10 28 81",
+   "file_date": "10 30 81",
+   "file_time": "",
+   "book": "211",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blacker, etal, Charles T",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blacker, etal, Horace",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blacker, etal, Horace",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blacker, etal, Horace",
+   "grantor": "MGF oil corp",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blacker, etal, Charles T.",
+   "grantor": "MGF oil Corp, etal",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blacker, etal, Grady S.",
+   "grantor": "MGF Oil Corp, etal",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blackman, etal, James R.",
+   "grantor": "Tamarack Petro Co Inc, etal",
+   "kind": "Amend agree",
+   "inst_date": "10 7 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blacker, etal, Spencer",
+   "grantor": "Myrl D. Mitchell, etux",
+   "kind": "W.D.",
+   "inst_date": "12 29 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "131",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 21. Surname and given name are separate columns. Description column reads 'See Record' on every line; acres column blank. No file time column present. Handwriting is difficult to read in places and some surname spellings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1380,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

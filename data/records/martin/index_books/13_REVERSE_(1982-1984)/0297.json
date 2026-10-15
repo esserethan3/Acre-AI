@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 297,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Menzer, et al, Dr. William R.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "assign of O,G&M L",
+   "inst_date": "9 29 78",
+   "file_date": "2 23 84",
+   "file_time": "",
+   "book": "237",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, James D.",
+   "grantor": "Ina Allen Jones, et al",
+   "kind": "O&G L",
+   "inst_date": "2 2 84",
+   "file_date": "3 20 84",
+   "file_time": "",
+   "book": "238",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Merchant, et al, Richard C.",
+   "grantor": "Goldking Properties Co, et al",
+   "kind": "assign of Int in O&G L",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Merchant, et al, Richard C.",
+   "grantor": "Goldking Properties Co, et al",
+   "kind": "assign of Int in O&G L",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, Bascom T., Partnership",
+   "grantor": "Gifford I. Mitchell, a Partnership, et al",
+   "kind": "assign O&G L & Int",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menzer, et al, David",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "assign of O&G L",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menzer, et al, David",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "assign of O&G L",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menzer, et al, David",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "assign of O&G L",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menzer, et al, David",
+   "grantor": "Brazos 1983-A Joint Venture, et al",
+   "kind": "assign of O&G L",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell, et al, Judy Earl-Menzer",
+   "grantor": "Oxy Petroleum, Inc, et al",
+   "kind": "Rel of O&G L",
+   "inst_date": "7 2 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "155",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 43 at top right. Rest of page blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1109,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

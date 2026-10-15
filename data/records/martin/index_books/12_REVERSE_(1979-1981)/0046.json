@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 46,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Castle, et ux, L.E.",
+   "grantor": "Martin Homes",
+   "kind": "Release of O&G L.",
+   "inst_date": "11 6 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Castle, et ux, L.E.",
+   "grantor": "Carter-Gifford Oil Co.",
+   "kind": "Release of O&G L.",
+   "inst_date": "11 16 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Casey, M.M., Indiv",
+   "grantor": "2100 oil Co",
+   "kind": "Assign",
+   "inst_date": "12 10 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "110",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Casey, M.M., et al",
+   "grantor": "M.M. Casey et al",
+   "kind": "Assign",
+   "inst_date": "12 11 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "115",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43 at top right. Heading: Reverse General Index to Deeds - Martin County, Texas. The Description of Land column reads 'See Record' on every entry; it is placed in remarks. Rest of the page is blank. The grantor on line 1 may be 'Martin Homes' (handwriting uncertain). Filing time columns are not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 506,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

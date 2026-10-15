@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 315,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Neuman, et al, Irving, Trustee",
+   "grantor": "Rehenan oil corp",
+   "kind": "assign of O&G",
+   "inst_date": "2 1 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neill, et al, Robert G., Jr.",
+   "grantor": "Reyse a Scott, Trustee, etal",
+   "kind": "assign, Bill of Sale convey: assign of O&G Lease and Bill of Sale",
+   "inst_date": "12 31 83",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neill, et al, Robert G., Jr., Trustee",
+   "grantor": "Robert G. Neill, Jr., Trustee",
+   "kind": "assign of O&G Lease and Bill of Sale",
+   "inst_date": "12 31 83",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "650",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only three entries; the rest of the page is blank. The kind-of-instrument handwriting on rows 2 and 3 is cramped and partly illegible, so those transcriptions are approximate. Grantee and grantor names are also partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 482,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

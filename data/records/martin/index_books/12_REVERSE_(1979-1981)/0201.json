@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 201,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a Cott Universal Index No. 1-4 (1961) 'First Search Frequently Occurring Names Below' sheet. It is not a regular grantee/grantor ledger page, and its columns are headed Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. The only handwritten entry is in the Column 1 name field: \"L'Ecluse\" with page 5. It has no grantor, kind of instrument, dates, book or remarks, so I did not put it in rows as a deed entry. The right side has a Key Table for Mixed Names covering L, Ma, Mc, Me, Mi, Mo, Mu, My, N, O, P, Q and R, each with a page number. A side tab reads 'L to R Corporations, Firms and Special'. The margin letter 'A' appears at left. The footer says 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. All other ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 343,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

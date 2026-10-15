@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 478,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "United American, Energy Corp.",
+   "grantor": "Fine \"M\" Properties, et al",
+   "kind": "assign of O/R Roy",
+   "inst_date": "11 1 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "275",
+   "remarks": "Description of land: See Record. The page number appears struck through or overwritten, and the reading 275 is uncertain."
+  },
+  {
+   "grantee": "United American, Energy Corp.",
+   "grantor": "Fine \"M\" Properties, et al",
+   "kind": "assign of O/R Roy",
+   "inst_date": "11 1 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "277",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Valley Industries, Inc., et al",
+   "grantor": "Valley Industries Inc., et al",
+   "kind": "Farmout agree & assign",
+   "inst_date": "10 25 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "76",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten page number 83 at top right. The rest of the page is blank. In row 1 the page number looks struck through or overwritten, but I kept it as an entry because the rest of the line is intact. The kind-of-instrument cells are cramped and hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 472,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MMcML4nEjRvhiFMe9K9v4s"
+ },
+ "read": "2026-10-15 14:21"
+}

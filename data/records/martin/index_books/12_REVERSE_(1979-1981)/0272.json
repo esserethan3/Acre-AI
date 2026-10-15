@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 272,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Odom, R.P., d/b/a Odom Trucking Co.",
+   "grantor": "Bob Davenport",
+   "kind": "Fel. Lien",
+   "inst_date": "2 1 79",
+   "file_date": "2 1 79",
+   "file_time": "",
+   "book": "183",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odom, L.A.",
+   "grantor": "J. L. Hall, etux",
+   "kind": "W.D.",
+   "inst_date": "2 18 46",
+   "file_date": "7 18 79",
+   "file_time": "",
+   "book": "186",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odom, etux, Garth S.",
+   "grantor": "Martin L. Gibson, etal",
+   "kind": "W.D.",
+   "inst_date": "7 16 79",
+   "file_date": "7 19 79",
+   "file_time": "",
+   "book": "186",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Obenchain, Scotta Goodwin, Dec'd",
+   "grantor": "In Re: Estate of: Ina May Maxson, Indep. Exec. of R.L. Maxson, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "10 16 79",
+   "file_date": "11 26 79",
+   "file_time": "",
+   "book": "189",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oglesby, et ux, Willis G.",
+   "grantor": "Ethel of R.L. Maxson, Dec'd",
+   "kind": "W.D.",
+   "inst_date": "1 15 80",
+   "file_date": "1 16 80",
+   "file_time": "",
+   "book": "191",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Briant, Joe Don, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "1 15 80",
+   "file_date": "1 21 80",
+   "file_time": "",
+   "book": "191",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olivas, Mickey",
+   "grantor": "O. J. Fisher",
+   "kind": "W.D.",
+   "inst_date": "2 19 80",
+   "file_date": "2 19 80",
+   "file_time": "",
+   "book": "192",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver, et al, Donald M., Trustee",
+   "grantor": "Roberta M. Regan, Indiv & Ind Exec, etal",
+   "kind": "C/C Deed",
+   "inst_date": "5 2 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver, et al, Donald M.",
+   "grantor": "Donald M. Oliver, et al",
+   "kind": "C/C Resig. of Trustee",
+   "inst_date": "5 2 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Briant, etal, Cody",
+   "grantor": "Milton N. Lewis, Trustee",
+   "kind": "W.D.",
+   "inst_date": "6 16 80",
+   "file_date": "7 9 80",
+   "file_time": "",
+   "book": "198",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olivas, et ux, Albert",
+   "grantor": "O. J. Fisher",
+   "kind": "Correction W.D.",
+   "inst_date": "6 18 80",
+   "file_date": "7 16 80",
+   "file_time": "",
+   "book": "198",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oakes, et al, William V.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign. O&G Ls.",
+   "inst_date": "6 16 80",
+   "file_date": "10 9 80",
+   "file_time": "",
+   "book": "201",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oglesby, Fred M., Jr., Trustee",
+   "grantor": "Bank of Oklahoma, N.A., Trustee, etal",
+   "kind": "Spec. W.D.",
+   "inst_date": "10 10 80",
+   "file_date": "11 4 80",
+   "file_time": "",
+   "book": "201",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Bannon, et al, Norvell",
+   "grantor": "M. L. Yell",
+   "kind": "Gift Deed",
+   "inst_date": "12 1 80",
+   "file_date": "12 2 80",
+   "file_time": "",
+   "book": "202",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Bannon, et al, Norvell",
+   "grantor": "M. L. Yell",
+   "kind": "Gift Deed",
+   "inst_date": "12 1 80",
+   "file_date": "12 2 80",
+   "file_time": "",
+   "book": "202",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Briant, P.M.",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "2 20 81",
+   "file_date": "2 24 81",
+   "file_time": "",
+   "book": "204",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ohland, et al, Bill M.",
+   "grantor": "Bill M. Ohland, et al",
+   "kind": "Assign. W.I. Pt.",
+   "inst_date": "6 25 81",
+   "file_date": "7 29 81",
+   "file_time": "",
+   "book": "209",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oglesby, et ux, Willis C.",
+   "grantor": "Ina May Maxson, Indiv & Ind Exec, etal",
+   "kind": "Warranty Deed",
+   "inst_date": "7 27 81",
+   "file_date": "8 4 81",
+   "file_time": "",
+   "book": "209",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odom, Dec'd, Roy Bryan",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "11 10 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "279",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 63, Reverse General Index to Deeds, Martin County, Texas. Two lines for Oglesby (Fred Morrill and Jack Beal-type entries, Bank of Oklahoma grantor, book 201 p 689) are struck through and marked 'Error', omitted. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2084,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

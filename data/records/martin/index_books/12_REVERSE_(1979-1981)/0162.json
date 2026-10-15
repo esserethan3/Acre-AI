@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 162,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Herzog, et al, Frances Linney",
+   "grantor": "MGF oil Corp., et al",
+   "kind": "amend to Bealing acque",
+   "inst_date": "12 22 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "119",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas, page number 63. Only one line is filled in; the rest are blank. The grantee column is split into Surname and Given Name. The kind of instrument is hard to read (looks like 'amend to Bealing acque'). The description column reads 'See Record', which I put in remarks. There is no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 237,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

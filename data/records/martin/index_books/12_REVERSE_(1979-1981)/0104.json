@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 104,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fair, et al, William R.",
+   "grantor": "Laguna Petroleum Co., et al",
+   "kind": "Assign. O/R",
+   "inst_date": "9 29 80",
+   "file_date": "10 2 80",
+   "file_time": "",
+   "book": "200",
+   "page": "783",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 13 of the Reverse General Index to Deeds, Martin County, Texas (Cott Universal Index form). Only one line carries an entry. The description of land column reads 'See Record' and I put it in remarks. The acres/lot column is blank. The kind of instrument is hard to read; it looks like 'Assign. O/R'. The rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 234,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

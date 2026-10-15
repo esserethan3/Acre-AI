@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 341,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Scurlark, et ux, J. C.",
+   "grantor": "First Federal Savings & Loan Assoc. of Big Spring",
+   "kind": "Release",
+   "inst_date": "3 20 79",
+   "file_date": "3 26 79",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, J.D. Indiv-agent, et al, ?",
+   "grantor": "Clem E. George, et al",
+   "kind": "Rel. O&G Z",
+   "inst_date": "10 2 79",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Katye, ?",
+   "grantor": "Clem E. George, et al",
+   "kind": "Rel. O&G Z",
+   "inst_date": "10 2 79",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Samuel Alton",
+   "grantor": "Clem E. George, et al",
+   "kind": "Rel. O&G Z",
+   "inst_date": "10 2 79",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, David Edwars",
+   "grantor": "Clem E. George, et al",
+   "kind": "Rel. O&G Z",
+   "inst_date": "10 2 79",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, William W.",
+   "grantor": "Clem E. George, et al",
+   "kind": "Rel. O&G Z",
+   "inst_date": "10 2 79",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Rayburn",
+   "grantor": "Clem E. George, et al",
+   "kind": "Rel. O&G Z",
+   "inst_date": "10 2 79",
+   "file_date": "10 22 79",
+   "file_time": "",
+   "book": "188",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scarbaraugh, et al, Marylunn",
+   "grantor": "Rial Oil Co.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "11 13 79",
+   "file_date": "11 13 79",
+   "file_time": "",
+   "book": "189",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Shelly",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O&G Mz",
+   "inst_date": "1 31 80",
+   "file_date": "3 17 80",
+   "file_time": "",
+   "book": "194",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scurlark, et ux, Warren C.",
+   "grantor": "Cleo Scurlark, et al",
+   "kind": "W.D.",
+   "inst_date": "3 31 80",
+   "file_date": "3 31 80",
+   "file_time": "",
+   "book": "194",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scobley, et al, Ellis H.",
+   "grantor": "Clyde R. Harris, et al",
+   "kind": "Cont. Assign. Title",
+   "inst_date": "4 1 80",
+   "file_date": "8 21 80",
+   "file_time": "",
+   "book": "200",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scoggins, dec, Calvin L.",
+   "grantor": "First Nat'l Bank of Stanton",
+   "kind": "Rel.",
+   "inst_date": "8 29 80",
+   "file_date": "8 29 80",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scurlark, et al, W. C.",
+   "grantor": "W. C. Scurlark, et al",
+   "kind": "M&M + Assign.",
+   "inst_date": "12 31 80",
+   "file_date": "2 16 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scurlark, et al, Cleo",
+   "grantor": "Mid State Homes, Inc",
+   "kind": "Rel. M&M Z",
+   "inst_date": "1 30 81",
+   "file_date": "2 16 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scurlark, et al, Ivy Lee",
+   "grantor": "Mid State Homes, Inc",
+   "kind": "Rel. M&M Z",
+   "inst_date": "1 30 81",
+   "file_date": "2 16 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scurlark, et al, Cleo",
+   "grantor": "Mid States Homes, Inc",
+   "kind": "Rel. M&M Z",
+   "inst_date": "1 30 81",
+   "file_date": "2 16 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scurlark, et al, Ivy Lee",
+   "grantor": "Mid States Homes, Inc",
+   "kind": "Rel. M&M Z",
+   "inst_date": "1 30 81",
+   "file_date": "2 16 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Ronald E.",
+   "grantor": "Eulane Scott, et Vir",
+   "kind": "Royalty Deed",
+   "inst_date": "7 27 81",
+   "file_date": "8 6 81",
+   "file_time": "",
+   "book": "209",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Ronald E.",
+   "grantor": "Eulane Scott, et Vir",
+   "kind": "Royalty Deed",
+   "inst_date": "7 27 81",
+   "file_date": "8 6 81",
+   "file_time": "",
+   "book": "209",
+   "page": "375",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 5, Reverse General Index to Deeds, Martin County, Texas. Line 'Schmidt, Trustee Katherine C' (Royalty Deed 11 29 80, filed 8 3 81, 209/289) is struck through and marked 'Error', so omitted. Last line 'Schaafsma(?), Clifford T. / Duane J. Mazze, Assign O/R, 1 1 82, filed 11 19 81, marked 'Wrong Page' and crossed out, omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2127,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XsKjstERsL2aCfBMtmqonL"
+ },
+ "read": "2026-10-15 14:21"
+}

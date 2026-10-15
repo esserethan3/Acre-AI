@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 147,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gulf Oil Corp, et al",
+   "grantor": "Lila C. Pulson, et vir",
+   "kind": "R.D. order",
+   "inst_date": "12 14 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "804",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', handwritten page number 103 at top left. Only one line is filled in; the rest are blank. The grantee is not split into surname and given name columns. The grantor's name, the kind of instrument and the page number are hard to read, so those are best guesses. 'See Record' in the description column is placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 237,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

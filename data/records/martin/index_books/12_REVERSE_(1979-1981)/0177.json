@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 177,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Imler, Robert C.",
+   "grantor": "First Nat'l Bank in Dallas, trustee, et al",
+   "kind": "O&G L",
+   "inst_date": "12 26 78",
+   "file_date": "1 17 79",
+   "file_time": "",
+   "book": "183",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, James Bradley",
+   "grantor": "J. C. Ingram, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 26 79",
+   "file_date": "5 1 79",
+   "file_time": "",
+   "book": "185",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Isaacs, Truman L. \"Ike\"",
+   "grantor": "Surety Ins. Co. of California",
+   "kind": "Revocation of P.O.A.",
+   "inst_date": "10 29 79",
+   "file_date": "11 1 79",
+   "file_time": "",
+   "book": "188",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, Imogene",
+   "grantor": "C. C. Grigg, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 2 79",
+   "file_date": "1 23 80",
+   "file_time": "",
+   "book": "191",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Isbell, et al, Linda Cowden",
+   "grantor": "National Cooperative Refinery Assn.",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 26 79",
+   "file_date": "1 25 80",
+   "file_time": "",
+   "book": "191",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Isbell, et al, Linda Cowden",
+   "grantor": "H. S. Barger",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 12 79",
+   "file_date": "1 25 80",
+   "file_time": "",
+   "book": "191",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Isbell, et al, Linda Cowden",
+   "grantor": "Topaz Glantz, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 3 79",
+   "file_date": "1 25 80",
+   "file_time": "",
+   "book": "191",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Isbell, et al, Linda Cowden",
+   "grantor": "William Krueger",
+   "kind": "Rel. O&G L",
+   "inst_date": "11 26 79",
+   "file_date": "1 25 80",
+   "file_time": "",
+   "book": "191",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Isbell, et al, Linda Cowden",
+   "grantor": "Texas City Refining, Inc.",
+   "kind": "Rel. O&G L",
+   "inst_date": "11 28 79",
+   "file_date": "1 25 80",
+   "file_time": "",
+   "book": "191",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Isbell, et al, Linda Cowden",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "11 19 79",
+   "file_date": "1 25 80",
+   "file_time": "",
+   "book": "191",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ireton, et al, Jayne Anne",
+   "grantor": "Sun Oil Co., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "1 31 80",
+   "file_date": "2 13 80",
+   "file_time": "",
+   "book": "192",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Isbell, et al, Linda Cowden",
+   "grantor": "Enearch Exploration, Inc., et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "2 7 80",
+   "file_date": "5 5 80",
+   "file_time": "",
+   "book": "196",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, et al, Weleta Kaye",
+   "grantor": "International Oil & Gas Corp.",
+   "kind": "Assign. O&L",
+   "inst_date": "11 20 79",
+   "file_date": "6 27 80",
+   "file_time": "",
+   "book": "198",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, L. Edward, Jr.",
+   "grantor": "L. E. Cowden, et ux",
+   "kind": "Min. D",
+   "inst_date": "6 9 80",
+   "file_date": "7 2 80",
+   "file_time": "",
+   "book": "198",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, William Alex",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "8 22 80",
+   "file_date": "9 8 80",
+   "file_time": "",
+   "book": "200",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ireton, et al, Mrs. Jack, Jr.",
+   "grantor": "Diamond Shamrock Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 15 80",
+   "file_date": "10 23 80",
+   "file_time": "",
+   "book": "201",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ireton, et al, Jack Bailey",
+   "grantor": "George Van Husen",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 22 80",
+   "file_date": "12 15 80",
+   "file_time": "",
+   "book": "202",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, Jr., L. Edward",
+   "grantor": "Trinity Production Co.",
+   "kind": "Assign. OR Int.",
+   "inst_date": "3 2 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "174",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, Jr., L. Edward",
+   "grantor": "W. W. LaForce, Jr.",
+   "kind": "Assign. OR Int.",
+   "inst_date": "7 28 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, Jr., L. Edward",
+   "grantor": "W. W. LaForce, Jr.",
+   "kind": "Assign. OR Int.",
+   "inst_date": "7 28 81",
+   "file_date": "8 20 81",
+   "file_time": "",
+   "book": "209",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ireton, Danny Keith",
+   "grantor": "Leeon D. Davis, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 16 81",
+   "file_date": "11 25 81",
+   "file_time": "",
+   "book": "212",
+   "page": "455",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75; Martin County, Texas Reverse General Index to Deeds. One line (Inge, et al, Juliette / George W. Knox, et al atty-in-fact, O&G L, 11 6 81, filed 11 13 81, Book 212 p. 213) is struck through and marked 'Error', so it was omitted. Some words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2257,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

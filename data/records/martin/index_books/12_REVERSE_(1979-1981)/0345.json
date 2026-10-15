@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 345,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Shorter, et al, Lowell Delwin",
+   "grantor": "Lowell Delwin Shorter, et al",
+   "kind": "M M X",
+   "inst_date": "2 18 81",
+   "file_date": "2 20 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "578",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, Lowell Delwin",
+   "grantor": "L. A. Shorter, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "2 18 81",
+   "file_date": "2 20 81",
+   "file_time": "",
+   "book": "204",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, et al, Art",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 23 80",
+   "file_date": "3 25 81",
+   "file_time": "",
+   "book": "205",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, et al, Art",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 22 80",
+   "file_date": "3 25 81",
+   "file_time": "",
+   "book": "205",
+   "page": "238",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shuman, et al, Irving",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "4 28 81",
+   "file_date": "4 29 81",
+   "file_time": "",
+   "book": "206",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schuelke, et al, Herbert A.",
+   "grantor": "Herbert A. Schuelke, et al",
+   "kind": "Correction Deed",
+   "inst_date": "10 13 78",
+   "file_date": "5 6 81",
+   "file_time": "",
+   "book": "206",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, et al, Art",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 2 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, et al, Art",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign O/R Int",
+   "inst_date": "6 1 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, et al, Art",
+   "grantor": "RX Petroleum Corp.",
+   "kind": "Assign O/R Int",
+   "inst_date": "6 1 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, et al, Jarrell Travis",
+   "grantor": "Clarence C. Shorter, et ux",
+   "kind": "Min. D.",
+   "inst_date": "6 29 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, et al, Oscar Calvert",
+   "grantor": "Clarence C. Shorter, et ux",
+   "kind": "Min. D.",
+   "inst_date": "6 29 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, et al, Jarrell Travis",
+   "grantor": "Clarence C. Shorter, et ux",
+   "kind": "Min. D.",
+   "inst_date": "6 29 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, et al, Oscar Calvert",
+   "grantor": "Clarence C. Shorter, et ux",
+   "kind": "Min. D.",
+   "inst_date": "6 29 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, et al, Jarrell Travis",
+   "grantor": "Clarence C. Shorter, et ux",
+   "kind": "Min. Lse.",
+   "inst_date": "6 29 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, et al, Oscar Calvert",
+   "grantor": "Clarence C. Shorter, et ux",
+   "kind": "Min. Lease",
+   "inst_date": "6 29 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, Katherine C., Trustee",
+   "grantor": "Katherine C. Schmidt",
+   "kind": "Roy. D.",
+   "inst_date": "11 29 80",
+   "file_date": "8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, Lowell D. et al",
+   "grantor": "Lowell D. Shorter, et al",
+   "kind": "Ratify of O&G L",
+   "inst_date": "7 29 81",
+   "file_date": "8 10 81",
+   "file_time": "",
+   "book": "209",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, Lowell D. et ux",
+   "grantor": "John A. Currie, Indiv & Ind Exec, & Trustee, et al",
+   "kind": "Correct Warranty Deed",
+   "inst_date": "1 21 77",
+   "file_date": "9 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, et al, Katherine C., agr. + Declaration of Trust",
+   "grantor": "Francis G. Cuney, Sur. Tr, et al",
+   "kind": "Roy. D.",
+   "inst_date": "2 28 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "84",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, et al, Art",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign Int in O.G.L.",
+   "inst_date": "7 1 80",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "732",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas (Grantee index, S section). Row 19 grantee has an overwritten/crossed first line 'Schmidt' beneath 'Shorter, Lowell D. et ux'; combined as best as possible. Descriptions column reads 'See Record' on each line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2195,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XsKjstERsL2aCfBMtmqonL"
+ },
+ "read": "2026-10-15 14:21"
+}

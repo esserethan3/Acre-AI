@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 126,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Federal Land Bank of Texas",
+   "grantor": "First Nat'l Bank Stanton, Tex",
+   "kind": "Transfer & Assign Rats & Rent Div Orders",
+   "inst_date": "12 3 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "559",
+   "remarks": "grantor line also reads: Maurine Mann, Indiv & as Indep Exec, et al"
+  },
+  {
+   "grantee": "First Nat'l Bank Midland, et al",
+   "grantor": "Edith Wemple, Indiv & as Trustee, et al",
+   "kind": "Rats & Rent Div Orders",
+   "inst_date": "10 28 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "563",
+   "remarks": ""
+  },
+  {
+   "grantee": "First Nat'l Bank Midland, Tex, et al",
+   "grantor": "Edith Wemple, Indiv & as Trustee, et al",
+   "kind": "Rats & Rent Div Orders",
+   "inst_date": "10 9 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "571",
+   "remarks": ""
+  },
+  {
+   "grantee": "Finance America Credit Corp of Dallas, Tex",
+   "grantor": "Ingall Capital Corp",
+   "kind": "Transfer of Lien",
+   "inst_date": "7 13 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "677",
+   "remarks": ""
+  },
+  {
+   "grantee": "First Interstate Bank of New Mexico, Lea County, Hobbs",
+   "grantor": "Leta E. Pilon",
+   "kind": "R.D. Order",
+   "inst_date": "12 14 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "804",
+   "remarks": ""
+  },
+  {
+   "grantee": "First Nat'l Bank Stanton, Tex",
+   "grantor": "Claude C. Rogers Jr",
+   "kind": "Transfer of Lien",
+   "inst_date": "12 18 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "8",
+   "page": "285",
+   "remarks": ""
+  },
+  {
+   "grantee": "First Nat'l Bank Midland, Tex, et al",
+   "grantor": "Gerald Fitz Gerald, Jr, Indep Exec, et al",
+   "kind": "Rental Division Orders",
+   "inst_date": "11 17 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "19",
+   "remarks": ""
+  },
+  {
+   "grantee": "First Savings & Loan Assoc",
+   "grantor": "Jesse M. Miller",
+   "kind": "W.D.",
+   "inst_date": "12 18 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "199",
+   "remarks": ""
+  },
+  {
+   "grantee": "Farmers Home Admin, et al",
+   "grantor": "Robert B Kogar, etux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "203",
+   "remarks": ""
+  },
+  {
+   "grantee": "Farmers Home Admin, et al",
+   "grantor": "Robert B Kogar, etux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "205",
+   "remarks": ""
+  },
+  {
+   "grantee": "Farmers Home Admin, et al",
+   "grantor": "Robert B Kogar, etux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "207",
+   "remarks": ""
+  },
+  {
+   "grantee": "Farmers Home Admin, et al",
+   "grantor": "Robert B Kogar, etux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "209",
+   "remarks": ""
+  },
+  {
+   "grantee": "Farmers Home Admin, et al",
+   "grantor": "Robert B Kogar, etux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "211",
+   "remarks": ""
+  },
+  {
+   "grantee": "Farmers Home Admin, et al",
+   "grantor": "Robert B Kogar, etux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "213",
+   "remarks": ""
+  },
+  {
+   "grantee": "Farmers Home Admin, et al",
+   "grantor": "Robert B Kogar, etux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "215",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 101. The description column reads 'See Record' on every line. One line (Finance America Credit Corp, grantor Howard W. Thomas Jr etux, Release of Lien, 12 9 81, filed 12 11 81, book 8 page 277) is marked 'Error' in the margin and was left out. The Finance America Credit Corp line (book 212 page 677) has overwritten book numbers. Row 2 and 3 grantors were hard to separate because of overlapping text.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1734,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 105,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Farris, Irene Bogle",
+   "grantor": "First City Nat'l Bank, Houston, Trustee, et al",
+   "kind": "Roy D. Assign",
+   "inst_date": "8 9 78",
+   "file_date": "2 7 79",
+   "file_time": "",
+   "book": "183",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farrow, et al, Paul",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign O/R Int",
+   "inst_date": "12 13 78",
+   "file_date": "2 20 79",
+   "file_time": "",
+   "book": "183",
+   "page": "813",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farrow, et al, Paul",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign O/R Int",
+   "inst_date": "5 21 79",
+   "file_date": "5 25 79",
+   "file_time": "",
+   "book": "185",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, et al, David",
+   "grantor": "Murphy H. Baxter, et al",
+   "kind": "Assign Gas Contract",
+   "inst_date": "1 1 79",
+   "file_date": "6 22 79",
+   "file_time": "",
+   "book": "186",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, et al, Murray",
+   "grantor": "Holt Cattle Corp",
+   "kind": "Assign O&G L",
+   "inst_date": "12 5 78",
+   "file_date": "10 11 79",
+   "file_time": "",
+   "book": "198",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, et al, Murray",
+   "grantor": "Robert B. Holt",
+   "kind": "Assign O&G L",
+   "inst_date": "12 5 78",
+   "file_date": "10 11 79",
+   "file_time": "",
+   "book": "186",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, et al, Murray",
+   "grantor": "Sparks Producing, Inc.",
+   "kind": "Assign",
+   "inst_date": "10 30 79",
+   "file_date": "11 12 79",
+   "file_time": "",
+   "book": "189",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farrow, et al, Paul",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 29 79",
+   "file_date": "11 21 79",
+   "file_time": "",
+   "book": "189",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farrington, et al, L.C.",
+   "grantor": "Mole Operating Co, Inc.",
+   "kind": "Assign O/R Int",
+   "inst_date": "8 13 81",
+   "file_date": "8 28 80",
+   "file_time": "",
+   "book": "200",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farrington, et al, L.C.",
+   "grantor": "Mole Operating Co, Inc.",
+   "kind": "Assign O/R Int",
+   "inst_date": "6 1 80",
+   "file_date": "9 15 80",
+   "file_time": "",
+   "book": "200",
+   "page": "530",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farquhar, et al, Evelyn Lucille",
+   "grantor": "Evelyn Lucille Farquhar, et al",
+   "kind": "Indenture Trust",
+   "inst_date": "9 29 80",
+   "file_date": "10 8 80",
+   "file_time": "",
+   "book": "201",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farrington, et al, L.C.",
+   "grantor": "Mole Operating Co, Inc, et al",
+   "kind": "Assign O/R",
+   "inst_date": "6 1 80",
+   "file_date": "10 15 80",
+   "file_time": "",
+   "book": "201",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farquhar, Evelyn Lucille",
+   "grantor": "Don Allen Farquhar",
+   "kind": "Indenture to Outlot 2",
+   "inst_date": "6 3 81",
+   "file_date": "8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Faria, et ux, Preston R",
+   "grantor": "First Federal Savings & Loan Assn, Big Spring",
+   "kind": "D.T. Part. Rel.",
+   "inst_date": "8 3 81",
+   "file_date": "9 4 81",
+   "file_time": "",
+   "book": "210",
+   "page": "255",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 15. Handwritten entries; the remainder of the page is blank. Kind of instrument entries are hard to read and partly guessed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1497,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

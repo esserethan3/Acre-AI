@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 127,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Galloway, etal, Mary Helen",
+   "grantor": "Margaret Gethman Nichols, etal",
+   "kind": "Amt D.O.",
+   "inst_date": "3 10 81",
+   "file_date": "4 27 81",
+   "file_time": "",
+   "book": "206",
+   "page": "479",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas, page number 31. Only one line has an entry; the rest of the page is blank. The description column reads 'See Record'; I put it in remarks. Kind of instrument is uncertain, possibly 'Amt D.O.' (reads 'Amt D.O.'). Grantor reading is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 241,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

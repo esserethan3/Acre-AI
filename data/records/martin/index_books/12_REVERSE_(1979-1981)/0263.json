@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 263,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Naumann, et al, H. Jack, agent + Atty in fact",
+   "grantor": "Walter C. Hubbard, et al",
+   "kind": "Assign",
+   "inst_date": "10 9 78",
+   "file_date": "3 15 79",
+   "file_time": "",
+   "book": "184",
+   "page": "331",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Naumann, et al, H. Jack, Agent A-I-F",
+   "grantor": "Exxon Corp., by A-I-F",
+   "kind": "Assign O/R",
+   "inst_date": "3 1 79",
+   "file_date": "5 9 79",
+   "file_time": "",
+   "book": "185",
+   "page": "430",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Naumann, et al, H. Jack, Agent A-I-F",
+   "grantor": "Exxon Corp., by A-I-F",
+   "kind": "Assign O/R",
+   "inst_date": "3 1 79",
+   "file_date": "5 9 79",
+   "file_time": "",
+   "book": "185",
+   "page": "433",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Nance, et al, M. H.",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Rel. D.B.M.X.",
+   "inst_date": "8 29 79",
+   "file_date": "8 31 79",
+   "file_time": "",
+   "book": "187",
+   "page": "316",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Nail, James H., Jr., Trustee",
+   "grantor": "Texaco, Inc., et al",
+   "kind": "Rel.",
+   "inst_date": "11 25 79",
+   "file_date": "12 17 79",
+   "file_time": "",
+   "book": "190",
+   "page": "368",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Naumann, Jack",
+   "grantor": "Hubbard, Walter C.",
+   "kind": "Partial Assign O&X",
+   "inst_date": "6 1 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "247",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Naretta, Mary Margaret",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Partial Assign O&X",
+   "inst_date": "6 1 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "265",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Naretta, Mary Margaret",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Partial Assign O&X",
+   "inst_date": "6 1 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "273",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Nalle, et al, Alan W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign O+G&X",
+   "inst_date": "4 28 81",
+   "file_date": "4 29 81",
+   "file_time": "",
+   "book": "206",
+   "page": "525",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Naumann, et al, H. Jack, agent + A-I-F",
+   "grantor": "Exxon Corp., et al",
+   "kind": "Assign",
+   "inst_date": "4 30 81",
+   "file_date": "7 10 81",
+   "file_time": "",
+   "book": "208",
+   "page": "644",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Naumann, et al, N. Jack, A-I-F",
+   "grantor": "Sam Saleh, et al",
+   "kind": "Ratg of O.G.&M.L.",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "95",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Naumann, et al, N. Jack, A-I-F",
+   "grantor": "John Saleh, et al",
+   "kind": "Ratg of O.G.&M.L.",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "97",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 53, Reverse General Index to Deeds, Martin County, Texas. Two lines are struck through/marked Error and omitted: a line (Nelson, LaVaughn Jane, ... Estate of; C/C Death, 4 4 79, filed 12 11 79, 190/399) marked 'Error', and a line (Newman, Janie; Dobbin Cruteher; 9 15 80, filed 11 20 80, 202/167) marked 'Error wrong page'. Some readings of kinds/names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1473,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

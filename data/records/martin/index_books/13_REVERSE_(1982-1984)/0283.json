@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 283,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McAlister, Decd O.H.",
+   "grantor": "In Re: Est of",
+   "kind": "Order admitting will to Probate",
+   "inst_date": "7 27 82",
+   "file_date": "7 27 82",
+   "file_time": "",
+   "book": "218",
+   "page": "611",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAlister, Decd O.H.",
+   "grantor": "In Re: Est of",
+   "kind": "CC Probate Proceeding",
+   "inst_date": "6 4 81",
+   "file_date": "7 27 82",
+   "file_time": "",
+   "book": "218",
+   "page": "214",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAlister, Decd O.H.",
+   "grantor": "In Re Est of",
+   "kind": "CC Probate Proceeding",
+   "inst_date": "8 20 82",
+   "file_date": "8 25 82",
+   "file_time": "",
+   "book": "219",
+   "page": "469",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAlister, Decd O.H.",
+   "grantor": "In Re: Est of",
+   "kind": "Letters testamentary",
+   "inst_date": "8 19 82",
+   "file_date": "8 25 82",
+   "file_time": "",
+   "book": "219",
+   "page": "481",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAlister, Decd Ida K.",
+   "grantor": "In Re: Est of",
+   "kind": "CC Probate Proceeding",
+   "inst_date": "8 20 82",
+   "file_date": "8 25 82",
+   "file_time": "",
+   "book": "219",
+   "page": "483",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAlister, Decd Ida K.",
+   "grantor": "In Re: Est of",
+   "kind": "Letters testamentary",
+   "inst_date": "8 19 82",
+   "file_date": "8 25 82",
+   "file_time": "",
+   "book": "219",
+   "page": "516",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAlpine, etal M",
+   "grantor": "John L. Cox",
+   "kind": "Rel of O&GL",
+   "inst_date": "8 25 82",
+   "file_date": "8 31 82",
+   "file_time": "",
+   "book": "219",
+   "page": "672",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McBride, George",
+   "grantor": "Midland Nat'l Bank, Midland, Tex. Trustee",
+   "kind": "Assign",
+   "inst_date": "9 1 82",
+   "file_date": "9 15 82",
+   "file_time": "",
+   "book": "220",
+   "page": "209",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAnelly, etal Billy",
+   "grantor": "McCann Corp",
+   "kind": "Part assign OG&ML",
+   "inst_date": "2 17 83",
+   "file_date": "2 17 83",
+   "file_time": "",
+   "book": "225",
+   "page": "180",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAnelly, etal Billy",
+   "grantor": "McCann Corp",
+   "kind": "Part assign OG&ML",
+   "inst_date": "4 13 83",
+   "file_date": "4 21 83",
+   "file_time": "",
+   "book": "227",
+   "page": "325",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAnelly, etal Billy",
+   "grantor": "McCann Corp",
+   "kind": "Part assign OG&ML",
+   "inst_date": "4 13 83",
+   "file_date": "4 21 83",
+   "file_time": "",
+   "book": "227",
+   "page": "331",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAnelly, etal Billy",
+   "grantor": "Jimmy Hemon",
+   "kind": "Assign",
+   "inst_date": "4 12 83",
+   "file_date": "5 24 83",
+   "file_time": "",
+   "book": "228",
+   "page": "191",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAnelly, etal Bill dba",
+   "grantor": "Bill McAnelly",
+   "kind": "Assign",
+   "inst_date": "4 7 83",
+   "file_date": "5 24 83",
+   "file_time": "",
+   "book": "228",
+   "page": "189",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAnelly, etal Bill E.",
+   "grantor": "McCann Corp, etal",
+   "kind": "Correct assign OG&ML",
+   "inst_date": "12 12 83",
+   "file_date": "1 3 84",
+   "file_time": "",
+   "book": "235",
+   "page": "501",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAnelly, etal Bill E.",
+   "grantor": "McCann Corp, etal",
+   "kind": "Correct assign OG&ML",
+   "inst_date": "12 12 83",
+   "file_date": "1 3 84",
+   "file_time": "",
+   "book": "235",
+   "page": "505",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAnelly, etal Bill E.",
+   "grantor": "McCann Corp, etal",
+   "kind": "Correct assign of OG&ML",
+   "inst_date": "12 12 83",
+   "file_date": "1 3 84",
+   "file_time": "",
+   "book": "235",
+   "page": "510",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAnelly, etal Bill E.",
+   "grantor": "McCann Corp, etal",
+   "kind": "Correct assign OG&ML",
+   "inst_date": "12 12 83",
+   "file_date": "1 3 84",
+   "file_time": "",
+   "book": "235",
+   "page": "515",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "McAlister, Susan Ann",
+   "grantor": "O. Harley McAlister, II",
+   "kind": "Conveyance of oil royalty",
+   "inst_date": "1 1 84",
+   "file_date": "2 1 84",
+   "file_time": "",
+   "book": "236",
+   "page": "572",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 27, Reverse General Index to Deeds, Martin County, Texas. One line (McAnelly, etal Bill, with 'Error' written and struck through, with a note) between the Billy and Bill dba entries was omitted. Handwritten kinds are partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1896,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

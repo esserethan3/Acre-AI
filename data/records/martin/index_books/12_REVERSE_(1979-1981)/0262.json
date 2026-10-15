@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 262,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McCormick operating Company, Dorsey unit",
+   "grantor": "McCormick Properties Inc, et al",
+   "kind": "Oil Unit Designation",
+   "inst_date": "9 4 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "990",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick operating Co, et al, Dorsey Unit",
+   "grantor": "McCormick Properties Inc, et al",
+   "kind": "Oil Unit Designat",
+   "inst_date": "9 4 81",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick operating Co, et al, Dorsey Unit",
+   "grantor": "McCormick Properties Inc, et al",
+   "kind": "Oil Unit Designat",
+   "inst_date": "9 4 81",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "500",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller & Floyd",
+   "grantor": "Brazos Petro Co",
+   "kind": "Assign & overriding Roy",
+   "inst_date": "12 10 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "813",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties Inc, et al",
+   "grantor": "McCormick Properties Inc, et al",
+   "kind": "Amend & Assign",
+   "inst_date": "10 14 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miranda Energy Corp, et al",
+   "grantor": "OPC Exploration Inc as managing venture, et al",
+   "kind": "Assigng O&G L",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miranda Energy Co, Tex Gen Partnership, etal",
+   "grantor": "OPC Exploration Inc as managing venture, et al",
+   "kind": "Assigng O&G L",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "69",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 101 handwritten at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantee column has surname/given name split but entries span both columns. Handwriting is hard to read; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 841,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HUcPAMWof7DFFZN1KUbKWW"
+ },
+ "read": "2026-10-15 14:21"
+}

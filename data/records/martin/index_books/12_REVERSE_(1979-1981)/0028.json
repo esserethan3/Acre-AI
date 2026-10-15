@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 28,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bowlin, et al, Fred",
+   "grantor": "Fred Bowlin, et al",
+   "kind": "MM&S",
+   "inst_date": "4 5 79",
+   "file_date": "4 10 79",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boynton, et al, Morrow H.",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Del. Shown",
+   "inst_date": "11 16 79",
+   "file_date": "11 26 79",
+   "file_time": "",
+   "book": "189",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd, et al, Lela H.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Desig. of Pooled Unit",
+   "inst_date": "2 4 80",
+   "file_date": "2 5 80",
+   "file_time": "",
+   "book": "192",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowlin, et al, Fred",
+   "grantor": "Fred Bowlin, et al",
+   "kind": "Ext. of Road Easement",
+   "inst_date": "4 1 80",
+   "file_date": "4 11 80",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowen, C.A., Jr.",
+   "grantor": "R X Petroleum Corp.",
+   "kind": "Partial Assign. O&G Lse.",
+   "inst_date": "6 1 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd, C.E., III",
+   "grantor": "Guilford L. Jones",
+   "kind": "O&G Lse.",
+   "inst_date": "4 24 80",
+   "file_date": "6 26 80",
+   "file_time": "",
+   "book": "158",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd, C.E., III",
+   "grantor": "Guilford L. Jones",
+   "kind": "Pooling Agreem.",
+   "inst_date": "10 29 80",
+   "file_date": "11 17 80",
+   "file_time": "",
+   "book": "202",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bott, et al, Lewis 2. & Jean J.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "12 16 80",
+   "file_date": "12 16 80",
+   "file_time": "",
+   "book": "202",
+   "page": "666",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bott, et al, Lewis E. & Jean S.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "4 28 81",
+   "file_date": "4 29 81",
+   "file_time": "",
+   "book": "206",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyce, et al, Oliver",
+   "grantor": "Hall Kennedy, et al",
+   "kind": "Correct. Deed",
+   "inst_date": "2 17 76",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "565",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 27. Handwritten entries; the remaining lines are blank. The 'See Record' text is in the description-of-land column. Some kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1118,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

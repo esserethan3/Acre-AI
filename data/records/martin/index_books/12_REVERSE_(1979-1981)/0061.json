@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 61,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Crouch, et al, J. H., Jr.",
+   "grantor": "J. H. Crouch, Jr., et al",
+   "kind": "Amend. to Mayo Day Rights O&G?",
+   "inst_date": "9 29 80",
+   "file_date": "11 14 80",
+   "file_time": "",
+   "book": "202",
+   "page": "423",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Crouch, et al, J. H., Jr.",
+   "grantor": "Guymaker, et al",
+   "kind": "Amend. O&G Lse",
+   "inst_date": "12 2 80",
+   "file_date": "12 5 80",
+   "file_time": "",
+   "book": "202",
+   "page": "420",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Crum, et al, Mary Ella",
+   "grantor": "Tom Brown, Jr., et al",
+   "kind": "Rel. O&G Lse",
+   "inst_date": "12 10 80",
+   "file_date": "12 17 80",
+   "file_time": "",
+   "book": "202",
+   "page": "647",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Crownover, et al, Frank",
+   "grantor": "MBF 80 Ltd., et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "12 11 80",
+   "file_date": "12 18 80",
+   "file_time": "",
+   "book": "202",
+   "page": "675",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Crofoot, et al, Jay",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "2 17 81",
+   "file_date": "2 19 81",
+   "file_time": "",
+   "book": "204",
+   "page": "273",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Crofoot, et al, Terry",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "2 17 81",
+   "file_date": "2 19 81",
+   "file_time": "",
+   "book": "204",
+   "page": "273",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Crownover, et al, Frank",
+   "grantor": "MBF 80 Ltd., a Limited Partnership, et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "2 10 81",
+   "file_date": "4 9 81",
+   "file_time": "",
+   "book": "205",
+   "page": "779",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Crofoot, et al, Jay",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Part. assign. of O&G L",
+   "inst_date": "8 6 81",
+   "file_date": "8 7 81",
+   "file_time": "",
+   "book": "209",
+   "page": "397",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Crulup, Georgie C., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "Authenticated cert. Probate Proceed. Inherit. tax cert",
+   "inst_date": "2 27 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "593",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Crulup, Georgie C., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "Inherit. tax cert. m/s due",
+   "inst_date": "2 10 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "606",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 57. Heading: Reverse General Index to Deeds, Martin County, Texas. Kind-of-instrument entries are cramped and partly illegible. Some marginal marks on the right.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1165,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

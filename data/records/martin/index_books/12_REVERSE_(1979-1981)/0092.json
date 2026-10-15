@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 92,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Echols, et ux, Donnell",
+   "grantor": "Carson Echols, et ux",
+   "kind": "C/C Min. D.",
+   "inst_date": "1 17 79",
+   "file_date": "1 17 79",
+   "file_time": "",
+   "book": "183",
+   "page": "278",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, et ux, Donnell",
+   "grantor": "Carson Echols, et ux",
+   "kind": "C/C Min. D.",
+   "inst_date": "1 17 79",
+   "file_date": "1 17 79",
+   "file_time": "",
+   "book": "183",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, Harry, Dei'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "5 1 79",
+   "file_date": "5 4 79",
+   "file_time": "",
+   "book": "185",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwards, et al, Steve",
+   "grantor": "Steve Edwards, et al",
+   "kind": "MTA",
+   "inst_date": "9 17 79",
+   "file_date": "1 18 80",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, Harry, Dei'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Dup. Order Intestate",
+   "inst_date": "2 15 80",
+   "file_date": "2 26 80",
+   "file_time": "",
+   "book": "193",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwards, Melvin W.",
+   "grantor": "Kenneth W. Williams, ux",
+   "kind": "W.D.",
+   "inst_date": "1 23 80",
+   "file_date": "4 1 80",
+   "file_time": "",
+   "book": "194",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, Maude, Dei'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "2 1 80",
+   "file_date": "6 3 80",
+   "file_time": "",
+   "book": "197",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, Harry, Dei'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "2 8 80",
+   "file_date": "6 3 80",
+   "file_time": "",
+   "book": "197",
+   "page": "412",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earhart, et al, Dorothy Dale",
+   "grantor": "First Nat'l Bank, ? , ex, trustee, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "4 25 80",
+   "file_date": "6 3 80",
+   "file_time": "",
+   "book": "197",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edge, et al, Wayne",
+   "grantor": "Laguna Petroleum Co, Inc",
+   "kind": "Assign. Oil",
+   "inst_date": "9 29 80",
+   "file_date": "10 2 80",
+   "file_time": "",
+   "book": "200",
+   "page": "783",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwards, Cora",
+   "grantor": "David F. Godfrey",
+   "kind": "Rel. Deed of Trust",
+   "inst_date": "10 30 80",
+   "file_date": "12 18 80",
+   "file_time": "",
+   "book": "202",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, et ux, Donnell",
+   "grantor": "Texas Commerce Bank Nat'l Assoc, Ind. Exec + trustee, et al",
+   "kind": "Rel. Lien",
+   "inst_date": "1 12 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, et ux, Donnell",
+   "grantor": "Texas Commerce Bank Nat'l Assoc, Ind. Exec + trustee, et al",
+   "kind": "Rel. Lien",
+   "inst_date": "1 12 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Echols, et ux, Donnell",
+   "grantor": "Texas Commerce Bank Nat'l Assoc, Ind. Exec + trustee, et al",
+   "kind": "Rel. Lien",
+   "inst_date": "1 12 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edgar, et al, Arlen L.",
+   "grantor": "Jack O McCall, Trustee",
+   "kind": "Part assign. O&GML",
+   "inst_date": "9 16 81",
+   "file_date": "9 17 81",
+   "file_time": "",
+   "book": "210",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edgar, et al, Arden L.",
+   "grantor": "Plains Oil Co. Inc, et al",
+   "kind": "Casing-head Gas contract assignment",
+   "inst_date": "9 29 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwards, et al, Aubrey",
+   "grantor": "Reagan State Bank",
+   "kind": "Assignment & Sub. Trustee",
+   "inst_date": "12 7 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "657",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). One line (Edwards, Cora I., David F. Godfrey, O&G ML?, 5 9 80, filed 5 13 80, 196/447) is marked 'Error' and omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1873,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

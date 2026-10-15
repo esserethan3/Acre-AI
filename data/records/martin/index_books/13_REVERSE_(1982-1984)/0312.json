@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 312,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Miranda Energy Corp, etal",
+   "grantor": "Randy Rude, etal",
+   "kind": "Assign of O&GL & Off. Int.",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miranda Energy Corp, etal",
+   "grantor": "Nelson Pilly, etal",
+   "kind": "Assign of O&GL",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miranda Energy Corp, etal",
+   "grantor": "Texas American Oil Management, co etal",
+   "kind": "Correction Assign of O&GL",
+   "inst_date": "3 11 82",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore Contracting Inc, etal",
+   "grantor": "David T. Sitenga, etal",
+   "kind": "Builder & Mechanic Lien Contract",
+   "inst_date": "10 26 84",
+   "file_date": "10 26 84",
+   "file_time": "",
+   "book": "MML 29",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF oil Corp, etal",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "Operating Agree.",
+   "inst_date": "9 12 79",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mercantile Nat'l Bank, Dallas, Tex, etal",
+   "grantor": "Betty Robb Indep Exec, etal",
+   "kind": "Ratify & R/Dr. Order",
+   "inst_date": "10 15 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Morgan Energy Partners Program Series D, etal",
+   "grantor": "Midland Resources, Inc.",
+   "kind": "Declaration of Interest",
+   "inst_date": "12 1 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Morgan Energy Partners 1984 Oil & Gas Income Program Series 84-1, etal",
+   "grantor": "Midland Resources, Inc.",
+   "kind": "Declaration of Interest",
+   "inst_date": "12 1 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Morgan Energy Partners 1984 Oil & Gas Income Program Series 84-2, etal",
+   "grantor": "Midland Resources, Inc.",
+   "kind": "Declaration of Interest",
+   "inst_date": "12 1 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Morgan Resources Inc, et al",
+   "grantor": "Midland Resources, Inc.",
+   "kind": "Declaration of Interest",
+   "inst_date": "12 1 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midland Resources, Inc, etal",
+   "grantor": "Midland Resources, Inc.",
+   "kind": "Decl. of Int.",
+   "inst_date": "12 1 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark Bowen Chevrolet, Inc.",
+   "grantor": "Feldr-Newton Internat'l, Inc.",
+   "kind": "W.D.",
+   "inst_date": "11 27 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mather Corporation",
+   "grantor": "Dee Anderson, etal",
+   "kind": "W.D.",
+   "inst_date": "10 8 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Misela Construction & Paint, etal",
+   "grantor": "John Preston Springer, etal",
+   "kind": "Builders & Mechanics Lien Contract",
+   "inst_date": "12 11 84",
+   "file_date": "12 12 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midland Resources Inc.",
+   "grantor": "Barron W. Kidd",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "11 30 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marquez TV, etal",
+   "grantor": "Freddy Hernandez, Jr., etal",
+   "kind": "Mechanics Lien Contract & D.T. Janzing Lien",
+   "inst_date": "12 21 84",
+   "file_date": "12 27 84",
+   "file_time": "",
+   "book": "MML 29",
+   "page": "345",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 101, Reverse General Index to Deeds, Martin County, Texas. One line (MGF oil Corp, et al / M.G.F. oil Corp et al, partial assign, 10 31 84, filed 11 2 84, book 247 page 475) is marked 'Error' in the margin and omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1827,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0119tgPT5KHkxYVZFyfyateT"
+ },
+ "read": "2026-10-15 14:21"
+}

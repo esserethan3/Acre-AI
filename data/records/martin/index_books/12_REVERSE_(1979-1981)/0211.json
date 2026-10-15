@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 211,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lestman, et al, S.D.",
+   "grantor": "Stringer Joint Venture 2/4/h, Stringer Oil + Gas, et al",
+   "kind": "C/N Gas cont.",
+   "inst_date": "4 2 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "287",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Lewis, et al, James B.",
+   "grantor": "Ten Oil, Inc",
+   "kind": "Assigng OR",
+   "inst_date": "7 1 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "542",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Lewis, et al, James B.",
+   "grantor": "Ten Oil, Inc",
+   "kind": "Assigng OG&ML",
+   "inst_date": "7 1 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "544",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Lester, Margaret Ann",
+   "grantor": "Evergreen Cemetery assoc",
+   "kind": "W-D.",
+   "inst_date": "10 19 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "561",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Lewis, et al, Lowie McAdam",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "797",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 9 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; the grantee surnames, grantor names and the page numbers in some rows are partly hard to read. No filing time column is filled in.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 621,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

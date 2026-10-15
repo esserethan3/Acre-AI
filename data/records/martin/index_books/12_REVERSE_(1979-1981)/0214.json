@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 214,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Luna, et ux, Wayne",
+   "grantor": "Sandra Gibson Meixs",
+   "kind": "W.D.",
+   "inst_date": "6 13 79",
+   "file_date": "6 13 79",
+   "file_time": "",
+   "book": "186",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luce, et ux, Donald R",
+   "grantor": "William R. Wheeler, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 1 80",
+   "file_date": "10 2 80",
+   "file_time": "",
+   "book": "200",
+   "page": "792",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lucio, et ux, Luz",
+   "grantor": "Zaragosa Gonzales, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 5 81",
+   "file_date": "6 5 81",
+   "file_time": "",
+   "book": "207",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lukens, Janie",
+   "grantor": "H. P. Morrison, et ux",
+   "kind": "Correction Gift Deed",
+   "inst_date": "12 27 76",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luzan, Raymundo",
+   "grantor": "Senado Hernandez",
+   "kind": "W.D.",
+   "inst_date": "2 20 75",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "210",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lucio, Luz",
+   "grantor": "Dan Saunders, Sheriff Martin County, Tex",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 24 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luzan, Anastacia A.",
+   "grantor": "George A. Luzan",
+   "kind": "W.D.",
+   "inst_date": "11 5 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lukens, Janice",
+   "grantor": "H. P. Morrison, et ux",
+   "kind": "Correct Deed",
+   "inst_date": "12 27 76",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "393",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 15 of Reverse General Index to Deeds, Martin County, Texas. Two struck-through lines marked Error were omitted: L Eclass, et al, C. H. / Howard W. Parker, et al (Partial Release, 8 25 80, book 200 p 181) and Lynton Electric Co-op Inc / F. E. Snell (Easement R/W, 2 11 81, filed 3 20 81, book 205 p 115).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 932,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

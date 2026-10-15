@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 242,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Murphy, et al, James D.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. OG+M Lse.",
+   "inst_date": "12 15 78",
+   "file_date": "1 9 79",
+   "file_time": "",
+   "book": "183",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murchison, et al, Gertrude B. (Ex. Successor)",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "8 1 79",
+   "file_date": "4 18 79",
+   "file_time": "",
+   "book": "185",
+   "page": "45",
+   "remarks": "See Record; given name line also reads u/w"
+  },
+  {
+   "grantee": "Murchison, et al, Beatrice B. (Bykinsman Jr.) u/w/o",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Corr. assign. OG+M Lse.",
+   "inst_date": "3 1 79",
+   "file_date": "5 2 79",
+   "file_time": "",
+   "book": "185",
+   "page": "800",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murchison, et al, Ruth Guitar, Jr.",
+   "grantor": "Laura G. Belcher",
+   "kind": "Deed",
+   "inst_date": "7 24 79",
+   "file_date": "8 30 79",
+   "file_time": "",
+   "book": "187",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Munn, et al, W. H.",
+   "grantor": "Holt Cattle Corp.",
+   "kind": "Assign. OG+M Lse.",
+   "inst_date": "12 5 78",
+   "file_date": "10 11 79",
+   "file_time": "",
+   "book": "188",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Munn, et al, W. H.",
+   "grantor": "Robert B. Holt",
+   "kind": "Assign. OG+M Lse.",
+   "inst_date": "12 5 78",
+   "file_date": "10 11 79",
+   "file_time": "",
+   "book": "188",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murchison, et al, Ruth Guitar, Jr.",
+   "grantor": "Laura Jean Hoyer, Jr., et al (In Re: Laura G. Belcher trust)",
+   "kind": "Assignment of Overriding Royalty / Div. Order",
+   "inst_date": "1 24 80",
+   "file_date": "2 19 80",
+   "file_time": "",
+   "book": "192",
+   "page": "686",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murchison, et al, Ruth Guitar",
+   "grantor": "Laura G. Belcher",
+   "kind": "W.D. C/C",
+   "inst_date": "1 24 80",
+   "file_date": "2 19 80",
+   "file_time": "",
+   "book": "192",
+   "page": "690",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murray, Harry S., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate",
+   "inst_date": "9 3 75",
+   "file_date": "3 4 80",
+   "file_time": "",
+   "book": "193",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mullins, Mike",
+   "grantor": "Opal Mae Hill",
+   "kind": "O,G+M Lse.",
+   "inst_date": "1 21 80",
+   "file_date": "7 17 80",
+   "file_time": "",
+   "book": "198",
+   "page": "769",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murchison, et al, u/w John W., Dec'd",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign. OG+M Lse.",
+   "inst_date": "6 16 80",
+   "file_date": "10 9 80",
+   "file_time": "",
+   "book": "201",
+   "page": "218",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 49, Reverse General Index to Deeds, Martin County, Texas. Handwritten; kind-of-instrument entries are hard to read and partly guessed. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1278,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

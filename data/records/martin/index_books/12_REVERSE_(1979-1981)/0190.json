@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 190,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kelly, et al, Ohmer clande",
+   "grantor": "Esta Kelly",
+   "kind": "Min. D.",
+   "inst_date": "1 12 81",
+   "file_date": "1 14 81",
+   "file_time": "",
+   "book": "203",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelly, et al, John Wallace",
+   "grantor": "Esta Kelly",
+   "kind": "Min. D.",
+   "inst_date": "1 12 81",
+   "file_date": "1 14 81",
+   "file_time": "",
+   "book": "203",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelly, et ux, Roy H.",
+   "grantor": "W. Owen Kelly, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 25 80",
+   "file_date": "2 2 81",
+   "file_time": "",
+   "book": "203",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keil, et al, Byron L.",
+   "grantor": "West Texas Oil & Gas Corp.",
+   "kind": "Assign. O&G",
+   "inst_date": "2 17 81",
+   "file_date": "2 19 81",
+   "file_time": "",
+   "book": "204",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelly, Jimmy R.",
+   "grantor": "Jimmy C. Bickley, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 26 81",
+   "file_date": "2 27 81",
+   "file_time": "",
+   "book": "204",
+   "page": "384",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kenny, Shirley Hale",
+   "grantor": "Joe W. Hale, et al",
+   "kind": "Gift Deed",
+   "inst_date": "2 13 81",
+   "file_date": "3 25 81",
+   "file_time": "",
+   "book": "205",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keil, et al, Byron L.",
+   "grantor": "West Texas Oil & Gas Corp., et al",
+   "kind": "Corrected Assign. O&G",
+   "inst_date": "10 1 80",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuehle, et al, William Ritchie, III",
+   "grantor": "Lera Dodson",
+   "kind": "Deed of Gift",
+   "inst_date": "5 12 81",
+   "file_date": "5 14 81",
+   "file_time": "",
+   "book": "207",
+   "page": "146",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kuehle, et al, Floyd Cummings (Dodson)",
+   "grantor": "Lera Dodson",
+   "kind": "Deed of Gift",
+   "inst_date": "5 12 81",
+   "file_date": "5 14 81",
+   "file_time": "",
+   "book": "207",
+   "page": "146",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kiker, Lydia E., decd",
+   "grantor": "Dan Lee Est. of",
+   "kind": "Probate",
+   "inst_date": "6 1 81",
+   "file_date": "6 4 81",
+   "file_time": "",
+   "book": "207",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kidd, et al, Barron, Partner",
+   "grantor": "Ben Michael Stephens, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 25 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kidd, et al, Barron Ulmer, Ptr.",
+   "grantor": "Ben Michael Stephens, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 25 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keefe, Edgar S.",
+   "grantor": "H. Hilton Kaderli, Jr.",
+   "kind": "O&G+M Lse",
+   "inst_date": "5 5 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keefe, Edgar S.",
+   "grantor": "Paul Daily",
+   "kind": "O&G+M Lse",
+   "inst_date": "5 23 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "468",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keefe, Edgar S.",
+   "grantor": "Brick P. Eisom, Indiv. and Exec., et al",
+   "kind": "O&G+M Lse",
+   "inst_date": "5 23 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "470",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keefe, Edgar",
+   "grantor": "Andrew Hancock",
+   "kind": "Assign. O&G",
+   "inst_date": "5 26 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "476",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keefe, Edgar S.",
+   "grantor": "Maurice D. Kaderli",
+   "kind": "O&G+M Lse",
+   "inst_date": "5 5 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "478",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keefe, Edgar S.",
+   "grantor": "Allene Kaderli Sizer, et vir",
+   "kind": "O&G+M Lse",
+   "inst_date": "5 5 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keefe, Edgar S.",
+   "grantor": "Allene Long Hamilton, Indiv. and Exec., et al",
+   "kind": "O&G+M Lse",
+   "inst_date": "4 10 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "484",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kemper, et al, Shirley K.",
+   "grantor": "J. H. Purvis",
+   "kind": "Overriding Royalty Conveyance",
+   "inst_date": "8 1 81",
+   "file_date": "10 15 81",
+   "file_time": "",
+   "book": "211",
+   "page": "222",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelso, Larry",
+   "grantor": "Dan Saunders, Sheriff, Martin County, Tex.",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 24 81",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "300",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 87 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee entries K (Kel\u2013Kem). Filing time column absent. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2225,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 209,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hrachovy, et al, N. J., 1-2-4",
+   "grantor": "Shell oil Co, et al",
+   "kind": "conney & assign",
+   "inst_date": "1 1 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "204",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 73. Heading: Reverse General Index to Deeds, Martin County, Texas. Only one line has an entry; the rest of the page is blank. The grantee surname and given name are hard to read, so the transcription is uncertain. The kind of instrument looks like 'conney & assign', possibly 'convey & assign'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 230,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

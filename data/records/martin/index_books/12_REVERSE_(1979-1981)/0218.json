@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 218,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lamesa Nat'l Bank, Lamesa, TX, et al",
+   "grantor": "C. B. Singleton, et ux",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 1 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Lamesa Bank, Lamesa, TX, et al",
+   "grantor": "Thelma Cox",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 8 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Nat'l Bank, Lamesa, TX, et al",
+   "grantor": "Cecil O. Speck, etux",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 11 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laguna Petroleum Co.",
+   "grantor": "Jimmy Weald, Co-Exec, et al",
+   "kind": "Amend. of Lse.",
+   "inst_date": "7 14 81",
+   "file_date": "9 23 81",
+   "file_time": "",
+   "book": "210",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa National Bank, et al",
+   "grantor": "John A. Singleton, etux",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 10 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "642",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Landmark Oil & Gas Co, Inc, et al",
+   "grantor": "J. H. Purvis",
+   "kind": "Assign. O&G M&R",
+   "inst_date": "9 25 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Landmark Oil & Gas Co, Inc, et al",
+   "grantor": "J. H. Purvis",
+   "kind": "Assign. O&G M&R",
+   "inst_date": "9 25 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Nat'l Bank, et al",
+   "grantor": "Ava Jo Crow, et vir",
+   "kind": "R.D. Order",
+   "inst_date": "8 12 81",
+   "file_date": "10 8 81",
+   "file_time": "",
+   "book": "211",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Nat'l Bank, et al",
+   "grantor": "Lamesa Nat'l Bank Trustee, et al",
+   "kind": "R.D. Order",
+   "inst_date": "9 22 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Nat'l Bank, et al",
+   "grantor": "Lamesa Nat'l Bank Trustee, et al",
+   "kind": "R.D. Order",
+   "inst_date": "9 22 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Landmark Oil & Gas, Inc, et al",
+   "grantor": "Plains Oil Co Inc, et al",
+   "kind": "Gathering & Contract",
+   "inst_date": "9 29 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. D. S. Properties Inc.",
+   "grantor": "Loran Dale Snell a/k/a L. D. Snell, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 31 81",
+   "file_date": "11 24 81",
+   "file_time": "",
+   "book": "212",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. D. S. Properties Inc.",
+   "grantor": "Loran Dale Snell a/k/a L. D. Snell, et ux",
+   "kind": "Mineral Deed",
+   "inst_date": "8 31 81",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lakeview Oil Co. Trust",
+   "grantor": "Clarence W. Sanders a/k/a C. W. Sanders",
+   "kind": "Royalty Assign. Mineral",
+   "inst_date": "12 12 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. D. S. Properties, Inc.",
+   "grantor": "Loran Dale Snell a/k/a L. D. Snell, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "8 31 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. D. S. Properties, Inc",
+   "grantor": "Loran Dale Snell a/k/a L. D. Snell, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 31 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Nat'l Bank, Lamesa, TX, et al",
+   "grantor": "James P. Beam",
+   "kind": "Rental Div. Order",
+   "inst_date": "11 28 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Nat'l Bank, Lamesa, TX, et al",
+   "grantor": "Lynn S. Beam",
+   "kind": "Rental Div. Order",
+   "inst_date": "11 28 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "179",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 99 handwritten top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2072,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 26,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bohn, et al, Francois",
+   "grantor": "Rial Oil Co",
+   "kind": "Assign",
+   "inst_date": "3 29 79",
+   "file_date": "4 2 79",
+   "file_time": "",
+   "book": "184",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohn, et al, Francois",
+   "grantor": "Rial Oil Co",
+   "kind": "Assign",
+   "inst_date": "3 29 79",
+   "file_date": "4 5 79",
+   "file_time": "",
+   "book": "184",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohn, et al, Francois",
+   "grantor": "Rial Oil Co",
+   "kind": "Assign",
+   "inst_date": "4 4 79",
+   "file_date": "4 6 79",
+   "file_time": "",
+   "book": "184",
+   "page": "722",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, George N.",
+   "grantor": "William Krueger",
+   "kind": "Partial Assign",
+   "inst_date": "10 15 79",
+   "file_date": "10 31 79",
+   "file_time": "",
+   "book": "188",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, George N.",
+   "grantor": "William Krueger",
+   "kind": "Assign",
+   "inst_date": "10 15 79",
+   "file_date": "10 31 79",
+   "file_time": "",
+   "book": "188",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, George N.",
+   "grantor": "William Krueger",
+   "kind": "Assign",
+   "inst_date": "10 15 79",
+   "file_date": "11 14 79",
+   "file_time": "",
+   "book": "189",
+   "page": "331",
+   "remarks": "See Record; Re-filed"
+  },
+  {
+   "grantee": "Bohn, et al, Francois",
+   "grantor": "Rial Oil Co",
+   "kind": "Assign",
+   "inst_date": "4 1 80",
+   "file_date": "4 8 80",
+   "file_time": "",
+   "book": "195",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bolton, George N.",
+   "grantor": "William Krueger",
+   "kind": "Partial Assign",
+   "inst_date": "10 15 79",
+   "file_date": "5 12 80",
+   "file_time": "",
+   "book": "196",
+   "page": "452",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohn, et al, Francois",
+   "grantor": "Rial Oil Co",
+   "kind": "Assign",
+   "inst_date": "5 21 80",
+   "file_date": "5 30 80",
+   "file_time": "",
+   "book": "197",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohannon, et al, J. E.",
+   "grantor": "vs. Irene (Bohannon) Jackson, et al",
+   "kind": "Judgment",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record; C/Corr."
+  },
+  {
+   "grantee": "Bohannon, et al, Ara",
+   "grantor": "vs. Irene (Bohannon) Jackson, et al",
+   "kind": "Judgment",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record; C/Corr."
+  },
+  {
+   "grantee": "Bohannon, et al, Ethelyne",
+   "grantor": "vs. Irene (Bohannon) Jackson, et al",
+   "kind": "Judgment",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record; C/Corr."
+  },
+  {
+   "grantee": "Bohannon, et al, J. K., Jr.",
+   "grantor": "vs. Irene (Bohannon) Jackson, et al",
+   "kind": "Judgment",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record; C/Corr."
+  },
+  {
+   "grantee": "Bohannon, et al, E. D.",
+   "grantor": "vs. Irene (Bohannon) Jackson, et al",
+   "kind": "Judgment",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baldrick, James P.",
+   "grantor": "Paul D. Freimel",
+   "kind": "?",
+   "inst_date": "7 16 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "712",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baldwin, et al, James P., Jr.",
+   "grantor": "Britton Management Corp",
+   "kind": "Assign",
+   "inst_date": "8 1 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Balzer, Perry",
+   "grantor": "Brazos Petro. Co",
+   "kind": "Assign",
+   "inst_date": "12 10 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "815",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 23. Heading: Reverse General Index to Deeds - Martin County, Texas. Remarks column holds 'See Record' (description of land). Kind column entries are small and partly illegible. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1712,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DPTbveJxKSrfnbg3RWANH9"
+ },
+ "read": "2026-10-15 14:21"
+}

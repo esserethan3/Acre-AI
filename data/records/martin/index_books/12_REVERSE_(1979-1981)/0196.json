@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 196,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kramer, Arnold, AKA",
+   "grantor": "Arnold A. Kramer, Sr., Dec'd, In Re: Est of",
+   "kind": "Cert. Exemplification Copy Probate",
+   "inst_date": "4 3 81",
+   "file_date": "5 19 81",
+   "file_time": "",
+   "book": "207",
+   "page": "263",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Krueger, et al, William",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign. ORRI",
+   "inst_date": "6 2 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "225",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Krenz, et al, Martha Rowan",
+   "grantor": "J. R. Rowan, et ux",
+   "kind": "ORRI Ast assign.",
+   "inst_date": "1 28 80",
+   "file_date": "7 2 81",
+   "file_time": "",
+   "book": "208",
+   "page": "449",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Krenz, et al, Martha Rowan",
+   "grantor": "J. R. Rowan, et ux",
+   "kind": "ORRI Int assign",
+   "inst_date": "1 8 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "165",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Krenz, et al, Martha Rowan",
+   "grantor": "J. R. Rowan, ex ux",
+   "kind": "ORRI Int assign",
+   "inst_date": "1 5 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "167",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kruse, et al, Shirley Ann",
+   "grantor": "Zona Margaret Bussell, Indiv. and Ind. Exec., et al",
+   "kind": "Settlement agr.",
+   "inst_date": "2 17 81",
+   "file_date": "10 14 81",
+   "file_time": "",
+   "book": "211",
+   "page": "197",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kruse, et al, Shirley Ann",
+   "grantor": "Zona Margaret Bussell, Indep. Exec., et al",
+   "kind": "Mineral & Royalty Deed assign",
+   "inst_date": "8 1 81",
+   "file_date": "10 14 81",
+   "file_time": "",
+   "book": "211",
+   "page": "209",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Krueger, et al, William",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Int in O&G assign",
+   "inst_date": "7 1 80",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "232",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 95, Reverse General Index to Deeds, Martin County, Texas. Handwritten; kind column text is cramped and partly illegible, so kinds are best guesses. Rest of page blank. Margin tab marks on right.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 978,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

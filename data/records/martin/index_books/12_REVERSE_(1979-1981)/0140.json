@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 140,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gruss, et al, Martin D.",
+   "grantor": "Tesoro Petroleum Corp., et al",
+   "kind": "Assigns O&G + Other Leases",
+   "inst_date": "12 31 78",
+   "file_date": "4 19 79",
+   "file_time": "",
+   "book": "185",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Joseph S.",
+   "grantor": "Mitchell Energy Corp., et al",
+   "kind": "Assign O&G L",
+   "inst_date": "10 1 78",
+   "file_date": "4 24 79",
+   "file_time": "",
+   "book": "185",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, Ethel",
+   "grantor": "Minnie Reid",
+   "kind": "Royalty Deed",
+   "inst_date": "6 28 79",
+   "file_date": "7 5 79",
+   "file_time": "",
+   "book": "186",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, Oscar F.",
+   "grantor": "A.F. Grothe, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 3 80",
+   "file_date": "3 4 80",
+   "file_time": "",
+   "book": "193",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grogan, Norma, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate",
+   "inst_date": "8 26 80",
+   "file_date": "9 2 80",
+   "file_time": "",
+   "book": "200",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grogan, Jesse Roy, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate",
+   "inst_date": "6 16 80",
+   "file_date": "3 4 81",
+   "file_time": "",
+   "book": "204",
+   "page": "475",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grindstaff, Ima Nell, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Inheritance Tax Lien",
+   "inst_date": "7 7 81",
+   "file_date": "7 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "154",
+   "remarks": "See Record; marked 'Wrong Page'"
+  }
+ ],
+ "notes": "Page numbered 47, Martin County Texas Reverse General Index to Deeds (grantee). Last line has a handwritten 'Wrong Page' note and a margin note, and appears struck through with a line; included as it is uncertain. Page and book of last row are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 811,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

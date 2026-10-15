@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 236,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mentzer, Mary E. Dec'd",
+   "grantor": "Inhe: Estate of",
+   "kind": "Inheritance Tax Reassign",
+   "inst_date": "1 10 79",
+   "file_date": "2 1 79",
+   "file_time": "",
+   "book": "183",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menninger, et al, C. N. atty-in-fact",
+   "grantor": "Amoco Prod Co. by atty-in-fact",
+   "kind": "Assign Agree.",
+   "inst_date": "7 26 78",
+   "file_date": "3 22 79",
+   "file_time": "",
+   "book": "184",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menninger, et al, C. N. A-I-F",
+   "grantor": "Exxon Corp. by A-I-F",
+   "kind": "Assign O&G",
+   "inst_date": "3 1 79",
+   "file_date": "5 9 79",
+   "file_time": "",
+   "book": "185",
+   "page": "490",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menninger, et al, C. N. A-I-F",
+   "grantor": "Exxon Corp. by A-I-F",
+   "kind": "Assign O&G",
+   "inst_date": "3 1 79",
+   "file_date": "5 9 79",
+   "file_time": "",
+   "book": "185",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Maurine, Indiv. & Indep. Exec.",
+   "grantor": "Continental Oil Co. by A-I-F",
+   "kind": "Bl. & QC O&G L.",
+   "inst_date": "5 4 79",
+   "file_date": "5 16 79",
+   "file_time": "",
+   "book": "185",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menninger, et al, C. N. atty-in-fact",
+   "grantor": "Amoco Prod. Co. by A-I-F, et al",
+   "kind": "Assign",
+   "inst_date": "3 21 79",
+   "file_date": "5 29 79",
+   "file_time": "",
+   "book": "185",
+   "page": "638",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et ux, E.",
+   "grantor": "Willy Williams, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 6 79",
+   "file_date": "8 6 79",
+   "file_time": "",
+   "book": "188",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, J. J.",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Rel. O&G M.L.",
+   "inst_date": "8 27 79",
+   "file_date": "8 29 79",
+   "file_time": "",
+   "book": "187",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Loyd",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Rel. O&G M.L.",
+   "inst_date": "8 27 79",
+   "file_date": "8 29 79",
+   "file_time": "",
+   "book": "187",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, J. J.",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Rel. O&G M.L.",
+   "inst_date": "8 29 79",
+   "file_date": "8 31 79",
+   "file_time": "",
+   "book": "187",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Loyd",
+   "grantor": "Loyd Mims, et al",
+   "kind": "Correction Agreement O&G M.L.",
+   "inst_date": "1 22 80",
+   "file_date": "2 12 80",
+   "file_time": "",
+   "book": "192",
+   "page": "572",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, B. G.",
+   "grantor": "Stanton Church of Christ, et al",
+   "kind": "W.D.",
+   "inst_date": "7 23 80",
+   "file_date": "8 12 80",
+   "file_time": "",
+   "book": "199",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, Billy",
+   "grantor": "Earnest Mims, et ux",
+   "kind": "Roy.D.",
+   "inst_date": "8 28 80",
+   "file_date": "10 16 80",
+   "file_time": "",
+   "book": "201",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, J. D.",
+   "grantor": "Earnest Mims, et ux",
+   "kind": "Roy.D.",
+   "inst_date": "8 28 80",
+   "file_date": "10 16 80",
+   "file_time": "",
+   "book": "201",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, J. J.",
+   "grantor": "J. J. Mims, et al",
+   "kind": "R.N.E.",
+   "inst_date": "12 12 80",
+   "file_date": "1 2 81",
+   "file_time": "",
+   "book": "203",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Loyd",
+   "grantor": "J. J. Mims, et al",
+   "kind": "R.N.E.",
+   "inst_date": "12 12 80",
+   "file_date": "1 2 81",
+   "file_time": "",
+   "book": "203",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Menninger, et al, C. N., A-I-F",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Assign.",
+   "inst_date": "9 23 80",
+   "file_date": "1 15 81",
+   "file_time": "",
+   "book": "203",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Earnest",
+   "grantor": "Herbert A. Schuelke, et al",
+   "kind": "Bookstain Deed",
+   "inst_date": "10 13 72",
+   "file_date": "5 6 81",
+   "file_time": "",
+   "book": "206",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, Loyd",
+   "grantor": "MGF 80 Ltd., et al",
+   "kind": "Pooling Agreem.",
+   "inst_date": "7 2 81",
+   "file_date": "7 9 81",
+   "file_time": "",
+   "book": "208",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, et al, J. J.",
+   "grantor": "MGF 80 Ltd., et al",
+   "kind": "Pooling Agreem.",
+   "inst_date": "7 2 81",
+   "file_date": "7 9 81",
+   "file_time": "",
+   "book": "208",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, Dec'd, Percy J.",
+   "grantor": "In Re: Estate of",
+   "kind": "P/C Probate Proceeding",
+   "inst_date": "7 9 81",
+   "file_date": "8 10 81",
+   "file_time": "",
+   "book": "209",
+   "page": "412",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mims, Stanley",
+   "grantor": "A. F. Grothe, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 4 81",
+   "file_date": "9 9 81",
+   "file_time": "",
+   "book": "210",
+   "page": "311",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41, Reverse General Index to Deeds, Martin County, Texas. Last line (Mitchell, et al, Myzl D. / Myzl D. Mitchell, Contract of Sale and Purchase, 7 1 81, filed 10 13 81, 211/139) is marked 'Error' and omitted. No filing time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2350,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

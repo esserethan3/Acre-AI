@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 176,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. & H. Distributors, et al",
+   "grantor": "Reagan State B. & T. ?",
+   "kind": "Appoint Sub Trustee",
+   "inst_date": "12 7 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "657",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Houston Oil & Mineral Corp, etal",
+   "grantor": "Rosemarie Morgan Johnson, et vir",
+   "kind": "Change Deposit",
+   "inst_date": "11 27 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "699",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page numbered 105 in the top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The grantee is not split into surname and given name columns; the names are written across both. The kind of instrument is hard to read, and the grantor on line 1 is uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 338,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0172Shf1qsM8GDiU5h47mPCc"
+ },
+ "read": "2026-10-15 14:21"
+}

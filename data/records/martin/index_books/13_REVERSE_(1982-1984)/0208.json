@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 208,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hunt, etux, Robert R",
+   "grantor": "Kerr-McGee Corp by atty-in-fact, et al",
+   "kind": "Release of mineral lease",
+   "inst_date": "12 31 81",
+   "file_date": "1 27 82",
+   "file_time": "",
+   "book": "213",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, etal, Darlene Shaffer",
+   "grantor": "Clarence W. Shaffer",
+   "kind": "Assignment",
+   "inst_date": "9 27 82",
+   "file_date": "10 6 82",
+   "file_time": "",
+   "book": "221",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hursh, Brenda",
+   "grantor": "Glen Holloway, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "11 8 83",
+   "file_date": "11 14 83",
+   "file_time": "",
+   "book": "234",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hutchinson, Tangie",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "9 29 83",
+   "file_date": "11 22 83",
+   "file_time": "",
+   "book": "234",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hutchinson, Tangie",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign of O&G Lse",
+   "inst_date": "12 15 83",
+   "file_date": "1 10 84",
+   "file_time": "",
+   "book": "235",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hutchinson, Tangie",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Assign of O&G Lse",
+   "inst_date": "4 16 84",
+   "file_date": "7 17 84",
+   "file_time": "",
+   "book": "242",
+   "page": "636",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunter, etal, Ian",
+   "grantor": "Marlexco Minerals, Inc.",
+   "kind": "Assign of O&GL",
+   "inst_date": "7 1 84",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, Billie S.",
+   "grantor": "John Wilmont Hunt, etal",
+   "kind": "Ex of Deed",
+   "inst_date": "10 1 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "737",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71 of Reverse General Index to Deeds, Martin County, Texas. The Description of Land column reads 'See Record' on every line, so I put it in remarks. The page has no filing time column. Handwriting is hard to read in places, so some names and kinds of instrument are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 912,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

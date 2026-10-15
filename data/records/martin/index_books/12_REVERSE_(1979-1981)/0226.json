@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 226,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McAdoo Family, Trust, L.M.",
+   "grantor": "L. M. McAdoo, et ux",
+   "kind": "Min. D.",
+   "inst_date": "11 1 79",
+   "file_date": "1 18 80",
+   "file_time": "",
+   "book": "191",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAllister, et al, H&H Development, etc",
+   "grantor": "R. J. Bedwell, et al",
+   "kind": "O&G M L",
+   "inst_date": "10 26 79",
+   "file_date": "1 31 80",
+   "file_time": "",
+   "book": "192",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, et ux, Thomas J.",
+   "grantor": "Rial Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "2 4 80",
+   "file_date": "2 5 80",
+   "file_time": "",
+   "book": "192",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, Donald G.",
+   "grantor": "Rial Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "2 4 80",
+   "file_date": "2 5 80",
+   "file_time": "",
+   "book": "192",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, Terry Lynn",
+   "grantor": "Rial Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "2 4 80",
+   "file_date": "2 5 80",
+   "file_time": "",
+   "book": "192",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAllister, et al, Jewell L.",
+   "grantor": "Atlas Energy Corp.",
+   "kind": "Partial Rel. O&G Lse",
+   "inst_date": "1 31 80",
+   "file_date": "2 6 80",
+   "file_time": "",
+   "book": "192",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McArthur, et al, Moral R., Jr.",
+   "grantor": "M. R. McArthur",
+   "kind": "Min. D.",
+   "inst_date": "2 25 80",
+   "file_date": "2 28 80",
+   "file_time": "",
+   "book": "193",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, W. J., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C order Probating Will",
+   "inst_date": "1 23 80",
+   "file_date": "3 25 80",
+   "file_time": "",
+   "book": "194",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, Clara, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Will",
+   "inst_date": "1 22 80",
+   "file_date": "3 25 80",
+   "file_time": "",
+   "book": "194",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, Clara, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C order Probating Will",
+   "inst_date": "1 22 80",
+   "file_date": "3 25 80",
+   "file_time": "",
+   "book": "194",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McArthur, et al, Moral R., Jr.",
+   "grantor": "Zema B. McArthur",
+   "kind": "Min. D.",
+   "inst_date": "3 22 80",
+   "file_date": "4 10 80",
+   "file_time": "",
+   "book": "195",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAdams, et ux, Garner",
+   "grantor": "Union Bible of California",
+   "kind": "Surrender of O&G L",
+   "inst_date": "3 26 81",
+   "file_date": "4 24 81",
+   "file_time": "",
+   "book": "206",
+   "page": "323",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 27. Remainder of page blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1242,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

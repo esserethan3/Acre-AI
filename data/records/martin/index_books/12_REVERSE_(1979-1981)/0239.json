@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 239,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Monaghan, etal, Robert L.",
+   "grantor": "Sparco Producing, Inc.",
+   "kind": "Assign O/R",
+   "inst_date": "11 1 78",
+   "file_date": "6 14 79",
+   "file_time": "",
+   "book": "186",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, Irma Lee",
+   "grantor": "David Fasken",
+   "kind": "Rel",
+   "inst_date": "8 9 79",
+   "file_date": "9 13 79",
+   "file_time": "",
+   "book": "187",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan, etal, Robert L.",
+   "grantor": "Sparco Producing, Inc.",
+   "kind": "Assign",
+   "inst_date": "9 18 79",
+   "file_date": "10 11 79",
+   "file_time": "",
+   "book": "188",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan, etal, Robert L.",
+   "grantor": "Sparco Producing, Inc.",
+   "kind": "Assign",
+   "inst_date": "10 30 79",
+   "file_date": "11 12 79",
+   "file_time": "",
+   "book": "189",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan, etal, Robert L.",
+   "grantor": "Sparco Producing, Inc.",
+   "kind": "Assign",
+   "inst_date": "10 30 79",
+   "file_date": "11 12 79",
+   "file_time": "",
+   "book": "119",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan, etal, Robert L.",
+   "grantor": "Sparco Producing, Inc.",
+   "kind": "Assign",
+   "inst_date": "10 30 79",
+   "file_date": "11 12 79",
+   "file_time": "",
+   "book": "189",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Montgomery, etal, Elizabeth Hayter",
+   "grantor": "Elizabeth H. Montgomery",
+   "kind": "Min D",
+   "inst_date": "11 28 79",
+   "file_date": "11 29 79",
+   "file_time": "",
+   "book": "189",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan Trust, Patrick Kevin, etal",
+   "grantor": "Robert L. Monaghan, (tus)",
+   "kind": "Assign O/R",
+   "inst_date": "2 12 80",
+   "file_date": "2 15 80",
+   "file_time": "",
+   "book": "192",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan Trust, Robert L., Jr, etal",
+   "grantor": "Robert L. Monaghan, (tux)",
+   "kind": "Assign O/R",
+   "inst_date": "2 12 80",
+   "file_date": "2 15 80",
+   "file_time": "",
+   "book": "192",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, Irma Lee",
+   "grantor": "David Fasken",
+   "kind": "Rel O&G L C/K assign",
+   "inst_date": "2 5 80",
+   "file_date": "3 10 80",
+   "file_time": "",
+   "book": "193",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, etal, Keith",
+   "grantor": "WTG Exploration, Inc.",
+   "kind": "O/R Int",
+   "inst_date": "5 1 80",
+   "file_date": "5 5 80",
+   "file_time": "",
+   "book": "196",
+   "page": "234",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, Gene D.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Partial assign O/R",
+   "inst_date": "6 1 80",
+   "file_date": "6 2 80",
+   "file_time": "",
+   "book": "197",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Montgomery, etal, J. D.",
+   "grantor": "Cities Service Co.",
+   "kind": "P&A Lease Previous P.R.",
+   "inst_date": "6 30 80",
+   "file_date": "7 16 80",
+   "file_time": "",
+   "book": "198",
+   "page": "698",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, et ux, Wilton R.",
+   "grantor": "Granville Groves",
+   "kind": "N.D. Pooling",
+   "inst_date": "2 20 81",
+   "file_date": "2 20 81",
+   "file_time": "",
+   "book": "204",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Montgomery, etal, Bernie",
+   "grantor": "MGF 80, Ltd., etal",
+   "kind": "Assign Overriding Roy",
+   "inst_date": "10 23 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan, Trust, Patrick Kevin",
+   "grantor": "Robert L. Monaghan, et ux",
+   "kind": "Assign overriding Roy Int",
+   "inst_date": "1 1 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan, Trust, Robert L., Jr.",
+   "grantor": "Robert L. Monaghan, et ux",
+   "kind": "Assign overriding Roy Int",
+   "inst_date": "1 1 81",
+   "file_date": "11 13 81",
+   "file_time": "",
+   "book": "212",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan, Cullen S.",
+   "grantor": "Robert L. Monaghan, et ux",
+   "kind": "Assign overriding Roy Int",
+   "inst_date": "9 1 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "655",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2013 Martin County, Texas, page 45. One line (Moore, Ken E.; Robert F. Brown, Indiv. & Tr.; 11 21 79 filed 1 14 80; book 191 page 263) is struck through and marked 'Wrong page', so it is omitted. Date of filing has no time column. Rows after the last entry are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1957,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B6hysPzC89NRKNXa7ojo49"
+ },
+ "read": "2026-10-15 14:21"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 233,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "Heading: REVERSE GENERAL INDEX TO DEEDS \u2014 Martin County, Texas, page number 1883 (top right). The page has three handwritten entries, and all three are marked as errors, so none are transcribed. Line 1: Johnson, etal Dennis R. / Henry Petro Corp. / See Record / Oil&Gas operating agreement, instrument 7 22 83, filed 9 29 83, Book 232 Page 446. It is struck through and marked 'Error' in the margin and in several columns. Line 2: Judson (or Jindson), etal Elward H Partner / MWJ Producing Co, et al / See Record / agree. ... 7 23 69, filed 10 24 83, Book 233 Page 327. It is marked 'Error' and 'ERR' in the margin. Line 3: Johnson, etal Dennis R. / Henry Petroleum Corp / See Record / assignment of O&R/working int., instrument 5 7 84, filed 5 8 84, Book 240 Page 31. It is marked 'Error' in several places, with strike-through lines. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 388,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014dQfyb4zrcPPdbQZit9uNY"
+ },
+ "read": "2026-10-15 14:21"
+}

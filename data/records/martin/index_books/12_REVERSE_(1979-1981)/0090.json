@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 90,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no entries. It is a Cott Index Company Universal Index No. 1-4 (1961) page headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW'. The columns are Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. At right is a 'KEY TABLE FOR MIXED NAMES' covering E, F, G, Ha, He, Hi, Hy, Ho, Hu, I, J and K, with page numbers 1 to 97. The side tab reads 'E to K Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The margin letter 'A' appears at the left. No ruled lines carry handwritten or typed entries, and none are struck through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 308,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

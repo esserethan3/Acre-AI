@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 97,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Epley, et al, Alamae Tom",
+   "grantor": "Howard H. Parker, et al",
+   "kind": "Desig. of Pooled Unit",
+   "inst_date": "2 4 80",
+   "file_date": "2 5 80",
+   "file_time": "",
+   "book": "192",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, Ernest",
+   "grantor": "Howard H. Parker, et al",
+   "kind": "Desig. of Pooled Unit",
+   "inst_date": "2 4 80",
+   "file_date": "2 5 80",
+   "file_time": "",
+   "book": "192",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, John E., Ind. Exec.",
+   "grantor": "Mary Ruth Cline, et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "4 29 80",
+   "file_date": "6 4 80",
+   "file_time": "",
+   "book": "197",
+   "page": "466",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, John E., Ind. Exec.",
+   "grantor": "Mary Ruth Cline, et al",
+   "kind": "Stip. of Int.",
+   "inst_date": "4 30 80",
+   "file_date": "6 4 80",
+   "file_time": "",
+   "book": "197",
+   "page": "470",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, James C., Jr.",
+   "grantor": "G. Knox Chadd, trustee",
+   "kind": "W.D.",
+   "inst_date": "9 30 80",
+   "file_date": "10 3 80",
+   "file_time": "",
+   "book": "201",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, Ronnie Gail",
+   "grantor": "G. Knox Chadd, trustee",
+   "kind": "W.D.",
+   "inst_date": "9 30 80",
+   "file_date": "10 3 80",
+   "file_time": "",
+   "book": "201",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, John E., Exec.",
+   "grantor": "MBF 80, Ltd., et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "12 11 80",
+   "file_date": "12 18 80",
+   "file_time": "",
+   "book": "202",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, Leonard B.",
+   "grantor": "MBF 80, Ltd., et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "12 11 80",
+   "file_date": "12 18 80",
+   "file_time": "",
+   "book": "202",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ervin, et ux, W.D.",
+   "grantor": "Ed Lewis Hise, et al",
+   "kind": "Assign.",
+   "inst_date": "1 12 81",
+   "file_date": "1 15 81",
+   "file_time": "",
+   "book": "203",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ervin, et ux, W.D.",
+   "grantor": "R.C. Hill, et al",
+   "kind": "Assign.",
+   "inst_date": "1 12 81",
+   "file_date": "1 15 81",
+   "file_time": "",
+   "book": "203",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, John E.",
+   "grantor": "James F. Epley, Jr.",
+   "kind": "C/R P.O.L.",
+   "inst_date": "3 26 81",
+   "file_date": "3 27 81",
+   "file_time": "",
+   "book": "205",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, John E., Exec.",
+   "grantor": "MBE 84 Ltd, a Limited Partnership, et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "2 10 81",
+   "file_date": "4 9 81",
+   "file_time": "",
+   "book": "205",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, Leonard B., by Exec.",
+   "grantor": "MBE 84 Ltd, a Limited Partnership, et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "2 10 81",
+   "file_date": "4 9 81",
+   "file_time": "",
+   "book": "205",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et al, J. Z.",
+   "grantor": "Texaco Co. by agent, attorney-in-fact",
+   "kind": "Rel. O.&G. L.",
+   "inst_date": "4 13 81",
+   "file_date": "4 16 81",
+   "file_time": "",
+   "book": "206",
+   "page": "188",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 9. Descriptions column reads 'See Record'. Some words are uncertain given the handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1527,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CPzj1MFjHi3aLfNa9F8tMD"
+ },
+ "read": "2026-10-15 14:21"
+}

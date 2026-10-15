@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Cline, Mary Ruth Haynes, now Mary Ruth Shaw",
@@ -281,8 +281,8 @@
    "page": "540"
   },
   {
-   "grantor": "Clement (In Re: Est. of N. B. League?, Stansell, Dec'd)",
-   "surname": "Clement (In Re: Est. of N. B. League?, Dec'd)",
+   "grantor": "Clement (In Re: Est. of N. B. Teague, Stansell, Dec'd)",
+   "surname": "Clement (In Re: Est. of N. B. Teague, Dec'd)",
    "given": "Stansell",
    "grantee": "The Public",
    "legal": "See Record",

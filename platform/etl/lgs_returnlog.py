@@ -251,7 +251,8 @@ def vol_page_index(path: str, source: str) -> list[dict]:
         m = re.match(r"(\d{6})\s", t)
         if not m or not hdr:
             continue
-        f = lambda a, b=None: (t[hdr[a]:hdr[b]] if b else t[hdr[a]:]).strip()
+        h: dict = hdr
+        f = lambda a, b=None: (t[h[a]:h[b]] if b else t[h[a]:]).strip()
         r = out.setdefault(m.group(1), {"file_no": m.group(1), "type_code": f("TYPE", "DATE"), "volume": f("VOL/", "PAGE").lstrip("0"),
                                         "page": f("PAGE", "TYPE").lstrip("0"), "file_date_raw": f("DATE", "DATE2"), "file_time": "",
                                         "inst_date_raw": f("DATE2", "DESC"), "legal_raw": f("DESC"), "_grantors": [], "_grantees": [], "source": source})
@@ -324,6 +325,7 @@ def main() -> None:
     if not logs:
         sys.exit(f"no numeric return log under {a.src}")
     records, by_year, tallies, dup = {}, collections.Counter(), collections.Counter(), 0
+    vp_rows: dict = {}
     today = datetime.date.today().isoformat()
     for year, path in logs:
         rows, tally = parse_lines(lines_of(path), f"LGS return log {os.path.basename(path)}")
@@ -342,13 +344,10 @@ def main() -> None:
             for f in sorted(files):
                 path = os.path.join(root, f)
                 if f.lower().endswith(".docx") and "numeric" in f.lower() and is_vol_page_index(path):
-                    rows = vol_page_index(path, f"LGS vol/page index {f}"); added = 0
+                    rows = vol_page_index(path, f"LGS vol/page index {f}")
                     for r in rows:
-                        r["retrieved"] = today; r["index_year"] = y[:4]
-                        if r["file_no"] in records: dup += 1
-                        else: added += 1; records[r["file_no"]] = r
-                    by_year[y[:4]] += added
-                    print(f"{y[:4]}: {len(rows):6,d} instruments from {os.path.relpath(path, a.src)} (vol/page index), {added:,d} added", flush=True)
+                        r["retrieved"] = today; r["index_year"] = y[:4]; vp_rows[r["file_no"]] = r
+                    print(f"{y[:4]}: {len(rows):6,d} instruments in {os.path.relpath(path, a.src)} (vol/page index, merged after the grantor index)", flush=True)
     # the monthly numeric index PDFs the vendor's web system prints from 2020 on (a different report from the return log)
     from lgs_grantorindex import is_instrument_index, parse_pdf
     for y in sorted(os.listdir(a.src)):
@@ -376,6 +375,27 @@ def main() -> None:
                     r["retrieved"] = today; r["index_year"] = year; records[no] = r; added += 1
             by_year[year] += added
             print(f"{year}: {len(recs):6,d} in the grantor index, {added:,d} added (not in a return log)", flush=True)
+    # the VOL/PAGE INDEX months: the grantor index's values are kept; the report adds the parties' full names where the grantor
+    # index cut them short, the page span, and, where its description, type or date differ, keeps its own beside them for review
+    vp_added = vp_merged = 0
+    _k = lambda x: re.sub(r"[^A-Z0-9]", "", x.upper())
+    for no, v in vp_rows.items():
+        r = records.get(no)
+        if r is None:
+            records[no] = v; vp_added += 1; by_year[v["index_year"]] += 1; continue
+        for side in ("_grantors", "_grantees"):
+            names = list(r.get(side) or [])
+            for full in v.get(side) or []:
+                hit = next((i for i, n in enumerate(names) if _k(full).startswith(_k(n)) and len(_k(full)) > len(_k(n))), None)
+                if hit is not None: names[hit] = full
+                elif _k(full) not in {_k(n) for n in names}: names.append(full)
+            r[side] = names
+        if not r.get("pages") and v.get("pages"): r["pages"] = v["pages"]
+        alt = {f: v[f] for f in ("legal_raw", "type_code", "inst_date_raw") if v.get(f) and re.sub(r"\s+", " ", str(v[f])) != re.sub(r"\s+", " ", str(r.get(f) or ""))}
+        if alt: r["vol_page_index_differs"] = alt
+        r["source"] = f"{r.get('source')} + {v['source']}"; vp_merged += 1
+    if vp_rows:
+        print(f"vol/page index: {vp_merged:,d} merged into the grantor index's instruments, {vp_added:,d} added", flush=True)
     if a.index_books:
         n_ib = merged = only_rev = 0
         # Direct pages first (by grantor), then the reverse pages (by grantee): a reverse row is the same

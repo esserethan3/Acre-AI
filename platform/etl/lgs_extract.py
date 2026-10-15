@@ -38,7 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lgs_returnlog import ledger_legal  # noqa: E402  (reads prose too: "Section 21, Block 35, Township 3 North" as the index's SEC 21 BLK 35 T3N)
 
-EXTRACT = "extract-5"
+EXTRACT = "extract-6"
 READABLE = {"transcribed", "partial"}
 
 TITLE_WORDS = (r"DEED|LEASE|ASSIGNMENT|RELEASE|AFFIDAVIT|TRUST|LIEN|AGREEMENT|RATIFICATION|EASEMENT|RIGHT[- ]OF[- ]WAY|POWER OF ATTORNEY|"
@@ -78,7 +78,7 @@ DATE_KIND = [("acknowledged", re.compile(r"acknowledg|before\s+me|notary|persona
              ("executed", re.compile(r"executed|witness\s+(?:my|our)\s+hand|dated|signed|this\s+instrument|made\s+(?:and\s+entered\s+)?(?:into\s+)?(?:on|this)", re.I))]
 MONEY = re.compile(r"\$\s?([\d,]+(?:\.\d{2})?)")
 CONSIDERATION = re.compile(r"(?:consideration\s+of|sum\s+of|for\s+and\s+in\s+consideration\s+of)\s+(.{0,90}?\$\s?[\d,]+(?:\.\d{2})?[^,.;]{0,40})", re.I | re.S)
-ACRES = re.compile(r"([\d,]+(?:\.\d+)?)\s*(?:acres?|ac\.?)\b(?:\s+of\s+land)?(?:,?\s+more\s+or\s+less)?", re.I)
+ACRES = re.compile(r"([\d,]+(?:\.\d+)?)\s*(?:(?:net|gross|surface)\s+)?(?:(?:mineral|royalty)\s+)?(?:acres?|ac\.?)\b(?:\s+of\s+land)?(?:,?\s+more\s+or\s+less)?", re.I)
 REF = re.compile(r"(?:Volume|Vol\.?|Book|Bk\.?)\s*(\d{1,4})\s*,?\s*(?:at\s+)?(?:Page|Pg\.?|P\.)\s*(\d{1,4})(?:\s*[-–]\s*(\d{1,4}))?(?:[^.;]{0,60}?((?:Official\s+Public|Deed(?:\s+of\s+Trust)?|Oil\s+and\s+Gas(?:\s+Lease)?|Mechanic'?s?\s+Lien|Probate|Plat|Minutes?)\s+Records?))?"
                  r"(?:[^.;]{0,40}?\bof\s+([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?)\s+County)?", re.I)   # whose records: another county's, often
 INSTNO = re.compile(r"(?:Instrument|Inst\.?|Document|Doc\.?|File)\s*(?:No\.?|Number|#)\s*:?\s*([0-9][0-9-]{2,12})", re.I)
@@ -108,6 +108,32 @@ CLAUSES = [
     ("dedication", re.compile(r"\bdedicat", re.I)),
     ("judgment", re.compile(r"\bjudg(?:e)?ment\b|\bdecree\b|ordered,\s+adjudged", re.I)),
 ]
+
+
+# a call: "N. 13° W. 3395 feet", "S 77 W 2640 ft", "Thence N 1 3/4 W 1900 vrs"
+CALL = re.compile(r"\b([NS])\.?\s*(\d{1,2})(?:\s*[°o]\s*|\s+)(?:(\d{1,2})\s*['’]\s*)?(?:(\d{1,2})\s*[\"”]\s*)?([EW])\.?,?\s*(?:a\s+distance\s+of\s+)?([\d,]+(?:\.\d+)?)\s*(feet|ft\.?|varas|vrs\.?|rods|chains)\b", re.I)
+TRACT = re.compile(r"\bBEGINNING\b.{0,8000}?\b(?:PLACE|POINT)\s+OF\s+BEGINNING\b", re.I | re.S)
+UNIT_FT = {"feet": 1.0, "ft": 1.0, "ft.": 1.0, "varas": 2.7778, "vrs": 2.7778, "vrs.": 2.7778, "rods": 16.5, "chains": 66.0}
+
+
+def closure(calls: list) -> dict:
+    """Walk the calls; how far the last point falls from the first, against the length walked."""
+    import math
+    x = y = per = 0.0; out = []
+    for m in calls:
+        ns, deg, mi, se, ew, dist, unit = m.groups()
+        ang = math.radians(int(deg) + int(mi or 0) / 60 + int(se or 0) / 3600)
+        d = float(dist.replace(",", "")) * UNIT_FT.get(unit.lower(), 1.0)
+        dx, dy = math.sin(ang) * d * (1 if ew.upper() == "E" else -1), math.cos(ang) * d * (1 if ns.upper() == "N" else -1)
+        x += dx; y += dy; per += d
+        out.append(re.sub(r"\s+", " ", m.group(0)))
+    mis = math.hypot(x, y); ratio = per / mis if mis > 0.01 else None
+    return {"calls": out, "perimeter_ft": round(per, 1), "misclosure_ft": round(mis, 1),
+            "closure": f"1:{int(ratio)}" if ratio else "closes as read",
+            "closes_as_read": ratio is None or ratio >= 1000,
+            "reading": ("the calls as read close" if ratio is None or ratio >= 1000 else
+                        "the calls as read do not close: a call is missing or misread (a curve, a smudged figure); see the page"),
+            "units_converted": "varas at 33 1/3 inches, rods 16.5 ft, chains 66 ft"}
 
 
 _MON = {m[:3].lower(): i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
@@ -372,7 +398,26 @@ def extract(seg: dict) -> dict:
                 "consideration as stated" if "consideration" in ctx else "amount (purpose not stated near it)")
         add("money", m.group(0), m.start(), m.end(), "money", what=what)
     for m in ACRES.finditer(text):
-        add("acres_stated", m.group(0).strip(), m.start(), m.end(), "acres", basis="stated in the instrument")
+        after = text[m.end():m.end() + 60]; before = text[max(0, m.start() - 40):m.start()]
+        kind = ("net mineral acres" if re.search(r"net\s+mineral|\bNMA\b|mineral\s+acres", before + m.group(0) + after, re.I) else
+                "gross acres" if re.search(r"\bgross\b", before + after, re.I) else
+                "surface acres" if re.search(r"\bsurface\b", after, re.I) else
+                "acres excepted" if re.search(r"save\s+and\s+except|less\s+and\s+except|excepting", before, re.I) else
+                "acres, more or less" if re.search(r"more\s+or\s+less", m.group(0) + after[:20], re.I) else "acres")
+        add("acres_stated", m.group(0).strip(), m.start(), m.end(), "acres", basis="stated in the instrument", acreage_kind=kind)
+    used = set()
+    for tr in TRACT.finditer(text):                                        # a tract walked from its beginning back to it: its closure, as read
+        calls = [c for c in CALL.finditer(text, tr.start(), tr.end())]
+        if len(calls) >= 3:
+            used |= {c.start() for c in calls}
+            add("metes_and_bounds", f"{len(calls)} calls, returning to the beginning", calls[0].start(), calls[-1].end(), "metes and bounds",
+                **closure(calls), shape="closed tract",
+                note="a shape reconstructed from the calls as read: historical, not a survey, and only as good as the reading")
+    rest = [c for c in CALL.finditer(text) if c.start() not in used]
+    if len(rest) >= 3:                                                     # calls that never return: a centerline or calls of several tracts
+        add("metes_and_bounds", f"{len(rest)} calls, no return to a beginning stated", rest[0].start(), rest[-1].end(), "metes and bounds",
+            calls=[re.sub(r"\s+", " ", c.group(0)) for c in rest], shape="open line (a centerline, or calls not closed by the text)",
+            note="no closure is computed for calls that do not return to a stated beginning")
     for m in REF.finditer(text):
         add("reference", m.group(0).strip(), m.start(), m.end(), "volume-page reference", volume=m.group(1), page=m.group(2),
             page_to=m.group(3), record_series=(m.group(4) or "").strip() or None, county=(m.group(5) or "").strip().title() or None)

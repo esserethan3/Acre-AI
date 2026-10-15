@@ -136,6 +136,13 @@ try:
     kinds = {f["value_iso"]: f["kind"] for f in t2["fields"] if f["key"] == "date"}
     check("a date's kind is the cue nearest it (a filing stamp after a notary's block), the reader's P for F included",
           kinds.get("1948-06-25") == "filed" and kinds.get("1948-05-04") == "acknowledged", kinds)
+    mb = E.extract({"lines": [("X#p1", 0, 90, "Beginning at the SW corner; Thence N. 13° W. 3395 feet; Thence N 77 E 1311 feet; Thence S. 13° E. 3395 feet;"),
+                              ("X#p1", 1, 90, "Thence S 77 W 1311 feet to the place of beginning, containing 102.2 net mineral acres")],
+                    "kind": "instrument", "pages": ["X#p1"], "start": ["X#p1", 0]})
+    m2 = [f for f in mb["fields"] if f["key"] == "metes_and_bounds"]
+    check("a metes-and-bounds description's calls are read and its closure computed, marked historical",
+          m2 and len(m2[0]["calls"]) == 4 and m2[0]["closure"] == "closes as read" and m2[0]["shape"] == "closed tract" and "not a survey" in m2[0]["note"], m2)
+    check("net mineral acres are told from acres", any(f.get("acreage_kind") == "net mineral acres" for f in mb["fields"] if f["key"] == "acres_stated"))
     ref = [f for f in t["fields"] if f["key"] == "reference"]
     check("a reference to another record, with its series", ref and ref[0]["volume"] == "42" and ref[0]["page"] == "119" and "Deed" in (ref[0]["record_series"] or ""), ref)
     check("stated acreage is labelled as stated", any(f["key"] == "acres_stated" and f["basis"] == "stated in the instrument" for f in t["fields"]))

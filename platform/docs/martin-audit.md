@@ -22,9 +22,12 @@ work done on the indexes. Here each is checked against the manifest of every del
 
 - **Two 2017 months (March, June).** Their "NUMERIC" documents are a different report, the vendor's
   VOL/PAGE INDEX, so the return-log parser skipped them and the yearly grantor index filled the months.
-  Read now and checked against that fill: the same 1,141 instruments, volume, page, instrument date and
-  description equal on every one; the report has fuller party names ("HARVARD, H LEE GP" where the
-  grantor index has "HARVARD"). `lgs_returnlog.py` reads it from now on.
+  Read now and checked against that fill: the same 1,141 instruments, on the same volume and page every
+  one. The report has fuller party names ("HARVARD, H LEE GP" where the grantor index has "HARVARD": 708
+  grantor lists and 21 grantee lists are fuller) and lets each instrument's page span be counted (1,117).
+  Its description, type or instrument date differs on 12 (171547's description loses its section number;
+  171546's is fuller): there the grantor index's value is kept and the report's is kept beside it
+  (`vol_page_index_differs`) for a person to settle from the page. `lgs_returnlog.py` merges it so from now on.
 - **The older probate minutes index** (21 workbooks, 2011–2015): every cause in it is also in the probate
   index workbooks. It and all 23 probate index snapshots and the five district civil workbooks are now
   read whole by `lgs_causes.py`: 14,854 causes (4,524 land suits, 3,950 other civil suits, 4,156 family or

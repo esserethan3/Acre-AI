@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Martinez, Reginaldo",
@@ -427,7 +427,7 @@
    "grantor": "Martin, William H., et al",
    "surname": "Martin, et al",
    "given": "William H.",
-   "grantee": "Seaprior?, Inc., et al",
+   "grantee": "Sigmar?, Inc., et al",
    "legal": "See Record",
    "acres": "",
    "kind": "Assign. + Convey.",

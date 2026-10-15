@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Kelly, Mrs. C. J., Executor, et al",
@@ -112,9 +112,9 @@
    "page": "525"
   },
   {
-   "grantor": "Kedziora?, Gloria E. (In Re: Est. of Hazel Smith Simms?, Dec'd), et al",
+   "grantor": "Kedziora?, Gloria E. (In Re: Est. of Hazel Smith Simms, Dec'd), et al",
    "surname": "Kedziora?, et al",
-   "given": "Gloria E. (In Re: Est. of Hazel Smith Simms?, Dec'd)",
+   "given": "Gloria E. (In Re: Est. of Hazel Smith Simms, Dec'd)",
    "grantee": "The Public",
    "legal": "See Record",
    "acres": "",

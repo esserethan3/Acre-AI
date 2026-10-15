@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Hale, William T., A-I-F, et al",
@@ -21,9 +21,9 @@
    "page": "409"
   },
   {
-   "grantor": "Hall, Marvin, Jr. (In Re: Hazel Smith Simms?, Dec'd), et al",
+   "grantor": "Hall, Marvin, Jr. (In Re: Hazel Smith Simms, Dec'd), et al",
    "surname": "Hall, et al",
-   "given": "Marvin, Jr. (In Re: Hazel Smith Simms?, Dec'd)",
+   "given": "Marvin, Jr. (In Re: Hazel Smith Simms, Dec'd)",
    "grantee": "The Public",
    "legal": "See Record",
    "acres": "",

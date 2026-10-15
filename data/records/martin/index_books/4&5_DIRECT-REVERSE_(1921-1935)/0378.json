@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 378,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Magnolia Petro Corp.",
+   "grantor": "Quinn, J. F. et ux",
+   "kind": "Filling Sta. De",
+   "inst_date": "July 8 1930",
+   "file_date": "July 23 1930",
+   "file_time": "1:30 PM",
+   "book": "34",
+   "page": "122-4",
+   "remarks": "Lot 15 Blk 34"
+  },
+  {
+   "grantee": "Mrs Nora D Quinn",
+   "grantor": "Quinn, J. F. et ux",
+   "kind": "WD",
+   "inst_date": "July 1 1932",
+   "file_date": "July 21 32",
+   "file_time": "9:00 AM",
+   "book": "36",
+   "page": "42",
+   "remarks": "Pt Lot 1 & Blk 34 Stanton"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014DIRECT' (Hargreaves Printing Co., Dallas). Only two entries; rest blank. The kind in row 1 is written 'Filling Sta. De' (likely 'Filling Sta. Deed'). 'Stanton' is written small above the description in row 2. Grantor in row 2 read as 'Quinn, J. F. et' (ending uncertain). Page number in row 1 ends with a dash/stroke.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 416,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

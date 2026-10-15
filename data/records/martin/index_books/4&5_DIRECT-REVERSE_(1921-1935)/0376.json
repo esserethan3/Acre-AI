@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 376,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Teattlebaum, Roy",
+   "grantor": "W. Otha Jones",
+   "kind": "W.D.",
+   "inst_date": "Dec 4 1925",
+   "file_date": "Dec 6 1925",
+   "file_time": "10:30 A.M.",
+   "book": "27",
+   "page": "289",
+   "remarks": "W\u00bd Sec 43-B36-M.M."
+  },
+  {
+   "grantee": "Quinn, J. F.",
+   "grantor": "J. P. Boyd etux etal",
+   "kind": "W.D.",
+   "inst_date": "Aug 26 26",
+   "file_date": "Aug 30 26",
+   "file_time": "9:00 A.M.",
+   "book": "27",
+   "page": "153-155",
+   "remarks": "Lot 15 Blk 34 Stanton"
+  },
+  {
+   "grantee": "Quinn, J. F.",
+   "grantor": "W. L. Lowe",
+   "kind": "Release Vendors Lien",
+   "inst_date": "3 24 27",
+   "file_date": "4 11 27",
+   "file_time": "1:00 P.M.",
+   "book": "29",
+   "page": "135",
+   "remarks": "Lot 15, Blk. 34"
+  },
+  {
+   "grantee": "Quinn, J. F.",
+   "grantor": "J. P. Boyd",
+   "kind": "W.D. Release of Vendors Lien",
+   "inst_date": "Apr 14 27",
+   "file_date": "Apr 15 27",
+   "file_time": "2:00 P.M.",
+   "book": "28",
+   "page": "339-40",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinn, J. F.",
+   "grantor": "J. P. Boyd",
+   "kind": "Release of Vendors Lien",
+   "inst_date": "4 19 27",
+   "file_date": "4 30 27",
+   "file_time": "9:30 A.M.",
+   "book": "29",
+   "page": "185",
+   "remarks": "Lot 15, Blk. 34."
+  },
+  {
+   "grantee": "Quinn, J. F.",
+   "grantor": "Dunagan, H. B.",
+   "kind": "W.D.",
+   "inst_date": "June 1 28",
+   "file_date": "June 11 28",
+   "file_time": "10:00 A.M.",
+   "book": "30",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinn, J. F. Est ux",
+   "grantor": "Mrs J. P. Boyd",
+   "kind": "Rel. V. L.",
+   "inst_date": "July 30 28",
+   "file_date": "Aug 1 28",
+   "file_time": "2:00 P.M.",
+   "book": "31",
+   "page": "13",
+   "remarks": "See Rcd"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Printed column order is Grantee then Grantor. In the first row the grantee 'Teattlebaum' appears partly overwritten or struck. In the fourth row the page number appears overwritten (339-40). No lines are crossed out entirely.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 904,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

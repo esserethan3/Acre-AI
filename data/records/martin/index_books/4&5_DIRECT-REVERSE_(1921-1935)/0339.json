@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 339,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Orr, Henry",
+   "grantor": "Sheriff",
+   "kind": "S. D.",
+   "inst_date": "Jan 4 27",
+   "file_date": "Jan 7 27",
+   "file_time": "3:30 Pm",
+   "book": "20",
+   "page": "394-395",
+   "remarks": "Lot #15, Blk 20, Stanton"
+  },
+  {
+   "grantee": "Orr, Henry",
+   "grantor": "Sheriff",
+   "kind": "S. D.",
+   "inst_date": "Jan 4 27",
+   "file_date": "Jan 7 27",
+   "file_time": "3:50 Pm",
+   "book": "20",
+   "page": "396-399",
+   "remarks": "Lot #5 Blk 20, Stanton"
+  },
+  {
+   "grantee": "Oak, Fred",
+   "grantor": "Humble Oil R. Co.",
+   "kind": "Release Oil-Gas",
+   "inst_date": "Jan 18 27",
+   "file_date": "Jan 29 27",
+   "file_time": "4:30 Pm",
+   "book": "28",
+   "page": "5-6",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orson, Frank",
+   "grantor": "Midland Natl. Bank",
+   "kind": "Release Lien",
+   "inst_date": "Feb 4 27",
+   "file_date": "Feb 8 27",
+   "file_time": "3:00 Pm",
+   "book": "28",
+   "page": "22-23-24",
+   "remarks": "Sec. 6, Blk 38, Twp 2 N."
+  },
+  {
+   "grantee": "Orson, Frank",
+   "grantor": "Stockmans Loan",
+   "kind": "Release",
+   "inst_date": "Feb  27",
+   "file_date": "Apr 9 27",
+   "file_time": "2:00 Am",
+   "book": "28",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orson, Frank",
+   "grantor": "P. C. Tom",
+   "kind": "J.C.D.",
+   "inst_date": "Feb 10 27",
+   "file_date": "Apr 9 27",
+   "file_time": "2:00 Am",
+   "book": "28",
+   "page": "313-314",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orson, Frank",
+   "grantor": "G. W. Tom",
+   "kind": "J.C.D.",
+   "inst_date": "Feb 19 27",
+   "file_date": "Apr 9 27",
+   "file_time": "2:00 Am",
+   "book": "28",
+   "page": "314-315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odom, Otis",
+   "grantor": "W. H. Clements",
+   "kind": "Rel. Lien",
+   "inst_date": "Dec 29 27",
+   "file_date": "Jan 5 28",
+   "file_time": "10:00 Am",
+   "book": "30",
+   "page": "189-190",
+   "remarks": "W\u00bd Sec 14, Blk 37, Twp 1-S."
+  },
+  {
+   "grantee": "Orr, Henry",
+   "grantor": "J. F. Gin",
+   "kind": "W. D.",
+   "inst_date": "Feb 17 28",
+   "file_date": "Feb 29 28",
+   "file_time": "5:30 Pm",
+   "book": "30",
+   "page": "308-309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orr, Henry",
+   "grantor": "W. F. Walker",
+   "kind": "W. D.",
+   "inst_date": "Jan 28 28",
+   "file_date": "Feb 29 28",
+   "file_time": "4:00 Pm",
+   "book": "30",
+   "page": "323-324",
+   "remarks": "Lot 6, Blk 4, Stanton, Tx"
+  },
+  {
+   "grantee": "Orson, Frank",
+   "grantor": "W. C. Garren",
+   "kind": "R. V. T.",
+   "inst_date": "May 10 28",
+   "file_date": "May 21 28",
+   "file_time": "2:00 Pm",
+   "book": "30",
+   "page": "550-551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O-Dell, W. C.",
+   "grantor": "Sicily Heysen",
+   "kind": "Gr. Lin",
+   "inst_date": "Aug 11 28",
+   "file_date": "Aug 22 28",
+   "file_time": "8:03 Am",
+   "book": "31",
+   "page": "39-40",
+   "remarks": ""
+  },
+  {
+   "grantee": "Orona, Antonio",
+   "grantor": "Joe Equinones",
+   "kind": "W. D.",
+   "inst_date": "Nov 12 27",
+   "file_date": "Oct 22 28",
+   "file_time": "10:00 Am",
+   "book": "31",
+   "page": "171",
+   "remarks": "Lots 10, 11, 12, Blk 76"
+  },
+  {
+   "grantee": "Orona, Antonio",
+   "grantor": "Joe Equinones",
+   "kind": "Release assignment",
+   "inst_date": "Oct 22 1928",
+   "file_date": "Oct 22 28",
+   "file_time": "10:00 Am",
+   "book": "31",
+   "page": "171-172",
+   "remarks": "Lot 10, 11, 12, Blk 76"
+  },
+  {
+   "grantee": "O'Neil, John T.",
+   "grantor": "Northrup P. G.",
+   "kind": "Oil-Gas L.",
+   "inst_date": "Oct 17 28",
+   "file_date": "Nov 2 28",
+   "file_time": "9:00 Am",
+   "book": "31",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orr, Henry",
+   "grantor": "N. R. Ebbersol",
+   "kind": "Q C D",
+   "inst_date": "Nov 29 29",
+   "file_date": "Dec 13 28",
+   "file_time": "4:00 Pm",
+   "book": "31",
+   "page": "309-310",
+   "remarks": "Lot 15, Blk 20"
+  },
+  {
+   "grantee": "O'Daniel, Ben",
+   "grantor": "M. L. Moore, et ux",
+   "kind": "W.D.",
+   "inst_date": "Dec 3 28",
+   "file_date": "Jan 7 29",
+   "file_time": "8 am",
+   "book": "31",
+   "page": "417-18",
+   "remarks": "S\u00bd Sec 9, 35-3-N"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse (printed columns Grantee then Grantor). Entries are grantee-alphabetical (O). Some handwriting is uncertain, especially years, page numbers and kinds.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1944,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

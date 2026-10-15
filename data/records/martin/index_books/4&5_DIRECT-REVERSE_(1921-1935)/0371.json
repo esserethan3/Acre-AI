@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 371,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Price, R. L. et-ux",
+   "kind": "W Deed",
+   "inst_date": "Aug 23 35",
+   "file_date": "Aug 27 35",
+   "file_time": "9 AM",
+   "book": "39",
+   "page": "39-40",
+   "remarks": "NE1/4-26-37-27"
+  },
+  {
+   "grantee": "E. B. Dickinson",
+   "grantor": "Pyle, W. M. etal",
+   "kind": "W D",
+   "inst_date": "Aug 8 35",
+   "file_date": "Sept 23 35",
+   "file_time": "11 AM",
+   "book": "39",
+   "page": "81-2",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "E. B. Dickinson",
+   "grantor": "Pyle, W. M. etal",
+   "kind": "W D",
+   "inst_date": "Aug 8 35",
+   "file_date": "Sept 23 35",
+   "file_time": "11:01 AM",
+   "book": "39",
+   "page": "82-4",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Page headed GENERAL INDEX OF DEEDS\u2014DIRECT. Only three lines are filled in; the rest of the page is blank. The page number in the first row is partly cut off at the right edge, so '39-40' is a best reading.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 405,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

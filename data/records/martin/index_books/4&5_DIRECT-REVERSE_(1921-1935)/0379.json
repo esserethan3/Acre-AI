@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 379,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Quinn, J.T. et ux",
+   "grantee": "Magnolia Petro. corp.",
+   "kind": "Sta. Lse. Filing",
+   "inst_date": "July 8 1930",
+   "file_date": "July 23 1930",
+   "file_time": "1 30 PM",
+   "book": "34",
+   "page": "123",
+   "remarks": "Lot 15, Blk 34, Stanton (\"Stanton\" and \"Filing\" written above the line)"
+  },
+  {
+   "grantor": "Quinn, J.T.",
+   "grantee": "Mrs. Nora D. Quinn",
+   "kind": "W.D.",
+   "inst_date": "July 1 1932",
+   "file_date": "July 21 1932",
+   "file_time": "9 9 am",
+   "book": "36",
+   "page": "47",
+   "remarks": "pt. Lot 14, Blk 34, Stanton"
+  }
+ ],
+ "notes": "Page heading: GENERAL INDEX OF DEEDS\u2014DIRECT (Hargreaves Printing Company, Dallas, Tex.). Only two lines are filled in; the rest of the page is blank. The page number on row 1 is partly overwritten or unclear (it reads 123 with extra marks), and there is an additional stray mark after it. The page on row 2 appears corrected or underlined (47). The minutes on row 2 are unclear (9 am).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 432,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

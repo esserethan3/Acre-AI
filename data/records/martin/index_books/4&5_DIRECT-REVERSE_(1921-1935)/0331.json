@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 331,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Norwood, Mary E.",
+   "grantee": "Pibble",
+   "kind": "Homestead designation",
+   "inst_date": "July 4 27",
+   "file_date": "July 18 27",
+   "file_time": "9:00 AM",
+   "book": "29",
+   "page": "481",
+   "remarks": "City of Abilene Lots"
+  },
+  {
+   "grantor": "Norton, G. W. Est.",
+   "grantee": "Charles C. Leonard",
+   "kind": "Transfer assignment",
+   "inst_date": "April 30 27",
+   "file_date": "July 14 27",
+   "file_time": "9:00 AM",
+   "book": "29",
+   "page": "504-50",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton, G. W. Et al",
+   "grantee": "Joe Gaindester",
+   "kind": "W.D.",
+   "inst_date": "April 7 27",
+   "file_date": "July 5 27",
+   "file_time": "10:00 AM",
+   "book": "29",
+   "page": "469-471",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "M. L. Riggan",
+   "kind": "Rel. D.T.",
+   "inst_date": "Nov 8 27",
+   "file_date": "Nov 17 27",
+   "file_time": "8:00 AM",
+   "book": "30",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "M. L. Riggan",
+   "kind": "Rel. V.L.",
+   "inst_date": "Nov 8 27",
+   "file_date": "Nov 17 27",
+   "file_time": "8:00 AM",
+   "book": "30",
+   "page": "32",
+   "remarks": "\u2014"
+  },
+  {
+   "grantor": "Norton, Eckstein et al",
+   "grantee": "Tex. Electric Co.",
+   "kind": "Easement",
+   "inst_date": "May 5 27",
+   "file_date": "Nov 12 27",
+   "file_time": "8:30 AM",
+   "book": "30",
+   "page": "38-39",
+   "remarks": "See Record Lots 1-2-3-6-11"
+  },
+  {
+   "grantor": "Nolan, Mrs. G. E.",
+   "grantee": "J. E. Moffett",
+   "kind": "Release",
+   "inst_date": "Nov 12 27",
+   "file_date": "Nov 12 27",
+   "file_time": "1:00 PM",
+   "book": "30",
+   "page": "35",
+   "remarks": "Blk. 10"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "Tex Electric Service Co.",
+   "kind": "Right of way",
+   "inst_date": "Jun 1 27",
+   "file_date": "Dec 12 27",
+   "file_time": "8:00 AM",
+   "book": "30",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "J. F. Walcott",
+   "kind": "Trans. V.L.",
+   "inst_date": "Dec 13 27",
+   "file_date": "Dec 27 27",
+   "file_time": "1:00 PM",
+   "book": "30",
+   "page": "155-56",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "J. A. Clements",
+   "kind": "Rel. V.L.",
+   "inst_date": "Feb 7 28",
+   "file_date": "Feb 18 28",
+   "file_time": "8:00 AM",
+   "book": "30",
+   "page": "306",
+   "remarks": "N E 4, Sec 23, Blk 35, Twp-2-N"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "C. P. Peck",
+   "kind": "Rel. V.L.",
+   "inst_date": "Feb 7 28",
+   "file_date": "Feb 18 28",
+   "file_time": "8:00 AM",
+   "book": "30",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "D. L. Massey",
+   "kind": "Rel. V.L.",
+   "inst_date": "Feb 9 28",
+   "file_date": "Feb 25 28",
+   "file_time": "1:00 PM",
+   "book": "30",
+   "page": "313-314",
+   "remarks": "See Record, W 1/2 Sec 45, Blk 30, Twp-4-N"
+  },
+  {
+   "grantor": "Norton, Geo. W.",
+   "grantee": "R. F. Self",
+   "kind": "Rel. Lien",
+   "inst_date": "Mch 24 28",
+   "file_date": "Apr 12 28",
+   "file_time": "2:00 PM",
+   "book": "30",
+   "page": "488-489",
+   "remarks": ""
+  },
+  {
+   "grantor": "Nail, J. H. Est. Stimson",
+   "grantee": "South Pipe Line Co.",
+   "kind": "Right of Way",
+   "inst_date": "April 9 28",
+   "file_date": "April 30 28",
+   "file_time": "8:00 AM",
+   "book": "30",
+   "page": "528",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "Fed. Land Bank-Houston",
+   "kind": "Transfer assignment",
+   "inst_date": "July 18 28",
+   "file_date": "July 19 28",
+   "file_time": "8:00 AM",
+   "book": "31",
+   "page": "6",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "John A. Stuart",
+   "kind": "Deed",
+   "inst_date": "Sept 1 28",
+   "file_date": "Sept 19 28",
+   "file_time": "2:00 PM",
+   "book": "31",
+   "page": "111-112",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "S. B. Stuart",
+   "kind": "Deed assignment",
+   "inst_date": "Oct 10 28",
+   "file_date": "Oct 26 28",
+   "file_time": "4:00 PM",
+   "book": "31",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Northrup, P. G.",
+   "grantee": "John T. O'Neil",
+   "kind": "Oil-Gas L.",
+   "inst_date": "Oct 17 28",
+   "file_date": "Nov 2 28",
+   "file_time": "9:00 AM",
+   "book": "31",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Norton Estate",
+   "grantee": "Trustees est.",
+   "kind": "Declaration of trust",
+   "inst_date": "May 2 27",
+   "file_date": "Nov 14 28",
+   "file_time": "8:00 AM",
+   "book": "31",
+   "page": "220-232",
+   "remarks": "\" \""
+  },
+  {
+   "grantor": "Norton Properties",
+   "grantee": "L. H. Thorne",
+   "kind": "Rel. V.L.",
+   "inst_date": "Dec 13 28",
+   "file_date": "Dec 20 28",
+   "file_time": "10:00 AM",
+   "book": "31",
+   "page": "358-359",
+   "remarks": "\" \""
+  },
+  {
+   "grantor": "Nichols, J. P.",
+   "grantee": "J. W. Cook",
+   "kind": "Fr. V.L.",
+   "inst_date": "Dec 19 28",
+   "file_date": "Jan 5 29",
+   "file_time": "7:00 PM",
+   "book": "31",
+   "page": "416",
+   "remarks": "N 1/2 of S.W 1/4 Sec-50-B+C"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Grantors starting with N. Handwritten; many readings uncertain. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2262,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

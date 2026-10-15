@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 335,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Neveau, G. F.",
+   "grantor": "C. E. Hood & Lillie",
+   "kind": "W D",
+   "inst_date": "Jan 14 1933",
+   "file_date": "Jan 18 33",
+   "file_time": "10 01 am",
+   "book": "36",
+   "page": "239-40",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton Properties",
+   "grantor": "John A. and Frances B. Stuart",
+   "kind": "Q C D",
+   "inst_date": "July 31 1933",
+   "file_date": "Aug 25 33",
+   "file_time": "9 am",
+   "book": "36",
+   "page": "537-8-9",
+   "remarks": "S1/2 Sec-33-B-35-1-N"
+  },
+  {
+   "grantee": "Norton Properties",
+   "grantor": "Frances B. Stuart",
+   "kind": "Q C D",
+   "inst_date": "July 31 1933",
+   "file_date": "Aug 25 33",
+   "file_time": "9 01 am",
+   "book": "36",
+   "page": "539-540",
+   "remarks": "SE1/4 Sur-37 B 35-1-N"
+  },
+  {
+   "grantee": "Hatcoine, Clyde",
+   "grantor": "Bob Slaughter",
+   "kind": "Rel V L",
+   "inst_date": "May 9 1932",
+   "file_date": "May 4 33",
+   "file_time": "9 01 am",
+   "book": "36",
+   "page": "629",
+   "remarks": "Lots 7-8-9 B 86 Stanton"
+  },
+  {
+   "grantee": "Nichols, J. B.",
+   "grantor": "Mrs Alice Teele",
+   "kind": "Rel V L",
+   "inst_date": "Jan 26 34",
+   "file_date": "Feb 26 34",
+   "file_time": "8 05 am",
+   "book": "36",
+   "page": "257",
+   "remarks": "NE1/4 50-B&C"
+  },
+  {
+   "grantee": "Nichols, J. G.",
+   "grantor": "A. J. Franklin",
+   "kind": "W D",
+   "inst_date": "Dec 17 23",
+   "file_date": "Mar 12 34",
+   "file_time": "10 am",
+   "book": "36",
+   "page": "292-3",
+   "remarks": "NE1/4 36-B&C"
+  },
+  {
+   "grantee": "Norton, Geo W. III, et al",
+   "grantor": "Ernail Rueghoffer et al",
+   "kind": "W D",
+   "inst_date": "Aug 1 33",
+   "file_date": "Apr 3 34",
+   "file_time": "11 am",
+   "book": "37",
+   "page": "404-407",
+   "remarks": "N1/2 Sec 27-36-27"
+  },
+  {
+   "grantee": "Nichols, R. J.",
+   "grantor": "Jess Heffernan & wife",
+   "kind": "Rel V L",
+   "inst_date": "Mar 29 34",
+   "file_date": "Apr 5 34",
+   "file_time": "10 am",
+   "book": "37",
+   "page": "410-11",
+   "remarks": "SE1/4 17-36-27"
+  },
+  {
+   "grantee": "Nelson, A. L.",
+   "grantor": "Nora Smith",
+   "kind": "Deed Ratification",
+   "inst_date": "Jan 23 33",
+   "file_date": "June 27 34",
+   "file_time": "8 am",
+   "book": "37",
+   "page": "551-2",
+   "remarks": "N1/2 47-B&C"
+  },
+  {
+   "grantee": "Nance, N. L.",
+   "grantor": "J. L. Webb & wife",
+   "kind": "Rel. V. L.",
+   "inst_date": "Aug 30 34",
+   "file_date": "Aug 31 34",
+   "file_time": "1 01 P.M.",
+   "book": "38",
+   "page": "14-15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, Et al, Trustees",
+   "grantor": "John A. Stuart",
+   "kind": "Q. C. D.",
+   "inst_date": "Nov 24 34",
+   "file_date": "Dec 12 34",
+   "file_time": "10 am",
+   "book": "38",
+   "page": "201-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nichols, Walter",
+   "grantor": "Mrs Myrtle Nichols",
+   "kind": "W D",
+   "inst_date": "Jan 21 35",
+   "file_date": "Jan 22 35",
+   "file_time": "10 20 am",
+   "book": "38",
+   "page": "298-9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neely, Lawrence M.",
+   "grantor": "C. L. Donaldson",
+   "kind": "Min d",
+   "inst_date": "Aug 29 35",
+   "file_date": "Oct 4 35",
+   "file_time": "9 01 am",
+   "book": "39",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton Properties",
+   "grantor": "R. E. Lloyd",
+   "kind": "Ex d",
+   "inst_date": "Oct 11 35",
+   "file_date": "Oct 12 35",
+   "file_time": "10 30 am",
+   "book": "39",
+   "page": "126-7",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014REVERSE. Columns are Grantee then Grantor on this page. Some entries are partly illegible (e.g. Nance page 14-15 overwritten). Some words are crossed out within entries (e.g. Nova Smith's line has a strike-through flourish, but the entry is kept).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1630,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

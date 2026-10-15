@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 365,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. W. Blevins",
+   "grantor": "Frost, E. S.",
+   "kind": "Tr & L",
+   "inst_date": "Dec 8 31",
+   "file_date": "Feb 9 31",
+   "file_time": "10:02 am",
+   "book": "35",
+   "page": "451-2",
+   "remarks": "NW1/4 Sec 9 Blk 35 Twp 1 S."
+  },
+  {
+   "grantee": "Casden Oil Co",
+   "grantor": "Pollock, G. B. et ux",
+   "kind": "Stipulation",
+   "inst_date": "Jan 23 32",
+   "file_date": "Feb 13 32",
+   "file_time": "9:07 am",
+   "book": "35",
+   "page": "467-9",
+   "remarks": "SE/4 34-35-2N"
+  },
+  {
+   "grantee": "J. N. Pae",
+   "grantor": "Pollard, Mrs Linnia",
+   "kind": "W D",
+   "inst_date": "Feb 11 32",
+   "file_date": "Feb 18 32",
+   "file_time": "10:30 am",
+   "book": "35",
+   "page": "482-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W. C. Morrow",
+   "grantor": "Pirkle, W. C. by Chas E Hemel Tr",
+   "kind": "Tr D",
+   "inst_date": "Feb 5 32",
+   "file_date": "Feb 18 32",
+   "file_time": "5: Pm",
+   "book": "35",
+   "page": "483-4",
+   "remarks": "Lots 9-10 B \"C\" N. Sta"
+  },
+  {
+   "grantee": "Amarada Petro. Corp.",
+   "grantor": "Parker, C. B. et ux",
+   "kind": "Agreement",
+   "inst_date": "Jan 18 32",
+   "file_date": "Feb 20 32",
+   "file_time": "11 am",
+   "book": "35",
+   "page": "485-6",
+   "remarks": "NE/4 Sec 16-37-18"
+  },
+  {
+   "grantee": "Tidal Oil Co",
+   "grantor": "Peterson, Wm",
+   "kind": "Red Rental",
+   "inst_date": "Feb 16 32",
+   "file_date": "Feb 26 32",
+   "file_time": "1:11 Pm",
+   "book": "35",
+   "page": "494",
+   "remarks": "N.E/4-Sec 64-Blk C"
+  },
+  {
+   "grantee": "Martye Powdexter",
+   "grantor": "Poindexter, Joe",
+   "kind": "W D",
+   "inst_date": "Mar 28 32",
+   "file_date": "Apr 4 32",
+   "file_time": "9:30 am",
+   "book": "35",
+   "page": "559",
+   "remarks": "N1/2 Sec 3-35-1N"
+  },
+  {
+   "grantee": "Sinclair Prairie Oil Co",
+   "grantor": "Prairie Oil Co",
+   "kind": "assig",
+   "inst_date": "Apr 1 32",
+   "file_date": "Apr 27 32",
+   "file_time": "10 am",
+   "book": "35",
+   "page": "589",
+   "remarks": "NE/4-19-34-3N"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. A long diagonal line is drawn across the blank lower part of the page. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 974,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TB1dgr6S1HHgBVGkkm7m5A"
+ },
+ "read": "2026-10-15 08:33"
+}

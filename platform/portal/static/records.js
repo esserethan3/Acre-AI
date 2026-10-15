@@ -638,8 +638,8 @@ function archTractCard(county, t) {
   const docs = (t.docs || []).filter(r => !['names_only', 'same_survey_only'].includes(r.link));
   if (!docs.length) return '';
   return `<div class="card" style="margin-top:14px"><div class="up">In the delivered archive (${docs.length})</div>
-    <p class="small mute">Instruments read from the county's scanned volumes that the county index or the instrument's own text places on this tract, by the dates they state. ${esc(t.note)}</p>
-    <div class="tbl"><table><thead><tr><th>Dates stated</th><th>Instrument</th><th>Series</th><th>Link</th><th></th></tr></thead><tbody>${docs.map(r => `<tr><td class="mono small">${esc(r.date_first || '—')}${r.date_last && r.date_last !== r.date_first ? ' – ' + esc(r.date_last) : ''}</td><td>${esc(r.title || r.index_types || 'Untitled')}</td><td class="small">${esc(r.series || '')}</td><td class="small"><b>${esc((ARCH_LINK[r.link] || r.link).split(' — ')[0])}</b></td><td><a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(r.doc_id)}">Scan →</a></td></tr>`).join('')}</tbody></table></div>
+    <p class="small mute">From the county's scanned volumes, by filing date. ${esc(t.note)}</p>
+    <div class="tbl"><table><thead><tr><th>Filed</th><th>Dates in its text</th><th>Instrument</th><th>Series</th><th>Link</th><th></th></tr></thead><tbody>${docs.map(r => `<tr><td class="mono small">${esc(r.date_filed || '—')}</td><td class="mono small mute">${esc(r.date_first || '')}${r.date_last && r.date_last !== r.date_first ? ' – ' + esc(r.date_last) : ''}</td><td>${esc(r.title || r.index_types || 'Untitled')}</td><td class="small">${esc(r.series || '')}</td><td class="small"><b>${esc((ARCH_LINK[r.link] || r.link).split(' — ')[0])}</b></td><td><a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(r.doc_id)}">Scan →</a></td></tr>`).join('')}</tbody></table></div>
     <div style="margin-top:10px"><button class="sec" id="rdHist">History by kind of interest</button><div id="rdHistOut"></div></div></div>`;
 }
 

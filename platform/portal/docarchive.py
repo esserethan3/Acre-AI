@@ -371,9 +371,14 @@ def tract_docs(county: str, apn: str, keep_extra: bool = False) -> dict:
             "ORDER BY COALESCE(d.date_first, '9999'), d.doc_id", (str(apn),))]
     finally:
         c.close()
-    if not keep_extra:
-        for r in rows:
+    for r in rows:                                                       # the filing date the county's index gives, where it gives one
+        for e in json.loads(r.get("extra") or "{}").get("index") or []:
+            m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", str(e.get("filed") or ""))
+            if m:
+                r["date_filed"] = f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"; break
+        if not keep_extra:
             r.pop("extra", None)
+    rows.sort(key=lambda r: (r.get("date_filed") or r.get("date_first") or "9999", r["doc_id"]))
     return {"apn": str(apn), "docs": rows, "coverage": coverage(county),
             "note": "Instruments read so far that the county's index or the instrument's own text places on this tract; names alone never place one. "
                     "What they state is not a finding of present title."}

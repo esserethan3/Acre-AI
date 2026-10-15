@@ -94,7 +94,10 @@ reviewed". Text is kept once, with the pages; an instrument keeps the line spans
 | Instrument → tract | `corroborated` (its index entry's land and its own text both place it), `candidate` (one does, the other is silent), `conflict` (the index places it, the text names other land: to review), `names_only` (a party's name only: not a match), `same_survey_only` (with no index entry, its text names the survey but not the part: not a link) |
 
 A tract's Documents tab opens the scan of each property-file instrument already located in the archive
-("Scan →") and lists the archive instruments placed on it. None of this is a title opinion: an instrument
+("Scan →") and lists the archive instruments placed on it by filing date (the county index's, else the
+instrument's own stamp). "History by kind of interest" groups them (minerals and royalty, leases and
+pooling, conveyances, financing, liens and claims, releases, easements, probate, court) with what each
+states in its own words: reservations, exceptions, royalty fractions as written, terms, each with its page. None of this is a title opinion: an instrument
 states what it states; whether it is in force today is not decided here.
 
 ## Verification
@@ -107,8 +110,14 @@ statuses, the archive search, coverage and export. The portal views were checked
 on the volumes read (search, a document with its index entry, land links, citations and scan, the page
 view, a tract's documents with scans, the review queue, coverage by volume, the JSON report).
 
-Machine accuracy is measured against hand-checked reference pages, kept apart from automated checks;
-agreement between two machine readings is not counted as verification.
+Machine accuracy is measured against reference pages, kept apart by who made the reference
+(`lgs_verify.py`); agreement between two machine readings is not counted as verification. People check
+values in the document view (✓ correct, ✗ wrong with the value as the page has it, ? unsure); each check
+is appended with who made it and when, never overwritten, and exported for the accuracy report as a
+human review. Re-reading: `lgs_ocr.py --reread N` reads again up to N partial pages an older pipeline left,
+taking each out of its volume by byte range; the first 40 gave 3 pages fully read and 37 still partial
+(most partial pages are short: a signature page, an exhibit's caption), each keeping the reading it
+replaced.
 
 ## Pilot measurements (2026-10-15, the first four volumes read whole)
 

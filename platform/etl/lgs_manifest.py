@@ -399,6 +399,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=12); ap.add_argument("--summary", action="store_true")
     ap.add_argument("--relist", action="store_true", help="list the drive again even when a manifest exists")
     ap.add_argument("--all-tiffs", action="store_true", help="count the small per-page TIFFs remotely too")
+    ap.add_argument("--minutes", type=float, help="stop after this long, saving what is counted (the rest is counted next time)")
     a = ap.parse_args()
     out_dir = os.path.join(ROOT, "data", "records", a.county.lower(), "manifest"); os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "files.jsonl")
@@ -438,14 +439,24 @@ def main() -> None:
         with open(tmp, "w") as fh:
             for r in sorted(rows, key=lambda r: r["path"]): fh.write(json.dumps(r, sort_keys=True) + "\n")
         os.replace(tmp, path)
-    with ThreadPoolExecutor(max_workers=a.workers) as ex:
-        futs = {ex.submit(count, d, r): r for r in todo}
+    deadline = t0 + a.minutes * 60 if a.minutes else None
+    ex = ThreadPoolExecutor(max_workers=a.workers)
+    futs = {ex.submit(count, d, r): r for r in todo}
+    try:
         for fu in as_completed(futs):
             r = futs[fu]; r.update(fu.result())
             with lock:
                 done += 1
                 if done % 100 == 0 or done == len(todo):
                     save(); print(f"{done:,}/{len(todo):,} counted, {time.time() - t0:.0f}s", flush=True)
+            if deadline and time.time() > deadline:                   # a bounded slice: stop cleanly, the rest is counted next time
+                print(f"time is up: {done:,}/{len(todo):,} counted this run", flush=True)
+                break
+    finally:
+        ex.shutdown(wait=True, cancel_futures=True)
+        for fu, r in futs.items():
+            if fu.done() and not fu.cancelled() and fu.exception() is None and "counted" not in r:
+                r.update(fu.result())
     save()
     s = summarize(merge_counted(rows, out_dir)); json.dump(s, open(os.path.join(out_dir, "summary.json"), "w"), indent=1)
     print(json.dumps(s["total"]), flush=True)

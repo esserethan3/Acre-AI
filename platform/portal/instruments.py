@@ -183,9 +183,24 @@ def _unit(legal: dict) -> dict:
     """The survey unit a row's legal fields name: abstract, survey, section, block."""
     L = {k.lower(): str(v) for k, v in (legal or {}).items() if v}
     get = lambda *ks: next((L[k] for k in ks if L.get(k)), "")
+    sec = lambda v: re.sub(r"[^0-9A-Z]", "", v.upper()).lstrip("0")
+    section = sec(get("sec", "section"))
     return {"abstract": re.sub(r"[^0-9]", "", get("abst", "abstract", "abs")).lstrip("0"),
-            "survey": _norm(get("survey", "sur")), "section": re.sub(r"[^0-9A-Z]", "", get("sec", "section").upper()).lstrip("0"),
+            "survey": _norm(get("survey", "sur")), "section": section,
+            "sections": {sec(x) for x in get("secs").split()} | ({section} if section else set()),   # a ledger row can name several sections
             "block": landrecords._blk(get("block", "blk")), "lot": get("lot")}
+
+
+def _blk_ok(unit_block: str, survey_block: str) -> bool:
+    """A row's block agrees with a survey's: the same block, and the same township where both name one
+    ("35 T1N" is not "35 T2N"; a ledger's "34 T3", written without N or S, agrees with "34 T3N")."""
+    if not survey_block:
+        return True
+    a, b = unit_block.split(), survey_block.split()
+    if not a or a[0] != b[0]:
+        return False
+    ta, tb = next((x for x in a[1:] if x.startswith("T")), ""), next((x for x in b[1:] if x.startswith("T")), "")
+    return not ta or not tb or tb.startswith(ta)
 
 
 def _same_survey(a: str, b: str) -> bool:
@@ -243,14 +258,17 @@ def match(inst: dict, surveys: list[dict], chain_parties: set, keys: list[tuple]
     for ab, sv, sec, blk, s in keys:
         abs_hit = bool(u["abstract"]) and u["abstract"] == ab
         sur_hit = bool(u["survey"]) and bool(sv) and _same_survey(u["survey"], sv)
-        sec_hit = bool(u["section"]) and u["section"] == sec
-        blk_ok = (not blk) or (u["block"] and blk.startswith(u["block"].split(" ")[0]))
-        if (abs_hit or sur_hit) and sec_hit and blk_ok:
+        sec_hit = bool(sec) and sec in u["sections"]
+        if (abs_hit or sur_hit) and sec_hit and _blk_ok(u["block"], blk):
             return {"label": "EXACT", "why": f"its legal description names {landrecords.survey_label(s)}"}
     for ab, sv, sec, blk, s in keys:
         if (u["abstract"] and u["abstract"] == ab) or (u["survey"] and sv and _same_survey(u["survey"], sv) and not u["section"]):
             return {"label": "ABSTRACT", "why": f"its legal description names {s.get('abstract') or s.get('survey')} but no section — it may cover another part of the survey"}
     unnamed = not (inst.get("legal") or {}) and _UNNAMED.match((inst.get("legal_raw") or "").strip().upper()) is not None
+    if not unnamed and u["sections"] and not (u["survey"] or u["abstract"]) and chain_parties and _names_of(inst) & chain_parties:
+        for ab, sv, sec, blk, s in keys or _survey_keys(surveys):
+            if sec and sec in u["sections"] and (not u["block"] or _blk_ok(u["block"], blk)):
+                return {"label": "NAME ONLY", "why": f"its description names section {sec} with no survey, as the tract's {landrecords.survey_label(s)}; a party on it is in the tract's chain"}
     if unnamed and chain_parties and _names_of(inst) & chain_parties:       # a row whose index entry names any other land is not this tract's
 
         return {"label": "NAME ONLY", "why": "no legal description on the row names this tract; a party on it is in the tract's chain"}
@@ -394,7 +412,7 @@ def court_records_for(county: str, chain: set) -> tuple[list[dict], list[dict]]:
 # tract's page opens on it at once. It is served only while it was built from the county's current
 # instrument, probate and court files and the current matcher; otherwise the tract is matched live.
 PROPERTY_FILES = os.path.join(ROOT, "cad_local", "property_files")
-MATCH_VERSION = "pf-2"
+MATCH_VERSION = "pf-3"
 _PF_CACHE: dict = {}
 
 

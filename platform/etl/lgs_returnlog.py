@@ -39,7 +39,8 @@ INST_LINE = re.compile(r"^(\d{5,10})\s+(.*?)\s+(\d{1,6})\s+(\d{1,5})\s+(\d\d/\d\
 COLS = {"number": (0, 12), "type": (12, 39), "vol": (39, 45), "page": (45, 51), "file_date": (51, 63), "time": (63, 74), "inst_date": (74, 86), "legal": (86, 144)}
 GRANTOR, GRANTEE, RETURN = (2, 50), (50, 98), 98
 
-SURVEY_PATTERNS = [(r"\bT ?& ?P\b", "T&P RR CO"), (r"\bH ?& ?TC\b", "H&TC RR CO"), (r"\bT ?& ?NO\b", "T&NO RR CO"), (r"\bG ?C ?& ?S ?F\b", "GC&SF RR CO")]
+SURVEY_PATTERNS = [(r"\bG ?& ?M ?M ?B ?& ?A\b", "G&MMB&A"), (r"\bT ?& ?P\b", "T&P RR CO"), (r"\bH ?& ?TC\b", "H&TC RR CO"), (r"\bT ?& ?NO\b", "T&NO RR CO"),
+                   (r"\bG ?C ?& ?S ?F\b", "GC&SF RR CO"), (r"\bBAUER (?:&|AND) COCKRELL\b", "BAUER & COCKRELL")]
 
 
 def lines_of(path: str) -> list[str]:
@@ -86,8 +87,8 @@ def parse_legal(text: str) -> dict:
     if m: out["Sec"] = m.group(1)
     m = re.search(r"\bBLK\.? ?([A-Z0-9]+)\b", t)
     blk = m.group(1) if m else ""
-    m = re.search(r"\bT-? ?(\d+)-? ?([NS])\b", t)
-    if m: blk = (blk + " " if blk else "") + f"T{m.group(1)}{m.group(2)}"
+    m = re.search(r"\bT-? ?(\d+)-? ?([NS])\b|\bT([1-5])\b", t)          # "T3" alone: a ledger township written without N or S
+    if m: blk = (blk + " " if blk else "") + (f"T{m.group(1)}{m.group(2)}" if m.group(1) else f"T{m.group(3)}")
     if blk: out["Block"] = blk
     for pat, v in SURVEY_PATTERNS:
         if re.search(pat, t):
@@ -96,7 +97,7 @@ def parse_legal(text: str) -> dict:
     if m: out["Survey"] = m.group(1).strip() + " CSL"
     m = re.search(r"\b(?:A-|ABST\.? ?|ABSTRACT ?)(\d+)\b", t)
     if m: out["Abst"] = m.group(1)
-    m = re.search(r"\bLOTS? ?([0-9A-Z,&\- ]+?)(?= BLK| BLOCK| OF| ADD| SUB|$)", t)
+    m = re.search(r"\bLOTS?\b ?([0-9A-Z,&\- ]+?)(?= BLK| BLOCK| OF| ADD| SUB|$)", t)
     if m: out["Lot"] = m.group(1).strip(" ,")
     m = re.search(r"\bLBR\.? ?(\d+)\b", t)
     if m: out["Labor"] = m.group(1)
@@ -108,7 +109,49 @@ def parse_legal(text: str) -> dict:
     if m: out["Part"] = m.group(1).strip()
     if "Sec" not in out and out.get("League") and "CSL" in (out.get("Survey") or ""):
         out["Sec"] = out["League"]        # a county school land survey is laid out in leagues; the survey layer carries the league as the section
+    if "Survey" not in out and re.search(r" T\d[NS]?$", out.get("Block", "")) and "Sec" in out:
+        out["Survey"] = "T&P RR CO"       # a section, block and township with no survey named is the T&P grid
     return out
+
+
+# The hand-written index books describe land in the ledger's shorthand: "Sec 26-35-3-N" or "33-36-1N"
+# (section, block, township), "B-35" for the block, "Tsp 1-N", "Labor 22, League 260, Borden Co. Sch.
+# Land", several sections at once ("Sec 40-42-44 Blk 35", "SE/4 Sec 62 & SW/4 Sec 63"). ledger_legal
+# rewrites it into the vendor index's terms for parse_legal. A description that names no land ("See
+# Rec", "120 acres", a ditto mark, "See Vol. 54, Page 12") is read as "SEE RECORD", so the row can
+# still reach a tract by a party in its chain.
+_NO_LAND = re.compile(r"\bSEE\b|\bRECORDS?\b|\bREC\b|\bDESCRIPTION( OF LAND)?\b|\bASSIGN\w*|\bDEED\b|\bVOL\b|\bPAGE\b|\bPG\b|\bBK\b|\bBOOK\b|"
+                      r"\bSEVERAL\b|\bTRACTS?\b|\bSECTIONS?\b|\bSEED\b|\bLEASE\b|\bSAME\b|\bABOVE\b|\bINST\w*|\bFILED\b|\bPARTIAL\b|\bEXEC\w*|\bIND\b|\bACRES?\b|\bAC\b|\bRE\b|\bOF\b|\bIN\b|\bAND\b|[^A-Z]")
+
+
+def ledger_legal(text: str) -> tuple[dict, str]:
+    """A ledger row's description as (parsed legal, the text kept as legal_raw)."""
+    raw = re.sub(r"\s+", " ", (text or "").replace("½", "/2").replace("¼", "/4")).strip()
+    t = " " + raw.upper() + " "
+    t = re.sub(r'"([A-Z0-9]{1,3})"', r" \1 ", t)
+    t = re.sub(r"\bSECS?\b\.?\s*#?|\bSECTIONS?\b", " SEC ", t)
+    t = re.sub(r"\bT(?:SP|WP|OWNSHIP)?\.?\s*-?\s*([1-5])\s*-?\s*([NS])(?:ORTH|OUTH)?\b", r" T\1\2 ", t)
+    # section-block-township in one: "SEC 26-35-3-N", "33-36-1N", "SEC 30-34-3", "SEC 10-B-34-3N" (T&P blocks 33 to 40 about Martin)
+    t = re.sub(r"(\bSEC\s*)?\b(\d{1,3})\s*-\s*(?:B\s*-?\s*)?(3[3-9]|40)\s*-\s*T?([1-5])\s*-?\s*(?:([NS])(?:ORTH|OUTH)?)?\b",
+               lambda m: f" SEC {m.group(2)} BLK {m.group(3)} T{m.group(4)}{m.group(5) or ''} " if (m.group(1) or m.group(5)) else m.group(0), t)
+    t = re.sub(r"\bB(?:LOCK|LK)?\s*[-.]\s*([0-9]+|[A-Z])\b|\bBLOCK\s+([0-9]+|[A-Z])\b|\bBLK\.?\s*([0-9]+|[A-Z])\b|\bB\s*(\d+)\b",
+               lambda m: f" BLK {m.group(1) or m.group(2) or m.group(3) or m.group(4)} ", t)
+    t = re.sub(r"(\bBLK [0-9A-Z]+)\s*[,;-]?\s*([1-5])\s*-?\s*([NS])\b", r"\1 T\2\3 ", t)          # "Blk 35, 1N", "B 35-2-N"
+    t = re.sub(r"\bB ?[&+] ?C\b\.?(?: ?SUR(?:VEY)?\b\.?)?", " BAUER & COCKRELL ", t)          # the ledgers' "B&C Sur."
+    t = re.sub(r"\bLABOR\b", " LBR ", t); t = re.sub(r"\bLEAGUE\b", " LGE ", t)
+    t = re.sub(r"\b([A-Z]+)\s+(?:CO(?:UNTY)?\.?\s*SCH(?:OOL)?\.?\s*LANDS?|C\.\s*S\.\s*L\.?)", r" \1 CSL ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    out = parse_legal(t)
+    secs = list(dict.fromkeys(re.findall(r"\bSEC (\d+[A-Z]?)\b", t) + [n for lst in re.findall(r"\bSEC (\d+(?:\s*(?:-|,|&|AND)\s*\d+)+)\b", t)
+                                                                     for n in re.findall(r"\d+", lst)]))
+    if len(secs) > 1:
+        out["Secs"] = " ".join(secs)
+    if out.get("League") and "Survey" not in out:
+        out["Survey"] = "CSL"             # a league with no county named: any county school land survey laid out in that league
+        out.setdefault("Sec", out["League"])
+    if not any(k in out for k in ("Sec", "Block", "Survey", "Abst", "Lot", "Labor", "League")):
+        return ({}, "SEE RECORD") if len(_NO_LAND.sub("", raw.upper())) < 3 else ({}, raw)
+    return out, raw
 
 
 def parse_lines(lines: list[str], source: str) -> tuple[list[dict], dict]:
@@ -291,6 +334,7 @@ def main() -> None:
                 g1 = [x for x in [row.get("grantor", "")] if x]; g2 = [x for x in [row.get("grantee", "")] if x]
                 fdate = ledger_date(row.get("file_date"), span)
                 ref = (rb, vol, pno)
+                lg, lraw = ledger_legal("; ".join(dict.fromkeys(x for x in (row.get("legal"), row.get("remarks")) if x)))
                 if is_rev and vol and pno and by_ref.get(ref):
                     cands = [records[k] for k in by_ref[ref]]
                     hit = next((r for r in cands if r.get("file_date_raw") == fdate), cands[0])
@@ -298,11 +342,13 @@ def main() -> None:
                         have = {_nm(x) for x in hit[side]}
                         hit[side] += [x for x in names if _nm(x) not in have]
                     hit.setdefault("reverse_lines", []).append(f"{book} page {pg['page']} line {i}")
+                    if lg and not hit["_legal"]:
+                        hit["_legal"], hit["legal_raw"] = lg, lraw      # the grantee index described the land where the grantor index wrote "See Record"
                     merged += 1
                     continue
                 records[key] = {"file_no": key, "type_code": row.get("kind") or "", "volume": vol, "page": pno,
                                 "page_span_text": pgno, "file_date_raw": fdate, "inst_date_raw": ledger_date(row.get("inst_date"), span), "acres": row.get("acres") or "",
-                                "_grantors": g1, "_grantees": g2, "_legal": parse_legal(row.get("legal") or ""), "legal_raw": row.get("legal") or "",
+                                "_grantors": g1, "_grantees": g2, "_legal": lg, "legal_raw": lraw,
                                 "book": rb, "found": True, "index_year": book, "retrieved": today,
                                 "source": f"index book {book} page {pg['page']} line {i} ({pg.get('read_by') or pg.get('model') or 'reading'})"
                                           + (" — found only in the reverse index" if is_rev else ""),

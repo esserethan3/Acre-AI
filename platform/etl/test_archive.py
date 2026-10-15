@@ -260,5 +260,19 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
+# a big machine: readers split the queue, and a file a reader fetched is deleted once read, by whichever run reads it
+tmp = tempfile.mkdtemp()
+try:
+    ids = [f"S{i:04x}" for i in range(400)]
+    parts = [{s for s in ids if O.in_shard(s, (k, 4))} for k in range(4)]
+    check("four readers' shards split the files with none left out and none read twice",
+          sum(len(p) for p in parts) == len(ids) and set().union(*parts) == set(ids), [len(p) for p in parts])
+    here = os.path.join(tmp, "a", "was_here.pdf"); os.makedirs(os.path.dirname(here)); open(here, "w").close()
+    O.mark_fetched(here); O.mark_fetched(os.path.join(tmp, "b", "fetched.pdf"))
+    check("a copy already in place is not marked for deletion; one about to be downloaded is",
+          not os.path.exists(here + ".fetched") and os.path.exists(os.path.join(tmp, "b", "fetched.pdf.fetched")))
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
 print("\nall passed" if not FAILS else f"\n{len(FAILS)} failed")
 sys.exit(1 if FAILS else 0)

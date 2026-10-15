@@ -191,7 +191,7 @@ def _known(h: str) -> str | None:
         return None
     if _HASHDB is None:
         import sqlite3
-        _HASHDB = sqlite3.connect(f"file:{db}?mode=ro", uri=True, check_same_thread=False)
+        _HASHDB = sqlite3.connect(f"file:{db}?mode=ro", uri=True, check_same_thread=False, timeout=30)
     try:
         r = _HASHDB.execute("SELECT page_id FROM h WHERE hash = ?", (h,)).fetchone()
     except Exception:                                                            # noqa: BLE001 - a store being written: read the page
@@ -205,7 +205,8 @@ class HashStore:
     def __init__(self, county: str):
         import sqlite3
         os.makedirs(work_dir(), exist_ok=True)
-        self.db = sqlite3.connect(os.path.join(work_dir(), "hashes.sqlite"))
+        self.db = sqlite3.connect(os.path.join(work_dir(), "hashes.sqlite"), timeout=120)   # several readers may share it
+        self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("CREATE TABLE IF NOT EXISTS h (hash TEXT PRIMARY KEY, page_id TEXT)")
         if not self.db.execute("SELECT 1 FROM h LIMIT 1").fetchone():
             for hsh, pid in known_hashes(county).items():
@@ -387,7 +388,13 @@ def known_hashes(county: str) -> dict:
     return out
 
 
-def queue(county: str, only: list[str] | None = None) -> list[dict]:
+def in_shard(source_id: str, shard: tuple[int, int] | None) -> bool:
+    """Several readers on one machine split the queue: reader k of n takes the files whose id falls to it."""
+    import zlib
+    return shard is None or zlib.crc32(source_id.encode()) % shard[1] == shard[0]
+
+
+def queue(county: str, only: list[str] | None = None, shard: tuple[int, int] | None = None) -> list[dict]:
     man = manifest(county)
     # a file whose pages the manifest has not counted yet is counted when it is downloaded to be read
     rows = [r for r in man if r.get("format") in ("pdf", "tiff", "jpeg", "png") and not str(r.get("page_error", "")).startswith("deferred")]
@@ -401,12 +408,21 @@ def queue(county: str, only: list[str] | None = None) -> list[dict]:
     rank = {s: i for i, s in enumerate(SERIES_ORDER)}
     started = {f.split(".")[0] for f in os.listdir(work_dir()) if f.endswith(".partial.jsonl")} if os.path.isdir(work_dir()) else set()
     rows.sort(key=lambda r: (r["source_id"] not in started, rank.get(r["series"], 99), r["format"] != "pdf", r["path"]))   # files begun, first
-    return [r for r in rows if not os.path.exists(result_path(county, r))]
+    return [r for r in rows if not os.path.exists(result_path(county, r)) and in_shard(r["source_id"], shard)]
 
 
 def counted_path(county: str) -> str:
     """Page counts read at processing (the deferred small TIFFs), merged into the manifest summary."""
     return os.path.join(ROOT, "data", "records", county.lower(), "manifest", "counted_at_processing.jsonl")
+
+
+def mark_fetched(local: str) -> None:
+    """A file this reader downloads (in its turn or ahead of it) is marked <file>.fetched before the download starts, so
+    that it is deleted once read even by a later run (a reading cut off at a round's end, a copy fetched ahead), while
+    a copy that was here before any reader stays in place."""
+    os.makedirs(os.path.dirname(local), exist_ok=True)
+    if not os.path.exists(local):
+        open(local + ".fetched", "w").close()
 
 
 def free_gb(path: str) -> float:
@@ -434,7 +450,8 @@ def process_file(county: str, rec: dict, drive, workers: int, known, keep: bool,
     if free_gb(work_dir()) < need:
         raise SystemExit(f"stopping: {free_gb(work_dir()):.1f} GB free, {need:.1f} GB needed for {rec['path']}")
     local = os.path.join(drive.raw, rec["path"])
-    pinned = os.path.exists(local)                                  # a copy that was already here is left in place
+    mark_fetched(local)
+    pinned = not os.path.exists(local + ".fetched")                 # a copy that was here before any reader is left in place
     node = {"id": rec["drive_id"], "size": rec["bytes"]}
     local = drive.download(node, rec["path"])
     partial = os.path.join(work_dir(), rec["source_id"] + ".partial.jsonl")
@@ -488,7 +505,7 @@ def process_file(county: str, rec: dict, drive, workers: int, known, keep: bool,
     write_result(dest, [done[n] for n in sorted(done)])
     os.remove(partial)
     if not keep and not pinned:
-        os.remove(local)
+        os.remove(local); os.remove(local + ".fetched")
     return "done"
 
 
@@ -585,6 +602,8 @@ def main() -> None:
     ap.add_argument("--keep", action="store_true", help="keep the cached source copies after reading")
     ap.add_argument("--max-files", type=int)
     ap.add_argument("--reread", type=int, metavar="N", help="read again up to N partial pages an older pipeline left")
+    ap.add_argument("--shard", help="k/n: this reader takes its share of the queue, so n readers can run on one machine")
+    ap.add_argument("--prefetch", action="store_true", help="download the next file while this one is read")
     a = ap.parse_args()
     if a.status:
         s = status(a.county); os.makedirs(out_dir(a.county), exist_ok=True)
@@ -596,7 +615,8 @@ def main() -> None:
         ap.error("--run, --status or --reread")
     from lgs_drive import Drive
     drive = Drive(a.link, a.county)
-    q = queue(a.county, a.only)
+    shard = tuple(int(x) for x in a.shard.split("/")) if a.shard else None
+    q = queue(a.county, a.only, shard)                                    # type: ignore[arg-type]
     if a.series:
         q = [r for r in q if r["series"] in a.series]
     if a.max_files:
@@ -604,10 +624,24 @@ def main() -> None:
     deadline = time.time() + a.hours * 3600
     known = HashStore(a.county)
     log_path = os.path.join(out_dir(a.county), "_runs.jsonl"); os.makedirs(out_dir(a.county), exist_ok=True)
-    print(f"{len(q):,} files queued; {len(known):,} page images already read; engine {engine()}", flush=True)
-    for rec in q:
+    print(f"{len(q):,} files queued{f' (reader {a.shard})' if shard else ''}; {len(known):,} page images already read; engine {engine()}", flush=True)
+    import threading
+    ahead: threading.Thread | None = None
+    def fetch(r: dict) -> None:                                           # the next file downloads while this one is read
+        try:
+            if r.get("dup_of") or free_gb(work_dir()) < (r["bytes"] or 0) / 1e9 + 3:
+                return
+            mark_fetched(os.path.join(drive.raw, r["path"]))
+            drive.download({"id": r["drive_id"], "size": r["bytes"]}, r["path"])
+        except Exception:                                                  # noqa: BLE001 - it is fetched again in its turn
+            pass
+    for i, rec in enumerate(q):
         if time.time() > deadline:
             break
+        if ahead is not None:
+            ahead.join()
+        if a.prefetch and i + 1 < len(q):
+            ahead = threading.Thread(target=fetch, args=(q[i + 1],), daemon=True); ahead.start()
         t0 = time.time()
         try:
             res = process_file(a.county, rec, drive, a.workers, known, a.keep, deadline)

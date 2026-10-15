@@ -125,8 +125,15 @@ def run(county: str) -> dict:
             review.append({"kind": "instrument boundary uncertain", "doc_id": d["doc_id"], "page_id": (d.get("pages") or [None])[0], "detail": d.get("boundary_start")})
         for s in d.get("possible_unindexed_starts") or []:
             review.append({"kind": "possible instrument without an index entry", "doc_id": d["doc_id"], "page_id": s["page_id"], "detail": s["text"]})
-    tracts, review = tract_links(county, all_docs, by_index, review)
     out = os.path.join(R.base_dir(county), "links"); os.makedirs(out, exist_ok=True)
+    if _property_files(county):
+        tracts, review = tract_links(county, all_docs, by_index, review)
+    else:
+        # a machine without the property files (cad_local, not in the repository) keeps the tract links built where they
+        # are, and their review items, rather than writing none: they are rebuilt on the next run that has the files
+        tracts = _read(os.path.join(out, "tracts.jsonl.gz"))
+        review += [r for r in _read(os.path.join(out, "review.jsonl.gz")) if r["kind"].startswith("tract link")]
+        print("no property files here: the tract links are kept as they were built", file=sys.stderr)
     for name, rows in (("xrefs", xrefs), ("tracts", tracts), ("review", review)):
         with gzip.open(os.path.join(out, name + ".jsonl.gz.tmp"), "wt") as fh:
             for r in rows:
@@ -136,10 +143,17 @@ def run(county: str) -> dict:
          "citations": dict(collections.Counter(f"{x['kind']}: {x['status']}" for x in xrefs)),
          "tract_links": dict(collections.Counter(t["status"] for t in tracts)),
          "review_queue": dict(collections.Counter(r["kind"] for r in review)),
-         "tracts_considered": len(_property_files(county)),
+         "tracts_considered": len(_property_files(county)), "tract_links_kept_from_last_run": not _property_files(county),
          "note": "links from the instruments read so far; a tract link is a lead with its evidence, not a title finding"}
     json.dump(s, open(os.path.join(out, "summary.json"), "w"), indent=1)
     return s
+
+
+def _read(path: str) -> list[dict]:
+    if not os.path.exists(path):
+        return []
+    with gzip.open(path, "rt") as fh:
+        return [json.loads(line) for line in fh]
 
 
 def _property_files(county: str) -> list[str]:

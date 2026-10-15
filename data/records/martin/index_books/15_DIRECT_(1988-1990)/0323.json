@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 323,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Sawyer, George, et al",
+   "surname": "Sawyer, et al",
+   "given": "George",
+   "grantee": "George Sawyer, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Farm Lease",
+   "inst_date": "12 21 90",
+   "file_date": "12 31 90",
+   "book": "325",
+   "page": "765"
+  }
+ ],
+ "notes": "S tab (Sa-), third page; one row, rest of the page blank"
+}

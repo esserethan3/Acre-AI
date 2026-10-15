@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 287,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Taylor, Walter",
+   "kind": "Affid",
+   "inst_date": "7 12 49",
+   "file_date": "7 12 49",
+   "file_time": "",
+   "book": "56",
+   "page": "382",
+   "remarks": "Sec. 9, Blk \"HA\""
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Taube, Gussie Wolk",
+   "kind": "O&G Lse",
+   "inst_date": "1 31 50",
+   "file_date": "4 13 50",
+   "file_time": "",
+   "book": "18",
+   "page": "101",
+   "remarks": "Sec 26, B-35, T-1N; Sec 33, 39, 40, 41, 45 & 46; 640 acres"
+  },
+  {
+   "grantee": "N. David Christian",
+   "grantor": "Taliaferro, Scott L.",
+   "kind": "Roy D.",
+   "inst_date": "3 15 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "627",
+   "remarks": "B-34, T-1S, Sec 4, B-36, T-2S"
+  },
+  {
+   "grantee": "J. H. Burrow",
+   "grantor": "Taylor, 311 C. B.",
+   "kind": "W.D.",
+   "inst_date": "8 22 51",
+   "file_date": "9 11 51",
+   "file_time": "",
+   "book": "64",
+   "page": "96",
+   "remarks": "NE/4, Sec 41, B-34, T-3N"
+  },
+  {
+   "grantee": "Equitable Life Assur Soc",
+   "grantor": "Taylor, C. B.",
+   "kind": "Ind VL",
+   "inst_date": "9 10 51",
+   "file_date": "9 11 51",
+   "file_time": "",
+   "book": "64",
+   "page": "97",
+   "remarks": "NE/4, Sec 41, B-34, T-3N"
+  }
+ ],
+ "notes": "Page 27 of Direct General Index to Deeds, Martin County, Texas. Grantor surnames starting with T (Taylor, Taube, Taliaferro). Grantor in row 4 reads 'Taylor, ?' (likely 'Taylor, Ux' or 'et ux'); no filing times shown. Handwritten and some words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 693,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

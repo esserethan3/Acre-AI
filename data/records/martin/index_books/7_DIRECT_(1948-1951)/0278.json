@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 278,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Shell Oil Co. a Del. Corp.",
+   "grantor": "Shell Oil Company, Inc.",
+   "kind": "Blanket Deed",
+   "inst_date": "9 30 49",
+   "file_date": "10 4 49",
+   "file_time": "",
+   "book": "56",
+   "page": "543",
+   "remarks": "NE/4, Sec 24, B-37, T-2N; 42.28"
+  },
+  {
+   "grantee": "H. R. Howard, et ux",
+   "grantor": "Sohio Petroleum Co",
+   "kind": "Rel O&G",
+   "inst_date": "10 8 49",
+   "file_date": "6 26 50",
+   "file_time": "",
+   "book": "18",
+   "page": "437",
+   "remarks": "S/2 of NW/4, Sec 25, B-37, T-2N; 80"
+  },
+  {
+   "grantee": "W. A. Howard, et ux",
+   "grantor": "Sohio Oil Company",
+   "kind": "Rel O&G",
+   "inst_date": "10 8 49",
+   "file_date": "7 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "463",
+   "remarks": "S/2 of SW/4, Sec 25, B-37, T-2N"
+  },
+  {
+   "grantee": "J. Alfred Tom, et ux",
+   "grantor": "Sohio Petroleum Co",
+   "kind": "Rel O&G",
+   "inst_date": "10 11 50",
+   "file_date": "11 21 50",
+   "file_time": "",
+   "book": "20",
+   "page": "58",
+   "remarks": "S/2 of SE/4, Sec 19, B-36, T-2N"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas, page number 80. Grantor column is not split into surname/given name in the entries; full names are written in the surname column. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 564,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

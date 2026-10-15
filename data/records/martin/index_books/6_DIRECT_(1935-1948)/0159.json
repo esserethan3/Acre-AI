@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 159,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Jumper, Helen Granger",
+   "kind": "W D",
+   "inst_date": "Feb 25 1936",
+   "file_date": "Mar 11 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "613",
+   "remarks": "AE 14 Sec 13 Blk 35-1 North"
+  },
+  {
+   "grantee": "Clyde Cantrell etal",
+   "grantor": "Jones, W. E. et ux",
+   "kind": "W.D.",
+   "inst_date": "4 23 47",
+   "file_date": "4 25 47",
+   "file_time": "",
+   "book": "52",
+   "page": "582-3",
+   "remarks": "E1/2 Sec 25, Blk 35, S-1-N T+P Ry Co. Sur."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Johnson, Nellie a",
+   "kind": "affi",
+   "inst_date": "4 29 47",
+   "file_date": "4 29 47",
+   "file_time": "",
+   "book": "52",
+   "page": "590-1",
+   "remarks": ""
+  },
+  {
+   "grantee": "Amicable Life Ins. Co",
+   "grantor": "Johnson, Slater H. et ux",
+   "kind": "Designation Homestead",
+   "inst_date": "5 22 47",
+   "file_date": "6 19 47",
+   "file_time": "",
+   "book": "53",
+   "page": "201-2",
+   "remarks": "Tract No. 16 of League 261 Borden Co. School land in Dawson Co. Tex."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Joyner, Eva",
+   "kind": "Affidavit",
+   "inst_date": "3 3 47",
+   "file_date": "6 28 47",
+   "file_time": "",
+   "book": "53",
+   "page": "229-230",
+   "remarks": "Sec. 6, Blk 38-T-1-N - T&P"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Joyner, Eva",
+   "kind": "Affidavit",
+   "inst_date": "12 5 47",
+   "file_date": "12 8 47",
+   "file_time": "",
+   "book": "54",
+   "page": "212",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 19 of General Index to Deeds - GRANTORS - Martin County, Texas (Dorsey Co.). Grantor column split into surname/given names. Handwritten; some readings uncertain (e.g. 'Joyner' vs 'Jaynes'). No file times given. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 752,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 350,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mrs. L. M. Estes",
+   "grantor": "Quinn, John",
+   "kind": "W.D.",
+   "inst_date": "1 21 59",
+   "file_date": "2 2 59",
+   "file_time": "",
+   "book": "79",
+   "page": "322",
+   "remarks": "Lot 45A, First Add., Evergreen Cemetery"
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Quisenberry, et al, Ida Bristow",
+   "kind": "OG&M L",
+   "inst_date": "3 22 60",
+   "file_date": "5 2 60",
+   "file_time": "",
+   "book": "32",
+   "page": "88",
+   "remarks": "See Record; 213.14 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Quisenberry, et al, Ida Mae",
+   "kind": "ROW",
+   "inst_date": "5 11 61",
+   "file_date": "6 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "190",
+   "remarks": ""
+  },
+  {
+   "grantee": "Shell Oil Company",
+   "grantor": "Quattlebaum, et al, Olga",
+   "kind": "OG&M L",
+   "inst_date": "6 7 61",
+   "file_date": "8 14 61",
+   "file_time": "",
+   "book": "34",
+   "page": "415",
+   "remarks": "W/2 Sec 43, B-36, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Shell Oil Company",
+   "grantor": "Quattlebaum, et al, Olga, Admin., Estate of Ray, Deceased",
+   "kind": "OG&M L",
+   "inst_date": "6 7 61",
+   "file_date": "8 14 61",
+   "file_time": "",
+   "book": "34",
+   "page": "415",
+   "remarks": "W/2 Sec 43, B-36, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Shell Oil Company",
+   "grantor": "Quattlebaum, et al, Doris",
+   "kind": "OG&M L",
+   "inst_date": "6 7 61",
+   "file_date": "8 14 61",
+   "file_time": "",
+   "book": "34",
+   "page": "415",
+   "remarks": "W/2 Sec 43, B-36, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Shell Oil Company",
+   "grantor": "Quattlebaum, et al, Billy",
+   "kind": "OG&M L",
+   "inst_date": "6 7 61",
+   "file_date": "8 14 61",
+   "file_time": "",
+   "book": "34",
+   "page": "415",
+   "remarks": "W/2 Sec 43, B-36, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Shell Oil Company",
+   "grantor": "Quattlebaum, et al, Olga",
+   "kind": "Design of Unit Ratification",
+   "inst_date": "6 7 61",
+   "file_date": "8 14 61",
+   "file_time": "",
+   "book": "34",
+   "page": "418",
+   "remarks": ""
+  },
+  {
+   "grantee": "Shell Oil Company",
+   "grantor": "Quattlebaum, et al, Olga, Admin., Estate of Ray, Dec.",
+   "kind": "Design of Unit Ratification",
+   "inst_date": "6 7 61",
+   "file_date": "8 14 61",
+   "file_time": "",
+   "book": "34",
+   "page": "418",
+   "remarks": ""
+  },
+  {
+   "grantee": "Shell Oil Company",
+   "grantor": "Quattlebaum, et ux, Billy",
+   "kind": "Desig. of Dynamic, etc.",
+   "inst_date": "6 7 61",
+   "file_date": "8 14 61",
+   "file_time": "",
+   "book": "34",
+   "page": "418",
+   "remarks": "W/2 Sec 43, B-36, T-2N"
+  },
+  {
+   "grantee": "Magnolia Pipe Line Co.",
+   "grantor": "Quisenberry, et al, Ida Mae, et vir",
+   "kind": "ROW",
+   "inst_date": "9 8 61",
+   "file_date": "10 5 61",
+   "file_time": "",
+   "book": "96",
+   "page": "309",
+   "remarks": "Part Sec 22, B-36, T-1S"
+  },
+  {
+   "grantee": "Bertie Bew Long, et al",
+   "grantor": "Quisenberry, et al, Ida Bristow",
+   "kind": "Modification of M.L.",
+   "inst_date": "12 16 60",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "123",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 85, Direct General Index to Deeds, Martin County, Texas. Several handwritten entries are hard to read; kinds and some names are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1409,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

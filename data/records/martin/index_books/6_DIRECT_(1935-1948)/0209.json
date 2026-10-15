@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 209,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. W. League",
+   "grantor": "McNew, W. S.",
+   "kind": "Rel O/L",
+   "inst_date": "12 31 45",
+   "file_date": "9 25 47",
+   "file_time": "",
+   "book": "54",
+   "page": "114",
+   "remarks": "on Labor 6, League 260, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "W. E. Kelly",
+   "grantor": "McReynolds, W. M. et ux",
+   "kind": "Q.C.D.",
+   "inst_date": "10 13 47",
+   "file_date": "10 30 47",
+   "file_time": "",
+   "book": "54",
+   "page": "143-4",
+   "remarks": "Part NW part of SW/4 Sec 19 Blk 36 T 1 S - metes + bounds"
+  },
+  {
+   "grantee": "S. F. Struthers",
+   "grantor": "McGibbon, K. H.",
+   "kind": "W D",
+   "inst_date": "10 4 47",
+   "file_date": "11 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "164-5",
+   "remarks": "part of SW corner Sec 35 Blk 36 Twp 2 No"
+  },
+  {
+   "grantee": "Geo. W. Kamy",
+   "grantor": "McGibbon, K. H.",
+   "kind": "Tr. V.L.",
+   "inst_date": "11 13 47",
+   "file_date": "11 25 47",
+   "file_time": "",
+   "book": "54",
+   "page": "185-6",
+   "remarks": "1 acre out of SW cor. of SW/4 Sec. 35, Blk. 36, Twp 1 N - T+P Ry Co"
+  },
+  {
+   "grantee": "Curtis Hancock",
+   "grantor": "McReynolds, Jr. et ux, A. M.",
+   "kind": "W D",
+   "inst_date": "12 5 47",
+   "file_date": "12 24 48",
+   "file_time": "",
+   "book": "53",
+   "page": "443-4",
+   "remarks": "part of SW/4 of Sec 11, Blk 36 T-1-S"
+  },
+  {
+   "grantee": "W. A. Kelute et ux",
+   "grantor": "McCay, et al, Fay",
+   "kind": "W D",
+   "inst_date": "12 30 47",
+   "file_date": "12 30 47",
+   "file_time": "",
+   "book": "54",
+   "page": "239-40",
+   "remarks": "L10 B32, L14 B12, L6 B43, L12 B90, L6 B72, L10 95"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014Grantors\u2014Martin County, Texas. Handwritten entries are hard to read; some dates and descriptions are uncertain, and the filing/instrument dates in the 5th row may be misordered.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 826,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

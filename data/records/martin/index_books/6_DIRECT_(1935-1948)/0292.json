@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 292,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "O.D. Schulke, Exr",
+   "grantor": "Straub, Mrs. Minnie",
+   "kind": "W.D.",
+   "inst_date": "6 14 40",
+   "file_date": "3 3 42",
+   "file_time": "",
+   "book": "49",
+   "page": "40-41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. B. Wozencraft",
+   "grantor": "Stringer, C.C.",
+   "kind": "W.D.",
+   "inst_date": "7 28 43",
+   "file_date": "8 14 43",
+   "file_time": "",
+   "book": "48",
+   "page": "451",
+   "remarks": "S/2 Blk 16"
+  },
+  {
+   "grantee": "A.C. Straub",
+   "grantor": "Straub, Mrs. Minnie",
+   "kind": "W.D.",
+   "inst_date": "12 8 38",
+   "file_date": "2 12 44",
+   "file_time": "",
+   "book": "51",
+   "page": "90-92",
+   "remarks": "Blk. 27"
+  },
+  {
+   "grantee": "Guardian Tr. Co. Houston",
+   "grantor": "Street, Mrs S. L.",
+   "kind": "C.D.",
+   "inst_date": "4 12 45",
+   "file_date": "5 2 45",
+   "file_time": "",
+   "book": "12",
+   "page": "84-85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Humble Oil & Refining Co.",
+   "grantor": "Streech, Mrs. Lela Lich",
+   "kind": "Cly-Exp-Rd.",
+   "inst_date": "6 19 45",
+   "file_date": "8 21 45",
+   "file_time": "",
+   "book": "12",
+   "page": "371",
+   "remarks": "See Rec-"
+  },
+  {
+   "grantee": "O.D. Schulke",
+   "grantor": "Straub, Mrs Minnie",
+   "kind": "V.L.",
+   "inst_date": "10 2 45",
+   "file_date": "10 17 45",
+   "file_time": "",
+   "book": "51",
+   "page": "391",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "W.A. Graves",
+   "grantor": "Straud, Mrs. Betty et al",
+   "kind": "C.W.D.",
+   "inst_date": "10 16 44",
+   "file_date": "12 26 45",
+   "file_time": "",
+   "book": "50",
+   "page": "479",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "L.D. Offutt",
+   "grantor": "St. Clair, Custer E.",
+   "kind": "W.D.",
+   "inst_date": "12 20 45",
+   "file_date": "1 19 46",
+   "file_time": "",
+   "book": "50",
+   "page": "528",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W.S. McDonald",
+   "grantor": "Stringer, B.R. et ux",
+   "kind": "W.D.",
+   "inst_date": "8 3 46",
+   "file_date": "1 31 47",
+   "file_time": "",
+   "book": "54",
+   "page": "55-7",
+   "remarks": "Field Notes"
+  },
+  {
+   "grantee": "Federal Land Bk.",
+   "grantor": "Stroud, J. Penny et ux",
+   "kind": "D.T.",
+   "inst_date": "2 11 47",
+   "file_date": "2 20 47",
+   "file_time": "",
+   "book": "20",
+   "page": "259-260",
+   "remarks": ""
+  },
+  {
+   "grantee": "W.M. Hittson",
+   "grantor": "Stringer, B.R. et ux",
+   "kind": "W.D.",
+   "inst_date": "6 23 44",
+   "file_date": "5 6 47",
+   "file_time": "",
+   "book": "52",
+   "page": "594-5",
+   "remarks": "Lots #15 & 16 Blk. 44 Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Stubenrauch, Joe C. et al",
+   "kind": "Proof of Heirship",
+   "inst_date": "9 26 42",
+   "file_date": "5 12 47",
+   "file_time": "",
+   "book": "52",
+   "page": "608-9",
+   "remarks": ""
+  },
+  {
+   "grantee": "L.D. Offutt",
+   "grantor": "St. Clair, Custer",
+   "kind": "W.D.",
+   "inst_date": "12 20 45",
+   "file_date": "9 10 47",
+   "file_time": "",
+   "book": "53",
+   "page": "338",
+   "remarks": "Labar 3, League 259, acres 177.12"
+  }
+ ],
+ "notes": "Page number 14. Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Columns: Surname, Given names, Grantees, Kind, Recorded Book/Page, Date of instrument (1) and filing (2), Brief description. No filing time column. Some entries have corrections (e.g. 51 page 90/92, 390/391 written above).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1415,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

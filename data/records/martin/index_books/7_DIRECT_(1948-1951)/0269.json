@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 269,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Maria Nabaretel",
+   "grantor": "Sosa, Santos P.",
+   "kind": "W D",
+   "inst_date": "5 20 49",
+   "file_date": "7 11 49",
+   "file_time": "",
+   "book": "56",
+   "page": "374",
+   "remarks": "Lot 9, Blk. 56, Stanton"
+  },
+  {
+   "grantee": "A. C. Woodward",
+   "grantor": "South Plains Ind. School Dist., Trustees of",
+   "kind": "X-D",
+   "inst_date": "6 28 50",
+   "file_date": "8 12 50",
+   "file_time": "",
+   "book": "58",
+   "page": "538",
+   "remarks": "NW corner, Sec. 4, B-37, T-2-N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Southard, et vir, Ann",
+   "kind": "R/W E.",
+   "inst_date": "9 18 50",
+   "file_date": "10 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "390",
+   "remarks": "30 ft off west part of S/2, Sec. 6, B-36, T-2N"
+  },
+  {
+   "grantee": "J. Hiram Moore",
+   "grantor": "Southwell as. Southall, Aletha Vinson",
+   "kind": "O G & ML",
+   "inst_date": "12 6 50",
+   "file_date": "1 9 51",
+   "file_time": "",
+   "book": "20",
+   "page": "288",
+   "remarks": "Pt of Sec. 23, B-37, T-1-S"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Southard, et vir, Ann L.",
+   "kind": "R/W E.",
+   "inst_date": "12 4 51",
+   "file_date": "12 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "628",
+   "remarks": "Pt of S/2, Sec. 6, Blk 36, T-2-N"
+  }
+ ],
+ "notes": "Page 17 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Only five entries; rest of page blank. The 'Southwell as. Southall' grantor line shows a correction/alias with Southall written beneath and crossed out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 666,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

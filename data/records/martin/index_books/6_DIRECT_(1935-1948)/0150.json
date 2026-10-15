@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 150,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. J. Greene & P. C. Cox",
+   "grantor": "Hix, Wm",
+   "kind": "Oil Lease assign",
+   "inst_date": "Aug 21 1935",
+   "file_date": "Oct 23 1935",
+   "file_time": "",
+   "book": "29",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schaebauer Cattle Co",
+   "grantor": "Hix, Wm",
+   "kind": "Rel",
+   "inst_date": "7 27 1937",
+   "file_date": "",
+   "file_time": "",
+   "book": "42",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O. B. Holt",
+   "grantor": "Hix, Wm",
+   "kind": "Rel",
+   "inst_date": "7 27 1937",
+   "file_date": "",
+   "file_time": "",
+   "book": "42",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. E. Story",
+   "grantor": "Hix, Del R et al",
+   "kind": "W D",
+   "inst_date": "4 28 38",
+   "file_date": "4-6 1 38",
+   "file_time": "",
+   "book": "43",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed. M. Whitaker et al",
+   "grantor": "Hix, John W. et al",
+   "kind": "W D",
+   "inst_date": "3 - 38",
+   "file_date": "9 26 38",
+   "file_time": "",
+   "book": "43",
+   "page": "436",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed. M. Whitaker et al",
+   "grantor": "Hix, Bodie C.",
+   "kind": "W D",
+   "inst_date": "3 - 38",
+   "file_date": "10 1 38",
+   "file_time": "",
+   "book": "43",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. E. Story",
+   "grantor": "Hix, John W. et ux",
+   "kind": "W D",
+   "inst_date": "11 8 38",
+   "file_date": "11 10 38",
+   "file_time": "",
+   "book": "43",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. E. Story",
+   "grantor": "Hix, B C et ux",
+   "kind": "W D",
+   "inst_date": "11 8 38",
+   "file_date": "11 18 38",
+   "file_time": "",
+   "book": "43",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. E. Story",
+   "grantor": "Hix, Mrs. Stella",
+   "kind": "W D",
+   "inst_date": "11 8 38",
+   "file_date": "11 19 38",
+   "file_time": "",
+   "book": "43",
+   "page": "493",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 45, General Index to Deeds\u2014Grantors\u2014Martin County, Texas. All entries are for surname Hix. Several handwritten words (e.g. grantee names, some dates) are hard to read; the date columns are Date of Instrument and Date of Filing. Some entries have overwritten or crossed-out parts within a line (e.g. 'Hix' in Stella's line crossed out).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 946,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

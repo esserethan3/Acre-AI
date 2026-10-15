@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 383,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Schlagal, et al, John L.",
+   "kind": "Combined Gas Contract",
+   "inst_date": "8 23 61",
+   "file_date": "9 29 61",
+   "file_time": "",
+   "book": "86",
+   "page": "285",
+   "remarks": "sec 4, B-36, T-1S"
+  },
+  {
+   "grantee": "Clara Shoemaker",
+   "grantor": "Shoemaker, et ux, James Kenneth",
+   "kind": "W D",
+   "inst_date": "8 25 61",
+   "file_date": "10 3 61",
+   "file_time": "",
+   "book": "86",
+   "page": "307",
+   "remarks": "3\u00bd ac of NW/4 sec 40, B-37, T-1N"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Shortes, et al, Sarah, et vir",
+   "kind": "OG&M Lse",
+   "inst_date": "6 9 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "35",
+   "page": "399",
+   "remarks": "SE/part of survey 42, B-34, T-3N"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas. Page number 9 at top right. Only three entries; the rest of the page is blank. The acres column shows 3\u00bd on line 2. Kind of instrument and some descriptions are hard to read, so those are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 453,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

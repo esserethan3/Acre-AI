@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 350,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cleo Bland",
+   "grantor": "Zimmerman, H M, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 30 44",
+   "file_date": "12 14 44",
+   "file_time": "",
+   "book": "53",
+   "page": "7-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Albert Grenthom etal",
+   "grantor": "Zimmerman, Margaret, guardian et al",
+   "kind": "G.D.",
+   "inst_date": "4 10 45",
+   "file_date": "4 20 45",
+   "file_time": "",
+   "book": "53",
+   "page": "17-19",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Leland Hedrick",
+   "grantor": "Zimmerman, H M",
+   "kind": "O.L.",
+   "inst_date": "9 18 45",
+   "file_date": "9 19 45",
+   "file_time": "",
+   "book": "52",
+   "page": "143",
+   "remarks": "12 85 Town of Stanton; Rel. 142-"
+  },
+  {
+   "grantee": "Salsa E Walker",
+   "grantor": "Yell, J B et al",
+   "kind": "D.C.D.",
+   "inst_date": "11 12 45",
+   "file_date": "2 5 46",
+   "file_time": "",
+   "book": "50",
+   "page": "591-93",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Dan Wiswell",
+   "grantor": "Zimmerman, Morris et ux",
+   "kind": "W.D.",
+   "inst_date": "4 29 46",
+   "file_date": "5 2 46",
+   "file_time": "",
+   "book": "51",
+   "page": "546-547",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "H M Zimmerman",
+   "grantor": "Zimmerman, Mrs Georgia",
+   "kind": "W.D.",
+   "inst_date": "8 10 46",
+   "file_date": "8 14 46",
+   "file_time": "",
+   "book": "52",
+   "page": "278",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Zimmerman, H M",
+   "kind": "Affi.",
+   "inst_date": "10 1 46",
+   "file_date": "10 1 46",
+   "file_time": "",
+   "book": "52",
+   "page": "333",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Zimmerman, H M + Jim Tom",
+   "kind": "Affi.",
+   "inst_date": "10 1 46",
+   "file_date": "10 1 46",
+   "file_time": "",
+   "book": "52",
+   "page": "333-334",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Zimmerman, H M et ux",
+   "kind": "Affi.",
+   "inst_date": "10 9 46",
+   "file_date": "10 9 46",
+   "file_time": "",
+   "book": "52",
+   "page": "343-344",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Alton Gault",
+   "grantor": "Zimmerman, H M et ux",
+   "kind": "O.L.",
+   "inst_date": "9 5 46",
+   "file_date": "10 9 46",
+   "file_time": "",
+   "book": "12",
+   "page": "437-440",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Zimmerman, H M",
+   "kind": "Affi.",
+   "inst_date": "12 30 46",
+   "file_date": "12 30 46",
+   "file_time": "",
+   "book": "52",
+   "page": "464",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Zimmerman, H M, Tax assessor & Coll.",
+   "kind": "Affi.",
+   "inst_date": "12 30 46",
+   "file_date": "12 30 46",
+   "file_time": "",
+   "book": "52",
+   "page": "464-465",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "County Judge",
+   "grantor": "Zimmerman, H M",
+   "kind": "Of. Bond",
+   "inst_date": "12 21 46",
+   "file_date": "1 1 47",
+   "file_time": "",
+   "book": "3",
+   "page": "416-417",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "Zimmerman, H M",
+   "kind": "Of. Bond",
+   "inst_date": "",
+   "file_date": "1 1 47",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "Zimmerman, H M",
+   "kind": "Of. Bond",
+   "inst_date": "",
+   "file_date": "1 1 47",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Zimmerman, H M + Agal Avery",
+   "kind": "Affi.",
+   "inst_date": "5 24 47",
+   "file_date": "5 24 47",
+   "file_time": "",
+   "book": "52",
+   "page": "626",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Phillips Petroleum Co",
+   "grantor": "Yeckel, Phil",
+   "kind": "?",
+   "inst_date": "6 12 77",
+   "file_date": "10 18 77",
+   "file_time": "",
+   "book": "13",
+   "page": "172-3",
+   "remarks": "Undivided 1/6th int. in 6/2 NE/4 Sec 10, B35-Tops 1-50"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Yell, J L (Jim)",
+   "kind": "Affidavit",
+   "inst_date": "11 7 47",
+   "file_date": "11 7 47",
+   "file_time": "",
+   "book": "53",
+   "page": "424",
+   "remarks": ""
+  },
+  {
+   "grantee": "Paris Yarbaugh",
+   "grantor": "Yarbaugh, Nellie",
+   "kind": "W.D.",
+   "inst_date": "10 23 47",
+   "file_date": "11 8 47",
+   "file_time": "",
+   "book": "52",
+   "page": "149",
+   "remarks": "1/2 Sec 12 Blk 37; 0 2yrs 1-No Y 1/2 Sec 45, Blk 37-1N"
+  },
+  {
+   "grantee": "V B Ratliff",
+   "grantor": "Yell, et ux J B",
+   "kind": "W.D.",
+   "inst_date": "11 1 47",
+   "file_date": "11 13 47",
+   "file_time": "",
+   "book": "54",
+   "page": "154-60",
+   "remarks": "6 3/3-56 1/2 Blk#2 Haddon-"
+  },
+  {
+   "grantee": "Mrs Georgia M Zimmerman",
+   "grantor": "Zimmerman, et al H M",
+   "kind": "W.D.",
+   "inst_date": "9 20 47",
+   "file_date": "11 26 47",
+   "file_time": "",
+   "book": "53",
+   "page": "438-40",
+   "remarks": "Lots 9,10,11,12+13. All of Lot 8 except N.40 ft. Blk 40 Stanton"
+  },
+  {
+   "grantee": "Earle Payne",
+   "grantor": "Yarborough, et al Paris",
+   "kind": "Ob+mL",
+   "inst_date": "11 1 43",
+   "file_date": "12 31 43",
+   "file_time": "",
+   "book": "7",
+   "page": "604",
+   "remarks": "W 1/2 Sec 45, B-37, T-1N"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas; page marked 40B. Handwritten, partly hard to read; Zimmerman/Yell/Yarbrough entries. Last rows have irregular dates.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2270,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016kDw7nM9Ce6MGum5oXXNKR"
+ },
+ "read": "2026-10-15 06:32"
+}

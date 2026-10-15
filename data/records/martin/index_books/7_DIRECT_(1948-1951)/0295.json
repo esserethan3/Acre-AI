@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 295,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. H. Deavenport et ux",
+   "grantor": "Trustees for Missionary Church, Lengrah, Tex",
+   "kind": "Q.C.D.",
+   "inst_date": "2 14 48",
+   "file_date": "2 14 48",
+   "file_time": "",
+   "book": "54",
+   "page": "345",
+   "remarks": "Part-Sec 34, Blk 36, T-2-N"
+  },
+  {
+   "grantee": "Continental Life Ins. Co.",
+   "grantor": "True, Jr., Frank L.",
+   "kind": "D of T.",
+   "inst_date": "11 5 51",
+   "file_date": "11 13 51",
+   "file_time": "",
+   "book": "27",
+   "page": "264",
+   "remarks": "Lots 1,2,3,4,5,6,7,8,9,10,11 and 12, Blk 1, Clardy Add (Sterling Holloway trustee)"
+  },
+  {
+   "grantee": "Murray R. Byrd, et ux",
+   "grantor": "True, Jr., et ux, Frank L.",
+   "kind": "W.D.",
+   "inst_date": "12 10 51",
+   "file_date": "12 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "398",
+   "remarks": "Lot 2, B-2, Clardy Addn"
+  },
+  {
+   "grantee": "T. J. Better Co",
+   "grantor": "True, Jr., Frank L.",
+   "kind": "Assign VL",
+   "inst_date": "12 10 51",
+   "file_date": "12 21 51",
+   "file_time": "",
+   "book": "64",
+   "page": "399",
+   "remarks": "Lot 2, B-2, Clardy Addn"
+  },
+  {
+   "grantee": "T. J. Better Co",
+   "grantor": "True, Jr., Frank L.",
+   "kind": "Assign VL",
+   "inst_date": "12 12 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "412",
+   "remarks": "Lot 4, B-2, Clardy Addn"
+  },
+  {
+   "grantee": "W. A. Edwards, et ux",
+   "grantor": "True, Jr., et ux, Frank L.",
+   "kind": "W.D.",
+   "inst_date": "12 12 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "413",
+   "remarks": "Lot 4, B-2, Clardy Addn"
+  },
+  {
+   "grantee": "T. J. Better Co",
+   "grantor": "True, Jr., Frank L.",
+   "kind": "Assign VL",
+   "inst_date": "12 8 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "414",
+   "remarks": "Lot 5, B-2, Clardy Addn"
+  },
+  {
+   "grantee": "Weiland Wright Atkinson et ux",
+   "grantor": "True, Jr., et ux, Frank L.",
+   "kind": "W.D.",
+   "inst_date": "12 8 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "415",
+   "remarks": "Lot 5, B-2, Clardy Addn"
+  },
+  {
+   "grantee": "T. J. Better Co",
+   "grantor": "True, Jr., Frank L.",
+   "kind": "Assign VL",
+   "inst_date": "12 12 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "416",
+   "remarks": "Lot 3, B-2, Clardy Addn"
+  },
+  {
+   "grantee": "O. B. Bryan, et ux",
+   "grantor": "True, Jr., et ux, Frank L.",
+   "kind": "W.D.",
+   "inst_date": "12 12 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "417",
+   "remarks": "Lot 3, B-2, Clardy Addn"
+  },
+  {
+   "grantee": "T. J. Better Co",
+   "grantor": "True, Jr., Frank L.",
+   "kind": "Assign VL",
+   "inst_date": "12 8 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "418",
+   "remarks": "Lot 6, B-2, Clardy Addn"
+  },
+  {
+   "grantee": "Bob D. Deavenport, et ux",
+   "grantor": "True, Jr., et ux, Frank L.",
+   "kind": "W.D.",
+   "inst_date": "12 8 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "419",
+   "remarks": "Lot 6, B-2, Clardy Addn"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas, page 37. Handwritten entries; the rest of the page is blank. The filing time column is absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1444,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

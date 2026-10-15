@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 347,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Buster Haggard, et al",
+   "grantor": "Prather, et al, Richard Troy Hunter",
+   "kind": "Lease agree.",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, et al",
+   "grantor": "Prather, et al, Kathy Troy Hunter",
+   "kind": "Lease agree.",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, et al",
+   "grantor": "Prather, et al, Linda Troy Hunter",
+   "kind": "Lease agree.",
+   "inst_date": "9 17 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "716",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 81, Direct General Index to Deeds, Martin County, Texas. Only three lines are filled in; the rest are blank. The grantor surname reads 'Prather' (handwriting uncertain), and the middle name in the given names is uncertain. The 'See Record' text sits in the Description of Land column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 423,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

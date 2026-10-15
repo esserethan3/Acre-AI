@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 280,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Southland Ins Co.",
+   "grantor": "State Natl Bk, Big Spring",
+   "kind": "Transf L",
+   "inst_date": "12 7 49",
+   "file_date": "1 10 50",
+   "file_time": "",
+   "book": "54",
+   "page": "254",
+   "remarks": "E/2 Sec ?, T-2-N; Blk 35"
+  },
+  {
+   "grantee": "Amicable Life Ins Co.",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Assign",
+   "inst_date": "12 1 48",
+   "file_date": "12 27 48",
+   "file_time": "",
+   "book": "55",
+   "page": "472",
+   "remarks": "See Deed Records Vol. 55, Pages 240-5"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Tr & Assign",
+   "inst_date": "1 21 49",
+   "file_date": "1 22 49",
+   "file_time": "",
+   "book": "56",
+   "page": "16",
+   "remarks": "2 tracts: NE/4 Sec 19 & N/2 of SE/4"
+  },
+  {
+   "grantee": "Pan American Production Co.",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Subord Agr",
+   "inst_date": "7 13 49",
+   "file_date": "8 1 49",
+   "file_time": "",
+   "book": "16",
+   "page": "484",
+   "remarks": "Sec 18 - Blk in B-34, T-3N"
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Tr & Assign",
+   "inst_date": "2 2 50",
+   "file_date": "2 3 50",
+   "file_time": "",
+   "book": "57",
+   "page": "339",
+   "remarks": "See Vol. 57, Page 281"
+  },
+  {
+   "grantee": "Amicable Life Ins Co.",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Assign",
+   "inst_date": "1 1 50",
+   "file_date": "2 8 50",
+   "file_time": "",
+   "book": "57",
+   "page": "346",
+   "remarks": "See Deed Records Vol. 56, Page 639"
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Subord",
+   "inst_date": "2 8 50",
+   "file_date": "2 9 50",
+   "file_time": "",
+   "book": "57",
+   "page": "349",
+   "remarks": "SW/4 of Sec 1, B-35, T-2N"
+  },
+  {
+   "grantee": "R. S. Brennand, Jr.",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Oil & ML",
+   "inst_date": "1 7 50",
+   "file_date": "2 23 50",
+   "file_time": "",
+   "book": "17",
+   "page": "412",
+   "remarks": "200 acres; out of Sec 46, Blk A, B&C Sur."
+  },
+  {
+   "grantee": "Amicable Life Ins Co.",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Assign",
+   "inst_date": "1 18 50",
+   "file_date": "2 23 50",
+   "file_time": "",
+   "book": "57",
+   "page": "391",
+   "remarks": ""
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Tr & Assign",
+   "inst_date": "3 23 50",
+   "file_date": "3 23 50",
+   "file_time": "",
+   "book": "57",
+   "page": "510",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. S. Brennand Jr.",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Cert copy of Matters",
+   "inst_date": "1 24 50",
+   "file_date": "4 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "66",
+   "remarks": "Sec 46, B-A, B&C; 200"
+  },
+  {
+   "grantee": "Texas Pacific Coal and Oil Co",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Subord",
+   "inst_date": "5 9 50",
+   "file_date": "5 16 50",
+   "file_time": "",
+   "book": "18",
+   "page": "288",
+   "remarks": "NW/4, Sec 58, B-A, B&C"
+  },
+  {
+   "grantee": "Russ Cleveland",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Subord of L",
+   "inst_date": "5 23 50",
+   "file_date": "6 9 50",
+   "file_time": "",
+   "book": "18",
+   "page": "378",
+   "remarks": "S/2, Sec 65, B-B, B&C"
+  },
+  {
+   "grantee": "W. B. Collins",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Subord",
+   "inst_date": "10 26 50",
+   "file_date": "11 28 50",
+   "file_time": "",
+   "book": "20",
+   "page": "111",
+   "remarks": "SW/4, Sec 7, B-34, T-3N"
+  },
+  {
+   "grantee": "B. Fairhart",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Rel of VL",
+   "inst_date": "12 2 50",
+   "file_date": "12 18 50",
+   "file_time": "",
+   "book": "60",
+   "page": "230",
+   "remarks": "NW/4, Sec 58, B-A, B&C; N/200 ac, 140 ac out of S/2"
+  },
+  {
+   "grantee": "Equitable Life Assur Soc",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Rel of VL",
+   "inst_date": "12 19 50",
+   "file_date": "12 20 50",
+   "file_time": "",
+   "book": "61",
+   "page": "25",
+   "remarks": "N/2, Sec 2, B-36, T-1N"
+  },
+  {
+   "grantee": "C. W. Snoddy",
+   "grantor": "State Natl Bank, Big Spring, Tx",
+   "kind": "Subord ag",
+   "inst_date": "1 7 50",
+   "file_date": "7 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "118",
+   "remarks": "S/2 Sec 43, Bl A - Bauer & Cockrell"
+  }
+ ],
+ "notes": "Page 89, Martin County, Texas. Grantor is in a single column on the page (State Natl Bank, Big Spring, Tx) with ditto marks. Extra columns: Description of Land, No. of Acres. Several readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2048,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

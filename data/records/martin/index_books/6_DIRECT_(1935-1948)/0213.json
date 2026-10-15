@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 213,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "P. W. DuBose",
+   "grantor": "Meek, J. W. et ux",
+   "kind": "O.L.",
+   "inst_date": "6 25 45",
+   "file_date": "8 6 45",
+   "file_time": "",
+   "book": "11",
+   "page": "366-70",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Federal Land Bank",
+   "grantor": "Meek, J. W.",
+   "kind": "Tr. of Prem.",
+   "inst_date": "8 6 45",
+   "file_date": "8 6 45",
+   "file_time": "",
+   "book": "52",
+   "page": "138-139",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "J. B. Haveard",
+   "grantor": "Meek, J. W.",
+   "kind": "M.L.",
+   "inst_date": "4 21 45",
+   "file_date": "12 27 45",
+   "file_time": "",
+   "book": "52",
+   "page": "313-314",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "",
+   "grantor": "Megonigee, Estate of S. S.",
+   "kind": "Trans. Crypt.",
+   "inst_date": "1 8 46",
+   "file_date": "1 24 46",
+   "file_time": "",
+   "book": "50",
+   "page": "547-55",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Metcalf, James M. et ux",
+   "kind": "Affi.",
+   "inst_date": "4 1 46",
+   "file_date": "4 23 46",
+   "file_time": "",
+   "book": "2",
+   "page": "127",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Mrs. Lenorah B. Epley",
+   "grantor": "Meek, J. W., et ux",
+   "kind": "M.D.",
+   "inst_date": "2 8 45",
+   "file_date": "8 19 46",
+   "file_time": "",
+   "book": "52",
+   "page": "287-289",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Emmett Pittman",
+   "grantor": "Meek, J. M.",
+   "kind": "W.D.",
+   "inst_date": "6 24 46",
+   "file_date": "9 5 46",
+   "file_time": "",
+   "book": "52",
+   "page": "301-302",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "N. E. Glendening",
+   "grantor": "Meek, J. W.",
+   "kind": "Rel. D.L.",
+   "inst_date": "9 23 46",
+   "file_date": "10 23 46",
+   "file_time": "",
+   "book": "52",
+   "page": "358-359",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Texas & N. M. Pipe Line",
+   "grantor": "Meek, J. E. & L. E.",
+   "kind": "R.W. Easement",
+   "inst_date": "10 3 46",
+   "file_date": "10 25 46",
+   "file_time": "",
+   "book": "52",
+   "page": "362-363",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Howard M. McReynolds",
+   "grantor": "Methodist Church",
+   "kind": "W.D.",
+   "inst_date": "11 8 46",
+   "file_date": "12 9 46",
+   "file_time": "",
+   "book": "52",
+   "page": "436-437",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Thomas A. Merritt",
+   "grantor": "Merritt, Frank & wife",
+   "kind": "W.D.",
+   "inst_date": "12 5 46",
+   "file_date": "12 28 46",
+   "file_time": "",
+   "book": "52",
+   "page": "461",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Meissner, Mamie Gethmann",
+   "kind": "affid",
+   "inst_date": "3 5 46",
+   "file_date": "7 18 47",
+   "file_time": "",
+   "book": "53",
+   "page": "260-1",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas (Dorsey Co. form). Rest of page blank. Dates are stacked: instrument date above, filing date below; book/page also stacked (page range). Some readings uncertain (e.g., grantee 'J. B. Haveard', 'Megonigee').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1253,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 376,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The State of Texas",
+   "grantor": "St. Clair, O.C.",
+   "kind": "RWD",
+   "inst_date": "1 19 53",
+   "file_date": "1 19 53",
+   "file_time": "",
+   "book": "64",
+   "page": "535",
+   "remarks": "pt of Labor 7, Leag. 259, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sale, Beulah + W.A. Kaderli",
+   "kind": "Affid.",
+   "inst_date": "- - -",
+   "file_date": "4 2 54",
+   "file_time": "",
+   "book": "70",
+   "page": "471",
+   "remarks": "S1/2 of NE1/4, N1/2 of NE1/4 of SE1/4 NE1/4, Sec. 22, B-36, T-1S"
+  },
+  {
+   "grantee": "Commodity Credit Corp.",
+   "grantor": "Sale, J.N. + Mrs. J.R.",
+   "kind": "Evidence agreement",
+   "inst_date": "8 5 54",
+   "file_date": "8 5 54",
+   "file_time": "",
+   "book": "71",
+   "page": "245",
+   "remarks": "SE1/4 Sec. 23, B-36, T-1S; NE1/4 Sec. 23, B-36, T-1S"
+  },
+  {
+   "grantee": "Ronald C. Zorn",
+   "grantor": "Sale, Beulah D.",
+   "kind": "W.D.",
+   "inst_date": "2 6 54",
+   "file_date": "12 23 54",
+   "file_time": "",
+   "book": "72",
+   "page": "16",
+   "remarks": "Lot 5, B-32, Stanton"
+  },
+  {
+   "grantee": "Flora Rogers",
+   "grantor": "Sale, etux J.N.",
+   "kind": "W.D.",
+   "inst_date": "6 25 56",
+   "file_date": "6 28 56",
+   "file_time": "",
+   "book": "74",
+   "page": "212",
+   "remarks": "Lots 6, 7&8, B-\"B\" North Stanton"
+  },
+  {
+   "grantee": "Borden County, Texas",
+   "grantor": "St. Clair, O.C.",
+   "kind": "Extension of V.L.",
+   "inst_date": "9 13 54",
+   "file_date": "7 9 56",
+   "file_time": "",
+   "book": "74",
+   "page": "235",
+   "remarks": "Labor 7, League 259, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Refugia Ispeda",
+   "grantor": "Salgado, etux Cesario",
+   "kind": "W.D.",
+   "inst_date": "9 23 57",
+   "file_date": "9 30 57",
+   "file_time": "",
+   "book": "76",
+   "page": "74",
+   "remarks": "Lot 8, B-80, Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sams, Ada",
+   "kind": "Affid. of Heirship",
+   "inst_date": "9 4 58",
+   "file_date": "12 12 58",
+   "file_time": "",
+   "book": "79",
+   "page": "109",
+   "remarks": "NW1/4 Sec. 7, B-36, T-3N"
+  },
+  {
+   "grantee": "C.T. Beckham",
+   "grantor": "Sams, etvir Ada",
+   "kind": "Ratification",
+   "inst_date": "9 4 58",
+   "file_date": "12 12 58",
+   "file_time": "",
+   "book": "79",
+   "page": "122",
+   "remarks": "NW1/4 Sec. 7, B-36, T-3N"
+  },
+  {
+   "grantee": "Senaido Hernandez",
+   "grantor": "Sale, Beulah D.",
+   "kind": "W.D.",
+   "inst_date": "12 24 58",
+   "file_date": "12 29 58",
+   "file_time": "",
+   "book": "79",
+   "page": "165",
+   "remarks": "Lots 3,4&5, B-89, Stanton"
+  },
+  {
+   "grantee": "Woodford Sale",
+   "grantor": "Sale sub-Division by",
+   "kind": "Restrictions",
+   "inst_date": "12 30 58",
+   "file_date": "2 9 59",
+   "file_time": "",
+   "book": "79",
+   "page": "361",
+   "remarks": "See Remarks"
+  },
+  {
+   "grantee": "S.N. Wheeler",
+   "grantor": "Sale, etux J.N.",
+   "kind": "W.D.",
+   "inst_date": "10 15 59",
+   "file_date": "11 9 59",
+   "file_time": "",
+   "book": "81",
+   "page": "38",
+   "remarks": "B-11&12, Brishamtown"
+  },
+  {
+   "grantee": "The City of Stanton, Texas",
+   "grantor": "Sadler, Russell Y. etux + Billy J. etux",
+   "kind": "W.D.",
+   "inst_date": "5 5 59",
+   "file_date": "4 18 60",
+   "file_time": "",
+   "book": "82",
+   "page": "47",
+   "remarks": "Lots 3,4&16, B-51, Stanton"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Saenz, Felipe",
+   "kind": "Distribution Easement R/W",
+   "inst_date": "5 11 60",
+   "file_date": "6 4 60",
+   "file_time": "",
+   "book": "12",
+   "page": "385",
+   "remarks": "Lots 3,2&4, B-\"E\", Bell Adds."
+  },
+  {
+   "grantee": "D.S. Roberts",
+   "grantor": "Sample, etux R.W.",
+   "kind": "O&G ML",
+   "inst_date": "6 28 61",
+   "file_date": "7 12 61",
+   "file_time": "",
+   "book": "34",
+   "page": "170",
+   "remarks": "NE1/4 Sec. 56, B-\"A\", B&C Survey, E/2; 160 acres"
+  },
+  {
+   "grantee": "El Charoon Corp.",
+   "grantor": "Sale, Beulah D.",
+   "kind": "O&G ML",
+   "inst_date": "6 21 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "34",
+   "page": "487",
+   "remarks": "Sec. 23, B-36, T-1S; 205 acres"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Sale, J.C., Ind. + Executor",
+   "kind": "O&G ML",
+   "inst_date": "10 23 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "468",
+   "remarks": "NE1/4 Sec. 28, NW1/4 Sec. 29, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Sale, J.C., Ind. + Executor",
+   "kind": "O&G ML",
+   "inst_date": "10 23 61",
+   "file_date": "11 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "469",
+   "remarks": "N1/2 Sec. 33, B-37, T-1N; 320 acres"
+  }
+ ],
+ "notes": "Page 1 of Direct General Index to Deeds, Martin County, Texas (Cotto Universal). Grantor surnames mostly Sale/Sa-. Remaining ruled lines blank. Filing time column not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2176,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

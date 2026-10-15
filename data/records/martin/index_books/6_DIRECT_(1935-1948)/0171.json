@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 171,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "D. L. Rasberry",
+   "grantor": "Killingworth, H. W. et ux",
+   "kind": "W.D.",
+   "inst_date": "3 25 47",
+   "file_date": "3 31 47",
+   "file_time": "",
+   "book": "53",
+   "page": "138-139",
+   "remarks": "undivided 1/2 int. Lot 7+8, Blk 9 in Wiccaddi. Ackerly, Tex."
+  }
+ ],
+ "notes": "Page heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Only one entry on the page; the rest is blank. Page numbers 138 and 139 are stacked in the Page column, as are the instrument and filing dates. The remarks text is partly uncertain: 'Wiccaddi' may be a different word.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 259,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

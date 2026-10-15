@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 347,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Seraido Hernandez, Jr.",
+   "grantor": "Polson, et ux, E. F.",
+   "kind": "N.D.",
+   "inst_date": "5 9 61",
+   "file_date": "5 9 61",
+   "file_time": "",
+   "book": "84",
+   "page": "592",
+   "remarks": "Tract, Sec 24, Blk 36, T-1S"
+  },
+  {
+   "grantee": "Earl B. Powell",
+   "grantor": "Powell, Edgar L.",
+   "kind": "Power of Attorney",
+   "inst_date": "9 1 59",
+   "file_date": "5 27 61",
+   "file_time": "",
+   "book": "85",
+   "page": "161",
+   "remarks": ""
+  },
+  {
+   "grantee": "Edgar L. Powell",
+   "grantor": "Powell, Earl B.",
+   "kind": "Power of Attorney",
+   "inst_date": "9 1 59",
+   "file_date": "5 27 61",
+   "file_time": "",
+   "book": "85",
+   "page": "162",
+   "remarks": ""
+  },
+  {
+   "grantee": "John Davis",
+   "grantor": "Cox, et al, Norma H., et vir",
+   "kind": "OG+M L",
+   "inst_date": "5 25 61",
+   "file_date": "6 3 61",
+   "file_time": "",
+   "book": "34",
+   "page": "4",
+   "remarks": "SE 1/4, Sec. 23, B-35, T-1N, 160 acres"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Postelle, et al, J. F.",
+   "kind": "Assgn O+G L",
+   "inst_date": "6 21 61",
+   "file_date": "8 1 61",
+   "file_time": "",
+   "book": "85",
+   "page": "542",
+   "remarks": "see Record"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co., Inc.",
+   "grantor": "Pollock, et ux, Hillard",
+   "kind": "OG+M L",
+   "inst_date": "5 29 61",
+   "file_date": "8 1 61",
+   "file_time": "",
+   "book": "34",
+   "page": "283",
+   "remarks": "S/2 of SE 1/4, Sec. 35, B-35, T-2N, 80 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co. Inc.",
+   "grantor": "Pollock, et ux, J. E.",
+   "kind": "OG+M L",
+   "inst_date": "5 29 61",
+   "file_date": "8 9 61",
+   "file_time": "",
+   "book": "34",
+   "page": "354",
+   "remarks": "N/2, Sec 35, B-35, T-2N, 320 acres"
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Pollock, et al, J. E.",
+   "kind": "O+G L",
+   "inst_date": "7 10 61",
+   "file_date": "9 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "50",
+   "remarks": "NW/4, Sec 47, B-36, T-2N, 160 acres"
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Pollock, et al, Hillard, et ux",
+   "kind": "O+G L",
+   "inst_date": "7 10 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "35",
+   "page": "178",
+   "remarks": "NW/4, Sec 48, B-36, T-2N, 161.28 acres"
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Pollock, et al, Millie B.",
+   "kind": "O+G L",
+   "inst_date": "7 10 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "35",
+   "page": "178",
+   "remarks": "161.28 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Pollock, et al, Millie B.",
+   "kind": "OG+M L",
+   "inst_date": "6 21 61",
+   "file_date": "9 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "252",
+   "remarks": "W/4 of SE/4, Sec 34, B-35, T-2N, 40 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Pollock, et al, Hillard Wilfard Ind + Exec Est of G. B. Pollock deceased",
+   "kind": "OG+M L",
+   "inst_date": "6 21 61",
+   "file_date": "9 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "252",
+   "remarks": "40 acres"
+  },
+  {
+   "grantee": "J. A. Fraser",
+   "grantor": "Pollock, Mrs. G. B.",
+   "kind": "OG+M L",
+   "inst_date": "8 26 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "318",
+   "remarks": "pt. NE 1/4 + SE 1/4, Sec. 19, B-36, T-1N, 130 acres"
+  },
+  {
+   "grantee": "Claude Glaspie, Jr.",
+   "grantor": "Pollard, Mrs. R. D.",
+   "kind": "Rel V. L.",
+   "inst_date": "10 20 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "408",
+   "remarks": "Lot 7, B-J, North Addit. Stanton"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Polk, et al, Nellie, et vir",
+   "kind": "OG+M L",
+   "inst_date": "8 15 61",
+   "file_date": "10 30 61",
+   "file_time": "",
+   "book": "35",
+   "page": "433",
+   "remarks": "SW/4, Sec 27, B-35, T-1N, 160 acres"
+  },
+  {
+   "grantee": "J. E. Pollock",
+   "grantor": "Pollock, Millie B.",
+   "kind": "D.C. Deed",
+   "inst_date": "7 17 61",
+   "file_date": "11 3 61",
+   "file_time": "",
+   "book": "86",
+   "page": "434",
+   "remarks": "N/2, Sec 35, B-35, T-2N, 320 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Powell, et ux, Earl B.",
+   "kind": "OG+M L",
+   "inst_date": "7 1 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "504",
+   "remarks": "NW/4, Sec 34, B-35, T-2N, 162.30 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Powell, et al, Earl B.",
+   "kind": "OG+M L",
+   "inst_date": "7 1 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "522",
+   "remarks": "SW/4, Sec 34, B-35, T-2N, 164.38 acres"
+  }
+ ],
+ "notes": "Page 79, Direct General Index to Deeds, Martin County, Texas. Handwritten, 1961 entries. No file times given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2123,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

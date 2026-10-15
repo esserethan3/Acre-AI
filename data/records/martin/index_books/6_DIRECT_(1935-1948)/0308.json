@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 308,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "E. L. Criswell",
+   "grantor": "Thames, J. H.",
+   "kind": "W.D.",
+   "inst_date": "12 1 45",
+   "file_date": "12 31 45",
+   "file_time": "",
+   "book": "52",
+   "page": "26-27",
+   "remarks": "NW/4 Sec 9-35-2N See Rec"
+  },
+  {
+   "grantee": "D. E. Richards",
+   "grantor": "Teague, B. R., et al",
+   "kind": "W.D.",
+   "inst_date": "3 1 46",
+   "file_date": "3 2 46",
+   "file_time": "",
+   "book": "51",
+   "page": "474-476",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "E. L. Richards",
+   "grantor": "Teague, D. N., et al",
+   "kind": "W.D.",
+   "inst_date": "3 1 46",
+   "file_date": "3 2 46",
+   "file_time": "",
+   "book": "51",
+   "page": "476-477",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Amicable Life Ins. Co.",
+   "grantor": "Thames, J. H.",
+   "kind": "Rel. Assn.",
+   "inst_date": "3 1 46",
+   "file_date": "4 26 46",
+   "file_time": "",
+   "book": "51",
+   "page": "538-539",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "S. W. Hughes, et ux",
+   "grantor": "The Texas Company",
+   "kind": "Rel. Q.D.",
+   "inst_date": "11 30 44",
+   "file_date": "5 10 46",
+   "file_time": "",
+   "book": "11",
+   "page": "630",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J. S. Donelson",
+   "grantor": "Thames, J. H., et ux",
+   "kind": "W.D.",
+   "inst_date": "12 5 45",
+   "file_date": "12 28 45",
+   "file_time": "",
+   "book": "54",
+   "page": "5-6",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Bob Slaughter, et ux",
+   "grantor": "The Dallas Joint Stock Land Bank of Dallas",
+   "kind": "Certified copy W.D.",
+   "inst_date": "7 15 46",
+   "file_date": "7 18 46",
+   "file_time": "",
+   "book": "51",
+   "page": "623-624",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Amicable Life Ins Co",
+   "grantor": "Thames, J. H., et ux",
+   "kind": "Homestead Desig.",
+   "inst_date": "9 1 46",
+   "file_date": "9 16 46",
+   "file_time": "",
+   "book": "52",
+   "page": "315-316",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "C. N. Everette et ux",
+   "grantor": "Thomas, E. L.",
+   "kind": "W.D.",
+   "inst_date": "12 30 46",
+   "file_date": "1 6 47",
+   "file_time": "",
+   "book": "54",
+   "page": "10-11",
+   "remarks": "Lot 7,8,9,10 + 11 Blk 35 Stanton"
+  },
+  {
+   "grantee": "N. L. Parham",
+   "grantor": "The Texas Company",
+   "kind": "Q/C Deed",
+   "inst_date": "1 31 47",
+   "file_date": "2 14 47",
+   "file_time": "",
+   "book": "54",
+   "page": "80",
+   "remarks": "Sec 4 Blk 39 Twp 1-S"
+  },
+  {
+   "grantee": "W. H. Rhodes",
+   "grantor": "Thomas, E. L., et ux",
+   "kind": "W.D.",
+   "inst_date": "4 7 47",
+   "file_date": "4 10 47",
+   "file_time": "",
+   "book": "52",
+   "page": "562-563",
+   "remarks": "Lots 7,8,9,10+11 Blk 35"
+  },
+  {
+   "grantee": "Mrs. Otie S. Atchison, Jones",
+   "grantor": "Thomas, Edd, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 30 46",
+   "file_date": "4 19 47",
+   "file_time": "",
+   "book": "52",
+   "page": "576-577",
+   "remarks": "Lot 3, Blk 42, Stanton"
+  },
+  {
+   "grantee": "Jno. Hamilton & Bob Little",
+   "grantor": "Theis, Anton P.",
+   "kind": "Agreement",
+   "inst_date": "6 17 47",
+   "file_date": "6 18 47",
+   "file_time": "",
+   "book": "53",
+   "page": "194-5",
+   "remarks": "Lots 11,12,13, Blk 44 in Stanton"
+  },
+  {
+   "grantee": "Lenorah Farmers Gin",
+   "grantor": "Texas Cotton Growers Gin Co.",
+   "kind": "Rel",
+   "inst_date": "7 23 47",
+   "file_date": "7 12 47",
+   "file_time": "",
+   "book": "53",
+   "page": "289",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. S. Donelson",
+   "grantor": "Thames, J. H.",
+   "kind": "Rel. V.L.",
+   "inst_date": "10 29 47",
+   "file_date": "11 15 47",
+   "file_time": "",
+   "book": "54",
+   "page": "165",
+   "remarks": "4/27 Sec 11 Blk 35 T-2-N"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Handwritten; some dates, pages and remarks are uncertain. Instrument dates and filing dates are on paired lines, and pages are read from stacked numbers.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1660,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 273,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Geo. R. Carr, et al",
+   "grantor": "Stevenson, et vir, Maydon Sears",
+   "kind": "Roy D.",
+   "inst_date": "7 5 51",
+   "file_date": "10 15 51",
+   "file_time": "",
+   "book": "64",
+   "page": "229",
+   "remarks": "Sec 10, B-36, T-2N"
+  },
+  {
+   "grantee": "John M. Fitzgerald",
+   "grantor": "Stephenson, et ux, W. V.",
+   "kind": "Roy D.",
+   "inst_date": "9 28 51",
+   "file_date": "10 26 51",
+   "file_time": "",
+   "book": "63",
+   "page": "562",
+   "remarks": "SW1/4, Sec. 39, Blk 36, T-1-N"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Stewart, et ux, R. C.",
+   "kind": "R.W.E.",
+   "inst_date": "12 10 51",
+   "file_date": "12 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "382",
+   "remarks": "SE 1/4, Sec. 17, B-37, T-2-N"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. The page has a Description of Land column and a No. of Acres column (blank), but no hour/minute filing columns. Only three lines are filled in, and the handwriting is hard to read in places (the first grantor and given name in particular).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 456,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

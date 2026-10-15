@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 154,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Magnolia Petro Co",
+   "grantor": "Harris Anderson Corp",
+   "kind": "Assn",
+   "inst_date": "3 22 38",
+   "file_date": "12 17 38",
+   "file_time": "",
+   "book": "5",
+   "page": "277",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Magnolia Petro Co",
+   "grantor": "Harris Anderson Corp",
+   "kind": "Assn",
+   "inst_date": "3 22 38",
+   "file_date": "12 17 38",
+   "file_time": "",
+   "book": "5",
+   "page": "278",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Magnolia Petro Co",
+   "grantor": "Harris Anderson Corp",
+   "kind": "Assn",
+   "inst_date": "3 22 38",
+   "file_date": "12 17 38",
+   "file_time": "",
+   "book": "5",
+   "page": "279",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Humble Oil + Ref",
+   "grantor": "Harris Anderson Corp",
+   "kind": "Assn",
+   "inst_date": "3 18 38",
+   "file_date": "12 19 38",
+   "file_time": "",
+   "book": "5",
+   "page": "280",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Humble Oil + Ref",
+   "grantor": "Harris Anderson Corp",
+   "kind": "Assn",
+   "inst_date": "3 18 38",
+   "file_date": "2 2 39",
+   "file_time": "",
+   "book": "5",
+   "page": "312",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page heading: 'General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas', page number 50. Surname and given name columns are used together; the grantor is 'Harris Anderson Corp' written across the columns. The page has no time column. The book number on the last row appears overwritten (a 5 written over another figure). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 587,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

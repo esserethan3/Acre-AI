@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 139,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Reed Olsobrook",
+   "grantor": "Henson, Elvie et al",
+   "kind": "O.L.",
+   "inst_date": "6 16 45",
+   "file_date": "8 18 45",
+   "file_time": "",
+   "book": "12",
+   "page": "276",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "K. M. Regan",
+   "grantor": "Henson, Mrs. R. L. et al",
+   "kind": "O.L.",
+   "inst_date": "7 16 45",
+   "file_date": "11 28 45",
+   "file_time": "",
+   "book": "11",
+   "page": "445",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Mrs. Rilla Nichols",
+   "grantor": "Henson, F. W.",
+   "kind": "O.L.",
+   "inst_date": "12 10 45",
+   "file_date": "12 29 45",
+   "file_time": "",
+   "book": "52",
+   "page": "16",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Woodley Petroleum Co.",
+   "grantor": "Herrell, R. R.",
+   "kind": "assign of O.L.",
+   "inst_date": "4 1 46",
+   "file_date": "4 2 46",
+   "file_time": "",
+   "book": "12",
+   "page": "395",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Woodley Petroleum Co.",
+   "grantor": "Herrell, R. R.",
+   "kind": "assign of O.L.",
+   "inst_date": "4 1 46",
+   "file_date": "4 2 46",
+   "file_time": "",
+   "book": "12",
+   "page": "396",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Woodley Petroleum Co.",
+   "grantor": "Herrell, R. R.",
+   "kind": "assn of O.L.",
+   "inst_date": "4 1 46",
+   "file_date": "4 8 46",
+   "file_time": "",
+   "book": "13",
+   "page": "2-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Woodley Petroleum Co.",
+   "grantor": "Herrell, R. R.",
+   "kind": "assn of O.L.",
+   "inst_date": "4 1 46",
+   "file_date": "4 8 46",
+   "file_time": "",
+   "book": "13",
+   "page": "3-4",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "S. W. Hughes, Jr.",
+   "grantor": "Herrell, R. R.",
+   "kind": "Rel O.L.",
+   "inst_date": "4 12 46",
+   "file_date": "5 13 46",
+   "file_time": "",
+   "book": "11",
+   "page": "631",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "G. I. Madison",
+   "grantor": "Heffernan, Beulah et vir",
+   "kind": "Rel V.L.",
+   "inst_date": "5 7 36",
+   "file_date": "2 28 47",
+   "file_time": "",
+   "book": "54",
+   "page": "94-95",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. P. Hillger",
+   "grantor": "Henson, J. L.",
+   "kind": "Release",
+   "inst_date": "10 5 46",
+   "file_date": "4 18 47",
+   "file_time": "",
+   "book": "52",
+   "page": "574",
+   "remarks": ""
+  },
+  {
+   "grantee": "Paul R. Kemy",
+   "grantor": "Herrington, R. R.",
+   "kind": "Tr V.L.",
+   "inst_date": "8 29 47",
+   "file_date": "10 1 47",
+   "file_time": "",
+   "book": "54",
+   "page": "119",
+   "remarks": "1 Stanton Heights, Stanton Texas"
+  },
+  {
+   "grantee": "J. T. Hanks",
+   "grantor": "Herrington, Chief R. R.",
+   "kind": "W.D.",
+   "inst_date": "8 27 47",
+   "file_date": "11 26 47",
+   "file_time": "",
+   "book": "53",
+   "page": "437-8",
+   "remarks": "Blk 1, Stanton Heights"
+  }
+ ],
+ "notes": "Page header: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas; section 4-B. Two lines (Herrell Error, R. R. to S. W. Hughes, et ux, Ratif., Book 11 pp. 628 and 630, dated 4 6 46, filed 5 10 46) are struck through and marked Error, so they are omitted. Filing dates are on the second line of each pair in the date columns; no filing times are given. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1329,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 322,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fred F. Walker",
+   "grantor": "Nutt, John",
+   "kind": "Col D&L",
+   "inst_date": "6 21 56",
+   "file_date": "6 21 56",
+   "file_time": "",
+   "book": "27",
+   "page": "380",
+   "remarks": "SW/16 Sec. 48, B-35, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Nuttall, et al, Esta Lee",
+   "kind": "O&G M L",
+   "inst_date": "1 16 58",
+   "file_date": "3 4 58",
+   "file_time": "",
+   "book": "29",
+   "page": "30",
+   "remarks": "NW 1/4 Sec. 2, B-37, T-1S; 166.00 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Nuttall, et al, Esta Lee",
+   "kind": "O&G M L",
+   "inst_date": "1 16 58",
+   "file_date": "3 4 58",
+   "file_time": "",
+   "book": "29",
+   "page": "32",
+   "remarks": "E 1/2 Sec. 47, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Nuttall, et al, Esta Lee",
+   "kind": "O&G M L",
+   "inst_date": "1 16 58",
+   "file_date": "3 4 58",
+   "file_time": "",
+   "book": "29",
+   "page": "34",
+   "remarks": "W 1/2 Sec. 47, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Nuttall, et al, Esta Lee",
+   "kind": "O&G M L",
+   "inst_date": "1 16 58",
+   "file_date": "3 4 58",
+   "file_time": "",
+   "book": "29",
+   "page": "36",
+   "remarks": "W 1/2 Sec. 48, B-37, T-1N; 320 acres"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas, page 61. Only five entries; rest of page blank. Instrument kinds are hard to read and are approximate. Filing time column is not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 688,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

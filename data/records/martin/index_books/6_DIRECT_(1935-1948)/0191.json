@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 191,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. L. Wheeler",
+   "grantor": "Lyons, Raymond F",
+   "kind": "W D",
+   "inst_date": "Apr 24 1929",
+   "file_date": "Apr 20 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "38",
+   "remarks": "N 1/2 Lot 1 Blk 12 Ackerly"
+  },
+  {
+   "grantee": "G. F. Cook",
+   "grantor": "Lyons, Raymond F",
+   "kind": "W D",
+   "inst_date": "June 18 1936",
+   "file_date": "Oct 21 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "29",
+   "remarks": "Lots 1-2-3-4-5-6-7-8 Blk 135 Fair Haven Cem"
+  },
+  {
+   "grantee": "Missionary Society of Oblate Fathers",
+   "grantor": "Lucey, Robert E.",
+   "kind": "W D",
+   "inst_date": "Aug 7 1936",
+   "file_date": "Oct 10 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "372",
+   "remarks": "Lots 9-10 Blk 28 Stanton"
+  },
+  {
+   "grantee": "Robert Shipp",
+   "grantor": "Lyons, Raymond",
+   "kind": "W D",
+   "inst_date": "July 2 1936",
+   "file_date": "Jan 26 1937",
+   "file_time": "",
+   "book": "40",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Melvin Choate",
+   "grantor": "Lyons, Raymond",
+   "kind": "W.D.",
+   "inst_date": "9 23 1930",
+   "file_date": "7 8 38",
+   "file_time": "",
+   "book": "43",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curtis Choate",
+   "grantor": "Lyons, Raymond",
+   "kind": "W.D.",
+   "inst_date": "9 23 1930",
+   "file_date": "7 8 38",
+   "file_time": "",
+   "book": "43",
+   "page": "336",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. J. Sharter",
+   "grantor": "Lyons, Raymond",
+   "kind": "W D",
+   "inst_date": "11 - 33",
+   "file_date": "11 1 38",
+   "file_time": "",
+   "book": "43",
+   "page": "471-2",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Ackerly Cemetery Assn",
+   "grantor": "Lyons, R. F.",
+   "kind": "W D",
+   "inst_date": "5 6 39",
+   "file_date": "7 7 39",
+   "file_time": "",
+   "book": "44",
+   "page": "381-2",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Monroe McKubble",
+   "grantor": "Lunsacken, J. D.",
+   "kind": "W D",
+   "inst_date": "5 12 40",
+   "file_date": "5 12 41",
+   "file_time": "",
+   "book": "45",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. J. McAdams",
+   "grantor": "Lyons, Raymond F.",
+   "kind": "Rel O/L",
+   "inst_date": "4 20 29",
+   "file_date": "12 9 41",
+   "file_time": "",
+   "book": "46",
+   "page": "478-9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. H. Wilkinson",
+   "grantor": "Lauer, Julian et ux",
+   "kind": "W.D.",
+   "inst_date": "4 18 42",
+   "file_date": "4 21 42",
+   "file_time": "",
+   "book": "48",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. L. Knowlton",
+   "grantor": "Lyons, R. F.",
+   "kind": "W D",
+   "inst_date": "7 1 42",
+   "file_date": "8 26 42",
+   "file_time": "",
+   "book": "47",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buck Baker",
+   "grantor": "Lyons, R. F.",
+   "kind": "W D",
+   "inst_date": "9 8 42",
+   "file_date": "9 16 42",
+   "file_time": "",
+   "book": "47",
+   "page": "601-2",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "O. H. Brown",
+   "grantor": "Lyons, R. F.",
+   "kind": "W.D.",
+   "inst_date": "8 17 44",
+   "file_date": "9 13 44",
+   "file_time": "",
+   "book": "52",
+   "page": "67-68",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "The Public et al",
+   "grantor": "Lyons, Raymond F.",
+   "kind": "Off.",
+   "inst_date": "6 7 40",
+   "file_date": "9 13 44",
+   "file_time": "",
+   "book": "52",
+   "page": "70-1",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Clyde C. Harris",
+   "grantor": "Luce, Inez W. et al",
+   "kind": "W.D.",
+   "inst_date": "9 23 44",
+   "file_date": "4 4 45",
+   "file_time": "",
+   "book": "51",
+   "page": "246-247",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "E. L. Klett",
+   "grantor": "Luce, Inez W. et al",
+   "kind": "Tr. W.D.",
+   "inst_date": "3 20 45",
+   "file_date": "4 11 45",
+   "file_time": "",
+   "book": "50",
+   "page": "338-39",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W. S. McDonald",
+   "grantor": "Lucas, Bennie Jewell",
+   "kind": "W.D.",
+   "inst_date": "12 18 45",
+   "file_date": "12 20 45",
+   "file_time": "",
+   "book": "50",
+   "page": "469-70",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 35, General Index to Deeds - Grantors, Martin County, Texas. Grantor surname and given names are in separate columns; given names appear in the P-Z column. Some readings are uncertain (e.g. the Lucey/Luce/Lucas surnames and the date on the R. J. Sharter line).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1847,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 336,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Atlantic Rg Co.",
+   "grantor": "Patterson, et al, R K",
+   "kind": "Assign. O+G L",
+   "inst_date": "10 31 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "36",
+   "page": "215",
+   "remarks": "W/2 of SE/4 of Sec 34, Blk 35 T1N"
+  },
+  {
+   "grantee": "The Atlantic Rg Co.",
+   "grantor": "Patterson, et al, R K",
+   "kind": "Assign. O+G L",
+   "inst_date": "10 31 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "36",
+   "page": "219",
+   "remarks": "E/2 of SE/4 of Sec. 34, Blk 35 T1N"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Patterson, et al, R K",
+   "kind": "Assign O+G L",
+   "inst_date": "10 25 61",
+   "file_date": "12 22 61",
+   "file_time": "",
+   "book": "36",
+   "page": "223",
+   "remarks": "N/2 Sec 32, B-35, T-2N"
+  },
+  {
+   "grantee": "The Atlantic Refining Co.",
+   "grantor": "Patterson, et al, R K",
+   "kind": "Assign O+G L",
+   "inst_date": "11 28 61",
+   "file_date": "12 22 61",
+   "file_time": "",
+   "book": "36",
+   "page": "226",
+   "remarks": "SE/4 Sec 34, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "The Atlantic Refining Co.",
+   "grantor": "Patterson, et al, R K",
+   "kind": "Assign O+G L",
+   "inst_date": "11 28 61",
+   "file_date": "12 22 61",
+   "file_time": "",
+   "book": "36",
+   "page": "228",
+   "remarks": "SE/4 Sec 34, B-35, T-1N; 160 acres"
+  }
+ ],
+ "notes": "Page 69, Direct General Index to Deeds, Martin County, Texas. Handwritten entries; no filing times. Kind of instrument partly illegible (Assign. O+G L?). No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 679,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

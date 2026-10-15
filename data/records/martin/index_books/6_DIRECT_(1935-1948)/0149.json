@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 149,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "K. Deakins",
+   "grantor": "Hyatt, R. V. et ux",
+   "kind": "O.L.",
+   "inst_date": "10 20 43",
+   "file_date": "1 4 44",
+   "file_time": "",
+   "book": "10",
+   "page": "2336",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K. Deakins",
+   "grantor": "Hyatt, R. V. et ux",
+   "kind": "O.L.",
+   "inst_date": "10 20 43",
+   "file_date": "1 4 44",
+   "file_time": "",
+   "book": "10",
+   "page": "2364",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Empire Southern Gas Co.",
+   "grantor": "Hyatt, Edith",
+   "kind": "R.W.",
+   "inst_date": "9 6 45",
+   "file_date": "9 15 45",
+   "file_time": "",
+   "book": "53",
+   "page": "60-61",
+   "remarks": "See Rec-"
+  }
+ ],
+ "notes": "Page 11 of General Index to Deeds - GRANTORS - Martin County, Texas (Dorsey Co. form). Surname appears to be Hyatt (possibly Hezatt/Hyett); the first two rows' surname is read as Hyatt. The page has only three entries, the rest of the lines are blank. Page number of the third row is written as 60- over 61. Page column of row 2 is partly unclear (2364?).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 437,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SqcDefEN3nwRiSSSVqSKax"
+ },
+ "read": "2026-10-15 06:32"
+}

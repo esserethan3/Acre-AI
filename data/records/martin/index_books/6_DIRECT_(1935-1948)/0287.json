@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 287,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Federal Land Bk.",
+   "grantor": "State Natl Bank, Big Spring",
+   "kind": "Tfr. assign.",
+   "inst_date": "9 8 47",
+   "file_date": "9 10 47",
+   "file_time": "",
+   "book": "53",
+   "page": "337",
+   "remarks": ""
+  },
+  {
+   "grantee": "Margaret Mundlick",
+   "grantor": "Stender, Idie Marie",
+   "kind": "W.D.",
+   "inst_date": "9 17 47",
+   "file_date": "10 3 47",
+   "file_time": "",
+   "book": "54",
+   "page": "122-3",
+   "remarks": "S/2 of SE/4 Sec 1, BLK 36 Day 1-30"
+  },
+  {
+   "grantee": "",
+   "grantor": "Stewart, et al - G.",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  },
+  {
+   "grantee": "Chas J. Wolford",
+   "grantor": "Stewart, et ux J.B. Jr.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 30 44",
+   "file_date": "5 18 44",
+   "file_time": "",
+   "book": "8",
+   "page": "269",
+   "remarks": "E1/2 Sec 1, B-37, T-1S"
+  },
+  {
+   "grantee": "Mrs. Pearl Bearden",
+   "grantor": "Stafford, E.B. Executor",
+   "kind": "R.D.",
+   "inst_date": "5 27 47",
+   "file_date": "5 31 47",
+   "file_time": "",
+   "book": "53",
+   "page": "160-1",
+   "remarks": "1/2 sec 29, BLK 34, T-1N"
+  },
+  {
+   "grantee": "Leta B. Edison",
+   "grantor": "Stamps, Sam",
+   "kind": "W.D.",
+   "inst_date": "12 29 44",
+   "file_date": "12 29 44",
+   "file_time": "",
+   "book": "50",
+   "page": "222-223",
+   "remarks": "See record"
+  }
+ ],
+ "notes": "Page headed 'General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas', section marked 12-H. Handwritten. Columns on the page: Surname, Given names, Grantees, Kind of Instrument, Recorded (Book, Page), Date of Instrument, Date of Filing, Brief Description (Lot, Block, Survey). The Stewart, et al - G. line has no other entries. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 754,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

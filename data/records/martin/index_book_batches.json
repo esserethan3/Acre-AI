@@ -2560,7 +2560,12 @@
    384
   ],
   "submitted": "2026-10-15 05:34",
-  "collected": null
+  "collected": "2026-10-15 06:32",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 1936,
+  "input_tokens": 342532,
+  "output_tokens": 204084
  },
  {
   "id": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT",
@@ -3769,7 +3774,12 @@
    384
   ],
   "submitted": "2026-10-15 06:01",
-  "collected": null
+  "collected": "2026-10-15 06:32",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 1865,
+  "input_tokens": 342622,
+  "output_tokens": 216727
  },
  {
   "id": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr",
@@ -4271,7 +4281,12 @@
    320
   ],
   "submitted": "2026-10-15 06:11",
-  "collected": null
+  "collected": "2026-10-15 06:32",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 1483,
+  "input_tokens": 342761,
+  "output_tokens": 171261
  },
  {
   "id": "msgbatch_01Xheau9WwMGTdN79xFjwxh3",
@@ -4530,7 +4545,12 @@
    192
   ],
   "submitted": "2026-10-15 06:16",
-  "collected": null
+  "collected": "2026-10-15 06:32",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 1809,
+  "input_tokens": 342466,
+  "output_tokens": 184121
  },
  {
   "id": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S",
@@ -4604,7 +4624,12 @@
    256
   ],
   "submitted": "2026-10-15 06:17",
-  "collected": null
+  "collected": "2026-10-15 06:32",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 1708,
+  "input_tokens": 342359,
+  "output_tokens": 174671
  },
  {
   "id": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX",
@@ -4678,7 +4703,12 @@
    320
   ],
   "submitted": "2026-10-15 06:19",
-  "collected": null
+  "collected": "2026-10-15 06:32",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 1719,
+  "input_tokens": 342600,
+  "output_tokens": 180302
  },
  {
   "id": "msgbatch_016kDw7nM9Ce6MGum5oXXNKR",
@@ -4718,6 +4748,11 @@
    350
   ],
   "submitted": "2026-10-15 06:19",
-  "collected": null
+  "collected": "2026-10-15 06:32",
+  "succeeded": 30,
+  "failed": 0,
+  "rows": 942,
+  "input_tokens": 160539,
+  "output_tokens": 95289
  }
 ]

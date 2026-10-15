@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 329,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Dream, et al, Est. of Frank, Dec'd",
+   "kind": "Qw Grant",
+   "inst_date": "8 20 73",
+   "file_date": "11 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albert, Salas Garza, et al",
+   "grantor": "Overby, Ethel L.",
+   "kind": "WD",
+   "inst_date": "1 8 74",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "850",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65 handwritten at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Only two entries; the rest of the page is blank. The first grantor surname is hard to read (possibly Dream/Drum), and the kind of instrument for the first row is uncertain (possibly Qw Grant, i.e. quitclaim or grant). The page has no hour/minute columns, so file_time is blank. The description column reads 'See Record' for both rows.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 369,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

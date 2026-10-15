@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 225,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Charlie Matthew",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "Dec 21 1936",
+   "file_date": "Dec 30 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "409",
+   "remarks": "NE1/4 Sec 29-36-2-N"
+  },
+  {
+   "grantee": "T K Hammer et ux",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "Dec 21 1936",
+   "file_date": "Dec 30 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "409",
+   "remarks": "N1/2 of SW1/4 Sec 21-36-1N"
+  },
+  {
+   "grantee": "G B Pollock et ux",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "Dec 20 1936",
+   "file_date": "Dec 30 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "410",
+   "remarks": "SE1/4 Sec 34 35-2N"
+  },
+  {
+   "grantee": "O R Smith",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "Dec 21 1936",
+   "file_date": "Dec 30 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "411",
+   "remarks": "120 acres out NE1/4 Sec 23-36-1N"
+  },
+  {
+   "grantee": "G W Webb",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "Dec 21 1936",
+   "file_date": "Dec 30 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "411",
+   "remarks": "300 acres off E side of E1/2 Sec 12 35-2N"
+  },
+  {
+   "grantee": "James Wiley et ux",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "Dec 21 1936",
+   "file_date": "Dec 30 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "412",
+   "remarks": "SW1/4 Sec 27 35-1N"
+  },
+  {
+   "grantee": "A B Brown",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "Mar 14 1937",
+   "file_date": "Apr 16 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "103-4",
+   "remarks": "SW1/4 Sec 45 34-3N"
+  },
+  {
+   "grantee": "A B Brown",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "Mar 14 1937",
+   "file_date": "Apr 16 1937",
+   "file_time": "",
+   "book": "41",
+   "page": "104-5",
+   "remarks": "SE1/4 Sec 64 13 & C"
+  },
+  {
+   "grantee": "J E Mabee",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "9 15 44",
+   "file_date": "11 20 44",
+   "file_time": "",
+   "book": "9",
+   "page": "633-34",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "L A Reedie",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Rel Oil",
+   "inst_date": "12 20 45",
+   "file_date": "12 24 45",
+   "file_time": "",
+   "book": "11",
+   "page": "498-99",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "R. J. Shorter",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Release O&G Lease",
+   "inst_date": "7 12 46",
+   "file_date": "4 5 47",
+   "file_time": "",
+   "book": "12",
+   "page": "531-532",
+   "remarks": "NE/4 Sec 40 Blk 34 Tsp 3N T&P Ry Co"
+  },
+  {
+   "grantee": "E. A. Stafford et al",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Release O&G Lease",
+   "inst_date": "7 10 46",
+   "file_date": "4 5 47",
+   "file_time": "",
+   "book": "12",
+   "page": "532-533",
+   "remarks": "SW/4 Sec 29, Blk 34, Tsp 3N, T&P Ry Co"
+  },
+  {
+   "grantee": "Pansy Maloney",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Release O&G Lease",
+   "inst_date": "7 10 46",
+   "file_date": "4 5 47",
+   "file_time": "",
+   "book": "12",
+   "page": "530-531",
+   "remarks": "S/2 Sec 22, Blk 34, Tsp 3N, T&P Ry Co"
+  },
+  {
+   "grantee": "A. B. Brown et al",
+   "grantor": "Mid-Continent Petroleum Co",
+   "kind": "Release O&G Lease",
+   "inst_date": "3 14 47",
+   "file_date": "12 10 47",
+   "file_time": "",
+   "book": "12",
+   "page": "295-296",
+   "remarks": "SE/4 Sec 64; SW/4 Sec 45 Blk 34 T-3-N"
+  }
+ ],
+ "notes": "Page 43, General Index to Deeds - GRANTORS, Martin County, Texas. Grantor Mid-Continent Petroleum Co throughout (ditto marks). A line with grantee 'Erle' between the A B Brown entries and J E Mabee is marked Error/crossed and omitted. Kind of instrument for later rows is ditto. Some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 1788,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

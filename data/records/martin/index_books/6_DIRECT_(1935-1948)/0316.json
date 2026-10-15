@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 316,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stanolind Oil Co",
+   "grantor": "Turner, Geo. S.",
+   "kind": "Assign O+G L",
+   "inst_date": "3 6 47",
+   "file_date": "7 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "617-18",
+   "remarks": "NE/4 Sec 5, Blk 36, T-2-N"
+  },
+  {
+   "grantee": "Stanolind Oil Co",
+   "grantor": "Turner, Geo. S.",
+   "kind": "Assign O+G L",
+   "inst_date": "2 28 47",
+   "file_date": "7 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "618-19",
+   "remarks": "N/2 + SE/4 Sec 18, Blk 36, T-2-N"
+  },
+  {
+   "grantee": "Stanolind Oil Co",
+   "grantor": "Turner, Geo. S.",
+   "kind": "Assign O+G L",
+   "inst_date": "3 6 47",
+   "file_date": "7 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "619-20",
+   "remarks": "SE/4 Sec 17, Blk 36, T-2-N"
+  },
+  {
+   "grantee": "Stanolind Oil Co",
+   "grantor": "Turner, Geo. S.",
+   "kind": "Assign O+G L",
+   "inst_date": "3 6 47",
+   "file_date": "7 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "621-22",
+   "remarks": "S/2 Sec 9, Blk 36, T-2-N"
+  },
+  {
+   "grantee": "Stanolind Oil Co",
+   "grantor": "Turner, Geo. S.",
+   "kind": "Assign O+G L",
+   "inst_date": "3 6 47",
+   "file_date": "7 15 47",
+   "file_time": "",
+   "book": "12",
+   "page": "622-3",
+   "remarks": "NE/4 Sec 17, Blk 36, T-2-N"
+  },
+  {
+   "grantee": "Phillips Petroleum",
+   "grantor": "Tucker, Etta et vir",
+   "kind": "D+M L",
+   "inst_date": "3 24 47",
+   "file_date": "10 16 47",
+   "file_time": "",
+   "book": "13",
+   "page": "188-91",
+   "remarks": "E/2 & de NE/4 of Sec 10, Blk 35, T-1-S, T+P Ry Co Survey"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds - GRANTORS - Martin County, Texas. Surname and given names are in separate columns. Handwritten entries; the kind of instrument and some remarks are partly illegible. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 810,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

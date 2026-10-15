@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 344,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Floyd Martin",
+   "grantor": "Phillips, Arah",
+   "kind": "W.D.",
+   "inst_date": "2 22 61",
+   "file_date": "2 24 61",
+   "file_time": "",
+   "book": "84",
+   "page": "226",
+   "remarks": "5/58 of W/116 of N/2 sec. 30, Blk 36, T-2N; 58 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, et al, Arah",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, Edgar L., et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, Tom, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, Earl, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, Elza, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, J. W. Jr., et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, Ted, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, Cecil, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, Roy, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, Roy A., et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "149",
+   "remarks": "NW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Phillips, Arah",
+   "kind": "O,G+M L",
+   "inst_date": "6 8 61",
+   "file_date": "7 26 71",
+   "file_time": "",
+   "book": "34",
+   "page": "249",
+   "remarks": "SW/4 sec 3, B-34, T-2N; 160 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Phillips, et al, Arah",
+   "kind": "O,G+M L",
+   "inst_date": "6 15 61",
+   "file_date": "9 13 61",
+   "file_time": "",
+   "book": "35",
+   "page": "91",
+   "remarks": "S/2 sec 4, B-35, T-1N; 320 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Phillips, Cecil",
+   "kind": "O,G+M L",
+   "inst_date": "6 15 61",
+   "file_date": "9 13 61",
+   "file_time": "",
+   "book": "35",
+   "page": "91",
+   "remarks": "S/2 sec 4, B-35, T-1N; 320 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Phillips, Roy, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 13 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "321",
+   "remarks": "S/2 sec 33, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Placker, et al, Annie, et vir",
+   "kind": "O,G+M L",
+   "inst_date": "8 15 61",
+   "file_date": "10 30 61",
+   "file_time": "",
+   "book": "35",
+   "page": "433",
+   "remarks": "SW/4 sec 27, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "E. P. Madison",
+   "grantor": "Phillips, et ux, Roy",
+   "kind": "O-C Deed",
+   "inst_date": "9 11 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "86",
+   "page": "468",
+   "remarks": "SE/4 sec 34, B-35, T-2N; 120 acres"
+  },
+  {
+   "grantee": "E. S. Bruce, et al",
+   "grantor": "Phillips, et al, Maxine, et vir",
+   "kind": "Power of Attorney",
+   "inst_date": "11 3 61",
+   "file_date": "11 27 61",
+   "file_time": "",
+   "book": "86",
+   "page": "568",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Phillips, Rosa",
+   "kind": "O,G+M L",
+   "inst_date": "10 17 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "122",
+   "remarks": "E/2 sec 39, Blk 34, T-3N; 320 acres"
+  }
+ ],
+ "notes": "Page number 77. Printed heading: Direct General Index to Deeds, Martin County, Texas. Columns include description of land and acres. Handwritten, some readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2262,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

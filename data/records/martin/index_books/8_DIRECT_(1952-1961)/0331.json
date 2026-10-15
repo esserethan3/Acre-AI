@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 331,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. L. Shipp",
+   "grantor": "Page, W. G.",
+   "kind": "W.D.",
+   "inst_date": "12 1 52",
+   "file_date": "12 2 52",
+   "file_time": "",
+   "book": "67",
+   "page": "507",
+   "remarks": "Lots 1, 2 & 3, B-38, Stanton"
+  },
+  {
+   "grantee": "H. L. Shipp",
+   "grantor": "Page, W. G.",
+   "kind": "Rel of Lien",
+   "inst_date": "1 21 53",
+   "file_date": "1 23 53",
+   "file_time": "",
+   "book": "68",
+   "page": "85",
+   "remarks": "Lots 1, 2 & 3, B-38, Stanton"
+  },
+  {
+   "grantee": "Herbert A. Bailey, Sr.",
+   "grantor": "Pace, et al, Edward",
+   "kind": "Deed",
+   "inst_date": "9 1 56",
+   "file_date": "11 14 57",
+   "file_time": "",
+   "book": "76",
+   "page": "206",
+   "remarks": "League 259, Labor 19, Borden Co. Sch. land; 354.24 acres"
+  },
+  {
+   "grantee": "Doyle Hale",
+   "grantor": "Pace, et al, Paul Blake & Preston H.",
+   "kind": "QCD",
+   "inst_date": "2 1 58",
+   "file_date": "2 28 58",
+   "file_time": "",
+   "book": "76",
+   "page": "553",
+   "remarks": "SW 1/4 Sec. 4, B-38, T-1N"
+  },
+  {
+   "grantee": "Doyle Hale",
+   "grantor": "Pace, et al, Nelson David",
+   "kind": "QCD",
+   "inst_date": "2 1 58",
+   "file_date": "2 28 58",
+   "file_time": "",
+   "book": "76",
+   "page": "553",
+   "remarks": "SW 1/4 Sec. 4, B-38, T-1N"
+  },
+  {
+   "grantee": "Alice Grimes",
+   "grantor": "Pace, et al, Paul Blake",
+   "kind": "QCD",
+   "inst_date": "2 1 58",
+   "file_date": "2 28 58",
+   "file_time": "",
+   "book": "76",
+   "page": "556",
+   "remarks": "E 80 ac. SE 1/4 Sec. 1 & E 80 ac. NW 1/4 Sec. 4, B-38, T-1N"
+  },
+  {
+   "grantee": "Alice Grimes",
+   "grantor": "Pace, et al, Nelson David",
+   "kind": "QCD",
+   "inst_date": "2 1 58",
+   "file_date": "2 28 58",
+   "file_time": "",
+   "book": "76",
+   "page": "556",
+   "remarks": "E 80 ac. SE 1/4 Sec. 1 & E 80 ac. NW 1/4 Sec. 4, B-38, T-1N"
+  },
+  {
+   "grantee": "Alice Grimes",
+   "grantor": "Pace, et al, Preston Hale",
+   "kind": "QCD",
+   "inst_date": "2 1 58",
+   "file_date": "2 28 58",
+   "file_time": "",
+   "book": "76",
+   "page": "556",
+   "remarks": "E 80 ac. SE 1/4 Sec. 1 & E 80 ac. NW 1/4 Sec. 4, B-38, T-1N"
+  },
+  {
+   "grantee": "Blake Pace",
+   "grantor": "Pace, et al, Preston Hale",
+   "kind": "QCD",
+   "inst_date": "2 1 58",
+   "file_date": "2 28 58",
+   "file_time": "",
+   "book": "76",
+   "page": "558",
+   "remarks": "W 80 ac. SE 1/4 & W 80 ac. NW 1/4 Sec. 4, B-38, T-1N"
+  },
+  {
+   "grantee": "Blake Pace",
+   "grantor": "Pace, et al, Nelson David",
+   "kind": "QCD",
+   "inst_date": "2 1 58",
+   "file_date": "2 28 58",
+   "file_time": "",
+   "book": "76",
+   "page": "558",
+   "remarks": "W 80 ac. SE 1/4 Sec. 1 & W 80 ac. NW 1/4 Sec. 4, B-38, T-1N"
+  },
+  {
+   "grantee": "Doyle Hale, et al",
+   "grantor": "Pace, et al, Blake +",
+   "kind": "Agreement",
+   "inst_date": "2 28 58",
+   "file_date": "4 15 58",
+   "file_time": "",
+   "book": "77",
+   "page": "64",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tom Ed Angel, et ux",
+   "grantor": "Padgett, et ux, Hammond W.",
+   "kind": "W.D.",
+   "inst_date": "6 3 58",
+   "file_date": "6 2 58",
+   "file_time": "",
+   "book": "77",
+   "page": "266",
+   "remarks": "S 54 ft. Lot 8 & N 44 ft. Lot 9, B-K North Addn."
+  },
+  {
+   "grantee": "Tom Ed Angel, et ux",
+   "grantor": "Padgett, et ux, Hammond W.",
+   "kind": "W.D.",
+   "inst_date": "6 3 58",
+   "file_date": "7 1 58",
+   "file_time": "",
+   "book": "77",
+   "page": "285",
+   "remarks": "Re-filed; S 54 ft. Lot 8 & N 44 ft. Lot 9, B-K North Addn."
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Pace, et al, Paul Blake",
+   "kind": "Ob.ML",
+   "inst_date": "7 1 58",
+   "file_date": "9 19 58",
+   "file_time": "",
+   "book": "29",
+   "page": "580",
+   "remarks": "SE 1/4 Sec. 1 & NW 1/4 Sec. 4, B-38, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Pace, et al, Paul Blake",
+   "kind": "Subord",
+   "inst_date": "7 12 58",
+   "file_date": "9 19 58",
+   "file_time": "",
+   "book": "29",
+   "page": "583",
+   "remarks": "SE 1/4 Sec. 1 & NW 1/4 Sec. 4, B-38, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Dr. Allen K. Hamilton",
+   "grantor": "Painter, L. J.",
+   "kind": "Min.D.",
+   "inst_date": "11 10 58",
+   "file_date": "11 19 58",
+   "file_time": "",
+   "book": "78",
+   "page": "540",
+   "remarks": "Sec. 38, B-36, T-2N; 648 acres"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Painter, et ux, C. G.",
+   "kind": "O,G&ML",
+   "inst_date": "6 9 59",
+   "file_date": "7 7 59",
+   "file_time": "",
+   "book": "31",
+   "page": "17",
+   "remarks": "Labor 20, League 260, Borden Co. Sch. land; 190.2 acres"
+  },
+  {
+   "grantee": "Sinclair Oil + Gas Co.",
+   "grantor": "Pace, Paul Blake, et ux",
+   "kind": "Depositary Stipulation",
+   "inst_date": "7 5 60",
+   "file_date": "7 18 60",
+   "file_time": "",
+   "book": "32",
+   "page": "301",
+   "remarks": "SE 1/4 of Sec. 1 & all NW 1/4 Sec. 4, BER 38 T-1N-T&P"
+  },
+  {
+   "grantee": "Champlin Oil + Refining Co.",
+   "grantor": "Paley, et al, William S.",
+   "kind": "Rat. Lse.",
+   "inst_date": "10 7 60",
+   "file_date": "12 10 60",
+   "file_time": "",
+   "book": "33",
+   "page": "144",
+   "remarks": "E 80 ac. of NW; League 254, Borden Co. School Land"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Painter, et ux, C. G.",
+   "kind": "O&G ML",
+   "inst_date": "7 18 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "512",
+   "remarks": "Labor 25, League 260, Borden Co. School Land; 380.4 acres"
+  }
+ ],
+ "notes": "Page 67 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Handwritten; no filing time column. Several readings are uncertain, including some dates and descriptions.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2591,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

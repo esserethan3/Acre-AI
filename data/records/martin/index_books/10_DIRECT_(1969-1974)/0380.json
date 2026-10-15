@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 380,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a Cotto Universal Index form headed 'First Search Frequently Occurring Names Below', with a Key Table for Mixed Names (S to Z) on the right. It does not have the grantor, grantee, kind, date, book and page columns described. Its columns are Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. The only handwritten entry is 'Sheriffs' with page 7, in the Column 1 name field of the first block. That is an index name and page reference, not a deed record, so no rows are transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 204,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012a14rce97aUKq7XkTQohNu"
+ },
+ "read": "2026-10-15 06:32"
+}

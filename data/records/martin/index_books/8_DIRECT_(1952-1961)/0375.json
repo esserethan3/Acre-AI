@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 375,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a grantor/grantee deed index page. It is a printed Cott Universal index sheet headed 'Frequently Occurring Corporations, Firms, Etc.', with columns Column 2, Page, 'Enter Names First in Column 1', Page. It has no grantor, grantee, kind, date, book or page entries. Two handwritten name-index entries appear: 'State of Texas, The' (page 77) and 'Stanton Imp. Co.' (page 79). The key table at right lists S (Page 79, with '+ 77' handwritten), T (81), U V (83), W (85), X Y Z (87). The bottom of the sheet carries printed instructions from The Geo. D. Barnard Company, Dallas, Texas.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 259,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

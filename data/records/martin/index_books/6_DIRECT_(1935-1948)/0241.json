@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 241,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. D. Pengh",
+   "grantor": "Peugh, Dorothy",
+   "kind": "W D",
+   "inst_date": "Sept 11 1935",
+   "file_date": "Nov 23 1935",
+   "file_time": "",
+   "book": "39",
+   "page": "220-1",
+   "remarks": "163 1/3 acres of Sec 42 B & C. known as Lot-8"
+  },
+  {
+   "grantee": "Mrs Annie Flanagan",
+   "grantor": "Peters, Willie",
+   "kind": "W D",
+   "inst_date": "Dec 3 1935",
+   "file_date": "Dec 11 1935",
+   "file_time": "",
+   "book": "39",
+   "page": "287",
+   "remarks": "E1/2 of NW/4 Sec 4-36-1D"
+  },
+  {
+   "grantee": "N. Kaderli",
+   "grantor": "Pearson, John W.",
+   "kind": "QCD",
+   "inst_date": "Jan 23 1936",
+   "file_date": "Jan 25 1936",
+   "file_time": "",
+   "book": "39",
+   "page": "468",
+   "remarks": "Pt NE/4 of NW/4 Sec 25-36-1D"
+  },
+  {
+   "grantee": "W. J. McAdams",
+   "grantor": "Pickens, Stella",
+   "kind": "Deed",
+   "inst_date": "Mar 18 1936",
+   "file_date": "Apr 11 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "27",
+   "remarks": "E1/2 Sec 27-34-3 North"
+  },
+  {
+   "grantee": "W. J. McAdams",
+   "grantor": "Pickens, Stella Et",
+   "kind": "Deed",
+   "inst_date": "Mar 18 1936",
+   "file_date": "Apr 11 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "29",
+   "remarks": "E1/2 Sec 27 Blk 34-3N"
+  },
+  {
+   "grantee": "G. P. Anderson",
+   "grantor": "Phillips, M. L.",
+   "kind": "W D",
+   "inst_date": "May 1 1936",
+   "file_date": "May 1 1936",
+   "file_time": "",
+   "book": "40",
+   "page": "110",
+   "remarks": ""
+  }
+ ],
+ "notes": "Transcription is partial and uncertain. Crossed-out lines (e.g. Peters, Paul line and others) were omitted or not verified. Page heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas, page 25.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 742,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

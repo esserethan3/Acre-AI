@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 301,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Walker Bank + Trust Co.",
+   "grantor": "United States Smelting Refining + Min. C.",
+   "kind": "Chg. of Dep.",
+   "inst_date": "12 13 48",
+   "file_date": "12 29 48",
+   "file_time": "",
+   "book": "15",
+   "page": "403",
+   "remarks": "E/2 Sec. 12, B-37, T-2N"
+  },
+  {
+   "grantee": "Clifton F. Rodgers, et ux",
+   "grantor": "United States of America",
+   "kind": "Rel-D/T",
+   "inst_date": "5 18 48",
+   "file_date": "2 9 49",
+   "file_time": "",
+   "book": "23",
+   "page": "635",
+   "remarks": "D/T"
+  },
+  {
+   "grantee": "American Republics Corp.",
+   "grantor": "United States Smelting Refining + Mining Co.",
+   "kind": "Pw. Div. Order",
+   "inst_date": "1 17 49",
+   "file_date": "4 15 49",
+   "file_time": "",
+   "book": "16",
+   "page": "96",
+   "remarks": "W/2 Sec 12, Blk 37, T2N; 320 acres"
+  },
+  {
+   "grantee": "In the Matter of Henry J. Holcott",
+   "grantor": "United States Dist. Co. By Judge",
+   "kind": "Order Dis. Inj.",
+   "inst_date": "9 23 38",
+   "file_date": "6 20 49",
+   "file_time": "",
+   "book": "56",
+   "page": "321",
+   "remarks": "-"
+  },
+  {
+   "grantee": "Placid Oil Co.",
+   "grantor": "United States Smelting Ref + Min Co.",
+   "kind": "Rental Div. Contract + Chg of Dep",
+   "inst_date": "7 15 49",
+   "file_date": "8 8 49",
+   "file_time": "",
+   "book": "16",
+   "page": "539",
+   "remarks": ""
+  },
+  {
+   "grantee": "Walker Bk + Tr. Co. Salt Lake City, Utah",
+   "grantor": "United States Smelting Ref + Min Co.",
+   "kind": "Rental Div. + Ph. C. Min",
+   "inst_date": "8 18 49",
+   "file_date": "9 9 49",
+   "file_time": "",
+   "book": "16",
+   "page": "568",
+   "remarks": "N/2 Sec 40, Blk 37, 1N; 336 acres"
+  },
+  {
+   "grantee": "Texas Pacific Coal + Oil Co.",
+   "grantor": "United States of America (F.H.A.)",
+   "kind": "Subpar",
+   "inst_date": "1 17 50",
+   "file_date": "2 1 50",
+   "file_time": "",
+   "book": "17",
+   "page": "322",
+   "remarks": "W/200 ac of N/2 of Sec. 2, B-36, T-1N; 200 acres"
+  },
+  {
+   "grantee": "Walker Bank + Co Salt Lake City, Utah",
+   "grantor": "United States Smelting Refining + Min Co.",
+   "kind": "Chg of Dep Contract",
+   "inst_date": "3 24 49",
+   "file_date": "4 26 50",
+   "file_time": "",
+   "book": "19",
+   "page": "70",
+   "remarks": "Borden Co. Sch Land Labor 4+5, Leag 259"
+  },
+  {
+   "grantee": "G. P. Harrell",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "Sale & Purchase",
+   "inst_date": "4 26 50",
+   "file_date": "5 15 50",
+   "file_time": "",
+   "book": "58",
+   "page": "161",
+   "remarks": "NE/4, Sec 15, B-35, T-1N; 160"
+  },
+  {
+   "grantee": "Thos E. Graham",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "\"",
+   "inst_date": "3 14 50",
+   "file_date": "5 15 50",
+   "file_time": "",
+   "book": "58",
+   "page": "163",
+   "remarks": "SW/4 Sec 15, B-35, T-1N; 160"
+  },
+  {
+   "grantee": "Edwin E. Lawson",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "\"",
+   "inst_date": "4 25 50",
+   "file_date": "5 15 50",
+   "file_time": "",
+   "book": "58",
+   "page": "165",
+   "remarks": "SE/4, Sec 15, B-35, T-1N; 160"
+  },
+  {
+   "grantee": "Perry C. Gennin",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "\"",
+   "inst_date": "4 26 50",
+   "file_date": "5 15 50",
+   "file_time": "",
+   "book": "58",
+   "page": "168",
+   "remarks": "NW/4, Sec 15, B-35, T-1N; 160"
+  },
+  {
+   "grantee": "Joe E. Fortson",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "\"",
+   "inst_date": "2 14 50",
+   "file_date": "6 5 50",
+   "file_time": "",
+   "book": "58",
+   "page": "269",
+   "remarks": "W/100 acres of SW/4, Sec 9, B-34, T-2N"
+  },
+  {
+   "grantee": "C. C. Koger Estate",
+   "grantor": "United States Treasury Dept",
+   "kind": "Release of Estate T. L.",
+   "inst_date": "6 22 50",
+   "file_date": "6 28 50",
+   "file_time": "",
+   "book": "1",
+   "page": "19",
+   "remarks": "Federal Lien"
+  },
+  {
+   "grantee": "G. I. Hall",
+   "grantor": "United States Smelting Ref + Mining Co",
+   "kind": "Chg of Dep",
+   "inst_date": "2 14 49",
+   "file_date": "8 15 50",
+   "file_time": "",
+   "book": "59",
+   "page": "121",
+   "remarks": "Borden Co. Sch Land Labor 15, Leag 259"
+  },
+  {
+   "grantee": "Las Hietas Co",
+   "grantor": "Union Oil Co of Calif",
+   "kind": "Assign. contract of Sale",
+   "inst_date": "9 14 50",
+   "file_date": "9 16 50",
+   "file_time": "",
+   "book": "19",
+   "page": "276",
+   "remarks": "583 1/2 ac of SW/4, Sec 18 + SW/4, Sec 8, B-34, T-3N"
+  },
+  {
+   "grantee": "Louie V. Madison",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "+ Purchase",
+   "inst_date": "8 28 50",
+   "file_date": "10 20 50",
+   "file_time": "",
+   "book": "59",
+   "page": "424",
+   "remarks": "NW/4, Sec 10, B-36, T-1N"
+  },
+  {
+   "grantee": "G. I. Hall",
+   "grantor": "United States Smelting Ref + Mining Co",
+   "kind": "Chg of Dep",
+   "inst_date": "2 14 49",
+   "file_date": "1 29 51",
+   "file_time": "",
+   "book": "20",
+   "page": "432",
+   "remarks": "Labor 14, Leag 259 Borden Co. Sch Land"
+  },
+  {
+   "grantee": "J. Monte Hayner Jr.",
+   "grantor": "United States Smelting Ref + Mining Co",
+   "kind": "O G+M Lse",
+   "inst_date": "3 15 51",
+   "file_date": "3 29 51",
+   "file_time": "",
+   "book": "21",
+   "page": "349",
+   "remarks": "SW/4, Sec 22, B-37, T-2N"
+  },
+  {
+   "grantee": "Estate of O. B. Holt, Jr. Dec'd",
+   "grantor": "United States Treasury Dept",
+   "kind": "Tax Certificate Statutory",
+   "inst_date": "9 20 46",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "62",
+   "page": "225",
+   "remarks": "-"
+  },
+  {
+   "grantee": "Estate of Chas Ebbensl",
+   "grantor": "United States Treasury Dept",
+   "kind": "Tax Due",
+   "inst_date": "2 27 51",
+   "file_date": "5 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "329",
+   "remarks": "-"
+  }
+ ],
+ "notes": "Page 83 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantor is not split into surname/given columns. No filing-time column; handwriting is hard to read so some names are uncertain. No struck lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2532,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

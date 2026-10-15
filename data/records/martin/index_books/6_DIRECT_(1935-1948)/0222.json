@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 222,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harris Anderson Corp",
+   "grantor": "Myrick, Irvin",
+   "kind": "O L",
+   "inst_date": "8 30 39",
+   "file_date": "10 21 39",
+   "file_time": "",
+   "book": "42",
+   "page": "437",
+   "remarks": "NE/4 Sec 48 Blk 37-1 n"
+  },
+  {
+   "grantee": "L C Lisk",
+   "grantor": "Myrick, D P",
+   "kind": "O L",
+   "inst_date": "1 12 38",
+   "file_date": "4 18 38",
+   "file_time": "",
+   "book": "4",
+   "page": "70",
+   "remarks": "NE/4 Sec 48-Blk 37-Tsp 1 n"
+  },
+  {
+   "grantee": "Milt Epter",
+   "grantor": "Myrick, Clinton",
+   "kind": "W D",
+   "inst_date": "5 27 40",
+   "file_date": "12 16 40",
+   "file_time": "",
+   "book": "45",
+   "page": "1823",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tide Water Assoc Oil Co",
+   "grantor": "Myrick, Mrs. Alice et al",
+   "kind": "O L",
+   "inst_date": "5 11 44",
+   "file_date": "6 23 44",
+   "file_time": "",
+   "book": "8",
+   "page": "97",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "G T Hall",
+   "grantor": "Myrick, Irvin et ux",
+   "kind": "O L",
+   "inst_date": "6 20 45",
+   "file_date": "7 10 45",
+   "file_time": "",
+   "book": "12",
+   "page": "209",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 13 of General Index to Deeds\u2014Grantors, Martin County, Texas. Columns are Surname and Given Names, Grantees, Kind of Instrument, Recorded (Book, Page), Date of Instrument, Lot, Block, and Brief Description. The page has no filing time column. Handwriting is hard to read in places. Row 1 grantee has 'Corp' written above it. Row 4 book/page appears as '8' with '372' crossed out above '97'. Row 5 page appears as '206' crossed out above '209'. Row 2 grantor given name appears as 'D.P.' in the third given-names column. The inst_date and file_date columns are mapped as best read: the first date is the instrument date and the second is the filing date.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 743,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LCFxtCgFQHq4fhBz9XpW6S"
+ },
+ "read": "2026-10-15 06:32"
+}

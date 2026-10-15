@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 326,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ben Benthall",
+   "grantor": "Weathers, S. T.",
+   "kind": "W.D.",
+   "inst_date": "12 8 45",
+   "file_date": "12 30 45",
+   "file_time": "",
+   "book": "52",
+   "page": "22-23",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hoyt Britton",
+   "grantor": "Weathers, S. T.",
+   "kind": "W.D.",
+   "inst_date": "2 2 46",
+   "file_date": "3 29 46",
+   "file_time": "",
+   "book": "52",
+   "page": "249-250",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "John L. Shanks",
+   "grantor": "Wemple, Fred",
+   "kind": "W.D.",
+   "inst_date": "7 1 46",
+   "file_date": "7 3 46",
+   "file_time": "",
+   "book": "51",
+   "page": "610-611",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "S. T. Weathers",
+   "grantor": "Weathers, C. M., et ux",
+   "kind": "W.D.",
+   "inst_date": "7 6 46",
+   "file_date": "7 6 46",
+   "file_time": "",
+   "book": "51",
+   "page": "613",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Western Cottonoil Co.",
+   "grantor": "West Texas Cottonoil Co.",
+   "kind": "Deed",
+   "inst_date": "10 31 45",
+   "file_date": "7 29 46",
+   "file_time": "",
+   "book": "51",
+   "page": "637-639",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "T. J. Holloway",
+   "grantor": "Webb, Jim, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 16 46",
+   "file_date": "9 13 46",
+   "file_time": "",
+   "book": "52",
+   "page": "314-315",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "W. O. Wood, Gladys Wood",
+   "grantor": "Weathers, S. T., et al",
+   "kind": "WD",
+   "inst_date": "10 15 46",
+   "file_date": "10 25 46",
+   "file_time": "",
+   "book": "52",
+   "page": "365-368",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "G. Trimnell",
+   "grantor": "Weathers, S. T., et al",
+   "kind": "WD",
+   "inst_date": "10 15 46",
+   "file_date": "10 25 46",
+   "file_time": "",
+   "book": "53",
+   "page": "115-119",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "M. McKaskle",
+   "grantor": "Wells, W. T., et ux",
+   "kind": "WD",
+   "inst_date": "11 16 46",
+   "file_date": "11 18 46",
+   "file_time": "",
+   "book": "52",
+   "page": "404-405",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Glen Petree",
+   "grantor": "Webb, James C., et ux",
+   "kind": "WD",
+   "inst_date": "6 8 44",
+   "file_date": "12 4 46",
+   "file_time": "",
+   "book": "53",
+   "page": "124-125",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "?",
+   "grantor": "Weathers, S. T.",
+   "kind": "WD",
+   "inst_date": "12 17 46",
+   "file_date": "12 20 46",
+   "file_time": "",
+   "book": "53",
+   "page": "444-445",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. A. Kaderli",
+   "grantor": "Webb, W. A., et ux",
+   "kind": "Quit Claim Deed",
+   "inst_date": "7 12 37",
+   "file_date": "1 21 47",
+   "file_time": "",
+   "book": "54",
+   "page": "356",
+   "remarks": "Lot 1 Blk 21, Lots 3 & 9 Blk 31, Stanton"
+  },
+  {
+   "grantee": "W. A. Kaderli",
+   "grantor": "Webb, Lela M., et ux",
+   "kind": "Quit Claim Deed",
+   "inst_date": "3 6 35",
+   "file_date": "1 21 47",
+   "file_time": "",
+   "book": "54",
+   "page": "36-7",
+   "remarks": "Part Sec 22 Blk 36 1-S Field Notes"
+  },
+  {
+   "grantee": "Velma Clements",
+   "grantor": "Webb, W. A., et ux",
+   "kind": "W.D.",
+   "inst_date": "1 6 45",
+   "file_date": "1 29 45",
+   "file_time": "",
+   "book": "50",
+   "page": "247-8",
+   "remarks": "W/2 of NW/4 Sec 7, B.36"
+  },
+  {
+   "grantee": "Sun Oil Company",
+   "grantor": "Webb, Edmund",
+   "kind": "O&G M L",
+   "inst_date": "8 27 47",
+   "file_date": "12 24 47",
+   "file_time": "",
+   "book": "13",
+   "page": "301-5",
+   "remarks": "Sur 4, Sec 24, Blk 35, Twp 3-N T&P"
+  }
+ ],
+ "notes": "Heading: General Index to Deeds\u2014GRANTORS\u2014Martin County, Texas. Grantor given names are in the given-name columns. Some filing dates are inferred from the stacked date layout. Row 11 is faint and the grantee is illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1570,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016kDw7nM9Ce6MGum5oXXNKR"
+ },
+ "read": "2026-10-15 06:32"
+}

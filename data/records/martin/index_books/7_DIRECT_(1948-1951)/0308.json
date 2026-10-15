@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 308,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Alice Martin, et al",
+   "grantor": "Warren, Partner, J. E.",
+   "kind": "Rel OGL",
+   "inst_date": "4 30 48",
+   "file_date": "5 3 50",
+   "file_time": "",
+   "book": "18",
+   "page": "202",
+   "remarks": "SE/4, Sec 9, B-35 T-1S"
+  },
+  {
+   "grantee": "J. C. Baird",
+   "grantor": "Ward, et al, J W.",
+   "kind": "Rel VL c/c",
+   "inst_date": "11 9 50",
+   "file_date": "12 12 50",
+   "file_time": "",
+   "book": "60",
+   "page": "202",
+   "remarks": "E/2, Sec 57, B.A, B+C"
+  },
+  {
+   "grantee": "Geo W. Walcott",
+   "grantor": "Ward County",
+   "kind": "Release c/c",
+   "inst_date": "3 1 51",
+   "file_date": "5 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "76",
+   "remarks": ""
+  },
+  {
+   "grantee": "Van T. Copeland",
+   "grantor": "Ward, et ux, John",
+   "kind": "M+ML",
+   "inst_date": "10 30 51",
+   "file_date": "11 9 51",
+   "file_time": "",
+   "book": "M+MR 3",
+   "page": "161",
+   "remarks": "Lot 2, B-5, Belmead Add"
+  }
+ ],
+ "notes": "Page number 51, Martin County, Texas. Cottco Universal Index. Only four entries; the rest of the page is blank. The handwriting is hard to read in places, so the descriptions and kinds of instrument are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 496,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

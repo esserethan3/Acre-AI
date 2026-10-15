@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 259,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. P. Hilger",
+   "grantor": "Scott, et ux, J. C.",
+   "kind": "W. D.",
+   "inst_date": "10 27 48",
+   "file_date": "10 28 48",
+   "file_time": "",
+   "book": "55",
+   "page": "244",
+   "remarks": "S. Part Sur. 24, Blk 37; 201 acres"
+  },
+  {
+   "grantee": "J. D. Smith",
+   "grantor": "Scott, et ux, J. C.",
+   "kind": "W. D.",
+   "inst_date": "12 4 48",
+   "file_date": "12 4 48",
+   "file_time": "",
+   "book": "55",
+   "page": "398",
+   "remarks": "Blks. A-22 & A-27, East Add. Stanton"
+  },
+  {
+   "grantee": "J. D. Smith",
+   "grantor": "Scott, J. C.",
+   "kind": "Rel-V.L.",
+   "inst_date": "12 23 49",
+   "file_date": "12 29 49",
+   "file_time": "",
+   "book": "57",
+   "page": "181",
+   "remarks": "Blocks \"A-22\" & \"A-27\" East Addn. Stanton; Lots 4, League 262; Lots 5, League 262; Martin Co. School Land"
+  },
+  {
+   "grantee": "W. O. Stallings",
+   "grantor": "Scott, J. S.",
+   "kind": "O G & M L",
+   "inst_date": "4 28 50",
+   "file_date": "7 12 50",
+   "file_time": "",
+   "book": "18",
+   "page": "430",
+   "remarks": ""
+  },
+  {
+   "grantee": "A. G. Tydings",
+   "grantor": "Scitron, et ux, Andy",
+   "kind": "O G & M L",
+   "inst_date": "10 27 50",
+   "file_date": "1 30 51",
+   "file_time": "",
+   "book": "20",
+   "page": "440",
+   "remarks": "SE/4, Sec. 31, B-36, T-4N; Pt of"
+  },
+  {
+   "grantee": "W. H. Rhodes",
+   "grantor": "Scott, et ux, J. C.",
+   "kind": "Roy. D.",
+   "inst_date": "4 14 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "61",
+   "page": "575",
+   "remarks": "Sec. 24, B-37, T-1-S"
+  },
+  {
+   "grantee": "Sinclair oil & Gas Company",
+   "grantor": "Scott, F. H.",
+   "kind": "Assign. O&G",
+   "inst_date": "6 25 51",
+   "file_date": "7 19 51",
+   "file_time": "",
+   "book": "23",
+   "page": "139",
+   "remarks": "S/240 ac. E/2, Sec. 36, B-35, T1N"
+  },
+  {
+   "grantee": "Sinclair Oil + Gas Company",
+   "grantor": "Scott, F. H.",
+   "kind": "Stipulation",
+   "inst_date": "11 24 51",
+   "file_date": "12 5 51",
+   "file_time": "",
+   "book": "23",
+   "page": "343",
+   "remarks": "South 240 acres of the E/2, Sec. 36, Blk 35, T-1-N"
+  }
+ ],
+ "notes": "Page number 5. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column split into surname and given name. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 982,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Qh2SxET15oW92DLawf8G6"
+ },
+ "read": "2026-10-15 06:32"
+}

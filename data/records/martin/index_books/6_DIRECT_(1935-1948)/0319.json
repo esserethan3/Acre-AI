@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "6 DIRECT (1935-1948)",
+ "page": 319,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sweetwater Cattle Oil Co.",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Rel.",
+   "inst_date": "1 21 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Sweetwater Cattle Oil Co.",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "O.L.",
+   "inst_date": "2 27 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "11",
+   "page": "580",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lee G. Bennett",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Rel.",
+   "inst_date": "3 26 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "605",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Lee G. Bennett",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "O.L.",
+   "inst_date": "3 29 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "11",
+   "page": "606",
+   "remarks": ""
+  },
+  {
+   "grantee": "James Barton Burns",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Rel.",
+   "inst_date": "4 12 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "James Barton Burns",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "O.L.",
+   "inst_date": "4 17 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "11",
+   "page": "624",
+   "remarks": ""
+  },
+  {
+   "grantee": "Odie Grantham, Jux",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Rel.",
+   "inst_date": "4 12 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Odie Grantham, Jux",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "O.L.",
+   "inst_date": "4 17 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "11",
+   "page": "625",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. P. Mayfield, Jux",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Rel.",
+   "inst_date": "8 1 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "414",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "R. P. Mayfield, Jux",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "O.L.",
+   "inst_date": "8 3 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "12",
+   "page": "415",
+   "remarks": ""
+  },
+  {
+   "grantee": "Robert Henry Burns",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Rel.",
+   "inst_date": "10 9 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Robert Henry Burns",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "O.L.",
+   "inst_date": "10 17 46",
+   "file_date": "",
+   "file_time": "",
+   "book": "12",
+   "page": "442",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 44, General Index to Deeds\u2014Grantors, Martin County, Texas. Columns: Kind of Instrument, Recorded (Book, Page), Date of Instrument/Date of Filing (Month, Day, Year), Brief Description (Lot, Block, Survey/City/Addition). Each grantee has two lines: a Release line (Rel.) and an O.L. line. The dates are in the stacked Date of Instrument/Filing column, and the layout is ambiguous, so the dates are recorded per line as read. No file times. Handwritten.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1260,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147pVT4Ri3jJkM6vN1zv8vX"
+ },
+ "read": "2026-10-15 06:32"
+}

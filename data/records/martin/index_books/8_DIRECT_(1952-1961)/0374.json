@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 374,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed Cott Universal Index form with no handwritten or typed entries on any ruled line. Printed headings: 'First Search Frequently Occurring Names Below', column headings 'Column 4', 'Column 3', 'Column 2' and 'Enter Names First in Column 1', each with a PAGE column. At right is a 'Key Table for Mixed Names' covering Sa through Z (Sa, Sc, Sh, Se-Si, Sk to Sz, T, U, V, Wa, We, Wi, Wh, Wo, Wr, Wu, Wy, X, Y, Z) with page numbers. A few page numbers in the key table have handwritten overwrites (e.g. 57, 59, 75). The footer reads 'To the Indexer: Assign the first set out name of this unit to page 89'. The right edge carries the tab 'S to Z Corporations, Firms and ...'. Black blotches and scan noise are present, and the grantor/grantee ledger columns do not appear on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 353,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014PT1j3iZt8FUFNRzte2DSM"
+ },
+ "read": "2026-10-15 06:32"
+}

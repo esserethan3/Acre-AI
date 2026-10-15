@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "IR Energy Financing Corp., G.P., et al",
@@ -349,7 +349,7 @@
    "grantor": "James H. Lee, Inc., Managing G.P.",
    "surname": "James H. Lee, Inc., Managing G.P.",
    "given": "",
-   "grantee": "Lee, Hite + Wisda?, et al",
+   "grantee": "Lee, Hite + Wisda, et al",
    "legal": "See Record",
    "acres": "",
    "kind": "Assign. O/R Int.",

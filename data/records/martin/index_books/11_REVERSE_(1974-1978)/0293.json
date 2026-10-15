@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 293,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nye, et al, Richard B.",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "783",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nye, etal, Edgar B.",
+   "grantor": "B2A Oil Producers, etal",
+   "kind": "Assign",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nunn, et ux, Tom",
+   "grantor": "R C Mayoone",
+   "kind": "St. D.",
+   "inst_date": "10 14 74",
+   "file_date": "3 10 76",
+   "file_time": "",
+   "book": "166",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nye, etal, Richard B.",
+   "grantor": "Harold Weis",
+   "kind": "Assign.",
+   "inst_date": "5 18 77",
+   "file_date": "5 27 77",
+   "file_time": "",
+   "book": "123",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nye, etal, Edgar B.",
+   "grantor": "Harold Weis",
+   "kind": "Assign.",
+   "inst_date": "5 1 77",
+   "file_date": "5 27 77",
+   "file_time": "",
+   "book": "123",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nye, etal, Richard B.",
+   "grantor": "Harold Weis",
+   "kind": "Assign.",
+   "inst_date": "7 1 77",
+   "file_date": "8 24 77",
+   "file_time": "",
+   "book": "125",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nye, etal, Edgar B.",
+   "grantor": "Harold Weis",
+   "kind": "Assign.",
+   "inst_date": "7 1 77",
+   "file_date": "8 24 77",
+   "file_time": "",
+   "book": "125",
+   "page": "195",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas, page number 61. Description of land column reads 'See Record' on each line; I put that in remarks. The page has no time column. Handwriting is hard to read in places (book/page numbers on the 4th line, 'Weis' vs 'Urie').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 763,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

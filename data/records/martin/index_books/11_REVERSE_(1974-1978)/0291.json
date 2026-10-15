@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 291,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nainberger, etal, C.A.",
+   "grantor": "Cities Service Co.",
+   "kind": "POA",
+   "inst_date": "8 30 77",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Dix, etal, Dorothy Nell",
+   "grantor": "Lois Little Burleson",
+   "kind": "M.A.",
+   "inst_date": "10 2 78",
+   "file_date": "10 4 78",
+   "file_time": "",
+   "book": "181",
+   "page": "317",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Nielsen, etal, George L., Public Guardian (+ Conservator)",
+   "grantor": "Ind. Person & Estate of",
+   "kind": "Ltr. Guardianship",
+   "inst_date": "9 27 78",
+   "file_date": "10 10 78",
+   "file_time": "",
+   "book": "181",
+   "page": "345",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Nichols, etux, Oliver",
+   "grantor": "Calvin B. Jones, etux",
+   "kind": "Release of Lien",
+   "inst_date": "11 10 78",
+   "file_date": "11 9 78",
+   "file_time": "",
+   "book": "181",
+   "page": "671",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Nichols, Oliver B., Jr.",
+   "grantor": "Edna Fae Nichols",
+   "kind": "Deed",
+   "inst_date": "11 30 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "653",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 57 at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Columns include Description of Land, No. of Acres or Lot or Blk (blank). Rest of page is blank. Entry 3 kind and names are partly unclear (kind possibly 'Letters Guardianship/Testamentary'). Handwritten with some uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 663,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

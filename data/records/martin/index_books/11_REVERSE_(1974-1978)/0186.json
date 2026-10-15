@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 186,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hobbs, Mark",
+   "grantor": "Miller Oil Co., DBA Miller Exploration Co.",
+   "kind": "Assign O&G Int.",
+   "inst_date": "1 14 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holcomb, Artie Marion, Decd",
+   "grantor": "In Re: Est. of",
+   "kind": "C/C Probate",
+   "inst_date": "10 27 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "181",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holloway, etal, Aurora Ruth",
+   "grantor": "J. P. Stroud, etal",
+   "kind": "M.D.",
+   "inst_date": "10 31 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holt, Helen Joan",
+   "grantor": "Earl W. Lisonard",
+   "kind": "Assign O&G Int.",
+   "inst_date": "12 1 78",
+   "file_date": "12 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "843",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holt, Robert B.",
+   "grantor": "Earl W. Lisonard",
+   "kind": "Assign O&G Int.",
+   "inst_date": "12 1 78",
+   "file_date": "12 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "845",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holt, Bess M., Decd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "11 29 78",
+   "file_date": "12 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "869",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Page number 65 at top right. Only six lines are filled; the rest of the page is blank. The 'See Record' text is in the land description column. Handwriting is hard to read in places, so some names (e.g. Lisonard) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 706,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

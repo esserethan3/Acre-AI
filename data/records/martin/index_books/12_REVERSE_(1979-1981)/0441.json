@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 441,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wolf Popper Ross Wolf & Jones, et al",
+   "grantor": "Wolf Popper Ron Wolf & Jones atty-in-fact, et al",
+   "kind": "Ratif & Renewal of Division",
+   "inst_date": "4 13 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "113",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Wade Choate Corporation, The",
+   "grantor": "Derwood Blagrave, et ux",
+   "kind": "D.E.L.",
+   "inst_date": "9 8 81",
+   "file_date": "9 29 81",
+   "file_time": "",
+   "book": "210",
+   "page": "668",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Willcorp, Inc., et al",
+   "grantor": "McCormick Properties Inc, etal",
+   "kind": "Amend of Assign",
+   "inst_date": "10 14 81",
+   "file_date": "10 30 81",
+   "file_time": "",
+   "book": "211",
+   "page": "664",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Western Bank, Duncanville, Tx",
+   "grantor": "Rosemarie Morgan Johnson",
+   "kind": "Change of deposit",
+   "inst_date": "11 27 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "699",
+   "remarks": "description: See Record; 'etal' and 'Trs' written above some names"
+  }
+ ],
+ "notes": "Page number 85. Heading: Reverse General Index to Deeds, Martin County, Texas. The first two lines (White, Mary Walker, In Re Estate of, 7 31 81, filed 8 10 81, 209/467; and Clyde C. White Construction etal / Britton Management Corp, 8 1 81, filed 8 12 81, 209/539) are struck through and marked 'Error', so they are omitted. The remaining lines are handwritten and partly hard to read, so spellings are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 638,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

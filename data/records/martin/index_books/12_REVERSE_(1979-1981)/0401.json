@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 401,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Terrill, et al Gladys, Ind. Exec. & Ind.",
+   "grantor": "George A. Moberly",
+   "kind": "Ml. Oil & Gas",
+   "inst_date": "1 2 80",
+   "file_date": "1 10 80",
+   "file_time": "",
+   "book": "191",
+   "page": "177",
+   "remarks": "See Record; 'By Dr. & Index' written beneath the given name"
+  },
+  {
+   "grantee": "Terrill, et al Est. of J.V., Dec'd",
+   "grantor": "George A. Moberly",
+   "kind": "Ml. Oil & Gas",
+   "inst_date": "1 2 80",
+   "file_date": "1 10 80",
+   "file_time": "",
+   "book": "191",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terry, Samuel C.",
+   "grantor": "Union Oil Co. of California",
+   "kind": "Power of Atty.",
+   "inst_date": "3 24 71",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "665",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 31, Reverse General Index to Deeds, Martin County, Texas. Handwritten entries are hard to read, so the kind of instrument on rows 1 and 2 and some grantee text are uncertain. The Filing columns appear to have no hour/minute column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 435,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

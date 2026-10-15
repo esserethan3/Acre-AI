@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 412,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Usry, Clara, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Inheritance Tax Return",
+   "inst_date": "1 10 80",
+   "file_date": "4 7 80",
+   "file_time": "",
+   "book": "195",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, Hiram Berth, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Inheritance Tax Return",
+   "inst_date": "1 10 80",
+   "file_date": "4 7 80",
+   "file_time": "",
+   "book": "195",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, Clara, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "1 14 80",
+   "file_date": "4 7 80",
+   "file_time": "",
+   "book": "195",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, Hiram Berth, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "1 7 80",
+   "file_date": "4 7 80",
+   "file_time": "",
+   "book": "195",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urban, etal, Henry",
+   "grantor": "J H Chastain Jr., etux",
+   "kind": "WD",
+   "inst_date": "8 21 81",
+   "file_date": "8 26 81",
+   "file_time": "",
+   "book": "210",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, et ux, H.B.",
+   "grantor": "SJM Pipe & Supplies",
+   "kind": "Rel of O&GL",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "118",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, et ux, H.B.",
+   "grantor": "Kenneth Lealey",
+   "kind": "Rel of O&GL",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "124",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, et ux, H.B.",
+   "grantor": "Miller Exploration Co",
+   "kind": "Rel of O&GL",
+   "inst_date": "8 17 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, et ux, H.B.",
+   "grantor": "Bobby John Foster Inc.",
+   "kind": "Rel of O&GL",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "130",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Upson, etal, William A.",
+   "grantor": "Jackson Exploration",
+   "kind": "Assign of Overriding Royalty",
+   "inst_date": "10 20 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "63",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41 of Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). Handwritten entries; the rest of the page is blank. The first four rows' kind of instrument is partly illegible and is read as inheritance tax return / C/C probate. Some surnames (Usry/Usary) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1107,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 300,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oethimer - Iakamun Joint Venture",
+   "grantor": "B 2 A Oil Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "D&G, LTD, et al",
+   "grantor": "Murphy Minerals Corp.",
+   "kind": "Notice",
+   "inst_date": "8 29 74",
+   "file_date": "9 12 74",
+   "file_time": "",
+   "book": "157",
+   "page": "488",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "D&G, LTD, et al",
+   "grantor": "Murphy Minerals Corp.",
+   "kind": "Part. Assign. Rent.",
+   "inst_date": "5 18 74",
+   "file_date": "9 12 74",
+   "file_time": "",
+   "book": "157",
+   "page": "490",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Osage Farmers National Bank, Osage Iowa, et al",
+   "grantor": "Mrs. Charles Caster",
+   "kind": "Rental D.",
+   "inst_date": "11 12 74",
+   "file_date": "11 26 74",
+   "file_time": "",
+   "book": "158",
+   "page": "747",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Olympic Petroleum Corp.",
+   "grantor": "John A. Spinuzzi, Trustee",
+   "kind": "Partial Assign.",
+   "inst_date": "2 3 75",
+   "file_date": "2 12 75",
+   "file_time": "",
+   "book": "160",
+   "page": "15",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Olympic Petroleum Corp.",
+   "grantor": "John A. Spinuzzi, Trustee",
+   "kind": "Partial Assign.",
+   "inst_date": "2 3 75",
+   "file_date": "2 12 75",
+   "file_time": "",
+   "book": "160",
+   "page": "18",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Olympic Petroleum Corp.",
+   "grantor": "John A. Spinuzzi, Trustee",
+   "kind": "Partial Assign.",
+   "inst_date": "2 3 75",
+   "file_date": "2 12 75",
+   "file_time": "",
+   "book": "160",
+   "page": "21",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Olympic Petroleum Corp., et al",
+   "grantor": "Securities & Exchange Commission",
+   "kind": "Order Appointing Rec.",
+   "inst_date": "12 3 75",
+   "file_date": "12 8 75",
+   "file_time": "",
+   "book": "165",
+   "page": "15",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Olympic Energy Corp., et al",
+   "grantor": "Securities & Exchange Commission",
+   "kind": "Order Appointing Rec.",
+   "inst_date": "12 3 75",
+   "file_date": "12 8 75",
+   "file_time": "",
+   "book": "165",
+   "page": "15",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Oxford Finance Co., Inc.",
+   "grantor": "Housing Services Corp.",
+   "kind": "Power of Atty.",
+   "inst_date": "11 20 75",
+   "file_date": "7 29 76",
+   "file_time": "",
+   "book": "168",
+   "page": "679",
+   "remarks": "description: See Record; marginal mark '2nd' left of grantee"
+  },
+  {
+   "grantee": "Original Lessors",
+   "grantor": "Richard O. Hamrock, Agent, et al",
+   "kind": "Release O&G L",
+   "inst_date": "8 18 76",
+   "file_date": "8 24 76",
+   "file_time": "",
+   "book": "169",
+   "page": "149",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Odom Trucking Company, et al",
+   "grantor": "R. L. Odom, et al",
+   "kind": "Stip. of Lis Assign.",
+   "inst_date": "12 29 76",
+   "file_date": "3 7 77",
+   "file_time": "",
+   "book": "172",
+   "page": "462",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Olympic Petroleum Corp., et al",
+   "grantor": "LaFonda Cook, Trustee, et al",
+   "kind": "O&R Assign.",
+   "inst_date": "7 1 76",
+   "file_date": "6 20 77",
+   "file_time": "",
+   "book": "174",
+   "page": "356",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Osprey Investment Co., et al",
+   "grantor": "Dan L. Sparks, et al",
+   "kind": "Assign. Head Entered",
+   "inst_date": "8 9 77",
+   "file_date": "10 17 77",
+   "file_time": "",
+   "book": "176",
+   "page": "662",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Oil Participations Incorp.",
+   "grantor": "Austral Oil Co., Incorp.",
+   "kind": "Assign.",
+   "inst_date": "1 12 78",
+   "file_date": "1 18 78",
+   "file_time": "",
+   "book": "177",
+   "page": "227",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Olix Industries, et al",
+   "grantor": "Adobe Oil & Gas Corp.",
+   "kind": "Assign.",
+   "inst_date": "3 14 78",
+   "file_date": "4 24 78",
+   "file_time": "",
+   "book": "179",
+   "page": "5",
+   "remarks": "description: See Record"
+  }
+ ],
+ "notes": "Page header: REVERSE GENERAL INDEX TO DEEDS \u2014 Martin County, Texas; page number 105. Columns include description of land and number of acres (blank). No filing time column. Handwritten, partly hard to read; kind-of-instrument entries are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1769,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

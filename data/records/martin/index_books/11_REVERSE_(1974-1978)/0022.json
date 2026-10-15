@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 22,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil & Gas, Corp",
+   "grantor": "George Holt Glass",
+   "kind": "Easement",
+   "inst_date": "7 26 78",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "683",
+   "remarks": "See Record; Easement in acres/lot column"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp-, et al",
+   "grantor": "Continental Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "5 30 75",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "758",
+   "remarks": "See Record; by atty-in-fact"
+  },
+  {
+   "grantee": "Andrews Savings & Loan Assn.",
+   "grantor": "J. A. Ulmer",
+   "kind": "Trustee Deed",
+   "inst_date": "? 16 78",
+   "file_date": "10 17 78",
+   "file_time": "",
+   "book": "181",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrews Savings & Loan Assoc.",
+   "grantor": "J. A. Ulmer, Trustee",
+   "kind": "Trustee's Deed",
+   "inst_date": "9 5 78",
+   "file_date": "10 23 78",
+   "file_time": "",
+   "book": "181",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Alan J. Patricof",
+   "kind": "Assign.",
+   "inst_date": "9 1 78",
+   "file_date": "11 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp-",
+   "grantor": "Alan J. Patricof",
+   "kind": "Assign.",
+   "inst_date": "9 1 78",
+   "file_date": "11 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Adobe Sperry, Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 78",
+   "file_date": "12 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arlington Nat'l Bank, Arlington, et al",
+   "grantor": "Thomas Loring Hamblet",
+   "kind": "Ratif. & Lien",
+   "inst_date": "11 27 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "7",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 77. Grantee column has surname and given-name split but entries run across both columns. Some readings uncertain (e.g., Arlington row, the third row's instrument month/day).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 921,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

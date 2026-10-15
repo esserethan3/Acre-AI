@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 139,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gannaway, Robert A.",
+   "grantor": "Nancy Jane Beal Coney",
+   "kind": "Mineral Deed",
+   "inst_date": "2 20 74",
+   "file_date": "3 1 74",
+   "file_time": "",
+   "book": "152",
+   "page": "843",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallop, et al, M. Robert",
+   "grantor": "B2A Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallop, et al, Richard C. +",
+   "grantor": "B2A Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record; given name also reads Barbara G. Gilbert, Jointly"
+  },
+  {
+   "grantee": "Gaddy, et al, Richard S.",
+   "grantor": "Juli(a) Souder",
+   "kind": "Dr. Assn.",
+   "inst_date": "9 27 74",
+   "file_date": "10 25 74",
+   "file_time": "",
+   "book": "158",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaddy, et al, Richard S.",
+   "grantor": "Jack Bailey, Sector, etux",
+   "kind": "Dr. Assn.",
+   "inst_date": "10 5 74",
+   "file_date": "10 25 74",
+   "file_time": "",
+   "book": "158",
+   "page": "985",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallivan, Robert J., Jr.",
+   "grantor": "Love Oil Co., Inc.",
+   "kind": "Assign. O.R.",
+   "inst_date": "11 19 75",
+   "file_date": "1 5 76",
+   "file_time": "",
+   "book": "165",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallivan, et al, R. J., Jr.",
+   "grantor": "Nugget Oil Corp, et al",
+   "kind": "Assign. O.R.",
+   "inst_date": "6 1 76",
+   "file_date": "6 28 76",
+   "file_time": "",
+   "book": "167",
+   "page": "860",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallivan, et al, R. J., Jr.",
+   "grantor": "Nugget Oil Corp, et al",
+   "kind": "Assign. O.R.",
+   "inst_date": "6 1 76",
+   "file_date": "6 28 76",
+   "file_time": "",
+   "book": "167",
+   "page": "866",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallivan, et al, Robert Jr.",
+   "grantor": "Henry+Landenberger Inc.",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 24 76",
+   "file_date": "8 25 76",
+   "file_time": "",
+   "book": "169",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallivan, et al, Robert Jr.",
+   "grantor": "Henry+Landenberger Inc.",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 31 76",
+   "file_date": "9 2 76",
+   "file_time": "",
+   "book": "169",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallivan, et al, Robert J.",
+   "grantor": "Balanced Tax Deferred Energy, Std; et al",
+   "kind": "Assign. O+G L",
+   "inst_date": "1 1 77",
+   "file_date": "3 29 77",
+   "file_time": "",
+   "book": "172",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamel, Mrs. Alton",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "10 2 77",
+   "file_date": "11 3 77",
+   "file_time": "",
+   "book": "196",
+   "page": "110",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Galvin, et al, LE Atty-in-fact",
+   "grantor": "Gulf Oil Corp, et al",
+   "kind": "Assign. O+G Rights",
+   "inst_date": "5 16 78",
+   "file_date": "9 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Galvin, et al, LE Atty-in-fact",
+   "grantor": "Rial Oil Co, et al",
+   "kind": "Amend to Assign O+G Rights",
+   "inst_date": "9 18 78",
+   "file_date": "9 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "237",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 31. Columns include Description of Land, No. of Acres; no time column. Handwriting is hard to read and several readings are uncertain (e.g. surnames Galvin/Galvan, Gaddy).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1576,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

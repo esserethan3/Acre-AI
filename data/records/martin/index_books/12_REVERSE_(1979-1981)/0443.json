@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 443,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Yater, et al, Carrol",
+   "grantor": "Carrol Yater, et al",
+   "kind": "Lease Agreement",
+   "inst_date": "2 5 79",
+   "file_date": "2 16 79",
+   "file_time": "",
+   "book": "183",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, et al, Carrol",
+   "grantor": "Bill Bridges",
+   "kind": "W.D.",
+   "inst_date": "2 1 79",
+   "file_date": "4 3 79",
+   "file_time": "",
+   "book": "184",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, John Milton, Jr (J.M.)",
+   "grantor": "Lorraine Mozelle Yater",
+   "kind": "W.D.",
+   "inst_date": "4 24 79",
+   "file_date": "5 1 79",
+   "file_time": "",
+   "book": "185",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, John Milton, Jr (J.M.)",
+   "grantor": "Lorraine Mozelle Yater",
+   "kind": "W.D.",
+   "inst_date": "4 24 79",
+   "file_date": "5 1 79",
+   "file_time": "",
+   "book": "185",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Lorraine Mozelle",
+   "grantor": "J. M. Yater",
+   "kind": "Min. D.",
+   "inst_date": "4 29 79",
+   "file_date": "5 1 79",
+   "file_time": "",
+   "book": "185",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, et al, Carrol",
+   "grantor": "Elizabeth Bridges",
+   "kind": "Rel. Lien",
+   "inst_date": "12 28 79",
+   "file_date": "1 8 80",
+   "file_time": "",
+   "book": "190",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Arminda Jane, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Letters Testamentary",
+   "inst_date": "1 2 80",
+   "file_date": "4 9 80",
+   "file_time": "",
+   "book": "195",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Arminda Jane, Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/c Will",
+   "inst_date": "1 2 80",
+   "file_date": "4 9 80",
+   "file_time": "",
+   "book": "195",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yark, et al, John V.",
+   "grantor": "Cities Service Co",
+   "kind": "Pdg Record, Previous R.D.",
+   "inst_date": "6 30 80",
+   "file_date": "7 16 80",
+   "file_time": "",
+   "book": "198",
+   "page": "698",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Carrol",
+   "grantor": "Harold Reed, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 30 80",
+   "file_date": "8 6 80",
+   "file_time": "",
+   "book": "198",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, et al, J. M.",
+   "grantor": "Winfree L. Brown",
+   "kind": "Assign. O/L",
+   "inst_date": "6 4 80",
+   "file_date": "9 11 80",
+   "file_time": "",
+   "book": "200",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, et al, Carrol",
+   "grantor": "Winfree L. Brown",
+   "kind": "Assign. O/L",
+   "inst_date": "6 4 80",
+   "file_date": "9 11 80",
+   "file_time": "",
+   "book": "200",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Carrol",
+   "grantor": "Houston Hoody, et al",
+   "kind": "W.D.",
+   "inst_date": "5 5 81",
+   "file_date": "6 16 81",
+   "file_time": "",
+   "book": "207",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, M. A.",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "8 11 81",
+   "file_date": "8 17 81",
+   "file_time": "",
+   "book": "209",
+   "page": "636",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Carrol",
+   "grantor": "Billie Jean Morgan, et al",
+   "kind": "W.D.",
+   "inst_date": "6 16 81",
+   "file_date": "10 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Carroll",
+   "grantor": "Don Saunders Sheriff Martin County, Tex",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 24 81",
+   "file_date": "10 7 81",
+   "file_time": "",
+   "book": "211",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Bobbye Jean",
+   "grantor": "Villa Wilkinson",
+   "kind": "Gift Deed",
+   "inst_date": "10 9 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yeager, W. A.",
+   "grantor": "Saxon Oil Co",
+   "kind": "Release of O.&G.L.",
+   "inst_date": "10 14 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yeager, W. A.",
+   "grantor": "Saxon Oil Co.",
+   "kind": "Release of O.&G.L.",
+   "inst_date": "10 14 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, et al, Bobbye Jean",
+   "grantor": "Villa Wilkinson",
+   "kind": "Gift Deed",
+   "inst_date": "12 8 81",
+   "file_date": "12 11 81",
+   "file_time": "",
+   "book": "212",
+   "page": "720",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71 of Reverse General Index to Deeds, Martin County, Texas. Columns are Grantee surname/given name, Grantor, Description of land, Acres, Kind of instrument, dates, Book, Page. Description column reads 'See Record' on every row; handwritten, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2064,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

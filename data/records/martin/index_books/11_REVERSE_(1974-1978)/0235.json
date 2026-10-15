@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 235,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lance, Ruth C.",
+   "grantor": "Bertha D. Mullins",
+   "kind": "W.D.",
+   "inst_date": "11 6 78",
+   "file_date": "11 10 78",
+   "file_time": "",
+   "book": "181",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Landenberger, et al, Robert W.",
+   "grantor": "H+L Consultants, et al",
+   "kind": "Assign",
+   "inst_date": "11 29 78",
+   "file_date": "11 30 78",
+   "file_time": "",
+   "book": "182",
+   "page": "439",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas'; page number 3 at top right. Only two entries; the rest of the page is blank. The Description of Land column reads 'See Record' on both lines (put in remarks); the No. of Acres column is blank. There is no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 302,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

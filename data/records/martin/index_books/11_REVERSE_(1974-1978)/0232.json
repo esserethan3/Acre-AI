@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 232,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Laics, et al, James G.",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laier, et al, James G., Jr.",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Labiak, Mary M.",
+   "grantor": "Prentiss Hightower, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 27 76",
+   "file_date": "2 6 76",
+   "file_time": "",
+   "book": "166",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Laird, et al, W. U.",
+   "grantor": "J. H. Pinkston",
+   "kind": "Rel. & Lien",
+   "inst_date": "4 20 76",
+   "file_date": "4 27 76",
+   "file_time": "",
+   "book": "167",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lake, Mary E.",
+   "grantor": "F. W. Lake",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "8 12 76",
+   "file_date": "8 16 76",
+   "file_time": "",
+   "book": "169",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "La Force, et al, W. D.",
+   "grantor": "Adobe Oil & Gas Corp.",
+   "kind": "Assign",
+   "inst_date": "3 14 78",
+   "file_date": "4 24 78",
+   "file_time": "",
+   "book": "189",
+   "page": "5",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 1. The line for Lamgham, Carrie D., dec'd (grantor 'Est. of', Cert. Shasking/Heirship, 12 20 76, filed 12 22 76, book 171 page 256) is struck through and marked 'error', so it was omitted. The file_time column is not on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 714,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 230,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a printed Cotco Universal Index form headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW', with Column 4, Column 3, Column 2 and 'Enter Names First in Column 1' (each with a PAGE column), and a 'KEY TABLE FOR MIXED NAMES' for surnames L through R. It has no grantee/grantor deed entries. The only handwriting is two index annotations: \"L'Celus - 5\" (the L block, written beside the Column 1 area) and \"Record Owners - 91\" (the Q/R block). Both are page references, not deed lines, so I left them out of rows. A tab on the right edge reads 'L to R, Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 266,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

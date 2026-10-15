@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 165,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hahn, etal, Ann E.",
+   "grantor": "Edward W. Parker, etal",
+   "kind": "Assign.",
+   "inst_date": "4 5 78",
+   "file_date": "4 11 78",
+   "file_time": "",
+   "book": "178",
+   "page": "590",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, Jack, decd",
+   "grantor": "In re: Est. of",
+   "kind": "C/c Inherit. Tax Receipt",
+   "inst_date": "4 18 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, Bess Hudson, decd",
+   "grantor": "In re: Est. of",
+   "kind": "C/c Inherit. Tax Receipt",
+   "inst_date": "4 18 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "268",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, Jack, decd",
+   "grantor": "In re: Est. of",
+   "kind": "C/c Probate",
+   "inst_date": "12 4 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "270",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, Bess Hudson, decd",
+   "grantor": "In re: Est. of",
+   "kind": "C/c Probate",
+   "inst_date": "12 4 73",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, etal, Jack, decd",
+   "grantor": "In re: Est. of",
+   "kind": "C/c Est. Tax Checks",
+   "inst_date": "4 28 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, etal, Bess Hudson, decd",
+   "grantor": "In re: Est. of",
+   "kind": "C/c Est. Tax Checks",
+   "inst_date": "4 28 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, et al, J. Kenneth",
+   "grantor": "Kial Oil Company",
+   "kind": "Assign.",
+   "inst_date": "6 16 78",
+   "file_date": "6 19 78",
+   "file_time": "",
+   "book": "179",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, et al, Katherine M.",
+   "grantor": "Kial Oil Company",
+   "kind": "Assign.",
+   "inst_date": "6 16 78",
+   "file_date": "6 19 78",
+   "file_time": "",
+   "book": "179",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, etal, Florence Thelma (Ind. +as trustee)",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release O&G L.",
+   "inst_date": "7 13 78",
+   "file_date": "7 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, etal, Florence Marie (Ind. +as trustee)",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release O&G L.",
+   "inst_date": "7 13 78",
+   "file_date": "7 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, etal, Florence Thelma (Indiv. +as trustee)",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release O&G L.",
+   "inst_date": "7 18 78",
+   "file_date": "7 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, etal, Florence Marie (Indiv. +as trustee)",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release O&G L.",
+   "inst_date": "7 18 78",
+   "file_date": "7 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haddack, Esther Aline",
+   "grantor": "Ruth Edward Kiser, Indiv. + as Indep. Exec., etal",
+   "kind": "W.D.",
+   "inst_date": "7 20 78",
+   "file_date": "8 4 78",
+   "file_time": "",
+   "book": "180",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haddock, Florice Leola Forester decd",
+   "grantor": "In re: Est. of",
+   "kind": "C/c Probate",
+   "inst_date": "8 19 24",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, etux, Patrick",
+   "grantor": "Travis Yates, etux",
+   "kind": "W.D.",
+   "inst_date": "9 2 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, Jaya H.",
+   "grantor": "Patrick Hall",
+   "kind": "P.O.A.",
+   "inst_date": "9 2 78",
+   "file_date": "9 14 78",
+   "file_time": "",
+   "book": "181",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Halperin, etal, J. Stanley, Martial Trust",
+   "grantor": "BTA Oil Producers, etal",
+   "kind": "Assign. Oper. Int.",
+   "inst_date": "10 3 78",
+   "file_date": "10 31 78",
+   "file_time": "",
+   "book": "181",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, etal, Jaya H., Indiv. + as Atty. in fact",
+   "grantor": "Jaya H. Hall, Indiv. + as atty. in fact",
+   "kind": "M.M.",
+   "inst_date": "10 6 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, etal, Patrick (by Atty. in fact)",
+   "grantor": "Jaya H. Hall, Indiv. + as atty. in fact",
+   "kind": "M.M.",
+   "inst_date": "10 6 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "107",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 51 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'Description of land' column contains 'See Record' on every line. The page has no filing time column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2162,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

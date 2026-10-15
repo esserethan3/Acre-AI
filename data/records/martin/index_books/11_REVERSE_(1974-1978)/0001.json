@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed index form (Cotto Universal Index No. 1-4), not a filled-in deed index. It has the heading 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW' and a 'KEY TABLE FOR MIXED NAMES' listing alphabet divisions and page numbers (Aa-Af 1 through Dy 75). The ruled columns are labeled Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The right edge has a tab marked 'A to D Corporations, Firms and Special'. No ruled line carries a handwritten or typed entry, and none has the grantee, grantor, kind, date, book or page fields filled in, so rows is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 308,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

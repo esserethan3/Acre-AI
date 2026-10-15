@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 301,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Palma, et al, Roger P.",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "783",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palma, et al, Guido P.",
+   "grantor": "B2A Oil Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Painter, et ux, L. J.",
+   "grantor": "John L. Coy",
+   "kind": "Release O+G L",
+   "inst_date": "5 29 74",
+   "file_date": "5 29 74",
+   "file_time": "",
+   "book": "155",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padron, Joe",
+   "grantor": "Agnes Vincik, et al",
+   "kind": "W.D.",
+   "inst_date": "2 16 76",
+   "file_date": "3 25 76",
+   "file_time": "",
+   "book": "167",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, Vada Lee",
+   "grantor": "David Paul Pace, et al",
+   "kind": "Min. Deed",
+   "inst_date": "7 14 76",
+   "file_date": "8 2 76",
+   "file_time": "",
+   "book": "168",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Packard, Sue B.",
+   "grantor": "Connelly Oil Company, Inc.",
+   "kind": "Assign. O+G L.",
+   "inst_date": "9 1 76",
+   "file_date": "9 27 76",
+   "file_time": "",
+   "book": "169",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Painter, C. A.",
+   "grantor": "Lois Painter Peters",
+   "kind": "W.D.",
+   "inst_date": "10 13 77",
+   "file_date": "10 31 77",
+   "file_time": "",
+   "book": "176",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padron, et ux, Pablo",
+   "grantor": "Ted Stewart",
+   "kind": "Release Lien",
+   "inst_date": "3 28 78",
+   "file_date": "3 28 78",
+   "file_time": "",
+   "book": "178",
+   "page": "475",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palma, et al, Ellen H.",
+   "grantor": "BTA Oil Producers, et al",
+   "kind": "Assign. O/R Int",
+   "inst_date": "10 3 78",
+   "file_date": "10 31 78",
+   "file_time": "",
+   "book": "181",
+   "page": "104",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames P (Pa-). The 'Description of land' column contains 'See Record' and is placed in remarks. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 946,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 4,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Aaron, etal, Glen D.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Partial Assign",
+   "inst_date": "8 8 77",
+   "file_date": "8 10 77",
+   "file_time": "",
+   "book": "175",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aaron, etal, Glen D.",
+   "grantor": "James C. Henry, etal",
+   "kind": "Partial Assign",
+   "inst_date": "1977",
+   "file_date": "8 10 77",
+   "file_time": "",
+   "book": "175",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aaron, etal, Glen D.",
+   "grantor": "Garcia Oil Exploration Ltd. Series 5",
+   "kind": "Partial Assign",
+   "inst_date": "1977",
+   "file_date": "8 10 77",
+   "file_time": "",
+   "book": "175",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aaron, etal, Glen D.",
+   "grantor": "Henry Petroleum Corp",
+   "kind": "Partial Assign",
+   "inst_date": "8 8 77",
+   "file_date": "8 10 77",
+   "file_time": "",
+   "book": "175",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Airhart, Quinton E.",
+   "grantor": "Veterans Land Board of the State of Texas",
+   "kind": "Deed Release",
+   "inst_date": "11 2 77",
+   "file_date": "11 21 77",
+   "file_time": "",
+   "book": "176",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Airhart, etux, Quinton E.",
+   "grantor": "Kerr-McGee Corp., etal",
+   "kind": "M.L.",
+   "inst_date": "2 3 78",
+   "file_date": "2 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adams, etux, John Larry",
+   "grantor": "Lora Lou Eastman, etvir",
+   "kind": "W.D.",
+   "inst_date": "3 10 78",
+   "file_date": "3 16 78",
+   "file_time": "",
+   "book": "178",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adler, etal, Ernest R.",
+   "grantor": "Rial Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "3 23 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adler, etal, Ernest R.",
+   "grantor": "Rial Oil Co.",
+   "kind": "Assign",
+   "inst_date": "3 23 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "454",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adler, etal, Ernest R.",
+   "grantor": "Rial Oil Co.",
+   "kind": "Assign",
+   "inst_date": "4 12 78",
+   "file_date": "4 13 78",
+   "file_time": "",
+   "book": "178",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Airhart, etal, J. E.",
+   "grantor": "Ophelia Velma Airhart, etal",
+   "kind": "Partition M.D.",
+   "inst_date": "4 6 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Airhart, etal, Bobby",
+   "grantor": "Ophelia Velma Airhart, etal",
+   "kind": "Partition M.D.",
+   "inst_date": "4 6 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Airhart, etal, Clarence",
+   "grantor": "Ophelia Velma Airhart, etal",
+   "kind": "Partition M.D.",
+   "inst_date": "4 6 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Airhart, etal, Ophelia Velma",
+   "grantor": "Ophelia Velma Airhart, etal",
+   "kind": "Partition M.D.",
+   "inst_date": "4 6 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adams, etux, L. D.",
+   "grantor": "Douglas J. Church, etux",
+   "kind": "W.D.",
+   "inst_date": "5 17 78",
+   "file_date": "5 26 78",
+   "file_time": "",
+   "book": "179",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aaron, etal, Glen D.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 14 78",
+   "file_date": "8 11 78",
+   "file_time": "",
+   "book": "180",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adams, etal, Larry",
+   "grantor": "Evergreen Cemetary Assoc.",
+   "kind": "W.D.",
+   "inst_date": "8 25 78",
+   "file_date": "9 18 78",
+   "file_time": "",
+   "book": "181",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adams, etal, C. H.",
+   "grantor": "Cities Service Co.",
+   "kind": "P.D.A.",
+   "inst_date": "8 30 78",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adelanto, etal, Barnes, Trustee",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign O/R",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adelanto, etal, Barnes, Trust #2",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign O/R",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abbott, etal, Helen Ramsey",
+   "grantor": "Andrews Savings & Loan Assoc.",
+   "kind": "W.D.",
+   "inst_date": "10 13 78",
+   "file_date": "10 23 78",
+   "file_time": "",
+   "book": "181",
+   "page": "486",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Deeds, Martin County, Texas. Two lines marked 'error' and struck through (Amine, etal K.K. from Rial Oil Co., books 178 p.447 and p.454) were omitted. Surname of last entry uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2192,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

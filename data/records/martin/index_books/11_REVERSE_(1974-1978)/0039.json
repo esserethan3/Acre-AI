@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 39,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Boon, Walter Carl",
+   "grantor": "Mary Ann Gilbreath, etal",
+   "kind": "W D with Vendors Lien",
+   "inst_date": "8 8 74",
+   "file_date": "8 29 74",
+   "file_time": "",
+   "book": "157",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boone, Carson E., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "O/C Probate",
+   "inst_date": "12 31 74",
+   "file_date": "3 3 75",
+   "file_time": "",
+   "book": "160",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, William John, Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "O/C Probate",
+   "inst_date": "4 29 75",
+   "file_date": "5 1 75",
+   "file_time": "",
+   "book": "161",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, et al, William J.",
+   "grantor": "Adobe Drilling Program 1972 Ltd, etal",
+   "kind": "Release O&G M&L",
+   "inst_date": "6 9 75",
+   "file_date": "7 28 75",
+   "file_time": "",
+   "book": "162",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bond, et al, Zed L.",
+   "grantor": "Ruby Bond",
+   "kind": "Gift Deed",
+   "inst_date": "3 18 76",
+   "file_date": "3 22 76",
+   "file_time": "",
+   "book": "167",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bond, et al, Marvin M.",
+   "grantor": "Ruby Bond",
+   "kind": "Gift Deed",
+   "inst_date": "3 18 76",
+   "file_date": "3 22 76",
+   "file_time": "",
+   "book": "167",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bond, et al, David L., Jr.",
+   "grantor": "Ruby Bond",
+   "kind": "Gift Deed",
+   "inst_date": "3 18 76",
+   "file_date": "3 22 76",
+   "file_time": "",
+   "book": "167",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bond, et al, William H.",
+   "grantor": "Ruby Bond",
+   "kind": "Gift Deed",
+   "inst_date": "3 18 76",
+   "file_date": "3 22 76",
+   "file_time": "",
+   "book": "167",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bond, et al, Robert M.",
+   "grantor": "Ruby Bond",
+   "kind": "Gift Deed",
+   "inst_date": "3 18 76",
+   "file_date": "3 22 76",
+   "file_time": "",
+   "book": "167",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bond, et al, George A.",
+   "grantor": "Ruby Bond",
+   "kind": "Gift Deed",
+   "inst_date": "3 18 76",
+   "file_date": "3 22 76",
+   "file_time": "",
+   "book": "167",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, J.C.",
+   "grantor": "F. Springer",
+   "kind": "WD",
+   "inst_date": "6 19 74",
+   "file_date": "9 14 76",
+   "file_time": "",
+   "book": "169",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, etux, Timothy C.",
+   "grantor": "D D (Bill) Boren, etal",
+   "kind": "WD",
+   "inst_date": "12 - 75",
+   "file_date": "10 25 76",
+   "file_time": "",
+   "book": "170",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, etux, J.C.",
+   "grantor": "Ruth Wayencraft, etal",
+   "kind": "WD",
+   "inst_date": "11 10 76",
+   "file_date": "11 11 76",
+   "file_time": "",
+   "book": "170",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boren, William John, decd",
+   "grantor": "In Re: Est. of",
+   "kind": "Inheritance Tax Receipt",
+   "inst_date": "10 23 78",
+   "file_date": "10 27 78",
+   "file_time": "",
+   "book": "181",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boney, etal, B. H.",
+   "grantor": "Sun Oil Co., etal",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "11 3 78",
+   "file_time": "",
+   "book": "181",
+   "page": "625",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25. Heading: Reverse General Index to Deeds, Martin County, Texas. The page has Surname/Given Name grantee columns, and Description of Land and Acres columns. 'See Record' appears in the Description column. No filing time column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1523,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 49,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bullen, Arthur C., Jr.",
+   "grantor": "Carrie Bullen",
+   "kind": "M.D.",
+   "inst_date": "9 1 77",
+   "file_date": "9 12 77",
+   "file_time": "",
+   "book": "125",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Butler, Claude",
+   "grantor": "Stanton Builders, et al",
+   "kind": "W.D.",
+   "inst_date": "10 13 77",
+   "file_date": "10 18 77",
+   "file_time": "",
+   "book": "125",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Butler, Claude",
+   "grantor": "Stanton Builders, et al",
+   "kind": "W.D.",
+   "inst_date": "10 13 77",
+   "file_date": "10 18 77",
+   "file_time": "",
+   "book": "125",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bullen, Leslie Mare, decd",
+   "grantor": "Inv: Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "6 28 77",
+   "file_date": "10 20 77",
+   "file_time": "",
+   "book": "125",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bussey, Bill",
+   "grantor": "Ranger Operating Co.",
+   "kind": "Mineral Deed",
+   "inst_date": "2 10 78",
+   "file_date": "2 16 78",
+   "file_time": "",
+   "book": "178",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bussey, Bill",
+   "grantor": "Ranger Operating Co.",
+   "kind": "Mineral Deed",
+   "inst_date": "2 10 78",
+   "file_date": "2 16 78",
+   "file_time": "",
+   "book": "178",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Butler, et al, W.O.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign O,G&M L",
+   "inst_date": "3 9 78",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burns, et al, Brian P.",
+   "grantor": "Trial Oil Co.",
+   "kind": "Assign",
+   "inst_date": "3 23 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burns, et al, Brian P.",
+   "grantor": "Trial Oil Co.",
+   "kind": "Assign",
+   "inst_date": "3 23 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "454",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burns, et al, Brian P.",
+   "grantor": "Trial Oil Co.",
+   "kind": "Assign",
+   "inst_date": "4 12 78",
+   "file_date": "4 13 78",
+   "file_time": "",
+   "book": "178",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burke, et al, Jack P., Jr.",
+   "grantor": "Burke & Belmont Interests, Inc., et al",
+   "kind": "Convey. in Assign",
+   "inst_date": "4 1 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buthman, David",
+   "grantor": "Ramsey Drilling Co., et al",
+   "kind": "Assign O/R Int.",
+   "inst_date": "4 1 78",
+   "file_date": "5 26 78",
+   "file_time": "",
+   "book": "179",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burns, et al, Brian P.",
+   "grantor": "Trial Oil Company",
+   "kind": "Assign.",
+   "inst_date": "6 16 78",
+   "file_date": "6 19 78",
+   "file_time": "",
+   "book": "179",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burch, et ux, Rodger",
+   "grantor": "Dana Belle Wheeler",
+   "kind": "W.D.",
+   "inst_date": "6 12 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burdas, et ux, Andy D.",
+   "grantor": "James Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 4 78",
+   "file_date": "8 9 78",
+   "file_time": "",
+   "book": "180",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buckthal, Elmer P., decd",
+   "grantor": "Inv: Est. of",
+   "kind": "Judgment setting off Acct. Hom?",
+   "inst_date": "9 5 78",
+   "file_date": "9 14 78",
+   "file_time": "",
+   "book": "181",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burleson, et al, Elzie, Jr.",
+   "grantor": "Lois Little Burleson",
+   "kind": "M.D.",
+   "inst_date": "10 2 78",
+   "file_date": "10 4 78",
+   "file_time": "",
+   "book": "181",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burleson, et al, Ralph Edward",
+   "grantor": "Lois Little Burleson",
+   "kind": "M.D.",
+   "inst_date": "10 2 78",
+   "file_date": "10 4 78",
+   "file_time": "",
+   "book": "181",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buchanan, Dorothy, Ind. + Exec. et al",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min. D.",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "606",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buchanan, et al, Est. of George S., Exp. Ind. Exec.",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min. D.",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "606",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burch, et al, Rodger G.",
+   "grantor": "Rodger G. Burch, et al",
+   "kind": "M.M.L.",
+   "inst_date": "11 28 78",
+   "file_date": "12 14 78",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buchanan, et al, Jack Smith",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial assign. O&G",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 37; heading 'Reverse General Index to Deeds \u2013 Martin County, Texas'. Grantee in separate surname/given columns. Description column 'See Record' recorded in remarks. No crossed-out lines; lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2259,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

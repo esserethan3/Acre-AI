@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 405,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tunnell, et al, Cullen",
+   "grantor": "Amoco Production Co, et al",
+   "kind": "Rel. O,G+M L",
+   "inst_date": "8 27 79",
+   "file_date": "8 29 79",
+   "file_time": "",
+   "book": "187",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, James S.",
+   "grantor": "Amoco Production Co, et al",
+   "kind": "Rel. O,G+M L",
+   "inst_date": "8 29 79",
+   "file_date": "8 31 79",
+   "file_time": "",
+   "book": "187",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tucker, et al, Brad",
+   "grantor": "Ted R. Gates, et al",
+   "kind": "M&M L",
+   "inst_date": "8 27 79",
+   "file_date": "8 28 79",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyler, Monilu Hogan",
+   "grantor": "C. D. Thompson",
+   "kind": "Roy D.",
+   "inst_date": "1 7 80",
+   "file_date": "1 14 80",
+   "file_time": "",
+   "book": "191",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tucker, et al, Allen",
+   "grantor": "Robert H. Rice, Jr., et al",
+   "kind": "Min D.",
+   "inst_date": "10 12 73",
+   "file_date": "1 29 80",
+   "file_time": "",
+   "book": "191",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, et al, Carol Williams",
+   "grantor": "Peeler Williams, Jr.",
+   "kind": "Perpetual Min. W.D.",
+   "inst_date": "12 27 79",
+   "file_date": "2 8 80",
+   "file_time": "",
+   "book": "192",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, et ux, Alton",
+   "grantor": "Charles S. Blocker, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 14 74",
+   "file_date": "2 6 80",
+   "file_time": "",
+   "book": "192",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, Leo",
+   "grantor": "H. B. Mills, Indiv & Ind Exec, et al",
+   "kind": "J.C.D.",
+   "inst_date": "4 22 94",
+   "file_date": "2 12 80",
+   "file_time": "",
+   "book": "192",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, Leo",
+   "grantor": "H. B. Mills, Indiv & Ind Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "4 15 94",
+   "file_date": "2 12 80",
+   "file_time": "",
+   "book": "192",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, et al, Jennie Dorine",
+   "grantor": "John G. McMillian, et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "2 15 80",
+   "file_date": "2 25 80",
+   "file_time": "",
+   "book": "193",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, J.C.",
+   "grantor": "Mattie M. Helck",
+   "kind": "W.D.",
+   "inst_date": "6 27 80",
+   "file_date": "6 27 80",
+   "file_time": "",
+   "book": "198",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, et al, Jennie Dorine",
+   "grantor": "Jennie Dorine Turner, et al",
+   "kind": "Correction Deed",
+   "inst_date": "1 1 74",
+   "file_date": "9 25 80",
+   "file_time": "",
+   "book": "200",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, M. N.",
+   "grantor": "M. N. Tunnell, et al",
+   "kind": "M&M L",
+   "inst_date": "4 2 81",
+   "file_date": "7 2 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tubb, et al, T. C.",
+   "grantor": "H. S. Elliot, Trustee",
+   "kind": "Assigning overriding Roy dut",
+   "inst_date": "10 8 81",
+   "file_date": "10 8 81",
+   "file_time": "",
+   "book": "211",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turk, et ux, Norris H.",
+   "grantor": "Fannie Kate Glasock",
+   "kind": "R.D.",
+   "inst_date": "9 1 81",
+   "file_date": "10 9 81",
+   "file_time": "",
+   "book": "211",
+   "page": "74",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tubb, Trustee, T. C.",
+   "grantor": "T. C. Tubb, et al",
+   "kind": "W.D.",
+   "inst_date": "10 16 81",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tubb, et al, T. C.",
+   "grantor": "M. C. Vinson",
+   "kind": "W.D.",
+   "inst_date": "8 1 81",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "572",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turnbow, Dix R.",
+   "grantor": "General Petro. Corp.",
+   "kind": "Assigning overriding Roy dut",
+   "inst_date": "9 29 81",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, L. H. decd",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate Proceeding",
+   "inst_date": "9 12 77",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "323",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Printed heading: Reverse General Index to Deeds, Martin County, Texas, page 39. Grantee column split into surname and given name. 'Description of land' column contains 'See Record' on each line. No hour/min column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1992,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

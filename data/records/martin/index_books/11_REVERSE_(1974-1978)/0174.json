@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 174,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hayes, Maxine",
+   "grantor": "Calvin D. McKenzie, trust",
+   "kind": "W.D.",
+   "inst_date": "2 27 78",
+   "file_date": "3 2 78",
+   "file_time": "",
+   "book": "178",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hayter, et al, W.O., Jr.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "3 9 78",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hayter, et al, W.O., Jr.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. Int. O+G Lse.",
+   "inst_date": "1 2 78",
+   "file_date": "3 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hassler, et al, Leon J., Jr.",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "2 15 78",
+   "file_date": "3 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hayter, et al, W.O., Jr.",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign.",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hayter, et al, W.O., Jr.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign.",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hauser, et al, Martin F., Co-Trustee",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O+G Lse.",
+   "inst_date": "5 8 78",
+   "file_date": "5 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hauser, et al, Martin, Trustee",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "5 1 78",
+   "file_date": "6 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hauser, et al, Martin F. Revocable Trust (Trustee)",
+   "grantor": "RK Petroleum",
+   "kind": "Assign.",
+   "inst_date": "5 1 78",
+   "file_date": "6 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hawkins, Emma Jaye",
+   "grantor": "Glenn Holloway, Sandra, as Atty. in fact, et al",
+   "kind": "W.D.",
+   "inst_date": "6 17 78",
+   "file_date": "6 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haynie, et al, Travis L. Trust",
+   "grantor": "Travis W. Haynie, et al",
+   "kind": "Trust Agree.",
+   "inst_date": "8 7 78",
+   "file_date": "8 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haynie, et al, Travis W.",
+   "grantor": "Travis W. Haynie, et al",
+   "kind": "Trust Agree.",
+   "inst_date": "8 7 78",
+   "file_date": "8 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haynie, et al, Travis L. Trust by Trustee",
+   "grantor": "Travis W. Haynie, et al",
+   "kind": "W.D.",
+   "inst_date": "8 22 78",
+   "file_date": "8 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hatchett, E.E., dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "3 24 77",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hatchett, Henrietta, dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "8 28 78",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haynes, et ux, J. Roy",
+   "grantor": "Thomas H. Horton, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 15 77",
+   "file_date": "9 28 78",
+   "file_time": "",
+   "book": "181",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hayter, et al, W.O., Jr.",
+   "grantor": "Parker & Parsley, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 30 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hassler, et al, Leon J., Jr.",
+   "grantor": "Parker & Parsley, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 30 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hauser, et al, Martin F. Co-trustee",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 11 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "554",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hauser, et al, Martin F. Revocable Trust",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 11 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "554",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No file time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2153,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

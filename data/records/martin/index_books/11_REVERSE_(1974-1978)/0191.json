@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 191,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hutchens, et al, June",
+   "grantor": "W. D. Fortune",
+   "kind": "W.D.",
+   "inst_date": "8 5 75",
+   "file_date": "9 2 75",
+   "file_time": "",
+   "book": "163",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunter, et al, Elizabeth G., Trustee by Trustee",
+   "grantor": "Elizabeth G. Hunter, Trustee, et al",
+   "kind": "Resign. & Accept Trust",
+   "inst_date": "10 31 75",
+   "file_date": "11 17 75",
+   "file_time": "",
+   "book": "164",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunter, et al, Sam 2 Family Trust by Trustee",
+   "grantor": "Elizabeth G. Hunter, et al, by Trustee",
+   "kind": "Resign. & Accept Trust",
+   "inst_date": "10 31 75",
+   "file_date": "11 17 75",
+   "file_time": "",
+   "book": "164",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunter, et al, Gilpin Family Trust by Trustee",
+   "grantor": "Elizabeth G. Hunter, et al, by Trustee",
+   "kind": "Resign. & Accept Trust",
+   "inst_date": "10 31 75",
+   "file_date": "11 17 75",
+   "file_time": "",
+   "book": "164",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunter, et al, Will of Chester Deed",
+   "grantor": "Elizabeth G. Hunter, et al",
+   "kind": "Resign. & Accept Trust",
+   "inst_date": "10 31 75",
+   "file_date": "11 17 75",
+   "file_time": "",
+   "book": "164",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunter, et al, Sam 2",
+   "grantor": "Elizabeth G. Hunter, et al",
+   "kind": "Resign. & Accept Trust",
+   "inst_date": "10 31 75",
+   "file_date": "11 17 75",
+   "file_time": "",
+   "book": "164",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunter, et al, Gilpin",
+   "grantor": "Elizabeth G. Hunter, et al",
+   "kind": "Resign. & Accept Trust",
+   "inst_date": "10 31 75",
+   "file_date": "11 17 75",
+   "file_time": "",
+   "book": "164",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hursley, Frank",
+   "grantor": "Connally Oil Co, Inc.",
+   "kind": "Assign O+G L",
+   "inst_date": "2 1 77",
+   "file_date": "1 24 77",
+   "file_time": "",
+   "book": "171",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hursley, Frank",
+   "grantor": "Connally Oil Co. Inc.",
+   "kind": "Assign O+G L",
+   "inst_date": "2 1 77",
+   "file_date": "1 26 77",
+   "file_time": "",
+   "book": "171",
+   "page": "857",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, et ux, Robert R.",
+   "grantor": "Gladys D. Donham",
+   "kind": "W.D.",
+   "inst_date": "3 31 77",
+   "file_date": "4 4 77",
+   "file_time": "",
+   "book": "172",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huntley, et al, Robert L.",
+   "grantor": "Leslie D. Hines, Jr.",
+   "kind": "Assign O&G L",
+   "inst_date": "4 12 77",
+   "file_date": "5 6 77",
+   "file_time": "",
+   "book": "173",
+   "page": "459",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71, Reverse General Index to Deeds, Martin County, Texas. Handwritten; the kind-of-instrument entries on the Hunter lines are cramped and hard to read, so those are best guesses. The remaining ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 1273,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

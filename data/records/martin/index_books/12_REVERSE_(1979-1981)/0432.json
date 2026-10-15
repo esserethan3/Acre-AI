@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 432,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Whitworth, et al, Worth E.",
+   "grantor": "Ben F Williams Jr, etal",
+   "kind": "Ratif & Rent Div Order",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whitworth, et al, Worth E",
+   "grantor": "Ethel Lorene Richardson etal",
+   "kind": "Ratif & Rent Div Order",
+   "inst_date": "2 4 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whitworth, et al, Worth E",
+   "grantor": "Ethel Lorene Richardson, etal",
+   "kind": "Ratif & Rent Div Order",
+   "inst_date": "2 4 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et al, Stanton A.",
+   "grantor": "MGF oil Corp",
+   "kind": "Pooling Agree",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whitworth, Worth E.",
+   "grantor": "Ada Mae Johnson",
+   "kind": "OG&ML",
+   "inst_date": "1 2 80",
+   "file_date": "12 11 81",
+   "file_time": "",
+   "book": "212",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whitworth, Worth E.",
+   "grantor": "Mattie B. Billingsley",
+   "kind": "OG&ML",
+   "inst_date": "1 2 80",
+   "file_date": "12 11 81",
+   "file_time": "",
+   "book": "212",
+   "page": "712",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 61 at top right. Columns include Description of Land or Addition (all 'See Record') and No. of Acres (blank). Remaining lines are empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 699,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

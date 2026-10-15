@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 188,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hopper, etal, Jack",
+   "grantor": "Kin Agricultural Corp.",
+   "kind": "C/C Corp. Resolution",
+   "inst_date": "1 6 78",
+   "file_date": "2 13 78",
+   "file_time": "",
+   "book": "178",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, etal, Joyce Annette",
+   "grantor": "James A. Howard",
+   "kind": "W.D.",
+   "inst_date": "2 24 78",
+   "file_date": "3 6 78",
+   "file_time": "",
+   "book": "178",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, etal, Richard Dale",
+   "grantor": "James A. Howard",
+   "kind": "W.D.",
+   "inst_date": "2 24 78",
+   "file_date": "3 6 78",
+   "file_time": "",
+   "book": "178",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, etal, Andrea",
+   "grantor": "James A. Howard",
+   "kind": "W.D.",
+   "inst_date": "2 24 78",
+   "file_date": "3 6 78",
+   "file_time": "",
+   "book": "178",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, etal, Keith",
+   "grantor": "James A. Howard",
+   "kind": "W.D.",
+   "inst_date": "2 24 78",
+   "file_date": "3 6 78",
+   "file_time": "",
+   "book": "178",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard, etux, Johnny Lynn",
+   "grantor": "L. D. Snell, etux",
+   "kind": "W.D.",
+   "inst_date": "6 15 78",
+   "file_date": "6 15 78",
+   "file_time": "",
+   "book": "179",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howell, etal, Carl Lee",
+   "grantor": "James A. Sawyer",
+   "kind": "License",
+   "inst_date": "8 16 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howell, etal, W.D. (Mrs.)",
+   "grantor": "James G. Sawyer",
+   "kind": "License",
+   "inst_date": "8 16 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hopper, etal, John M., Jr. Inde-?",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min. D.",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "600",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns. Only 9 lines filled; the rest are blank. Some handwriting is uncertain, especially the last grantee.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 948,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

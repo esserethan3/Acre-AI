@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 271,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Monaghan, et al, Robert L.",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Assign. of Oil & Gas Lease",
+   "inst_date": "1 7 75",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "454",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Monaghan, et al, Robert L.",
+   "grantor": "Sam H. Snoddy",
+   "kind": "Partial assign. of O&G Lease",
+   "inst_date": "10 19 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "456",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Monaghan, et al, Robert L.",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial assign. of O&G Lease",
+   "inst_date": "1 7 75",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "458",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 45. Heading: Reverse General Index to Deeds, Martin County, Texas. Only three lines are filled in; the rest of the page is blank. The kind of instrument entries are small and hard to read, so those readings are uncertain. The page has no time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 439,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

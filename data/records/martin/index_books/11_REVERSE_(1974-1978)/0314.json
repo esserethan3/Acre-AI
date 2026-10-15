@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 314,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pujol, et al, I. J.",
+   "grantor": "Getty Oil Company",
+   "kind": "C/C Desig. of Agent",
+   "inst_date": "1 8 75",
+   "file_date": "1 27 75",
+   "file_time": "",
+   "book": "159",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purser, et al, J. W.",
+   "grantor": "Payman Exploration Corp.",
+   "kind": "Designation of Agent",
+   "inst_date": "6 2 76",
+   "file_date": "6 15 76",
+   "file_time": "",
+   "book": "168",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pujol, et al, I. J.",
+   "grantor": "Getty Oil Company",
+   "kind": "Revocation of Design. Agt.",
+   "inst_date": "7 11 77",
+   "file_date": "7 25 77",
+   "file_time": "",
+   "book": "174",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puckett, et al, R. Edward",
+   "grantor": "Anna Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puckett, et al, Blake M.",
+   "grantor": "Anna Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puckett, et al, Jack Q.",
+   "grantor": "Anna Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puckett, et al, R. Edward",
+   "grantor": "Anna L. Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puckett, et al, Blake M.",
+   "grantor": "Anna L. Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puckett, et al, Jack Q.",
+   "grantor": "Anna L. Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "333",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 83, Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (filled 'See Record') and No. of Acres (blank). Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 966,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

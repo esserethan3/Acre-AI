@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 75,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cowden, Lynn Franklin",
+   "grantor": "First Nat'l Bank of Midland, Tx, Trustee",
+   "kind": "Deed",
+   "inst_date": "10 3 78",
+   "file_date": "10 4 78",
+   "file_time": "",
+   "book": "181",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Correll, et al, Eunice, Conservatrix",
+   "grantor": "Inv'l Person & Estate of",
+   "kind": "Ltr. Conservatorship",
+   "inst_date": "9 27 78",
+   "file_date": "10 10 78",
+   "file_time": "",
+   "book": "181",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Corday, et al, Eliot, Dr.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page number 53. Only three lines are filled; the rest are blank. The handwriting is hard to read, so the surnames (Cowden, Correll, Corday), the 'Conservatrix' wording and the kind of instrument on line 2 are uncertain. The 'by Conservator' note appears under the given name on line 1. The remarks 'See Record' come from the Description of Land column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 481,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

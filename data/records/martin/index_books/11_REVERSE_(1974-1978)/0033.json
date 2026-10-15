@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 33,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Beal, etal, Spencer",
+   "grantor": "State of Texas, etal",
+   "kind": "O+G L",
+   "inst_date": "12 7 77",
+   "file_date": "1 27 78",
+   "file_time": "",
+   "book": "177",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, etal, Carlton",
+   "grantor": "Bennett-Barnes Oil+Gas Co., etal",
+   "kind": "Assign.",
+   "inst_date": "6 17 77",
+   "file_date": "3 21 78",
+   "file_time": "",
+   "book": "178",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, etal, Carlton, Jr.",
+   "grantor": "Bennett-Barnes Oil+Gas Co., etal",
+   "kind": "Assign.",
+   "inst_date": "6 17 77",
+   "file_date": "3 21 78",
+   "file_time": "",
+   "book": "178",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, etal, Barry",
+   "grantor": "Bennett-Barnes Oil+Gas Co., etal",
+   "kind": "Assign.",
+   "inst_date": "6 17 77",
+   "file_date": "3 21 78",
+   "file_time": "",
+   "book": "178",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, etal, Spencer",
+   "grantor": "Bennett-Barnes Oil+Gas Co., etal",
+   "kind": "Assign.",
+   "inst_date": "6 17 77",
+   "file_date": "3 21 78",
+   "file_time": "",
+   "book": "178",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billingsley, etal, Robert D.",
+   "grantor": "S. S. Johnson, Jr.",
+   "kind": "W.D.",
+   "inst_date": "4 10 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billingsley, Gabriel D.",
+   "grantor": "S. S. Johnson, Jr.",
+   "kind": "W.D.",
+   "inst_date": "4 10 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beckmeyer, etal, J. W. Trustee",
+   "grantor": "Robert B. Koger, etal",
+   "kind": "Deed",
+   "inst_date": "6 15 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, Ralph Willis",
+   "grantor": "Inv. Est. of",
+   "kind": "Decree on Final Acct",
+   "inst_date": "8 31 78",
+   "file_date": "9 11 78",
+   "file_time": "",
+   "book": "181",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Biggs, etal, Kenneth E.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Partial Assign.",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beal, etal, Carlton",
+   "grantor": "BTA Oil Producers, etal",
+   "kind": "O/R Int.",
+   "inst_date": "10 3 78",
+   "file_date": "10 31 78",
+   "file_time": "",
+   "book": "181",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Biggs, etal, Kenneth E.",
+   "grantor": "Parker & Parsley, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 30 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17 at top left. Reverse General Index to Deeds, Martin County, Texas. One line (Bevers, etal, Lillian I.; Lillian I. Bevers, etal; 4 18 78) is struck through and marked Error, so omitted. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1312,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 172,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harvard, et al, H. Lee",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Assign",
+   "inst_date": "3 24 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "647",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Harvard, et al, H. Lee",
+   "grantor": "Henry Petroleum Corp",
+   "kind": "Assign",
+   "inst_date": "4 19 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "651",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hartwell, et al, Chas. M.",
+   "grantor": "Cities Service Co.",
+   "kind": "P.O.A.",
+   "inst_date": "8 30 77",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "?",
+   "remarks": "Description: See Record; page number overwritten/corrected, hard to read"
+  },
+  {
+   "grantee": "Harrill, etux, George B.",
+   "grantor": "Marvin Standefer, Jr., etux",
+   "kind": "W.D.",
+   "inst_date": "10 20 78",
+   "file_date": "10 27 78",
+   "file_time": "",
+   "book": "181",
+   "page": "545",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hart, et al, Bonita Mae",
+   "grantor": "J. P. Stroud, et al",
+   "kind": "M.D.",
+   "inst_date": "10 31 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "91",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Harrison, et al, P.E.",
+   "grantor": "M&F Oil Corp, et al",
+   "kind": "Agmt to assign O&G Lse",
+   "inst_date": "10 18 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "345",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Harrison, et al, P.E.",
+   "grantor": "M&F Oil Corp, et al",
+   "kind": "Agmt to assign O&G Lse",
+   "inst_date": "10 18 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "348",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Harris, et al, Dr. Roger",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial assign O&G Lse",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 55. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee section Har-Hart. Kind entries in rows 6-8 are small handwritten and partly illegible, so the readings are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 933,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

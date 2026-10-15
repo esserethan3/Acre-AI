@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 444,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "York, F.R.",
+   "grantor": "Jones + Lyons",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 6 79",
+   "file_date": "10 5 79",
+   "file_time": "",
+   "book": "188",
+   "page": "134",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yuska, et al, Lavenia",
+   "grantor": "MBF oil Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "11 28 79",
+   "file_date": "1 15 80",
+   "file_time": "",
+   "book": "191",
+   "page": "276",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "5 22 80",
+   "file_date": "7 10 80",
+   "file_time": "",
+   "book": "198",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, John W.",
+   "grantor": "Cities Service Co.",
+   "kind": "Position of Primary P.O.A.",
+   "inst_date": "6 30 80",
+   "file_date": "7 17 80",
+   "file_time": "",
+   "book": "198",
+   "page": "698",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "York, et al, F.R.",
+   "grantor": "William H. Marble, Trustee",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "7 21 80",
+   "file_date": "7 25 80",
+   "file_time": "",
+   "book": "199",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 2 80",
+   "file_date": "10 15 80",
+   "file_time": "",
+   "book": "201",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 1 80",
+   "file_date": "1 16 81",
+   "file_time": "",
+   "book": "203",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 1 80",
+   "file_date": "2 5 81",
+   "file_time": "",
+   "book": "203",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 1 80",
+   "file_date": "2 5 81",
+   "file_time": "",
+   "book": "203",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 22 80",
+   "file_date": "3 25 81",
+   "file_time": "",
+   "book": "205",
+   "page": "238",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "6 1 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "6 1 81",
+   "file_date": "6 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, Rosie",
+   "grantor": "Cleo Scurlark, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 30 81",
+   "file_date": "10 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "699",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 73. Remainder of page blank. Kind-of-instrument entries are small and partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1350,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

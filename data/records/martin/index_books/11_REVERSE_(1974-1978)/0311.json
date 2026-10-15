@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 311,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips, et al, Fred",
+   "grantor": "Edgar Phillips, et ux",
+   "kind": "Correction Deed",
+   "inst_date": "2 9 72",
+   "file_date": "1 31 74",
+   "file_time": "",
+   "book": "152",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Edgar Allen",
+   "grantor": "Edgar Phillips, et ux",
+   "kind": "Correction Deed",
+   "inst_date": "2 9 72",
+   "file_date": "1 31 74",
+   "file_time": "",
+   "book": "152",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Maine Trustee",
+   "grantor": "Virginia B Madison, et al",
+   "kind": "Trust Agreement",
+   "inst_date": "7 26 73",
+   "file_date": "3 4 74",
+   "file_time": "",
+   "book": "153",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Jriggw Vonce",
+   "grantor": "Fred Vandaburg, Co-Indep. Exec, et al",
+   "kind": "Deed",
+   "inst_date": "5 30 74",
+   "file_date": "8 5 74",
+   "file_time": "",
+   "book": "156",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Bill D.",
+   "grantor": "Federal Life Insurance (Mutual)",
+   "kind": "Assign O/R",
+   "inst_date": "9 30 74",
+   "file_date": "10 14 74",
+   "file_time": "",
+   "book": "158",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Jean Bonge",
+   "grantor": "Federal Life Insurance (Mutual)",
+   "kind": "Assign O/R",
+   "inst_date": "9 30 74",
+   "file_date": "10 14 74",
+   "file_time": "",
+   "book": "158",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et ux, George",
+   "grantor": "S. M. Wilkinson",
+   "kind": "Rel. of V.L.",
+   "inst_date": "3 14 75",
+   "file_date": "3 24 75",
+   "file_time": "",
+   "book": "160",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Cynthia, Trustee",
+   "grantor": "Jimmie Lee Phillips",
+   "kind": "Assign. O&G Ext.",
+   "inst_date": "5 13 75",
+   "file_date": "5 20 75",
+   "file_time": "",
+   "book": "161",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Aron Lee, by Trustee",
+   "grantor": "Jimmie Lee Phillips",
+   "kind": "Assign. O&G Ext.",
+   "inst_date": "5 13 75",
+   "file_date": "5 20 75",
+   "file_time": "",
+   "book": "161",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et ux, George",
+   "grantor": "First Nat'l Bank of Stanton",
+   "kind": "Release V.L.",
+   "inst_date": "7 16 75",
+   "file_date": "8 4 75",
+   "file_time": "",
+   "book": "163",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Cynthia, Trustee",
+   "grantor": "Jimmie Lee Phillips",
+   "kind": "Assign",
+   "inst_date": "8 25 75",
+   "file_date": "9 9 75",
+   "file_time": "",
+   "book": "163",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Aron Lee, by Trustee",
+   "grantor": "Jimmie Lee Phillips",
+   "kind": "Assign",
+   "inst_date": "8 25 75",
+   "file_date": "9 9 75",
+   "file_time": "",
+   "book": "163",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelan, et al, D. L., Indiv. & Indep. Exec.",
+   "grantor": "Jimmy Heald, et al",
+   "kind": "Pooling Agree.",
+   "inst_date": "12 31 75",
+   "file_date": "3 24 76",
+   "file_time": "",
+   "book": "167",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelan, et al, J. D. Reid, w/w by Indep. Exec.",
+   "grantor": "Jimmy Heald, et al",
+   "kind": "Pooling Agree.",
+   "inst_date": "12 31 75",
+   "file_date": "3 24 76",
+   "file_time": "",
+   "book": "167",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phelan, et al, Carl L.",
+   "grantor": "Jimmy Heald, et al",
+   "kind": "Pooling Agree.",
+   "inst_date": "12 31 75",
+   "file_date": "3 24 76",
+   "file_time": "",
+   "book": "167",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum, Company",
+   "grantor": "T. D. Barnhill, et ux",
+   "kind": "R. O.W. Grant",
+   "inst_date": "4 5 76",
+   "file_date": "4 13 76",
+   "file_time": "",
+   "book": "167",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum, Company",
+   "grantor": "Catharine McKenny Williams, et al",
+   "kind": "R. O.W. Grant",
+   "inst_date": "3 30 76",
+   "file_date": "4 13 76",
+   "file_time": "",
+   "book": "167",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phipps, et al, Julie Ann, by Guardian",
+   "grantor": "Champlin Exploration Inc",
+   "kind": "Rel. O&G L.",
+   "inst_date": "3 31 76",
+   "file_date": "4 19 76",
+   "file_time": "",
+   "book": "167",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Jack, Indiv. & Atty-in-fact",
+   "grantor": "Cities Service Company",
+   "kind": "P.O.A.",
+   "inst_date": "7 11 75",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "173",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Ross",
+   "grantor": "Nayle Stone, et al",
+   "kind": "MM&L",
+   "inst_date": "5 2 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "7",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Jack",
+   "grantor": "Cities Service Co.",
+   "kind": "P.O.A.",
+   "inst_date": "8 30 77",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Place, et al, Jack R.",
+   "grantor": "Cities Service Co.",
+   "kind": "P.O.A.",
+   "inst_date": "8 30 77",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 77. Cotco Universal Index. Grantee/Grantor columns; 'Description of Land' column carries 'See Record'. Some handwriting uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2367,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

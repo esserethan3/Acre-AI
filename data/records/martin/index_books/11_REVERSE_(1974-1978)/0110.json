@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 110,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ellington, E. D., Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/c Probate",
+   "inst_date": "1 8 74",
+   "file_date": "1 30 74",
+   "file_time": "",
+   "book": "152",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et ux, David",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W. D.",
+   "inst_date": "4 25 74",
+   "file_date": "4 29 74",
+   "file_time": "",
+   "book": "154",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elkin, et al, Francis Caldwell",
+   "grantor": "Midland Natl. Bank, Trustee",
+   "kind": "Pay. Deed",
+   "inst_date": "2 1 75",
+   "file_date": "2 10 75",
+   "file_time": "",
+   "book": "160",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, Glynda Sue",
+   "grantor": "J. P. Stroud",
+   "kind": "W. D. Reserving Life Estate",
+   "inst_date": "4 22 75",
+   "file_date": "4 22 75",
+   "file_time": "",
+   "book": "161",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elmore, et al, Charles D.",
+   "grantor": "Murphy & Rochester, Inc.",
+   "kind": "W. D.",
+   "inst_date": "2 19 76",
+   "file_date": "2 24 76",
+   "file_time": "",
+   "book": "166",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elliott, John Robert",
+   "grantor": "Midland Natl Bank, Trustee et al",
+   "kind": "Deed",
+   "inst_date": "3 22 76",
+   "file_date": "3 26 76",
+   "file_time": "",
+   "book": "167",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, Joe David",
+   "grantor": "Jere Elrod, et al",
+   "kind": "M. D.",
+   "inst_date": "12 20 76",
+   "file_date": "2 2 77",
+   "file_time": "",
+   "book": "172",
+   "page": "6",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellard, E. D.",
+   "grantor": "Sdm Pipe & Supply, Inc.",
+   "kind": "O/R. Assign",
+   "inst_date": "1 2 77",
+   "file_date": "3 22 77",
+   "file_time": "",
+   "book": "172",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis, Joyce Lankford",
+   "grantor": "Joe Padillaw, et ux",
+   "kind": "W. D.",
+   "inst_date": "7 18 77",
+   "file_date": "7 19 77",
+   "file_time": "",
+   "book": "174",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, Janice",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W. D. Correction",
+   "inst_date": "2 - 78",
+   "file_date": "2 6 78",
+   "file_time": "",
+   "book": "177",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elkin, Zachariah Terry, dec'd",
+   "grantor": "In A. Est of",
+   "kind": "C/c Probate",
+   "inst_date": "6 1 78",
+   "file_date": "6 6 78",
+   "file_time": "",
+   "book": "179",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elliott, Charles",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W. D.",
+   "inst_date": "4 7 78",
+   "file_date": "7 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, Glenda Sue",
+   "grantor": "J. P. Stroud, et al",
+   "kind": "M. D.",
+   "inst_date": "10 31 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "91",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 5 of Reverse General Index to Deeds, Martin County, Texas. The 'Description of land' column is filled with 'See Record' and is entered under remarks. No hour/min column is present. Handwriting is hard to read in places, so some names and numbers are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1368,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

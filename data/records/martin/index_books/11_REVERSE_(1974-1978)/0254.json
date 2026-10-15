@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 254,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Marcum, etal, Larry S.",
+   "grantor": "Gordon Marcum",
+   "kind": "Assign. O+G Lse. Gen. Rights",
+   "inst_date": "1 1 78",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Gordon G. II",
+   "grantor": "Gordon Marcum",
+   "kind": "Assign. O+G+ Min. Rights",
+   "inst_date": "1 1 78",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "150",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Larry S.",
+   "grantor": "Gordon Marcum",
+   "kind": "Assign. O+G+ Min. Rights",
+   "inst_date": "1 1 78",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "150",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Gordon G. II",
+   "grantor": "Gordon Marcum",
+   "kind": "Corr. Assign. O+G+ O.R.",
+   "inst_date": "1 1 78",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Larry S.",
+   "grantor": "Gordon Marcum",
+   "kind": "Corr. Assign. O+G+ Operating Rights",
+   "inst_date": "1 1 78",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Gordon by Trustee",
+   "grantor": "Marcum Drilling Co., Trustee, etal",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 15 77",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Delton D. Trustee",
+   "grantor": "Marcum Drilling Co., Trustee, etal",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 15 77",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Larry S. by Trustee",
+   "grantor": "Marcum Drilling Co., Trustee, etal",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 15 77",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Gordon G. II by Trustee",
+   "grantor": "Marcum Drilling Co., Trustee, etal",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 15 77",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, David W. by Trustee",
+   "grantor": "Marcum Drilling Co., Trustee, etal",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 15 77",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Gordon G. II",
+   "grantor": "Gordon Marcum, etal",
+   "kind": "Assign. O+G Operating Rights",
+   "inst_date": "1 1 78",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum, etal, Larry S.",
+   "grantor": "Gordon Marcum, etal",
+   "kind": "Assign. O+G Operating Rights",
+   "inst_date": "1 1 78",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marquez, et ux, Daniel",
+   "grantor": "City of Stanton, Texas",
+   "kind": "Special W.D.",
+   "inst_date": "2 3 78",
+   "file_date": "5 19 78",
+   "file_time": "",
+   "book": "179",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, etal, Tony A.",
+   "grantor": "Betty A. Martin, etal",
+   "kind": "Deed & Assign.",
+   "inst_date": "1 1 78",
+   "file_date": "6 23 78",
+   "file_time": "",
+   "book": "179",
+   "page": "822",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, etal, Betty L.",
+   "grantor": "Tony A. Martin, etal",
+   "kind": "Deed & Assign.",
+   "inst_date": "1 1 78",
+   "file_date": "6 23 78",
+   "file_time": "",
+   "book": "179",
+   "page": "822",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marquez, etal, Raymon",
+   "grantor": "Raymon Marquez, etal",
+   "kind": "M&NX",
+   "inst_date": "7 20 78",
+   "file_date": "7 25 78",
+   "file_time": "",
+   "book": "8",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marston, etal, Hunter S., Jr.",
+   "grantor": "Ted Weiner DBA Ted Weiner Oil Properties",
+   "kind": "Partial Assign.",
+   "inst_date": "9 1 77",
+   "file_date": "8 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marston, etal, Hunter S., Jr.",
+   "grantor": "Ted Weiner DBA Ted Weiner Oil Properties",
+   "kind": "Partial Assign.",
+   "inst_date": "3 24 78",
+   "file_date": "9 6 78",
+   "file_time": "",
+   "book": "180",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martinez, Isidro",
+   "grantor": "L. W. Haistip",
+   "kind": "W.D.",
+   "inst_date": "9 21 78",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, etal, Tony A.",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign. O/R",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, etal, Tony A.",
+   "grantor": "Sam H. Snoddy",
+   "kind": "Partial Assign. O&G",
+   "inst_date": "10 19 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "456",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marshall, Colletta Lake Ray",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min. D.",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "603",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21. Heading: Reverse General Index to Deeds, Martin County, Texas. One line (Marcum Drilling Co., Trustee / Marcum Drilling Co., 1 1 78, filed 1 16 78, 177/219) is struck through and marked Error, so it is omitted. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2434,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 102,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Drossos, etal, Angelo",
+   "grantor": "Herschel B. Bernard, Trustee",
+   "kind": "Part. Assg. of D.O.T.",
+   "inst_date": "5 1 74",
+   "file_date": "8 1 74",
+   "file_time": "",
+   "book": "156",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drossos, etal, Angelo",
+   "grantor": "Herschel B. Bernard, Trustee",
+   "kind": "Part. Assg. of D.O.T.",
+   "inst_date": "5 1 74",
+   "file_date": "8 1 74",
+   "file_time": "",
+   "book": "156",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drossos, etal, Angelo",
+   "grantor": "Herschel B. Bernard, Trustee",
+   "kind": "Part. Assg. of D.O.T.",
+   "inst_date": "5 1 74",
+   "file_date": "8 1 74",
+   "file_time": "",
+   "book": "156",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Drisko, Phillip",
+   "grantor": "Idna Drisko",
+   "kind": "B/C Decree of Divorce",
+   "inst_date": "6 19 75",
+   "file_date": "6 19 75",
+   "file_time": "",
+   "book": "162",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driggers, et ux, J. W.",
+   "grantor": "M. I. Yell, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 26 75",
+   "file_date": "6 27 75",
+   "file_time": "",
+   "book": "162",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driscoll, Edward T.",
+   "grantor": "Sale Investment Co., etal",
+   "kind": "Rel. of Lease",
+   "inst_date": "11 13 75",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dricoll, etal, Edward T.",
+   "grantor": "Edward T. Driscoll, etal",
+   "kind": "Stipulation Interest",
+   "inst_date": "12 19 75",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Driscoll, ? ?",
+   "grantor": "Hulda M. Deceased,) In Re: Est. of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "12 18 75",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "591",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73, Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (filled 'See Record') and No. of Acres (blank). Last row's grantee is partly obscured. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 921,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

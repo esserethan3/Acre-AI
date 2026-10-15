@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 183,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Herd, et al, J. H.",
+   "grantor": "Adols Sperbony, Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 78",
+   "file_date": "12 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "665",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only the first ruled line has an entry; the rest are blank. The 'No. of Acres or Lot or Blk' column has a struck-over or illegible mark. The description column reads 'See Record'. Handwritten names are hard to read, so the grantor spelling is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 240,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KbDkji4vDuyveyHiGay6iK"
+ },
+ "read": "2026-10-15 14:31"
+}

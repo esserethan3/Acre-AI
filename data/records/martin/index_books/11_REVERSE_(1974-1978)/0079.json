@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 79,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Currie, Margaret A., dec'd",
+   "grantor": "Estate of",
+   "kind": "C/c Probate",
+   "inst_date": "2 4 74",
+   "file_date": "2 6 74",
+   "file_time": "",
+   "book": "152",
+   "page": "181",
+   "remarks": "See Record; acres column: S/A Probate"
+  },
+  {
+   "grantee": "Currie, Margaret A., dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/c Oath Succ. Exec.",
+   "inst_date": "8 26 64",
+   "file_date": "9 3 74",
+   "file_time": "",
+   "book": "157",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, Robert W., dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/c Probate Proceedings",
+   "inst_date": "9 10 74",
+   "file_date": "9 11 74",
+   "file_time": "",
+   "book": "157",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, et al, Robert W.",
+   "grantor": "Myra Robinson, Indiv. + Indep. Exec., et al",
+   "kind": "Rel. O&L",
+   "inst_date": "9 26 74",
+   "file_date": "11 11 74",
+   "file_time": "",
+   "book": "158",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Media",
+   "grantor": "J. M. Meek",
+   "kind": "Royalty Deed",
+   "inst_date": "4 4 75",
+   "file_date": "4 4 75",
+   "file_time": "",
+   "book": "160",
+   "page": "750",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Media",
+   "grantor": "J. M. Meek",
+   "kind": "Royalty Deed",
+   "inst_date": "4 4 75",
+   "file_date": "4 4 75",
+   "file_time": "",
+   "book": "160",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cullison, et ux, Roy B.",
+   "grantor": "City of Stanton",
+   "kind": "Special W.D.",
+   "inst_date": "4 29 75",
+   "file_date": "5 1 75",
+   "file_time": "",
+   "book": "161",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Media",
+   "grantor": "J. M. Meek",
+   "kind": "R/R",
+   "inst_date": "11 20 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Media",
+   "grantor": "J. M. Meek",
+   "kind": "Gift Deed",
+   "inst_date": "11 20 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Media",
+   "grantor": "J. M. Meek, Indiv. & Admin., et al",
+   "kind": "M.D.",
+   "inst_date": "11 20 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Media",
+   "grantor": "J. M. Meek, Indiv. & Admin., et al",
+   "kind": "R.D.",
+   "inst_date": "11 26 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Media",
+   "grantor": "J. M. Meek, Indiv. & Admin., et al",
+   "kind": "R.D.",
+   "inst_date": "11 26 75",
+   "file_date": "12 1 75",
+   "file_time": "",
+   "book": "164",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Media",
+   "grantor": "J. M. Meek",
+   "kind": "W.D.",
+   "inst_date": "1 9 76",
+   "file_date": "1 9 76",
+   "file_time": "",
+   "book": "165",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, et al, Mamie Pearl",
+   "grantor": "Coquina 74-A Exploration Program, et al",
+   "kind": "Rel. O.&G.L.",
+   "inst_date": "2 6 76",
+   "file_date": "2 16 76",
+   "file_time": "",
+   "book": "166",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currey, et al, William 2",
+   "grantor": "Sam B. Parham, et al",
+   "kind": "W.D.",
+   "inst_date": "2 25 76",
+   "file_date": "2 27 76",
+   "file_time": "",
+   "book": "166",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cutler, Mark L.",
+   "grantor": "Michael J. MacFarland",
+   "kind": "Assign. O&G L.",
+   "inst_date": "6 30 76",
+   "file_date": "8 2 76",
+   "file_time": "",
+   "book": "168",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, George M.",
+   "grantor": "George Phillips, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 20 76",
+   "file_date": "9 20 76",
+   "file_time": "",
+   "book": "169",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cuneo, Lawrence A. (Trustee)",
+   "grantor": "Lawrence A. Cuneo",
+   "kind": "R.D.",
+   "inst_date": "7 31 76",
+   "file_date": "11 15 76",
+   "file_time": "",
+   "book": "170",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cuneo, Francis J. (Trustee)",
+   "grantor": "Frances J. Cuneo",
+   "kind": "R.D.",
+   "inst_date": "7 31 76",
+   "file_date": "11 15 76",
+   "file_time": "",
+   "book": "170",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Culp, et al, Janice Marie",
+   "grantor": "Loyd M. Wiggins, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 20 76",
+   "file_date": "12 23 76",
+   "file_time": "",
+   "book": "171",
+   "page": "294",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Culp, et al, Janice Marie",
+   "grantor": "Loyd M. Wiggins, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 17 77",
+   "file_date": "2 3 77",
+   "file_time": "",
+   "book": "172",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cummings, et al, Ethel M.",
+   "grantor": "Parker & Parsley, Inc.",
+   "kind": "Assign",
+   "inst_date": "10 30 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns. No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2240,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

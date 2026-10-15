@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 124,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Foster, et al, John",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Correction Partial Assign",
+   "inst_date": "9 16 77",
+   "file_date": "9 19 77",
+   "file_time": "",
+   "book": "175",
+   "page": "445",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Foster, et ux, Bennie L.",
+   "grantor": "Big Spring Savings Assn.",
+   "kind": "Release",
+   "inst_date": "11 9 77",
+   "file_date": "11 9 77",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "927",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Foster, et al, John",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. Int. O&G L",
+   "inst_date": "3 1 77",
+   "file_date": "12 9 77",
+   "file_time": "",
+   "book": "176",
+   "page": "600",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Foster, et al, Billie Fern",
+   "grantor": "Murray Cook, et ux",
+   "kind": "M.D.",
+   "inst_date": "2 3 78",
+   "file_date": "2 8 78",
+   "file_time": "",
+   "book": "177",
+   "page": "445",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Foster, et al, John W.",
+   "grantor": "Parker & Parsley, et al",
+   "kind": "Assign. Int. O&G L",
+   "inst_date": "12 15 77",
+   "file_date": "3 1 78",
+   "file_time": "",
+   "book": "178",
+   "page": "245",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Foster, et al, John W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "733",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fortune, et al, Vera",
+   "grantor": "Sigma Fortune, et al",
+   "kind": "MM L Partial Assign",
+   "inst_date": "4 11 78",
+   "file_date": "4 21 78",
+   "file_time": "",
+   "book": "MM ?",
+   "page": "923",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Foster, et al, John W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign",
+   "inst_date": "6 20 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "156",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Forester, Edward H., decd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "8 2 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "497",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fortino, Vena",
+   "grantor": "Lucille Bradshaw",
+   "kind": "P.O.A.",
+   "inst_date": "9 12 77",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "291",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fortune, Vena",
+   "grantor": "Cherry Lou Strickland",
+   "kind": "P.O.A.",
+   "inst_date": "9 13 77",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "293",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Foster, Bobby",
+   "grantor": "Miller Oil Co. (aka Miller Exploration Co.)",
+   "kind": "Assign O&G L",
+   "inst_date": "1 15 78",
+   "file_date": "10 19 78",
+   "file_time": "",
+   "book": "181",
+   "page": "477",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Foster, et al, John",
+   "grantor": "Parker & Parsley, Inc.",
+   "kind": "Assign",
+   "inst_date": "10 30 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "613",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 25. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Foster/Fortune/Forester/Fortino. Handwritten; some readings uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1385,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

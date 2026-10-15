@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 213,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kaderli, James Nicholas (dec'd)",
+   "grantor": "In Re: Estate of",
+   "kind": "Cf Probate Proceedings",
+   "inst_date": "7 22 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaderli, Alta Mildred (dec'd)",
+   "grantor": "In Re: Estate of",
+   "kind": "Cf Probate Proceedings",
+   "inst_date": "7 24 74",
+   "file_date": "7 25 74",
+   "file_time": "",
+   "book": "156",
+   "page": "308",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaderli, H. Hilton, Sr.",
+   "grantor": "Pearl Laird Williams",
+   "kind": "W.D.",
+   "inst_date": "3 1 75",
+   "file_date": "3 13 75",
+   "file_time": "",
+   "book": "160",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaderli, H. Hilton, Sr.",
+   "grantor": "Alton Turner",
+   "kind": "Q.C.D.",
+   "inst_date": "3 5 75",
+   "file_date": "3 13 75",
+   "file_time": "",
+   "book": "160",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaplan, Sanford",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign. O+G L",
+   "inst_date": "2 1 77",
+   "file_date": "1 24 77",
+   "file_time": "",
+   "book": "171",
+   "page": "781",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaplan, Sanford",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign. O+G L",
+   "inst_date": "2 1 77",
+   "file_date": "1 26 77",
+   "file_time": "",
+   "book": "171",
+   "page": "853",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kanstunier, E. W.",
+   "grantor": "S&M Pipe + Supply, Inc.",
+   "kind": "Assign. ORR",
+   "inst_date": "1 2 77",
+   "file_date": "3 22 77",
+   "file_time": "",
+   "book": "172",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kastner, et al, Dd, Indiv. + as atty-in-fact",
+   "grantor": "Cities Service Company",
+   "kind": "P.O.A.",
+   "inst_date": "2 11 75",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "173",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kayem, et al, Robin Suzanne",
+   "grantor": "Parker & Parsley, a partnership, et al",
+   "kind": "Assign. O&G M&L",
+   "inst_date": "7 12 77",
+   "file_date": "7 18 77",
+   "file_time": "",
+   "book": "174",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kayem, et al, Stacey Caroline",
+   "grantor": "Parker & Parsley, a partnership, et al",
+   "kind": "Assign. O&G M&L",
+   "inst_date": "7 12 77",
+   "file_date": "7 18 77",
+   "file_time": "",
+   "book": "174",
+   "page": "571",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (entries all 'See Record') and No. of Acres (blank). Remaining lines blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1132,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

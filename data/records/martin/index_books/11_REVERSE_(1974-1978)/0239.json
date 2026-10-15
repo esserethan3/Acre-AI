@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 239,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK 1972 \"B\" Exploration Program, etal",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK 1972 \"B\" Exploration Program, etal",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK 1972 \"B\" Exploration Program, etal",
+   "kind": "Assign.",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK 1972 \"B\" Exploration Program, etal",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK 1972 \"B\" Exploration Program, etal",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK 1972 \"B\" Exploration Program, etal",
+   "kind": "Assign.",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Limon, etal, Hulen",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "281",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 7. The 'Description of Land' column holds 'See Record', recorded in remarks. No acreage entries and no filing times. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1359,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

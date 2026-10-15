@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 93,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "D'Amato, Anthony",
+   "grantor": "City of Stanton",
+   "kind": "Special W.D.",
+   "inst_date": "12 27 74",
+   "file_date": "1 3 75",
+   "file_time": "",
+   "book": "159",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daly, et al, Mary Maxine Lindley",
+   "grantor": "Tom Brown Inc.",
+   "kind": "Rel. O.G.&M.L.",
+   "inst_date": "5 23 75",
+   "file_date": "5 27 75",
+   "file_time": "",
+   "book": "161",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daily, etal, Paul",
+   "grantor": "Coquina 74 A Exploration Program, et al",
+   "kind": "Rel. O.G. & M.L.",
+   "inst_date": "2 6 76",
+   "file_date": "2 16 76",
+   "file_time": "",
+   "book": "166",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, Tommie M.",
+   "grantor": "Charlie W. Welch, etal",
+   "kind": "W.D.",
+   "inst_date": "10 1 76",
+   "file_date": "10 22 76",
+   "file_time": "",
+   "book": "170",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dailey, et al, Paul",
+   "grantor": "Richard O. Hamousek, Indiv & agent & atty-in-fact, etal",
+   "kind": "Release O&G L",
+   "inst_date": "2 23 77",
+   "file_date": "3 2 77",
+   "file_time": "",
+   "book": "172",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D'Amato, etal, Antonio",
+   "grantor": "J. W. Atkins, etal",
+   "kind": "Contract of Purchase & Sale",
+   "inst_date": "1 15 66",
+   "file_date": "6 8 77",
+   "file_time": "",
+   "book": "174",
+   "page": "206",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dalmont, etal, Louise Schmidt, Indiv & as Indep exec.",
+   "grantor": "David Gaskin",
+   "kind": "Release O&G L",
+   "inst_date": "5 24 77",
+   "file_date": "6 17 77",
+   "file_time": "",
+   "book": "174",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dalmont, etal, W. H. by Indp Exec.",
+   "grantor": "David Gaskin",
+   "kind": "Release O&G L",
+   "inst_date": "5 24 77",
+   "file_date": "6 17 77",
+   "file_time": "",
+   "book": "174",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D'Amato, etal, Tony",
+   "grantor": "Anthony D'Amato, ux",
+   "kind": "W.D.",
+   "inst_date": "11 3 77",
+   "file_date": "11 3 77",
+   "file_time": "",
+   "book": "176",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walley, etal, Wesley sole Remaining Partner",
+   "grantor": "Julia H. Lemon",
+   "kind": "Partial Assign",
+   "inst_date": "3 1 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "178",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D'Amato, etal, Tony, Indiv +",
+   "grantor": "Tony D'Amato, etal Indiv & sole remaining partner",
+   "kind": "Contract Lease Purchase",
+   "inst_date": "7 20 78",
+   "file_date": "7 20 78",
+   "file_time": "",
+   "book": "180",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daily, etal, Richard L.",
+   "grantor": "Estoril Producing Corp.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "11 6 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "111",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into surname and given name columns. Remaining lines blank. Description column reads 'See Record' on every entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1336,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

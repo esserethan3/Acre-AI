@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 212,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Inter-Lake Fund, Inc., et al",
+   "grantor": "Hanover Petroleum Corp., et al",
+   "kind": "Conveyance of Production Payment",
+   "inst_date": "12 29 77",
+   "file_date": "2 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Company",
+   "grantor": "J. H. Burrow, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "3 9 78",
+   "file_date": "3 6 78",
+   "file_time": "",
+   "book": "178",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnston Oil Corp",
+   "grantor": "Mary M. Johnston",
+   "kind": "Assign O+G L.",
+   "inst_date": "4 1 78",
+   "file_date": "3 14 78",
+   "file_time": "",
+   "book": "178",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Jerry Eugene Mancill, et al",
+   "kind": "O,G+M L.",
+   "inst_date": "3 12 78",
+   "file_date": "3 16 78",
+   "file_time": "",
+   "book": "178",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "J. H. Hurd",
+   "kind": "Assign.",
+   "inst_date": "8 17 76",
+   "file_date": "4 14 78",
+   "file_time": "",
+   "book": "128",
+   "page": "666",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnston Oil Co.",
+   "grantor": "Mary M. Johnston",
+   "kind": "Assign. O+G L.",
+   "inst_date": "5 1 78",
+   "file_date": "4 19 78",
+   "file_time": "",
+   "book": "178",
+   "page": "703",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Interpublic Group of Companies, et al",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O+G L.",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "198",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnston Oil Co.",
+   "grantor": "Mary M. Johnston",
+   "kind": "Assign.",
+   "inst_date": "3 1 78",
+   "file_date": "4 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnston Oil Co.",
+   "grantor": "Mary M. Johnston",
+   "kind": "Correction Assign. O+G L.",
+   "inst_date": "4 1 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "179",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Indiana Farm Bureau Coop. Assoc., Inc.",
+   "grantor": "CAM Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "3 1 78",
+   "file_date": "5 26 78",
+   "file_time": "",
+   "book": "179",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Rufus J. Green, Trustee, et al",
+   "kind": "O,G+M L.",
+   "inst_date": "6 27 78",
+   "file_date": "7 21 78",
+   "file_time": "",
+   "book": "180",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Rufus J. Green, Trustee, et al",
+   "kind": "O,G+M L.",
+   "inst_date": "6 27 78",
+   "file_date": "7 21 78",
+   "file_time": "",
+   "book": "180",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Lois Marie Locke, et al",
+   "kind": "O,G+M L.",
+   "inst_date": "6 27 78",
+   "file_date": "9 13 78",
+   "file_time": "",
+   "book": "181",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Elmer Dyer, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "10 20 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "96",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Elmer Dyer, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "10 20 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Elmer Dyer, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "10 20 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Elmer Dyer, et ux",
+   "kind": "O,G+M L.",
+   "inst_date": "10 20 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "John Morgan Hale",
+   "kind": "O,G+M L.",
+   "inst_date": "10 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "108",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Imperial Bowling Co, et al",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign. O+G L.",
+   "inst_date": "10 11 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "D. C. Johnson",
+   "kind": "O,G+M L.",
+   "inst_date": "10 20 78",
+   "file_date": "12 11 78",
+   "file_time": "",
+   "book": "182",
+   "page": "657",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 107 at top right. Kind and some handwritten values are uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2022,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

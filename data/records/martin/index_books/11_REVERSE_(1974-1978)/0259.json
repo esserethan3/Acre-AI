@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 259,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McDonald, et al, G. K.",
+   "grantor": "William N. Beach",
+   "kind": "Assign.",
+   "inst_date": "5 20 74",
+   "file_date": "6 11 74",
+   "file_time": "",
+   "book": "155",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Francis J.",
+   "grantor": "Arnold I. Sikes",
+   "kind": "Assign.",
+   "inst_date": "1 1 75",
+   "file_date": "2 28 75",
+   "file_time": "",
+   "book": "160",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G K",
+   "grantor": "William N. Beach, et al",
+   "kind": "Assign",
+   "inst_date": "5 2 75",
+   "file_date": "5 12 75",
+   "file_time": "",
+   "book": "161",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G. K.",
+   "grantor": "William N. Beach, et al",
+   "kind": "Assign",
+   "inst_date": "12 16 75",
+   "file_date": "12 18 75",
+   "file_time": "",
+   "book": "165",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G. K.",
+   "grantor": "William N. Beach, et al",
+   "kind": "Assign",
+   "inst_date": "3 5 76",
+   "file_date": "3 8 76",
+   "file_time": "",
+   "book": "166",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G. K.",
+   "grantor": "Sam S. Snoddy, et al",
+   "kind": "Correction Assign",
+   "inst_date": "3 5 76",
+   "file_date": "Re. 3 29 76",
+   "file_time": "",
+   "book": "167",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Francis J.",
+   "grantor": "Arnold I. Sikes, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "5 1 76",
+   "file_date": "6 7 76",
+   "file_time": "",
+   "book": "168",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Francis J.",
+   "grantor": "Arnold I. Sikes, et al",
+   "kind": "Assign O.R.",
+   "inst_date": "6 1 76",
+   "file_date": "6 7 76",
+   "file_time": "",
+   "book": "168",
+   "page": "60",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, Francis J.",
+   "grantor": "Arnold I. Sikes",
+   "kind": "Assign O&G L",
+   "inst_date": "8 8 76",
+   "file_date": "8 10 76",
+   "file_time": "",
+   "book": "169",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonnell, et al, Millard",
+   "grantor": "Millard McDonnell, et al",
+   "kind": "Trust Agree.",
+   "inst_date": "12 26 75",
+   "file_date": "12 3 76",
+   "file_time": "",
+   "book": "170",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonnell, et al, Millard, Jr.",
+   "grantor": "Millard McDonnell, et al",
+   "kind": "Trust Agree.",
+   "inst_date": "12 26 75",
+   "file_date": "12 3 76",
+   "file_time": "",
+   "book": "170",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonnell, et al, Wayne",
+   "grantor": "Millard McDonnell, et al",
+   "kind": "Trust Agree.",
+   "inst_date": "12 26 75",
+   "file_date": "12 3 76",
+   "file_time": "",
+   "book": "170",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonnell, et al, Wilma, dec'd (Ind. Ex. of)",
+   "grantor": "Millard McDonnell, et al",
+   "kind": "Trust Agree.",
+   "inst_date": "12 26 75",
+   "file_date": "12 3 76",
+   "file_time": "",
+   "book": "170",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonnell Trust, Wilma + Millard",
+   "grantor": "Millard McDonnell, et al",
+   "kind": "Trust Agree.",
+   "inst_date": "12 26 75",
+   "file_date": "12 3 76",
+   "file_time": "",
+   "book": "170",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G. K.",
+   "grantor": "SK Petroleum Corp.",
+   "kind": "Assign O+G L",
+   "inst_date": "4 1 75",
+   "file_date": "7 20 77",
+   "file_time": "",
+   "book": "174",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G. K.",
+   "grantor": "Hanover Petroleum Corp.",
+   "kind": "Assign Oil & Gas Lease",
+   "inst_date": "2 24 76",
+   "file_date": "7 20 77",
+   "file_time": "",
+   "book": "174",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald, et al, G. K.",
+   "grantor": "William N. Beach, et al",
+   "kind": "Assign",
+   "inst_date": "10 10 77",
+   "file_date": "10 27 77",
+   "file_time": "",
+   "book": "175",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEldowney, et al, James R., Trustee",
+   "grantor": "James R. McEldowney",
+   "kind": "M.D.",
+   "inst_date": "11 1 77",
+   "file_date": "5 26 78",
+   "file_time": "",
+   "book": "179",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEldowney, et al, James R. Revocable Trust (by Trustee)",
+   "grantor": "James R. McEldowney",
+   "kind": "M.D.",
+   "inst_date": "11 1 77",
+   "file_date": "5 26 78",
+   "file_time": "",
+   "book": "179",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEldowney, et al, James R., Trustee",
+   "grantor": "James R. McEldowney",
+   "kind": "M.D.",
+   "inst_date": "11 1 77",
+   "file_date": "5 30 78",
+   "file_time": "",
+   "book": "179",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McEldowney, et al, James R. Revocable Trust (by Trustee)",
+   "grantor": "James R. McEldowney",
+   "kind": "M.D.",
+   "inst_date": "11 1 77",
+   "file_date": "5 30 78",
+   "file_time": "",
+   "book": "179",
+   "page": "551",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31, Reverse General Index to Deeds, Martin County, Texas. Filing time column absent. Handwritten; several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2144,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

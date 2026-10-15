@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 61,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Clements, et al, W. W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Desig. & Unit",
+   "inst_date": "2 2 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "178",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clemmer, et al, Mark M.",
+   "grantor": "Mark M. Clemmer, et al",
+   "kind": "Lease Agree-",
+   "inst_date": "7 5 78",
+   "file_date": "7 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clearman, et al, Gladys Perkins Gray, Ly",
+   "grantor": "Wesley Clearman, et al",
+   "kind": "Agree.",
+   "inst_date": "6 9 78",
+   "file_date": "8 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clearman, et al, Wesley",
+   "grantor": "Wesley Clearman, et al",
+   "kind": "Agree",
+   "inst_date": "6 9 78",
+   "file_date": "8 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cleveland, et al, W. W.",
+   "grantor": "Cities Service Co.",
+   "kind": "POA",
+   "inst_date": "8 30 77",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clinton, Milton M., decd",
+   "grantor": "In Re: Est of",
+   "kind": "Cert. of Comp. Show. no Inheritance due",
+   "inst_date": "10 17 78",
+   "file_date": "10 18 78",
+   "file_time": "",
+   "book": "181",
+   "page": "476",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 47 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Rest of page blank. Handwritten entries; the kind-of-instrument cells are partly hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 683,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

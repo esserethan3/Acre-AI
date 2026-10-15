@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 252,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Manaugh, J. W.",
+   "grantor": "Billie Evelyn Herzog, et vir",
+   "kind": "O,G+M L",
+   "inst_date": "12 21 73",
+   "file_date": "2 5 74",
+   "file_time": "",
+   "book": "152",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, J. W.",
+   "grantor": "Eugene Mays, et ux",
+   "kind": "O+G L",
+   "inst_date": "4 26 74",
+   "file_date": "5 30 74",
+   "file_time": "",
+   "book": "155",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, J. W.",
+   "grantor": "Eugene Mays, et ux",
+   "kind": "Rental D.O.",
+   "inst_date": "4 26 74",
+   "file_date": "5 30 74",
+   "file_time": "",
+   "book": "155",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, J. W.",
+   "grantor": "Mary Mae Shick",
+   "kind": "Subord",
+   "inst_date": "5 15 74",
+   "file_date": "5 30 74",
+   "file_time": "",
+   "book": "155",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, J. W.",
+   "grantor": "Chaparral Drilling Co., Inc.",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "12 31 73",
+   "file_date": "7 24 74",
+   "file_time": "",
+   "book": "156",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "Charlie DeWayne Stokes, et al",
+   "kind": "Co. Mng Agre",
+   "inst_date": "8 22 74",
+   "file_date": "11 1 74",
+   "file_time": "",
+   "book": "158",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "J D Crawford, et al",
+   "kind": "Co Mng Agre",
+   "inst_date": "8 22 74",
+   "file_date": "11 1 74",
+   "file_time": "",
+   "book": "158",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "Mattie Webb, et al",
+   "kind": "Co. Mng Agre",
+   "inst_date": "8 22 74",
+   "file_date": "11 1 74",
+   "file_time": "",
+   "book": "158",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "Standard Mortgage Corp, et al",
+   "kind": "Co. Mng Agre",
+   "inst_date": "8 22 74",
+   "file_date": "11 1 74",
+   "file_time": "",
+   "book": "158",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "Edes 1971 Oil+Gas Fund Ltd, et al",
+   "kind": "Co-Mng Agre",
+   "inst_date": "8 22 74",
+   "file_date": "11 1 74",
+   "file_time": "",
+   "book": "158",
+   "page": "458",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "Mobil Oil Corp, et al",
+   "kind": "Co Mng Agre",
+   "inst_date": "8 22 74",
+   "file_date": "11 1 74",
+   "file_time": "",
+   "book": "158",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "Chaparral Drilling Co, Inc, et al",
+   "kind": "Co Mng Agre",
+   "inst_date": "8 22 74",
+   "file_date": "11 1 74",
+   "file_time": "",
+   "book": "158",
+   "page": "468",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, L. Craig",
+   "grantor": "J. W. Manaugh",
+   "kind": "Assign O&G L",
+   "inst_date": "1 1 75",
+   "file_date": "12 30 74",
+   "file_time": "",
+   "book": "159",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "Chaparral Drilling Co, Inc",
+   "kind": "Assign",
+   "inst_date": "2 1 75",
+   "file_date": "3 17 75",
+   "file_time": "",
+   "book": "160",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, Jacque W.",
+   "grantor": "Chaparral Drilling Co, Inc",
+   "kind": "Assign",
+   "inst_date": "2 1 75",
+   "file_date": "3 17 75",
+   "file_time": "",
+   "book": "160",
+   "page": "376",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "Chaparral Drilling Co, Inc",
+   "kind": "Assign",
+   "inst_date": "2 1 75",
+   "file_date": "3 17 75",
+   "file_time": "",
+   "book": "160",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, J. W.",
+   "grantor": "Arnold L. Sikes",
+   "kind": "Assign",
+   "inst_date": "5 30 75",
+   "file_date": "6 2 75",
+   "file_time": "",
+   "book": "161",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, Jacque W.",
+   "grantor": "Arnold L. Sikes",
+   "kind": "Assign O&G L",
+   "inst_date": "4 8 76",
+   "file_date": "8 10 76",
+   "file_time": "",
+   "book": "169",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manaugh, et al, J. W.",
+   "grantor": "Arnold L. Sikes",
+   "kind": "Assign O&G L",
+   "inst_date": "12 2 76",
+   "file_date": "10 28 76",
+   "file_time": "",
+   "book": "170",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manika, et al, Robert W., M.D.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign Int O&G L",
+   "inst_date": "3 1 77",
+   "file_date": "12 21 77",
+   "file_time": "",
+   "book": "176",
+   "page": "600",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). The columns Description of Land and No. of Acres are blank, apart from 'See Record' in the description column, which is recorded under remarks. Handwriting is hard to read in places, so some names and kinds are uncertain. The last grantee may be Manika or Manikas.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2162,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

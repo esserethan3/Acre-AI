@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 217,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kiser, Ruth Edward",
+   "grantor": "Esther Aline Haddock, etal",
+   "kind": "W.D.",
+   "inst_date": "4 24 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kiser, Ruth Edward",
+   "grantor": "Peggy H. Marqueda, etal Guardian",
+   "kind": "W.D.",
+   "inst_date": "3 13 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "King, etal, Mary Ann",
+   "grantor": "Anna Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "King, etal, Mary Ann",
+   "grantor": "Anna L. Puckett Hardwick",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keyland, etal, Gwynne DuBose",
+   "grantor": "James S. DuBose",
+   "kind": "Assign of O.R.",
+   "inst_date": "3 1 78",
+   "file_date": "11 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "331",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 89 at top left. Heading reads 'Reverse General Index to Deeds - Martin County, Texas'. Columns include Description of Land, No. of Acres; 'See Record' appears in Description column. Remaining lines are blank. Grantee surname 'Kiser' is a best reading of the handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 611,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GUS78WAN5D1PNAo35U3gts"
+ },
+ "read": "2026-10-15 14:31"
+}

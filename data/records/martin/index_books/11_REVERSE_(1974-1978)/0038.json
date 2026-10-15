@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 38,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bodine, etal, Leon, Trustee",
+   "grantor": "A D Brown",
+   "kind": "W.D.",
+   "inst_date": "4 3 69",
+   "file_date": "6 7 74",
+   "file_time": "",
+   "book": "155",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boffo, Frances Bowman",
+   "grantor": "Susie A. McKenney",
+   "kind": "W.D.",
+   "inst_date": "12 3 74",
+   "file_date": "12 3 74",
+   "file_time": "",
+   "book": "158",
+   "page": "791",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boffo, Frances Bowman",
+   "grantor": "Susie A. McKenney",
+   "kind": "W.D.",
+   "inst_date": "1 20 75",
+   "file_date": "1 21 75",
+   "file_time": "",
+   "book": "159",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boffo, et al, Frances Bowman",
+   "grantor": "Catherine McKenney Williams, et al",
+   "kind": "Partition Deed",
+   "inst_date": "9 1 75",
+   "file_date": "10 22 75",
+   "file_time": "",
+   "book": "164",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohannon, etal, Bill",
+   "grantor": "Arnold Z. Sikes",
+   "kind": "Assn D&M X",
+   "inst_date": "4 8 76",
+   "file_date": "8 10 76",
+   "file_time": "",
+   "book": "169",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Balin, Bob G, Sr.",
+   "grantor": "R.C. Maxson, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 11 77",
+   "file_date": "2 17 77",
+   "file_time": "",
+   "book": "172",
+   "page": "221",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 23. Heading: Reverse General Index to Deeds, Martin County, Texas. A partial entry 'Bl' at the bottom of the filled lines is a section marker with no data and is not transcribed. Filing time column is not present on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 674,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

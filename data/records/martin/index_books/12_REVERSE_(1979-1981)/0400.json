@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 400,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Taylor, et al, Phil",
+   "grantor": "Dale Lynn Iroman, et al",
+   "kind": "M+M&",
+   "inst_date": "5 - 79",
+   "file_date": "5 15 79",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, et al, Phil",
+   "grantor": "Dale Lynn Iroman, et al",
+   "kind": "DHDR",
+   "inst_date": "5 15 79",
+   "file_date": "6 5 79",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "223",
+   "remarks": "See Record; Re:"
+  },
+  {
+   "grantee": "Tanner, et al, Johnnie Lavone",
+   "grantor": "Amoco Production Co, et al",
+   "kind": "Rel. O&G M&",
+   "inst_date": "8 29 79",
+   "file_date": "8 31 79",
+   "file_time": "",
+   "book": "187",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rasmussen, et al, Carl C, Jr.",
+   "grantor": "Carl C. Rasmussen, et ux",
+   "kind": "Min. D.",
+   "inst_date": "4 5 80",
+   "file_date": "4 24 80",
+   "file_time": "",
+   "book": "195",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, Bobbye E, David",
+   "grantor": "In Re: Estate of Texas Commerce Bank Natl Assn, Ind. Exec. & Trustee, et al",
+   "kind": "Probate",
+   "inst_date": "7 22 80",
+   "file_date": "8 4 80",
+   "file_time": "",
+   "book": "199",
+   "page": "389",
+   "remarks": "See Record; c/p"
+  },
+  {
+   "grantee": "Tanner, et al, Carroll D.",
+   "grantor": "Texas Commerce Bank Natl Assn, Ind. Exec. & Trustee, et al",
+   "kind": "Rel. Lien",
+   "inst_date": "1 12 81",
+   "file_date": "3 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Topley, et al, Ronnie C.",
+   "grantor": "Opal Jones, Indiv. & Ind. Exec., et al",
+   "kind": "O&G M&",
+   "inst_date": "1 6 81",
+   "file_date": "3 19 81",
+   "file_time": "",
+   "book": "205",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, et al, Lynda",
+   "grantor": "Nora Lauderdale",
+   "kind": "Royalty Deed correction",
+   "inst_date": "11 11 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "574",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Topley, et al, Ronnie C.",
+   "grantor": "Opal Jones, Indiv. and Ind. Exec., et al",
+   "kind": "OG&ML",
+   "inst_date": "1 6 81",
+   "file_date": "12 22 81",
+   "file_time": "",
+   "book": "212",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tate, A.H. et ux",
+   "grantor": "M.G.F. Oil Corp., Successor, et al",
+   "kind": "Rel of O&G L",
+   "inst_date": "12 11 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "167",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 27. Grantee section T. Handwritten; some words uncertain. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1166,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

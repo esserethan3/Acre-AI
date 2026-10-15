@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 117,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Farquhar, Evelyn",
+   "grantor": "Chas. C. Thompson, et al, Indep. Co-Exec.",
+   "kind": "Conveyance",
+   "inst_date": "1 25 74",
+   "file_date": "2 15 74",
+   "file_time": "",
+   "book": "152",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, et al, Murray",
+   "grantor": "Cal-Mon Oil Company",
+   "kind": "Assign",
+   "inst_date": "6 20 74",
+   "file_date": "7 31 74",
+   "file_time": "",
+   "book": "156",
+   "page": "426",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, et al, Murray",
+   "grantor": "J. Earl Wilson, et al",
+   "kind": "Stip + Assign",
+   "inst_date": "12 19 74",
+   "file_date": "12 24 74",
+   "file_time": "",
+   "book": "159",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farish, et al, C. Webb",
+   "grantor": "Ernest Angelo, Jr.",
+   "kind": "Assign",
+   "inst_date": "12 31 74",
+   "file_date": "2 19 75",
+   "file_time": "",
+   "book": "160",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Faria, et al, Preston R.",
+   "grantor": "Wynone Lawson, Indiv. & Indep. Exec., et al",
+   "kind": "W.D.",
+   "inst_date": "9 2 75",
+   "file_date": "9 12 75",
+   "file_time": "",
+   "book": "163",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Faria, et al, Preston R.",
+   "grantor": "Eddy Lawson, Indiv. & Indep. Exec., et al",
+   "kind": "W.D.",
+   "inst_date": "9 2 75",
+   "file_date": "9 12 75",
+   "file_time": "",
+   "book": "163",
+   "page": "494",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, David",
+   "grantor": "John W. LeLassier",
+   "kind": "Assign",
+   "inst_date": "4 23 76",
+   "file_date": "4 29 76",
+   "file_time": "",
+   "book": "167",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, David",
+   "grantor": "W. C. Kimball",
+   "kind": "Assign O&G L",
+   "inst_date": "2 24 76",
+   "file_date": "5 20 76",
+   "file_time": "",
+   "book": "167",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, David",
+   "grantor": "W. C. Kimball",
+   "kind": "Assign O&G L",
+   "inst_date": "2 24 76",
+   "file_date": "5 20 76",
+   "file_time": "",
+   "book": "167",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farish, et al, C. Webb",
+   "grantor": "Arnold Q. Sikes",
+   "kind": "Assign O&G&M L",
+   "inst_date": "4 8 76",
+   "file_date": "8 10 76",
+   "file_time": "",
+   "book": "169",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farha, et al, E. M.",
+   "grantor": "Arnold Q. Sikes",
+   "kind": "Assign O&G&M L",
+   "inst_date": "4 8 76",
+   "file_date": "8 10 76",
+   "file_time": "",
+   "book": "169",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farley, et al, Gerald",
+   "grantor": "W. L. Davis",
+   "kind": "Partial Assign O&G",
+   "inst_date": "6 1 76",
+   "file_date": "1 10 77",
+   "file_time": "",
+   "book": "171",
+   "page": "512",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, et al, Murray",
+   "grantor": "Sam H. Snoddy",
+   "kind": "Assign O&G",
+   "inst_date": "1 14 77",
+   "file_date": "1 17 77",
+   "file_time": "",
+   "book": "171",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, et al, David",
+   "grantor": "Irma Lee Moore",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 28 77",
+   "file_date": "10 14 77",
+   "file_time": "",
+   "book": "175",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, David",
+   "grantor": "W. C. Kimball",
+   "kind": "Assign of O&G L",
+   "inst_date": "10 5 77",
+   "file_date": "10 20 77",
+   "file_time": "",
+   "book": "175",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, David",
+   "grantor": "W. C. Kimball",
+   "kind": "Assign O&G",
+   "inst_date": "11 28 77",
+   "file_date": "12 15 77",
+   "file_time": "",
+   "book": "176",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fasken, et al, Murry",
+   "grantor": "Sam H. Snoddy",
+   "kind": "Partial Assign O&G",
+   "inst_date": "10 19 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "456",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 15. Heading: Reverse General Index to Deeds, Martin County, Texas. Filing time columns not present. Handwritten entries; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1710,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

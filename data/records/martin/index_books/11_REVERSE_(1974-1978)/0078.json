@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 78,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Couch, et al, J. H., Jr.",
+   "grantor": "Joe Mabee",
+   "kind": "Tenants Consent Agree",
+   "inst_date": "6 15 77",
+   "file_date": "8 26 77",
+   "file_time": "",
+   "book": "175",
+   "page": "150",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crosthwait, et ux, Paul",
+   "grantor": "S. M. Wilkinson, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 22 77",
+   "file_date": "9 23 77",
+   "file_time": "",
+   "book": "175",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crow, Eddie",
+   "grantor": "First United Methodist Church",
+   "kind": "Deed",
+   "inst_date": "5 19 78",
+   "file_date": "6 30 78",
+   "file_time": "",
+   "book": "180",
+   "page": "71",
+   "remarks": "Stanton Tx. See record"
+  },
+  {
+   "grantee": "Crocker, et ux, Eddie",
+   "grantor": "Charles Hand, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 13 78",
+   "file_date": "12 20 78",
+   "file_time": "",
+   "book": "182",
+   "page": "841",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The description of land column is used for remarks. The filing date for row 1 is partly overwritten (8 26 77 as best read). No hour/min columns on this page. Rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 500,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

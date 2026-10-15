@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 100,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Donham, et al, C. H.",
+   "grantor": "Mobil Oil Corp",
+   "kind": "Rel. O&G L",
+   "inst_date": "5 13 75",
+   "file_date": "5 21 75",
+   "file_time": "",
+   "book": "161",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donham, et al, C. H.",
+   "grantor": "Bermuda Oil & Gas Co. et al",
+   "kind": "Rel. O&G L",
+   "inst_date": "5 14 75",
+   "file_date": "6 10 75",
+   "file_time": "",
+   "book": "161",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doggett, et ux, James R.",
+   "grantor": "Barbara Meek Welch, Indiv. & Indep. Exec. et al",
+   "kind": "W.D.",
+   "inst_date": "1 13 76",
+   "file_date": "1 15 76",
+   "file_time": "",
+   "book": "165",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donnelly, et al, W. J.",
+   "grantor": "Coquina Oil Program, et al Exploration",
+   "kind": "Rel. O&G L",
+   "inst_date": "2 6 76",
+   "file_date": "2 16 76",
+   "file_time": "",
+   "book": "166",
+   "page": "213",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 69. Only four entries; the rest of the page is blank. Description of land column reads 'See Record' for each line. Kind of instrument entries are hard to read (likely Rel. O&G L).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 523,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

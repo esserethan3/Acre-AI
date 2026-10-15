@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 REVERSE (1979-1981)",
+ "page": 416,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "V Bar Ranch, Inc.",
+   "grantor": "Mary M. Miskoff, Indiv. Exec., et al",
+   "kind": "Special W.D.",
+   "inst_date": "9 2 81",
+   "file_date": "7 13 81",
+   "file_time": "",
+   "book": "208",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Village Bank of Oklahoma City, Okla., et al",
+   "grantor": "W. J. Donnelly",
+   "kind": "Rental D.O.",
+   "inst_date": "7 13 81",
+   "file_date": "7 24 81",
+   "file_time": "",
+   "book": "208",
+   "page": "736",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp, et al",
+   "grantor": "Allied Chemical Corp, et al",
+   "kind": "Conveyance",
+   "inst_date": "12 31 79",
+   "file_date": "7 27 81",
+   "file_time": "",
+   "book": "209",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "Donald W. Graven, et ux",
+   "kind": "Assign of Income",
+   "inst_date": "12 18 80",
+   "file_date": "8 17 81",
+   "file_time": "",
+   "book": "209",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "C. M. Holcomb, et ux",
+   "kind": "Assign of Income",
+   "inst_date": "8 17 81",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "C. M. Holcomb, et al",
+   "kind": "Assign of Income",
+   "inst_date": "8 17 81",
+   "file_date": "10 7 81",
+   "file_time": "",
+   "book": "211",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Board of Regents of the University of Texas System",
+   "grantor": "F. W. Woodside",
+   "kind": "Rel",
+   "inst_date": "9 25 81",
+   "file_date": "10 8 81",
+   "file_time": "",
+   "book": "211",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veterans Land Board, State of Texas, et al",
+   "grantor": "MGF Oil Corp, et al",
+   "kind": "Pooling Agmt",
+   "inst_date": "5 18 81",
+   "file_date": "10 9 81",
+   "file_time": "",
+   "book": "211",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United Savings Assoc of Tex, et al",
+   "grantor": "Modern Exterior, et al",
+   "kind": "MML Assign",
+   "inst_date": "10 6 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Texas System, Board of Regents, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Easement",
+   "inst_date": "8 14 81",
+   "file_date": "12 4 81",
+   "file_time": "",
+   "book": "212",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "Robert B. Koger, et ux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "Robert B. Koger, et ux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "Robert B. Koger, et ux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "Robert B. Koger, et ux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "Robert B. Koger, et ux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "Robert B. Koger, et ux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "Robert B. Koger, et ux",
+   "kind": "Assign of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "215",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas, page 83. Columns: Grantee (surname/given), Grantor, Description of Land (filled 'See Record'), No. of Acres, Kind of Instrument, dates, Book, Page. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1762,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018Q6wRUpVpMcBrfUS1rdkGt"
+ },
+ "read": "2026-10-15 14:31"
+}

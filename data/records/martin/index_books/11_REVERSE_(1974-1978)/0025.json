@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 25,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bachman, et al, Stewart, Jr., Trustee",
+   "grantor": "James N. Seavers, et al",
+   "kind": "Trust Amend.",
+   "inst_date": "5 5 78",
+   "file_date": "8 15 78",
+   "file_time": "",
+   "book": "179",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baker, etux, Sammy D.",
+   "grantor": "Malcolm Irvin, etux",
+   "kind": "W.D.",
+   "inst_date": "8 15 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "544",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bailey, etal, Jimmy",
+   "grantor": "Eugene Mays, Indiv., etal",
+   "kind": "Farm Lease",
+   "inst_date": "11 8 78",
+   "file_date": "10 4 78",
+   "file_time": "",
+   "book": "181",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bailey, etal, Jimmy",
+   "grantor": "Jimmy Bailey, etal",
+   "kind": "Sublease Agree.",
+   "inst_date": "10 31 78",
+   "file_date": "11 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bales, etal, Bill J.",
+   "grantor": "Mollie J. Yater, etal",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 29 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bales, etal, Bill J.",
+   "grantor": "Joe Ann Stokes",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 29 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bales, etal, Bill J.",
+   "grantor": "Clarence J. Townsend, etux",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 4 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bales, etal, Bill J.",
+   "grantor": "Joe O'Brien, etux",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 27 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bales, etal, Bill J.",
+   "grantor": "J. J. Keith, etux",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 9 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bales, etal, Bill J.",
+   "grantor": "Willie Belle Peters aka Mrs. L. L. Peters",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 28 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bales, etal, Bill J.",
+   "grantor": "The Amon G. Carter Foundation",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 26 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "89",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 11 at top right. Columns include Description of Land, No. of Acres (blank), and no time columns. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1207,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QnpMnqVuWQDZ8T8jXfvmhJ"
+ },
+ "read": "2026-10-15 14:31"
+}

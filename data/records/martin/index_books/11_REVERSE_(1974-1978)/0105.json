@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 105,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "D&S Oil Well Servicing Inc., etal",
+   "grantor": "Marvin H. McNeety, Jr., etux",
+   "kind": "Corr. Deed",
+   "inst_date": "10 12 77",
+   "file_date": "11 8 77",
+   "file_time": "",
+   "book": "176",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ryco Petroleum Corp.",
+   "grantor": "Bob L. Boles, etal",
+   "kind": "Assign of Leases",
+   "inst_date": "12 9 77",
+   "file_date": "12 27 77",
+   "file_time": "",
+   "book": "176",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Department of Health, Education, & Welfare",
+   "grantor": "Dallas, Texas, etal (United States of America)",
+   "kind": "Lease",
+   "inst_date": "7 31 78",
+   "file_date": "8 2 78",
+   "file_time": "",
+   "book": "180",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery '73 Ltd., etal",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign Oil",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Exploration, etal",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign Oil",
+   "inst_date": "3 8 78",
+   "file_date": "10 5 78",
+   "file_time": "",
+   "book": "181",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Exploration, et al, a partnership",
+   "grantor": "Cal-Mon oil co.",
+   "kind": "Partial Assign. Oil & Gas",
+   "inst_date": "1 7 75",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "458",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dan P. Black = W. H. Black, Jr., etal",
+   "grantor": "Sam H. Snoddy",
+   "kind": "Partial Assign O&G",
+   "inst_date": "10 19 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "456",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dan P. Black = W. H. Black, Jr., etal",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign O&G",
+   "inst_date": "1 7 75",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "458",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D-8 Corp",
+   "grantor": "City of Stanton, Texas",
+   "kind": "Spec. W.D.",
+   "inst_date": "10 2 78",
+   "file_date": "12 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "668",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns used as a single field. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1010,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GLwBiGq47rp3j2dxcwePFX"
+ },
+ "read": "2026-10-15 14:31"
+}

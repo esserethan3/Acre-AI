@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 260,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McGowen, Peggy Mowers",
+   "grantor": "Leota Mowers",
+   "kind": "W.D.",
+   "inst_date": "6 29 66",
+   "file_date": "3 18 74",
+   "file_time": "",
+   "book": "153",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGowen, Peggy Mowers",
+   "grantor": "Leota Mowers",
+   "kind": "W.D.",
+   "inst_date": "6 29 66",
+   "file_date": "3 18 74",
+   "file_time": "",
+   "book": "153",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGregor, Ruby Jo",
+   "grantor": "Estelle Blevins",
+   "kind": "M.D.",
+   "inst_date": "9 26 74",
+   "file_date": "10 25 74",
+   "file_time": "",
+   "book": "158",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGuffee, Dan C.",
+   "grantor": "Ben Henderson",
+   "kind": "OG+M L",
+   "inst_date": "9 25 74",
+   "file_date": "11 25 74",
+   "file_time": "",
+   "book": "158",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGuffee, Dan C.",
+   "grantor": "Charles D. Blandford, et al",
+   "kind": "OG+M L",
+   "inst_date": "9 25 74",
+   "file_date": "11 25 74",
+   "file_time": "",
+   "book": "158",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGuffee, Dan C.",
+   "grantor": "Beulah Wallace, indiv + assuming et al Exix",
+   "kind": "OG+M L",
+   "inst_date": "9 25 74",
+   "file_date": "11 25 74",
+   "file_time": "",
+   "book": "158",
+   "page": "727",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGrath, et al, R. Searle",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial Assign OG+M L",
+   "inst_date": "3 20 75",
+   "file_date": "4 2 75",
+   "file_time": "",
+   "book": "160",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGee, Nadine",
+   "grantor": "Johnnie Lee McCale",
+   "kind": "M.D.",
+   "inst_date": "10 30 75",
+   "file_date": "11 20 75",
+   "file_time": "",
+   "book": "164",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGee, Harold D.",
+   "grantor": "GAC Trans-World Acceptance Corp.",
+   "kind": "Quit Claim Deed Assign",
+   "inst_date": "10 22 70",
+   "file_date": "8 26 76",
+   "file_time": "",
+   "book": "169",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGrimsey, Robert T.",
+   "grantor": "Leslie D. Hines, Jr.",
+   "kind": "O+G L",
+   "inst_date": "4 12 77",
+   "file_date": "5 6 77",
+   "file_time": "",
+   "book": "173",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, et al, Alexander C.",
+   "grantor": "Ted Weiner dba Ted Weiner Oil Properties)",
+   "kind": "Partial Assign",
+   "inst_date": "9 1 77",
+   "file_date": "11 21 77",
+   "file_time": "",
+   "book": "176",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGuire, et al, Denna M. by Trustee",
+   "grantor": "Marcum Drilling Co., Trustee, et al",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 16 77",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGuire, et al, Denna M. by Trustee",
+   "grantor": "Marcum Drilling Co., Trustee, et al",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 15 77",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGuire, et al, Denna M. by Trustee",
+   "grantor": "Marcum Drilling Co., Trustee, et al",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 16 77",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, et al, Alexander C.",
+   "grantor": "Ted Weiner dba Ted Weiner Oil Properties)",
+   "kind": "Partial Assign",
+   "inst_date": "9 1 77",
+   "file_date": "8 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, et al, Alexander C.",
+   "grantor": "Ted Weiner dba Ted Weiner Oil Properties)",
+   "kind": "Partial Assign",
+   "inst_date": "3 24 78",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "737",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Reverse General Index to Deeds, Martin County, Texas. Description of land column contains 'See Record' on every line; I put it in remarks. Acres column blank. No file times. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1731,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HCpFhoqqd3ECgzJHs9cGE1"
+ },
+ "read": "2026-10-15 14:31"
+}

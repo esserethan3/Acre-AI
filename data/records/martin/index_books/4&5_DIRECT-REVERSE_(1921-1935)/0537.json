@@ -1,0 +1,253 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 537,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "York, C. C.",
+   "grantor": "Dr. L. E. Parmley",
+   "kind": "W.D.",
+   "description": "See Record",
+   "inst_date": "Oct 8 28",
+   "file_date": "Jan 10 29",
+   "file_time": "11 30 am",
+   "book": "31",
+   "page": "446-447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yell, M. S.",
+   "grantor": "F. D. Flanagan",
+   "kind": "Rel V L",
+   "inst_date": "Dec 24 28",
+   "file_date": "Jan 14 29",
+   "file_time": "10 am",
+   "book": "31",
+   "page": "465-466",
+   "remarks": "N.E. 1/4 Sec-14-37-1S"
+  },
+  {
+   "grantee": "Youngblood, A. D.",
+   "grantor": "J. R. Vance",
+   "kind": "Rel V L",
+   "inst_date": "May 9 29",
+   "file_date": "May 14 29",
+   "file_time": "5 25 PM",
+   "book": "32",
+   "page": "256-57",
+   "remarks": "N.W. 1/4 S-16-B.365-1S"
+  },
+  {
+   "grantee": "Yell, G. C.",
+   "grantor": "Geo. W. Hawkins etal",
+   "kind": "Rel.",
+   "inst_date": "Oct 30 29",
+   "file_date": "Nov 1 29",
+   "file_time": "6 01 PM",
+   "book": "33",
+   "page": "32-33",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Yell, J. B.",
+   "grantor": "E. H. Morrow et ux",
+   "kind": "W. D.",
+   "inst_date": "Mar 18 30",
+   "file_date": "Apr 5 30",
+   "file_time": "5 PM",
+   "book": "33",
+   "page": "576-577",
+   "remarks": "NE 1/4 S14-B37-1S"
+  },
+  {
+   "grantee": "Young, Joseph",
+   "grantor": "Paul H. Jones",
+   "kind": "QCD",
+   "inst_date": "Nov 18 30",
+   "file_date": "Nov 24 30",
+   "file_time": "2 PM",
+   "book": "34",
+   "page": "347-8",
+   "remarks": "Lot 10-B73"
+  },
+  {
+   "grantee": "Yater, Milt",
+   "grantor": "J. W. Shorter",
+   "kind": "W D",
+   "inst_date": "Mar 24 31",
+   "file_date": "May 18 31",
+   "file_time": "3 PM",
+   "book": "35",
+   "page": "116-117",
+   "remarks": "Part-Blk 8-Dusk"
+  },
+  {
+   "grantee": "Yell, M. S. et ux",
+   "grantor": "Humble Oil & Ref Co",
+   "kind": "Rel Oil Lse",
+   "inst_date": "July 8 31",
+   "file_date": "Aug 1 31",
+   "file_time": "3 PM",
+   "book": "35",
+   "page": "795-6",
+   "remarks": "NE 1/4 14-37-1S"
+  },
+  {
+   "grantee": "Yell, G. C.",
+   "grantor": "Geo W. Hawkins",
+   "kind": "Rel O L",
+   "inst_date": "Dec 29 31",
+   "file_date": "Jan 2 32",
+   "file_time": "11 am",
+   "book": "35",
+   "page": "381-82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Milt",
+   "grantor": "Atlantic Oil Pro Co",
+   "kind": "Rel Oil Lse",
+   "inst_date": "Feb 24 32",
+   "file_date": "Feb 29 32",
+   "file_time": "8 am",
+   "book": "35",
+   "page": "501-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Milt",
+   "grantor": "F. A. King",
+   "kind": "Rel V Lien",
+   "inst_date": "Mar 10 32",
+   "file_date": "Mar 21 32",
+   "file_time": "9 02 am",
+   "book": "35",
+   "page": "541-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, Milt & J. S. Lamar",
+   "grantor": "M. H. Snodgrass",
+   "kind": "W D",
+   "inst_date": "Sept 29 32",
+   "file_date": "Sept 29 32",
+   "file_time": "5 PM",
+   "book": "36",
+   "page": "130-132",
+   "remarks": "NW 1/4 11-37-1S"
+  },
+  {
+   "grantee": "Yater, Milt",
+   "grantor": "Texas & Pacific Ry Co",
+   "kind": "Road Crossing",
+   "inst_date": "Sept 20 32",
+   "file_date": "Oct 10 32",
+   "file_time": "8 40 am",
+   "book": "36",
+   "page": "143-45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, W. R.",
+   "grantor": "G. J. Early",
+   "kind": "W D",
+   "inst_date": "May 9 33",
+   "file_date": "Jun 8 33",
+   "file_time": "2 40 PM",
+   "book": "36",
+   "page": "473-74",
+   "remarks": "W 1/2 of SW 1/4-13-35-1-N"
+  },
+  {
+   "grantee": "Yaters, W. R.",
+   "grantor": "W. W. Inkman",
+   "kind": "Rel V L",
+   "inst_date": "Mar 26 34",
+   "file_date": "Mar 26 34",
+   "file_time": "4 30 PM",
+   "book": "37",
+   "page": "364",
+   "remarks": "W 1/2 of SW 1/4 13-35-1N"
+  },
+  {
+   "grantee": "Young, Jack",
+   "grantor": "Allen & K. Brooks",
+   "kind": "W D",
+   "inst_date": "Mar 19 34",
+   "file_date": "Apr 18 34",
+   "file_time": "10 am",
+   "book": "37",
+   "page": "433-5",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Yates, E. R.",
+   "grantor": "H. W. Moberly",
+   "kind": "W D",
+   "inst_date": "May 14 34",
+   "file_date": "June 16 34",
+   "file_time": "8 am",
+   "book": "37",
+   "page": "530",
+   "remarks": "E 1/2 47-36-4N"
+  },
+  {
+   "grantee": "Young, Joseph",
+   "grantor": "Francisco Escobedo",
+   "kind": "W.D.",
+   "inst_date": "Nov 12 34",
+   "file_date": "Nov 12 34",
+   "file_time": "6 01 PM",
+   "book": "38",
+   "page": "154-5",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Yater, Gertrude",
+   "grantor": "Milt Yater",
+   "kind": "W D",
+   "inst_date": "Feb 1 35",
+   "file_date": "Apr 2 35",
+   "file_time": "11 31 AM",
+   "book": "38",
+   "page": "449-50",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Yater, Milt",
+   "grantor": "L. O. Franklin",
+   "kind": "W D",
+   "inst_date": "Mar 29 35",
+   "file_date": "Apr 4 35",
+   "file_time": "1 PM",
+   "book": "38",
+   "page": "450-51",
+   "remarks": "?"
+  },
+  {
+   "grantee": "Young, Joseph",
+   "grantor": "Ermes P. Escobedo",
+   "kind": "Rel V L",
+   "inst_date": "June 27 35",
+   "file_date": "June 29 35",
+   "file_time": "3 30 PM",
+   "book": "38",
+   "page": "532",
+   "remarks": "Lot 4-B95"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014REVERSE. Columns on page are Grantee then Grantor. Names are Y-surnames (Yell/Yater/Young). No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2328,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XvtkUpqSYZiZuFAmyKCFQj"
+ },
+ "read": "2026-10-15 09:14"
+}

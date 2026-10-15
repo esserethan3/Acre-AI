@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 535,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young, R. M.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assig'n",
+   "inst_date": "Oct 24 1921",
+   "file_date": "Dec 18 1921",
+   "file_time": "2:26 PM",
+   "book": "3",
+   "page": "144",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Youngblood, Ethel B.",
+   "grantor": "J. F. Kelly",
+   "kind": "Rel & L",
+   "inst_date": "Dec 16 1922",
+   "file_date": "Jan 24 1923",
+   "file_time": "11 AM",
+   "book": "22",
+   "page": "88-89",
+   "remarks": "Lots 1-2-3 in Blk A 14 East Add."
+  },
+  {
+   "grantee": "Youngblood, A. D.",
+   "grantor": "J. R. Doifee",
+   "kind": "W D",
+   "inst_date": "Jan 10 1923",
+   "file_date": "Apr 2 1923",
+   "file_time": "1 PM",
+   "book": "22",
+   "page": "172-3",
+   "remarks": "N W 1/4 Sec 16, Blk 36, T&P 1 South"
+  },
+  {
+   "grantee": "Young, J. H.",
+   "grantor": "Grover Young Tr",
+   "kind": "Tr Deed",
+   "inst_date": "July 3 -",
+   "file_date": "July 3 -",
+   "file_time": "11 AM",
+   "book": "22",
+   "page": "258-60",
+   "remarks": "NE 1/4 Sec 28, Blk 34, T-3-N"
+  },
+  {
+   "grantee": "Youngblood, A. D.",
+   "grantor": "G. A. Glaser",
+   "kind": "Rel & L",
+   "inst_date": "Jan 18 1924",
+   "file_date": "Jan 18 1924",
+   "file_time": "11 AM",
+   "book": "22",
+   "page": "640",
+   "remarks": "Lot 1-2-3 in Blk A 14, East Add."
+  },
+  {
+   "grantee": "Yates, E. R.",
+   "grantor": "H. W. Moberley",
+   "kind": "W D",
+   "inst_date": "Feb 16 1924",
+   "file_date": "May 10 1924",
+   "file_time": "2 PM",
+   "book": "23",
+   "page": "469-70",
+   "remarks": "Sec 38-B-36-T-4-N"
+  },
+  {
+   "grantee": "Yates, E. R.",
+   "grantor": "Albert M. Fisher",
+   "kind": "Rel & L",
+   "inst_date": "Dec 1 1924",
+   "file_date": "Dec 11 1924",
+   "file_time": "2:40 PM",
+   "book": "24",
+   "page": "295",
+   "remarks": "S 1/2 Sec 47-36-4-N"
+  },
+  {
+   "grantee": "Yates, E. R.",
+   "grantor": "Yates, E. R.",
+   "kind": "Rel & L",
+   "inst_date": "Dec 22 1924",
+   "file_date": "Dec 23 1924",
+   "file_time": "3 PM",
+   "book": "24",
+   "page": "339-340",
+   "remarks": "S 1/2 Sec 47-36-4-N"
+  },
+  {
+   "grantee": "Yates, E. R.",
+   "grantor": "State of Tex",
+   "kind": "Patent",
+   "inst_date": "June 5 1925",
+   "file_date": "June 13 1925",
+   "file_time": "5:02 PM",
+   "book": "25",
+   "page": "345-46",
+   "remarks": "Sec 48, B 34, T-4-N"
+  },
+  {
+   "grantee": "Yell, M. J.",
+   "grantor": "J. H. Powel et ux",
+   "kind": "W.D.",
+   "inst_date": "",
+   "file_date": "Dec 19 1925",
+   "file_time": "10 AM",
+   "book": "26",
+   "page": "104",
+   "remarks": "NE 1/4 of Sec 14 Blk 37"
+  },
+  {
+   "grantee": "Young, J. B.",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "July 8 26",
+   "file_date": "July 14 26",
+   "file_time": "2:10 PM",
+   "book": "27",
+   "page": "5",
+   "remarks": "NE 1/4 Sec 22 Blk 35 T&P 2-N; SE 1/4 Sec 44 Blk 36 T-1-N"
+  },
+  {
+   "grantee": "Yeargin, J. W.",
+   "grantor": "C. E. Coggin et ux",
+   "kind": "W.D.",
+   "inst_date": "Aug 30 26",
+   "file_date": "Sept 3 26",
+   "file_time": "1 PM",
+   "book": "27",
+   "page": "176-177",
+   "remarks": ""
+  },
+  {
+   "grantee": "Yates, Milt",
+   "grantor": "Elmost Petrie decd",
+   "kind": "Deed.",
+   "inst_date": "Oct 25 26",
+   "file_date": "Oct 29 26",
+   "file_time": "12:05 PM",
+   "book": "27",
+   "page": "296-97",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Yell, G. C.",
+   "grantor": "R. B. Doulsor et ux",
+   "kind": "W.D.",
+   "inst_date": "Jan 29 27",
+   "file_date": "Jan 31 27",
+   "file_time": "10:45 AM",
+   "book": "27",
+   "page": "533-34",
+   "remarks": "1/4 Sec. 36, Blk 37 T&P 1-N"
+  },
+  {
+   "grantee": "Yates, E. R.",
+   "grantor": "State of Tx",
+   "kind": "Patent",
+   "inst_date": "May 13 27",
+   "file_date": "May 23 27",
+   "file_time": "9:00 AM",
+   "book": "29",
+   "page": "786-89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Youngblood, J. A.",
+   "grantor": "J. H. Good",
+   "kind": "W D",
+   "inst_date": "May 17 1912",
+   "file_date": "Dec 7 27",
+   "file_time": "3:00 PM",
+   "book": "30",
+   "page": "100",
+   "remarks": "Cemetery Lot"
+  },
+  {
+   "grantee": "Yantis, Robert",
+   "grantor": "W. W. White",
+   "kind": "W. D.",
+   "inst_date": "Nov 23 28",
+   "file_date": "Nov 27 28",
+   "file_time": "10:30 AM",
+   "book": "31",
+   "page": "259",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Printed columns are Grantee then Grantor (reverse index). Entries are alphabetical under Y. Some cells are overwritten or hard to read (e.g. May 1927 filing line).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2008,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XvtkUpqSYZiZuFAmyKCFQj"
+ },
+ "read": "2026-10-15 09:14"
+}

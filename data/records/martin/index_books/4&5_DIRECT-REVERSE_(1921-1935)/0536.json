@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 536,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. M. McReynolds",
+   "grantor": "M I Yell, et ux",
+   "kind": "W.D.",
+   "inst_date": "Dec 20 28",
+   "file_date": "Jan 11 29",
+   "file_time": "3 - PM",
+   "book": "31",
+   "page": "458-9",
+   "remarks": "S\u00bd NE\u00bc Sec 4, Blk 37, 9-1-8"
+  },
+  {
+   "grantee": "H. W. Moberly",
+   "grantor": "Yates E. R.",
+   "kind": "Rel. V. L.",
+   "inst_date": "Sept 7 29",
+   "file_date": "Sept 18 29",
+   "file_time": "11 30 AM",
+   "book": "32",
+   "page": "582",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "D. B. Cross",
+   "grantor": "Young J. F. et ux",
+   "kind": "QCD",
+   "inst_date": "Sept 6 30",
+   "file_date": "Sept 9 30",
+   "file_time": "8 01 AM",
+   "book": "34",
+   "page": "204-5",
+   "remarks": "Lot 11 - B 64"
+  },
+  {
+   "grantee": "T. T. Ashby",
+   "grantor": "York C. C. et ux",
+   "kind": "W.D.",
+   "inst_date": "Oct 7 30",
+   "file_date": "Nov 5 30",
+   "file_time": "11 01 AM",
+   "book": "34",
+   "page": "283-4",
+   "remarks": "Lots 7-8 Blk 16 Parmley Add"
+  },
+  {
+   "grantee": "V. G. Sadler & H. Hamilton",
+   "grantor": "Yater Milt, Sheriff",
+   "kind": "Sh.D.",
+   "inst_date": "June 3 31",
+   "file_date": "June 9 31",
+   "file_time": "5 PM",
+   "book": "35",
+   "page": "137-9",
+   "remarks": "W\u00bd of SE\u00bc Sec 47, Blk 36-2N"
+  },
+  {
+   "grantee": "F. W. Tom",
+   "grantor": "Yater Milt, Sheriff",
+   "kind": "Sh.D.",
+   "inst_date": "July 7 31",
+   "file_date": "July 7 31",
+   "file_time": "3 PM",
+   "book": "35",
+   "page": "169-70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. L. Campbell",
+   "grantor": "Yell Emma et al",
+   "kind": "W.D.",
+   "inst_date": "Jan 16 32",
+   "file_date": "Feb 13 32",
+   "file_time": "2 PM",
+   "book": "35",
+   "page": "472-5",
+   "remarks": "SE/4-36-37-1-N"
+  },
+  {
+   "grantee": "Meddie Mills",
+   "grantor": "Yater Milt et ux",
+   "kind": "W.D.",
+   "inst_date": "Feb 26 32",
+   "file_date": "Mar 21 32",
+   "file_time": "9 01",
+   "book": "35",
+   "page": "540-1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. G. Damron",
+   "grantor": "Yater Milt, Sheriff",
+   "kind": "Sh. Deed",
+   "inst_date": "Mar 6 32",
+   "file_date": "July 19 32",
+   "file_time": "3 PM",
+   "book": "36",
+   "page": "39-40",
+   "remarks": "Sec 42-Blk 40-1N"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Yantis Robert et ux",
+   "kind": "R of Way Easement",
+   "inst_date": "Sept 5 32",
+   "file_date": "Sept 24 32",
+   "file_time": "10 02 AM",
+   "book": "36",
+   "page": "120-21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burton Lingo Co",
+   "grantor": "Yell, Emma",
+   "kind": "Tr Lien",
+   "inst_date": "Aug 16 32",
+   "file_date": "July 29 33",
+   "file_time": "9 AM",
+   "book": "36",
+   "page": "512-3",
+   "remarks": "Pt SE\u00bc Sec 36-37-1N"
+  },
+  {
+   "grantee": "H. G. Keaton",
+   "grantor": "Yates W. R. et ux",
+   "kind": "W.D.",
+   "inst_date": "Mar 26 34",
+   "file_date": "Mar 26 34",
+   "file_time": "4 31 PM",
+   "book": "37",
+   "page": "365-6",
+   "remarks": "W\u00bd of SW\u00bc 13-33-1N"
+  },
+  {
+   "grantee": "Land Bk Comr",
+   "grantor": "Yell Emma",
+   "kind": "Tr & Assn",
+   "inst_date": "June 26 34",
+   "file_date": "June 26 34",
+   "file_time": "9 AM",
+   "book": "37",
+   "page": "550-51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. M. Dorsey",
+   "grantor": "Yater Milt Sheriff",
+   "kind": "Sheriff D.",
+   "inst_date": "Oct 2 34",
+   "file_date": "Oct 10 34",
+   "file_time": "11 01 AM",
+   "book": "38",
+   "page": "116-17",
+   "remarks": "SW\u00bc Sec 9 Blk 35-2N"
+  },
+  {
+   "grantee": "T. B. Currie",
+   "grantor": "Yater Milt Sh",
+   "kind": "",
+   "inst_date": "Nov 6 34",
+   "file_date": "Nov 8 34",
+   "file_time": "11 01 AM",
+   "book": "38",
+   "page": "150-51",
+   "remarks": "all Sec 44 - B&C"
+  },
+  {
+   "grantee": "Gertrude Yater",
+   "grantor": "Yater Milt",
+   "kind": "W.D.",
+   "inst_date": "Feb 1 35",
+   "file_date": "Apr 2 35",
+   "file_time": "11 31 AM",
+   "book": "38",
+   "page": "449-50",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "David Ramsey et al",
+   "grantor": "Yater Milt, Sheriff",
+   "kind": "Sheriff Deed",
+   "inst_date": "Sept 9 35",
+   "file_date": "Sept 16 35",
+   "file_time": "9 01",
+   "book": "39",
+   "page": "63-4",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014DIRECT. Rest of page is blank ruled lines. No struck-through lines noted, though some lines (e.g. Yater Milt Sheriff entries) have underline/flourish strokes. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 1958,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XvtkUpqSYZiZuFAmyKCFQj"
+ },
+ "read": "2026-10-15 09:14"
+}

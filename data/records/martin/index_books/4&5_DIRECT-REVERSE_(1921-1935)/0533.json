@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 533,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Weathers, L. F.",
+   "grantor": "J. A. Clements",
+   "kind": "W D",
+   "inst_date": "Aug 29 35",
+   "file_date": "Aug 29 35",
+   "file_time": "10:30 am",
+   "book": "39",
+   "page": "41-42",
+   "remarks": "1/2 Sec 23-35-27"
+  },
+  {
+   "grantee": "Walcott, Frank vs",
+   "grantor": "Southwestern Life Ins Co",
+   "kind": "Order of Sale",
+   "inst_date": "Sept 6 35",
+   "file_date": "Sept 9 35",
+   "file_time": "9:00 am",
+   "book": "39",
+   "page": "46-51",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Walcott \" vs",
+   "grantor": "Southwestern Life Ins Co",
+   "kind": "July",
+   "inst_date": "July 6 35",
+   "file_date": "Sept 9 35",
+   "file_time": "9:01 am",
+   "book": "39",
+   "page": "51-4",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Williams, Lou Ella",
+   "grantor": "C. S. Williams",
+   "kind": "W D",
+   "inst_date": "Dec 31 34",
+   "file_date": "Sept 19 35",
+   "file_time": "2:00 Pm",
+   "book": "39",
+   "page": "73",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Wellingham, Jim et al",
+   "grantor": "J. B. Harvard",
+   "kind": "W D",
+   "inst_date": "July 2 35",
+   "file_date": "Sept 21 35",
+   "file_time": "8:00 am",
+   "book": "39",
+   "page": "79-80",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Watson, C. M.",
+   "grantor": "J. S. Doshier",
+   "kind": "W D",
+   "inst_date": "Sep 7 35",
+   "file_date": "Oct 1 35",
+   "file_time": "4:30 Pm",
+   "book": "39",
+   "page": "89-90",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Watson, J. W.",
+   "grantor": "J. S. Doshier",
+   "kind": "Trans. V.L.",
+   "inst_date": "Sep 6 35",
+   "file_date": "Oct 1 35",
+   "file_time": "4:31 Pm",
+   "book": "39",
+   "page": "90-91",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Widner, A. D.",
+   "grantor": "H. S. Blocker, et al",
+   "kind": "W D",
+   "inst_date": "Oct 9 35",
+   "file_date": "Oct 10 35",
+   "file_time": "5:01 Pm",
+   "book": "39",
+   "page": "124-5",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Walcott, Ida",
+   "grantor": "Southwestern Life Ins",
+   "kind": "Sp. W. D.",
+   "inst_date": "Oct 1 35",
+   "file_date": "Oct 17 35",
+   "file_time": "10:00 am",
+   "book": "39",
+   "page": "137-139",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Walker, L. T.",
+   "grantor": "Howard H. Walker",
+   "kind": "W D",
+   "inst_date": "Oct 19 35",
+   "file_date": "Nov 2 35",
+   "file_time": "10:00 am",
+   "book": "39",
+   "page": "157-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Widner, A. D.",
+   "grantor": "W. A. Webb",
+   "kind": "Q C D",
+   "inst_date": "Oct 22 35",
+   "file_date": "Nov 2 35",
+   "file_time": "2:00 Pm",
+   "book": "39",
+   "page": "158",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Wright, Homer et al",
+   "grantor": "J. D. Wright",
+   "kind": "Deed of Part",
+   "inst_date": "Nov 2 35",
+   "file_date": "Nov 6 35",
+   "file_time": "11:00 am",
+   "book": "39",
+   "page": "159-60",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "West Texas Gas Co",
+   "grantor": "Ida L. Joyner",
+   "kind": "Deed of R.O.W.",
+   "inst_date": "9 29 28",
+   "file_date": "10 14 28",
+   "file_time": "3:00 PM",
+   "book": "31",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West Texas Gas Co",
+   "grantor": "R. D. Pollard",
+   "kind": "Deed of R.O.W.",
+   "inst_date": "10 1 28",
+   "file_date": "10 4 28",
+   "file_time": "3:00 PM",
+   "book": "31",
+   "page": "130",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Reverse. Handwritten note below the main entries: 'Reference: First page of Reverse Index'. The last two entries are written below that note. Some entries have ditto marks expanded. A few cells are uncertain, such as the 'July' in the kind column of the second Walcott line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1547,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XvtkUpqSYZiZuFAmyKCFQj"
+ },
+ "read": "2026-10-15 09:14"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 542,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zihlman, A. J.",
+   "grantor": "W. A. Vaster Jr.",
+   "kind": "W.D.",
+   "inst_date": "April 29 29",
+   "file_date": "May 11 29",
+   "file_time": "2:20 P.M.",
+   "book": "32",
+   "page": "241-42",
+   "remarks": "516 B 1/2 Power & Cockrell Sub"
+  },
+  {
+   "grantee": "Zihlman, A. J.",
+   "grantor": "(R.D.) Bob Slaughter",
+   "kind": "Q.C.D.",
+   "inst_date": "May - 29",
+   "file_date": "May 11 29",
+   "file_time": "2:21 P.M.",
+   "book": "32",
+   "page": "242-43",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Zimmerman, J. H.",
+   "grantor": "K. J. Davis",
+   "kind": "Q.C.D.",
+   "inst_date": "Mar 10 27",
+   "file_date": "May 24 30",
+   "file_time": "3 P.M.",
+   "book": "34",
+   "page": "33-34",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Zimmerman, J. A.",
+   "grantor": "J. H. Zimmerman Sr.",
+   "kind": "Q.C.D.",
+   "inst_date": "Jan 4 30",
+   "file_date": "Nov 28 30",
+   "file_time": "11 A.M.",
+   "book": "34",
+   "page": "352-3",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Zimmerman, J. H.",
+   "grantor": "First Nat'l Bk Stanton",
+   "kind": "Rel & L",
+   "inst_date": "Dec 29 30",
+   "file_date": "Jan 2 31",
+   "file_time": "4:02 P.M.",
+   "book": "34",
+   "page": "488-89",
+   "remarks": "Lot 10 & 13, Blk 48 Stanton"
+  },
+  {
+   "grantee": "Zimmerman, J. H.",
+   "grantor": "Byrda Robertson Parker et al",
+   "kind": "W.D.",
+   "inst_date": "Jan 12 1931",
+   "file_date": "Jan 30 1931",
+   "file_time": "1:30 P.M.",
+   "book": "34",
+   "page": "563-4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zihlman, Adelia",
+   "grantor": "A. J. Zihlman",
+   "kind": "W.D.",
+   "inst_date": "June 10 32",
+   "file_date": "June 15 32",
+   "file_time": "9 A.M.",
+   "book": "36",
+   "page": "17",
+   "remarks": "Sec 66 - B & C"
+  },
+  {
+   "grantee": "Zimmerman, Jim",
+   "grantor": "E. D. Flanagan By Sheriff",
+   "kind": "Sh. Deed",
+   "inst_date": "Dec 6 27",
+   "file_date": "Apr 5 33",
+   "file_time": "11:03 A.M.",
+   "book": "36",
+   "page": "36 411-12",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zimmerman, J. A.",
+   "grantor": "L. E. Grovis",
+   "kind": "Q.C.D.",
+   "inst_date": "May 22 33",
+   "file_date": "May 22 33",
+   "file_time": "5:01 P.M.",
+   "book": "36",
+   "page": "461-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zihlman, Adelia et al",
+   "grantor": "Federal Life Ins. Co.",
+   "kind": "Cert. Copy Judg. etc.",
+   "inst_date": "Oct 19 35",
+   "file_date": "Oct 22 35",
+   "file_time": "5:40 P.M.",
+   "book": "39",
+   "page": "143-9",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014REVERSE. Columns on page are Grantee then Grantor. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1190,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XvtkUpqSYZiZuFAmyKCFQj"
+ },
+ "read": "2026-10-15 09:14"
+}

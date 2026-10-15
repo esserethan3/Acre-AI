@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 541,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tidal Oil Company",
+   "grantor": "Zihlman, A. J. & wife",
+   "kind": "Oil & Gas L",
+   "inst_date": "April 12 29",
+   "file_date": "May 20 29",
+   "file_time": "8 02 AM",
+   "book": "32",
+   "page": "279-83",
+   "remarks": "All S. 66 B&C Survey"
+  },
+  {
+   "grantee": "Brown Gin Company",
+   "grantor": "Zimmermann, M. J.",
+   "kind": "W.D.",
+   "inst_date": "July 11 29",
+   "file_date": "July 28 29",
+   "file_time": "9 AM",
+   "book": "32",
+   "page": "465-66",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Pierce Petroleum Corp",
+   "grantor": "Zimmerman, J. N.",
+   "kind": "Sheriff Deed",
+   "inst_date": "Aug 6 29",
+   "file_date": "Aug 6 29",
+   "file_time": "4 PM",
+   "book": "32",
+   "page": "502-523",
+   "remarks": "SW1/4, S 34, B 35, T 1 N"
+  },
+  {
+   "grantee": "United Investment Co",
+   "grantor": "Zimmerman, J. H.",
+   "kind": "Sheriff Deed",
+   "inst_date": "Jan 7 30",
+   "file_date": "Jan 9 30",
+   "file_time": "2 40 PM",
+   "book": "33",
+   "page": "272-74",
+   "remarks": "Lots 3-4-5-6-7-8-9-B-41 Stanton"
+  },
+  {
+   "grantee": "G. T. Hall",
+   "grantor": "Zimmerman, J. H.",
+   "kind": "Sheriff Deed",
+   "inst_date": "Jan 9 30",
+   "file_date": "Jan 9 30",
+   "file_time": "2 50 PM",
+   "book": "33",
+   "page": "274-75",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Carrie Alvis",
+   "grantor": "Zimmerman, J. H.",
+   "kind": "Sheriff Deed",
+   "inst_date": "Jan 7 30",
+   "file_date": "Jan 9 30",
+   "file_time": "3 PM",
+   "book": "33",
+   "page": "275-76",
+   "remarks": "Sheriff Deed"
+  },
+  {
+   "grantee": "J. I. Metcalf",
+   "grantor": "Zimmerman, J. H. Sh.",
+   "kind": "Sheriff Deed",
+   "inst_date": "Jan 4 27",
+   "file_date": "Feb 4 30",
+   "file_time": "3 30 PM",
+   "book": "33",
+   "page": "361-2",
+   "remarks": "Lots 11, 12, 28, B A-8 Stanton"
+  },
+  {
+   "grantee": "L. L. Myers, et al",
+   "grantor": "Zihlman, A. J. Vs",
+   "kind": "cert Copy Judgement",
+   "inst_date": "Feb 6 30",
+   "file_date": "Feb 7 30",
+   "file_time": "3 55 PM",
+   "book": "33",
+   "page": "376-7",
+   "remarks": "Sec. 66 Bauer + Cockerell Sur."
+  },
+  {
+   "grantee": "L. E. Graves",
+   "grantor": "Zimmerman, J. A.",
+   "kind": "W.D.",
+   "inst_date": "Mar 19 30",
+   "file_date": "May 7 30",
+   "file_time": "4 PM",
+   "book": "33",
+   "page": "622-3",
+   "remarks": "S22-B36-1S"
+  },
+  {
+   "grantee": "J. A. Zimmerman",
+   "grantor": "Zimmerman, J. H. Sh",
+   "kind": "Sh D",
+   "inst_date": "Jan 14 30",
+   "file_date": "Nov 28 30",
+   "file_time": "11 AM",
+   "book": "34",
+   "page": "352-3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brick P. Eidson",
+   "grantor": "Zimmerman, J. H. Sh",
+   "kind": "Sh Deed",
+   "inst_date": "Jan 13 30",
+   "file_date": "Jan 22 31",
+   "file_time": "1 PM",
+   "book": "34",
+   "page": "408-9",
+   "remarks": "Blk 7-Sec 13-36, 1N"
+  },
+  {
+   "grantee": "Mrs Mattie Tom",
+   "grantor": "Zimmerman, J. H. et ux",
+   "kind": "W D",
+   "inst_date": "Dec 24 30",
+   "file_date": "Jan 3 31",
+   "file_time": "1 PM",
+   "book": "34",
+   "page": "490-91",
+   "remarks": "Und 1/2 int Lots 1-2-3 Blk 3 Stanton"
+  },
+  {
+   "grantee": "Tidal Oil Co",
+   "grantor": "Zihlman, A. J.",
+   "kind": "Delay Rental",
+   "inst_date": "Feb 27 32",
+   "file_date": "Mar 14 32",
+   "file_time": "10 02 AM",
+   "book": "35",
+   "page": "429",
+   "remarks": "Sec 66 B+C"
+  },
+  {
+   "grantee": "Adelia Zihlman",
+   "grantor": "Zihlman, A. J.",
+   "kind": "W D",
+   "inst_date": "June 10 32",
+   "file_date": "June 15 32",
+   "file_time": "9 AM",
+   "book": "36",
+   "page": "17",
+   "remarks": "Sec 66 - B+C"
+  },
+  {
+   "grantee": "Hart Phillips",
+   "grantor": "Zimmerman, J. Tim",
+   "kind": "W.D.",
+   "inst_date": "Nov 3 32",
+   "file_date": "Dec 9 32",
+   "file_time": "8 AM",
+   "book": "36",
+   "page": "196-7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tide Water Oil Co",
+   "grantor": "Zihlman, Adelia Vir",
+   "kind": "Delay Rental O.&G.",
+   "inst_date": "Feb 17 33",
+   "file_date": "Mar 22 33",
+   "file_time": "10 02 AM",
+   "book": "36",
+   "page": "386-7",
+   "remarks": "Sec 66 B+C"
+  },
+  {
+   "grantee": "J. L. Hale",
+   "grantor": "Zimmerman, et al J. H.",
+   "kind": "Delay Rental O.&G.",
+   "inst_date": "May 11 33",
+   "file_date": "May 11 33",
+   "file_time": "10 20 AM",
+   "book": "36",
+   "page": "446",
+   "remarks": "Lot 4, Blk 26, orig."
+  },
+  {
+   "grantee": "J. L. Hale",
+   "grantor": "Zihlman, A. J. et ux",
+   "kind": "Delay Rental O.&G.",
+   "inst_date": "Jan 15 34",
+   "file_date": "Jan 29 34",
+   "file_time": "9 30 AM",
+   "book": "37",
+   "page": "179-80",
+   "remarks": "66 B+C"
+  },
+  {
+   "grantee": "Forth Worth Natl Bk assn",
+   "grantor": "Zihlman, A. J. et ux",
+   "kind": "Delay Rental O.&G.",
+   "inst_date": "Jan 16 34",
+   "file_date": "Jan 29 34",
+   "file_time": "9 31 AM",
+   "book": "37",
+   "page": "180-1",
+   "remarks": "66, B+C"
+  },
+  {
+   "grantee": "J. R. Dauce et al",
+   "grantor": "Zimmerman, J. A.",
+   "kind": "Ext",
+   "inst_date": "Oct 11 34",
+   "file_date": "Oct 11 34",
+   "file_time": "5 PM",
+   "book": "38",
+   "page": "121-2",
+   "remarks": "Pt-Sec 22-36-1S"
+  },
+  {
+   "grantee": "Byrda Robertson Parker",
+   "grantor": "Zimmerman, J. H. et ux",
+   "kind": "W D",
+   "inst_date": "Sept 8 33",
+   "file_date": "Feb 11 35",
+   "file_time": "1 PM",
+   "book": "38",
+   "page": "391-2",
+   "remarks": "Lots 1-& 2 Blk 3 Stanton"
+  },
+  {
+   "grantee": "Federal Life Ins Co.",
+   "grantor": "Zihlman, Adelia, Sheriff",
+   "kind": "Deed",
+   "inst_date": "Oct 1 35",
+   "file_date": "Oct 22 35",
+   "file_time": "11 AM",
+   "book": "39",
+   "page": "149-51",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014DIRECT. Printed by Hargreaves Printing Company, Dallas. The lower part of the page is blank. Some handwriting is hard to read, so grantor surnames (Zihlman or Zimmerman) and page endings are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2661,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XvtkUpqSYZiZuFAmyKCFQj"
+ },
+ "read": "2026-10-15 09:14"
+}

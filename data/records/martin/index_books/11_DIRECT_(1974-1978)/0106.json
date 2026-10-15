@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 106,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. William Orne",
+   "grantor": "English, Ellen Catherine",
+   "kind": "Okoms",
+   "inst_date": "3 6 74",
+   "file_date": "7 22 74",
+   "file_time": "",
+   "book": "156",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Milton N. Lewis, Trustee",
+   "grantor": "Enfield, et al, Marion L.",
+   "kind": "W.D.",
+   "inst_date": "3 12 74",
+   "file_date": "6 13 75",
+   "file_time": "",
+   "book": "161",
+   "page": "796",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Enloe, Guy, decd.",
+   "kind": "Probate Affidavit",
+   "inst_date": "5 21 76",
+   "file_date": "6 8 76",
+   "file_time": "",
+   "book": "168",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Enloe, et al, George R. Jr., decd",
+   "kind": "Affid",
+   "inst_date": "5 26 76",
+   "file_date": "6 8 76",
+   "file_time": "",
+   "book": "168",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Timothy C. Doren, et ux",
+   "grantor": "English, Tennie Faye",
+   "kind": "W.D.",
+   "inst_date": "12 - 75",
+   "file_date": "10 25 76",
+   "file_time": "",
+   "book": "170",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Eoff, Ervin",
+   "kind": "Surface Use Agmt",
+   "inst_date": "4 14 77",
+   "file_date": "5 24 77",
+   "file_time": "",
+   "book": "173",
+   "page": "654",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyntegar Electric Co-op, Inc.",
+   "grantor": "Eoff, Ervin",
+   "kind": "Esmt & R/W",
+   "inst_date": "12 22 77",
+   "file_date": "2 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyntegar Electric Co-op, Inc.",
+   "grantor": "Eoff, Ervin",
+   "kind": "Esmt & R/W",
+   "inst_date": "12 27 77",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "653",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas, page 7. Handwritten entries; the rest of the page is blank. Some readings are uncertain (kind of instrument on rows 1, 3 and 6; one filing year overwritten on row 2).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 874,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

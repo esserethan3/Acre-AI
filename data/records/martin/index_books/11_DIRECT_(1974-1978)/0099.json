@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 99,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "County of Martin, Texas, et al",
+   "grantor": "Department of Health, Education & Welfare, Federal Property Assistance Program, et al",
+   "kind": "Lease",
+   "inst_date": "7 31 78",
+   "file_date": "8 2 78",
+   "file_time": "",
+   "book": "180",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Board of Trustees of the Howard Co. Junior College Dist., et al",
+   "grantor": "Department of Health, Education & Welfare, United States of America, et al",
+   "kind": "Deed Warranty",
+   "inst_date": "7 31 78",
+   "file_date": "8 15 78",
+   "file_time": "",
+   "book": "180",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edant Energy Corp.",
+   "grantor": "Dapo Petroleum, Corp.",
+   "kind": "Assign O&G Lse.",
+   "inst_date": "11 15 78",
+   "file_date": "11 29 78",
+   "file_time": "",
+   "book": "182",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paul W. Kutter",
+   "grantor": "Dowdle Oil Corp.",
+   "kind": "Assign",
+   "inst_date": "12 1 78",
+   "file_date": "12 11 78",
+   "file_time": "",
+   "book": "182",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Dan P. & W. H. Black, a partnership, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Dan P. & W. H. Black, a partnership, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 19 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Dan P. & W. H. Black, a partnership, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Discovery Exploration, et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "761",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor column is not split in practice; the Description column holds 'See Record'; the acres column is blank. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 926,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

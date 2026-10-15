@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 374,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "James Jones",
+   "grantor": "Stallings, et al, Jimmy",
+   "kind": "W D",
+   "inst_date": "10 12 77",
+   "file_date": "10 17 77",
+   "file_time": "",
+   "book": "175",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Claude Butler",
+   "grantor": "Stallings, et al, Jimmy",
+   "kind": "W D",
+   "inst_date": "10 13 77",
+   "file_date": "10 18 77",
+   "file_time": "",
+   "book": "175",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Claude Butler",
+   "grantor": "Stallings, et al, Jimmy",
+   "kind": "W D",
+   "inst_date": "10 13 77",
+   "file_date": "10 18 77",
+   "file_time": "",
+   "book": "175",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Stewart, J. Ray",
+   "kind": "Assign O&G L",
+   "inst_date": "9 7 77",
+   "file_date": "10 25 77",
+   "file_time": "",
+   "book": "175",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Stewart, J. Ray",
+   "kind": "Assign O&G L",
+   "inst_date": "9 7 77",
+   "file_date": "10 25 77",
+   "file_time": "",
+   "book": "175",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Calvin B. Smith, et ux",
+   "grantor": "Stallings, et al, Jimmy",
+   "kind": "W D",
+   "inst_date": "9 2 77",
+   "file_date": "12 2 77",
+   "file_time": "",
+   "book": "176",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bob L. Bales, et al",
+   "grantor": "Stiff, Margaret",
+   "kind": "Assign",
+   "inst_date": "7 20 77",
+   "file_date": "12 27 77",
+   "file_time": "",
+   "book": "176",
+   "page": "674",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Stewart, Alvin A.",
+   "kind": "Affid of Heirship",
+   "inst_date": "2 1 78",
+   "file_date": "2 3 78",
+   "file_time": "",
+   "book": "177",
+   "page": "391",
+   "remarks": "See Record; In Re: Lyna Stewart Dawson"
+  },
+  {
+   "grantee": "Bessie Hobbs",
+   "grantor": "Stewart, J. Ray",
+   "kind": "Assign O&G L",
+   "inst_date": "12 23 77",
+   "file_date": "2 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pablo Padron, et ux",
+   "grantor": "Stewart, Ted",
+   "kind": "Release of Lien",
+   "inst_date": "3 28 78",
+   "file_date": "3 28 78",
+   "file_time": "",
+   "book": "178",
+   "page": "475",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Stanley, et al, Anton J.",
+   "kind": "Acknowledgment",
+   "inst_date": "1 20 78",
+   "file_date": "5 17 78",
+   "file_time": "",
+   "book": "179",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc",
+   "grantor": "Stewart, M. C.",
+   "kind": "R/W Ease",
+   "inst_date": "6 19 78",
+   "file_date": "8 24 78",
+   "file_time": "",
+   "book": "180",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George B. Harrill, et ux",
+   "grantor": "Standefer, et ux, Marvin, Jr.",
+   "kind": "W D",
+   "inst_date": "10 20 78",
+   "file_date": "10 27 78",
+   "file_time": "",
+   "book": "181",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc",
+   "grantor": "Staggs, Jerry",
+   "kind": "R/W Ease",
+   "inst_date": "9 27 78",
+   "file_date": "11 21 78",
+   "file_time": "",
+   "book": "182",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edward Glenn Stewart",
+   "grantor": "Stewart, Bessie F.",
+   "kind": "P O A",
+   "inst_date": "12 18 78",
+   "file_date": "12 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "889",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Remaining lines blank. Some handwriting is hard to read (kinds, book numbers).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1519,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

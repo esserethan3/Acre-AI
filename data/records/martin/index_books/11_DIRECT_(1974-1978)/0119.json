@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 119,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Herbert N. Folkner",
+   "grantor": "Folkner, Ada S",
+   "kind": "C/C P.O.A.",
+   "inst_date": "3 24 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "123",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Folkner, A.F., Decd.",
+   "kind": "C/C Probate",
+   "inst_date": "5 4 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "123",
+   "page": "428",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raymond O. Folkner, et ux",
+   "grantor": "Folkner, et al, Herbert N., as atty-in-fact",
+   "kind": "W D",
+   "inst_date": "1 14 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "123",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raymond O. Folkner, et ux",
+   "grantor": "Folkner, et al, Ada S by atty-in-fact",
+   "kind": "W D",
+   "inst_date": "1 14 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "123",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles A. Folkner, et ux",
+   "grantor": "Folkner, et al, Herbert N., atty-in-fact",
+   "kind": "W D",
+   "inst_date": "1 14 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "123",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles A. Folkner, et ux",
+   "grantor": "Folkner, et al, Ada S by atty-in-fact",
+   "kind": "W D",
+   "inst_date": "1 14 77",
+   "file_date": "5 9 77",
+   "file_time": "",
+   "book": "123",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raymond O. Folkner, et ux",
+   "grantor": "Folkner, et al, Herbert N., atty-in-fact",
+   "kind": "W D",
+   "inst_date": "1 1 78",
+   "file_date": "3 22 78",
+   "file_time": "",
+   "book": "128",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raymond O. Folkner, et ux",
+   "grantor": "Folkner, et al, Ada S. by atty-in-fact",
+   "kind": "W D",
+   "inst_date": "1 1 78",
+   "file_date": "3 22 78",
+   "file_time": "",
+   "book": "128",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles A. Folkner, et ux",
+   "grantor": "Folkner, et al, Herbert N., atty-in-fact",
+   "kind": "W D",
+   "inst_date": "1 1 78",
+   "file_date": "3 22 78",
+   "file_time": "",
+   "book": "128",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles A. Folkner, et ux",
+   "grantor": "Folkner, et al, Ada S. by atty-in-fact",
+   "kind": "W D",
+   "inst_date": "1 1 78",
+   "file_date": "3 22 78",
+   "file_time": "",
+   "book": "128",
+   "page": "427",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 23. Heading: Direct General Index to Deeds, Martin County, Texas. Description of land column reads 'See Record' on every row; acres column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1095,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

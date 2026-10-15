@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 429,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nettie Millhollon Educational Trust Estate, et al",
+   "grantor": "Terry, et al, W. H. Jr. Trustee",
+   "kind": "Amend. Design. of Trustee",
+   "inst_date": "5 6 69",
+   "file_date": "5 9 69",
+   "file_time": "",
+   "book": "120",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George A. Moberly",
+   "grantor": "Terrill, et al, Gladys, Indiv. & Indep. Exec.",
+   "kind": "O&G L",
+   "inst_date": "5 15 69",
+   "file_date": "6 26 69",
+   "file_time": "",
+   "book": "120",
+   "page": "432",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George A. Moberly",
+   "grantor": "Terrill, et al, J. V., Estate of, Dec'd",
+   "kind": "O&G L",
+   "inst_date": "5 15 69",
+   "file_date": "6 26 69",
+   "file_time": "",
+   "book": "120",
+   "page": "432",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. Hilton Kaderli",
+   "grantor": "Tipier, et al, Aleine Kaderli",
+   "kind": "Quit Claim Deed",
+   "inst_date": "7 1 69",
+   "file_date": "7 24 69",
+   "file_time": "",
+   "book": "120",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. Hilton Kaderli",
+   "grantor": "Tipier, et al, Aleine Kaderli",
+   "kind": "W. D. & Convey.",
+   "inst_date": "7 1 69",
+   "file_date": "7 24 69",
+   "file_time": "",
+   "book": "120",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thornton A. Scott, et ux",
+   "grantor": "Terry, et ux, William H. Jr.",
+   "kind": "W. D.",
+   "inst_date": "9 23 69",
+   "file_date": "9 24 69",
+   "file_time": "",
+   "book": "121",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thorton A. Scott, et ux",
+   "grantor": "Terry, et ux, William H. Jr.",
+   "kind": "Release of Lien",
+   "inst_date": "10 10 69",
+   "file_date": "10 15 69",
+   "file_time": "",
+   "book": "122",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George A. Moberly",
+   "grantor": "Terrill, et al, Gladys, Indiv. & Ind. Exec.",
+   "kind": "Ob&Mnl",
+   "inst_date": "8 10 70",
+   "file_date": "10 6 70",
+   "file_time": "",
+   "book": "129",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George A. Moberly",
+   "grantor": "Terrill, et al, Est. of J. V., Dec'd by Ind. Exec.",
+   "kind": "Ob&Mnl",
+   "inst_date": "8 10 70",
+   "file_date": "10 6 70",
+   "file_time": "",
+   "book": "129",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frederick N. Leonard",
+   "grantor": "Terrill, et al, Gladys, Indiv. & Ind. Exec.",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "2 16 71",
+   "file_date": "3 23 71",
+   "file_time": "",
+   "book": "134",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frederick N. Leonard",
+   "grantor": "Terrill, et al, Est. of J. V., Dec'd, Ly Exc.",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "2 16 71",
+   "file_date": "3 23 71",
+   "file_time": "",
+   "book": "134",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Belco Petroleum Corp., et al",
+   "grantor": "Terrill, et al, Mary Ruth Clift",
+   "kind": "Ratif. of Oil Lse.",
+   "inst_date": "6 23 72",
+   "file_date": "6 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "291",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 31. Heading: Direct General Index to Deeds, Martin County, Texas. Printed columns include Description of Land (all 'See Record') and No. of Acres (blank); no hour/min columns. Remainder of page blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1412,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

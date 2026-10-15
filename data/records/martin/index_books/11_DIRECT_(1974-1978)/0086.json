@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 86,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Davidson, In Re: Est. of M. Sims decd by agent A-I-F",
+   "kind": "Affd. Closing Admin.",
+   "inst_date": "11 27 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "532",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Davenport, et al, Tom C.",
+   "kind": "Oil+Mnl",
+   "inst_date": "10 17 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "544",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Davis",
+   "grantor": "Davis, et ux, Monroe",
+   "kind": "W.D.",
+   "inst_date": "12 27 78",
+   "file_date": "12 29 78",
+   "file_time": "",
+   "book": "183",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary Stafford",
+   "grantor": "Davis, et ux, Monroe",
+   "kind": "W.D.",
+   "inst_date": "12 27 78",
+   "file_date": "12 29 78",
+   "file_time": "",
+   "book": "183",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paul Davis",
+   "grantor": "Davis, et ux, Monroe",
+   "kind": "W.D.",
+   "inst_date": "12 27 78",
+   "file_date": "12 29 78",
+   "file_time": "",
+   "book": "183",
+   "page": "59",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. The page has no hour/min columns. The description column reads 'See Record' on each line and is placed in remarks. The first row's kind and grantor text are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 582,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

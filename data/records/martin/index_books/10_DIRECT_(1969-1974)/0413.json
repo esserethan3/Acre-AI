@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 413,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Staude, et al, Charlotte Ann, by Agent & atty-in-fact",
+   "kind": "O,G+M Lse",
+   "inst_date": "7 20 73",
+   "file_date": "8 17 73",
+   "file_time": "",
+   "book": "149",
+   "page": "246",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Staude, et al, Charlotte Ann, by Agent & atty-in-fact",
+   "kind": "O,G+M Lse",
+   "inst_date": "10 12 22",
+   "file_date": "8 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guy Spinks",
+   "grantor": "Stallings, et al, Arthur James",
+   "kind": "M+NL",
+   "inst_date": "9 18 73",
+   "file_date": "9 20 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elizabeth Stinson Gurley",
+   "grantor": "Stinson, Dennis L.",
+   "kind": "W.D.",
+   "inst_date": "10 29 73",
+   "file_date": "10 31 73",
+   "file_time": "",
+   "book": "150",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Crouch, Jr.",
+   "grantor": "Staude, et al, Charlotte Ann",
+   "kind": "O,G+M Lse",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James N. Nail, Jr., Indiv., et al",
+   "grantor": "Stinson, Dennis L.",
+   "kind": "Convey. of Int.",
+   "inst_date": "10 1 73",
+   "file_date": "12 17 73",
+   "file_time": "",
+   "book": "150",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Antonio Rivas",
+   "grantor": "Standefer, Marvin",
+   "kind": "Release of Lien",
+   "inst_date": "1 9 74",
+   "file_date": "1 9 74",
+   "file_time": "",
+   "book": "151",
+   "page": "271",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. No time of filing column. Description of land column reads 'See Record' on each line (placed in remarks); acres column blank. Handwritten; some readings uncertain (e.g. the second line's instrument date year 22, probably 73).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 849,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 247,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page has no handwritten or typed entries. It is a blank printed Cottco Universal Index No. 1-4 'First Search Frequently Occurring Names Below' form. Its columns are labeled Column 4, PAGE, Column 3, PAGE, Column 2, PAGE, 'Enter Names First in Column 1', PAGE. It does not have the Grantor/Grantee/Kind/Date columns described. A 'Key Table for Mixed Names' on the right lists alphabet divisions from L through R with page numbers (L: Laa to Lai to Lam = 1 through Names beginning R not above classified = 97). A side tab reads 'L to R Corporations, Firms and Special'. The footer says 'Assign additional set out Names to succeeding ODD numbered pages'. The scan has black punch-hole marks and edge noise. All ruled lines are empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 304,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

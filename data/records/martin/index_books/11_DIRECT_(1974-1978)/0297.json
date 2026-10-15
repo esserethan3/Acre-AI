@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 297,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hyle C. Doss",
+   "grantor": "Painter, et ux C. G.",
+   "kind": "Oil, Gas & Min. Lease",
+   "inst_date": "10 31 73",
+   "file_date": "5 29 74",
+   "file_time": "",
+   "book": "155",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyle C. Doss",
+   "grantor": "Painter, et ux C. G.",
+   "kind": "Oil, Gas & Min. Lease",
+   "inst_date": "10 31 73",
+   "file_date": "5 29 74",
+   "file_time": "",
+   "book": "155",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co.",
+   "grantor": "Palmer, Harrison E.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 1 75",
+   "file_date": "4 22 75",
+   "file_time": "",
+   "book": "161",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co.",
+   "grantor": "Palmer, Harrison E.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "3 1 75",
+   "file_date": "4 22 75",
+   "file_time": "",
+   "book": "161",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co., Inc.",
+   "grantor": "Palmer, Harrison E.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "3 1 75",
+   "file_date": "4 25 75",
+   "file_time": "",
+   "book": "161",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cok",
+   "grantor": "Painter, L. J.",
+   "kind": "Oil Lease",
+   "inst_date": "3 24 76",
+   "file_date": "4 29 76",
+   "file_time": "",
+   "book": "167",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pace, et al, Vada Lee (Est. Paul Blake Pace, decd)",
+   "kind": "Affid of Heirship",
+   "inst_date": "7 21 76",
+   "file_date": "8 2 76",
+   "file_time": "",
+   "book": "168",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pace, et al, David Paul (In Re: Paul Blake Pace, decd)",
+   "kind": "Affid of Heirship",
+   "inst_date": "7 21 76",
+   "file_date": "8 2 76",
+   "file_time": "",
+   "book": "168",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pace, et al, (In Re: Paul Blake, decd)",
+   "kind": "Affid of Heirship",
+   "inst_date": "7 21 76",
+   "file_date": "8 2 76",
+   "file_time": "",
+   "book": "168",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pace, David Paul (In Re: Paul Blake Pace, decd)",
+   "kind": "Affid of Heirship",
+   "inst_date": "7 21 76",
+   "file_date": "8 2 76",
+   "file_time": "",
+   "book": "168",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pace, (In Re: Paul Blake, decd)",
+   "kind": "Affid",
+   "inst_date": "7 16 76",
+   "file_date": "8 2 76",
+   "file_time": "",
+   "book": "168",
+   "page": "708",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vada Lee Pace",
+   "grantor": "Pace, et al, David Paul",
+   "kind": "W.D.",
+   "inst_date": "7 14 76",
+   "file_date": "8 2 76",
+   "file_time": "",
+   "book": "168",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co. Inc.",
+   "grantor": "Packard, Virginia S.",
+   "kind": "Letter of Agrmt",
+   "inst_date": "7 1 76",
+   "file_date": "8 13 76",
+   "file_time": "",
+   "book": "169",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joyce Lankford Ellis",
+   "grantor": "Padilla, et ux, Joe",
+   "kind": "W.D.",
+   "inst_date": "7 18 77",
+   "file_date": "7 18 77",
+   "file_time": "",
+   "book": "174",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pedro Avalos, et ux",
+   "grantor": "Padilla, et ux, Joe",
+   "kind": "W.D.",
+   "inst_date": "10 13 77",
+   "file_date": "10 24 77",
+   "file_time": "",
+   "book": "175",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lois Painter Peters",
+   "grantor": "Painter, et al, C. G. (Ind. Exec.)",
+   "kind": "W.D.",
+   "inst_date": "10 13 77",
+   "file_date": "10 31 77",
+   "file_time": "",
+   "book": "176",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lois Painter Peters",
+   "grantor": "Painter, et al, Est. of Grace, decd (Ind. Exec.)",
+   "kind": "W.D.",
+   "inst_date": "10 13 77",
+   "file_date": "10 31 77",
+   "file_time": "",
+   "book": "176",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co., Inc.",
+   "grantor": "Packard, Sue S.",
+   "kind": "Assign O&G L",
+   "inst_date": "1 1 78",
+   "file_date": "1 30 78",
+   "file_time": "",
+   "book": "177",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juan Saenz, et ux",
+   "grantor": "Padron, et ux, Pablo",
+   "kind": "W.D.",
+   "inst_date": "3 29 78",
+   "file_date": "3 29 78",
+   "file_time": "",
+   "book": "178",
+   "page": "485",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 67, Direct General Index to Deeds, Martin County, Texas. Grantor names P. Remaining lines blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1975,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

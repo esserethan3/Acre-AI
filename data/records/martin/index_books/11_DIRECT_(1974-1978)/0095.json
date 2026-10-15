@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 95,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillip Drisk\u00f3",
+   "grantor": "Drisko, Edna",
+   "kind": "Decree of Divorce",
+   "inst_date": "6 19 75",
+   "file_date": "6 19 75",
+   "file_time": "",
+   "book": "162",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jim Sale",
+   "grantor": "Driscoll, Edward S.",
+   "kind": "O&G Lse",
+   "inst_date": "10 30 75",
+   "file_date": "3 8 76",
+   "file_time": "",
+   "book": "166",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Midland, Trustee, et al",
+   "grantor": "Driscoll, et al, Edward S.",
+   "kind": "Stip. of Int.",
+   "inst_date": "12 19 75",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Driscoll, Hulda M., decd",
+   "kind": "Probate",
+   "inst_date": "12 18 75",
+   "file_date": "5 6 76",
+   "file_time": "",
+   "book": "167",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Amarillo, Trustee",
+   "grantor": "Driscoll, Edward S.",
+   "kind": "MD",
+   "inst_date": "6 6 77",
+   "file_date": "6 16 77",
+   "file_time": "",
+   "book": "174",
+   "page": "293",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the description column has 'See Record'. Kind of instrument readings are uncertain for rows 2 and 3. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 582,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

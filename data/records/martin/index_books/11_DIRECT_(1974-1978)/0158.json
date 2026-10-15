@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 158,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cleo Imogene Ledbetter",
+   "grantor": "Hale, et al, Alvin Charter",
+   "kind": "W.D.",
+   "inst_date": "1 13 78",
+   "file_date": "1 25 78",
+   "file_time": "",
+   "book": "177",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R&K Petroleum Corp",
+   "grantor": "Hall, et al, Florence Thelma",
+   "kind": "O.G.& Other Hydrocarbon Lease",
+   "inst_date": "4 4 78",
+   "file_date": "4 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R&K Petroleum Corp.",
+   "grantor": "Hall, et al, Florence Maria",
+   "kind": "O.G.& Other Hydrocarbon Lease",
+   "inst_date": "4 4 78",
+   "file_date": "4 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Hale, Jack, dec'd",
+   "kind": "C/C Inheritance Tax Lien",
+   "inst_date": "40 28 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Hale, Bess Hudson, dec'd",
+   "kind": "C/C Inheritance Tax Lien",
+   "inst_date": "4 18 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "268",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hale, et al, Bess Hudson, dec'd",
+   "kind": "Affid",
+   "inst_date": "4 20 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Hale, Jack, dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "12 4 73",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "270",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Hale, Bess Hudson, dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "12 4 73",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Hale, et al, Bess Hudson, dec'd",
+   "kind": "C/C Est. Tax Check",
+   "inst_date": "4 28 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Hale, et al, Jack, dec'd",
+   "kind": "C/C Est. Tax Check",
+   "inst_date": "4 28 78",
+   "file_date": "5 4 78",
+   "file_time": "",
+   "book": "179",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Haddock, Est. of Florrice Leola Forester, Dec'd",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "8 19 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruth Edward Keiser",
+   "grantor": "Haddock, et al, Esther Alice",
+   "kind": "W.D.",
+   "inst_date": "4 24 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Toya N. Hall",
+   "grantor": "Hall, Patrick",
+   "kind": "P.O.A.",
+   "inst_date": "9 7 78",
+   "file_date": "9 14 78",
+   "file_time": "",
+   "book": "181",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Isidro Martinez",
+   "grantor": "Haislip, R. W. Mertog",
+   "kind": "W.D.",
+   "inst_date": "9 21 78",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Halff, Mayer N., Indiv. & Ind. Exec.",
+   "kind": "O&G Hydrocarbon Lease",
+   "inst_date": "2 27 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et ux",
+   "grantor": "Hall, et al, Lydia Sewell",
+   "kind": "W.D.",
+   "inst_date": "8 21 78",
+   "file_date": "10 17 78",
+   "file_time": "",
+   "book": "181",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood C. Blagrave, et ux",
+   "grantor": "Hale, Marilyn",
+   "kind": "Easement",
+   "inst_date": "11 1 78",
+   "file_date": "11 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Hale, John Morgan, Atty in fact",
+   "kind": "O&G M L",
+   "inst_date": "10 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "108",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guy N. Spinks, et al",
+   "grantor": "Hall, et al, Patrick, Indiv. & Agent, Atty in fact",
+   "kind": "M&M X",
+   "inst_date": "10 6 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "MR 8",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guy N. Spinks, et al",
+   "grantor": "Hall, et al, Toya N., Indiv.",
+   "kind": "M&M X",
+   "inst_date": "10 6 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "MR 8",
+   "page": "109",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor split into surname and given name. No filing time column. Handwriting is difficult, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2132,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

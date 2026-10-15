@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 69,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Leland Calino, et al",
+   "grantor": "Crittenden, et al, Jamie",
+   "kind": "W.D.",
+   "inst_date": "3 1 74",
+   "file_date": "4 1 74",
+   "file_time": "",
+   "book": "153",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Crawford, et al, Keith",
+   "kind": " Okmt 2",
+   "inst_date": "2 7 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Crawford, et al, Keith",
+   "kind": "Okmt 2",
+   "inst_date": "2 7 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terry C. Franklin, et ux",
+   "grantor": "Cravens, et al, C. L.",
+   "kind": "W.D.",
+   "inst_date": "5 31 74",
+   "file_date": "6 11 74",
+   "file_time": "",
+   "book": "155",
+   "page": "286",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terry C. Franklin, et ux",
+   "grantor": "Cravens, et al, Leona",
+   "kind": "W.D.",
+   "inst_date": "5 31 74",
+   "file_date": "6 11 74",
+   "file_time": "",
+   "book": "155",
+   "page": "286",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kim-Grant Oil Co.",
+   "grantor": "Crain, Walter L.",
+   "kind": "Ok+M L",
+   "inst_date": "7 22 74",
+   "file_date": "8 8 74",
+   "file_time": "",
+   "book": "156",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leland Calino, Trustee, et al",
+   "grantor": "Crittenden, et al, Jamie",
+   "kind": "W.D.",
+   "inst_date": "3 1 74",
+   "file_date": "9 12 74",
+   "file_time": "",
+   "book": "157",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kim-Grant Oil Co., et al",
+   "grantor": "Crain, Walter L.",
+   "kind": "Ratif Rental DD",
+   "inst_date": "7 26 74",
+   "file_date": "10 1 74",
+   "file_time": "",
+   "book": "157",
+   "page": "821",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charlie DeWayne Stoles, et al",
+   "grantor": "Crawford, et al, J. D.",
+   "kind": "B-Mmoling Agree",
+   "inst_date": "8 22 74",
+   "file_date": "11 1 74",
+   "file_time": "",
+   "book": "158",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. J. Louder, et ux",
+   "grantor": "Crim, C. R.",
+   "kind": "W.D.",
+   "inst_date": "3 4 74",
+   "file_date": "12 6 74",
+   "file_time": "",
+   "book": "158",
+   "page": "839",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Crim, C. R.",
+   "kind": "Oil Grant",
+   "inst_date": "3 25 75",
+   "file_date": "5 30 75",
+   "file_time": "",
+   "book": "161",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eddie L. Odom, et ux",
+   "grantor": "Craton, et al, Patsy C.",
+   "kind": "W.D.",
+   "inst_date": "2 27 76",
+   "file_date": "3 17 76",
+   "file_time": "",
+   "book": "166",
+   "page": "801",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land of Houston",
+   "grantor": "Craton, et al, Patsy C.",
+   "kind": "Transfer & Assign.",
+   "inst_date": "3 5 76",
+   "file_date": "3 17 76",
+   "file_time": "",
+   "book": "166",
+   "page": "805",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. L. Hazlewood, et ux",
+   "grantor": "Cranfill, et al, Odis, admin.",
+   "kind": "Admin. Deed",
+   "inst_date": "10 5 76",
+   "file_date": "10 15 76",
+   "file_time": "",
+   "book": "170",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nicolas Sanchez, et ux",
+   "grantor": "Craton, et al, Patsy C.",
+   "kind": "W.D.",
+   "inst_date": "8 24 76",
+   "file_date": "12 6 76",
+   "file_time": "",
+   "book": "171",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dean R. Fleming, et ux",
+   "grantor": "Crain, et ux, Charles W.",
+   "kind": "W.D.",
+   "inst_date": "12 20 76",
+   "file_date": "12 28 76",
+   "file_time": "",
+   "book": "171",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Crowder, et al, Lillian",
+   "kind": "Ratif of Lease",
+   "inst_date": "11 15 76",
+   "file_date": "1 17 77",
+   "file_time": "",
+   "book": "171",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Creech, et ux, Earl",
+   "kind": "W.D.",
+   "inst_date": "5 25 77",
+   "file_date": "5 26 77",
+   "file_time": "",
+   "book": "173",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Crisman, Ervin A.",
+   "kind": "Road Easement",
+   "inst_date": "3 27 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. B. Shockley",
+   "grantor": "Crawford, et al, Ruth",
+   "kind": "W.D.",
+   "inst_date": "3 17 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruby M. Campbell",
+   "grantor": "Crittenden, E. C.",
+   "kind": "W.D.",
+   "inst_date": "4 24 78",
+   "file_date": "5 2 78",
+   "file_time": "",
+   "book": "179",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Crabb, L. C., Jr., decd",
+   "kind": "Probate",
+   "inst_date": "8 18 78",
+   "file_date": "9 1 78",
+   "file_time": "",
+   "book": "180",
+   "page": "671",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 55 of Direct General Index to Deeds, Martin County, Texas (grantor index, Cr- names). Lower part of the page is blank. No filing time column. Several handwritten entries are hard to read, so the kinds and some names are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2232,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

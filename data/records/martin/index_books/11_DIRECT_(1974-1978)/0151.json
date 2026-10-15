@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 151,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Guitar, John, Jr.",
+   "kind": "O&G L",
+   "inst_date": "1 5 74",
+   "file_date": "2 13 74",
+   "file_time": "",
+   "book": "152",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Guerrero, et al, In Re: Est of Primitivo",
+   "kind": "Kidd. Heirship",
+   "inst_date": "6 4 74",
+   "file_date": "6 12 74",
+   "file_time": "",
+   "book": "155",
+   "page": "298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Guerrero, Primitivo, decd",
+   "kind": "Probate Proceedings Distributing",
+   "inst_date": "6 4 74",
+   "file_date": "6 12 74",
+   "file_time": "",
+   "book": "155",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olga P. Novick, et al",
+   "grantor": "Gushcha, et al, Victor",
+   "kind": "Judgment",
+   "inst_date": "10 8 74",
+   "file_date": "11 25 74",
+   "file_time": "",
+   "book": "158",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Guthrie, et al, A.K., Admin.",
+   "kind": "O&G L",
+   "inst_date": "1 21 76",
+   "file_date": "2 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Guthrie, et al, Est. of C.W., decd, by Admin",
+   "kind": "O&G L",
+   "inst_date": "1 21 76",
+   "file_date": "2 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cotton Petroleum Corp",
+   "grantor": "Guthrie, et al, A.K., admin.",
+   "kind": "O&G L",
+   "inst_date": "4 16 76",
+   "file_date": "5 18 76",
+   "file_time": "",
+   "book": "167",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cotton Petroleum Corp",
+   "grantor": "Guthrie, et al, Est. of C.W., decd, by Admin",
+   "kind": "O&G L",
+   "inst_date": "4 16 76",
+   "file_date": "5 18 76",
+   "file_time": "",
+   "book": "167",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cotton Petroleum Corp.",
+   "grantor": "Guthrie, et al, The Doris Pike Idar Trusts, by Trustee",
+   "kind": "O&G L",
+   "inst_date": "4 16 76",
+   "file_date": "5 18 76",
+   "file_time": "",
+   "book": "167",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cotton Petroleum Corp.",
+   "grantor": "Guthrie, et al, A.K., by Trustee",
+   "kind": "O&G L",
+   "inst_date": "4 16 76",
+   "file_date": "5 18 76",
+   "file_time": "",
+   "book": "167",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Guthrie, et al, Mary Doris Pike, by Atty-in-fact",
+   "kind": "Ratif. O&G L",
+   "inst_date": "7 13 76",
+   "file_date": "7 22 76",
+   "file_time": "",
+   "book": "168",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Guthrie, et al, A.K., Atty-in-fact",
+   "kind": "Ratif. O&G L",
+   "inst_date": "7 13 76",
+   "file_date": "7 22 76",
+   "file_time": "",
+   "book": "168",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. K. Guthrie",
+   "grantor": "Guthrie, et al, Mary Doris Pike, Indiv. Community Survivor",
+   "kind": "P.O.A.",
+   "inst_date": "10 2 75",
+   "file_date": "7 22 76",
+   "file_time": "",
+   "book": "168",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olga P. Novick, et al",
+   "grantor": "Gushcha, et al, Viktor, Elizabeth Hyza",
+   "kind": "Exemp. Final Judg.",
+   "inst_date": "8 20 76",
+   "file_date": "9 9 76",
+   "file_time": "",
+   "book": "169",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olga P. Novick, et al",
+   "grantor": "Gushcha, et al, Elizaveta, aka",
+   "kind": "Exemp. Final Judg.",
+   "inst_date": "8 20 76",
+   "file_date": "9 9 76",
+   "file_time": "",
+   "book": "169",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. K. Guthrie, Trustee, et al",
+   "grantor": "Guthrie, et al, Doris Pike",
+   "kind": "Indenture of Trust",
+   "inst_date": "3 1 75",
+   "file_date": "11 29 76",
+   "file_time": "",
+   "book": "170",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. K. Guthrie, Trustee, et al",
+   "grantor": "Guthrie, et al, A.K., Trustee",
+   "kind": "Indenture of Trust",
+   "inst_date": "3 1 75",
+   "file_date": "11 29 76",
+   "file_time": "",
+   "book": "170",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. K. Guthrie, Trustee, et al",
+   "grantor": "Guthrie, et al, Doris Pike",
+   "kind": "Reform. Indent. of Trust",
+   "inst_date": "2 9 76",
+   "file_date": "11 29 76",
+   "file_time": "",
+   "book": "170",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. K. Guthrie, Trustee, Indiv., et al",
+   "grantor": "Guthrie, et al, A.K., Trustee",
+   "kind": "Reform. Indent. of Trust",
+   "inst_date": "2 9 76",
+   "file_date": "11 29 76",
+   "file_time": "",
+   "book": "170",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ypasio Guerrero",
+   "grantor": "Guerrero, Catarina O.",
+   "kind": "W.D.",
+   "inst_date": "4 6 77",
+   "file_date": "4 11 77",
+   "file_time": "",
+   "book": "173",
+   "page": "92",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 49, Direct General Index to Deeds, Martin County, Texas. Grantor surname/given name columns; Description column 'See Record' recorded in remarks. Handwritten, some marginal insertions.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2186,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

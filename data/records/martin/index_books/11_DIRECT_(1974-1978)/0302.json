@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 302,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "L. William Cox",
+   "grantor": "Peacock, et ux, T. D.",
+   "kind": "O&M L",
+   "inst_date": "1 11 74",
+   "file_date": "2 13 74",
+   "file_time": "",
+   "book": "152",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy N. Pierce, et al",
+   "grantor": "Pierce, et al, Billy N.",
+   "kind": "Contract",
+   "inst_date": "2 4 74",
+   "file_date": "3 4 74",
+   "file_time": "",
+   "book": "153",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. L. Stipp",
+   "grantor": "Pearson, et al, Bruce T. Ind. Exc.",
+   "kind": "Ratif of Lease",
+   "inst_date": "7 24 74",
+   "file_date": "9 26 74",
+   "file_time": "",
+   "book": "157",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ray L. Adams",
+   "grantor": "Pelham, Ottis",
+   "kind": "Quit Claim Deed",
+   "inst_date": "10 25 74",
+   "file_date": "11 11 74",
+   "file_time": "",
+   "book": "158",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynegar Electric Coop, Inc.",
+   "grantor": "Pelham, Ottis d/b/a Pierce Construction",
+   "kind": "Ease & R/W",
+   "inst_date": "11 7 74",
+   "file_date": "12 6 74",
+   "file_time": "",
+   "book": "158",
+   "page": "849",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Stanton, Tx",
+   "grantor": "Pierce, et al, Charles",
+   "kind": "Assign. of Lien",
+   "inst_date": "11 29 74",
+   "file_date": "12 2 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynegar Electric Coop, Inc.",
+   "grantor": "Pelham, Ottis Indep. Exec.",
+   "kind": "Easement R/W",
+   "inst_date": "1 20 75",
+   "file_date": "2 19 75",
+   "file_time": "",
+   "book": "160",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruce T. Pearson, Trustee",
+   "grantor": "Pearson, et al, Bruce T.",
+   "kind": "Convey & Assign.",
+   "inst_date": "4 14 76",
+   "file_date": "5 3 76",
+   "file_time": "",
+   "book": "167",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terence W. Terrill",
+   "grantor": "Pearson, Bruce T. Trustee",
+   "kind": "Conveyance",
+   "inst_date": "1 14 77",
+   "file_date": "1 18 77",
+   "file_time": "",
+   "book": "171",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles R. Pierce, et ux",
+   "grantor": "Pierce, et ux, Troy C.",
+   "kind": "WD",
+   "inst_date": "1 18 77",
+   "file_date": "2 14 77",
+   "file_time": "",
+   "book": "172",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles R. Pierce, et al",
+   "grantor": "Pierce, et al, Charles R.",
+   "kind": "M&ML",
+   "inst_date": "4 28 77",
+   "file_date": "5 6 77",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Stanton",
+   "grantor": "Pierce, Charles R.",
+   "kind": "Transfer of Lien",
+   "inst_date": "5 4 77",
+   "file_date": "5 6 77",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William G. Wright",
+   "grantor": "Pegues, et al, Robert M.",
+   "kind": "O&G M L",
+   "inst_date": "3 7 77",
+   "file_date": "5 10 77",
+   "file_time": "",
+   "book": "173",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William G. Wright",
+   "grantor": "Pegues, et al, David",
+   "kind": "O&G M L",
+   "inst_date": "3 7 77",
+   "file_date": "5 10 77",
+   "file_time": "",
+   "book": "173",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Pickett, Roy (In Re: Velda Louderdick)",
+   "kind": "Affid.",
+   "inst_date": "6 8 77",
+   "file_date": "6 8 77",
+   "file_time": "",
+   "book": "174",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John W. Childers, et ux",
+   "grantor": "Peavy, et al, Fletcher M.",
+   "kind": "WD",
+   "inst_date": "2 14 78",
+   "file_date": "2 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John W. Childers, et ux",
+   "grantor": "Peavy, et al, Gypsy",
+   "kind": "WD",
+   "inst_date": "2 14 78",
+   "file_date": "2 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Midland, Texas",
+   "grantor": "Pickett, Perry D., Dist. Judge",
+   "kind": "Appointment of a Substitute Co-Trustee",
+   "inst_date": "4 14 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "179",
+   "page": "73",
+   "remarks": "Substitute Co-Trustee, et al; See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Midland, Texas",
+   "grantor": "Pickett, Perry D., Dist. Judge",
+   "kind": "Appoint a Substitute Co-Trustee",
+   "inst_date": "4 14 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "179",
+   "page": "79",
+   "remarks": "Substitute Co-Trustee, et al; See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Midland, Texas",
+   "grantor": "Pickett, Perry D., Dist. Judge",
+   "kind": "Appoint a Substitute Co-Trustee",
+   "inst_date": "4 14 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "179",
+   "page": "105",
+   "remarks": "Substitute Co-Trustee, et al; See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Midland, Texas",
+   "grantor": "Pickett, Perry D., Dist. Judge",
+   "kind": "Appoint a Substitute Co-Trustee",
+   "inst_date": "4 14 78",
+   "file_date": "4 28 78",
+   "file_time": "",
+   "book": "179",
+   "page": "124",
+   "remarks": "Substitute Co-Trustee, et al; See Record"
+  },
+  {
+   "grantee": "Jerry Boyd d/b/a Big Spring Home Serv, et al",
+   "grantor": "Pickett, et al, Roy",
+   "kind": "Builder & Mechanics Lien Cont.",
+   "inst_date": "7 21 78",
+   "file_date": "8 17 78",
+   "file_time": "",
+   "book": "MC 8",
+   "page": "65",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten; some entries hard to read (esp. kinds and book numbers). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2445,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

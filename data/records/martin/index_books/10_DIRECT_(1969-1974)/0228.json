@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 228,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "M H J Producing Co.",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "O,G+M L",
+   "inst_date": "12 30 68",
+   "file_date": "1 11 69",
+   "file_time": "",
+   "book": "118",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "O&G L",
+   "inst_date": "3 14 69",
+   "file_date": "3 25 69",
+   "file_time": "",
+   "book": "119",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ne-O-Tex Corp., et al",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Assign.",
+   "inst_date": "7 25 69",
+   "file_date": "10 14 69",
+   "file_time": "",
+   "book": "122",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Y. D. McMurray, et ux",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Designation of Pooled Unit",
+   "inst_date": "10 20 69",
+   "file_date": "10 30 69",
+   "file_time": "",
+   "book": "122",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Pet. Co., et al",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "11 28 69",
+   "file_date": "3 16 70",
+   "file_time": "",
+   "book": "124",
+   "page": "457",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 83. Only the first five lines are filled in; the rest of the page is blank. Description of land column reads 'See Record' on each line. Date of Filing has no hour/minute columns on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 599,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

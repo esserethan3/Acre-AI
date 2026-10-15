@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 142,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robert E. Smyth",
+   "grantor": "Goff, Gene",
+   "kind": "MA",
+   "inst_date": "3 1 74",
+   "file_date": "4 8 74",
+   "file_time": "",
+   "book": "153",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alberto Aguirre, et ux",
+   "grantor": "Gonzales, Martin, Jr.",
+   "kind": "WD",
+   "inst_date": "4 23 73",
+   "file_date": "8 26 74",
+   "file_time": "",
+   "book": "157",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luciano Gonzales",
+   "grantor": "Gonzalez, et al, Rafail",
+   "kind": "WD",
+   "inst_date": "3 12 76",
+   "file_date": "4 5 76",
+   "file_time": "",
+   "book": "167",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luciano Gonzales",
+   "grantor": "Gonzalez, et al, Juan B.",
+   "kind": "WD",
+   "inst_date": "3 12 76",
+   "file_date": "4 5 76",
+   "file_time": "",
+   "book": "167",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luciano Gonzales",
+   "grantor": "Gonzales, et al, Jesus",
+   "kind": "WD",
+   "inst_date": "3 12 76",
+   "file_date": "4 5 76",
+   "file_time": "",
+   "book": "167",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luciano Gonzales",
+   "grantor": "Gonzales, et al, Rafael, Jr.",
+   "kind": "WD",
+   "inst_date": "3 12 76",
+   "file_date": "4 5 76",
+   "file_time": "",
+   "book": "167",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luciano Gonzales",
+   "grantor": "Gonzales, et al, George",
+   "kind": "WD",
+   "inst_date": "3 12 76",
+   "file_date": "4 5 76",
+   "file_time": "",
+   "book": "167",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luciano Gonzales",
+   "grantor": "Gonzales, et al, Anita",
+   "kind": "WD",
+   "inst_date": "3 12 76",
+   "file_date": "4 5 76",
+   "file_time": "",
+   "book": "167",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Manuel Rodriguez, et ux",
+   "grantor": "Gonzales, et ux, Jesus",
+   "kind": "WD",
+   "inst_date": "6 11 76",
+   "file_date": "7 15 76",
+   "file_time": "",
+   "book": "168",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Senaido Hernandez, Sr.",
+   "grantor": "Gonzales, et al, Louis M.",
+   "kind": "Deed",
+   "inst_date": "8 26 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Senaido Hernandez, Sr.",
+   "grantor": "Gonzales, et al, Dora",
+   "kind": "Deed",
+   "inst_date": "8 26 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exterior Designers",
+   "grantor": "Gomez, et al, Joe S., Trustee",
+   "kind": "M&ML",
+   "inst_date": "1 10 77",
+   "file_date": "1 18 76",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Goldman, et al, Frances, Indiv.",
+   "kind": "Ratif. of Lease",
+   "inst_date": "11 15 76",
+   "file_date": "1 17 77",
+   "file_time": "",
+   "book": "171",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Senaido Hernandez, Jr., et ux",
+   "grantor": "Gonzales, et ux, Jesus",
+   "kind": "WD",
+   "inst_date": "6 25 76",
+   "file_date": "1 25 77",
+   "file_time": "",
+   "book": "171",
+   "page": "817",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Godfrey, et al, David L. (Tr. William E. & Edna D. Greps Memorial Trust)",
+   "kind": "Affid.",
+   "inst_date": "11 1 77",
+   "file_date": "11 7 77",
+   "file_time": "",
+   "book": "176",
+   "page": "160",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gladys Applegate",
+   "grantor": "Gonzales, et ux, Homer",
+   "kind": "WD",
+   "inst_date": "12 2 77",
+   "file_date": "12 5 77",
+   "file_time": "",
+   "book": "176",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juan B. Gonzales, et ux",
+   "grantor": "Gonzales, et al, Juan B.",
+   "kind": "M&ML",
+   "inst_date": "3 31 78",
+   "file_date": "4 10 78",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, Texas",
+   "grantor": "Gonzales, Juan B.",
+   "kind": "Transfer of Lien",
+   "inst_date": "4 4 78",
+   "file_date": "4 10 78",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "791",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O. C. Turner",
+   "grantor": "Gonzales, et al, Martin, Jr.",
+   "kind": "WD",
+   "inst_date": "3 10 78",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles H. Godfrey, et al",
+   "grantor": "Godfrey, et al, Charles H.",
+   "kind": "M&ML",
+   "inst_date": "4 11 78",
+   "file_date": "5 26 78",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Stanton, Tx.",
+   "grantor": "Godfrey, Charles H.",
+   "kind": "Transfer of Lien",
+   "inst_date": "4 12 78",
+   "file_date": "5 26 78",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "9",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41, Direct General Index to Deeds, Martin County, Texas. Grantor names in surname/given columns. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2120,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

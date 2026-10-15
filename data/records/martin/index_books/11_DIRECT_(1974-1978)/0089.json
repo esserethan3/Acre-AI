@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 89,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cleo Imogene Ledbetter",
+   "grantor": "Dickey, et al, Bettie Almira",
+   "kind": "WD",
+   "inst_date": "1 13 78",
+   "file_date": "1 25 78",
+   "file_time": "",
+   "book": "177",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnny D. Rilefzickstx ?",
+   "grantor": "Decker, et ux, William S., Jr.",
+   "kind": "WD",
+   "inst_date": "2 15 78",
+   "file_date": "2 16 78",
+   "file_time": "",
+   "book": "178",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Antonio Bravo, et ux",
+   "grantor": "Diaz, et ux, Carlos",
+   "kind": "WD",
+   "inst_date": "2 27 78",
+   "file_date": "2 28 78",
+   "file_time": "",
+   "book": "178",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald Combs",
+   "grantor": "Deavenport, et al, John Leslie, Trustee",
+   "kind": "Assm &",
+   "inst_date": "2 7 78",
+   "file_date": "5 11 78",
+   "file_time": "",
+   "book": "179",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald Combs",
+   "grantor": "Deavenport, et al, John Leslie, Trustee",
+   "kind": "Assm &",
+   "inst_date": "2 7 78",
+   "file_date": "5 11 78",
+   "file_time": "",
+   "book": "179",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Griffin Burnett, Inc.",
+   "grantor": "Dietrick, et al, Jane Kay, Indiv. & Co-Trustee",
+   "kind": "O&G M &",
+   "inst_date": "2 17 78",
+   "file_date": "5 18 78",
+   "file_time": "",
+   "book": "179",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Margaret S. Dietrick",
+   "grantor": "Dietrick, et al, Joseph N.",
+   "kind": "McDeed",
+   "inst_date": "3 24 78",
+   "file_date": "6 1 78",
+   "file_time": "",
+   "book": "179",
+   "page": "574",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. A. Decker, et ux",
+   "grantor": "Decker, et ux, William S., Jr.",
+   "kind": "WD",
+   "inst_date": "5 19 78",
+   "file_date": "6 2 78",
+   "file_time": "",
+   "book": "179",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Dickenson, et al, W. W. (by D. W. Dickenson)",
+   "kind": "R/W Esm",
+   "inst_date": "3 9 78",
+   "file_date": "6 16 78",
+   "file_time": "",
+   "book": "179",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Dickenson, et al, D. W. for W. W. Dickenson",
+   "kind": "R/W Esm",
+   "inst_date": "3 9 78",
+   "file_date": "6 16 78",
+   "file_time": "",
+   "book": "179",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "DeChicchis, Romualdo, dec'd (by Ind. Exec.)",
+   "kind": "Probate",
+   "inst_date": "11 16 77",
+   "file_date": "6 22 78",
+   "file_time": "",
+   "book": "180",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "De Chicchis, et al, Est. of R., dec'd",
+   "kind": "Assign O&G L",
+   "inst_date": "6 29 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank B. Jones, et al",
+   "grantor": "Deathrage, et al, L. J., Trustee",
+   "kind": "Deed",
+   "inst_date": "8 31 77",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank B. Jones, et al",
+   "grantor": "Deathrage, et al, Ronnie, Trustee",
+   "kind": "Deed",
+   "inst_date": "8 31 77",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brenda Helms",
+   "grantor": "Deathrage, Ronnie, Commissioner",
+   "kind": "Deed",
+   "inst_date": "11 27 78",
+   "file_date": "11 29 78",
+   "file_time": "",
+   "book": "182",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "DeLoache, James Ira (In Re: Nelle DeLoache Davidson, dec'd)",
+   "kind": "Affid Closing Admin",
+   "inst_date": "11 27 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marion Davidson Gravel",
+   "grantor": "DeLoache, et al, James Ira, Trustee & Ind. Exec.",
+   "kind": "Deed",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Diana Davidson Macdonald",
+   "grantor": "DeLoache, et al, James Ira, Trustee",
+   "kind": "Deed",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Philip Hal Sims Davidson",
+   "grantor": "DeLoache, et al, James Ira, Trustee",
+   "kind": "Deed",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "DeLoache, James Ira, dec'd (In Re: M. Sims Davidson)",
+   "kind": "Affid Closing Admin",
+   "inst_date": "11 27 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "532",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Dickerson, et al, Bettie Lynn Blandford (In Re: Beulah McMurry Blandford)",
+   "kind": "Affid",
+   "inst_date": "12 5 78",
+   "file_date": "12 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "869",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record'); no acreage entries. Handwritten; some names uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2297,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

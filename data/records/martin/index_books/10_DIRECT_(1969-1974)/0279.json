@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 279,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jack R. Mims, et ux",
+   "grantor": "McClane, et al, Ervin Ey Trustee",
+   "kind": "Ratif",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack R. Mims, et al",
+   "grantor": "McClane, et al, Vistal, Indiv. + as Trustee",
+   "kind": "Ratif",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack R. Mims, et ux",
+   "grantor": "McClane, et al, Brunson",
+   "kind": "Ratif.",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack R. Mims, et ux",
+   "grantor": "McClane, et al, Truman",
+   "kind": "Ratif",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack R. Mims, et ux",
+   "grantor": "McClane, et al, Billy J.",
+   "kind": "Ratif",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McClane, et al, Vistab",
+   "kind": "Affid",
+   "inst_date": "1 14 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Federal Land Bank of Houston",
+   "grantor": "McClane, et al, Vistal, Trustee",
+   "kind": "Transfer Assign W.O. with ?",
+   "inst_date": "1 17 74",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack R. Mims, et ux",
+   "grantor": "McClane, et al, Vistal, Trustee",
+   "kind": "W.D. with V.L.",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "557",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Columns for description of land and acres are present; acres blank. No filing time column. Kind entries on the last two rows are partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 887,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

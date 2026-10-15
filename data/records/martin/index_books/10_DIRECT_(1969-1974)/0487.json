@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 487,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glen Bunch, et ux",
+   "grantor": "Yater, et al, J. M.",
+   "kind": "W.D. with Vend. Lien",
+   "inst_date": "7 28 71",
+   "file_date": "12 6 71",
+   "file_time": "",
+   "book": "140",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glen Bunch, et ux",
+   "grantor": "Yater, et al, Carrol",
+   "kind": "W.D. with Vend. Lien",
+   "inst_date": "7 28 71",
+   "file_date": "12 6 71",
+   "file_time": "",
+   "book": "140",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Heidelberg, Jr., et ux",
+   "grantor": "Yater, et al, J. M.",
+   "kind": "W.D.",
+   "inst_date": "12 27 71",
+   "file_date": "1 5 72",
+   "file_time": "",
+   "book": "141",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Heidelberg, Jr., et ux",
+   "grantor": "Yater, et al, Carroll",
+   "kind": "W.D.",
+   "inst_date": "12 27 71",
+   "file_date": "1 5 72",
+   "file_time": "",
+   "book": "141",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dale Smith, et ux",
+   "grantor": "Yater, et al, J. M.",
+   "kind": "W.D.",
+   "inst_date": "12 27 71",
+   "file_date": "1 5 72",
+   "file_time": "",
+   "book": "141",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dale Smith, et ux",
+   "grantor": "Yater, et al, Carrol",
+   "kind": "W.D.",
+   "inst_date": "12 27 71",
+   "file_date": "1 5 72",
+   "file_time": "",
+   "book": "141",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Yeckel, Phil",
+   "kind": "O&G M L",
+   "inst_date": "4 1 72",
+   "file_date": "5 22 72",
+   "file_time": "",
+   "book": "143",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy Preston Slaughter, et ux",
+   "grantor": "Yater, et al, J. M.",
+   "kind": "Release",
+   "inst_date": "7 11 72",
+   "file_date": "7 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "450",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy Preston Slaughter, et ux",
+   "grantor": "Yater, et al, Carrol",
+   "kind": "Release",
+   "inst_date": "7 11 72",
+   "file_date": "7 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "450",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yater, et al, Est. of Milt, Dec'd",
+   "kind": "Proof of Heirship",
+   "inst_date": "7 16 73",
+   "file_date": "7 16 73",
+   "file_time": "",
+   "book": "148",
+   "page": "833",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gertrude M. Yater",
+   "grantor": "Yater, et al, John Milton Jr.",
+   "kind": "W.D.",
+   "inst_date": "1 31 73",
+   "file_date": "7 16 73",
+   "file_time": "",
+   "book": "148",
+   "page": "835",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gertrude M. Yater",
+   "grantor": "Yater, et al, Carrol",
+   "kind": "W.D.",
+   "inst_date": "1 31 73",
+   "file_date": "7 16 73",
+   "file_time": "",
+   "book": "148",
+   "page": "835",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gertrude M. Yater",
+   "grantor": "Yater, et al, Travis",
+   "kind": "W.D.",
+   "inst_date": "1 31 73",
+   "file_date": "7 16 73",
+   "file_time": "",
+   "book": "148",
+   "page": "835",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gertrude M. Yater",
+   "grantor": "Yater, et al, John Milton, Jr.",
+   "kind": "M.D.",
+   "inst_date": "1 31 73",
+   "file_date": "7 16 73",
+   "file_time": "",
+   "book": "148",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gertrude M. Yater",
+   "grantor": "Yater, et al, Travis",
+   "kind": "M.D.",
+   "inst_date": "1 31 73",
+   "file_date": "7 16 73",
+   "file_time": "",
+   "book": "148",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gertrude M. Yater",
+   "grantor": "Yater, et al, Carrol",
+   "kind": "M.D.",
+   "inst_date": "1 31 73",
+   "file_date": "7 16 73",
+   "file_time": "",
+   "book": "148",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold R. Oldaker",
+   "grantor": "Yater, et ux, P. G.",
+   "kind": "W.D.",
+   "inst_date": "8 1 73",
+   "file_date": "8 15 73",
+   "file_time": "",
+   "book": "149",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Yater, Sammy",
+   "kind": "R/W Cont.",
+   "inst_date": "11 20 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "55",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71 at top left. Heading: Direct General Index to Deeds, Martin County, Texas (Cotco Universal Index). Columns include Description of Land, No. of Acres (blank), no filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1844,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

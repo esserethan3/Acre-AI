@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 481,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Floyd D. Martin",
+   "grantor": "Wylie, et vir, Gladys Lloyd",
+   "kind": "Roy Deed",
+   "inst_date": "12 7 70",
+   "file_date": "12 9 70",
+   "file_time": "",
+   "book": "131",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Gazzale",
+   "grantor": "Wyche, et al, Joyce, by Atty-in-fact",
+   "kind": "Ab&Mt",
+   "inst_date": "3 15 72",
+   "file_date": "4 17 72",
+   "file_time": "",
+   "book": "143",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Gazzale",
+   "grantor": "Wyche, et al, Joyce, by Atty-in-fact",
+   "kind": "Ab&Mt",
+   "inst_date": "3 15 72",
+   "file_date": "4 19 72",
+   "file_time": "",
+   "book": "143",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Gazzale",
+   "grantor": "Wyche, et al, Joyce, by Atty-in-fact",
+   "kind": "Ab&Mt",
+   "inst_date": "3 15 72",
+   "file_date": "4 17 72",
+   "file_time": "",
+   "book": "143",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. R. Davis",
+   "grantor": "Wyman, Sid",
+   "kind": "Assign",
+   "inst_date": "12 1 72",
+   "file_date": "2 21 73",
+   "file_time": "",
+   "book": "146",
+   "page": "872",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Heading: Direct General Index to Deeds, Martin County, Texas. Two lines (grantor Wurtz/Hurtz, et al, grantee Adobe Oil Company, filed 12 20 71, book 140 page 928) are struck through and omitted. The rest of the page is blank. Surnames and some handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 639,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

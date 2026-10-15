@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 296,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Juil E. Reid",
+   "grantor": "Mills, et al, H.B. Indep Exec",
+   "kind": "Deed",
+   "inst_date": "1 1 74",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juil E. Reid",
+   "grantor": "Mills, et al, Francisa, decd (by Indep Exec)",
+   "kind": "Deed",
+   "inst_date": "1 1 74",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed A. Vogler",
+   "grantor": "Miller, et al, Harry A.",
+   "kind": "Assign Ofkt",
+   "inst_date": "12 14 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennie Dorine Turner",
+   "grantor": "Mills, et al, H.B. Indiv & Indep Exec",
+   "kind": "Power of Atty",
+   "inst_date": "12 13 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennie Dorine Turner",
+   "grantor": "Mills, et al, Est of Francisa, Decd (by Indep Exec)",
+   "kind": "Power of Atty",
+   "inst_date": "12 13 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "236",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds \u2013 Martin County, Texas. Cotco Universal Index No. 1-4. No hour/min column on this page; the rest of the page is blank. Grantor column contains surname and given name/capacity entries. Kind on row 3 is hard to read (possibly 'Assign Ofkt' or 'Assign Chkt').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 649,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

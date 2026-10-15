@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 274,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jimmy Mack Mathis",
+   "grantor": "Mathis, et al, Jimmy Mack",
+   "kind": "Option to Purchase",
+   "inst_date": "1 23 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "784",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 23 at top left. Heading: Direct General Index to Deeds, Martin County, Texas (Cotco Universal Index). Only the first line has an entry; the rest of the page is blank. The description column reads 'See Record' and the acreage column is blank. The filing date has no time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 213,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

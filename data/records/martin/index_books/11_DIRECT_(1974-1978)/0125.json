@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 125,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Fuller, et al, Thomas E.",
+   "kind": "R/W Grant",
+   "inst_date": "5 15 74",
+   "file_date": "6 18 74",
+   "file_time": "",
+   "book": "155",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Fuller, et al, Odell",
+   "kind": "R/W Grant",
+   "inst_date": "5 15 74",
+   "file_date": "6 18 74",
+   "file_time": "",
+   "book": "155",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Willie Hill, et ux",
+   "grantor": "Fuqay, et al, Myrtle",
+   "kind": "W.D.",
+   "inst_date": "10 3 74",
+   "file_date": "10 22 74",
+   "file_time": "",
+   "book": "158",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Furr, et al, Don G., Indep Exec",
+   "kind": "O,G&M L",
+   "inst_date": "7 25 75",
+   "file_date": "8 14 75",
+   "file_time": "",
+   "book": "163",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Furr, et al, Ray K. Jr., Indep Exec",
+   "kind": "O,G&M L",
+   "inst_date": "7 25 75",
+   "file_date": "8 14 75",
+   "file_time": "",
+   "book": "163",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Furr, et al, Ray K., Est of, decd, By Indep Exec",
+   "kind": "O,G&M L",
+   "inst_date": "7 25 75",
+   "file_date": "8 14 75",
+   "file_time": "",
+   "book": "163",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Fuller, et al, Thomas E.",
+   "kind": "R/W Grant",
+   "inst_date": "8 29 75",
+   "file_date": "10 21 75",
+   "file_time": "",
+   "book": "164",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Fuller, et al, Odell",
+   "kind": "R/W Grant",
+   "inst_date": "8 29 75",
+   "file_date": "10 21 75",
+   "file_time": "",
+   "book": "164",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Riley L. Jackson, et ux",
+   "grantor": "Fulbright, et al, William E.",
+   "kind": "W.D.",
+   "inst_date": "10 21 75",
+   "file_date": "10 31 75",
+   "file_time": "",
+   "book": "164",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Fulton, Trustee, et al",
+   "grantor": "Fulton, et al, R. H., Indiv & Trustee",
+   "kind": "Co Trust Agree.",
+   "inst_date": "11 18 76",
+   "file_date": "12 1 76",
+   "file_time": "",
+   "book": "170",
+   "page": "792",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Fulton, Trustee, et al",
+   "grantor": "Fulton, et al, Evelyn, Trustee",
+   "kind": "Co Trust Agree.",
+   "inst_date": "11 18 76",
+   "file_date": "12 1 76",
+   "file_time": "",
+   "book": "170",
+   "page": "792",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Fulton, Trustee, et al",
+   "grantor": "Fulton, et al, Joe Kirk, Trustee",
+   "kind": "Co Trust Agree.",
+   "inst_date": "11 18 76",
+   "file_date": "12 1 76",
+   "file_time": "",
+   "book": "170",
+   "page": "792",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Fulton, Trustee, et al",
+   "grantor": "Fulton, et al, R.H. & Evelyn 1975 Trust, By Trustees",
+   "kind": "Co Trust Agree.",
+   "inst_date": "11 18 76",
+   "file_date": "12 1 76",
+   "file_time": "",
+   "book": "170",
+   "page": "792",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op Inc",
+   "grantor": "Fuller, Tommy",
+   "kind": "R/W Ease",
+   "inst_date": "5 11 77",
+   "file_date": "6 17 77",
+   "file_time": "",
+   "book": "174",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bob L. Bales, et al",
+   "grantor": "Fulton, Helen Smith, Indiv. E.E. Hatchett, decd",
+   "kind": "O,G&M L",
+   "inst_date": "7 20 77",
+   "file_date": "12 27 77",
+   "file_time": "",
+   "book": "176",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Fulbright, et al, William E.",
+   "kind": "Affid.",
+   "inst_date": "10 12 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "393",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas, page 29. Surnames Fu- (Fuller, Fulton, Fulbright, Furr). No hour/min columns used. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1783,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

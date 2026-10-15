@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 311,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry & Landenburger, Inc.",
+   "grantor": "Puckett, et ux, Blake M.",
+   "kind": "Ob+M L",
+   "inst_date": "1 21 74",
+   "file_date": "2 25 74",
+   "file_time": "",
+   "book": "152",
+   "page": "734",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenburger, Inc. et al",
+   "grantor": "Puckett, et ux, Blake M.",
+   "kind": "Ratif. & Rental DO",
+   "inst_date": "2 4 74",
+   "file_date": "2 25 74",
+   "file_time": "",
+   "book": "152",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenburger, Inc.",
+   "grantor": "Puckett, et ux, Orman L.",
+   "kind": "Ob+M L",
+   "inst_date": "1 31 74",
+   "file_date": "2 25 74",
+   "file_time": "",
+   "book": "152",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenburger, Inc, et al",
+   "grantor": "Puckett, et ux, Orman L.",
+   "kind": "Ratif. & Rental DO",
+   "inst_date": "2 4 74",
+   "file_date": "2 25 74",
+   "file_time": "",
+   "book": "152",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenburger, Inc.",
+   "grantor": "Puckett, et ux, Jack O.",
+   "kind": "Ob+M L",
+   "inst_date": "1 31 74",
+   "file_date": "2 25 74",
+   "file_time": "",
+   "book": "152",
+   "page": "745",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenburger, Inc. et al",
+   "grantor": "Puckett, et ux, Jack O.",
+   "kind": "Ratif. & Rental DO",
+   "inst_date": "2 5 74",
+   "file_date": "2 25 74",
+   "file_time": "",
+   "book": "152",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenburger, Inc.",
+   "grantor": "Puckett, et ux, R. Edward",
+   "kind": "Ob+M L",
+   "inst_date": "1 31 74",
+   "file_date": "2 25 74",
+   "file_time": "",
+   "book": "152",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landenburger, Inc. et al",
+   "grantor": "Puckett, et ux, R. Edward",
+   "kind": "Ratif. & Rental DO",
+   "inst_date": "2 4 74",
+   "file_date": "2 25 74",
+   "file_time": "",
+   "book": "152",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bobbye E. Taylor, et al",
+   "grantor": "Puckett, Patricia Jo (Beckham)",
+   "kind": "Rel. V.L.",
+   "inst_date": "1 28 76",
+   "file_date": "2 2 76",
+   "file_time": "",
+   "book": "166",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Travis Denton, et ux",
+   "grantor": "Purser, J. W.",
+   "kind": "Assign. OR",
+   "inst_date": "8 31 76",
+   "file_date": "8 31 76",
+   "file_time": "",
+   "book": "169",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Purcell, Bowers",
+   "kind": "R/W Esmt",
+   "inst_date": "12 13 77",
+   "file_date": "5 8 78",
+   "file_time": "",
+   "book": "179",
+   "page": "364",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald Combs",
+   "grantor": "Puckett, et vir, Patricia Jo",
+   "kind": "Ob+M L",
+   "inst_date": "4 14 78",
+   "file_date": "5 30 78",
+   "file_time": "",
+   "book": "179",
+   "page": "555",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 83, Direct General Index to Deeds, Martin County, Texas. Handwritten entries; some readings of kind of instrument and names are uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1318,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

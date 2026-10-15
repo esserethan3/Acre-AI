@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 305,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Roadrunner Enterprises, Inc.",
+   "grantor": "Morgan, Wes",
+   "kind": "M.D.",
+   "inst_date": "5 25 73",
+   "file_date": "6 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. G. Morales, et al",
+   "grantor": "Morales, et al, G. G.",
+   "kind": "Lease Agree.",
+   "inst_date": "7 14 72",
+   "file_date": "6 5 73",
+   "file_time": "",
+   "book": "148",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Moses, et al, Lucy, Trust",
+   "kind": "Assign of Lease",
+   "inst_date": "11 1 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Moses, et al, Lucy, Trust",
+   "kind": "Assign",
+   "inst_date": "11 1 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Moses, et al, Lucy, Trust",
+   "kind": "Assign",
+   "inst_date": "11 15 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. O. Huddleston",
+   "grantor": "Morrow, et al, Gyda W.",
+   "kind": "O&G Lse",
+   "inst_date": "12 5 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "191",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 47, Direct General Index to Deeds, Martin County, Texas. Six struck-through lines marked 'Error' (all grantor Moore, J. H., grantees M. R. Stipp, et al / M. R. Stipp / D. O. Huddleston, filed 12 31 73, book 151, pages 179, 187, 189, 199, 199) were omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 719,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 270,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Mann, Grace",
+   "kind": "Easement",
+   "inst_date": "12 14 68",
+   "file_date": "1 6 69",
+   "file_time": "",
+   "book": "118",
+   "page": "80",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis B. Burleson, et al",
+   "grantor": "Mann, Grace M.",
+   "kind": "NGL",
+   "inst_date": "6 16 70",
+   "file_date": "7 9 70",
+   "file_time": "",
+   "book": "127",
+   "page": "530",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration & Operating Corp",
+   "grantor": "Mapps, et ux, H.E., Sr.",
+   "kind": "Ratif. of Lease",
+   "inst_date": "3 31 71",
+   "file_date": "4 21 71",
+   "file_time": "",
+   "book": "135",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration & Operating Corp",
+   "grantor": "Mapps, et ux, H.E., Sr.",
+   "kind": "Ratif. of Lease",
+   "inst_date": "3 31 71",
+   "file_date": "4 21 71",
+   "file_time": "",
+   "book": "135",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fundamental Oil Corp of Dallas, Inc.",
+   "grantor": "Mancill, et al, Jerry Eugene",
+   "kind": "Aff & ML",
+   "inst_date": "3 12 72",
+   "file_date": "5 1 72",
+   "file_time": "",
+   "book": "143",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fundamental Oil Corp of Dallas, Inc.",
+   "grantor": "Mancill, et al, James Thornton",
+   "kind": "Aff & ML",
+   "inst_date": "3 12 72",
+   "file_date": "5 1 72",
+   "file_time": "",
+   "book": "143",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fundamental Oil Corp of Dallas, Inc.",
+   "grantor": "Mancill, et al, Billy Kirk",
+   "kind": "Aff & ML",
+   "inst_date": "3 12 72",
+   "file_date": "5 1 72",
+   "file_time": "",
+   "book": "143",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaparral Drilling Co. Inc.",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Assign.",
+   "inst_date": "6 7 73",
+   "file_date": "6 8 73",
+   "file_time": "",
+   "book": "148",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaparral Drilling Co., Inc.",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Assign.",
+   "inst_date": "6 18 73",
+   "file_date": "7 5 73",
+   "file_time": "",
+   "book": "149",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaparral Drilling Co. Inc.",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Assign.",
+   "inst_date": "7 25 73",
+   "file_date": "7 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jamie Kosmac",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Assign.",
+   "inst_date": "9 17 73",
+   "file_date": "10 1 73",
+   "file_time": "",
+   "book": "149",
+   "page": "819",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John W. Wood, Jr.",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Assign.",
+   "inst_date": "9 17 73",
+   "file_date": "10 1 73",
+   "file_time": "",
+   "book": "149",
+   "page": "821",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Reserve Corp et al",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Assign.",
+   "inst_date": "10 17 73",
+   "file_date": "11 2 73",
+   "file_time": "",
+   "book": "150",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaparral Drilling Co., Inc.",
+   "grantor": "Manaugh, J. W.",
+   "kind": "Assign.",
+   "inst_date": "12 31 73",
+   "file_date": "1 2 74",
+   "file_time": "",
+   "book": "151",
+   "page": "203",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas; page number 19. Two lines marked 'Error' and struck through were omitted: Madison, et al, Virginia to L.E. (Edgar) O'Banner, et al (Deed, 8 20 73, filed 8 31 73, Book 149 p.424) and Makee, Joe to Joseph Guy Makee, Jr. Trust et al (Assign., 9 7 73, filed 9 12 73, Book 149 p.627). Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1594,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

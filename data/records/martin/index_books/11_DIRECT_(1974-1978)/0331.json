@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 331,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rafael Rodriguez, et ux",
+   "grantor": "Rodriguez, Tomas",
+   "kind": "Rel. of Lien",
+   "inst_date": "11 23 77",
+   "file_date": "5 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "501",
+   "remarks": "In Re: Est. J. J. Rollins"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Rollins, et al, Eda M.",
+   "kind": "Affid of Heirship",
+   "inst_date": "6 8 78",
+   "file_date": "6 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "457",
+   "remarks": "In Re: Est. of"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Rollins, et al, J. J.",
+   "kind": "Affid of Heirship",
+   "inst_date": "6 8 78",
+   "file_date": "6 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "457",
+   "remarks": "In Re: Est. of"
+  },
+  {
+   "grantee": "Nadine J. Rhodabarger, et al",
+   "grantor": "Rollins, Eda M. aka M. M. Rollins",
+   "kind": "M D",
+   "inst_date": "6 8 78",
+   "file_date": "6 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "459",
+   "remarks": ""
+  },
+  {
+   "grantee": "Real Oil Co.",
+   "grantor": "Rodgers, et al, Helen Marie",
+   "kind": "O&G Lse",
+   "inst_date": "3 6 78",
+   "file_date": "6 14 78",
+   "file_time": "",
+   "book": "179",
+   "page": "696",
+   "remarks": ""
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Rodgers, Dan V.",
+   "kind": "Assign O&G L",
+   "inst_date": "8 28 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "200",
+   "remarks": ""
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Rodgers, Dan V.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 16 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "205",
+   "remarks": ""
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Rodgers, Dan V.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 16 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "209",
+   "remarks": ""
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Rodgers, Dan V.",
+   "kind": "Assign O&G L",
+   "inst_date": "7 17 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "217",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Rogers, Conrad L.",
+   "kind": "Affidavit",
+   "inst_date": "10 18 78",
+   "file_date": "10 23 78",
+   "file_time": "",
+   "book": "181",
+   "page": "495",
+   "remarks": "Agent & A-I-F"
+  },
+  {
+   "grantee": "B. W. Boney, et al",
+   "grantor": "Rudel, et al, Harold E.",
+   "kind": "Assign Sublease",
+   "inst_date": "8 1 78",
+   "file_date": "11 3 78",
+   "file_time": "",
+   "book": "181",
+   "page": "625",
+   "remarks": ""
+  },
+  {
+   "grantee": "Douglas Rodgers, et al",
+   "grantor": "Rodgers, et al, Douglas",
+   "kind": "Sublease Agree.",
+   "inst_date": "10 31 78",
+   "file_date": "11 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "639",
+   "remarks": "Ind. Agent - A-I-F"
+  },
+  {
+   "grantee": "MGF Oil Corp.",
+   "grantor": "Robertson, et al, Sallie Ruth",
+   "kind": "O&G L",
+   "inst_date": "10 17 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "544",
+   "remarks": "In Re: Divorce Decree"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Rodriguez, David",
+   "kind": "Affid.",
+   "inst_date": "12 5 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "825",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds \u2014 Martin County, Texas; page number 95 at top right. Description of land column reads 'See Record' on all rows. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1432,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

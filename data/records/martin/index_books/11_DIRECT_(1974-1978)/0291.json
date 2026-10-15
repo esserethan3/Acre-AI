@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 291,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Baker Well Servicing Co., et al",
+   "grantor": "Nugget Oil Corp, Attorney in fact, et al",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "5 5 77",
+   "file_date": "5 17 77",
+   "file_time": "",
+   "book": "123",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "National Cooperative Refinery Assoc., by AIF, et al",
+   "kind": "Release O&G L",
+   "inst_date": "5 16 77",
+   "file_date": "5 23 77",
+   "file_time": "",
+   "book": "123",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "National Cooperative Refinery Assoc., by AIF, et al",
+   "kind": "Release O&G L",
+   "inst_date": "5 16 77",
+   "file_date": "5 23 77",
+   "file_time": "",
+   "book": "123",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "National Cooperative Refinery Assoc., by AIF, et al",
+   "kind": "Release O&G L",
+   "inst_date": "5 16 77",
+   "file_date": "5 23 77",
+   "file_time": "",
+   "book": "123",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Big Spring Savings Assoc",
+   "grantor": "NBC of Texas, Inc.",
+   "kind": "Transfer of Lien",
+   "inst_date": "7 18 77",
+   "file_date": "8 9 77",
+   "file_time": "",
+   "book": "7",
+   "page": "165",
+   "remarks": "See Record; book marked mm"
+  },
+  {
+   "grantee": "MBF Oil Corp",
+   "grantor": "Newmont Oil Co",
+   "kind": "Assmt",
+   "inst_date": "9 22 77",
+   "file_date": "10 11 77",
+   "file_time": "",
+   "book": "125",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "National Bank of Detroit, et al",
+   "grantor": "National Bank of Detroit, et al",
+   "kind": "Assign",
+   "inst_date": "9 30 77",
+   "file_date": "11 4 77",
+   "file_time": "",
+   "book": "176",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp",
+   "grantor": "Nichols Mineral Trust, by trustee, et al",
+   "kind": "Assmt",
+   "inst_date": "11 10 77",
+   "file_date": "12 19 77",
+   "file_time": "",
+   "book": "176",
+   "page": "558",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp",
+   "grantor": "National Cooperative Refinery Assoc.",
+   "kind": "Assign O&G L",
+   "inst_date": "5 2 78",
+   "file_date": "6 1 78",
+   "file_time": "",
+   "book": "179",
+   "page": "578",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Everett Nichols, Trustee, et al",
+   "grantor": "Nichols Mineral Trust, by trustee, et al",
+   "kind": "Correction Assign Quit Claim",
+   "inst_date": "4 24 78",
+   "file_date": "5 31 78",
+   "file_time": "",
+   "book": "179",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibraltar Savings Assoc",
+   "grantor": "NBC of Texas, Inc",
+   "kind": "Transfer of Lien",
+   "inst_date": "5 26 78",
+   "file_date": "6 14 78",
+   "file_time": "",
+   "book": "8",
+   "page": "15",
+   "remarks": "See Record; book marked mm"
+  },
+  {
+   "grantee": "MBF Oil Corp",
+   "grantor": "Nugget Oil Corp",
+   "kind": "Assign O&G L",
+   "inst_date": "8 1 78",
+   "file_date": "8 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "378",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MBF Oil Corp",
+   "grantor": "Nugget Oil Corp",
+   "kind": "Assign O&G L",
+   "inst_date": "8 1 78",
+   "file_date": "8 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "380",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Continental Oil Company",
+   "grantor": "NRM Petroleum Corp., et al",
+   "kind": "Assign",
+   "inst_date": "3 1 78",
+   "file_date": "8 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coquina Oil Corp",
+   "grantor": "Nautilus Venture II, et al",
+   "kind": "Assign",
+   "inst_date": "6 1 78",
+   "file_date": "11 30 78",
+   "file_time": "",
+   "book": "182",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coquina Oil Corp",
+   "grantor": "Nautilus Venture III, et al",
+   "kind": "Assign",
+   "inst_date": "6 1 78",
+   "file_date": "12 1 78",
+   "file_time": "",
+   "book": "182",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co., et al",
+   "grantor": "Northern Gas Products Co., et al",
+   "kind": "Easement",
+   "inst_date": "8 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "National Co-op Refinery Assoc., by A-I-F, et al",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 103, Direct General Index to Deeds, Martin County, Texas. Grantor column has surname/given split but names are written across. The first row has 'Corp' struck through. No hour/minute filing times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1919,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

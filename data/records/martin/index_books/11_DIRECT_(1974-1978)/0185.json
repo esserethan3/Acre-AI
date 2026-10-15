@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 185,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In the Matter of the Marriage of L. B. Hudgins",
+   "grantor": "Hudgins, Barbara Lee",
+   "kind": "Decree of Divorce",
+   "inst_date": "4 5 77",
+   "file_date": "4 5 77",
+   "file_time": "",
+   "book": "172",
+   "page": "839",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Betty Blake",
+   "grantor": "Hudgins, L.B.",
+   "kind": "W D",
+   "inst_date": "4 21 77",
+   "file_date": "6 8 77",
+   "file_time": "",
+   "book": "174",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hudgins, Barbara Lee",
+   "kind": "Affid.",
+   "inst_date": "6 8 77",
+   "file_date": "6 14 77",
+   "file_time": "",
+   "book": "174",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leben Oil Corp",
+   "grantor": "Hull, et al, Richard M., Receiver",
+   "kind": "Assign O&G L",
+   "inst_date": "5 1 77",
+   "file_date": "8 10 77",
+   "file_time": "",
+   "book": "175",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veteran's Land Board of the State of Texas",
+   "grantor": "Huckaby, et al, Floyd Z.",
+   "kind": "W D",
+   "inst_date": "8 30 77",
+   "file_date": "8 30 77",
+   "file_time": "",
+   "book": "175",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hugh Darr Huckaby, et al",
+   "grantor": "Huckaby, et al, Hugh Darr",
+   "kind": "Contract of Sale & Purchase",
+   "inst_date": "9 5 77",
+   "file_date": "8 30 77",
+   "file_time": "",
+   "book": "175",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rail Oil Co, et al",
+   "grantor": "Huffaker, et al, Calloway",
+   "kind": "O&G L",
+   "inst_date": "9 26 77",
+   "file_date": "11 16 77",
+   "file_time": "",
+   "book": "176",
+   "page": "274",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John M. Wilson",
+   "grantor": "Hamblin, C. Clyde",
+   "kind": "Assign of Int",
+   "inst_date": "8 15 77",
+   "file_date": "1 6 78",
+   "file_time": "",
+   "book": "177",
+   "page": "84",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barbara Lee Hudgins",
+   "grantor": "Hudgins, L.B.",
+   "kind": "Q C Deed",
+   "inst_date": "12 13 77",
+   "file_date": "3 7 78",
+   "file_time": "",
+   "book": "178",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy Brad Johnson, et ux",
+   "grantor": "Hughes, et ux, Doyle D.",
+   "kind": "W D",
+   "inst_date": "3 7 78",
+   "file_date": "3 8 78",
+   "file_time": "",
+   "book": "178",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. D. Coggin, et al",
+   "grantor": "Hull, et al, M.B.",
+   "kind": "Mem'd",
+   "inst_date": "3 1 78",
+   "file_date": "3 13 78",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Hull, Homer Lee, S Comm. Survivor",
+   "kind": "Road Easement",
+   "inst_date": "3 27 78",
+   "file_date": "3 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juanita Velasco",
+   "grantor": "Hubbard, et al, Elisa A. Soto",
+   "kind": "W D",
+   "inst_date": "3 20 78",
+   "file_date": "3 31 78",
+   "file_time": "",
+   "book": "178",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John S. Stillis, et ux",
+   "grantor": "Hudson, et ux, Tim",
+   "kind": "W D",
+   "inst_date": "5 24 78",
+   "file_date": "5 30 78",
+   "file_time": "",
+   "book": "179",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp, et al",
+   "grantor": "Hubbard, et al, Walter C.",
+   "kind": "Assign",
+   "inst_date": "5 26 78",
+   "file_date": "6 5 78",
+   "file_time": "",
+   "book": "179",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp, et al",
+   "grantor": "Hubbard, et al, Walter C.",
+   "kind": "Assign",
+   "inst_date": "5 26 78",
+   "file_date": "6 5 78",
+   "file_time": "",
+   "book": "179",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard S. Anderson, et al",
+   "grantor": "Hubbard, et ux, Walter C.",
+   "kind": "Declaration of Int",
+   "inst_date": "6 30 78",
+   "file_date": "7 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard S. Anderson, et al",
+   "grantor": "Hubbard, et ux, Walter C.",
+   "kind": "Declar. of Int.",
+   "inst_date": "6 30 78",
+   "file_date": "7 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. D. Coggin, et al",
+   "grantor": "Hull, et al, M.B.",
+   "kind": "Mem'd",
+   "inst_date": "3 1 78",
+   "file_date": "8 4 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "51",
+   "remarks": "See Record; RE"
+  },
+  {
+   "grantee": "Melton Berl Hull, et al",
+   "grantor": "Hull, Eldon L., Atty Agent - A-I-F",
+   "kind": "W D",
+   "inst_date": "1 1 78",
+   "file_date": "8 16 78",
+   "file_time": "",
+   "book": "180",
+   "page": "458",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Hulsey, et al, Doda Hess",
+   "kind": "O&G L",
+   "inst_date": "10 17 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "544",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 69. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor split into surname and given name columns. Remaining lines blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2168,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

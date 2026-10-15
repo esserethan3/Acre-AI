@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 363,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Skalicky, et al, J. F.",
+   "kind": "O&G M&L",
+   "inst_date": "1 10 74",
+   "file_date": "2 13 74",
+   "file_time": "",
+   "book": "152",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Slater, et al, Mary Pearl",
+   "kind": "O&G M&L",
+   "inst_date": "2 6 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "388",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. Clyde Hamblin",
+   "grantor": "Slanter, et al, Est of John David",
+   "kind": "O&G M&L",
+   "inst_date": "1 15 74",
+   "file_date": "7 18 74",
+   "file_time": "",
+   "book": "156",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kim-Grant Dills, et al",
+   "grantor": "Slater, Mary Pearl",
+   "kind": "Ratif & Rental DO",
+   "inst_date": "5 20 74",
+   "file_date": "7 23 74",
+   "file_time": "",
+   "book": "156",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, Mayo & Hanson Inc",
+   "grantor": "Slaughter, et al, Willa Elma Stoker",
+   "kind": "O&G L",
+   "inst_date": "8 12 74",
+   "file_date": "9 3 74",
+   "file_time": "",
+   "book": "157",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sam A. Snoddy",
+   "grantor": "Slaughter, et al, Est of E. Dick, Decd",
+   "kind": "O&G M&L",
+   "inst_date": "10 21 74",
+   "file_date": "11 7 74",
+   "file_time": "",
+   "book": "158",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Slater, et al, Mary P.",
+   "kind": "Deed",
+   "inst_date": "1 14 75",
+   "file_date": "2 13 75",
+   "file_time": "",
+   "book": "160",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John H. Hill",
+   "grantor": "Slaughter, et al, Elma Stoker",
+   "kind": "O&G M&L",
+   "inst_date": "8 15 75",
+   "file_date": "8 26 75",
+   "file_time": "",
+   "book": "163",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp",
+   "grantor": "Sloan, Gladys",
+   "kind": "O&G M&L",
+   "inst_date": "9 10 75",
+   "file_date": "9 16 75",
+   "file_time": "",
+   "book": "163",
+   "page": "515",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marie Elizabeth Skrabacz, et al",
+   "grantor": "Skrabacz, et al, Chester Francis",
+   "kind": "Convey Assign Slip ownership",
+   "inst_date": "7 1 76",
+   "file_date": "7 27 76",
+   "file_time": "",
+   "book": "168",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marie Elizabeth Skrabacz, et al",
+   "grantor": "Skrabacz, et al, Marie Elizabeth",
+   "kind": "Convey Assign Slip ownership",
+   "inst_date": "7 1 76",
+   "file_date": "7 27 76",
+   "file_time": "",
+   "book": "168",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp",
+   "grantor": "Slighton, Frederick J.",
+   "kind": "O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 7 76",
+   "file_time": "",
+   "book": "169",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp, et al",
+   "grantor": "Sledge, et al, N. G.",
+   "kind": "Ratif Prod Assign",
+   "inst_date": "4 5 76",
+   "file_date": "11 30 76",
+   "file_time": "",
+   "book": "170",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RL Petroleum Corp",
+   "grantor": "Sledge, et al, N. G.",
+   "kind": "Partial Assign.",
+   "inst_date": "2 7 77",
+   "file_date": "3 9 77",
+   "file_time": "",
+   "book": "172",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Skrabacz, Marie Elizabeth",
+   "kind": "O&G M&L",
+   "inst_date": "1 12 77",
+   "file_date": "4 1 77",
+   "file_time": "",
+   "book": "172",
+   "page": "754",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alfred P. Slaner, Trustee, et al",
+   "grantor": "Slaner, Alfred P.",
+   "kind": "Assign",
+   "inst_date": "8 1 77",
+   "file_date": "8 24 77",
+   "file_time": "",
+   "book": "175",
+   "page": "199",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13. Printed Cotto Universal Index form, Martin County, Texas. Handwritten entries are partly hard to read. Several grantor entries carry small interlined notes such as 'by Trustee' and 'Willa of'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1697,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

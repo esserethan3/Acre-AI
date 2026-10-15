@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 281,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McGibbon, K. V.",
+   "kind": "Certificate",
+   "inst_date": "2 11 69",
+   "file_date": "2 13 69",
+   "file_time": "",
+   "book": "118",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Midland, Trustee",
+   "grantor": "McGuigan, et al, J. H., Trustee",
+   "kind": "Conveyance",
+   "inst_date": "5 22 69",
+   "file_date": "5 31 69",
+   "file_time": "",
+   "book": "120",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Midland, Trustee",
+   "grantor": "McGuigan, et al, J. H., Trustee",
+   "kind": "Conveyance",
+   "inst_date": "4 28 69",
+   "file_date": "5 31 69",
+   "file_time": "",
+   "book": "120",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kem Merren, et al",
+   "grantor": "McGinnis, et ux, T. B.",
+   "kind": "O G & M",
+   "inst_date": "12 30 69",
+   "file_date": "1 19 70",
+   "file_time": "",
+   "book": "123",
+   "page": "380",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver Nichols, Sr.",
+   "grantor": "McGinnis, et ux, T. B.",
+   "kind": "Roy Deed",
+   "inst_date": "1 20 70",
+   "file_date": "1 21 70",
+   "file_time": "",
+   "book": "123",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynn E. Foster",
+   "grantor": "McGee, Ernest L.",
+   "kind": "Sub Agmt",
+   "inst_date": "5 5 70",
+   "file_date": "7 6 70",
+   "file_time": "",
+   "book": "127",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp, et al",
+   "grantor": "McGinnis, T. B.",
+   "kind": "Lease",
+   "inst_date": "2 23 71",
+   "file_date": "3 17 71",
+   "file_time": "",
+   "book": "134",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Est. of",
+   "grantor": "McGinnis, T. B. decd",
+   "kind": "C/C Probate",
+   "inst_date": "8 21 73",
+   "file_date": "8 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "322",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Direct General Index to Deeds, Martin County, Texas. No filing time column filled. Rest of page blank. Some handwriting is uncertain (e.g. surname spellings, kind of instrument on rows 4 and 8).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 876,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

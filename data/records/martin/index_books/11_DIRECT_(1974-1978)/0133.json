@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 133,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Galloway, et al, Mary Helen Gethman)",
+   "kind": "O&G M L",
+   "inst_date": "2 16 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "244",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sun Grant Oil Co. et al",
+   "grantor": "Sandy, et al, Bertha Pauline",
+   "kind": "Ratif & Pent. DO",
+   "inst_date": "8 15 74",
+   "file_date": "12 9 74",
+   "file_time": "",
+   "book": "159",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Haggard, etux",
+   "grantor": "Galloway, et al, Mary Helen Gethman)",
+   "kind": "W D",
+   "inst_date": "5 16 75",
+   "file_date": "6 30 75",
+   "file_time": "",
+   "book": "162",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles C. Alridge, Trustee",
+   "grantor": "Gaddy, et al, Richard S.",
+   "kind": "Assign O&G ML",
+   "inst_date": "12 29 75",
+   "file_date": "1 14 76",
+   "file_time": "",
+   "book": "165",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard O. Hanouske, agent & attorney in fact",
+   "grantor": "Gallivan, et al, Robert J. Jr.",
+   "kind": "Agency Agmt & POA",
+   "inst_date": "4 20 76",
+   "file_date": "7 7 76",
+   "file_time": "",
+   "book": "168",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert J. Gallivan, et al",
+   "grantor": "Gallivan, et al, Robert J.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "1 1 77",
+   "file_date": "3 29 77",
+   "file_time": "",
+   "book": "172",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary Pat Bartell",
+   "grantor": "Gallivan, Robert J. Jr.",
+   "kind": "Partial Assign",
+   "inst_date": "7 12 77",
+   "file_date": "7 29 77",
+   "file_time": "",
+   "book": "174",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kagan Petroleum, Inc.",
+   "grantor": "Gannaway, Robert A.",
+   "kind": "M D",
+   "inst_date": "1 2 78",
+   "file_date": "2 27 78",
+   "file_time": "",
+   "book": "178",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kial Oil Co., et al",
+   "grantor": "Galvin, et al, R E atty-in-fact",
+   "kind": "Assign O&G L",
+   "inst_date": "5 16 78",
+   "file_date": "9 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corp, et al",
+   "grantor": "Galvin, et al, R E atty-in-fact",
+   "kind": "Amend. to Assign.",
+   "inst_date": "9 18 78",
+   "file_date": "9 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "237",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31, Direct General Index to Deeds, Martin County, Texas. Grantor column split into surname and given name. Handwritten entries; the rest of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1117,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 283,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "MGf Oil Corp.",
+   "grantor": "Mobil Oil Corp., et al",
+   "kind": "Assign O,G+M",
+   "inst_date": "6 1 78",
+   "file_date": "11 14 78",
+   "file_time": "",
+   "book": "182",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGf 76-B, Ltd., et al",
+   "grantor": "MGf Oil Corp.",
+   "kind": "Assign O,G+M",
+   "inst_date": "6 1 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGf 76-B, Ltd., et al",
+   "grantor": "MGf Oil Corp.",
+   "kind": "Assign O,G+M",
+   "inst_date": "7 15 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp., et al",
+   "grantor": "MGf Oil Corp., et al",
+   "kind": "Amend Assign O,G+M",
+   "inst_date": "10 18 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp., et al",
+   "grantor": "Mobil Oil Corp., et al",
+   "kind": "Amend Assign O,G+M",
+   "inst_date": "10 18 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp., et al",
+   "grantor": "MGf Oil Corp., et al",
+   "kind": "Amend Assign O,G+M",
+   "inst_date": "10 18 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp., et al",
+   "grantor": "Mobil Oil Corp., et al",
+   "kind": "Amend Assign O,G+M",
+   "inst_date": "10 18 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brenda Helms",
+   "grantor": "Martin County, Texas",
+   "kind": "Deed",
+   "inst_date": "11 27 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. D. Bryant",
+   "grantor": "Majestic Petroleum Corp",
+   "kind": "Assign.",
+   "inst_date": "4 6 76",
+   "file_date": "12 14 78",
+   "file_time": "",
+   "book": "182",
+   "page": "676",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. D. Bryant",
+   "grantor": "Majestic Petroleum Corp",
+   "kind": "Assign.",
+   "inst_date": "4 6 76",
+   "file_date": "12 14 78",
+   "file_time": "",
+   "book": "182",
+   "page": "677",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 101 at top right. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. The 'Description of Land' column holds 'See Record' on every entry (placed in remarks). Grantor given-name column is empty; 'et al' is in the surname column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1101,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

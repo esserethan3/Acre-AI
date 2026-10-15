@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 246,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. C. Lace, Jr.",
+   "grantor": "Knox Industries, Inc.",
+   "kind": "Assign. of Oil Int.",
+   "inst_date": "1 1 73",
+   "file_date": "2 12 73",
+   "file_time": "",
+   "book": "146",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Kentex Mineral Company",
+   "kind": "Oil & Ml",
+   "inst_date": "10 19 70",
+   "file_date": "3 13 73",
+   "file_time": "",
+   "book": "147",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Kentex Mineral Company",
+   "kind": "Oil & Ml",
+   "inst_date": "10 19 70",
+   "file_date": "3 13 73",
+   "file_time": "",
+   "book": "147",
+   "page": "220",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chickasha Cotton Oil Company",
+   "grantor": "Kimbell-Durant Company, et al",
+   "kind": "X D",
+   "inst_date": "8 21 71",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "522",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chickasha Cotton Oil Company",
+   "grantor": "Kimbell Foods, Inc., et al",
+   "kind": "X D",
+   "inst_date": "8 21 71",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "522",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buddie's Super Markets, Inc., et al",
+   "grantor": "Kimbell, Inc., et al",
+   "kind": "Art. of Merger",
+   "inst_date": "3 31 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buddie's Super Markets, Inc., et al",
+   "grantor": "Kimbell Foods, Inc., et al",
+   "kind": "Art. of Merger",
+   "inst_date": "3 31 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D&J Natural Resources, Inc., et al",
+   "grantor": "Kelley Bell '69 Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "12 16 72",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lovell E. Branum",
+   "grantor": "KCM Company",
+   "kind": "Partial Assign.",
+   "inst_date": "9 26 73",
+   "file_date": "10 9 73",
+   "file_time": "",
+   "book": "150",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt",
+   "grantor": "KCM Company",
+   "kind": "Partial Assign.",
+   "inst_date": "10 9 73",
+   "file_date": "10 10 73",
+   "file_time": "",
+   "book": "150",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Kentex Mineral Company",
+   "kind": "Amend. O&G L",
+   "inst_date": "10 17 73",
+   "file_date": "10 26 73",
+   "file_time": "",
+   "book": "150",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Magnated Corporation, et al",
+   "grantor": "Knight & Miller Oil Corp, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "11 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox Industries, Inc.",
+   "grantor": "Knox Industries, Inc.",
+   "kind": "Assign. O&R Int.",
+   "inst_date": "11 9 73",
+   "file_date": "11 13 73",
+   "file_time": "",
+   "book": "150",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaffant, Magee & Hansen, Inc.",
+   "grantor": "Kent County, Texas, acting by & through the Commissioners' Court",
+   "kind": "O&G L",
+   "inst_date": "11 12 73",
+   "file_date": "1 2 74",
+   "file_time": "",
+   "book": "151",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaffant, Magee & Hansen, Inc.",
+   "grantor": "Kent County, Texas, acting by & through the Commissioners' Court",
+   "kind": "O&G L",
+   "inst_date": "11 12 73",
+   "file_date": "1 2 74",
+   "file_time": "",
+   "book": "151",
+   "page": "210",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chaffant, Magee & Hansen, Inc.",
+   "grantor": "Kent County, Texas, acting by & through the Commissioners' Court",
+   "kind": "O&G L",
+   "inst_date": "11 12 73",
+   "file_date": "1 2 74",
+   "file_time": "",
+   "book": "151",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City Petroleum Company (NY)",
+   "grantor": "KCM Company",
+   "kind": "Assign.",
+   "inst_date": "1 22 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "JADCO, et al",
+   "grantor": "KCM Company",
+   "kind": "Assign.",
+   "inst_date": "1 22 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon M. Cone",
+   "grantor": "Kent County, Texas, acting by & through the Commissioners Court",
+   "kind": "O&G L",
+   "inst_date": "11 12 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "781",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 109. Heading: Direct General Index to Deeds, Martin County, Texas (Cotco Universal Index). Description of land column reads 'See Record' on every line; No. of acres blank. Grantor given name column empty. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1986,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

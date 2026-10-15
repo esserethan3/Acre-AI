@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 167,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Hatchett, Henrietta, dec'd",
+   "kind": "Probate",
+   "inst_date": "8 28 78",
+   "file_date": "9 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hatchett, et al, Est. of E E, dec'd",
+   "kind": "Affidavit",
+   "inst_date": "10 12 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hatchett, et al, Est. of Henrietta, dec'd",
+   "kind": "Affidavit",
+   "inst_date": "10 12 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Hauser, et al, Martin, by Co-Trustee",
+   "kind": "Partial Rel. D & S",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Hauser, et al, Martin F. Irrevocable Trust",
+   "kind": "Partial Rel. D & S",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor surname and given name columns are used. The kind-of-instrument entries in the last two rows are hard to read, so I read them as 'Partial Rel. D & S'. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 632,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

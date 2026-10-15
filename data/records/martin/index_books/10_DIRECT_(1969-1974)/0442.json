@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 442,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mobil Pipe Line Co.",
+   "grantor": "Ubina, et al, Joy Lina White, Atty",
+   "kind": "Cathodic Protection Easement",
+   "inst_date": "5 5 70",
+   "file_date": "6 5 70",
+   "file_time": "",
+   "book": "127",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joy Walker White",
+   "grantor": "Ubina, Joy Lina White",
+   "kind": "Power of Attorney",
+   "inst_date": "5 20 70",
+   "file_date": "6 16 70",
+   "file_time": "",
+   "book": "127",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cecil S. Aycock, Jr.",
+   "grantor": "Very, et ux, H. B.",
+   "kind": "OG&M L",
+   "inst_date": "10 15 70",
+   "file_date": "11 27 70",
+   "file_time": "",
+   "book": "131",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Ubina, et al, Joy Lina White, by Atty in fact",
+   "kind": "Esm. & R/W",
+   "inst_date": "10 26 70",
+   "file_date": "12 31 70",
+   "file_time": "",
+   "book": "131",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Ulmer, Marshall Henry, Dec'd",
+   "kind": "C/C Probate Proceed.",
+   "inst_date": "3 9 71",
+   "file_date": "3 17 71",
+   "file_time": "",
+   "book": "134",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Ulmer, Marshall Henry, Dec'd",
+   "kind": "C/C Probate Proceed.",
+   "inst_date": "3 12 71",
+   "file_date": "3 17 71",
+   "file_time": "",
+   "book": "134",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Canyon Reef Carriers, Inc.",
+   "grantor": "Ubina, et al, Joy Lina White, by Atty-in-fact",
+   "kind": "Surface Lease",
+   "inst_date": "7 15 71",
+   "file_date": "9 7 71",
+   "file_time": "",
+   "book": "138",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrews Savings & Loan Assn.",
+   "grantor": "Ulmer, J. A. (Trustee)",
+   "kind": "Trustee's Deed",
+   "inst_date": "9 7 71",
+   "file_date": "9 10 71",
+   "file_time": "",
+   "book": "138",
+   "page": "827",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrews Savings & Loan Assn.",
+   "grantor": "Ulmer, J. A., Trustee",
+   "kind": "Corrected Trustee Deed",
+   "inst_date": "9 7 71",
+   "file_date": "9 23 71",
+   "file_time": "",
+   "book": "139",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Ubina, et al, Joy Lina White, by Atty-in-fact",
+   "kind": "Esm. & R/W",
+   "inst_date": "8 19 71",
+   "file_date": "1 26 72",
+   "file_time": "",
+   "book": "141",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. E. Hanson, et al",
+   "grantor": "Ubina, et al, Joy Lina White, by Atty-in-fact",
+   "kind": "A.D.",
+   "inst_date": "2 27 73",
+   "file_date": "3 7 73",
+   "file_time": "",
+   "book": "147",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joy Walker White",
+   "grantor": "Ubina, Joy Lina White",
+   "kind": "Ratif.",
+   "inst_date": "6 18 73",
+   "file_date": "6 29 73",
+   "file_time": "",
+   "book": "148",
+   "page": "676",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Joseph Uihlein, Jr. Nov. 1, 1970 Trust",
+   "grantor": "Uihlein, et al, Joseph, Jr.",
+   "kind": "Cor. Assign. of O/R",
+   "inst_date": "7 13 73",
+   "file_date": "7 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "867",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Joseph Uihlein, Jr. Nov. 1, 1970 Trust",
+   "grantor": "Uihlein, et al, Joseph, Jr.",
+   "kind": "Suppl. Cor. Assign O/R",
+   "inst_date": "9 11 73",
+   "file_date": "9 18 73",
+   "file_time": "",
+   "book": "149",
+   "page": "659",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 41. Heading: Direct General Index to Deeds, Martin County, Texas. The first line (U.S. of America, et al, Lease, 12 17 69, filed 12 29 69, book 123 page 205) is struck through and marked Error, so it is omitted. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1637,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WGX6mUXLmPSFqUJKT25HBT"
+ },
+ "read": "2026-10-15 05:43"
+}

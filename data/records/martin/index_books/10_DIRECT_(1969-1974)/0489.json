@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 489,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "L. R. French, Jr.",
+   "grantor": "Y Corporation, et al",
+   "kind": "Release",
+   "inst_date": "5 10 69",
+   "file_date": "3 13 68",
+   "file_time": "",
+   "book": "119",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Collier Diamond C Oils, Inc.",
+   "grantor": "Young Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 28 70",
+   "file_date": "10 1 70",
+   "file_time": "",
+   "book": "129",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Collier Diamond C Oils, Inc.",
+   "grantor": "Young Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "10 30 70",
+   "file_date": "11 4 70",
+   "file_time": "",
+   "book": "130",
+   "page": "314",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Collier Diamond C. Oils, Inc.",
+   "grantor": "Young Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "1 26 71",
+   "file_date": "1 27 71",
+   "file_time": "",
+   "book": "132",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George H. Welch, et al",
+   "grantor": "Young Oil Corporation, et al",
+   "kind": "Design of Whit?",
+   "inst_date": "2 4 71",
+   "file_date": "2 8 71",
+   "file_time": "",
+   "book": "133",
+   "page": "166",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pan American Petroleum Corp.",
+   "grantor": "Young Oil Corporation, et al",
+   "kind": "Assign of O&G?",
+   "inst_date": "1 26 71",
+   "file_date": "2 15 71",
+   "file_time": "",
+   "book": "133",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Young Oil Corporation, et al",
+   "kind": "Reassign.",
+   "inst_date": "6 24 71",
+   "file_date": "7 13 71",
+   "file_time": "",
+   "book": "137",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Company",
+   "grantor": "Young Oil Corporation, et al",
+   "kind": "Re-Assign.",
+   "inst_date": "9 10 71",
+   "file_date": "10 18 71",
+   "file_time": "",
+   "book": "139",
+   "page": "668",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Young Oil Corporation, et al",
+   "kind": "Assign of Oil Int.",
+   "inst_date": "1 1 72",
+   "file_date": "2 18 72",
+   "file_time": "",
+   "book": "142",
+   "page": "78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc., et al",
+   "grantor": "Young Oil Corporation, et al",
+   "kind": "Assign.",
+   "inst_date": "5 19 72",
+   "file_date": "5 25 72",
+   "file_time": "",
+   "book": "143",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harvard Exploration Co., et al",
+   "grantor": "YV Ltd, a Ltd Partnership, by Gen. Partner, et al",
+   "kind": "Agree.",
+   "inst_date": "4 4 72",
+   "file_date": "5 25 72",
+   "file_time": "",
+   "book": "143",
+   "page": "704",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harvard Exploration Co., et al",
+   "grantor": "YV Ltd, a Limited Partnership, et al",
+   "kind": "Unitiz. Agrt.",
+   "inst_date": "6 14 72",
+   "file_date": "6 30 72",
+   "file_time": "",
+   "book": "144",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David Hutchins, d/b/a Hutchco Production, et al",
+   "grantor": "Young Oil Corporation, Indiv. & Part., et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 73",
+   "file_date": "4 23 73",
+   "file_time": "",
+   "book": "147",
+   "page": "840",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Collier Diamond \"C\" Oils, Inc.",
+   "grantor": "Young Oil Corporation, et al ?",
+   "kind": "Assign.",
+   "inst_date": "4 24 73",
+   "file_date": "7 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "683",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87, Direct General Index to Deeds, Martin County, Texas. Grantor given as a single field (no surname/given split). Filing times not present. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1480,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 289,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "TCH Corporation",
+   "grantor": "Nunn, et ux, Joe",
+   "kind": "c/e mims",
+   "inst_date": "3 5 76",
+   "file_date": "3 10 76",
+   "file_time": "",
+   "book": "mm 7",
+   "page": "381",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds, Martin County, Texas, page number 61. Only one line is filled in; the rest are blank. The grantor surname is hard to read (could be Nunn) and the given name could be Joe or Jon. The kind of instrument is hard to read; it looks like 'c/e mims' or 'c/e mimd'. The Book value reads 'mm 7'. The Description of Land column says 'See Record'; the No. of Acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 267,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

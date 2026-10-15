@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 243,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Kretschmer, et al, Grace",
+   "kind": "O,G&M L",
+   "inst_date": "4 3 70",
+   "file_date": "5 11 70",
+   "file_time": "",
+   "book": "126",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southern Natl Bank, Houston, Texas, et al",
+   "grantor": "Kretschmer, et al, Grace",
+   "kind": "Deed of Trust",
+   "inst_date": "4 6 70",
+   "file_date": "5 11 70",
+   "file_time": "",
+   "book": "126",
+   "page": "358",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph G. Kluthe",
+   "grantor": "Kruse, Adolph",
+   "kind": "Assign",
+   "inst_date": "2 12 72",
+   "file_date": "3 6 72",
+   "file_time": "",
+   "book": "142",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph G. Kluthe",
+   "grantor": "Kruse, Adolph",
+   "kind": "Assign",
+   "inst_date": "2 11 72",
+   "file_date": "3 6 72",
+   "file_time": "",
+   "book": "142",
+   "page": "366",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 95 of Direct General Index to Deeds, Martin County, Texas (Cotco Universal Index). Only four lines are filled in; the rest of the page is blank. The grantor surname on the first two lines is hard to read (written as Kretschmer/Kretachmer, et al). The kind of instrument on the first line is also hard to read. The description column reads 'See Record' on each line. There are no hour or minute columns on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 542,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

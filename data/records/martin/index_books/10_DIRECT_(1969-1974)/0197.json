@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 197,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H and W Limited",
+   "grantor": "Hill, John H.",
+   "kind": "Assign",
+   "inst_date": "9 1 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H & A Funds, Limited",
+   "grantor": "Hill, John H.",
+   "kind": "Assign",
+   "inst_date": "10 9 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H and S Funds, Limited",
+   "grantor": "Hill, John H.",
+   "kind": "Assign",
+   "inst_date": "10 9 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shelly Oil Company",
+   "grantor": "Heald, Jimmy",
+   "kind": "Rt Grant",
+   "inst_date": "10 29 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "859",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John H. Hill",
+   "grantor": "Hill, et al, John H., Gen. Ptr.",
+   "kind": "Assign",
+   "inst_date": "8 31 73",
+   "file_date": "12 27 73",
+   "file_time": "",
+   "book": "151",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H and W Limited, et al",
+   "grantor": "Hill, John H.",
+   "kind": "Assign",
+   "inst_date": "9 1 73",
+   "file_date": "12 27 73",
+   "file_time": "",
+   "book": "151",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John H. Hill, et al",
+   "grantor": "Hill, et al, John H., Gen. Ptr.",
+   "kind": "Assign",
+   "inst_date": "8 31 73",
+   "file_date": "12 27 73",
+   "file_time": "",
+   "book": "151",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H and W Limited, et al",
+   "grantor": "Hill, John H.",
+   "kind": "Assign",
+   "inst_date": "9 1 73",
+   "file_date": "12 27 73",
+   "file_time": "",
+   "book": "151",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H and W Limited, et al",
+   "grantor": "Hill, John H.",
+   "kind": "Assign",
+   "inst_date": "9 1 73",
+   "file_date": "12 28 73",
+   "file_time": "",
+   "book": "151",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Hight, et al, Evelyn Brown",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Hyder, et al, Elton M. Co-trustee",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Hight, et al, Marcus Wood, by Trustee",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Hight, et al, Margaret Garland, by Trustee",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Hight, et al, Joseph Howard, by Trustee",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred J. Heynie, Jr.",
+   "grantor": "Hill, John H. Gen. Partner",
+   "kind": "Ob Int. Assign",
+   "inst_date": "9 1 73",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "254",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 59 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. Some name readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1519,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

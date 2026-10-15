@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 348,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank Cotto Universal Index (No. 1-4) 'First Search Frequently Occurring Names Below' sheet, with columns 4, 3, 2 and 'Enter Names First in Column 1', each with a PAGE column, plus a Key Table for Mixed Names covering Sa to Z. The page has no grantor, grantee, kind of instrument, date, book or page entries in the deed-index format. The only handwriting is 'Van Horn' with page '43' in the Enter Names First in Column 1 / PAGE columns, in the V section. This is an index reference to a page, not a deed entry, so I left it out of rows. A stray pen stroke appears near the Wa/We divider. The side tab reads 'S to Z Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 306,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

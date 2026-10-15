@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 104,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Claude Buffler",
+   "grantor": "Eiland, et al, Paige",
+   "kind": "W D",
+   "inst_date": "10 13 77",
+   "file_date": "10 18 77",
+   "file_time": "",
+   "book": "175",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Claude Buffler",
+   "grantor": "Eiland, et al, Paige",
+   "kind": "W D",
+   "inst_date": "10 13 77",
+   "file_date": "10 18 77",
+   "file_time": "",
+   "book": "175",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Calvin B. Smith, et ux",
+   "grantor": "Eiland, et al, Paige",
+   "kind": "W D",
+   "inst_date": "9 2 77",
+   "file_date": "12 2 77",
+   "file_time": "",
+   "book": "176",
+   "page": "399",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 3 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. The description of land column reads 'See Record' and is placed in remarks. The acres column is blank. Only three entries; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 366,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

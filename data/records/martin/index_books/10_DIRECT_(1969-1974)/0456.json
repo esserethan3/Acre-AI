@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 456,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Watson, et al, Estate of W. H. Dec'd",
+   "kind": "O&GL",
+   "inst_date": "2 13 69",
+   "file_date": "2 24 69",
+   "file_time": "",
+   "book": "119",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Watson, et al, Estate of W. H. Dec'd",
+   "kind": "Amend to O&G L.",
+   "inst_date": "6 17 69",
+   "file_date": "6 19 69",
+   "file_time": "",
+   "book": "120",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glen Cox",
+   "grantor": "Watkins, Frances, Mrs.",
+   "kind": "Deed",
+   "inst_date": "11 26 69",
+   "file_date": "12 11 69",
+   "file_time": "",
+   "book": "123",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Watson, et al, W. H. dec'd, by Trustee",
+   "kind": "Declaration",
+   "inst_date": "12 14 69",
+   "file_date": "1 14 70",
+   "file_time": "",
+   "book": "123",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Watson, et al, R. N.",
+   "kind": "Assign.",
+   "inst_date": "12 31 71",
+   "file_date": "1 9 72",
+   "file_time": "",
+   "book": "141",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Watson, et al, R. N.",
+   "kind": "Assign.",
+   "inst_date": "12 31 71",
+   "file_date": "1 7 72",
+   "file_time": "",
+   "book": "141",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Watson, et al, R. N.",
+   "kind": "Assign.",
+   "inst_date": "12 31 71",
+   "file_date": "1 10 72",
+   "file_time": "",
+   "book": "141",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, Inc.",
+   "grantor": "Wassell, et al, Mac",
+   "kind": "Ratif.",
+   "inst_date": "1 28 72",
+   "file_date": "2 8 72",
+   "file_time": "",
+   "book": "141",
+   "page": "880",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. S. Anderson",
+   "grantor": "Wasson, et al, Harold, Jr., by Atty-in-fact",
+   "kind": "O&G L",
+   "inst_date": "5 1 72",
+   "file_date": "6 15 72",
+   "file_time": "",
+   "book": "144",
+   "page": "49",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor section W (Wat-). Kind of instrument on some rows is uncertain; the Date of Filing has no hour/min columns. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 972,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XLvQja7C5xe8xu2VrJjYeC"
+ },
+ "read": "2026-10-15 05:43"
+}

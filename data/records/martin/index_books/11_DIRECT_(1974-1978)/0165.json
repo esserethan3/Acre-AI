@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 165,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Est of",
+   "grantor": "Harwit, Ben, decid",
+   "kind": "Order",
+   "inst_date": "12 14 77",
+   "file_date": "1 16 78",
+   "file_time": "",
+   "book": "177",
+   "page": "25",
+   "remarks": "See Record; kind possibly preceded by a mark (C/C?)"
+  },
+  {
+   "grantee": "Cleo Imogene Ledbetter",
+   "grantor": "Hart, et al, Lois Pearl (Connally Oil Co., Inc.)",
+   "kind": "W.D.",
+   "inst_date": "1 13 78",
+   "file_date": "1 25 78",
+   "file_time": "",
+   "book": "177",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Harrison, Ned, In Re:",
+   "kind": "Affid of Termination of Lease",
+   "inst_date": "3 7 78",
+   "file_date": "3 13 78",
+   "file_time": "",
+   "book": "178",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murleen Self, et al",
+   "grantor": "Harris, Georgia May",
+   "kind": "P.O.A.",
+   "inst_date": "1 20 78",
+   "file_date": "3 29 78",
+   "file_time": "",
+   "book": "178",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. B. Shockley",
+   "grantor": "Harrison, et al, Irene",
+   "kind": "W.D.",
+   "inst_date": "3 17 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc",
+   "grantor": "Harris, Odie L.",
+   "kind": "R/W Ease",
+   "inst_date": "12 20 77",
+   "file_date": "5 8 78",
+   "file_time": "",
+   "book": "179",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est of",
+   "grantor": "Harris, O.C., decid",
+   "kind": "Probate",
+   "inst_date": "12 7 77",
+   "file_date": "5 19 78",
+   "file_time": "",
+   "book": "179",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Harrison, et al, P.E., atty-in-fact",
+   "kind": "Assign O,G&M",
+   "inst_date": "4 22 78",
+   "file_date": "6 15 78",
+   "file_time": "",
+   "book": "179",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. E. Montgomery",
+   "grantor": "Harper, Geneva Elizabeth",
+   "kind": "W.D.",
+   "inst_date": "7 5 78",
+   "file_date": "7 5 78",
+   "file_time": "",
+   "book": "180",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. Edward Puckett, et al",
+   "grantor": "Hardwick, Anna Puckett",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. Edward Puckett, et al",
+   "grantor": "Hardwick, Anna L. Puckett",
+   "kind": "M.D.",
+   "inst_date": "10 21 63",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "181",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe M. Parsley, et al",
+   "grantor": "Hart, Bonita Mae",
+   "kind": "O,G&M",
+   "inst_date": "10 5 78",
+   "file_date": "11 8 78",
+   "file_time": "",
+   "book": "181",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Harrison, et al, P.E.",
+   "kind": "Assign O,G&M",
+   "inst_date": "7 15 78",
+   "file_date": "11 14 78",
+   "file_time": "",
+   "book": "182",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Harrison, et al, P.E.",
+   "kind": "Assign O,G&M",
+   "inst_date": "6 1 78",
+   "file_date": "11 14 78",
+   "file_time": "",
+   "book": "182",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bill F. Bales, et al",
+   "grantor": "Harris, et al, Hattie Emma Likler",
+   "kind": "O,G&M",
+   "inst_date": "9 29 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonita Mae Hart, et al",
+   "grantor": "Hart, et al, Bonita Mae",
+   "kind": "M.D.",
+   "inst_date": "10 31 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp, et al",
+   "grantor": "Harrison, et al, P.E., atty-in-fact",
+   "kind": "Amend. assign O,G&M",
+   "inst_date": "10 18 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Oil Corp, et al",
+   "grantor": "Harrison, et al, P.E., atty-in-fact",
+   "kind": "Amend. assign O,G&M",
+   "inst_date": "10 18 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "348",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1906,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PfMHWb68xHV1YhrMxsVCNj"
+ },
+ "read": "2026-10-15 05:42"
+}

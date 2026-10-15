@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 307,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A & L Consultants, et al",
+   "grantor": "Murphy, et al, Bert H.",
+   "kind": "Assign.",
+   "inst_date": "8 21 72",
+   "file_date": "10 18 72",
+   "file_time": "",
+   "book": "145",
+   "page": "568",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. Lee Harvard, et al",
+   "grantor": "Murphy, et al, Bert H.",
+   "kind": "Assign.",
+   "inst_date": "10 28 72",
+   "file_date": "3 5 73",
+   "file_time": "",
+   "book": "147",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RK Petroleum Corp.",
+   "grantor": "Murphy, et al, Bert H.",
+   "kind": "Assign. of Int.",
+   "inst_date": "10 30 72",
+   "file_date": "3 5 73",
+   "file_time": "",
+   "book": "147",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KKB Corporation",
+   "grantor": "Murray, Robert N.",
+   "kind": "Assign.",
+   "inst_date": "2 1 73",
+   "file_date": "4 2 73",
+   "file_time": "",
+   "book": "147",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harvard Explor.[?] 70-Series 5, et al",
+   "grantor": "Murphy, et al, Bert H.",
+   "kind": "Assign. & Stip of Int.",
+   "inst_date": "5 1 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Murdock, Harry D. dec'd",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "7 2 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Matter of the Est. of",
+   "grantor": "Mulkey, Madge, dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "12 4 72",
+   "file_date": "10 1 73",
+   "file_time": "",
+   "book": "149",
+   "page": "805",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd",
+   "grantor": "Mulkey, et ux, George F.",
+   "kind": "O G & M L",
+   "inst_date": "12 22 73",
+   "file_date": "1 18 74",
+   "file_time": "",
+   "book": "151",
+   "page": "563",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 49, Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index). Remaining lines blank. Description of land column reads 'See Record' for each entry; acres/lot column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 878,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

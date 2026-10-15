@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 81,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Darrel = W.H. Black, a partnership, et al",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign",
+   "inst_date": "1 7 75",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "458",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Cal-Mon Oil Co., et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "460",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "EJ Corporation",
+   "grantor": "Continental Oil Limited",
+   "kind": "Assign Prod. Payment",
+   "inst_date": "11 1 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D-8 Corporation",
+   "grantor": "City of Stanton, Texas",
+   "kind": "Special W.D.",
+   "inst_date": "10 2 78",
+   "file_date": "12 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "668",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil + Gas Corp",
+   "grantor": "Canadian Admiral Oils Co., by M.I.F. et al",
+   "kind": "Partial Rel. D.&L.",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Cal-Mon Oil Co., et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Cal-Mon Oil Co., et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 19 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Cal-Mon Oil Co., et al",
+   "kind": "Partial Assign",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evans Products Co., et al",
+   "grantor": "Capp Homes, aka Evans Products Co., et al",
+   "kind": "M=M",
+   "inst_date": "12 14 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "137",
+   "remarks": "See Record; aka Capp Homes written above"
+  },
+  {
+   "grantee": "Howard Jenkins, et al",
+   "grantor": "Chrysler Financial Corp., et al",
+   "kind": "Rel. D.T. M=M",
+   "inst_date": "12 19 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "143",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81 handwritten at top left. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Grantor given-name column is empty throughout. The No. of Acres column is blank. The rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1125,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0161rCa3XVvArv1PDUYGLpk5"
+ },
+ "read": "2026-10-15 05:42"
+}

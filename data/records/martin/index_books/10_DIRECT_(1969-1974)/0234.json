@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 234,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First Nat'l Bank Midland, Trustee",
+   "grantor": "Kato, et al, Sally Moore",
+   "kind": "Conveyance",
+   "inst_date": "4 28 69",
+   "file_date": "5 31 69",
+   "file_time": "",
+   "book": "120",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. Hilton Kaderli",
+   "grantor": "Kaderli, et al, Maurice D.",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "7 1 69",
+   "file_date": "7 24 69",
+   "file_time": "",
+   "book": "120",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. Hilton Kaderli",
+   "grantor": "Kaderli, et al, Maurice D.",
+   "kind": "W.D. + Cranny.",
+   "inst_date": "7 1 69",
+   "file_date": "7 24 69",
+   "file_time": "",
+   "book": "120",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. I. Kaderli",
+   "grantor": "Kaderli, L.A.",
+   "kind": "W.D.",
+   "inst_date": "10 12 70",
+   "file_date": "10 15 70",
+   "file_time": "",
+   "book": "130",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lee Segall",
+   "grantor": "Kahn, Edmund J.",
+   "kind": "M.D.",
+   "inst_date": "9 30 50",
+   "file_date": "11 20 70",
+   "file_time": "",
+   "book": "131",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lee Segall",
+   "grantor": "Kahn, Edmund J.",
+   "kind": "M.D.",
+   "inst_date": "9 30 50",
+   "file_date": "11 20 70",
+   "file_time": "",
+   "book": "131",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lee Segall",
+   "grantor": "Kahn, Edmund J.",
+   "kind": "M.D.",
+   "inst_date": "9 30 50",
+   "file_date": "11 20 70",
+   "file_time": "",
+   "book": "131",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lee Segall",
+   "grantor": "Kahn, Edmund J.",
+   "kind": "M.D.",
+   "inst_date": "9 30 50",
+   "file_date": "11 20 70",
+   "file_time": "",
+   "book": "131",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Kargl, J. L.",
+   "kind": "Ease. & R/W",
+   "inst_date": "4 15 71",
+   "file_date": "6 24 71",
+   "file_time": "",
+   "book": "137",
+   "page": "378",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sel. & Bancon Oil Investments",
+   "grantor": "Kalwin, Nathan",
+   "kind": "Oil & Mnl.",
+   "inst_date": "10 4 71",
+   "file_date": "12 8 71",
+   "file_time": "",
+   "book": "140",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Kauty, et al, Elizabeth",
+   "kind": "Ratif.",
+   "inst_date": "12 13 71",
+   "file_date": "12 23 71",
+   "file_time": "",
+   "book": "141",
+   "page": "81",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85. Heading: Direct General Index to Deeds, Martin County, Texas. Grantee/description column has 'See Record' under Description of Land. No time of filing column. Some readings of names and kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1142,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

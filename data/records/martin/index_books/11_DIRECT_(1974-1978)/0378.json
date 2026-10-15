@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 378,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glen Baldwin, et al",
+   "grantor": "Swinney, et al, Exr, Wilma",
+   "kind": "WD",
+   "inst_date": "2 1 74",
+   "file_date": "2 22 74",
+   "file_time": "",
+   "book": "152",
+   "page": "702",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. L. Kozer",
+   "grantor": "Swanson, et al, Laurence E., Successor Trustee",
+   "kind": "O&G Lse",
+   "inst_date": "1 31 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "334",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. C. Langham",
+   "grantor": "Sutphen, et al, Louise",
+   "kind": "Trust Deed",
+   "inst_date": "10 7 74",
+   "file_date": "10 17 74",
+   "file_time": "",
+   "book": "158",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sutphen, et al, Louise",
+   "kind": "Declination of Probate",
+   "inst_date": "10 7 74",
+   "file_date": "10 17 74",
+   "file_time": "",
+   "book": "158",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Swann, Nancy Jane",
+   "kind": "O&G Lse",
+   "inst_date": "3 24 76",
+   "file_date": "4 29 76",
+   "file_time": "",
+   "book": "167",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp",
+   "grantor": "Sunseri, et al, Frank, Jr.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 13 76",
+   "file_time": "",
+   "book": "170",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp",
+   "grantor": "Sunseri, et al, Jane",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 13 76",
+   "file_time": "",
+   "book": "170",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Swindle, et al, B. Randolph, Indep. Exec.",
+   "kind": "O&G Lse",
+   "inst_date": "9 20 76",
+   "file_date": "11 19 76",
+   "file_time": "",
+   "book": "170",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Sullivan, Pearl Stone, decd",
+   "kind": "Ck Probate",
+   "inst_date": "5 16 77",
+   "file_date": "5 23 77",
+   "file_time": "",
+   "book": "173",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William G. Wright",
+   "grantor": "Sullivan, Minnie",
+   "kind": "O&G Lse",
+   "inst_date": "3 7 77",
+   "file_date": "6 17 77",
+   "file_time": "",
+   "book": "174",
+   "page": "310",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25. Heading: Direct General Index to Deeds, Martin County, Texas. Description of land column reads 'See Record' on each line (placed in remarks). No time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1038,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012xiWAVAFddTWG1PNwQaEpp"
+ },
+ "read": "2026-10-15 05:43"
+}

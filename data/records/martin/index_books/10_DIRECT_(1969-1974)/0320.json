@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 320,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Nichols, et ux, Walter",
+   "kind": "O,G+M Lse.",
+   "inst_date": "5 31 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "515",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Nichols, Lida, dec'd",
+   "kind": "Proof of Heirship and Instruments of Contract",
+   "inst_date": "11 26 73",
+   "file_date": "11 29 73",
+   "file_time": "",
+   "book": "150",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pioneer Natural Gas Co.",
+   "grantor": "Nichols, et ux, R. M.",
+   "kind": "Pipe Line Esmt.",
+   "inst_date": "11 15 73",
+   "file_date": "12 3 73",
+   "file_time": "",
+   "book": "150",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olivia V. Glaze, et vir",
+   "grantor": "Nichols, et al, Robert, Testamentary trustee",
+   "kind": "W.D.",
+   "inst_date": "12 28 73",
+   "file_date": "12 28 73",
+   "file_time": "",
+   "book": "151",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olivia V. Glaze, et vir",
+   "grantor": "Nichols, et al, Oliver, Testamentary trustee",
+   "kind": "W.D.",
+   "inst_date": "12 28 73",
+   "file_date": "12 28 73",
+   "file_time": "",
+   "book": "151",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olivia V. Glaze, et vir",
+   "grantor": "Nichols, et al, Estate of J. G., dec'd by trustee",
+   "kind": "W.D.",
+   "inst_date": "12 28 73",
+   "file_date": "12 28 73",
+   "file_time": "",
+   "book": "151",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olivia V. Glaze, et vir",
+   "grantor": "Nichols, et al, Estate of Lida, dec'd by trustee",
+   "kind": "W.D.",
+   "inst_date": "12 28 73",
+   "file_date": "12 28 73",
+   "file_time": "",
+   "book": "151",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Claude L. Nichols, et al",
+   "grantor": "Nichols, et al, Claude L.",
+   "kind": "Contract of Sale Purchase",
+   "inst_date": "1 16 74",
+   "file_date": "1 10 74",
+   "file_time": "",
+   "book": "151",
+   "page": "295",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57. Heading: Direct General Index to Deeds, Martin County, Texas. Rest of the page is blank. Grantee/grantor columns are handwritten and partly hard to read; the description column reads 'See Record' on every row.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 941,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SJnxZY3SQqRKaACBeYio25"
+ },
+ "read": "2026-10-15 05:43"
+}

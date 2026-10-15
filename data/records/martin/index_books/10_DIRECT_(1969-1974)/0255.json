@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 255,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wallace McDaniel, Trustee",
+   "grantor": "Loftis, et al, J. Stewart",
+   "kind": "Convey. of Prod. Pay",
+   "inst_date": "12 16 69",
+   "file_date": "2 19 70",
+   "file_time": "",
+   "book": "124",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eldon A. Welch, et al",
+   "grantor": "Locker, et al, George R.",
+   "kind": "Desig. Unit",
+   "inst_date": "11 16 70",
+   "file_date": "1 26 71",
+   "file_time": "",
+   "book": "132",
+   "page": "402",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Sch Ranch, Lot No 3, et al",
+   "grantor": "Loftis, et al, J. Stewart",
+   "kind": "Agree.",
+   "inst_date": "7 22 71",
+   "file_date": "8 26 71",
+   "file_time": "",
+   "book": "138",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KKA Corp.",
+   "grantor": "Lock, et al, Rene",
+   "kind": "Assign.",
+   "inst_date": "6 1 72",
+   "file_date": "7 27 72",
+   "file_time": "",
+   "book": "144",
+   "page": "560",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph G. Kluthe, et al",
+   "grantor": "Locker, et al, George R.",
+   "kind": "Assign.",
+   "inst_date": "9 20 72",
+   "file_date": "10 20 72",
+   "file_time": "",
+   "book": "145",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carrie Jane Loftis, et al",
+   "grantor": "Loftis, et al, James Stewart",
+   "kind": "Partition Agree.",
+   "inst_date": "6 1 73",
+   "file_date": "7 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "690",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carrie Jane Loftis, et al",
+   "grantor": "Loftis, et al, Carrie Jane",
+   "kind": "Partition Agree.",
+   "inst_date": "6 1 73",
+   "file_date": "7 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "690",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 11. Heading: Direct General Index to Deeds, Martin County, Texas. Only 7 lines filled; the rest blank. No filing time column used. Grantee on first row has 'Trustee' written above the name.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 794,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017o6Zrs7BPvE39X71FvsiSy"
+ },
+ "read": "2026-10-15 05:43"
+}

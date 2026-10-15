@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 318,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Apco Oil corporation",
+   "grantor": "Radliff, et vir, Dorothy Doran",
+   "kind": "Oil&M L",
+   "inst_date": "3 21 74",
+   "file_date": "4 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Ramsey, et ux, W. L. (aka Wilford L.)",
+   "kind": "Oil&M L",
+   "inst_date": "2 1 74",
+   "file_date": "5 8 74",
+   "file_time": "",
+   "book": "154",
+   "page": "590",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. F. Whitlow",
+   "grantor": "Ragland, et al, Mary Lee",
+   "kind": "Oil&M L",
+   "inst_date": "2 18 74",
+   "file_date": "7 17 74",
+   "file_time": "",
+   "book": "156",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Ragland, William Franklin, Dec'd",
+   "kind": "Probate",
+   "inst_date": "5 15 74",
+   "file_date": "7 17 74",
+   "file_time": "",
+   "book": "156",
+   "page": "102",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Ramsey, et ux, W. L.",
+   "kind": "Easement",
+   "inst_date": "12 9 74",
+   "file_date": "2 20 75",
+   "file_time": "",
+   "book": "160",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "Ramsey, et ux, W. L.",
+   "kind": "Deed",
+   "inst_date": "12 9 74",
+   "file_date": "2 20 75",
+   "file_time": "",
+   "book": "160",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Ramsey, et ux, W. L.",
+   "kind": "Oil&M L",
+   "inst_date": "8 17 76",
+   "file_date": "9 13 76",
+   "file_time": "",
+   "book": "169",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Servando Hernandez, Sr.",
+   "grantor": "Ramos, et al, Josephine",
+   "kind": "Deed",
+   "inst_date": "8 26 76",
+   "file_date": "12 29 76",
+   "file_time": "",
+   "book": "171",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruben E. Sanchez, et ux",
+   "grantor": "Ramsey, W. E.",
+   "kind": "WD",
+   "inst_date": "6 9 77",
+   "file_date": "6 9 77",
+   "file_time": "",
+   "book": "174",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Co.",
+   "grantor": "Ragland, et al, Mary Lee",
+   "kind": "Ease.",
+   "inst_date": "8 12 77",
+   "file_date": "9 14 77",
+   "file_time": "",
+   "book": "175",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Ragland, et al, Mary Lee",
+   "kind": "O/W Cont.",
+   "inst_date": "9 19 77",
+   "file_date": "9 26 77",
+   "file_time": "",
+   "book": "175",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Radliff, Dorothy Doran",
+   "kind": "Oil&M L",
+   "inst_date": "3 20 78",
+   "file_date": "3 31 78",
+   "file_time": "",
+   "book": "178",
+   "page": "500",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Matthews, et al",
+   "grantor": "Radliff, Dorothy Doran",
+   "kind": "Partial strip & design of dev. position of rental Lease",
+   "inst_date": "3 24 78",
+   "file_date": "9 15 78",
+   "file_time": "",
+   "book": "181",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United Stevedrop Assoc. of Texas, et al",
+   "grantor": "Ramos, et ux, Joe C.",
+   "kind": "Rental & Lease",
+   "inst_date": "8 5 78",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "75",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87, Direct General Index to Deeds, Martin County, Texas. Handwritten; some words uncertain (kind of instrument entries abbreviated/hard to read). Remainder of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1460,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q4xnZhiQAWbAg7e93CaE65"
+ },
+ "read": "2026-10-15 05:43"
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 406,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zachary, Beulah",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "July 1 1920",
+   "file_date": "Jan 24 1921",
+   "file_time": "1 04 Pm",
+   "book": "1",
+   "page": "649",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Zink, P. B.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Feb 2 1921",
+   "file_date": "Mar 7 1921",
+   "file_time": "8 32 am",
+   "book": "1",
+   "page": "358",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Ziegele, Wm. J.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "June 13 1921",
+   "file_date": "July 30 1921",
+   "file_time": "2 48 PM",
+   "book": "2",
+   "page": "417",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Zimmerman, J. A.",
+   "grantor": "Mrs W. B. Rogers + W B Rogers",
+   "kind": "W.D.",
+   "inst_date": "Oct 30 1921",
+   "file_date": "Nov 7 1921",
+   "file_time": "2",
+   "book": "15",
+   "page": "614",
+   "remarks": "Lots 9 & 10 in Blk 85 Stanton"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. The page's printed column order is Grantee, then Grantor, so the page is a reverse (grantee) index. Only four lines are filled in; the rest of the page is blank. In the Zimmerman row the file time shows only the hour, with a ditto in the AM/PM column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 563,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018WitV73p6oyByjT1DAxnUB"
+ },
+ "read": "2026-10-15 11:25"
+}

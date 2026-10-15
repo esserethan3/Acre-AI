@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 360,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tidwell C. W.",
+   "grantor": "State of Texas",
+   "kind": "Certificate Redemption",
+   "inst_date": "May 1 1919",
+   "file_date": "May 12 1919",
+   "file_time": "9 am",
+   "book": "Red 1",
+   "page": "124",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tom G. W.",
+   "grantor": "W. D. Johnson Pres.",
+   "kind": "Release",
+   "inst_date": "Jan 6 1919",
+   "file_date": "June 28 1919",
+   "file_time": "6 PM",
+   "book": "18",
+   "page": "288",
+   "remarks": "See Deed"
+  },
+  {
+   "grantee": "Thomasson W. A.",
+   "grantor": "A. J. Graham et ux",
+   "kind": "W.D.",
+   "inst_date": "Feb 20 1917",
+   "file_date": "July 8 1919",
+   "file_time": "11 am",
+   "book": "18",
+   "page": "291-2",
+   "remarks": "W\u00bd of SE\u00bc & SW\u00bc of NE\u00bc Sec 25; Sec 36, Twp 1-S."
+  },
+  {
+   "grantee": "Tom P. C. Admr",
+   "grantor": "R. J. Carroll Dec'd",
+   "kind": "Probate Proceedings",
+   "inst_date": "Sept 1 1919",
+   "file_date": "Sept 1 1919",
+   "file_time": "5 PM",
+   "book": "18",
+   "page": "317-321",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tom Jim",
+   "grantor": "M. M. Plowman",
+   "kind": "Rel D of T",
+   "inst_date": "Oct 31 1919",
+   "file_date": "Nov 6 1919",
+   "file_time": "8 am",
+   "book": "18",
+   "page": "354-355",
+   "remarks": "E\u00bd Sur no 16 Blk 36 Twp 2-N"
+  },
+  {
+   "grantee": "Tom Jim",
+   "grantor": "The State Natl Bk Ft Worth",
+   "kind": "Rel V.L.N.",
+   "inst_date": "Oct 30 1919",
+   "file_date": "Nov 6 1919",
+   "file_time": "8 10",
+   "book": "18",
+   "page": "353-354",
+   "remarks": "W\u00bd Sur no 16 Blk 36 Twp 2-N"
+  },
+  {
+   "grantee": "The Home Natl Bank Stanton",
+   "grantor": "V. G. Sadler",
+   "kind": "Sheriff's Deed",
+   "inst_date": "Jan 6 1920",
+   "file_date": "Jan 12 1920",
+   "file_time": "2 PM",
+   "book": "18",
+   "page": "463-464",
+   "remarks": "N\u00bd of Sec no 2, Blk 36 Twp 1-N"
+  },
+  {
+   "grantee": "The Federal Land Bank Houston",
+   "grantor": "Herman P. Faris",
+   "kind": "Transfer of Lien Notes",
+   "inst_date": "Dec 29 1919",
+   "file_date": "Feb 12 1920",
+   "file_time": "1 \"",
+   "book": "M R 1",
+   "page": "577-8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tate W. S.",
+   "grantor": "John B. Pope Trustee",
+   "kind": "Extension",
+   "inst_date": "Jan 23 1920",
+   "file_date": "Feb 9 1920",
+   "file_time": "3 \"",
+   "book": "18",
+   "page": "447-448",
+   "remarks": "See no-6 Blk no 36 Twp 1 South"
+  },
+  {
+   "grantee": "Tom Jim",
+   "grantor": "A. B. Miller",
+   "kind": "W.D.",
+   "inst_date": "Mar 15 1920",
+   "file_date": "Mar 18 1920",
+   "file_time": "2 \"",
+   "book": "18",
+   "page": "544",
+   "remarks": "Block no 4 in Second addition Stanton"
+  },
+  {
+   "grantee": "Tebo H. A.",
+   "grantor": "C. C. Slaughter",
+   "kind": "R.V.L.",
+   "inst_date": "Feb 19 1920",
+   "file_date": "Mar 20 1920",
+   "file_time": "1 \"",
+   "book": "18",
+   "page": "505-6",
+   "remarks": "E\u00bd of N.E.\u00bc Sec 33 Blk 34, Twp 3-N."
+  },
+  {
+   "grantee": "Tom Jim",
+   "grantor": "H. G. Eppler Jr.",
+   "kind": "V.L.N.",
+   "inst_date": "Mar 29 1920",
+   "file_date": "Apr 2 1920",
+   "file_time": "8 05 am",
+   "book": "18",
+   "page": "529",
+   "remarks": "Lots nos 9-10 Blk 29 Stanton"
+  },
+  {
+   "grantee": "Tom Jim",
+   "grantor": "H. A. Houston et ux",
+   "kind": "W.D.",
+   "inst_date": "Apr 24 1920",
+   "file_date": "Apr 29 1920",
+   "file_time": "3 PM",
+   "book": "15",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidwell C. W.",
+   "grantor": "V. G. Sadler",
+   "kind": "Affic",
+   "inst_date": "Apr 27 1920",
+   "file_date": "May 4 1920",
+   "file_time": "1 25",
+   "book": "18",
+   "page": "571-572",
+   "remarks": "S\u00bd of N.E.\u00bc Sec no-1 Blk 36 Twp 1 S."
+  },
+  {
+   "grantee": "Tom, Mrs Umo",
+   "grantor": "S. L. Estes",
+   "kind": "W.D.",
+   "inst_date": "July 16 1920",
+   "file_date": "July 20 1920",
+   "file_time": "10 30 am",
+   "book": "15",
+   "page": "563",
+   "remarks": "Lots 1, 2, 3 Block 9 Stanton"
+  },
+  {
+   "grantee": "Tussing Henry W",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 1 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1 10 PM",
+   "book": "1",
+   "page": "11",
+   "remarks": "See assign Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS--REVERSE (grantee column first, then grantor). Rest of page blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1914,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MszFeAQupU5BgQaFPKrrUd"
+ },
+ "read": "2026-10-15 11:25"
+}

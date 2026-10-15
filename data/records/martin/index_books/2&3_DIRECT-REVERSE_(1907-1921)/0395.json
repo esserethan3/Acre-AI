@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 395,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Wolcott, G. W.",
+   "grantee": "O. B. Holt",
+   "kind": "Contract",
+   "inst_date": "July 13 1920",
+   "file_date": "Feb 1 1921",
+   "file_time": "8:05 AM",
+   "book": "19",
+   "page": "151",
+   "remarks": "see Record"
+  },
+  {
+   "grantor": "West, Jane",
+   "grantee": "E. Winston",
+   "kind": "Deed",
+   "inst_date": "Jan 3 1920",
+   "file_date": "Mar 21 1921",
+   "file_time": "8:30 AM",
+   "book": "19",
+   "page": "166",
+   "remarks": ""
+  },
+  {
+   "grantor": "White, J. A.",
+   "grantee": "C. L. Louder",
+   "kind": "T.N.L.W.",
+   "inst_date": "Feb 9 1921",
+   "file_date": "Mar 4 1921",
+   "file_time": "5:01 PM",
+   "book": "19",
+   "page": "161",
+   "remarks": ""
+  },
+  {
+   "grantor": "Weaver, F. E.",
+   "grantee": "John Hudson",
+   "kind": "W.D.",
+   "inst_date": "Feb 11 1921",
+   "file_date": "May 26 1921",
+   "file_time": "8:05 AM",
+   "book": "19",
+   "page": "317-18",
+   "remarks": "NE1/4 Sec 22, Blk 35, 2-N; S.E. 1/4 Sec no-38"
+  },
+  {
+   "grantor": "Witherspoon, W. W. et ux",
+   "grantee": "John Burton",
+   "kind": "W.D.",
+   "inst_date": "Jan 4 1921",
+   "file_date": "Oct 1 1921",
+   "file_time": "10:05 AM",
+   "book": "19",
+   "page": "390",
+   "remarks": "Blk-35-Tsp-1-N."
+  },
+  {
+   "grantor": "Williams, Ira E.",
+   "grantee": "A. C. Butler",
+   "kind": "assign oil & Gas",
+   "inst_date": "Mar 21 1921",
+   "file_date": "Oct 3 1921",
+   "file_time": "8:05 AM",
+   "book": "19",
+   "page": "392",
+   "remarks": "E1/2 of S.E. 1/4 of Sec no 37, Blk Thirty-five Tsp 2-N"
+  },
+  {
+   "grantor": "Woodard, E. et ux",
+   "grantee": "J. A. Burnam",
+   "kind": "W.D.",
+   "inst_date": "Nov 26 1921",
+   "file_date": "Dec 1 1921",
+   "file_time": "1:30 PM",
+   "book": "15",
+   "page": "627",
+   "remarks": "Lots nos 7-8, Blk no 85 Stanton"
+  }
+ ],
+ "notes": "Page headed GENERAL INDEX OF DEEDS\u2014Direct. Handwritten entries; rest of page blank. Some dates/years are uncertain (e.g., West Jane instrument year looks like 1920, filing hour/min approximate).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 888,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018WitV73p6oyByjT1DAxnUB"
+ },
+ "read": "2026-10-15 11:25"
+}

@@ -5909,6 +5909,48 @@
    384
   ],
   "submitted": "2026-10-15 11:14",
-  "collected": null
+  "collected": "2026-10-15 11:25",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 2288,
+  "input_tokens": 343470,
+  "output_tokens": 261682
+ },
+ {
+  "id": "msgbatch_018WitV73p6oyByjT1DAxnUB",
+  "book": "2&3 DIRECT-REVERSE (1907-1921)",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "pages": [
+   385,
+   386,
+   387,
+   388,
+   389,
+   390,
+   391,
+   392,
+   393,
+   394,
+   395,
+   396,
+   397,
+   398,
+   399,
+   400,
+   401,
+   402,
+   403,
+   404,
+   405,
+   406
+  ],
+  "submitted": "2026-10-15 11:21",
+  "collected": "2026-10-15 11:25",
+  "succeeded": 22,
+  "failed": 0,
+  "rows": 550,
+  "input_tokens": 118116,
+  "output_tokens": 64022
  }
 ]

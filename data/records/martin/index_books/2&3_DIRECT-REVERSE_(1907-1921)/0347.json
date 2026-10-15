@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 347,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "T. H. Sears",
+   "grantor": "Sears, O. E. et al",
+   "kind": "Deed",
+   "inst_date": "Sept 1 1920",
+   "file_date": "Dec 8 1920",
+   "file_time": "7:03 am",
+   "book": "19",
+   "page": "80-81",
+   "remarks": "N 1/2 Sec 1 Blk 36 Tsp 3 N."
+  },
+  {
+   "grantee": "Carrie Averill Slaughter",
+   "grantor": "C. C. Slaughter et ux",
+   "kind": "Deed",
+   "inst_date": "Nov 3 1920",
+   "file_date": "Dec 10 1920",
+   "file_time": "2:05 PM",
+   "book": "15",
+   "page": "591",
+   "remarks": "Sec 13, Block 35, Tsp 2 North"
+  },
+  {
+   "grantee": "C. C. Slaughter",
+   "grantor": "Slaughter, Carrie Averill",
+   "kind": "Deed",
+   "inst_date": "Dec 6 1920",
+   "file_date": "Dec 10 1920",
+   "file_time": "2 PM",
+   "book": "15",
+   "page": "590",
+   "remarks": "Sec 13, Blk X, Tsp 3 N. NE 1/4 Sec 86 Blk B, Tsp 3N. SE 1/4 Sec no 20"
+  },
+  {
+   "grantee": "J. H. White",
+   "grantor": "Smith, Mrs Cora E. et al",
+   "kind": "Deed",
+   "inst_date": "Dec 6 1920",
+   "file_date": "Jan 1 1921",
+   "file_time": "10 am",
+   "book": "19",
+   "page": "117-118",
+   "remarks": "Blk 36, Tsp 1 S"
+  },
+  {
+   "grantee": "John Wristen",
+   "grantor": "Stone, W. R. et ux",
+   "kind": "Deed",
+   "inst_date": "Oct 28 1918",
+   "file_date": "Jan 10 1921",
+   "file_time": "1 PM",
+   "book": "15",
+   "page": "570",
+   "remarks": "Sec no 11 Blk 35, Tsp 3 N"
+  },
+  {
+   "grantee": "Mrs Florence Kemy",
+   "grantor": "Sadler, V. Y., Sheriff",
+   "kind": "Sheriff Deed",
+   "inst_date": "Mar 1 1921",
+   "file_date": "Mar 14 1921",
+   "file_time": "4 PM",
+   "book": "19",
+   "page": "149-150",
+   "remarks": "S 1/2 Sec 16 Blk 35 Tsp 2 N"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds---Direct. Handwritten, partly hard to read; ditto marks expanded. The remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 835,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MszFeAQupU5BgQaFPKrrUd"
+ },
+ "read": "2026-10-15 11:25"
+}

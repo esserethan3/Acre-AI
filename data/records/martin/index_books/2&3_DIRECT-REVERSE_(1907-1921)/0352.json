@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 352,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Smith, Chas Eugene",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 14 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:26 PM",
+   "book": "2",
+   "page": "534",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Smith, Mrs Charlotte E.",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Mar 26 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:28 PM",
+   "book": "2",
+   "page": "536",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Swetish, Steve",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:29 PM",
+   "book": "2",
+   "page": "539",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Stites, O. W.",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Feb 3 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:37 PM",
+   "book": "2",
+   "page": "543",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Simon, Frank M.",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:40 PM",
+   "book": "2",
+   "page": "547",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Swift, Ernest",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "June 20 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:43 PM",
+   "book": "2",
+   "page": "550",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Schoechert, J. H.",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 13 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:44 PM",
+   "book": "2",
+   "page": "551",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Shetter, Mrs Edward",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:48 PM",
+   "book": "2",
+   "page": "555",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Schlueter, Bernard A.",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2:16 PM",
+   "book": "2",
+   "page": "583",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Steelman, Elmer L.",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Feb 11 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2:33 PM",
+   "book": "2",
+   "page": "600",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Soderholm, Oscar",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2:52 PM",
+   "book": "2",
+   "page": "609",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Simon, Edward J.",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2:55 PM",
+   "book": "2",
+   "page": "622",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Soash, W. P.",
+   "grantor": "S. A. Penix",
+   "kind": "Release of Judgment",
+   "inst_date": "Sept 1 1921",
+   "file_date": "Oct 10 1921",
+   "file_time": "10 AM",
+   "book": "19",
+   "page": "384",
+   "remarks": "Sec 36 Blk 35 Tsp 9-N"
+  },
+  {
+   "grantee": "Slaughter, Allie S. vs",
+   "grantor": "Jo. Dick Slaughter",
+   "kind": "Cert. Decree of Partition",
+   "inst_date": "Oct 17 1921",
+   "file_date": "Nov 4 1921",
+   "file_time": "10 AM",
+   "book": "19",
+   "page": "401-405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, Allie S. vs",
+   "grantor": "Jo Dick Slaughter",
+   "kind": "Cert. Decree Confirmation",
+   "inst_date": "Oct 21 1921",
+   "file_date": "Nov 4 1921",
+   "file_time": "10:05 AM",
+   "book": "19",
+   "page": "405-412",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sheetz, J. S.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "May 13 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "3:20 PM",
+   "book": "2",
+   "page": "643",
+   "remarks": "Assign Record"
+  },
+  {
+   "grantee": "Stoyer, Mont L.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:39 AM",
+   "book": "3",
+   "page": "29",
+   "remarks": "Assign Record"
+  },
+  {
+   "grantee": "Sundmaker, Anna M.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 29 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:04 PM",
+   "book": "3",
+   "page": "54",
+   "remarks": "Assign Record"
+  },
+  {
+   "grantee": "Sundley, W. T.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Oct 4 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:06 PM",
+   "book": "3",
+   "page": "56",
+   "remarks": "Assign Record"
+  },
+  {
+   "grantee": "Starbird, A. M.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:19 PM",
+   "book": "3",
+   "page": "69",
+   "remarks": "Assign Record"
+  },
+  {
+   "grantee": "Staley, Perry",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:28 PM",
+   "book": "3",
+   "page": "78",
+   "remarks": "Assign Record"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'; the printed columns put Grantee before Grantor. Entries are handwritten, and ditto marks have been expanded. The lower part of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2396,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MszFeAQupU5BgQaFPKrrUd"
+ },
+ "read": "2026-10-15 11:25"
+}

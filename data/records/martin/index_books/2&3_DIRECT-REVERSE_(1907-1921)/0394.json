@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 394,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wells, Thomas",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1 40 Pm",
+   "book": "1",
+   "page": "37",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Whitmire, Geo. W.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1 41 Pm",
+   "book": "1",
+   "page": "38",
+   "remarks": "See assign Record"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS---REVERSE'; the printed columns are Grantee then Grantor (reverse index), and entries follow the page's order. Only two lines are filled in; the rest of the page is blank. Ditto marks are expanded: kind 'assign', description 'See assign Record' (brace links both lines), and dates/times use ditto for month and am/pm.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 360,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018WitV73p6oyByjT1DAxnUB"
+ },
+ "read": "2026-10-15 11:25"
+}

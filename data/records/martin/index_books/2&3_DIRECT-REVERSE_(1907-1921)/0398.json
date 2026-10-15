@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 398,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Whitmeyer, Dan",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 8 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:48 AM",
+   "book": "3",
+   "page": "36",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Walker, H. B.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "? AM",
+   "book": "3",
+   "page": "46",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Woodsmall, Mrs A.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 19 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "9:01 AM",
+   "book": "3",
+   "page": "47",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Winzer, C. J.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 29 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:01 PM",
+   "book": "3",
+   "page": "51",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Ward, J. L.",
+   "grantor": "John Glynn",
+   "kind": "Rel-V.L.",
+   "inst_date": "Sept 13 1921",
+   "file_date": "Nov 23 1921",
+   "file_time": "11 AM",
+   "book": "19",
+   "page": "422-423",
+   "remarks": "S 1/4 of N.W. 1/4 + the N 1/2 of S.W. 1/4 of Sec No 27 Blk 36 Twp 1-S"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Printed column order on page is Grantee then Grantor. Remaining lines blank. Hour on the Walker line is blotted out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 666,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018WitV73p6oyByjT1DAxnUB"
+ },
+ "read": "2026-10-15 11:25"
+}

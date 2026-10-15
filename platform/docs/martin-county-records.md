@@ -148,17 +148,17 @@ first page in the same volume; the log carries no page count.
   instruments file rebuilds from the drive in minutes; rendered pages and transcriptions need a
   home of their own (a bucket, or the machine the portal runs on).
 
-## Counts (build of 2026-10-15, after the index-book run)
+## Counts (build of 2026-10-15, after the DIRECT and REVERSE index books)
 
 | | |
 |---|---|
-| Instruments in `Martin.instruments.json` | 310,218: 134,676 with file numbers 1993 through August 2026, plus 175,542 index-book rows 1883–1992 (every page of the thirteen DIRECT books, 5,828 pages) |
+| Instruments in `Martin.instruments.json` | 316,486: 134,676 with file numbers 1993 through August 2026, plus 181,810 from the index books 1883–1992: 174,904 from the DIRECT pages (all 5,828) and 6,906 found only in a REVERSE book (all 4,705 pages); 127,459 REVERSE lines added their names to the DIRECT instrument they point at |
 | From the numeric return logs (Word, 1993 to 2019) | 1993 to 1995 and 1996 to 2019, one document a year to 2011 and one a month after |
 | From the numeric index PDFs (the vendor's web print, 2020 to 2026) | 2020 to August 2026, one a month |
 | Added from the yearly grantor index PDFs | 1,158, almost all in 2017, where the monthly logs miss two months |
 | Legal description parsed to a survey unit | 90,924 (68% of the 1993-on rows; the index books carry no legal description, every row of theirs is "See Record") |
 | "SEE RECORD" or another entry that names no land | 14,135 "SEE RECORD" in the vendor's index, plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references; every index-book row names no land |
-| Property files (`cad_local/property_files/Martin`) | 459 tracts, 292 MB: 471,096 instrument links (48,903 EXACT, 12,617 ABSTRACT, 409,576 NAME ONLY, 281,733 of them index-book rows on 315 tracts), 260 probate causes on 135 tracts, 1,920 land suits on 305 tracts; 14 tracts with no instrument |
+| Property files (`cad_local/property_files/Martin`) | 459 tracts, 317 MB: 498,172 instrument links (48,903 EXACT, 12,617 ABSTRACT, 436,652 NAME ONLY; 308,809 of them index-book rows on 319 tracts, 10,645 of those found only in a REVERSE book), 260 probate causes on 135 tracts, 1,920 land suits on 305 tracts; 14 tracts with no instrument. A tract's page is served from its file in about 60 ms |
 | Duplicate file numbers across overlapping monthly prints | 9,495, the later print kept |
 | Without a party | 18 |
 

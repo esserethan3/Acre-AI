@@ -1,0 +1,45 @@
+{
+ "county": "Martin",
+ "book": "6 REVERSE (1935-1948)",
+ "page": 143,
+ "side": "reverse",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence; the batch request for this page failed when the API credit ran out",
+ "rows": [
+  {
+   "grantee": "Hyde, H. H. and Dora Roberts",
+   "grantor": "Briscoe County",
+   "kind": "Rel D.T. & Tr.?",
+   "inst_date": "3 24 41",
+   "file_date": "3 26 41",
+   "file_time": "",
+   "book": "17",
+   "page": "308-309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyatt, Margaret Edith",
+   "grantor": "A. G. Carter",
+   "kind": "Rel. O.L.",
+   "inst_date": "1 16 45",
+   "file_date": "2 7 45",
+   "file_time": "",
+   "book": "11",
+   "page": "223-224",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Hyatt, Margaret Edith",
+   "grantor": "A. G. Carter",
+   "kind": "Rel. O.L.",
+   "inst_date": "1 16 45",
+   "file_date": "2 7 45",
+   "file_time": "",
+   "book": "11",
+   "page": "224-225",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page 11, General Index to Deeds - Grantees - Martin County, Texas (H: Hy); three entries, the rest of the page blank. The two Hyatt releases agree with the direct index (A. G. Carter, 11/223-224 and 11/224-225; the direct index calls the second an O.L.).",
+ "read": "2026-10-15"
+}

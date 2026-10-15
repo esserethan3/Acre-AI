@@ -113,8 +113,18 @@ first page in the same volume; the log carries no page count.
   cursive capital read as its neighbour ("Dill" for "Gill" on the G tab). The key sheets and tab
   dividers come back as pages with no rows, as in the hand-read books.
 
-  Not read: the eleven REVERSE books (1935-1992, by grantee: the same instruments, a cross-check, not
-  new ones; about 4,600 pages by their size, near $95 at the batch price).
+  **The eleven REVERSE books (1935-1992, by grantee), 2026-10-15.** The same batch run read 4,696 of their
+  4,705 pages, 133,519 rows, for $97.40 at the batch price. Nine pages (6 REVERSE 91, 100, 143, 149,
+  167, 173 and 337; 7 REVERSE 228 and 294) failed when the account's API credit ran out, and were then
+  read by hand in the session (208 rows, every pointer checked against the DIRECT books; their notes
+  say where the two disagree). Every REVERSE page is now read: 4,705 pages, 133,727 rows. The API work
+  on the index books came to about $210 with the pilot.
+
+  `lgs_returnlog.py` loads the DIRECT pages first, then each REVERSE line: a line pointing at the same
+  record book, volume and page as an instrument a DIRECT page holds adds its names to that instrument
+  (kept on it as `reverse_lines`, so the desk finds the instrument by either party as the grantee
+  index wrote it); a line with no DIRECT match becomes an instrument of its own, marked "found only in
+  the reverse index" (a DIRECT entry the reader or the clerk missed).
 - **Probate and court indexes.** `platform/etl/lgs_courtindex.py` reads the clerk's probate index (the
   newest "PROBATE INDEX THRU" workbook: 1,945 causes, guardianships left out) and the district civil
   index (five workbooks: 4,527 land causes, by plaintiff-defendant pair) into `cad_local/Martin.probate.json`

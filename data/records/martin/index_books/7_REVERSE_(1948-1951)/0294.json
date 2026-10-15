@@ -1,0 +1,122 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 294,
+ "side": "reverse",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence; the batch request for this page failed when the API credit ran out",
+ "rows": [
+  {
+   "grantee": "Teaff, E. B.",
+   "grantor": "R. H. Sample et ux",
+   "kind": "W.D.",
+   "inst_date": "1 5 48",
+   "file_date": "1 20 48",
+   "file_time": "",
+   "book": "54",
+   "page": "297",
+   "remarks": "W. 100 A. of SW/4 of Sec No. 9 Blk. 34 T-2-N."
+  },
+  {
+   "grantee": "Teaff, E. B.",
+   "grantor": "R. H. Sample, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 5 48",
+   "file_date": "2 19 48",
+   "file_time": "",
+   "book": "53",
+   "page": "576",
+   "remarks": "W 100 A of SW/4 Sec 9, Blk 34, T-2-N"
+  },
+  {
+   "grantee": "Teague, N. B.",
+   "grantor": "Bordon County",
+   "kind": "Rel V.L.",
+   "inst_date": "6 14 48",
+   "file_date": "6 21 48",
+   "file_time": "",
+   "book": "54",
+   "page": "554",
+   "remarks": "Labor 22, League 260; 177.12 acres"
+  },
+  {
+   "grantee": "Teague, N. B.",
+   "grantor": "Borden County",
+   "kind": "Rel V.L.",
+   "inst_date": "6 14 48",
+   "file_date": "6 26 48",
+   "file_time": "",
+   "book": "54",
+   "page": "575",
+   "remarks": "Labor 10, League 260; 190.42 acres"
+  },
+  {
+   "grantee": "Teague, N. B.",
+   "grantor": "Borden County",
+   "kind": "Rel V.L.",
+   "inst_date": "6 14 48",
+   "file_date": "6 26 48",
+   "file_time": "",
+   "book": "54",
+   "page": "576",
+   "remarks": "Labor 1, League 260; 190.42 acres"
+  },
+  {
+   "grantee": "Teague, G. W.",
+   "grantor": "Borden County",
+   "kind": "W.D.",
+   "inst_date": "2 9 48",
+   "file_date": "8 25 49",
+   "file_time": "",
+   "book": "56",
+   "page": "476",
+   "remarks": "Labor 8, League 260; 177.12 acres"
+  },
+  {
+   "grantee": "Tinslat?, J. T.",
+   "grantor": "Standard Oil Co of Kansas",
+   "kind": "Min & Roy D & Assign",
+   "inst_date": "10 31 50",
+   "file_date": "12 4 50",
+   "file_time": "",
+   "book": "59",
+   "page": "626",
+   "remarks": "Sec 34, B-35, T-3N"
+  },
+  {
+   "grantee": "Teas, L. P.",
+   "grantor": "L. E. Windham",
+   "kind": "Roy D.",
+   "inst_date": "12 15 50",
+   "file_date": "2 21 51",
+   "file_time": "",
+   "book": "61",
+   "page": "255",
+   "remarks": "Several Sections B-35, T-1S"
+  },
+  {
+   "grantee": "Teas, L. P.",
+   "grantor": "L. E. Windham",
+   "kind": "Roy D.",
+   "inst_date": "1 10 51",
+   "file_date": "2 21 51",
+   "file_time": "",
+   "book": "61",
+   "page": "255?",
+   "remarks": "Several Sections in B-35, T-1S"
+  },
+  {
+   "grantee": "Teas, L. P.",
+   "grantor": "Newmont Oil Co",
+   "kind": "Roy D.",
+   "inst_date": "7 17 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "638",
+   "remarks": "Several Sections See Record"
+  }
+ ],
+ "notes": "Page 29, Reverse General Index to Deeds - Martin County, Texas (T: Te-Ti); 10 entries, the rest of the page blank. The hand's capital T looks like an L: the direct index reads the Borden County grantees as \"League\", but this page sits in the T section and the fourth line is plainly Teague. The 1/10/51 Windham deed's page reads 255 (or 258) like the line above; kept as written. The direct index reads the Newmont grantee as \"L. B. Texas\".",
+ "read": "2026-10-15"
+}

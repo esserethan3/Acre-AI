@@ -58,3 +58,24 @@ The per-page TIFF folders (Deed Trust: 32,367 pages; Index Books: 10,533; Probat
 Notes: 2,132) and the ACL TIFFs sit beside PDFs of the same books. They are read after every PDF of their
 series, and a TIFF page whose pixels equal a PDF page already read is recorded as its duplicate, so each
 pair is verified by pixel hash as it is read rather than assumed.
+
+## Volumes delivered, series by series
+
+`lgs_volumes.py` (`data/records/martin/manifest/volumes.json`) lists each series' volume numbers, the gaps in
+the run, the volumes delivered twice, and the years each volume covers, kept apart by how that is known:
+inferred from the filing dates of the index entries pointing into it, or read from the instruments in it.
+
+| Series | Volumes delivered | Gaps in the run | Delivered twice | Cited by the index (3+ entries) but not delivered |
+|---|---|---|---|---|
+| OPR | 1–1123 | none | — | — |
+| DR | 330 files, volumes 1–325 | none | — | — |
+| DT | 1–132 | none | 128 (PDF and a folder of page images) | — |
+| OGL | 1–45 | none | — | — |
+| MML (mechanic's liens) | 4, 7–11 | 5, 6 (and 1–3 before the run) | — | 16, 17, 18, 29, 174, 292 (index-book readings; some may be misread volume numbers) |
+| ACL (affidavits claiming lien) | 2–12 | 1 (before the run) | 11 (PDF and TIFF) | — |
+| DCM (district court minutes) | 1–65 | none | — | — |
+| PM (probate minutes) | 1–47 | none | 34 | 145, 568 (likely misread) |
+| PLAT, FN, AJ, FTL, STL | 1–5, 1–5, 4–5, 3–4, 2 | none | PLAT 3 | — |
+
+Index entries whose volume the ledger reading left unclear ("?", "M&ML 10") are counted per series in the
+file, not placed.

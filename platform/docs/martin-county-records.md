@@ -86,15 +86,19 @@ first page in the same volume; the log carries no page count.
 
   Done: **(1A) DIRECT (1991-1992)**, all 316 pages (two printed key-table sheets, eight blank
   sheets and one tab divider carry no rows): 7,759 rows, 7,694 into OPR volumes 1 to 24, 65 into
-  the mechanics-lien book MML 10. Plus one gold page (page 40 of 1 DIRECT-REVERSE 1883-1907,
+  the mechanics-lien book MML 10. **15 DIRECT (1988-1990)**, all 404 pages (two key sheets, a
+  divider and its key sheets carry no rows): 11,518 rows into deed-record volumes 292 to 325 and
+  the mechanics-lien books MML 9 and 10; rows the clerk struck "Error" are left out and noted on
+  their page with where the entry was made again. **14 DIRECT (1985-1987)** is under way. Plus one gold page (page 40 of 1 DIRECT-REVERSE 1883-1907,
   43 rows) read as the check sample. The desk reads the ledgers' name order both ways ("Yater
   Willa Jo" and "Willa Jo Yater" are the same party), so an index-book row reaches a tract
   through its parties like any other "SEE RECORD" row.
 
-  To do, in this order: the DIRECT books 1883-1990 (1, 2&3, 4&5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
-  15: about 3,800 pages, downloaded to `cad_local/raw/martin/Index Books/`), then the REVERSE
+  To do, newest first: the rest of the DIRECT books 1883-1987 (14, 13, 12, 11, 10, 9, 8, 7, 6,
+  4&5, 2&3, 1: about 5,100 pages, downloaded to `cad_local/raw/martin/Index Books/`; book 12's
+  download is short of its listed size and is fetched again before it is read), then the REVERSE
   books (the same instruments by grantee: a cross-check, not new instruments). At the rate of the
-  first book that is roughly 90,000 rows.
+  first two books (about 25 to 28 rows a page) that is roughly 130,000 rows.
 - **The instrument text itself.** Every volume page can be read the same way: tesseract for
   typed pages (free, slow: on the order of days of CPU for the whole county), a vision model
   for handwritten pages (paid per page). The reader already pulls terms and flags from page
@@ -103,16 +107,16 @@ first page in the same volume; the log carries no page count.
   instruments file rebuilds from the drive in minutes; rendered pages and transcriptions need a
   home of their own (a bucket, or the machine the portal runs on).
 
-## Counts (build of 2026-10-14)
+## Counts (build of 2026-10-15)
 
 | | |
 |---|---|
-| Instruments in `Martin.instruments.json` | 142,478: 134,676 with file numbers 1993 through August 2026, plus 7,802 index-book rows 1983–1992 (the (1A) DIRECT book and the gold page) |
+| Instruments in `Martin.instruments.json` | 154,035: 134,676 with file numbers 1993 through August 2026, plus 19,359 index-book rows 1985–1992 (the (1A) and 15 DIRECT books, the first page of book 14, and the gold page) |
 | From the numeric return logs (Word, 1993 to 2019) | 1993 to 1995 and 1996 to 2019, one document a year to 2011 and one a month after |
 | From the numeric index PDFs (the vendor's web print, 2020 to 2026) | 2020 to August 2026, one a month |
 | Added from the yearly grantor index PDFs | 1,158, almost all in 2017, where the monthly logs miss two months |
-| Legal description parsed to a survey unit | 90,924 (64%; the index books carry no legal description, every row of theirs is "See Record") |
-| "SEE RECORD" or another entry that names no land | 21,894 "SEE RECORD" (15%; 14,135 in the vendor's index, 7,759 in the index book), plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references |
+| Legal description parsed to a survey unit | 90,924 (59%; the index books carry no legal description, every row of theirs is "See Record") |
+| "SEE RECORD" or another entry that names no land | 33,451 "SEE RECORD" (22%; 14,135 in the vendor's index, 19,316 in the index books), plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references |
 | Duplicate file numbers across overlapping monthly prints | 9,495, the later print kept |
 | Without a party | 18 |
 

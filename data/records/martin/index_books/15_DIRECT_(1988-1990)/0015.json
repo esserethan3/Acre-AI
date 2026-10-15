@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Bachelu, A., Deputy Public Trustee, et al",
@@ -245,7 +245,7 @@
    "grantor": "Backus, William",
    "surname": "Backus",
    "given": "William",
-   "grantee": "Greg Manzey?",
+   "grantee": "Greg Mauzy",
    "legal": "See Record",
    "acres": "",
    "kind": "OG+ML",

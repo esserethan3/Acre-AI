@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Johnson, S. L., Jr., et al",
@@ -164,9 +164,9 @@
    "page": "507"
   },
   {
-   "grantor": "Johnston, William S. (In Re: M. Janice Jost, et al)",
+   "grantor": "Johnston, William S. (In Re: M. Janice Yost, et al)",
    "surname": "Johnston",
-   "given": "William S. (In Re: M. Janice Jost, et al)",
+   "given": "William S. (In Re: M. Janice Yost, et al)",
    "grantee": "The Public",
    "legal": "See Record",
    "acres": "",
@@ -349,7 +349,7 @@
    "grantor": "Jones, Guilford L., Trustee, et al",
    "surname": "Jones, et al",
    "given": "Guilford L., Trustee",
-   "grantee": "Jim Zack?, et ux",
+   "grantee": "Jim Zack, et ux",
    "legal": "See Record",
    "acres": "",
    "kind": "Mineral Deed",

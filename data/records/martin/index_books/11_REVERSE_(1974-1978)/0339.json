@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 339,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Reed, etal, Homer D.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "3 9 78",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reed, etal, Homer D.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "1 2 78",
+   "file_date": "3 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reed, etal, Homer D.",
+   "grantor": "Parker + Parsley, etal",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "2 15 78",
+   "file_date": "3 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reed, etal, Homer D.",
+   "grantor": "Parker + Parsley, etal",
+   "kind": "Assign.",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reeves, etal, Sam C.",
+   "grantor": "Parker + Parsley, etal",
+   "kind": "Assign.",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reeves, etal, Sam C.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign.",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reeves, etal, Roberta Wright",
+   "grantor": "John L. Cox, etal",
+   "kind": "Partial Release of Lien",
+   "inst_date": "7 12 77",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reeves, etal, Roberta Wright",
+   "grantor": "John L. Cox, etal",
+   "kind": "Release",
+   "inst_date": "7 12 77",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "179",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reed, etal, Homer D.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign.",
+   "inst_date": "5 7 78",
+   "file_date": "6 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Riker, etal, Hattie Emma",
+   "grantor": "Mollie J. Yates",
+   "kind": "Deed Gift",
+   "inst_date": "5 22 78",
+   "file_date": "7 17 78",
+   "file_time": "",
+   "book": "180",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reed, etal, Homer D.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Partial Assign.",
+   "inst_date": "6 20 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reid, etux, Gary E.",
+   "grantor": "Joel Isaacson, etux",
+   "kind": "W.D.",
+   "inst_date": "7 27 78",
+   "file_date": "7 27 78",
+   "file_time": "",
+   "book": "180",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Riley, etal, J. Ronald",
+   "grantor": "J. Ronald Riley, etal",
+   "kind": "Mym",
+   "inst_date": "7 25 78",
+   "file_date": "8 9 78",
+   "file_time": "",
+   "book": "B",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rich, etux, Newman D.",
+   "grantor": "Dorothy Polson",
+   "kind": "Release of Lien",
+   "inst_date": "10 11 76",
+   "file_date": "9 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Riddle, Grover",
+   "grantor": "Margarie E. Beatty, Indiv. Indep Exec., etal",
+   "kind": "W.D.",
+   "inst_date": "9 14 78",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reese, etal, James L., Co-Trustee",
+   "grantor": "BTA Oil Producers, etal",
+   "kind": "Assign. O/R Int.",
+   "inst_date": "10 3 78",
+   "file_date": "10 31 78",
+   "file_time": "",
+   "book": "181",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reker, etal, Richard L.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign. Int. in O+G Lse.",
+   "inst_date": "10 11 78",
+   "file_date": "12 5 78",
+   "file_time": "",
+   "book": "182",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reid, etal, Bobby Joan, by Trustee",
+   "grantor": "Temple Oil Co.",
+   "kind": "Min. D.",
+   "inst_date": "12 6 78",
+   "file_date": "12 8 78",
+   "file_time": "",
+   "book": "182",
+   "page": "612",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 91 of Reverse General Index to Deeds, Martin County, Texas. Handwritten; many readings uncertain. The Description of Land column ('See Record') is placed in remarks. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1894,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

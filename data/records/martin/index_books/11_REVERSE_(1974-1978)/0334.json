@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 334,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Qualia, C. T.",
+   "grantor": "Edna Lee Pinkerton, etal",
+   "kind": "OG&MX",
+   "inst_date": "4 8 74",
+   "file_date": "5 31 74",
+   "file_time": "",
+   "book": "155",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Queen, etal, Annie A.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Release of O,G+M Lse.",
+   "inst_date": "6 3 74",
+   "file_date": "6 4 74",
+   "file_time": "",
+   "book": "155",
+   "page": "116",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quattlebaum, etal, Billy",
+   "grantor": "Jean Quattlebaum Mallow",
+   "kind": "WD",
+   "inst_date": "10 27 76",
+   "file_date": "11 10 76",
+   "file_time": "",
+   "book": "170",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quattlebaum, etal, Doris",
+   "grantor": "Jean Quattlebaum Mallow",
+   "kind": "WD",
+   "inst_date": "10 27 76",
+   "file_date": "11 10 76",
+   "file_time": "",
+   "book": "170",
+   "page": "545",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. The file date month on the Billy Quattlebaum line appears overwritten (a correction), read as 11. The Description of Land column has 'See Record' on every line, recorded under remarks. No time columns are present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 513,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

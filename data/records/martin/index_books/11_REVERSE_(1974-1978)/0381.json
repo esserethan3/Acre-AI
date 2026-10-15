@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 381,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stripling, et al, Robert E.",
+   "grantor": "Miller Exploration Co.",
+   "kind": "Assign.",
+   "inst_date": "7 22 77",
+   "file_date": "11 2 77",
+   "file_time": "",
+   "book": "176",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stokes, et al, Conrad F.",
+   "grantor": "Conrad F. Stokes, et al",
+   "kind": "O,G+M L",
+   "inst_date": "9 26 77",
+   "file_date": "11 16 77",
+   "file_time": "",
+   "book": "176",
+   "page": "294",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stokes, et al, Jo Ann",
+   "grantor": "Mollie J. Yates",
+   "kind": "Deed of Sft",
+   "inst_date": "12 30 77",
+   "file_date": "12 30 77",
+   "file_time": "",
+   "book": "176",
+   "page": "799",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Della Wade, Indiv. as manager of Comm. Est. et al",
+   "kind": "O,G+M L",
+   "inst_date": "11 22 77",
+   "file_date": "1 3 78",
+   "file_time": "",
+   "book": "177",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Straughan, et al, Clarke",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "1 12 78",
+   "file_date": "1 23 78",
+   "file_time": "",
+   "book": "177",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stuart, et al, Bessie A.",
+   "grantor": "Marathon Oil Co.",
+   "kind": "Release",
+   "inst_date": "1 31 78",
+   "file_date": "2 3 78",
+   "file_time": "",
+   "book": "177",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et al, Wayne W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Designation of Unit",
+   "inst_date": "2 22 78",
+   "file_date": "3 24 78",
+   "file_time": "",
+   "book": "178",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, et al, Bertie Mae",
+   "grantor": "Amoco Prod Co.",
+   "kind": "Release O,G+M L",
+   "inst_date": "3 7 78",
+   "file_date": "3 14 78",
+   "file_time": "",
+   "book": "178",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stokes, et al, Linda Evone",
+   "grantor": "Thomas I. Stokes, et al",
+   "kind": "Contract + Agreement",
+   "inst_date": "6 9 78",
+   "file_date": "6 30 78",
+   "file_time": "",
+   "book": "180",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stokes, et al, Thomas I.",
+   "grantor": "Thomas I. Stokes, et al",
+   "kind": "Contract + Agreement",
+   "inst_date": "6 9 78",
+   "file_date": "6 30 78",
+   "file_time": "",
+   "book": "180",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stokes, et al, Jo Ann",
+   "grantor": "Mollie J. Yates",
+   "kind": "Deed of Sft",
+   "inst_date": "5 22 78",
+   "file_date": "7 17 78",
+   "file_time": "",
+   "book": "180",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Straub, et ux, L. L.",
+   "grantor": "James Harry Billington, et al",
+   "kind": "W.D.",
+   "inst_date": "8 29 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "768",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stubbeman, Frank, dec'd.",
+   "grantor": "In Re' Est. of",
+   "kind": "Probate",
+   "inst_date": "6 28 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, Gordon",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "9 21 78",
+   "file_date": "10 16 78",
+   "file_time": "",
+   "book": "181",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stuckler, et al, Charles C.",
+   "grantor": "Parker + Parsley, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 30 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et al, Donald R.",
+   "grantor": "J. P. Stroud, et al",
+   "kind": "M.D.",
+   "inst_date": "10 31 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et al, Wayne Dennis",
+   "grantor": "J. P. Stroud, et al",
+   "kind": "M.D.",
+   "inst_date": "10 31 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "91",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 23. Printed columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1782,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 360,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Scott, Ewell K.",
+   "grantor": "Sweetwater Cotton Oil Co.",
+   "kind": "W.D.",
+   "inst_date": "10 21 75",
+   "file_date": "11 12 75",
+   "file_time": "",
+   "book": "164",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, J. S.",
+   "grantor": "Jake L. Hamon, etal",
+   "kind": "Rel. D.C. & Lease",
+   "inst_date": "10 14 75",
+   "file_date": "12 22 75",
+   "file_time": "",
+   "book": "165",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, J. S. Estate",
+   "grantor": "Lario Oil & Gas Co.",
+   "kind": "Rel. O.&G.L.",
+   "inst_date": "10 22 75",
+   "file_date": "1 5 76",
+   "file_time": "",
+   "book": "165",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spurlark, etux, Cleo",
+   "grantor": "Harry S. Destier, etux",
+   "kind": "W.D.",
+   "inst_date": "1 13 76",
+   "file_date": "1 14 76",
+   "file_time": "",
+   "book": "165",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, J. S.",
+   "grantor": "Jake L. Hamon, etal",
+   "kind": "Rel. O.&G.L.",
+   "inst_date": "10 14 75",
+   "file_date": "1 23 76",
+   "file_time": "",
+   "book": "165",
+   "page": "742",
+   "remarks": "See Record; RE"
+  },
+  {
+   "grantee": "Scott, etal, Shelby",
+   "grantor": "Parker & Parsley, a Partnership, etal",
+   "kind": "Assign. O.&G.L.",
+   "inst_date": "6 1 76",
+   "file_date": "7 8 76",
+   "file_time": "",
+   "book": "168",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, etal, Nina Jean, Trust",
+   "grantor": "Nina Jean Sewers Scott, etal",
+   "kind": "Trust Agree.",
+   "inst_date": "7 19 76",
+   "file_date": "9 16 76",
+   "file_time": "",
+   "book": "169",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Nina Jean Sewers",
+   "grantor": "Mercantile Trust Nat'l Bank of St. Louis, Mo. Exec, etal",
+   "kind": "Admin. Deed",
+   "inst_date": "7 19 76",
+   "file_date": "9 16 76",
+   "file_time": "",
+   "book": "169",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Nina Jean Sewers",
+   "grantor": "Nina Jean Sewers Scott, etal",
+   "kind": "Trust Agree.",
+   "inst_date": "7 19 76",
+   "file_date": "9 16 76",
+   "file_time": "",
+   "book": "169",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, etal, Shelby",
+   "grantor": "Parker & Parsley, a partnership, etal",
+   "kind": "Assign. Abstr.",
+   "inst_date": "3 1 77",
+   "file_date": "3 7 77",
+   "file_time": "",
+   "book": "172",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scurlark, Cleo",
+   "grantor": "City of Stanton, TX",
+   "kind": "Special W.D.",
+   "inst_date": "2 11 77",
+   "file_date": "3 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scurlark, Cleo",
+   "grantor": "City of Stanton, Texas",
+   "kind": "Special W.D.",
+   "inst_date": "2 11 77",
+   "file_date": "3 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scoggins, etal, Calvin S.",
+   "grantor": "Calvin S. Scoggins, etal",
+   "kind": "M+M Assign.",
+   "inst_date": "6 29 77",
+   "file_date": "7 14 77",
+   "file_time": "",
+   "book": "MM 17",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Shelby",
+   "grantor": "Parker + Parsley, etal",
+   "kind": "Assign. O+G L",
+   "inst_date": "12 15 77",
+   "file_date": "3 1 78",
+   "file_time": "",
+   "book": "178",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, etal, Shelby",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign.",
+   "inst_date": "4 5 78",
+   "file_date": "4 11 78",
+   "file_time": "",
+   "book": "178",
+   "page": "580",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, etal, Shelby",
+   "grantor": "Parker + Parsley, etal",
+   "kind": "Assign.",
+   "inst_date": "1 18 78",
+   "file_date": "4 12 78",
+   "file_time": "",
+   "book": "178",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, etal, Shelby",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign.",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, etal, Shelby",
+   "grantor": "Parker + Parsley, etal",
+   "kind": "Assign.",
+   "inst_date": "5 8 78",
+   "file_date": "5 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Ewell K.",
+   "grantor": "Sweetwater Cotton Oil Co.",
+   "kind": "W.D.",
+   "inst_date": "8 15 78",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, etal, Shelby",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Partial Assign.",
+   "inst_date": "10 9 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, etal, Shelby",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Partial Assign. O+G L",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 5. Heading: Reverse General Index to Deeds, Martin County, Texas. Filing time columns absent. Description of land column reads 'See Record' (put in remarks). Handwriting hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2225,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

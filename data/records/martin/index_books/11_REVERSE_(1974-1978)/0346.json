@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 346,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ruggles, et al, W. R.",
+   "grantor": "Morse Petroleum Co.",
+   "kind": "Assign OK",
+   "inst_date": "8 13 74",
+   "file_date": "8 22 74",
+   "file_time": "",
+   "book": "157",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rucker, et al, Francis L.",
+   "grantor": "Estelle Blevins",
+   "kind": "M.D.",
+   "inst_date": "9 26 74",
+   "file_date": "10 25 74",
+   "file_time": "",
+   "book": "158",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, et al, Donna Helen",
+   "grantor": "Ben W. Mieth",
+   "kind": "Min. Assign.",
+   "inst_date": "1 1 75",
+   "file_date": "1 7 75",
+   "file_time": "",
+   "book": "159",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rutter, et al, A. W., Sr.",
+   "grantor": "Wood & Cockburn, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 28 74",
+   "file_date": "1 13 75",
+   "file_time": "",
+   "book": "159",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruskin, et al, Elliott E.",
+   "grantor": "Carlton Beal, et al",
+   "kind": "Assign.",
+   "inst_date": "1 1 75",
+   "file_date": "3 7 75",
+   "file_time": "",
+   "book": "160",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rudoff, Arnold G.",
+   "grantor": "Spectrum Financial Companies",
+   "kind": "Security Agree.",
+   "inst_date": "4 29 75",
+   "file_date": "5 23 75",
+   "file_time": "",
+   "book": "161",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ryan, et al, B. L.",
+   "grantor": "Ruby Alta Loggie, et al",
+   "kind": "C/C Judg.",
+   "inst_date": "12 17 75",
+   "file_date": "1 16 76",
+   "file_time": "",
+   "book": "165",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruggles, et al, William R.",
+   "grantor": "Chaparral 1973-2, Ltd, et al",
+   "kind": "Assign",
+   "inst_date": "11 14 75",
+   "file_date": "2 11 76",
+   "file_time": "",
+   "book": "166",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, et al, Clifford H.",
+   "grantor": "Securities & Exchange Comm.",
+   "kind": "C/C Order Appointing Rec.",
+   "inst_date": "12 3 75",
+   "file_date": "12 8 75",
+   "file_time": "",
+   "book": "165",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rutledge, et al, Mary Ellen, Exec.",
+   "grantor": "Republic Nat'l Bank of Dallas, Trustee, et al",
+   "kind": "M.D.",
+   "inst_date": "3 30 77",
+   "file_date": "4 11 77",
+   "file_time": "",
+   "book": "173",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rudoff, et al, A., Trustee",
+   "grantor": "Spectrum Financial Companies, et al",
+   "kind": "Assign",
+   "inst_date": "3 24 77",
+   "file_date": "5 19 77",
+   "file_time": "",
+   "book": "173",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rust, et ux, William J.",
+   "grantor": "C. D. Offield, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 10 77",
+   "file_date": "6 16 77",
+   "file_time": "",
+   "book": "174",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rubio, et al, Rosa",
+   "grantor": "Felipe Saenz",
+   "kind": "W.D.",
+   "inst_date": "7 16 78",
+   "file_date": "1 12 78",
+   "file_time": "",
+   "book": "177",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rubio, et al, Rosa",
+   "grantor": "Adam Saenz, Jr.",
+   "kind": "Partition Agree.",
+   "inst_date": "3 8 78",
+   "file_date": "3 9 78",
+   "file_time": "",
+   "book": "178",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, et al, Donna Helen",
+   "grantor": "Ben Mieth",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, et al, David L.",
+   "grantor": "Ben Mieth",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "9 8 78",
+   "file_time": "",
+   "book": "180",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rudel, et al, Harold E., Atty-in-fact, as agent",
+   "grantor": "Sun Oil Co, et al",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "11 3 78",
+   "file_time": "",
+   "book": "181",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rutter, Paul W.",
+   "grantor": "Dowdle Oil Corp.",
+   "kind": "Assign",
+   "inst_date": "12 1 78",
+   "file_date": "12 11 78",
+   "file_time": "",
+   "book": "182",
+   "page": "655",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 97, Reverse General Index to Deeds, Martin County, Texas (grantee index, R names). Columns: surname, given name, grantor, description, acres, kind, instrument date, filing date, book, page. Description column 'See Record' placed in remarks. No time column. Some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5297,
+  "output_tokens": 1889,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

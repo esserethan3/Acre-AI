@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 382,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sullivan, et al, Edward D. S.",
+   "grantor": "Tesoro Petroleum Corp., et al",
+   "kind": "Assign.",
+   "inst_date": "1 1 73",
+   "file_date": "3 8 74",
+   "file_time": "",
+   "book": "153",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swanson, et al, Lawrence E., (Succ Trustee)",
+   "grantor": "M. R. Koger, et ux",
+   "kind": "Release",
+   "inst_date": "2 22 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Svoboda, Craig F., Trustee",
+   "grantor": "Kay S. Garner",
+   "kind": "Assign.",
+   "inst_date": "6 12 75",
+   "file_date": "7 28 75",
+   "file_time": "",
+   "book": "162",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sullivan, Pearl Stone, decd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate",
+   "inst_date": "5 16 77",
+   "file_date": "5 23 77",
+   "file_time": "",
+   "book": "173",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Switzer, et al, R. E.",
+   "grantor": "Parker + Parsley, et al",
+   "kind": "Assign O+G L",
+   "inst_date": "12 15 77",
+   "file_date": "3 1 78",
+   "file_time": "",
+   "book": "178",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swearingin, et al, Corine",
+   "grantor": "John L. Cox, et al",
+   "kind": "Release O+G L",
+   "inst_date": "2 16 78",
+   "file_date": "3 2 78",
+   "file_time": "",
+   "book": "178",
+   "page": "268",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swearingin, et al, Dan O",
+   "grantor": "John L. Cox, et al",
+   "kind": "Release O+G L",
+   "inst_date": "2 16 78",
+   "file_date": "3 2 78",
+   "file_time": "",
+   "book": "178",
+   "page": "268",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 25 of Reverse General Index to Deeds, Martin County, Texas (Grantee index, S section). The remainder of the page is blank. The Description of Land column reads 'See Record' on each line; it is placed in remarks. No time of filing is given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 787,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 367,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Simmons, et ux, Bolan J.",
+   "grantor": "L. C. Maxson, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 6 77",
+   "file_date": "1 20 77",
+   "file_time": "",
+   "book": "171",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seely, et al, Orcella",
+   "grantor": "Orcella Seely, et al",
+   "kind": "Memorandum of Lease",
+   "inst_date": "12 15 77",
+   "file_date": "3 11 77",
+   "file_time": "",
+   "book": "122",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Singleton, et ux, C.B.",
+   "grantor": "Lamesa Nat'l Bank",
+   "kind": "Rel. of Lien",
+   "inst_date": "3 9 77",
+   "file_date": "3 14 77",
+   "file_time": "",
+   "book": "172",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sitton, etal, J.L.",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign O&G L",
+   "inst_date": "4 1 75",
+   "file_date": "7 20 77",
+   "file_time": "",
+   "book": "174",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sitton, etal, J.L.",
+   "grantor": "Hanover Petroleum Corp.",
+   "kind": "Assignment Leasehold Interests",
+   "inst_date": "8 24 76",
+   "file_date": "7 20 77",
+   "file_time": "",
+   "book": "174",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sitton, etal, J.L.",
+   "grantor": "William R. Beach, etal",
+   "kind": "Assign",
+   "inst_date": "10 10 77",
+   "file_date": "10 27 77",
+   "file_time": "",
+   "book": "175",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sims, etal, Leo V.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign O&G Lse",
+   "inst_date": "3 9 78",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sims, etal, Leo V.",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign O&G L",
+   "inst_date": "1 2 78",
+   "file_date": "3 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sims, etal, Leo V.",
+   "grantor": "Parker + Parsley, etal",
+   "kind": "Assign O&G Lse",
+   "inst_date": "2 15 78",
+   "file_date": "3 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Self, etal, Murleen",
+   "grantor": "Georgia May Harris",
+   "kind": "P.O.A.",
+   "inst_date": "1 20 78",
+   "file_date": "3 29 78",
+   "file_time": "",
+   "book": "178",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seevers, etal, James N.",
+   "grantor": "James N. Seevers, etal",
+   "kind": "Amend of Trust",
+   "inst_date": "5 5 78",
+   "file_date": "5 15 78",
+   "file_time": "",
+   "book": "179",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Senter, et al, Kathryn Roger",
+   "grantor": "The Bethel Assembly of God Church, by Trustees, etal",
+   "kind": "Quit Claim Deed",
+   "inst_date": "5 26 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sealy, etal, Tom, Trustee",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release O&G L",
+   "inst_date": "7 18 78",
+   "file_date": "7 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sealy, etal, Tom, Trustee",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release O&G L",
+   "inst_date": "7 18 78",
+   "file_date": "7 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Silva, et ux, Domingo N.",
+   "grantor": "Joe W. Carr, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 15 78",
+   "file_date": "9 6 78",
+   "file_time": "",
+   "book": "180",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Simco, etal, Richard",
+   "grantor": "Andrews Savings + Loan Assoc.",
+   "kind": "W.D.",
+   "inst_date": "10 13 78",
+   "file_date": "10 23 78",
+   "file_time": "",
+   "book": "181",
+   "page": "486",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Self, Richard Wright",
+   "grantor": "John Nathaniel Self, et ux",
+   "kind": "Power of Atty.",
+   "inst_date": "11 30 78",
+   "file_date": "12 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Self, Mary K.",
+   "grantor": "Getty Oil Co.",
+   "kind": "Cel O&G L",
+   "inst_date": "12 20 78",
+   "file_date": "12 27 78",
+   "file_time": "",
+   "book": "183",
+   "page": "1",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Section letter 'S' (handwritten mark at top right). Columns include Description of Land and No. of Acres, put in remarks. No filing times. Some entries hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1878,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

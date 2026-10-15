@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 362,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sheffield, et al, Martha Jane (Hurley)",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Correction Assign. O&G Int.",
+   "inst_date": "4 17 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "178",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sheffield, et al, Martha Jane (Hurley)",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign.",
+   "inst_date": "06 6 78",
+   "file_date": "6 12 78",
+   "file_time": "",
+   "book": "179",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shanks, et al, Lola Dale",
+   "grantor": "Wesley Clarman, et al",
+   "kind": "Agree.",
+   "inst_date": "6 9 78",
+   "file_date": "8 10 78",
+   "file_time": "",
+   "book": "180",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sheffield, et al, Martha Jane (Hurley)",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O&G Int.",
+   "inst_date": "9 7 78",
+   "file_date": "10 13 78",
+   "file_time": "",
+   "book": "181",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schrig, R.S., dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate",
+   "inst_date": "3 30 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sharpe, et al, Eddie J.",
+   "grantor": "Adole Feathery, Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 78",
+   "file_date": "12 13 78",
+   "file_time": "",
+   "book": "182",
+   "page": "665",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 7 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries are hard to read; the remaining lines are blank. The Description of Land column reads 'See Record' on every entry. The book number on row 2 is overwritten and read as 179.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 730,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

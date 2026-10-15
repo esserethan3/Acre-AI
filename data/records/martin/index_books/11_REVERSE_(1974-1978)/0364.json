@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 364,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Shorter, etal, Elmer",
+   "grantor": "Willie Epley Shorter, etal",
+   "kind": "Surface Lease?",
+   "inst_date": "3 4 77",
+   "file_date": "3 9 77",
+   "file_time": "",
+   "book": "172",
+   "page": "499",
+   "remarks": "Description: See Record. Kind of instrument is struck over or hard to read."
+  },
+  {
+   "grantee": "Schuelke, etal, Herbert",
+   "grantor": "Delmar M. Bowlin, etal",
+   "kind": "mm+L",
+   "inst_date": "4 4 77",
+   "file_date": "4 12 77",
+   "file_time": "",
+   "book": "17?",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmidt, etal, C. L., by Indep Exec",
+   "grantor": "David Larken",
+   "kind": "Release OG+M L, Assign",
+   "inst_date": "5 24 77",
+   "file_date": "6 17 77",
+   "file_time": "",
+   "book": "124",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schoenbrun, etal, Larry L",
+   "grantor": "LaFonda Cook, Trustee, etal",
+   "kind": "Assign O/A",
+   "inst_date": "7 1 76",
+   "file_date": "6 20 77",
+   "file_time": "",
+   "book": "124",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schuelke, etal, Herbert",
+   "grantor": "Claud Glaspie, Jr., etal",
+   "kind": "mm+L",
+   "inst_date": "6 14 77",
+   "file_date": "7 11 77",
+   "file_time": "",
+   "book": "124",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schreiber, etal, Simon L., Trust Officer Assistant",
+   "grantor": "Eula Meyer, etal",
+   "kind": "O+G M+L, Part. Rel.",
+   "inst_date": "6 15 77",
+   "file_date": "8 16 77",
+   "file_time": "",
+   "book": "125",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, etal, Willie Epley",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Part. Rel. of O+G L",
+   "inst_date": "10 31 77",
+   "file_date": "11 7 77",
+   "file_time": "",
+   "book": "176",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schuelke, Herbert O.",
+   "grantor": "John Daniel Madison, etux",
+   "kind": "W.D.",
+   "inst_date": "10 20 77",
+   "file_date": "12 15 77",
+   "file_time": "",
+   "book": "176",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmid, etal, Marla M.",
+   "grantor": "Marcum Drilling Co.",
+   "kind": "Assign O+G L + Operating Rights",
+   "inst_date": "1 1 78",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmid, etal, Marla M.",
+   "grantor": "Marcum Drilling Co.",
+   "kind": "Assign O+G L + Operating Rights",
+   "inst_date": "1 1 78",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, etux, Dickie",
+   "grantor": "C.C. Shorter, etux",
+   "kind": "W.D., Assign O+G L",
+   "inst_date": "1 10 78",
+   "file_date": "1 11 78",
+   "file_time": "",
+   "book": "177",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmid, etal, Marla M.",
+   "grantor": "Marcum Drilling Co.",
+   "kind": "Assign Operating Rights",
+   "inst_date": "1 1 78",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schuelke, etux, Kenneth",
+   "grantor": "Claude C. Miller, etux",
+   "kind": "W.D., Corr. Assign O+G L + Oper. Rights",
+   "inst_date": "1 25 78",
+   "file_date": "2 1 78",
+   "file_time": "",
+   "book": "177",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schmid, etal, Marla M.",
+   "grantor": "Marcum Drilling Co.",
+   "kind": "O+G L + Oper. Rights",
+   "inst_date": "1 1 78",
+   "file_date": "2 15 78",
+   "file_time": "",
+   "book": "178",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shuman, etal, Irving",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Assign",
+   "inst_date": "4 6 78",
+   "file_date": "4 11 78",
+   "file_time": "",
+   "book": "178",
+   "page": "590",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shockly, J.B.",
+   "grantor": "Lordie Shockly Dutcher, etal",
+   "kind": "W.D.",
+   "inst_date": "3 17 78",
+   "file_date": "4 18 78",
+   "file_time": "",
+   "book": "178",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shuman, etal, Irving",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Partial Assign",
+   "inst_date": "4 6 78",
+   "file_date": "4 20 78",
+   "file_time": "",
+   "book": "128",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shuman, etal, Irving",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Partial Assign",
+   "inst_date": "6 20 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shorter, Elmer",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "11 17 77",
+   "file_date": "10 31 78",
+   "file_time": "",
+   "book": "181",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schottenstein, etal, Alan J.",
+   "grantor": "Flag-Redfern Oil Co., etal",
+   "kind": "Assign O+G L",
+   "inst_date": "7 1 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "619",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given columns. Handwritten; no hour/min column, so file_time is blank. Some book numbers uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2157,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01LcRH3M1a8bUUDNUYHmEHhZ"
+ },
+ "read": "2026-10-15 14:41"
+}

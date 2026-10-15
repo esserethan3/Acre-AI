@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Bloom, Lilly",
@@ -37,7 +37,7 @@
    "grantor": "Blagrave, Derwood, et ux",
    "surname": "Blagrave, et ux",
    "given": "Derwood",
-   "grantee": "Furman? + Shaw, Inc.",
+   "grantee": "Turman? + Shaw, Inc.",
    "legal": "See Record",
    "acres": "",
    "kind": "O+GL",

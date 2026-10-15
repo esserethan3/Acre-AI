@@ -1,0 +1,64 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 44,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Bryant, Philip L., et al",
+   "surname": "Bryant, et al",
+   "given": "Philip L.",
+   "grantee": "Virginia E. House, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Partnership Agree.",
+   "inst_date": "1 31 87",
+   "file_date": "11 16 87",
+   "book": "290",
+   "page": "370"
+  },
+  {
+   "grantor": "Bryant, Est. of William D., et al",
+   "surname": "Bryant, et al",
+   "given": "Est. of William D.",
+   "grantee": "Virginia E. House, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Partnership Agree.",
+   "inst_date": "1 31 87",
+   "file_date": "11 16 87",
+   "book": "290",
+   "page": "370"
+  },
+  {
+   "grantor": "Bryant, Est. of Evelyn V., et al",
+   "surname": "Bryant, et al",
+   "given": "Est. of Evelyn V.",
+   "grantee": "Virginia E. House, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Partnership Agree.",
+   "inst_date": "1 31 87",
+   "file_date": "11 16 87",
+   "book": "290",
+   "page": "370"
+  },
+  {
+   "grantor": "Brito, Lupe, et al (In Re: Est. of Alfonso B. Garcia, Dec'd)",
+   "surname": "Brito, et al (In Re: Est. of Alfonso B. Garcia, Dec'd)",
+   "given": "Lupe",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Heirship",
+   "inst_date": "11 18 87",
+   "file_date": "11 18 87",
+   "book": "290",
+   "page": "437"
+  }
+ ],
+ "notes": "B tab (Bri-/Bry- names), fourth page (back of page 43); rest of the page blank"
+}

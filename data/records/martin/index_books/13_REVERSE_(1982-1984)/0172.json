@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 172,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gross, David & Betty C. Egan",
+   "grantor": "In Re: Est of:",
+   "kind": "Probate Proceedings",
+   "inst_date": "10 11 83",
+   "file_date": "10 13 83",
+   "file_time": "",
+   "book": "233",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gross, Robert E. David",
+   "grantor": "In Re: Est of",
+   "kind": "Inheritance tax Receipt",
+   "inst_date": "9 19 84",
+   "file_date": "10 8 84",
+   "file_time": "",
+   "book": "246",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, etal Martin D. Indiv & Trustee",
+   "grantor": "Rehemar Oil Corp.",
+   "kind": "assign of O&G L",
+   "inst_date": "2 1 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, etal Agnete Indiv & Trustee",
+   "grantor": "Rehemar Oil Corp.",
+   "kind": "assign of O&G L",
+   "inst_date": "2 1 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, etal Joshua Under Trust agree dated 3-26-79",
+   "grantor": "Rehemar Oil Corp.",
+   "kind": "assign of O&G L",
+   "inst_date": "2 1 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, etal Amanda under Trust agree dated 3-26-79",
+   "grantor": "Rehemar Oil Corp.",
+   "kind": "assign of O&G L",
+   "inst_date": "2 1 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, etal Caroline, Trustee",
+   "grantor": "Rehemar Oil Corp.",
+   "kind": "assign of O&G L",
+   "inst_date": "2 1 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "51",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas, page 47. Rest of page blank. Grantee given-name column not separately used; names written across. Kind of instrument text is partly illegible (assign of O&G L, approximate).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 835,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

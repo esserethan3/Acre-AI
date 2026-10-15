@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 400,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Saleh, et al John",
+   "grantor": "William Non Prop, Inc.",
+   "kind": "Designation of Pooled unit",
+   "inst_date": "12 22 83",
+   "file_date": "1 23 84",
+   "file_time": "",
+   "book": "236",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saleh, et al Sam",
+   "grantor": "William Non Prop, Inc.",
+   "kind": "Designation of Pooled unit",
+   "inst_date": "12 22 83",
+   "file_date": "1 23 84",
+   "file_time": "",
+   "book": "236",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saleh, et al John",
+   "grantor": "Emmett Grantham",
+   "kind": "Designation of Pooled unit",
+   "inst_date": "1 19 84",
+   "file_date": "1 25 84",
+   "file_time": "",
+   "book": "236",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saleh, et al Sam",
+   "grantor": "Emmett Grantham",
+   "kind": "Designation of Pooled unit",
+   "inst_date": "1 19 84",
+   "file_date": "1 25 84",
+   "file_time": "",
+   "book": "236",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saleh, et al John",
+   "grantor": "John Saleh",
+   "kind": "Designation of Pooled unit",
+   "inst_date": "2 7 84",
+   "file_date": "2 16 84",
+   "file_time": "",
+   "book": "237",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saleh, et al Sam",
+   "grantor": "John Saleh",
+   "kind": "Designation of Pooled unit",
+   "inst_date": "2 7 84",
+   "file_date": "2 16 84",
+   "file_time": "",
+   "book": "237",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, et al James R.",
+   "grantor": "Ten oil operating co.",
+   "kind": "assign of OG&ML",
+   "inst_date": "3 11 84",
+   "file_date": "5 23 84",
+   "file_time": "",
+   "book": "241",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sackett, James B.",
+   "grantor": "D. C. Broughton, Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "5 1 84",
+   "file_date": "8 3 84",
+   "file_time": "",
+   "book": "243",
+   "page": "654",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, et al James R.",
+   "grantor": "Atkin Petroleum Corp.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, et al James R.",
+   "grantor": "Atkin Petroleum Corp",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, et al James R.",
+   "grantor": "Atkin Petroleum Corp.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salazar, Frank",
+   "grantor": "Helen Valdez, et vir",
+   "kind": "W.D.",
+   "inst_date": "10 22 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "219",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 1; heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surname and given name are written together in the surname column. The 'Description of Land' column holds 'See Record'; I put it in remarks. Some grantee names, e.g. Salazar, are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1268,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

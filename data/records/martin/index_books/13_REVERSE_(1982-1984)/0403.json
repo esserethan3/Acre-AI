@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 403,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Scott, et al, Thomas Phillips",
+   "grantor": "City of Stanton, Tex",
+   "kind": "Deed",
+   "inst_date": "11 2 82",
+   "file_date": "11 3 82",
+   "file_time": "",
+   "book": "221",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Benjamin Lee",
+   "grantor": "City of Stanton, Tex",
+   "kind": "Deed Royalty",
+   "inst_date": "11 2 82",
+   "file_date": "11 3 82",
+   "file_time": "",
+   "book": "221",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Ronald C.",
+   "grantor": "David Edward Scott, et ux",
+   "kind": "Deed",
+   "inst_date": "12 20 82",
+   "file_date": "1 6 83",
+   "file_time": "",
+   "book": "223",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Kenneth N.",
+   "grantor": "Collie Diamond C Oil, Inc",
+   "kind": "Assign of O&G Int",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "230",
+   "page": "771",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Kenneth N.",
+   "grantor": "Collie Diamond C Oil Inc",
+   "kind": "Assign of O&G Int",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "230",
+   "page": "775",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Mary B.",
+   "grantor": "Collie Diamond C Oil Inc",
+   "kind": "Assign of O&G Int",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "231",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Mary B.",
+   "grantor": "Collie Diamond C Oil Inc",
+   "kind": "Assign of O&G Int",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "231",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, Thomas E.",
+   "grantor": "Jackson Explor. Employee OR ownership Plan et al",
+   "kind": "Assign of OR Int",
+   "inst_date": "8 12 83",
+   "file_date": "9 2 83",
+   "file_time": "",
+   "book": "231",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seubeck, et al, Maura Jo",
+   "grantor": "Minnie Lee Jones",
+   "kind": "General Power of Atty",
+   "inst_date": "10 19 83",
+   "file_date": "10 24 83",
+   "file_time": "",
+   "book": "233",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Royce A. Jr.",
+   "grantor": "Partnership Properties Co., et al",
+   "kind": "Assign, Bill of Sale, Designation",
+   "inst_date": "12 31 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Ewell K.",
+   "grantor": "Parker & Parsley 83-B Ltd, et al",
+   "kind": "Designation of Unit",
+   "inst_date": "5 14 84",
+   "file_date": "5 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "638",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, J. D.",
+   "grantor": "Brazos Petroleum Co, et al",
+   "kind": "Rel of OG&ML",
+   "inst_date": "10 8 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, David Edward",
+   "grantor": "Brazos Petroleum Co, et al",
+   "kind": "Rel of OG&ML",
+   "inst_date": "10 8 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Kathe Ella",
+   "grantor": "Brazos Petroleum Co, et al",
+   "kind": "Rel of OG&ML",
+   "inst_date": "10 8 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Ronglwn E",
+   "grantor": "Brazos Petroleum Co, et al",
+   "kind": "Rel of OG&ML",
+   "inst_date": "10 8 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, William W.",
+   "grantor": "Brazos Petroleum Co, et al",
+   "kind": "Rel of OG&ML",
+   "inst_date": "10 8 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Samuel Alton",
+   "grantor": "Brazos Petroleum Co, et al",
+   "kind": "Rel of OG&ML",
+   "inst_date": "10 8 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Turner",
+   "grantor": "First Natl Bank, Dallas, Indep Exec & Trustee, et al",
+   "kind": "S/C Order",
+   "inst_date": "10 23 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Royce a, Trustee",
+   "grantor": "Royce A Scott, Trustee, et al",
+   "kind": "Assign Bill of Sale, Conv",
+   "inst_date": "12 31 83",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, et al, Royce A.",
+   "grantor": "Robert G. Neill, Jr, Trustee",
+   "kind": "Assign of O&G Leasehold and Bill of Sale",
+   "inst_date": "12 31 83",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "650",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 5. Columns include Description of Land (all 'See Record'), No. of Acres blank. No filing times. Handwriting partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2171,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 168,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Goolsby, S. F.",
+   "grantor": "Ken McGee corp by A-I-F, et al",
+   "kind": "Rel of mineral lease",
+   "inst_date": "1 29 82",
+   "file_date": "2 8 82",
+   "file_time": "",
+   "book": "214",
+   "page": "61",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Goodwin, etal, Jack G.",
+   "grantor": "Jackson Exploration Inc",
+   "kind": "Assign of overriding Royalty Int",
+   "inst_date": "2 1 82",
+   "file_date": "2 15 82",
+   "file_time": "",
+   "book": "214",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, etal, Jack G.",
+   "grantor": "Jackson Exploration Inc",
+   "kind": "Assign of overriding Royalty Int",
+   "inst_date": "2 1 82",
+   "file_date": "2 15 82",
+   "file_time": "",
+   "book": "214",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, etal, Jennifer",
+   "grantor": "Cima Explor Prod",
+   "kind": "Assign",
+   "inst_date": "7 15 82",
+   "file_date": "9 15 82",
+   "file_time": "",
+   "book": "220",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goolsby, Samuel F. Dec'd",
+   "grantor": "In Re Est of",
+   "kind": "Inherit tax cert of no tax due",
+   "inst_date": "9 14 82",
+   "file_date": "9 22 82",
+   "file_time": "",
+   "book": "220",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, etal, Jack G.",
+   "grantor": "Jackson Explor Inc",
+   "kind": "Assign of overriding Roy Int",
+   "inst_date": "7 9 82",
+   "file_date": "10 8 82",
+   "file_time": "",
+   "book": "221",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goolsby, Samuel Fritz Dec'd",
+   "grantor": "In Re Est of",
+   "kind": "Ct Probate Proceeding Assign",
+   "inst_date": "10 18 82",
+   "file_date": "11 3 82",
+   "file_time": "",
+   "book": "221",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, etal, Jack G.",
+   "grantor": "Jackson Exploration, Inc.",
+   "kind": "Assign O/R Int",
+   "inst_date": "2 1 82",
+   "file_date": "Re 11 12 82",
+   "file_time": "",
+   "book": "222",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonett, Carolyn J.",
+   "grantor": "Collier Diamond C Oil Inc",
+   "kind": "Assign of Int in O&G",
+   "inst_date": "8 1 83",
+   "file_date": "8 18 83",
+   "file_time": "",
+   "book": "231",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gorman, Joyce W. Dec'd",
+   "grantor": "Estate of",
+   "kind": "Letter Testamentary",
+   "inst_date": "2 10 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goode etal, R. L., A-I-F",
+   "grantor": "Shell oil Co, et al",
+   "kind": "Convey & assign",
+   "inst_date": "1 1 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, etal, Jack",
+   "grantor": "Wayman W. Buchanan",
+   "kind": "Assign of O/R Int",
+   "inst_date": "3 1 84",
+   "file_date": "3 26 84",
+   "file_time": "",
+   "book": "238",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, etal, Jack G.",
+   "grantor": "Jackson Exploration Inc.",
+   "kind": "Assignment of O/R Int",
+   "inst_date": "4 5 84",
+   "file_date": "4 23 84",
+   "file_time": "",
+   "book": "239",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, etal, Jack G.",
+   "grantor": "Jackson Exploration Inc.",
+   "kind": "Assignment of O/R Int",
+   "inst_date": "4 5 84",
+   "file_date": "4 23 84",
+   "file_time": "",
+   "book": "239",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon, et ux, Stewart",
+   "grantor": "Willie C. Ogles hus et ux",
+   "kind": "W.D.",
+   "inst_date": "4 24 84",
+   "file_date": "5 8 84",
+   "file_time": "",
+   "book": "240",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gorence, etal, E. M.",
+   "grantor": "Wally Energy Inc",
+   "kind": "Assign O.R.R.",
+   "inst_date": "7 1 84",
+   "file_date": "7 27 84",
+   "file_time": "",
+   "book": "243",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gosden, etal, Jacqueline",
+   "grantor": "First Natl Bank, Dallas, Indep Exec & Trustee, etal",
+   "kind": "Order",
+   "inst_date": "10 23 84",
+   "file_date": "11 21 84",
+   "file_time": "",
+   "book": "248",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gorence, E. M.",
+   "grantor": "Jon T. Edmonson",
+   "kind": "Assign of O/R Roy",
+   "inst_date": "11 1 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "493",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 43, Reverse General Index to Deeds, Martin County, Texas. Columns include description of land (all 'See Record'). No file time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1923,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

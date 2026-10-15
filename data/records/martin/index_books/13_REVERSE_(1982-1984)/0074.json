@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 74,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "The Catholic Foreign Mission Society of America, Inc.",
+   "kind": "assign of O&GL",
+   "inst_date": "5 17 84",
+   "file_date": "6 25 84",
+   "file_time": "",
+   "book": "242",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "The Servants of Relief of Incurable Cancer, Inc.",
+   "kind": "assign of O&GL",
+   "inst_date": "6 1 84",
+   "file_date": "6 25 84",
+   "file_time": "",
+   "book": "242",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "The Archdiocese of St. Paul & Minneapolis, Inc.",
+   "kind": "assign of O&GL",
+   "inst_date": "5 15 84",
+   "file_date": "6 25 84",
+   "file_time": "",
+   "book": "242",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, Harold Lee",
+   "grantor": "Continental Nat'l Bank of Ft Worth, Trustee, etal",
+   "kind": "Deed",
+   "inst_date": "6 27 84",
+   "file_date": "7 2 84",
+   "file_time": "",
+   "book": "242",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, et al, Wallace K.",
+   "grantor": "Goldking Properties Co, etal",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "The Archdiocese of Saint Paul & Minneapolis Inc",
+   "kind": "Assign",
+   "inst_date": "8 3 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "The Servants of Relief of Incurable Cancer Inc",
+   "kind": "Assign",
+   "inst_date": "8 6 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "The Little Sisters of the Poor of St Paul Inc",
+   "kind": "Assign",
+   "inst_date": "8 6 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "727",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "The Catholic Foreign Mission Society of America Inc",
+   "kind": "Assign",
+   "inst_date": "8 29 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "728",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, etal Wallace K.",
+   "grantor": "Goldking Properties Co etal",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, etal John L.",
+   "grantor": "Amoco Production Co, etal",
+   "kind": "Assign",
+   "inst_date": "3 1 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, etal John L.",
+   "grantor": "Amoco Production Co, etal",
+   "kind": "Assign",
+   "inst_date": "3 1 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Corday, etal Marion, co-trustee",
+   "grantor": "Corday Living Trust U.S, etal",
+   "kind": "Assign",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Corday, etal Eliot, co-trustee",
+   "grantor": "Corday Living Trust U.S, etal",
+   "kind": "Assign",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cowden, etal Frank Jr.",
+   "grantor": "George Holt Glen etal",
+   "kind": "Ratif of commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cowden, etal Courtney",
+   "grantor": "George Holt Glen etal",
+   "kind": "Ratif of commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cowden, etal Elizabeth Ann",
+   "grantor": "George Holt Glen etal",
+   "kind": "Ratif of commingling agreement",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cowden, etal Frank Jr.",
+   "grantor": "Robert B. Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cowden, etal Courtney",
+   "grantor": "Robert B. Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cowden, etal Elizabeth Ann",
+   "grantor": "Robert B. Holt etal",
+   "kind": "commingling agree",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 53. The 'Description of Land' column reads 'See Record' on every line, which I put in remarks. Handwritten, with some uncertain readings (e.g. 'Goldking Properties', 'Cowden', 'Corday'). The page has no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2147,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

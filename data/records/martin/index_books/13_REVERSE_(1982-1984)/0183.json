@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 183,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hale, etal William I A.J. F",
+   "grantor": "Amoco Production Co, etal",
+   "kind": "assign",
+   "inst_date": "3 1 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haislip, et ux Tommy",
+   "grantor": "Granville Graves",
+   "kind": "W.D",
+   "inst_date": "10 5 84",
+   "file_date": "10 11 84",
+   "file_time": "",
+   "book": "246",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hain, etal C N Jr.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hallmark, etal Frances Ann",
+   "grantor": "James Lamar Stuckut, Jr, etal",
+   "kind": "Partial Extension of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haggerton, etal Jerry Dell",
+   "grantor": "Waddell Stein, etal",
+   "kind": "Option acquire O&GL",
+   "inst_date": "6 19 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et ux Mike",
+   "grantor": "C H Wagner",
+   "kind": "assign of O/R Roy",
+   "inst_date": "8 30 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "247",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haislip, etal R W",
+   "grantor": "Thomas W. Haislip, etal",
+   "kind": "Builders & Mechanics Lien contract",
+   "inst_date": "11 19 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haislip etal Thomas W.",
+   "grantor": "Thomas W. Haislip, etal",
+   "kind": "Builders & Mechanics Lien contract",
+   "inst_date": "11 19 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et ux J. W., Jr.",
+   "grantor": "Houston Oil & Minerals Corp, etal",
+   "kind": "Rel of O&GL",
+   "inst_date": "11 20 84",
+   "file_date": "12 5 84",
+   "file_time": "",
+   "book": "248",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, etal J D",
+   "grantor": "J D Hall, etal",
+   "kind": "Mechanics & Materialmens Lien contract",
+   "inst_date": "11 28 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "335",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee section H. The 'Description of land' column reads 'See Record' on every line, placed in remarks. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1104,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

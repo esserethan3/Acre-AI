@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 102,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Denman, et ux, Michael Wayne",
+   "grantor": "Richard L. Linney, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 14 82",
+   "file_date": "1 18 82",
+   "file_time": "",
+   "book": "213",
+   "page": "428",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis, et ux, Archie H.",
+   "grantor": "Faye Langston Clayton, Indiv & Indep. Exec., et al",
+   "kind": "W.D.",
+   "inst_date": "6 11 82",
+   "file_date": "6 23 82",
+   "file_time": "",
+   "book": "218",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deubler, et al, Randall H.",
+   "grantor": "Ova Wiggins, et al",
+   "kind": "Farm Lease",
+   "inst_date": "1 17 83",
+   "file_date": "1 19 83",
+   "file_time": "",
+   "book": "224",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deubler, et al, Randall H.",
+   "grantor": "Ova Wiggins, et al",
+   "kind": "Farm Lease",
+   "inst_date": "2 11 83",
+   "file_date": "2 15 83",
+   "file_time": "",
+   "book": "225",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derington, et al, Kevin",
+   "grantor": "Jack Pallick, et al",
+   "kind": "General W.D.",
+   "inst_date": "3 8 83",
+   "file_date": "3 24 83",
+   "file_time": "",
+   "book": "226",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derington, et al, Diane",
+   "grantor": "Jack Pallick, et al",
+   "kind": "General W.D.",
+   "inst_date": "3 8 83",
+   "file_date": "3 24 83",
+   "file_time": "",
+   "book": "226",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dinwiddie, Richard A.",
+   "grantor": "R. B. Mitchell",
+   "kind": "Royalty Deed",
+   "inst_date": "4 1 83",
+   "file_date": "4 8 83",
+   "file_time": "",
+   "book": "226",
+   "page": "781",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Denman, et ux (Michael Wayne)",
+   "grantor": "Richard L. Linney",
+   "kind": "Rel. Lien",
+   "inst_date": "5 19 83",
+   "file_date": "5 20 83",
+   "file_time": "",
+   "book": "228",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Denton, et al, Esther A.",
+   "grantor": "Amoco Prod Co, et al",
+   "kind": "Rel of O&G ML",
+   "inst_date": "5 6 83",
+   "file_date": "6 6 83",
+   "file_time": "",
+   "book": "228",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Denton, Mildred L.",
+   "grantor": "Vela B. Sullivan",
+   "kind": "Gen Power of Atty",
+   "inst_date": "1 23 84",
+   "file_date": "2 13 84",
+   "file_time": "",
+   "book": "237",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dittlinger, et al, Larry A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assgn of O&G ML",
+   "inst_date": "9 29 78",
+   "file_date": "2 23 84",
+   "file_time": "",
+   "book": "237",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Depew, Jack P., David",
+   "grantor": "In Re: Est of",
+   "kind": "St Probate Proceeding",
+   "inst_date": "10 23 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Depew, Jack Pierce, David",
+   "grantor": "In Re: Est of",
+   "kind": "St Will",
+   "inst_date": "10 16 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derkoff, Minnie Lee Williams",
+   "grantor": "Jessie Rhea William Westbrook",
+   "kind": "Revocation of power of atty",
+   "inst_date": "11 29 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "524",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Reverse General Index to Deeds, Martin County, Texas. One line struck through (Deagenfelder, E. J. / Hanley Petro Inc, royalty, 5 24 83, book 228 page 518) was omitted. The 'Description' column holds 'See Record', placed in remarks. File times not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1508,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

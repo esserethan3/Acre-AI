@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 163,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "Lilly Bloom",
+   "kind": "Ratification of O&GL",
+   "inst_date": "8 21 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "Frank Fishermon, Ex",
+   "kind": "Ratification of O&GL",
+   "inst_date": "9 18 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "Ellen (Helen) Schwartz",
+   "kind": "Ratification of O&GL",
+   "inst_date": "9 20 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "186",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gifford, et al, Joe N., Partner & Indiv.",
+   "grantor": "Gifford & Mitchell, a Partnership, et al",
+   "kind": "Assign of O&GL & OR Int",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gilkerson, et al, G. Ernest",
+   "grantor": "Atkin Petroleum Corp.",
+   "kind": "Partial assign of O&G ML",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gilkerson, et al, G. Ernest",
+   "grantor": "Atkin Petroleum Corp.",
+   "kind": "Partial assign of O&G ML",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gilkerson, et al, G. Ernest",
+   "grantor": "Atkin Petroleum Corp.",
+   "kind": "Partial assign of O&G ML",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ginzel, et al, Frank",
+   "grantor": "Choate Company, Inc.",
+   "kind": "Assign of O/R Int",
+   "inst_date": "9 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ginzel, et al, Carol",
+   "grantor": "Choate Company, Inc.",
+   "kind": "Assign of O/R Int",
+   "inst_date": "9 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ginzel, et al, Masha Elaine",
+   "grantor": "Choate Company, Inc.",
+   "kind": "Assign of O/R Int",
+   "inst_date": "9 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ginzel, et al, Franklin Carl",
+   "grantor": "Choate Company, Inc.",
+   "kind": "Assign of O/R Int",
+   "inst_date": "9 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "55",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 35. Handwritten entries; the 'Description of Land' column says 'See Record' on each line, and the No. of Acres column is blank. There is no filing time column. Several kind-of-instrument entries are abbreviated and hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1260,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 147,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fuentes, et ux, Juan",
+   "grantor": "Mary Lou Ramon",
+   "kind": "W.D.",
+   "inst_date": "4 20 82",
+   "file_date": "4 20 82",
+   "file_time": "",
+   "book": "216",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulbright, et al, William E.",
+   "grantor": "Della Wade Indian & Community Manager of the Community, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "7 2 82",
+   "file_date": "7 6 82",
+   "file_time": "",
+   "book": "218",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Futrell, et al, W. R.",
+   "grantor": "Tahoe oil & Cattle Co.",
+   "kind": "Assign",
+   "inst_date": "8 26 82",
+   "file_date": "8 27 82",
+   "file_time": "",
+   "book": "219",
+   "page": "584",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Futrell, et al, W. R.",
+   "grantor": "Tahoe oil & Cattle Co.",
+   "kind": "Assign",
+   "inst_date": "8 26 82",
+   "file_date": "9 15 82",
+   "file_time": "",
+   "book": "220",
+   "page": "203",
+   "remarks": "See Record; RE"
+  },
+  {
+   "grantee": "Fulton, Joe Kik",
+   "grantor": "H. L. Brown, Jr.",
+   "kind": "Part assign O&GL",
+   "inst_date": "11 3 82",
+   "file_date": "11 4 82",
+   "file_time": "",
+   "book": "221",
+   "page": "220",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Futrell, et al, Billy W.",
+   "grantor": "Tahoe oil & Cattle Co.",
+   "kind": "Assign",
+   "inst_date": "10 18 82",
+   "file_date": "12 2 82",
+   "file_time": "",
+   "book": "222",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fullin, et ux et al, Tommy",
+   "grantor": "W. S. Rhode, et al",
+   "kind": "Rel of Lien",
+   "inst_date": "10 18 82",
+   "file_date": "12 2 82",
+   "file_time": "",
+   "book": "222",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fullin, et ux et al, Odell",
+   "grantor": "W. S. Rhode, et al",
+   "kind": "Rel of Lien",
+   "inst_date": "1 24 83",
+   "file_date": "2 9 83",
+   "file_time": "",
+   "book": "224",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Futrell, et al, Bill d/b/a",
+   "grantor": "K.A. Freeman d/b/a Tahoe oil & Cattle Co",
+   "kind": "Assign of O&GL",
+   "inst_date": "1 24 83",
+   "file_date": "2 9 83",
+   "file_time": "",
+   "book": "224",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, et al, Thomas R.",
+   "grantor": "Southland Royalty Co by A-I-F et al",
+   "kind": "Part assign of O&GL",
+   "inst_date": "2 15 83",
+   "file_date": "2 16 83",
+   "file_time": "",
+   "book": "225",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Futrell, et al, W. R.",
+   "grantor": "K.A. Freeman d/b/a Tahoe oil & Cattle Co.",
+   "kind": "Assign O&GL",
+   "inst_date": "12 - 82",
+   "file_date": "3 7 83",
+   "file_time": "",
+   "book": "225",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Futrell, et al, W. R.",
+   "grantor": "Tahoe oil & Cattle Co.",
+   "kind": "Assign",
+   "inst_date": "4 29 83",
+   "file_date": "5 16 83",
+   "file_time": "",
+   "book": "228",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulmer, et al, Mrs M. agent A-I-F",
+   "grantor": "Lewis E. Miller Exe, et al",
+   "kind": "Comm. appoint agent A-I-F",
+   "inst_date": "4 20 83",
+   "file_date": "5 16 83",
+   "file_time": "",
+   "book": "228",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Futrell, et al, W. R.",
+   "grantor": "K.A. Freeman d/b/a Tahoe oil & Cattle Co",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 1 83",
+   "file_date": "8 29 83",
+   "file_time": "",
+   "book": "231",
+   "page": "546",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Futrell, et al, W. R.",
+   "grantor": "Doug Gill d/b/a Gill oil & Gas Co",
+   "kind": "Assign O&G Lse",
+   "inst_date": "9 1 83",
+   "file_date": "9 1 83",
+   "file_time": "",
+   "book": "231",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, et al, Harold A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign of O&GML",
+   "inst_date": "12 29 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "608",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, et al, Dorthy A.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign of O&GML",
+   "inst_date": "9 29 78",
+   "file_date": "2 23 84",
+   "file_time": "",
+   "book": "237",
+   "page": "571",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 29, Reverse General Index to Deeds, Martin County, Texas. Last line (Franklin, James E. / Veterans Land Board of the State, Deed 5 2 84, filed 8 13 84, 244/215) is struck through and marked Error, so omitted. Also an extra line above it appears to repeat the Dorthy A. entry as 'ditto' 9 29 78 / 2 23 84 / 237 571; counted once.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1950,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

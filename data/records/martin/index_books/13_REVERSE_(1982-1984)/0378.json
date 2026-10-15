@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 378,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Reeves, K. Leroy",
+   "grantor": "Ruby Nell Shorter, etal",
+   "kind": "OG&ML",
+   "inst_date": "6 1 84",
+   "file_date": "6 22 84",
+   "file_time": "",
+   "book": "242",
+   "page": "101",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Reeves, etal K. Leroy",
+   "grantor": "Ruby Nell Shorter, etal",
+   "kind": "Ratification & RI Order",
+   "inst_date": "6 5 84",
+   "file_date": "6 22 84",
+   "file_time": "",
+   "book": "242",
+   "page": "104",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Regan, etal Roberta M., Trust",
+   "grantor": "Howard W. Parker, etal",
+   "kind": "Rel of OG&ML",
+   "inst_date": "8 13 84",
+   "file_date": "8 15 84",
+   "file_time": "",
+   "book": "244",
+   "page": "281",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Reeves, K. Leroy",
+   "grantor": "Mary V. Jenkins",
+   "kind": "OG&ML",
+   "inst_date": "8 16 84",
+   "file_date": "8 22 84",
+   "file_time": "",
+   "book": "244",
+   "page": "417",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Reed, Martha S.",
+   "grantor": "John H. Healey",
+   "kind": "Royalty Deed",
+   "inst_date": "8 24 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "501",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Record owners",
+   "grantor": "Baytech, Inc., et al",
+   "kind": "Corr Partial Assign. & Release",
+   "inst_date": "10 22 84",
+   "file_date": "10 26 84",
+   "file_time": "",
+   "book": "247",
+   "page": "67",
+   "remarks": "Description: See Record; kind reading uncertain"
+  },
+  {
+   "grantee": "Rea, etal Paul C., Managing Gen. Partner",
+   "grantor": "Kentuck oil & Gas co et al",
+   "kind": "Memorandum of Operating Agreement",
+   "inst_date": "8 27 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "240",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Robison, etal Donna K.",
+   "grantor": "William J. Smock",
+   "kind": "Quit claim Deed",
+   "inst_date": "10 11 84",
+   "file_date": "11 30 84",
+   "file_time": "",
+   "book": "248",
+   "page": "481",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Reese, etal C.B.",
+   "grantor": "Howard W. Parker etal",
+   "kind": "Designation of Unit",
+   "inst_date": "12 18 84",
+   "file_date": "12 19 84",
+   "file_time": "",
+   "book": "249",
+   "page": "329",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 91, Reverse General Index to Deeds, Martin County, Texas. Grantee index (R names). Handwritten; no filing time column. Last page number may be 369 rather than 329 (hard to read).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1010,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

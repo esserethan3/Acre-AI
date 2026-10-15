@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 428,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Swanson, etal, Ralph Sr.",
+   "grantor": "L. G. Brazeley etal",
+   "kind": "Mutual agreement & Conveyance",
+   "inst_date": "6 30 65",
+   "file_date": "5 11 84",
+   "file_time": "",
+   "book": "240",
+   "page": "420",
+   "remarks": "See Record; No. of acres column: 'SC'"
+  },
+  {
+   "grantee": "Swanson, etal, Nellie",
+   "grantor": "L. G. Brazeley etal",
+   "kind": "Mutual agreement & Conveyance",
+   "inst_date": "6 30 65",
+   "file_date": "5 11 84",
+   "file_time": "",
+   "book": "240",
+   "page": "420",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Smeett, Eva Mae",
+   "grantor": "In Re: Est of David",
+   "kind": "Probate Proceedings",
+   "inst_date": "5 25 84",
+   "file_date": "5 29 84",
+   "file_time": "",
+   "book": "241",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutherland, etal, James R.",
+   "grantor": "Brazos 1983-A Joint Venture etal",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutherland, etal, James R.",
+   "grantor": "Brazos 1983-A Joint Venture etal",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutherland, etal, James R.",
+   "grantor": "Brazos 1983-A Joint Venture etal",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutherland, etal, James R.",
+   "grantor": "Brazos 1983-A Joint Venture etal",
+   "kind": "Assign of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "Axel Johnson Expl & Prod Corp, etal",
+   "kind": "Declaration & Stipulation of Int",
+   "inst_date": "4 10 83",
+   "file_date": "12 5 84",
+   "file_time": "",
+   "book": "248",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "Walter Braly",
+   "kind": "Declaration & Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 19 84",
+   "file_time": "",
+   "book": "249",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "Gerald Pinkston",
+   "kind": "Declaration & Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "Robert E. Beals",
+   "kind": "Declaration & Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "Harold Parker",
+   "kind": "Declaration & Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "James T. Hollis",
+   "kind": "Declaration & Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "Axel Johnson Expl & Prod Corp",
+   "kind": "Declaration & Stipulation of Int",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "Warren F. Johnston",
+   "kind": "Declaration & Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutphen, etal, George",
+   "grantor": "Roberta Holmes",
+   "kind": "Decl & Stip of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "531",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas; page number 25 at top right. Columns include Description of Land and No. of Acres. Filing time columns are absent. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1733,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

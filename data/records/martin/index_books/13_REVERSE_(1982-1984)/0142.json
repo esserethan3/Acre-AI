@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 142,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fox, et al Buck",
+   "grantor": "Collin Diamond C. Oils, Inc.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fox, et al Buck",
+   "grantor": "Collin Diamond C. Oils, Inc.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "50",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Only two entries; the rest of the page is blank. The grantee column is written as a single name in the surname column with the given-name column blank. The 'kind' entry is handwritten and hard to read (appears to be 'Partial assign of OG&ML'). The page number in the second entry is uncertain (50 or 5d). The description column reads 'See Record'; the acres column is blank. The grantor name is uncertain ('Collin Diamond C. Oils, Inc.').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 412,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

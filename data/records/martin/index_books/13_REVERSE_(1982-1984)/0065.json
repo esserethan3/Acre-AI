@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 65,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Christensen, et ux Leon",
+   "grantor": "Charles R. Henderson, dup",
+   "kind": "assign of int in operating rights",
+   "inst_date": "5 27 83",
+   "file_date": "6 1 83",
+   "file_time": "",
+   "book": "228",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, et ux Leon",
+   "grantor": "Charles R. Henderson, et ux",
+   "kind": "assign of int in operating rights",
+   "inst_date": "5 27 83",
+   "file_date": "6 1 83",
+   "file_time": "",
+   "book": "228",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, et al Douglas H.",
+   "grantor": "Robert E. Stripling",
+   "kind": "assign of O/R Roy",
+   "inst_date": "8 1 83",
+   "file_date": "8 10 83",
+   "file_time": "",
+   "book": "229",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chilfont, Wesley",
+   "grantor": "Thomas F. Klepper",
+   "kind": "assign of O/R Roy",
+   "inst_date": "8 24 83",
+   "file_date": "8 25 83",
+   "file_time": "",
+   "book": "231",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christian, et ux Ronnie",
+   "grantor": "Steve Park, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 12 83",
+   "file_date": "9 21 83",
+   "file_time": "",
+   "book": "232",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate, Wade",
+   "grantor": "The Wade Choate Corp.",
+   "kind": "assign of O/R Int.",
+   "inst_date": "10 20 83",
+   "file_date": "10 26 83",
+   "file_time": "",
+   "book": "233",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Esther H. Loddley, et vir",
+   "kind": "OG&ML",
+   "inst_date": "10 15 83",
+   "file_date": "11 3 83",
+   "file_time": "",
+   "book": "233",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Eva Alice Hamilton",
+   "kind": "OG&ML",
+   "inst_date": "10 15 83",
+   "file_date": "11 3 83",
+   "file_time": "",
+   "book": "233",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Margaret Smock, et vir",
+   "kind": "OG&ML",
+   "inst_date": "10 15 83",
+   "file_date": "11 3 83",
+   "file_time": "",
+   "book": "233",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Elsa Marie Sump",
+   "kind": "OG&ML",
+   "inst_date": "10 15 83",
+   "file_date": "11 3 83",
+   "file_time": "",
+   "book": "233",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Elma Eva J. Wainwright",
+   "kind": "OG&ML",
+   "inst_date": "10 15 83",
+   "file_date": "11 3 83",
+   "file_time": "",
+   "book": "233",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chandler, Georgia Mae",
+   "grantor": "Delmer Green, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 9 84",
+   "file_date": "1 16 84",
+   "file_time": "",
+   "book": "236",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christon, John D. Sr.",
+   "grantor": "John D. Christon Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "6 5 84",
+   "file_date": "6 7 84",
+   "file_time": "",
+   "book": "241",
+   "page": "430",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Childers, James A., Substitute Trustee",
+   "grantor": "Heart O'Texas Savings assn.",
+   "kind": "appoint of sub trustee",
+   "inst_date": "7 2 84",
+   "file_date": "7 3 84",
+   "file_time": "",
+   "book": "242",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Gilbert S. Wright, III, Indiv & Trustee, et al",
+   "kind": "OG&GL",
+   "inst_date": "6 22 84",
+   "file_date": "7 13 84",
+   "file_time": "",
+   "book": "242",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cheesman, Charles L. Jr., Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "7 12 84",
+   "file_date": "8 1 84",
+   "file_time": "",
+   "book": "243",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Christensen, Douglas H.",
+   "grantor": "Essie L. Martin, et al",
+   "kind": "OG&ML",
+   "inst_date": "10 1 84",
+   "file_date": "10 2 84",
+   "file_time": "",
+   "book": "246",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Children, Mary Jo, Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Inheritance tax Receipt",
+   "inst_date": "10 11 84",
+   "file_date": "10 23 84",
+   "file_time": "",
+   "book": "246",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate, Wade",
+   "grantor": "Nobles Petro Co Inc",
+   "kind": "assign of O/R Int.",
+   "inst_date": "11 6 84",
+   "file_date": "11 6 84",
+   "file_time": "",
+   "book": "247",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chapa, et ux Marcial, Jr.",
+   "grantor": "Marcula Chapa, aka Marchell Chapa, et vir",
+   "kind": "W.D.",
+   "inst_date": "12 10 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate, Wade",
+   "grantor": "Choate Co. Inc, formerly The Wade Choate Corp.",
+   "kind": "Quitclaim Deed",
+   "inst_date": "12 3 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate, et al Wade",
+   "grantor": "Parallel Petroleum Corp.",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "10 26 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "194",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45. Heading: Reverse General Index to Deeds, Martin County, Texas. One line (Christensen, et al Douglas H. / Douglas H. Christensen, 11 30 83, 12 5 83, book 234 page 559) is struck through and marked Error; omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2314,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 179,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gulf Oil Corp.",
+   "grantor": "J. E. Floyd",
+   "kind": "Assgn. of O&G Lse.",
+   "inst_date": "9 12 84",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "92",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Green Bay Packaging Inc, et al",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Assign",
+   "inst_date": "9 17 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "548",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Great Western Drilling Co, et al",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign of O&GL",
+   "inst_date": "10 23 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "771",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Gifford & Mitchell, a Partnership, et al",
+   "grantor": "Gifford & Mitchell, a Partnership, et al",
+   "kind": "Assign of O&GL & ORRInt",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "1",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Green Bay Packaging Inc, et al",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Operating agreement",
+   "inst_date": "8 3 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "353",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Great Western Drilling Co, et al",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Operating agreement",
+   "inst_date": "8 3 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "353",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Gibson Drilling Co, et al",
+   "grantor": "Collier Diamond C Oils, Inc.",
+   "kind": "Partial Assign of OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "497",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Gibson Drilling Co, et al",
+   "grantor": "Collier Diamond C Oils, Inc.",
+   "kind": "Partial Assign of OG&ML",
+   "inst_date": "9 28 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "501",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Gruss Petroleum Corp, et al",
+   "grantor": "Gruss Petroleum Corp, et al",
+   "kind": "Certificate of merger",
+   "inst_date": "11 2 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "526",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Getty Oil Co.",
+   "grantor": "Wm R. Bergman",
+   "kind": "Assign of O&GL",
+   "inst_date": "11 19 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "313",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page numbered 103 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column has surname and given name columns but names are written across them. No file time column. Some kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1168,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

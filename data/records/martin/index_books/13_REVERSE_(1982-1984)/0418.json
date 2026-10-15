@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 418,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sorensen, Harold, Deiber the",
+   "grantor": "In the Matter of the Est. of",
+   "kind": "B/C Roberto Presuntiz",
+   "inst_date": "6 16 82",
+   "file_date": "7 15 82",
+   "file_time": "",
+   "book": "218",
+   "page": "388",
+   "remarks": "See Record; the grantee cell has a handwritten insertion above it reading 'matter of the Est. of'"
+  },
+  {
+   "grantee": "Sotelo, et al, Valentino",
+   "grantor": "J. A. Kirkpatrick, et al",
+   "kind": "MOMX",
+   "inst_date": "1 19 84",
+   "file_date": "1 37 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "259",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Only two lines carry entries; the rest of the page is blank. The handwriting is hard to read, so several readings are uncertain, especially the kind of instrument, the grantee names, and the filing day '37' on the second line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 362,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

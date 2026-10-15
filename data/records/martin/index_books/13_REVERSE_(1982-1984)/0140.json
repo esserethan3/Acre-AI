@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 140,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Folk, et al, Danny",
+   "grantor": "Danny Folk, et al",
+   "kind": "Inst. Cont. for Sale of Real Est. mobile Home",
+   "inst_date": "6 21 82",
+   "file_date": "6 23 82",
+   "file_time": "",
+   "book": "218",
+   "page": "5",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Folsom, et al, Stanley",
+   "grantor": "Barytech Inc",
+   "kind": "assign",
+   "inst_date": "5 15 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "689",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Folkner, Charles A.",
+   "grantor": "Velva Folkner",
+   "kind": "Power of attny.",
+   "inst_date": "10 31 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "463",
+   "remarks": "Description of land: See record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas, page number 23. Handwritten entries; the kind of instrument on the first line is hard to read, and the surnames and the grantor 'Barytech Inc' are uncertain readings. Filing time columns are not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 413,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

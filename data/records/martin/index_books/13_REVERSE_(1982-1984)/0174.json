@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 174,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Duggetti, et al William L.",
+   "grantor": "James T Hallin",
+   "kind": "Declaration and Stipulation of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duggetti, et al William L.",
+   "grantor": "Axel Johnson Explo. & prod. Corp",
+   "kind": "Declaration and Stipulation of Int",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duggetti, et al William L.",
+   "grantor": "Warren F. Johnston",
+   "kind": "Declaration and Stipulation of Int",
+   "inst_date": "12 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Duggetti, et al William L.",
+   "grantor": "Roberta Holmer",
+   "kind": "Declar & Stip of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinn, Barbara A.",
+   "grantor": "Lula Mae Bissell",
+   "kind": "General power of atty.",
+   "inst_date": "10 6 77",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "595",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The day in the third row's instrument date (15) appears overwritten or struck, with the original digits unclear; read as 12 15 83. The page has no filing time column. The surname in the grantee column is spelled 'Duggetti' or 'Duzzetti' (handwriting hard to read).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 645,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 101,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dean, Hal S.",
+   "grantor": "William Moss Properties Inc.",
+   "kind": "assign of O/R",
+   "inst_date": "1 13 84",
+   "file_date": "5 7 84",
+   "file_time": "",
+   "book": "240",
+   "page": "265",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dillingham, et al Andrews, Partners",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "amend of assign of O&GL",
+   "inst_date": "11 8 83",
+   "file_date": "5 14 84",
+   "file_time": "",
+   "book": "240",
+   "page": "535",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dillingham, et al Andrews, Partners",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "amend of assign of O&GL",
+   "inst_date": "11 9 83",
+   "file_date": "5 14 84",
+   "file_time": "",
+   "book": "240",
+   "page": "539",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dillingham, et al Andrews, Partners",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "assign of O&GL",
+   "inst_date": "5 10 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "612",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dillingham, et al Andrews, Partners",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "assign of O&GL",
+   "inst_date": "5 18 84",
+   "file_date": "5 23 84",
+   "file_time": "",
+   "book": "240",
+   "page": "728",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dean, Hal S.",
+   "grantor": "William Moss Properties, Inc.",
+   "kind": "assign of O/R",
+   "inst_date": "4 7 84",
+   "file_date": "5 29 84",
+   "file_time": "",
+   "book": "241",
+   "page": "91",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dillingham, Andrews Partners, et al",
+   "grantor": "Henry Petroleum Corp et al",
+   "kind": "correction assignment",
+   "inst_date": "5 30 84",
+   "file_date": "5 31 84",
+   "file_time": "",
+   "book": "241",
+   "page": "267",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dillingham, et al Andrews, Partners",
+   "grantor": "Henry Petroleum Corp et al",
+   "kind": "amend of assign O&GL",
+   "inst_date": "11 10 83",
+   "file_date": "6 25 84",
+   "file_time": "",
+   "book": "242",
+   "page": "111",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Delay, et al Frank S.",
+   "grantor": "Parallel Petro. Corp.",
+   "kind": "assign of O/R Int",
+   "inst_date": "12 6 83",
+   "file_date": "7 11 84",
+   "file_time": "",
+   "book": "242",
+   "page": "512",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Deffenbaugh, et al James L.",
+   "grantor": "Adobe Oil & Gas Corp.",
+   "kind": "assign of O&GL",
+   "inst_date": "8 8 84",
+   "file_date": "8 24 84",
+   "file_time": "",
+   "book": "244",
+   "page": "467",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Delso, et ux Paul J.",
+   "grantor": "Rex Morgan Duke",
+   "kind": "W.D.",
+   "inst_date": "8 24 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "235",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Deatherage, R.J.",
+   "grantor": "Joe I. Deatherage, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "8 15 84",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "515",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dragonfelder, et al George J.",
+   "grantor": "Hanley Petroleum Inc",
+   "kind": "O/R Convey",
+   "inst_date": "7 6 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "563",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dean, Hal S.",
+   "grantor": "William Moss Properties, Inc.",
+   "kind": "assign of overriding royalty",
+   "inst_date": "5 22 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "214",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 65. Heading: Reverse General Index to Deeds, Martin County, Texas. The second line (Detroit?, et al Willard G. / Henry Holking Co., partial assign O/R, 5 9 84, filed 5 11 84, Book 240 p 426) is struck through and omitted. No filing times or acreage entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1580,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

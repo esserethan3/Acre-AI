@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 372,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Parsley & Parsley, Petro Co. etal",
+   "grantor": "Joe M. Parsley etal",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "10 10 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "268",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, etal",
+   "grantor": "Costex Resources Inc. etal",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "10 23 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "281",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Olga Phillips Adams etal",
+   "kind": "Affid of Possession & Non Development",
+   "inst_date": "8 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "487",
+   "remarks": "In Re: Hanner? Description of land: See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Ellis Britton",
+   "kind": "Affid",
+   "inst_date": "12 11 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "497",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Parallel Petroleum Corp",
+   "grantor": "Choate Co. Inc. formerly The Wade Choate Corp",
+   "kind": "Assignment of O&G Leasehold Int",
+   "inst_date": "10 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "560",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 107 at top right. Grantee column is split into surname and given name but the entries run across. No crossed-out lines. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 635,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

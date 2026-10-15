@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 66,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Clapton, et ux, Charles Alfred",
+   "grantor": "J W Heidleberg Jr, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 26 82",
+   "file_date": "4 14 82",
+   "file_time": "",
+   "book": "215",
+   "page": "781",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clegg, et al, Marvin",
+   "grantor": "Granville Gruner",
+   "kind": "W.D",
+   "inst_date": "4 1 82",
+   "file_date": "4 19 82",
+   "file_time": "",
+   "book": "216",
+   "page": "103",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clary, James",
+   "grantor": "Billie Jean Morgan, et al",
+   "kind": "WD",
+   "inst_date": "7 29 82",
+   "file_date": "8 2 82",
+   "file_time": "",
+   "book": "219",
+   "page": "9",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clark, Will I",
+   "grantor": "State of Texas",
+   "kind": "Certified Copy of Patent",
+   "inst_date": "7 5 35",
+   "file_date": "8 19 82",
+   "file_time": "",
+   "book": "219",
+   "page": "385",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clary, Est. of, Tracy Lee",
+   "grantor": "Guardianship of",
+   "kind": "Order of Appointment of Guardian / Change of Name",
+   "inst_date": "5 26 82",
+   "file_date": "8 31 82",
+   "file_time": "",
+   "book": "219",
+   "page": "659",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clary, Est. of, Michael Hugh",
+   "grantor": "Guardianship of",
+   "kind": "Order of Appointment of Guardian / Change of Name",
+   "inst_date": "5 26 82",
+   "file_date": "8 31 82",
+   "file_time": "",
+   "book": "219",
+   "page": "659",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clawson, et al, Dwayne",
+   "grantor": "Carl I Deans et al",
+   "kind": "Builders Mechanics Lien Contract",
+   "inst_date": "10 1 82",
+   "file_date": "10 5 82",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "52",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clements, et ux, Eugene F.",
+   "grantor": "Robert W. Pollard",
+   "kind": "Rel of O&GL",
+   "inst_date": "10 28 82",
+   "file_date": "11 2 82",
+   "file_time": "",
+   "book": "221",
+   "page": "589",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clements, et al, Eugene F.",
+   "grantor": "Eugene F Clements et al",
+   "kind": "Amend of OG&ML",
+   "inst_date": "10 25 82",
+   "file_date": "11 2 82",
+   "file_time": "",
+   "book": "221",
+   "page": "591",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cleveland, et al, Effie Albertie",
+   "grantor": "City of Stanton, Tex.",
+   "kind": "Deed",
+   "inst_date": "11 2 82",
+   "file_date": "11 3 82",
+   "file_time": "",
+   "book": "221",
+   "page": "613",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clardy, et ux, Carl",
+   "grantor": "Union Oil Co. of California, et al",
+   "kind": "Surrender of Oil & Gas Lease",
+   "inst_date": "12 9 83",
+   "file_date": "12 22 83",
+   "file_time": "",
+   "book": "223",
+   "page": "87",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clark, et al, Carolyn a",
+   "grantor": "Omega Oil Corp",
+   "kind": "Assignment & Corp Record",
+   "inst_date": "12 12 82",
+   "file_date": "1 17 83",
+   "file_time": "",
+   "book": "224",
+   "page": "87",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clements, et al, Eugene F",
+   "grantor": "Cities Service Co et al",
+   "kind": "Rel of O&GL",
+   "inst_date": "4 15 83",
+   "file_date": "6 6 83",
+   "file_time": "",
+   "book": "228",
+   "page": "478",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clinton, et ux et al, Doyle D.",
+   "grantor": "Southland Roy. Co.",
+   "kind": "O&GL",
+   "inst_date": "3 23 83",
+   "file_date": "6 6 83",
+   "file_time": "",
+   "book": "228",
+   "page": "497",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clevenger, Jane",
+   "grantor": "Amoco Prod Co et al",
+   "kind": "Rel of OG&ML",
+   "inst_date": "5 6 83",
+   "file_date": "6 6 83",
+   "file_time": "",
+   "book": "228",
+   "page": "471",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clements, et al, W.H.",
+   "grantor": "Ben Herring",
+   "kind": "Deed",
+   "inst_date": "9 14 83",
+   "file_date": "9 20 83",
+   "file_time": "",
+   "book": "232",
+   "page": "303",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clements, et al, Bill",
+   "grantor": "Ben Herring",
+   "kind": "Deed",
+   "inst_date": "9 14 83",
+   "file_date": "9 20 83",
+   "file_time": "",
+   "book": "232",
+   "page": "303",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clemmer, Burton Craig II",
+   "grantor": "Mark M. Clemmer, et ux",
+   "kind": "Gift Mineral Deed",
+   "inst_date": "2 24 84",
+   "file_date": "3 6 84",
+   "file_time": "",
+   "book": "238",
+   "page": "57",
+   "remarks": ""
+  },
+  {
+   "grantee": "Close, David P.",
+   "grantor": "Joe Melton Drilling Co. Inc",
+   "kind": "Partial Assign of O&GL",
+   "inst_date": "9 10 84",
+   "file_date": "9 12 84",
+   "file_time": "",
+   "book": "245",
+   "page": "395",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clark, et al, Shirley R. Jr, Trustee",
+   "grantor": "Interfirst Bank Ft Worth NA, Guardian, et al",
+   "kind": "Change of Surface Rights & OG&ML Int",
+   "inst_date": "9 26 84",
+   "file_date": "10 8 84",
+   "file_time": "",
+   "book": "246",
+   "page": "303",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clinton, John C., David",
+   "grantor": "Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "11 5 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "7",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 47, Reverse General Index to Deeds, Martin County, Texas. A struck-through line marked 'Error' (after Clegg) was omitted. Handwritten, some remarks in kind column hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2093,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

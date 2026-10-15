@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 107,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Doss, Hyle C.",
+   "grantor": "Boffie Baugen, Indiv & Indep. Exec., etal",
+   "kind": "O&GL",
+   "inst_date": "10 31 84",
+   "file_date": "11 20 84",
+   "file_time": "",
+   "book": "248",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doss, Hyle C",
+   "grantor": "Pearl Loving, et al",
+   "kind": "Dd+MX",
+   "inst_date": "8 20 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "538",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71 handwritten at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Only two lines are filled in; the rest of the page is blank. The grantee given-name column is empty, with the full name in the surname column. The grantor on line 1 and the kind of instrument on both lines are uncertain readings. The day of instrument on line 2 is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 342,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

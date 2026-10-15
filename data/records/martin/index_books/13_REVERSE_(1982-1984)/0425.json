@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 425,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Straul, Sr. etux Claude H.",
+   "grantor": "Donald Ray Johnson, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 20 84",
+   "file_date": "1 20 84",
+   "file_time": "",
+   "book": "236",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, et al Waddell",
+   "grantor": "Waddell Strain, et al",
+   "kind": "option to acquire an O&GL",
+   "inst_date": "2 13 84",
+   "file_date": "3 12 84",
+   "file_time": "",
+   "book": "238",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, et al Ed Homan",
+   "grantor": "Waddell Strain, et al",
+   "kind": "option to acquire an O&GL",
+   "inst_date": "2 13 84",
+   "file_date": "3 12 84",
+   "file_time": "",
+   "book": "238",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, et al Larry Waddell",
+   "grantor": "Waddell Strain, et al",
+   "kind": "option to acquire an O&GL",
+   "inst_date": "2 13 84",
+   "file_date": "3 12 84",
+   "file_time": "",
+   "book": "238",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, et al Geraldine",
+   "grantor": "Waddell Strain, et al",
+   "kind": "option to acquire an O&GL",
+   "inst_date": "2 13 84",
+   "file_date": "3 12 84",
+   "file_time": "",
+   "book": "238",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Straud, Wayne D.",
+   "grantor": "James L. Decker, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 22 84",
+   "file_date": "3 27 84",
+   "file_time": "",
+   "book": "238",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, et al Ed Homan",
+   "grantor": "Wadell Strain, et ux",
+   "kind": "Royalty Deed",
+   "inst_date": "5 25 84",
+   "file_date": "5 30 84",
+   "file_time": "",
+   "book": "241",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, et al Larry Waddell",
+   "grantor": "Wadell Strain, et ux",
+   "kind": "Royalty Deed",
+   "inst_date": "5 25 84",
+   "file_date": "5 30 84",
+   "file_time": "",
+   "book": "241",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, et ux Gordon",
+   "grantor": "Flag-Relfern Oil Co.",
+   "kind": "Rel of O&GL",
+   "inst_date": "6 19 84",
+   "file_date": "6 21 84",
+   "file_time": "",
+   "book": "241",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, Ed Homan, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "7 9 84",
+   "file_date": "7 17 84",
+   "file_time": "",
+   "book": "242",
+   "page": "706",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, et ux Garson Campbell",
+   "grantor": "Frank Gordon Stone, et ux aka Gordon Stone, et al",
+   "kind": "Gift mineral Deed",
+   "inst_date": "9 26 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, et al Carolyn",
+   "grantor": "Frank Gordon Stone, et ux aka Gordon Stone",
+   "kind": "Gift mineral Deed",
+   "inst_date": "9 26 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stuckut, et al James Lamar, Jr.",
+   "grantor": "James Lamar Stuckut, Jr., et al",
+   "kind": "Partial Extension of O&GL",
+   "inst_date": "8 28 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, et al Ed Homan",
+   "grantor": "Waddell Strain, et al",
+   "kind": "option to acquire O&GL",
+   "inst_date": "6 19 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, et al Larry Waddell",
+   "grantor": "Waddell Strain, et al",
+   "kind": "option to acquire O&GL",
+   "inst_date": "6 19 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strain, et al Waddell",
+   "grantor": "Waddell Strain, et al",
+   "kind": "option to acquire O&GL",
+   "inst_date": "6 19 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Straub, et al R. L.",
+   "grantor": "Robert Jeffcoat, et al",
+   "kind": "Builder & Mechanic Lien contract",
+   "inst_date": "8 15 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "309",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 23 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Land description column has 'See Record' on each line; acres column blank. Handwritten, some entries hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1838,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01BXS4za6jhXmSKowWteAneK"
+ },
+ "read": "2026-10-15 14:11"
+}

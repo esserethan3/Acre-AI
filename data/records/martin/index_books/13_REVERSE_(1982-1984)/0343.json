@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 343,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phipps, et al, Julie Ann",
+   "grantor": "William Kreuger",
+   "kind": "Part Rel O&GL",
+   "inst_date": "11 14 82",
+   "file_date": "10 6 83",
+   "file_time": "",
+   "book": "232",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Don",
+   "grantor": "Lewis & Atkins Oil & Gas, Inc.",
+   "kind": "Partial assign O&G Lse",
+   "inst_date": "12 26 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Edgar",
+   "grantor": "Tom Phillips, Jr.",
+   "kind": "St. D.",
+   "inst_date": "1 25 84",
+   "file_date": "2 8 84",
+   "file_time": "",
+   "book": "237",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Platt, et al, C. Ronald",
+   "grantor": "Discovery operating Inc",
+   "kind": "Assign",
+   "inst_date": "2 10 84",
+   "file_date": "2 27 84",
+   "file_time": "",
+   "book": "237",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Platt, et al, C. Ronald",
+   "grantor": "Discovery operating, Inc",
+   "kind": "Assign",
+   "inst_date": "1 20 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Plunkett, et al, Johnny",
+   "grantor": "Bob Wiggins",
+   "kind": "Mineral Deed & Royalty Transfer",
+   "inst_date": "4 11 84",
+   "file_date": "4 16 84",
+   "file_time": "",
+   "book": "239",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Plunkett, et al, Joyce",
+   "grantor": "Bob Wiggins",
+   "kind": "Mineral Deed & Royalty Transfer",
+   "inst_date": "4 11 84",
+   "file_date": "4 16 84",
+   "file_time": "",
+   "book": "239",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pfluger, et al, Susan M., Marshall Trustee",
+   "grantor": "The Superior Oil Co., et al",
+   "kind": "Rel of O&GL",
+   "inst_date": "6 2 84",
+   "file_date": "6 22 84",
+   "file_time": "",
+   "book": "242",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Juanita, A-I-F",
+   "grantor": "Michael Van Huss, ate, Wm. Van Huss Jr, ate, E. Michael Van Huss",
+   "kind": "Stipulation of Interest conveying of Surface",
+   "inst_date": "7 23 84",
+   "file_date": "7 26 84",
+   "file_time": "",
+   "book": "243",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, et al, Windi, 1983 Trust",
+   "grantor": "Integrity Bank Ft Worth NA, Guardian, etc",
+   "kind": "Right to Gd 1/2 Int",
+   "inst_date": "9 26 84",
+   "file_date": "10 8 84",
+   "file_time": "",
+   "book": "246",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips, Samuel, Dec'd",
+   "grantor": "Est of",
+   "kind": "F/C Probate Proceeding",
+   "inst_date": "8 30 84",
+   "file_date": "12 28 84",
+   "file_time": "",
+   "book": "249",
+   "page": "563",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 77 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Remaining lines blank. Handwritten, some entries hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1241,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

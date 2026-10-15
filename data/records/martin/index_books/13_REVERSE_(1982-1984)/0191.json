@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 191,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hays, et al, Greg",
+   "grantor": "Doug Tull d/b/a Tull Oil & Gas Co",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "12 29 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "608",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazarian, et al, Edwards",
+   "grantor": "Doug Tull d/b/a Tull Oil & Gas Co",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "12 29 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "608",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hasting, et al, Morris Ray",
+   "grantor": "Lewis A. Atkins Oil & Gas Inc",
+   "kind": "Assign. O.R. Royalty",
+   "inst_date": "11 26 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hatch, Edessa",
+   "grantor": "Edessa Hatch, et al",
+   "kind": "Q C Deed",
+   "inst_date": "2 8 84",
+   "file_date": "3 1 84",
+   "file_time": "",
+   "book": "237",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, et al, Leonard Clifton, Jr.",
+   "grantor": "L.C. Hazelwood, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "5 28 84",
+   "file_date": "6 1 84",
+   "file_time": "",
+   "book": "241",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, et al, Leonard Clifton, Jr.",
+   "grantor": "L.C. Hazelwood, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "5 28 84",
+   "file_date": "6 1 84",
+   "file_time": "",
+   "book": "241",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, Claudia Collier, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "6 18 84",
+   "file_date": "6 29 84",
+   "file_time": "",
+   "book": "242",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, Claudia Collier, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Letters Testamentary",
+   "inst_date": "6 18 84",
+   "file_date": "6 29 84",
+   "file_time": "",
+   "book": "242",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, et ux, Wally C.",
+   "grantor": "Herman O. Cain, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 6 84",
+   "file_date": "7 13 84",
+   "file_time": "",
+   "book": "242",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, R.R.",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "2 8 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "734",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, Ruth D.",
+   "grantor": "Terrel Pinkston Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "8 31 84",
+   "file_date": "9 5 84",
+   "file_time": "",
+   "book": "245",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hauser, et al, Martin",
+   "grantor": "R.K. Petroleum Corp",
+   "kind": "Assign of Int. in O&G L?",
+   "inst_date": "11 1 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "585",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 57. Columns include Description of Land, No. of Acres (blank). Hazelwood 'Ruth D.' surname appears partly struck/overwritten but treated as an entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1366,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

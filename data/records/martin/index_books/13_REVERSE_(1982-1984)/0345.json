@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 345,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Powell, et al, Elgan L.",
+   "grantor": "Earl B Powell (In Re: Est of Jane Bowen Powell Dec'd)",
+   "kind": "Deed of appointment",
+   "inst_date": "1 23 84",
+   "file_date": "5 21 84",
+   "file_time": "",
+   "book": "240",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, et al, Elgan L.",
+   "grantor": "Earl B Powell, Trustee, et al",
+   "kind": "Deed of appoint of Trustee",
+   "inst_date": "1 23 84",
+   "file_date": "5 21 84",
+   "file_time": "",
+   "book": "240",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poole, John",
+   "grantor": "Federal Dep Ins Corp",
+   "kind": "Sub appoint of trustee",
+   "inst_date": "8 - 84",
+   "file_date": "8 10 84",
+   "file_time": "",
+   "book": "244",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Poole, John",
+   "grantor": "Federal Dep Ins Corp",
+   "kind": "Sub appoint of trustee",
+   "inst_date": "8 - 84",
+   "file_date": "8 10 84",
+   "file_time": "",
+   "book": "244",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, et al, Elgan L.",
+   "grantor": "Exxon Corp.",
+   "kind": "Rel of Lease",
+   "inst_date": "8 21 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Powell, Jessie Ann Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "C/R Probate Proceedings O&G Water",
+   "inst_date": "9 14 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Polson, et al, Kenneth A. A.J. F",
+   "grantor": "Board of Regents of the University of Texas System etc",
+   "kind": "easement Pipeline",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79. Heading: Reverse General Index to Deeds, Martin County, Texas. The first three lines (Postlethwaite, et al Anse Moon; Porter, et al Hal C.; Pollock, et al James V.; grantor Henry Helding Co., partial assign O&G R Int, 5 9 84, filed 5 11 84, Book 240 p 426) are struck through and left out. The last line has no dates, book or page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 879,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Augxi2iGuZAYb4SJDK9nmv"
+ },
+ "read": "2026-10-15 14:11"
+}

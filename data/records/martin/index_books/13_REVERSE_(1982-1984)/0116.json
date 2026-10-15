@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 116,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in grantee index. It is a blank Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, etc.' (Cottco Universal Index No. 1-4, 1961). None of the ruled lines carries a handwritten or typed entry, so there are no rows to transcribe. The printed columns are 'Column 2', 'Page', 'Enter Names First in Column 1' and 'Page'. The right-hand key table lists mixed-group page references: E Page 99, F Page 101, G Page 103, H Page 105, I-J Page 107, K Page 109. The tab on the right edge reads 'E to K Corporations, Firms and Special'. The bottom of the page has printed instructions numbered 1-9 for the 'Cottco Universal - The Adaptable Index'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 289,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

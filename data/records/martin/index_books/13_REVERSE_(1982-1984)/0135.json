@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 135,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Farmer, et al John G.",
+   "grantor": "Apl Johnson Explor and Prod Corp",
+   "kind": "Declaration and Stipulating Int",
+   "inst_date": "12 10 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmer, et al John G.",
+   "grantor": "Warren F. Johnston",
+   "kind": "Declaration and Stipulating Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmer, et al John G.",
+   "grantor": "Roberta Holmer",
+   "kind": "Declar and Stip plat",
+   "inst_date": "6 15 83",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "531",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 15 at top right. The description-of-land column reads 'See Record' on each line (put in remarks). The acres column is blank. Only three entries on the page; the rest is blank. Grantor on line 1 is hard to read ('Apl Johnson Explor and Prod Corp' is a best guess). The kind-of-instrument text overlaps and is partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 462,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01J6TzLhCmJVyurthQD5pXyt"
+ },
+ "read": "2026-10-15 14:11"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 76,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Craig, Dean Sprawls",
+   "grantor": "Alma Jeanne Tanner",
+   "kind": "Quitclaim Deed",
+   "inst_date": "2 17 84",
+   "file_date": "2 24 84",
+   "file_time": "",
+   "book": "237",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, Mary Sweetan, Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "Exemplification",
+   "inst_date": "2 21 84",
+   "file_date": "2 29 84",
+   "file_time": "",
+   "book": "237",
+   "page": "698",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craddick, etal Thomas R.",
+   "grantor": "Staley Gas Co., Inc",
+   "kind": "Assign of O+GL",
+   "inst_date": "2 29 84",
+   "file_date": "4 9 84",
+   "file_time": "",
+   "book": "239",
+   "page": "133",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cramer, Ralph P.",
+   "grantor": "C+R Development, Inc.",
+   "kind": "W.D.",
+   "inst_date": "3 1 84",
+   "file_date": "4 17 84",
+   "file_time": "",
+   "book": "239",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cravens, etal George D., Decd",
+   "grantor": "In Re: Est of",
+   "kind": "F/C Probate Proceedings",
+   "inst_date": "7 31 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Creamer, Donald R.",
+   "grantor": "Peggy O'Leary",
+   "kind": "Assign of ORRoyalnt",
+   "inst_date": "10 2 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "59",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surnames Cr-. The remainder of the page is blank. Kind-of-instrument entries are cramped and partly hard to read. The Description of Land column reads 'See Record' on every row, and I put it in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 715,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019WfxdP31E4xHHMLHvaQ42d"
+ },
+ "read": "2026-10-15 14:11"
+}

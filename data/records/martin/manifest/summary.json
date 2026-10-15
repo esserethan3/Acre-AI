@@ -1,5 +1,5 @@
 {
- "built": "2026-10-15 23:25",
+ "built": "2026-10-15 23:43",
  "by_series": {
   "ACL": {
    "files": 22,
@@ -133,12 +133,12 @@
    "bytes": 3044646194,
    "unpaged_files": 21,
    "ext .xlsx": 21,
-   "files_counted": 68,
-   "page_occurrences": 48052,
-   "unique_pages": 48052,
+   "files_counted": 80,
+   "page_occurrences": 57938,
+   "unique_pages": 57938,
    "ext .pdf": 53,
    "ext .tif": 4342,
-   "paged_files_unknown_count": 4327
+   "paged_files_unknown_count": 4315
   },
   "State Tax Lein": {
    "files": 1,
@@ -151,21 +151,23 @@
   "Updated OPR Indexes": {
    "files": 60,
    "bytes": 60098892,
-   "paged_files_unknown_count": 60,
+   "files_counted": 60,
+   "page_occurrences": 24068,
+   "unique_pages": 24068,
    "ext .pdf": 60
   }
  },
  "total": {
   "files": 52155,
   "bytes": 88415972993,
-  "files_counted": 2259,
-  "page_occurrences": 1462776,
-  "unique_pages": 1462776,
+  "files_counted": 2331,
+  "page_occurrences": 1496730,
+  "unique_pages": 1496730,
   "ext .pdf": 2220,
   "ext .tif": 49457,
   "unpaged_files": 477,
   "ext .xlsx": 49,
-  "paged_files_unknown_count": 49419,
+  "paged_files_unknown_count": 49347,
   "exact_duplicate_files": 2,
   "ext .docx": 428,
   "ext .jpg": 1

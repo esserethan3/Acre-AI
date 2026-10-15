@@ -367,12 +367,19 @@ def court_index(county: str) -> dict:
     return out
 
 
+COURT_NAME_CAP = 25    # a name on more land suits than this is an operator or a lender, not a sign of one tract
+
+
 def court_records_for(county: str, chain: set) -> tuple[list[dict], list[dict]]:
-    """Probate causes whose decedent, and land suits a party to which, is a name in the tract's chain."""
+    """Probate causes whose decedent, and land suits a party to which, is a name in the tract's chain. A name
+    that is a party to more than COURT_NAME_CAP of the county's land suits ties none of them to a tract."""
     ix = court_index(county)
     hits: dict = {"probate": {}, "court": {}}
     for n in chain:
-        for kind, i in ix["by_name"].get(n, []):
+        found = ix["by_name"].get(n, [])
+        if sum(1 for kind, _ in found if kind == "court") > COURT_NAME_CAP:
+            found = [(kind, i) for kind, i in found if kind != "court"]
+        for kind, i in found:
             hits[kind].setdefault(i, set()).add(n)
     probate = [{**ix["probate"][i], "match": "NAME ONLY", "match_why": f"the decedent is a party in the tract's chain ({', '.join(sorted(ns))})"}
                for i, ns in sorted(hits["probate"].items())]
@@ -387,7 +394,7 @@ def court_records_for(county: str, chain: set) -> tuple[list[dict], list[dict]]:
 # tract's page opens on it at once. It is served only while it was built from the county's current
 # instrument, probate and court files and the current matcher; otherwise the tract is matched live.
 PROPERTY_FILES = os.path.join(ROOT, "cad_local", "property_files")
-MATCH_VERSION = "pf-1"
+MATCH_VERSION = "pf-2"
 _PF_CACHE: dict = {}
 
 

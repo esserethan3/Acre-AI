@@ -204,6 +204,11 @@ def parse_lines(lines: list[str], source: str) -> tuple[list[dict], dict]:
         if not g1 and not g2:
             tally["return-address lines"] += 1
     if cur: out.append(cur)
+    _finish(out)
+    return out, dict(tally)
+
+
+def _finish(out: list[dict]) -> None:
     for r in out:
         r["_legal"] = parse_legal(r["legal_raw"])
         r["found"] = True
@@ -218,7 +223,43 @@ def parse_lines(lines: list[str], source: str) -> tuple[list[dict], dict]:
         for i, (pg, r) in enumerate(items):
             nxt = items[i + 1][0] if i + 1 < len(items) else None
             r["pages"] = (nxt - pg) if nxt and 0 < nxt - pg <= 60 else None
-    return out, dict(tally)
+
+
+def is_vol_page_index(path: str) -> bool:
+    """The vendor's VOL/PAGE INDEX report, which stands in for the numeric return log in two months of
+    2017 (filed under the same 'NUMERIC' name)."""
+    try:
+        import docx
+        head = " ".join(p.text for p in docx.Document(path).paragraphs[:4]).upper()
+    except Exception:
+        return False
+    return "VOL/PAGE INDEX" in head
+
+
+def vol_page_index(path: str, source: str) -> list[dict]:
+    """Instruments from a VOL/PAGE INDEX report: one line a party, the instrument number repeated on each,
+    the columns where its header puts them (number, grantor, grantee, volume, page, type, recorded date,
+    instrument date, description)."""
+    import docx
+    out: dict = {}; hdr = None
+    for p in docx.Document(path).paragraphs:
+        t = p.text.replace("\xa0", " ")
+        if t.startswith("NUMBR"):
+            hdr = {k: t.index(k) for k in ("GRANTOR", "GRANTEE", "VOL/", "PAGE", "TYPE")}
+            hdr["DATE"] = t.index("DATE"); hdr["DATE2"] = t.index("DATE", hdr["DATE"] + 4); hdr["DESC"] = t.index("SUBDIVISION")
+            continue
+        m = re.match(r"(\d{6})\s", t)
+        if not m or not hdr:
+            continue
+        f = lambda a, b=None: (t[hdr[a]:hdr[b]] if b else t[hdr[a]:]).strip()
+        r = out.setdefault(m.group(1), {"file_no": m.group(1), "type_code": f("TYPE", "DATE"), "volume": f("VOL/", "PAGE").lstrip("0"),
+                                        "page": f("PAGE", "TYPE").lstrip("0"), "file_date_raw": f("DATE", "DATE2"), "file_time": "",
+                                        "inst_date_raw": f("DATE2", "DESC"), "legal_raw": f("DESC"), "_grantors": [], "_grantees": [], "source": source})
+        g1, g2 = f("GRANTOR", "GRANTEE"), f("GRANTEE", "VOL/")
+        if g1: r["_grantors"].append(g1)
+        if g2: r["_grantees"].append(g2)
+    rows = list(out.values()); _finish(rows)
+    return rows
 
 
 def is_numeric_log(path: str) -> bool:
@@ -293,6 +334,21 @@ def main() -> None:
             records[r["file_no"]] = r
         by_year[year] += len(rows)
         print(f"{year}: {len(rows):6,d} instruments from {os.path.relpath(path, a.src)}" + (f"  skipped {tally}" if tally.get("lines outside an instrument") else ""), flush=True)
+    # two months of 2017 came as the VOL/PAGE INDEX report under the numeric log's name: the same instruments, full party names
+    for y in sorted(os.listdir(a.src)):
+        d = os.path.join(a.src, y)
+        if not os.path.isdir(d) or not re.match(r"\d{4}", y): continue
+        for root, _, files in os.walk(d):
+            for f in sorted(files):
+                path = os.path.join(root, f)
+                if f.lower().endswith(".docx") and "numeric" in f.lower() and is_vol_page_index(path):
+                    rows = vol_page_index(path, f"LGS vol/page index {f}"); added = 0
+                    for r in rows:
+                        r["retrieved"] = today; r["index_year"] = y[:4]
+                        if r["file_no"] in records: dup += 1
+                        else: added += 1; records[r["file_no"]] = r
+                    by_year[y[:4]] += added
+                    print(f"{y[:4]}: {len(rows):6,d} instruments from {os.path.relpath(path, a.src)} (vol/page index), {added:,d} added", flush=True)
     # the monthly numeric index PDFs the vendor's web system prints from 2020 on (a different report from the return log)
     from lgs_grantorindex import is_instrument_index, parse_pdf
     for y in sorted(os.listdir(a.src)):

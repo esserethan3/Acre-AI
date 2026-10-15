@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 107,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gaskin, Ola Mae",
+   "grantor": "Stanley A. Lewis, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 17 49",
+   "file_date": "7 12 49",
+   "file_time": "",
+   "book": "56",
+   "page": "383",
+   "remarks": "E/2 of SE/4 Sec. 34, B-37, T1N"
+  },
+  {
+   "grantee": "Gaultney, Mrs. C. L.",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel",
+   "inst_date": "7 18 49",
+   "file_date": "8 1 49",
+   "file_time": "",
+   "book": "16",
+   "page": "499",
+   "remarks": "S/2 Sec. 38, SW/4 Sec. 25, B-35, T-3N"
+  },
+  {
+   "grantee": "Garland, Edwin",
+   "grantor": "Gertrude White Vance",
+   "kind": "W.D.",
+   "inst_date": "8 15 50",
+   "file_date": "9 9 50",
+   "file_time": "",
+   "book": "59",
+   "page": "182",
+   "remarks": "Lots 9 & 10, B-15, n/addn, Stanton"
+  },
+  {
+   "grantee": "Garner, N. B.",
+   "grantor": "Ted Weiner",
+   "kind": "Min. D.",
+   "inst_date": "10 18 50",
+   "file_date": "10 30 50",
+   "file_time": "",
+   "book": "59",
+   "page": "469",
+   "remarks": "S/2, SE/4, Sec 48, B-36, T-2N"
+  },
+  {
+   "grantee": "Garland, Edwin",
+   "grantor": "G. A. Eiland",
+   "kind": "Roy. D.",
+   "inst_date": "2 2 51",
+   "file_date": "2 8 51",
+   "file_time": "",
+   "book": "61",
+   "page": "211",
+   "remarks": "S/2, NE/4, S-34, B-36, T-1S"
+  },
+  {
+   "grantee": "Garner, N. B.",
+   "grantor": "Stanley Weiner",
+   "kind": "Roy. D.",
+   "inst_date": "7 18 51",
+   "file_date": "9 17 51",
+   "file_time": "",
+   "book": "64",
+   "page": "113",
+   "remarks": "Sec 10, B-36, T-1S"
+  },
+  {
+   "grantee": "Garcia, Raymond",
+   "grantor": "W. A. Kaderli",
+   "kind": "War. D.",
+   "inst_date": "11 6 51",
+   "file_date": "11 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "329",
+   "remarks": "Lot 6, B-72, Stanton"
+  },
+  {
+   "grantee": "Garwood, et al, St. John, Trustee",
+   "grantor": "W. E. Parry",
+   "kind": "Assign.",
+   "inst_date": "11 6 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garwood, Trustee, et al, Ellen Clayton",
+   "grantor": "W. E. Parry",
+   "kind": "Assign.",
+   "inst_date": "11 6 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "13",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 33, Reverse General Index to Deeds, Martin County, Texas. Grantee index with surname/given name columns; no time of filing column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1031,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

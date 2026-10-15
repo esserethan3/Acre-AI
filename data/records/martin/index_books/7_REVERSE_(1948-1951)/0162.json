@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 162,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Knight, Jack",
+   "grantor": "John Atchison",
+   "kind": "W.D.",
+   "inst_date": "2 10 48",
+   "file_date": "2 23 48",
+   "file_time": "",
+   "book": "53",
+   "page": "581-2",
+   "remarks": "W/2 Lots 6 & 7 in Blk 2, No Addn."
+  },
+  {
+   "grantee": "Knox, George Holcott",
+   "grantor": "Kitta Belle Holcott Knox et vir",
+   "kind": "Assignment",
+   "inst_date": "5 4 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "54",
+   "page": "487",
+   "remarks": "N/2 Sec 5, Blk 38, T1N"
+  },
+  {
+   "grantee": "Klapproth, Chas. L.",
+   "grantor": "R. W. Hamilton",
+   "kind": "R.D.",
+   "inst_date": "5 27 48",
+   "file_date": "6 11 48",
+   "file_time": "",
+   "book": "54",
+   "page": "532",
+   "remarks": "Sec 34, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Knapp, Joseph H.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "72",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Knox, Kitta Belle Wolcott",
+   "grantor": "State of Texas",
+   "kind": "Out of Leg. Rating",
+   "inst_date": "7 23 50",
+   "file_date": "7 27 50",
+   "file_time": "",
+   "book": "58",
+   "page": "24",
+   "remarks": "Rt. Leg. 245, Dickens Co. Sch. Ld.; 37.3 acres"
+  },
+  {
+   "grantee": "Klucker, et al, Frank C.",
+   "grantor": "Eva Klucker",
+   "kind": "Dec. of Probate Proceedings",
+   "inst_date": "9 21 50",
+   "file_date": "10 9 50",
+   "file_time": "",
+   "book": "59",
+   "page": "325",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knight, Trustee, Vera",
+   "grantor": "Margaret Scharf",
+   "kind": "N. Roy. Deed",
+   "inst_date": "4 9 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "62",
+   "page": "238",
+   "remarks": "S/2, Sec 53, Bl A, B&C Sur."
+  },
+  {
+   "grantee": "Knight, et al, William G.",
+   "grantor": "Big Basin Lease & Roy Co",
+   "kind": "Assign.",
+   "inst_date": "5 21 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "22",
+   "page": "246",
+   "remarks": "Lot 7, B-82, Stanton"
+  },
+  {
+   "grantee": "Klapproth, Chas. L.",
+   "grantor": "Carl Powell, et ux",
+   "kind": "Min. D.",
+   "inst_date": "6 22 51",
+   "file_date": "7 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "518",
+   "remarks": "NW/4, Sec 34, Bl 35, T-2-N; SE/4, Sec 5, Bl 35, T-1-N"
+  },
+  {
+   "grantee": "Knight, et al, Vera Wills",
+   "grantor": "Margaret Scharf, et vir",
+   "kind": "Roy. D.",
+   "inst_date": "4 9 51",
+   "file_date": "5 4 51",
+   "file_time": "",
+   "book": "62",
+   "page": "240",
+   "remarks": "S-1/2 Sec 53, B-A, B&C Sur."
+  }
+ ],
+ "notes": "Page 91, Reverse General Index to Deeds, Martin County, Texas. Handwritten, some readings uncertain. No filing times column filled. No struck-through lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1211,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

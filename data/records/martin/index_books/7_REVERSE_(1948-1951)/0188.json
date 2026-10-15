@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 188,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martin County",
+   "grantor": "Elizabeth Sedgwick",
+   "kind": "RWE",
+   "inst_date": "7 11 51",
+   "file_date": "7 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "250",
+   "remarks": "Part Lge. 252, Ward Co. School Ld."
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "S.C. Stewart, et ux",
+   "kind": "RWE",
+   "inst_date": "7 13 51",
+   "file_date": "7 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "254",
+   "remarks": "Part Sec 17, B-37, T-2-N"
+  },
+  {
+   "grantee": "Martin Co. Underground Water Cons. Dist. #1",
+   "grantor": "A. E. Pittman",
+   "kind": "Minutes Water Board",
+   "inst_date": "6 27 51",
+   "file_date": "7 20 51",
+   "file_time": "",
+   "book": "63",
+   "page": "265",
+   "remarks": "Re: ; See Record"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Kirk Pitts",
+   "kind": "RWE",
+   "inst_date": "8 16 51",
+   "file_date": "8 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "393",
+   "remarks": "Pt of SW/4, Sec 10, B-34, T-3N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Luna Kolb",
+   "kind": "RWE",
+   "inst_date": "10 18 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "249",
+   "remarks": "Pt of Sec 17 and Pt of 8, B-36, T-2N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "T. J. Madison",
+   "kind": "RWE",
+   "inst_date": "10 18 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "249",
+   "remarks": "Pt of SE/4, Sec 17, B-36, T-2N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Zeb Womack",
+   "kind": "RWE",
+   "inst_date": "10 18 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "250",
+   "remarks": "Pt of Sec 16, B-36, T-2N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Columns also include Description of Land and No. of Acres (acres blank). Page 265 in row 3 is overwritten/circled. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 812,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

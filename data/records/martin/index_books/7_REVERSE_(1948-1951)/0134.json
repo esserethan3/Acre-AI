@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 134,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henson, Mrs Luella",
+   "grantor": "John Atchison, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 23 48",
+   "file_date": "1 31 48",
+   "file_time": "",
+   "book": "53",
+   "page": "542",
+   "remarks": "Lot 2, Blk \"H\" N. Stanton"
+  },
+  {
+   "grantee": "Henson, Lou Annie",
+   "grantor": "J. A. Wilson Sr, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 18 48",
+   "file_date": "3 23 48",
+   "file_time": "",
+   "book": "54",
+   "page": "378",
+   "remarks": "Lot 2, Blk \"B\" North Addition"
+  },
+  {
+   "grantee": "Henson, J. E.",
+   "grantor": "Evergreen Cemetery Ass'n",
+   "kind": "W.D.",
+   "inst_date": "3 16 44",
+   "file_date": "4 16 48",
+   "file_time": "",
+   "book": "54",
+   "page": "449",
+   "remarks": "E1/2 Lot 107, Blk 61"
+  },
+  {
+   "grantee": "Henson, et ux, J. L.",
+   "grantor": "Paul L. Davis",
+   "kind": "Rel. Oil & Gas L.",
+   "inst_date": "4 20 48",
+   "file_date": "6 16 48",
+   "file_time": "",
+   "book": "14",
+   "page": "285",
+   "remarks": "E/2 Sec. 26, Blk 36, T-2-N"
+  },
+  {
+   "grantee": "Henson, et ux, Leman",
+   "grantor": "Jno. Atchison",
+   "kind": "Rel. V.L.",
+   "inst_date": "12 20 48",
+   "file_date": "12 21 48",
+   "file_time": "",
+   "book": "55",
+   "page": "467",
+   "remarks": "Lots 9 & 10, Blk J, North Addn. Stanton"
+  },
+  {
+   "grantee": "Henson, Luella",
+   "grantor": "Jno. Atchison",
+   "kind": "Rel. V.L.",
+   "inst_date": "12 22 48",
+   "file_date": "12 23 48",
+   "file_time": "",
+   "book": "55",
+   "page": "470",
+   "remarks": "Lot 3, Blk \"H\", North Addn. Stanton"
+  },
+  {
+   "grantee": "Henson & R.C. Hedrick, F. W.",
+   "grantor": "J. D. Smith, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 27 50",
+   "file_date": "1 27 50",
+   "file_time": "",
+   "book": "58",
+   "page": "22",
+   "remarks": "Blocks A-22 & A-27, East Addn. Stanton"
+  },
+  {
+   "grantee": "Henson, F. W.",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "4 4 49",
+   "file_date": "4 11 50",
+   "file_time": "",
+   "book": "57",
+   "page": "575",
+   "remarks": "all of Lot 94, Blk 68"
+  },
+  {
+   "grantee": "Henson, F. W.",
+   "grantor": "R. C. Hedrick, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 10 50",
+   "file_date": "4 11 50",
+   "file_time": "",
+   "book": "57",
+   "page": "576",
+   "remarks": "B-A-22, E. Addn. Stanton"
+  },
+  {
+   "grantee": "Henderson, W. Dave",
+   "grantor": "L. C. Wahlenmaier",
+   "kind": "Ray D.",
+   "inst_date": "5 11 50",
+   "file_date": "5 16 50",
+   "file_time": "",
+   "book": "58",
+   "page": "172",
+   "remarks": "Sec 13, B-39, T-1-N"
+  },
+  {
+   "grantee": "Henderson, W. Dave",
+   "grantor": "Fay Wade, et ux",
+   "kind": "Ray D.",
+   "inst_date": "5 12 50",
+   "file_date": "6 9 50",
+   "file_time": "",
+   "book": "58",
+   "page": "280",
+   "remarks": "Lots 12, Leag 259, A-570, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Henson, M.",
+   "grantor": "Velma Heidelberg, et vir",
+   "kind": "Q-C-D.",
+   "inst_date": "8 1 50",
+   "file_date": "8 19 50",
+   "file_time": "",
+   "book": "58",
+   "page": "564",
+   "remarks": "NE/4, Sec 1, B-37, T-1-N"
+  },
+  {
+   "grantee": "Henson, et ux, M.",
+   "grantor": "Magnolia Pet Co.",
+   "kind": "Rel O&GL",
+   "inst_date": "8 22 50",
+   "file_date": "8 31 50",
+   "file_time": "",
+   "book": "19",
+   "page": "189",
+   "remarks": "NE/4, Sec 1, B-37, T-1-N"
+  },
+  {
+   "grantee": "Henson, Lavana",
+   "grantor": "Magnolia Pet. Co.",
+   "kind": "Rel O&GL",
+   "inst_date": "8 22 50",
+   "file_date": "8 31 50",
+   "file_time": "",
+   "book": "19",
+   "page": "200",
+   "remarks": "NW/4, Sec 1, B-37, T-1-N; Lots 3, Leag 257"
+  },
+  {
+   "grantee": "Henderson, W. Dave",
+   "grantor": "D. C. Cheesman",
+   "kind": "Min D.",
+   "inst_date": "11 16 50",
+   "file_date": "11 20 50",
+   "file_time": "",
+   "book": "59",
+   "page": "575",
+   "remarks": "Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Henson, J. L.",
+   "grantor": "J. A. Eiland & Poe Woodland",
+   "kind": "W.D.",
+   "inst_date": "11 22 50",
+   "file_date": "12 6 50",
+   "file_time": "",
+   "book": "60",
+   "page": "134",
+   "remarks": "Lot 10, Blk-4, Park Place Addn"
+  },
+  {
+   "grantee": "Henson, J. L.",
+   "grantor": "L. M. Wilkinson, et al",
+   "kind": "W.D.",
+   "inst_date": "3 19 51",
+   "file_date": "4 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "491",
+   "remarks": "Lot 9, B-4, Park Place Addn, Pt of"
+  },
+  {
+   "grantee": "Henry, E. A.",
+   "grantor": "John Atchison, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 1 51",
+   "file_date": "5 10 51",
+   "file_time": "",
+   "book": "62",
+   "page": "268",
+   "remarks": "SE/4, Sec 13, B-36, T-1-S"
+  },
+  {
+   "grantee": "Henson, et ux, Louis D.",
+   "grantor": "Louis V. Thompson",
+   "kind": "W.D.",
+   "inst_date": "7 12 51",
+   "file_date": "7 24 51",
+   "file_time": "",
+   "book": "62",
+   "page": "570",
+   "remarks": "Lot 8, B-3, Park Place Ad."
+  },
+  {
+   "grantee": "Henson, Elvie",
+   "grantor": "H. S. Blocker, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 12 51",
+   "file_date": "9 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "100",
+   "remarks": "Lot 10, B-4, Relglen Addn"
+  }
+ ],
+ "notes": "Page 61, Reverse General Index to Deeds, Martin County, Texas. Handwritten. Remaining lines blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2290,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

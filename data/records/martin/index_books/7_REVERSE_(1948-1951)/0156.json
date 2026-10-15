@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 156,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Judon, et al, Carrie Mae",
+   "grantor": "W. O. Jones, et al",
+   "kind": "Dee & Agree",
+   "inst_date": "8 - 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "462",
+   "remarks": "Sec 38, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 83 of the Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only the first line has an entry; the rest of the page is blank. The kind of instrument is hard to read and may be 'Dee & Agree'. The day of instrument is a dash (not given). The filing month is read as 10. Faint show-through marks appear on the page but are not entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 259,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

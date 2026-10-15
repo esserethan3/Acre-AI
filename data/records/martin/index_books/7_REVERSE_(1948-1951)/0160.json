@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 160,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kelly, Ray",
+   "grantor": "Gertrude W. Vance, Little Avis",
+   "kind": "W.D.",
+   "inst_date": "9 29 51",
+   "file_date": "11 5 51",
+   "file_time": "",
+   "book": "64",
+   "page": "290",
+   "remarks": "SE/4, Sec 10, B-36, T-1-S"
+  },
+  {
+   "grantee": "Kelly, Ray",
+   "grantor": "Baker, Willis",
+   "kind": "Release MML",
+   "inst_date": "12 19 51",
+   "file_date": "12 19 51",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "173",
+   "remarks": "part of Sec 14, B-36, T-1-S"
+  },
+  {
+   "grantee": "Keell & Elma Vinson, Ardel",
+   "grantor": "F. I. Madison, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 21 51",
+   "file_date": "12 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "426",
+   "remarks": "Lot 13, B-5, Ridgelea Addn"
+  }
+ ],
+ "notes": "Page number 87. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column split into surname and given name. Handwriting is hard to read in places, especially the third grantee and the grantors. Only three lines carry entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 428,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

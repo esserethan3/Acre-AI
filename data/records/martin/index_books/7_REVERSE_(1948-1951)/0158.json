@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 158,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kaderli, et ux, W.A.",
+   "grantor": "M. H. Hagaman et ux",
+   "kind": "2C.D.",
+   "inst_date": "9 6 48",
+   "file_date": "9 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "169",
+   "remarks": "Lot 8+9, Blk \"A\" N. Stanton"
+  },
+  {
+   "grantee": "Kaderli, W.A.",
+   "grantor": "S.B. Fletcher",
+   "kind": "W.D.",
+   "inst_date": "9 21 48",
+   "file_date": "10 9 48",
+   "file_time": "",
+   "book": "55",
+   "page": "223",
+   "remarks": "Lot 3, Blk L, N. Stanton"
+  },
+  {
+   "grantee": "Kaderli, N.",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "9 8 48",
+   "file_date": "11 3 48",
+   "file_time": "",
+   "book": "53",
+   "page": "328",
+   "remarks": "W/2 Lot 83, Blk 55, E. Cem. E/2"
+  },
+  {
+   "grantee": "Kalvin, Nathan",
+   "grantor": "S. M. Aronson",
+   "kind": "M.D.",
+   "inst_date": "4 4 49",
+   "file_date": "5 9 49",
+   "file_time": "",
+   "book": "56",
+   "page": "353",
+   "remarks": "Sec 36, Blk 36, T-2N."
+  },
+  {
+   "grantee": "Kaderli, W.A.",
+   "grantor": "A. W. Keisling, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 12 50",
+   "file_date": "1 12 50",
+   "file_time": "",
+   "book": "57",
+   "page": "268",
+   "remarks": "Pt. Blk. 13, Grishams Add'n Stanton"
+  },
+  {
+   "grantee": "Kahn, Edmund J.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min D.",
+   "inst_date": "9 26 50",
+   "file_date": "10 3 50",
+   "file_time": "",
+   "book": "59",
+   "page": "296",
+   "remarks": "all Sec 19, 25 & 26 d; W/2, Sec 20, B-36, T-3N"
+  },
+  {
+   "grantee": "Kahn, Edmund J.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min D.",
+   "inst_date": "9 26 50",
+   "file_date": "10 3 50",
+   "file_time": "",
+   "book": "59",
+   "page": "297",
+   "remarks": "W/2, Sec 20, B-36, T-3N"
+  },
+  {
+   "grantee": "Kahn, Edmund J.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min D.",
+   "inst_date": "9 26 50",
+   "file_date": "10 3 50",
+   "file_time": "",
+   "book": "59",
+   "page": "298",
+   "remarks": "all Sec 25+26, B-36, T-3N"
+  },
+  {
+   "grantee": "Kahn, Edmund J.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min D.",
+   "inst_date": "9 26 50",
+   "file_date": "10 3 50",
+   "file_time": "",
+   "book": "59",
+   "page": "300",
+   "remarks": "all Sec 19, B-36, T-3N"
+  },
+  {
+   "grantee": "Kaderli, et ux, W.A.",
+   "grantor": "B. C. Parrish, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 13 51",
+   "file_date": "1 17 51",
+   "file_time": "",
+   "book": "61",
+   "page": "100",
+   "remarks": "Lots 6+7, B-A, N/Stanton"
+  },
+  {
+   "grantee": "Kahn, Edmund J.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min D.",
+   "inst_date": "1 12 51",
+   "file_date": "1 20 51",
+   "file_time": "",
+   "book": "60",
+   "page": "418",
+   "remarks": "Sec 25+26, B-36, T-3N"
+  },
+  {
+   "grantee": "Kahn, Edmund J.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min D.",
+   "inst_date": "1 12 51",
+   "file_date": "1 20 51",
+   "file_time": "",
+   "book": "60",
+   "page": "419",
+   "remarks": "Sec 19, B-36, T-3N"
+  },
+  {
+   "grantee": "Kahn, Edmund J.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min D.",
+   "inst_date": "1 12 51",
+   "file_date": "1 20 51",
+   "file_time": "",
+   "book": "60",
+   "page": "420",
+   "remarks": "W/2, Sec 20, B-36, T-3N"
+  },
+  {
+   "grantee": "Kanne, L. E.",
+   "grantor": "A. L. Attaway",
+   "kind": "Roy D.",
+   "inst_date": "3 6 51",
+   "file_date": "3 23 51",
+   "file_time": "",
+   "book": "60",
+   "page": "634",
+   "remarks": "Sec 47, B-34, T-3N"
+  },
+  {
+   "grantee": "Kachlein, Jr, George L.",
+   "grantor": "Paul S. Oles",
+   "kind": "Roy D.",
+   "inst_date": "7 31 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "325",
+   "remarks": "Sec 9, B-38, T-1N"
+  }
+ ],
+ "notes": "Page 85 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Rest of page blank. Black punch-hole marks in left margin.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1699,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

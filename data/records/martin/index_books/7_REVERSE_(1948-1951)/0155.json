@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 155,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jones, et ux, Paul K.",
+   "grantor": "Mrs Lenorah B. Eyley, et al",
+   "kind": "W.D.",
+   "inst_date": "6 20 51",
+   "file_date": "6 20 51",
+   "file_time": "",
+   "book": "62",
+   "page": "470",
+   "remarks": "Lots 4, 5 & 6, B-8, Stanton"
+  },
+  {
+   "grantee": "Jones, R. D.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Roy D.",
+   "inst_date": "5 9 51",
+   "file_date": "7 2 51",
+   "file_time": "",
+   "book": "63",
+   "page": "201",
+   "remarks": "S/2, Sec 16, B-35, T-2N"
+  },
+  {
+   "grantee": "Jones, Jr., Paul K.",
+   "grantor": "Calvin Baker, et ux",
+   "kind": "Roy D.",
+   "inst_date": "7 16 51",
+   "file_date": "7 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "533",
+   "remarks": "Sec 24, B-36, T-1-S"
+  },
+  {
+   "grantee": "Jones, Frank B.",
+   "grantor": "Elma L. Slaughter, et al",
+   "kind": "W.D.",
+   "inst_date": "5 14 51",
+   "file_date": "8 9 51",
+   "file_time": "",
+   "book": "64",
+   "page": "1",
+   "remarks": "Sec 83, B-B, B&C"
+  },
+  {
+   "grantee": "Jones, James",
+   "grantor": "A. W. Heckler, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 18 51",
+   "file_date": "9 7 51",
+   "file_time": "",
+   "book": "63",
+   "page": "425",
+   "remarks": "Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Jones, James H.",
+   "grantor": "Lois C. Madison, et vir",
+   "kind": "Cov W.D.",
+   "inst_date": "7 3 51",
+   "file_date": "9 14 51",
+   "file_time": "",
+   "book": "63",
+   "page": "435",
+   "remarks": "S/2 of SE14, Sec 14, B-37, T-2N"
+  },
+  {
+   "grantee": "Jones, et al, W. O.",
+   "grantor": "Carrie mae Judson, et al",
+   "kind": "Decl. & Agree",
+   "inst_date": "8 - 51",
+   "file_date": "10 1 51",
+   "file_time": "",
+   "book": "63",
+   "page": "462",
+   "remarks": "Sec 38, B-36, T-2N; 'See sheet' note in margin"
+  },
+  {
+   "grantee": "Jones, Paul K.",
+   "grantor": "U. D. Pengle, et ux",
+   "kind": "Roy D.",
+   "inst_date": "10 3 51",
+   "file_date": "10 3 51",
+   "file_time": "",
+   "book": "64",
+   "page": "172",
+   "remarks": "NW/4, Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Jones, C. B.",
+   "grantor": "F. I. Madison, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 4 51",
+   "file_date": "10 8 51",
+   "file_time": "",
+   "book": "64",
+   "page": "194",
+   "remarks": "Lots 9 & 10, B-5, Ridglea addn"
+  },
+  {
+   "grantee": "Jones, Otie",
+   "grantor": "Methodist Church, Stanton, Trustees of First",
+   "kind": "W.D.",
+   "inst_date": "6 19 50",
+   "file_date": "12 3 51",
+   "file_time": "",
+   "book": "64",
+   "page": "328",
+   "remarks": "Lots 11, 12, 13, Blk 24, Stanton"
+  },
+  {
+   "grantee": "Jones, et al, Wilmer",
+   "grantor": "Phillips Petroleum Co",
+   "kind": "Rel O&G L",
+   "inst_date": "12 26 51",
+   "file_date": "12 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "392",
+   "remarks": "Blanket; Several tracts; See Record"
+  }
+ ],
+ "notes": "Page number 82 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. All grantees surname Jones. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1289,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

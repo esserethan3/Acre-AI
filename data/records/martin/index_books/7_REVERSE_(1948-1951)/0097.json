@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 97,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Flanagan, Lila",
+   "grantor": "W. E. Kelly",
+   "kind": "Easement",
+   "inst_date": "12 29 47",
+   "file_date": "2 9 48",
+   "file_time": "",
+   "book": "54",
+   "page": "321",
+   "remarks": "NW corner of SW/4 Sec 19, Blk 36 Sup 1-So."
+  },
+  {
+   "grantee": "Flanagan, Mrs. Lila",
+   "grantor": "W. E. Kelly, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 20 47",
+   "file_date": "2 9 48",
+   "file_time": "",
+   "book": "54",
+   "page": "322",
+   "remarks": "Part of Sec 19, Blk 36 Sup 1-50"
+  },
+  {
+   "grantee": "Flanagan, Lila",
+   "grantor": "Leon Arnett, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 25 47",
+   "file_date": "2 9 48",
+   "file_time": "",
+   "book": "54",
+   "page": "323",
+   "remarks": "100'x100' part of Sec 19 Blk 36; T-150"
+  },
+  {
+   "grantee": "Flaherty, Theda M.",
+   "grantor": "J. C. Ratliff, Jr.",
+   "kind": "R.D.",
+   "inst_date": "2 6 48",
+   "file_date": "3 3 48",
+   "file_time": "",
+   "book": "53",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flowers, Jim",
+   "grantor": "Viola Hale et vir",
+   "kind": "M.D.",
+   "inst_date": "2 3 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "55",
+   "page": "73",
+   "remarks": "SE/4 Sec. 31, Blk 34 T-3N; 160 acres"
+  },
+  {
+   "grantee": "Flowers, Jim",
+   "grantor": "JC Hale et ux",
+   "kind": "M.D.",
+   "inst_date": "2 3 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "55",
+   "page": "74",
+   "remarks": "N/2 of SW/4 Sec. 31, Blk 34 T-3N; 480 acres"
+  },
+  {
+   "grantee": "Flowers, Jim",
+   "grantor": "JC Hale et ux",
+   "kind": "M.D.",
+   "inst_date": "2 3 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "55",
+   "page": "76",
+   "remarks": "all int. in 275 ac. in Sec. 47, Blk 34, Twp 3N; 275"
+  },
+  {
+   "grantee": "Flowers, Jim",
+   "grantor": "Walter Framan, et ux",
+   "kind": "Og+ML",
+   "inst_date": "2 5 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "14",
+   "page": "32",
+   "remarks": "E/120 ac of SE/4 Sec. 5, Blk 34 T-3N; 120"
+  },
+  {
+   "grantee": "Flowers, Jim",
+   "grantor": "J. T. Blagrave, et ux",
+   "kind": "Og+ML",
+   "inst_date": "2 4 48",
+   "file_date": "4 28 48",
+   "file_time": "",
+   "book": "14",
+   "page": "35",
+   "remarks": "W/2 of SW/4 Sec. 8, Blk 34 T-?N; 80"
+  },
+  {
+   "grantee": "Flanagan, F. W.",
+   "grantor": "First N. Bank-Stanton",
+   "kind": "Rel-V.L.",
+   "inst_date": "12 10 48",
+   "file_date": "12 15 48",
+   "file_time": "",
+   "book": "55",
+   "page": "454",
+   "remarks": "NE/4 Sec. 14, B-37, T-1S"
+  },
+  {
+   "grantee": "Flanagan, Miss Mattie Lou",
+   "grantor": "Paul Moss, Dist. Judge, exec of C A Kofer Est.",
+   "kind": "Cert. Copy Judgment",
+   "inst_date": "8 11 49",
+   "file_date": "8 11 49",
+   "file_time": "",
+   "book": "56",
+   "page": "456",
+   "remarks": ""
+  },
+  {
+   "grantee": "Flower Grove Miss. Baptist Church, Board of Deacons",
+   "grantor": "C. A. Hollingsworth, et al",
+   "kind": "W.D.",
+   "inst_date": "2 16 50",
+   "file_date": "5 1 50",
+   "file_time": "",
+   "book": "58",
+   "page": "83",
+   "remarks": "210 ft of Sec 10, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Flanagan, Mrs Lila",
+   "grantor": "G. A. Eiland & Poe Woodard",
+   "kind": "W.D.",
+   "inst_date": "7 28 50",
+   "file_date": "7 31 50",
+   "file_time": "",
+   "book": "58",
+   "page": "480",
+   "remarks": "Lot 6, B-5 Parks Place Addn"
+  },
+  {
+   "grantee": "Flanagan, Mrs Lila",
+   "grantor": "G. A. Eiland & Poe Woodard",
+   "kind": "W.D.",
+   "inst_date": "10 12 50",
+   "file_date": "10 12 50",
+   "file_time": "",
+   "book": "59",
+   "page": "352",
+   "remarks": "Lot 7, B-5 Parks Place Addn"
+  },
+  {
+   "grantee": "Fleming, John a.",
+   "grantor": "James N. Stedman",
+   "kind": "Ray D.",
+   "inst_date": "11 16 50",
+   "file_date": "12 29 50",
+   "file_time": "",
+   "book": "61",
+   "page": "61",
+   "remarks": "Sec 5, B-37, T-1S"
+  },
+  {
+   "grantee": "Fleming, John a.",
+   "grantor": "James N. Stedman",
+   "kind": "Ray D.",
+   "inst_date": "11 16 50",
+   "file_date": "12 29 50",
+   "file_time": "",
+   "book": "61",
+   "page": "63",
+   "remarks": "Sec 44 B-37, T-1S; several tracts Sq. 255 & 258"
+  },
+  {
+   "grantee": "Flaity, J. M.",
+   "grantor": "Fred W. Shield",
+   "kind": "Ray D.",
+   "inst_date": "2 3 51",
+   "file_date": "2 8 51",
+   "file_time": "",
+   "book": "61",
+   "page": "204",
+   "remarks": "Briscoe County Sch. Lands"
+  },
+  {
+   "grantee": "Flanagan, Mrs Alice",
+   "grantor": "Jim Lowe & E. Price",
+   "kind": "W.D.",
+   "inst_date": "4 9 51",
+   "file_date": "4 10 51",
+   "file_time": "",
+   "book": "62",
+   "page": "102",
+   "remarks": "Part of Sec 14, B-36, T-1S; 60 x 120 ft"
+  },
+  {
+   "grantee": "Flaity, J. M.",
+   "grantor": "Fred W. Shield",
+   "kind": "Ray D.",
+   "inst_date": "6 13 51",
+   "file_date": "6 20 51",
+   "file_time": "",
+   "book": "63",
+   "page": "159",
+   "remarks": "Several tracts. See Record"
+  },
+  {
+   "grantee": "Flynt, Marion, et ux",
+   "grantor": "Gladys Holt Cowden, et al",
+   "kind": "Agree",
+   "inst_date": "5 8 51",
+   "file_date": "9 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "419",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fleming, et al, Lamar, Jr., Trustee",
+   "grantor": "W. E. Carry",
+   "kind": "Assign",
+   "inst_date": "11 6 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flaity, et al, J. M.",
+   "grantor": "W. E. Carry",
+   "kind": "Assign",
+   "inst_date": "11 6 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "13",
+   "remarks": ""
+  }
+ ],
+ "notes": "Reverse General Index to Deeds, Martin County, Texas, page 21. Grantee section Fla-Fle. Handwritten; some readings uncertain. Ditto marks expanded for Flowers, Jim.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2540,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

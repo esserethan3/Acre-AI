@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 128,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harding, Wm. H.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Roy. D.",
+   "inst_date": "4 4 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "63",
+   "page": "102",
+   "remarks": "Secs 39+40, B-35, T-3N, Gtd"
+  },
+  {
+   "grantee": "Harvard, J. B.",
+   "grantor": "Ova B. Webb",
+   "kind": "Roy. D. Oil",
+   "inst_date": "5 31 51",
+   "file_date": "6 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "110",
+   "remarks": "W/2, Sec 33, B-36, T-2N"
+  },
+  {
+   "grantee": "Harman, Edward C.",
+   "grantor": "Ryan Consolidated Pet Corp",
+   "kind": "Payment",
+   "inst_date": "6 5 51",
+   "file_date": "7 2 51",
+   "file_time": "",
+   "book": "22",
+   "page": "417",
+   "remarks": "NW/4, Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Harper, L. H. J.",
+   "grantor": "J. R. Bozeman",
+   "kind": "Assign",
+   "inst_date": "2 26 51",
+   "file_date": "7 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "114",
+   "remarks": "S/2, Sec 41, Bl 36, T-4-N"
+  },
+  {
+   "grantee": "Harman, Edw. C.",
+   "grantor": "D. E. Abalies, et ux",
+   "kind": "OR Roy",
+   "inst_date": "7 30 51",
+   "file_date": "8 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "634",
+   "remarks": "NW/4, Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Harper, L. H. J.",
+   "grantor": "C. R. Woodward, et al",
+   "kind": "Rent Div",
+   "inst_date": "2 10 51",
+   "file_date": "8 25 51",
+   "file_time": "",
+   "book": "23",
+   "page": "204",
+   "remarks": "S/2, Sec 1, B-36, T-3N"
+  },
+  {
+   "grantee": "Harper, L. H. J.",
+   "grantor": "Amicable Life Ins Co.",
+   "kind": "School eye",
+   "inst_date": "2 27 51",
+   "file_date": "8 25 51",
+   "file_time": "",
+   "book": "23",
+   "page": "212",
+   "remarks": "S/2, Sec 1, B-36, T-3N"
+  },
+  {
+   "grantee": "Harrison, A. M.",
+   "grantor": "O. E. Radford",
+   "kind": "Power Atty",
+   "inst_date": "1 19 45",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "64",
+   "page": "309",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hardy, Pearl",
+   "grantor": "Arthur Hardy",
+   "kind": "Assigned Ref",
+   "inst_date": "11 20 51",
+   "file_date": "11 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "325",
+   "remarks": "N/2, Sec 33, B-36, T-2N"
+  },
+  {
+   "grantee": "Harvard, Florence Elliott",
+   "grantor": "J. B. Harvard",
+   "kind": "Rel O&L",
+   "inst_date": "11 29 51",
+   "file_date": "12 3 51",
+   "file_time": "",
+   "book": "23",
+   "page": "336",
+   "remarks": "B-3 High School Addn"
+  },
+  {
+   "grantee": "Harvard, J. B.",
+   "grantor": "Mayme Hall, et al",
+   "kind": "W.D.",
+   "inst_date": "10 26 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "641",
+   "remarks": "pt of NE/4 of 2nd SE/4, Sec 14, B-36, T-1-S, SW/4"
+  },
+  {
+   "grantee": "Harrell, et ux, J. E.",
+   "grantor": "H. M. McReynolds, Sr., et ux",
+   "kind": "W.D.",
+   "inst_date": "9 6 51",
+   "file_date": "12 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "370",
+   "remarks": "B-3, 1st Addn"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Grantee/Given name columns. Rest of page blank. Some check marks in margin.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1392,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

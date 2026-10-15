@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 164,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Konz, Florence",
+   "grantor": "C.C. Probate Proceedings",
+   "kind": "Probate Proceedings",
+   "inst_date": "3 8 49",
+   "file_date": "3 15 48",
+   "file_time": "",
+   "book": "54",
+   "page": "358",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "Konz, Leo W.",
+   "grantor": "G. I. Madison",
+   "kind": "Trans. V.L.",
+   "inst_date": "7 17 48",
+   "file_date": "8 17 48",
+   "file_time": "",
+   "book": "55",
+   "page": "115",
+   "remarks": "W/2 Lots 9+10, Blk \"D\" N. Stanton"
+  },
+  {
+   "grantee": "Konz, Leo W.",
+   "grantor": "Charlie Martin",
+   "kind": "Tr. of V.L.",
+   "inst_date": "11 30 48",
+   "file_date": "12 10 48",
+   "file_time": "",
+   "book": "55",
+   "page": "417",
+   "remarks": "Sec 42, Blk 36, T2N."
+  },
+  {
+   "grantee": "Konz, Paul R.",
+   "grantor": "First N. Bank-Stanton",
+   "kind": "Tr. of V.L.",
+   "inst_date": "7 28 49",
+   "file_date": "8 8 49",
+   "file_time": "",
+   "book": "56",
+   "page": "448",
+   "remarks": ""
+  },
+  {
+   "grantee": "Konz, Paul R.",
+   "grantor": "J. W. Meeks",
+   "kind": "Tr. of V.L.",
+   "inst_date": "3 22 50",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "604",
+   "remarks": "W/2, Sec 25, B-35, T-2N, 320 acres, 50/50 got off"
+  },
+  {
+   "grantee": "Konz, Leo W.",
+   "grantor": "First Natl Bank, Stanton",
+   "kind": "Tr. of V.L.",
+   "inst_date": "12 6 50",
+   "file_date": "12 20 50",
+   "file_time": "",
+   "book": "61",
+   "page": "22",
+   "remarks": "Lots 1,2,3,4, B-29, Stanton"
+  }
+ ],
+ "notes": "Page number 94 at top right. Reverse General Index to Deeds, Martin County, Texas. Grantee surname Konz (handwriting could also be read Kong). Row 1 filing year written as 48 though instrument year is 49. No filing time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 744,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

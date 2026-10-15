@@ -1,0 +1,176 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 117,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. B. R. Oil Co.",
+   "grantor": "Jim Flowers",
+   "kind": "Min. D",
+   "inst_date": "5 - 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "54",
+   "page": "482",
+   "remarks": "W/2 of SW/4 of Sec. 31, Blk. 34 T-3N"
+  },
+  {
+   "grantee": "G. B. R. Oil Co.",
+   "grantor": "Jim Flowers",
+   "kind": "Min. D",
+   "inst_date": "5 17 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "54",
+   "page": "483",
+   "remarks": "275 ac of SW/4, B-34-T-3N",
+   "acres": "275"
+  },
+  {
+   "grantee": "G. B. R. Oil Co.",
+   "grantor": "Jim Flowers",
+   "kind": "Min. D",
+   "inst_date": "5 - 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "54",
+   "page": "485",
+   "remarks": "SE/4 Sec. 31, B-34-T-3N"
+  },
+  {
+   "grantee": "G. B. R. Oil Co.",
+   "grantor": "Jim Flowers",
+   "kind": "Assignt. Dr. Lc.",
+   "inst_date": "5 17 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "14",
+   "page": "97",
+   "remarks": "W/2 of SW/4 Sec. 8, B-34-T-1-N"
+  },
+  {
+   "grantee": "G. B. R. Oil Co.",
+   "grantor": "Jim Flowers",
+   "kind": "Assignt. Dr. Lc.",
+   "inst_date": "5 - 48",
+   "file_date": "5 18 48",
+   "file_time": "",
+   "book": "14",
+   "page": "98",
+   "remarks": "E-120 ac. of SE/4 Sec. 5, B-34-T-1-N; 120 acres"
+  },
+  {
+   "grantee": "Guthrie, C. H.",
+   "grantor": "R. L. Cook",
+   "kind": "Roy D",
+   "inst_date": "10 20 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "567",
+   "remarks": "S/2 Sec 19, Blk 35, T2N"
+  },
+  {
+   "grantee": "Guthrie, C. H.",
+   "grantor": "R. L. Cook",
+   "kind": "Min. D.",
+   "inst_date": "10 20 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "569",
+   "remarks": "S/2 Sec 11, Blk 35, T2N; 320 acres"
+  },
+  {
+   "grantee": "Guthrie, C. H.",
+   "grantor": "R. L. Cook",
+   "kind": "Min. D.",
+   "inst_date": "10 17 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "570",
+   "remarks": "N/2 Sec 33, Blk 35, T1N; 320 acres"
+  },
+  {
+   "grantee": "Guthrie, C. H.",
+   "grantor": "R. L. Cook",
+   "kind": "Min. D.",
+   "inst_date": "10 21 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "571",
+   "remarks": "NE/4 Sec 27, Blk 35, T1N"
+  },
+  {
+   "grantee": "Guthrie, C. H.",
+   "grantor": "R. L. Cook",
+   "kind": "Min. D.",
+   "inst_date": "10 17 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "572",
+   "remarks": "E/2 Sec 2, Blk 35, T1S; 320 acres"
+  },
+  {
+   "grantee": "Guthrie, C. H.",
+   "grantor": "R. L. Cook",
+   "kind": "Min. D.",
+   "inst_date": "10 17 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "574",
+   "remarks": "NW/4 Sec 23, Blk 35, T2N; 160 acres"
+  },
+  {
+   "grantee": "Guthrie, C. H.",
+   "grantor": "R. L. Cook",
+   "kind": "Min. D.",
+   "inst_date": "10 17 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "575",
+   "remarks": "W/2 Sec 29, Blk 35, T2N; 320 acres"
+  },
+  {
+   "grantee": "Guthrie, C. H.",
+   "grantor": "R. L. Cook",
+   "kind": "Min. D.",
+   "inst_date": "10 21 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "576",
+   "remarks": "NW/4 Sec 40, Blk 35, T1N; 160 acres"
+  },
+  {
+   "grantee": "Guthrie, C. H.",
+   "grantor": "R. L. Cook",
+   "kind": "Min. D.",
+   "inst_date": "10 17 49",
+   "file_date": "10 26 49",
+   "file_time": "",
+   "book": "56",
+   "page": "577",
+   "remarks": "N/2 Sec 9, Blk 37, T2N; 320 acres"
+  }
+ ],
+ "notes": "Page 49 of Reverse General Index to Deeds, Martin County, Texas. Columns: Grantee surname/given name, Grantor, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. No filing time column. Rest of page blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1720,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 73,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Drennan, Mrs Ruth",
+   "grantor": "Mary C. Small",
+   "kind": "Roy D",
+   "inst_date": "1 11 51",
+   "file_date": "1 18 51",
+   "file_time": "",
+   "book": "60",
+   "page": "389",
+   "remarks": "Sec 7, B-HA, J N O'brien grantee"
+  }
+ ],
+ "notes": "Page 73 of Reverse General Index to Deeds, Martin County, Texas. Only one line has an entry; the rest are blank. The kind of instrument (\"Roy D\") and the description are hard to read. The No. of Acres column seems to hold the word \"grantee\", which runs on from the description.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 223,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

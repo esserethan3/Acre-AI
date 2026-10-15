@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 163,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Koonce, C. A.",
+   "grantor": "Mrs. L. H. Harden",
+   "kind": "W D",
+   "inst_date": "1 2 48",
+   "file_date": "1 2 48",
+   "file_time": "",
+   "book": "54",
+   "page": "243-4",
+   "remarks": "NE/4 Sec 9, T-1-N; Blk 36"
+  },
+  {
+   "grantee": "Koger, Dec'd, C. C.",
+   "grantor": "Probate Proceedings",
+   "kind": "certified copy of Probate",
+   "inst_date": "1 12 48",
+   "file_date": "1 20 48",
+   "file_time": "",
+   "book": "54",
+   "page": "291-5",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kolb, Luna",
+   "grantor": "T. O. Wallis, Surveyor",
+   "kind": "Field Notes",
+   "inst_date": "2 3 50",
+   "file_date": "2 10 50",
+   "file_time": "",
+   "book": "4",
+   "page": "106",
+   "remarks": "NE/4 of Sec 17, B-36, T-1-N; 160.93 acres; F.N.R."
+  },
+  {
+   "grantee": "Koonce, et ux, M. L.",
+   "grantor": "John Hancock Mutual Life Ins Co",
+   "kind": "Partial Rel",
+   "inst_date": "2 23 50",
+   "file_date": "3 23 50",
+   "file_time": "",
+   "book": "24",
+   "page": "523",
+   "remarks": "390 ac, Sec 15, B-36, T-1S; Deed of Trust"
+  },
+  {
+   "grantee": "Koonce, Lowe",
+   "grantor": "R. D. Burleson, et al",
+   "kind": "W.D.",
+   "inst_date": "4 5 50",
+   "file_date": "4 7 50",
+   "file_time": "",
+   "book": "57",
+   "page": "567",
+   "remarks": "2 tracts in Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Kohrs, Frank",
+   "grantor": "B. D. Buckley",
+   "kind": "Assign",
+   "inst_date": "4 10 50",
+   "file_date": "6 7 50",
+   "file_time": "",
+   "book": "19",
+   "page": "103",
+   "remarks": "W/2 of SE/4 of E/158 ac of S/2, Sec 5, B-34, T-2N; 118.50 acres"
+  },
+  {
+   "grantee": "Koger, Estate of, C. C.",
+   "grantor": "U. S. Treasury Dept.",
+   "kind": "Rel of T. L.",
+   "inst_date": "6 22 50",
+   "file_date": "6 28 50",
+   "file_time": "",
+   "book": "1",
+   "page": "19",
+   "remarks": "Federal Lien"
+  },
+  {
+   "grantee": "Koger, M. R.",
+   "grantor": "R. L. Cook",
+   "kind": "Min D.",
+   "inst_date": "3 31 51",
+   "file_date": "4 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "45",
+   "remarks": "Sec 46, B-35, T-1N"
+  },
+  {
+   "grantee": "Kautz, Estate of, John J.",
+   "grantor": "John J. Kautz Dec'd",
+   "kind": "Will",
+   "inst_date": "5 3 51",
+   "file_date": "5 11 51",
+   "file_time": "",
+   "book": "63",
+   "page": "38",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kolb, Luna",
+   "grantor": "Martin County",
+   "kind": "R W E.",
+   "inst_date": "10 18 51",
+   "file_date": "10 18 51",
+   "file_time": "",
+   "book": "64",
+   "page": "249",
+   "remarks": "Ptg Sec 17 + SE/4, Sec 8, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 93, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surname index K. Handwritten; some entries hard to read. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1188,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

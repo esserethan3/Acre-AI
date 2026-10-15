@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 80,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Edwards, Hubert Allen",
+   "grantor": "J. W. Hardy et ux",
+   "kind": "W.D.",
+   "inst_date": "4 6 48",
+   "file_date": "4 9 48",
+   "file_time": "",
+   "book": "54",
+   "page": "438",
+   "remarks": "Lots 15+16 in Blk 22"
+  },
+  {
+   "grantee": "Edwards, Claude",
+   "grantor": "N. A. Moore",
+   "kind": "M.D.",
+   "inst_date": "4 23 48",
+   "file_date": "4 27 48",
+   "file_time": "",
+   "book": "54",
+   "page": "457",
+   "remarks": "SW/4 Sec 10, Blk 36, T-1-N; 161.7 acres"
+  },
+  {
+   "grantee": "Ebbersol, Bertha",
+   "grantor": "Chas. Ebbersol",
+   "kind": "W.D.",
+   "inst_date": "11 6 43",
+   "file_date": "4 29 48",
+   "file_time": "",
+   "book": "55",
+   "page": "78",
+   "remarks": "Lots 1, 2, 3 Blk. 15"
+  },
+  {
+   "grantee": "Echols, Carson",
+   "grantor": "Joe Cade, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 17 48",
+   "file_date": "12 22 48",
+   "file_time": "",
+   "book": "55",
+   "page": "468",
+   "remarks": "Labors 19 + 20, League 264 - Kent Co. Sch. Ld."
+  },
+  {
+   "grantee": "Echols, Carson",
+   "grantor": "Com's Court, by Co. Judge, Kent Co.",
+   "kind": "Cert. Copy Com's Order",
+   "inst_date": "4 11 49",
+   "file_date": "4 18 49",
+   "file_time": "",
+   "book": "56",
+   "page": "218",
+   "remarks": "Labors 1, 10 + 19, Leg. 264; Labors 5 + 6, Leg. 263 Kent Co. Sch. Ld."
+  },
+  {
+   "grantee": "Edwards, Delia B.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "32",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Eble, Robert C.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "34",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Edwards, Co., E. M.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "57",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Edwards, Edward Mitchell",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "58",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Earnest, J. R.",
+   "grantor": "M. G. Riggan, et al",
+   "kind": "Roy. D.",
+   "inst_date": "5 26 50",
+   "file_date": "6 26 50",
+   "file_time": "",
+   "book": "58",
+   "page": "331",
+   "remarks": "Sec 9, B-H4, Martin Co; 10 acres"
+  },
+  {
+   "grantee": "Echols, Carson",
+   "grantor": "Lamesa Investment Co",
+   "kind": "Rel of Lien",
+   "inst_date": "10 - 50",
+   "file_date": "10 23 50",
+   "file_time": "",
+   "book": "59",
+   "page": "434",
+   "remarks": "Labors 19+20, League 264 Kent Co. Sch. Land"
+  },
+  {
+   "grantee": "Edwards, A. A.",
+   "grantor": "N. Kaderli",
+   "kind": "W.D.",
+   "inst_date": "9 15 50",
+   "file_date": "11 1 50",
+   "file_time": "",
+   "book": "60",
+   "page": "45",
+   "remarks": "Lot 14, B-22, Stanton"
+  },
+  {
+   "grantee": "Echols, Carson",
+   "grantor": "L. M. Estes",
+   "kind": "W.D.",
+   "inst_date": "3 13 51",
+   "file_date": "4 10 51",
+   "file_time": "",
+   "book": "62",
+   "page": "101",
+   "remarks": "Labors 12, 18, 21, 22+23 League 264 Kent Co. Sch. Land"
+  },
+  {
+   "grantee": "Edwards, ux, T. W.",
+   "grantor": "R. T. Blair, et al",
+   "kind": "W.D.",
+   "inst_date": "5 4 51",
+   "file_date": "5 10 51",
+   "file_time": "",
+   "book": "62",
+   "page": "272",
+   "remarks": "Lots 3+4, B-28, Stanton"
+  },
+  {
+   "grantee": "Edwards, T. W.",
+   "grantor": "O. C. Simms",
+   "kind": "Bill of Sale",
+   "inst_date": "5 10 51",
+   "file_date": "5 10 51",
+   "file_time": "",
+   "book": "2",
+   "page": "100",
+   "remarks": ""
+  },
+  {
+   "grantee": "Edwards, T. W.",
+   "grantor": "J. L. Davis",
+   "kind": "W.D.",
+   "inst_date": "5 11 51",
+   "file_date": "5 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "68",
+   "remarks": "Lot 5, B-1, Anderson Addn"
+  },
+  {
+   "grantee": "Echols, et ux, Ira",
+   "grantor": "O. L. Sanders, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 4 51",
+   "file_date": "8 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "632",
+   "remarks": "Lot 6, B-64, Stanton"
+  },
+  {
+   "grantee": "Edwards, L. E.",
+   "grantor": "N. T. Brady",
+   "kind": "Roy. D.",
+   "inst_date": "8 20 51",
+   "file_date": "8 24 51",
+   "file_time": "",
+   "book": "64",
+   "page": "22",
+   "remarks": "N/2, Sec 12, B-39, T-1-N"
+  },
+  {
+   "grantee": "Eckert, Charles L.",
+   "grantor": "W. C. Eckert",
+   "kind": "Rel V.L.",
+   "inst_date": "1 8 44",
+   "file_date": "11 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "319",
+   "remarks": "Sec 45, B-37, T-1N"
+  },
+  {
+   "grantee": "Edwards, ux, A. A.",
+   "grantor": "Frank L. Ince, Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "12 12 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "413",
+   "remarks": "Lot 4, B-2, Clardy Addn"
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Grantee names are in Edwards/Echols/Eckert section. No filing times column. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2290,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 174,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lohman, et al, Lewis T.",
+   "grantor": "Magnolia Pet Co",
+   "kind": "Assign",
+   "inst_date": "9 27 50",
+   "file_date": "10 2 50",
+   "file_time": "",
+   "book": "19",
+   "page": "379",
+   "remarks": "Several tracts, See Record"
+  },
+  {
+   "grantee": "Labdell, David S.",
+   "grantor": "George D. Carr, et al",
+   "kind": "Roy D.",
+   "inst_date": "2 16 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "613",
+   "remarks": "4 tracts, Sec 20, 21, 28"
+  },
+  {
+   "grantee": "Lomax Brothers Production Co",
+   "grantor": "Fred Mallison Prod. Co.",
+   "kind": "Assign",
+   "inst_date": "5 8 51",
+   "file_date": "6 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "298",
+   "remarks": "Sec 29 & 33, B-36, T-1S; Otsq"
+  },
+  {
+   "grantee": "Lomax Brothers Production Co",
+   "grantor": "Fred Mallison Prod Co, et al",
+   "kind": "Cancel & Contract",
+   "inst_date": "5 8 51",
+   "file_date": "6 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "47",
+   "remarks": "Several Sections, See Record"
+  },
+  {
+   "grantee": "Lomax Brothers Production Co",
+   "grantor": "Fred Mallison Prod Co, et al",
+   "kind": "Cont & Op. Agreement",
+   "inst_date": "5 8 51",
+   "file_date": "6 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "50",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 11 of Reverse General Index to Deeds, Martin County, Texas. The page has only 5 entries; the rest is blank. Handwriting is hard to read, so some readings are uncertain (e.g. the second grantee surname and the kind 'Roy D.'). The file-time columns are not printed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 653,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

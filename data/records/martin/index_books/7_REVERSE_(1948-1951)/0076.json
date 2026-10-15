@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 76,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Devonian Company, The",
+   "grantor": "Devonian Oil Company",
+   "kind": "Conveyance of Assets",
+   "inst_date": "7 16 48",
+   "file_date": "7 23 48",
+   "file_time": "",
+   "book": "14",
+   "page": "451",
+   "remarks": ""
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "Ben T. Rogers",
+   "kind": "Assign Ord Lse",
+   "inst_date": "6 1 49",
+   "file_date": "7 20 49",
+   "file_time": "",
+   "book": "16",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "Ben T. Rogers",
+   "kind": "Assign Ord Lse",
+   "inst_date": "6 1 49",
+   "file_date": "7 20 49",
+   "file_time": "",
+   "book": "16",
+   "page": "440",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "Ben T. Rogers",
+   "kind": "Assign Ord Lse",
+   "inst_date": "7 30 49",
+   "file_date": "9 7 49",
+   "file_time": "",
+   "book": "16",
+   "page": "566",
+   "remarks": "Sec 129, Blk A-R.E. Montgomery Surv; 588.1 acres"
+  },
+  {
+   "grantee": "Derby Oil Co, The",
+   "grantor": "Carter Rankin",
+   "kind": "Assign",
+   "inst_date": "8 4 50",
+   "file_date": "10 25 50",
+   "file_time": "",
+   "book": "19",
+   "page": "523",
+   "remarks": "W/2 + NE/4, Sec 4 + W/2 + SE/4, Sec 10, B-35, T-2N"
+  },
+  {
+   "grantee": "Derby Oil Co, The",
+   "grantor": "Carter Rankin",
+   "kind": "Assign",
+   "inst_date": "9 6 50",
+   "file_date": "10 25 50",
+   "file_time": "",
+   "book": "19",
+   "page": "524",
+   "remarks": "W/2 + NE/4, Sec 4 + W/2 + SE/4, Sec 10, B-35, T-2N"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign",
+   "inst_date": "2 19 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "21",
+   "page": "306",
+   "remarks": "SW/4, Sec 28, B-35, T-1N; part"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign",
+   "inst_date": "7 5 51",
+   "file_date": "8 14 51",
+   "file_time": "",
+   "book": "23",
+   "page": "179",
+   "remarks": "SE/4, Sec 28, B-35, T-1N; all"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign",
+   "inst_date": "7 5 51",
+   "file_date": "8 14 51",
+   "file_time": "",
+   "book": "23",
+   "page": "180",
+   "remarks": "SE/4, Sec 28, B-35, T-1N; part"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign",
+   "inst_date": "7 5 51",
+   "file_date": "8 14 51",
+   "file_time": "",
+   "book": "23",
+   "page": "181",
+   "remarks": "SE/4, Sec 28, B-35, T-1N"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "Sophia Williams, et al",
+   "kind": "Rent Agree",
+   "inst_date": "9 10 51",
+   "file_date": "10 30 51",
+   "file_time": "",
+   "book": "22",
+   "page": "637",
+   "remarks": "SE/4, Sec 28, B-35, T-1N"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "Ralph Lea",
+   "kind": "Assign",
+   "inst_date": "10 4 51",
+   "file_date": "10 30 51",
+   "file_time": "",
+   "book": "22",
+   "page": "640",
+   "remarks": "Pt of Sec 31 + 32, B-35, T-1N; N/2 NE/4, Sec 36, B-36, T-1N"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "The Ohio Oil Co",
+   "kind": "Par Assign",
+   "inst_date": "10 10 51",
+   "file_date": "11 20 51",
+   "file_time": "",
+   "book": "23",
+   "page": "322",
+   "remarks": "Several tracts, See Record"
+  },
+  {
+   "grantee": "Darby + Bothwell, Inc",
+   "grantor": "J. T. Darby",
+   "kind": "Assign",
+   "inst_date": "12 30 50",
+   "file_date": "11 21 51",
+   "file_time": "",
+   "book": "23",
+   "page": "326",
+   "remarks": "SE/4, Sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Deep Rock Oil Corporation",
+   "grantor": "J. T. Mashburn, et ux",
+   "kind": "O,G+M Ls",
+   "inst_date": "11 9 51",
+   "file_date": "12 5 51",
+   "file_time": "",
+   "book": "23",
+   "page": "345",
+   "remarks": "all of W1/2 of SW1/4 Sec. 31, B-35, T-1-N"
+  }
+ ],
+ "notes": "Page 83, Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. Grantee column has no separate given names.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1753,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

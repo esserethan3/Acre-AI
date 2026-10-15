@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 84,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Elliott, J. W.",
+   "grantor": "Fred J. Hill + Jno. H. Dorlow",
+   "kind": "Assign",
+   "inst_date": "3 25 49",
+   "file_date": "4 25 49",
+   "file_time": "",
+   "book": "16",
+   "page": "154",
+   "remarks": "N/140 ac. of W/278 ac. Sec. 42, B-34, T-3N; 140 acres"
+  },
+  {
+   "grantee": "Elliott, J. W.",
+   "grantor": "Fred J. Hill + Jno. H. Dorlow",
+   "kind": "Assign",
+   "inst_date": "4 1 49",
+   "file_date": "4 25 49",
+   "file_time": "",
+   "book": "16",
+   "page": "155",
+   "remarks": "S/138 ac. of W/278 ac. of Sec. 47, B-34, T-3N & E/2 Sec. 36, B-35, T-3N"
+  },
+  {
+   "grantee": "Elliott, J. W.",
+   "grantor": "Fred J. Hill + Jno. H. Dorlow",
+   "kind": "Assign",
+   "inst_date": "3 21 49",
+   "file_date": "4 25 49",
+   "file_time": "",
+   "book": "16",
+   "page": "156",
+   "remarks": "W/2 Sec. 36, B-35, T-3N"
+  },
+  {
+   "grantee": "Elliott, J. W.",
+   "grantor": "Fred J. Hill + Jno. H. Dorlow",
+   "kind": "Assign",
+   "inst_date": "3 25 49",
+   "file_date": "4 25 49",
+   "file_time": "",
+   "book": "16",
+   "page": "157",
+   "remarks": "E/2 of SW/4 of Sec. 37, B-35, T-3N"
+  },
+  {
+   "grantee": "Elliott, J. W.",
+   "grantor": "Fred J. Hill + Jno. H. Dorlow",
+   "kind": "Assign",
+   "inst_date": "3 25 49",
+   "file_date": "4 25 49",
+   "file_time": "",
+   "book": "16",
+   "page": "167",
+   "remarks": "S/138 ac. of W/278 ac. Sec. 47, B-34, T-3N; E/2 Sec. 36, B-35, T-3N"
+  },
+  {
+   "grantee": "Elliott, J. W.",
+   "grantor": "Fred J. Hill + Jno. H. Dorlow",
+   "kind": "Assign",
+   "inst_date": "3 25 49",
+   "file_date": "4 25 49",
+   "file_time": "",
+   "book": "16",
+   "page": "168",
+   "remarks": "S/2 Sec. 35, B-35, T-3N"
+  },
+  {
+   "grantee": "Elkins, Sr., James A.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "55",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Ellington, E. O.",
+   "grantor": "Dr. T. H. Wood, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "3 25 50",
+   "file_date": "3 29 50",
+   "file_time": "",
+   "book": "57",
+   "page": "524",
+   "remarks": "SW/4, Sec 7, B-35, T-1S"
+  },
+  {
+   "grantee": "Elrod, J. Winnie",
+   "grantor": "J. W. Elrod",
+   "kind": "W.D.",
+   "inst_date": "5 14 47",
+   "file_date": "4 29 50",
+   "file_time": "",
+   "book": "58",
+   "page": "77",
+   "remarks": "N/2, Sec 4, B-35, T-1N"
+  },
+  {
+   "grantee": "Ellington, E. O.",
+   "grantor": "J. R. Mosely, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 4 50",
+   "file_date": "10 12 50",
+   "file_time": "",
+   "book": "59",
+   "page": "352",
+   "remarks": "c/c; W/2 Sec 27, B-34, T-3N; Sec 18, B-31, T-1S"
+  },
+  {
+   "grantee": "Elkins, et al, Price Bush",
+   "grantor": "Lula Bush Elkins, et vir",
+   "kind": "Roy. D.",
+   "inst_date": "10 31 50",
+   "file_date": "12 12 50",
+   "file_time": "",
+   "book": "60",
+   "page": "189",
+   "remarks": "Sec 14, 15, 16, 24, B-34, T-1S"
+  },
+  {
+   "grantee": "Elkins, Sr., James A.",
+   "grantor": "Standard Oil Co of Kansas",
+   "kind": "Roy. D.",
+   "inst_date": "11 30 50",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "61",
+   "page": "362",
+   "remarks": "Sec 34, B-35, T-3N; Min."
+  },
+  {
+   "grantee": "Elkins, Campbell H.",
+   "grantor": "C. R. Gallagher, Jr.",
+   "kind": "Roy. D.",
+   "inst_date": "3 26 51",
+   "file_date": "4 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "91",
+   "remarks": "Sec 47, B-34, T-3N"
+  },
+  {
+   "grantee": "Elrod, Jr., J. W.",
+   "grantor": "J. Winnie Elrod, et vir",
+   "kind": "Roy. D.",
+   "inst_date": "6 11 51",
+   "file_date": "6 13 51",
+   "file_time": "",
+   "book": "62",
+   "page": "446",
+   "remarks": "N/2, Sec 4, B-35, T-1N"
+  },
+  {
+   "grantee": "Elrod, David E.",
+   "grantor": "J. Winnie Elrod, et vir",
+   "kind": "Roy. D.",
+   "inst_date": "6 11 51",
+   "file_date": "6 13 51",
+   "file_time": "",
+   "book": "62",
+   "page": "448",
+   "remarks": "N/2, Sec 4, B-35, T-1N"
+  },
+  {
+   "grantee": "Elrod, Joseph",
+   "grantor": "J. Winnie Elrod, et vir",
+   "kind": "Roy. D.",
+   "inst_date": "6 11 51",
+   "file_date": "6 13 51",
+   "file_time": "",
+   "book": "62",
+   "page": "450",
+   "remarks": "N/2, Sec 4, B-35, T-1N"
+  },
+  {
+   "grantee": "Elrod, Joseph",
+   "grantor": "J. W. Elrod",
+   "kind": "Roy. D.",
+   "inst_date": "6 27 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "234",
+   "remarks": "S/2, Sec 4, B-35, T-1N"
+  },
+  {
+   "grantee": "Elrod, Joseph",
+   "grantor": "J. W. Elrod",
+   "kind": "Roy. D.",
+   "inst_date": "6 27 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "235",
+   "remarks": "S/2, Sec 45, B-35, T-1N"
+  },
+  {
+   "grantee": "Elrod, David E.",
+   "grantor": "J. W. Elrod",
+   "kind": "Roy. D.",
+   "inst_date": "6 27 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "237",
+   "remarks": "S/2, Sec 45, B-35, T-1N"
+  },
+  {
+   "grantee": "Elrod, David E.",
+   "grantor": "J. W. Elrod",
+   "kind": "Roy. D.",
+   "inst_date": "6 27 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "239",
+   "remarks": "S/2, Sec 4, B-35, T-1N"
+  },
+  {
+   "grantee": "Elrod, Jr., J. W.",
+   "grantor": "J. W. Elrod",
+   "kind": "Roy. D.",
+   "inst_date": "6 27 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "240",
+   "remarks": "S/2, Sec 4, B-35, T-1N"
+  },
+  {
+   "grantee": "Elrod, Jr., J. W.",
+   "grantor": "J. W. Elrod",
+   "kind": "Roy. D.",
+   "inst_date": "6 27 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "242",
+   "remarks": "S/2, Sec 45, B-35, T-1N"
+  }
+ ],
+ "notes": "Page 5 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Columns include Description of Land and No. of Acres, which are put in remarks. No time-of-filing column. Handwriting is hard to read; some descriptions are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2695,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 89,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Everett, W.C.",
+   "grantor": "Willard Pallock",
+   "kind": "Bill of Sale",
+   "inst_date": "1 6 48",
+   "file_date": "1 7 48",
+   "file_time": "",
+   "book": "53",
+   "page": "501",
+   "remarks": "W1/2 Sec 36-T-2-N; Blk 36"
+  },
+  {
+   "grantee": "Everett, W.C.",
+   "grantor": "James Jackson Saunders",
+   "kind": "W.D.",
+   "inst_date": "1 2 48",
+   "file_date": "1 14 48",
+   "file_time": "",
+   "book": "53",
+   "page": "518",
+   "remarks": "W/2 of Sec 29, Blk 35, T2N"
+  },
+  {
+   "grantee": "Everts, E.E.",
+   "grantor": "Martin County",
+   "kind": "W.D.",
+   "inst_date": "9 30 48",
+   "file_date": "10 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Everts, etal, Max",
+   "grantor": "E.C. Everts et ux",
+   "kind": "W.D.",
+   "inst_date": "9 13 48",
+   "file_date": "10 7 48",
+   "file_time": "",
+   "book": "55",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Estes, et ux, L.M.",
+   "grantor": "Leo. W. Kerry",
+   "kind": "Cert. Copy of Rel.",
+   "inst_date": "10 18 48",
+   "file_date": "11 1 48",
+   "file_time": "",
+   "book": "55",
+   "page": "257",
+   "remarks": ""
+  },
+  {
+   "grantee": "Evergreen Cemetery, Assoc.",
+   "grantor": "H.D. Green, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 9 48",
+   "file_date": "12 13 48",
+   "file_time": "",
+   "book": "55",
+   "page": "429",
+   "remarks": "Pt. Sec 26 Blk 36 (See Rec)"
+  },
+  {
+   "grantee": "Everts, et ux, C.E.",
+   "grantor": "R.B. Lambert",
+   "kind": "Stipulation",
+   "inst_date": "2 25 49",
+   "file_date": "3 19 49",
+   "file_time": "",
+   "book": "16",
+   "page": "25",
+   "remarks": "Sec 19 - W12 Sec 20 - NW1/4 Sec 27, Blk 36, T3N"
+  },
+  {
+   "grantee": "Everts, John",
+   "grantor": "Mrs. Mary Jane Everts",
+   "kind": "Min. D.",
+   "inst_date": "2 24 50",
+   "file_date": "3 2 50",
+   "file_time": "",
+   "book": "57",
+   "page": "403",
+   "remarks": "1/15 int in 3421 acres"
+  },
+  {
+   "grantee": "Everts, Dave",
+   "grantor": "Mrs. Mary Jane Everts",
+   "kind": "Min. D.",
+   "inst_date": "2 24 50",
+   "file_date": "4 1 50",
+   "file_time": "",
+   "book": "57",
+   "page": "540",
+   "remarks": "1/15 int in 3421 acres"
+  },
+  {
+   "grantee": "Everts, Ellis",
+   "grantor": "Mrs. Mary Jane Everts",
+   "kind": "Min. D.",
+   "inst_date": "2 24 50",
+   "file_date": "4 3 50",
+   "file_time": "",
+   "book": "57",
+   "page": "544",
+   "remarks": "1/15 int in 3421 acres"
+  },
+  {
+   "grantee": "Everts, J.H.",
+   "grantor": "Mrs. Mary Jane Everts",
+   "kind": "Min. D.",
+   "inst_date": "2 24 50",
+   "file_date": "4 20 50",
+   "file_time": "",
+   "book": "57",
+   "page": "616",
+   "remarks": "1/15 int of 3421 acres"
+  },
+  {
+   "grantee": "Ethridge & F.O. Rhodes, Willie",
+   "grantor": "Eliza Dixie McCormick, et al",
+   "kind": "W.D.",
+   "inst_date": "5 10 50",
+   "file_date": "5 15 50",
+   "file_time": "",
+   "book": "58",
+   "page": "159",
+   "remarks": "Lots 7+8, B-38, Stanton"
+  },
+  {
+   "grantee": "Esmail, et al, Jennie G.",
+   "grantor": "G.T. Hall",
+   "kind": "Rel. O.G.L.",
+   "inst_date": "7 15 50",
+   "file_date": "7 7 50",
+   "file_time": "",
+   "book": "18",
+   "page": "459",
+   "remarks": "SE/4, Sec 6, B-35, T-1N"
+  },
+  {
+   "grantee": "Evans, John R.",
+   "grantor": "Stanolind Oil + Gas Co",
+   "kind": "Power of attorney",
+   "inst_date": "5 31 50",
+   "file_date": "7 21 50",
+   "file_time": "",
+   "book": "59",
+   "page": "105",
+   "remarks": ""
+  },
+  {
+   "grantee": "Escobedo, Francisco",
+   "grantor": "Juan Montes, Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "10 7 50",
+   "file_date": "10 21 50",
+   "file_time": "",
+   "book": "59",
+   "page": "432",
+   "remarks": "N/2 of Lots 1+2, B-95, Stanton"
+  },
+  {
+   "grantee": "Evans, et al, J.W.",
+   "grantor": "Mrs. Alma M. Womack, et al",
+   "kind": "Q.C.D.",
+   "inst_date": "12 1 50",
+   "file_date": "3 29 51",
+   "file_time": "",
+   "book": "62",
+   "page": "24",
+   "remarks": "Sec 36, B-36, T-1S"
+  },
+  {
+   "grantee": "Estes, Patricia Ann",
+   "grantor": "Lucille M. Nittson et vir",
+   "kind": "W.D.",
+   "inst_date": "3 20 51",
+   "file_date": "4 3 51",
+   "file_time": "",
+   "book": "61",
+   "page": "483",
+   "remarks": "N/2, Sec 39, B-38, T-1N"
+  },
+  {
+   "grantee": "Escuela magnetica de la Comunia universal",
+   "grantor": "Reyes Amador, et al, Directors",
+   "kind": "W.D.",
+   "inst_date": "7 21 51",
+   "file_date": "8 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "7",
+   "remarks": "SE/4, Sec 10, B-34, T-3N; NW1/4"
+  },
+  {
+   "grantee": "Everts, et al, Max, et ux",
+   "grantor": "Mary Jane Everts",
+   "kind": "Q.C.D.",
+   "inst_date": "8 21 50",
+   "file_date": "1 13 51",
+   "file_time": "",
+   "book": "61",
+   "page": "97",
+   "remarks": "Sec 27, B-36, T-3N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 11 (Cottco Universal Index). Grantee column split into surname/given name. Handwritten; some readings uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2152,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

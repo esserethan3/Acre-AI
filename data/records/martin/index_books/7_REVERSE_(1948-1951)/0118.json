@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 118,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Edmund M. Schenecker, etal",
+   "kind": "O&G+ML",
+   "inst_date": "11 26 48",
+   "file_date": "2 15 49",
+   "file_time": "",
+   "book": "15",
+   "page": "566",
+   "remarks": "N/2 of N/2 Sec 32, Blk 38, T-1-N; 480 acres; margin note: see Page 104"
+  },
+  {
+   "grantee": "Great Southern Life Insurance Co",
+   "grantor": "B. F. Horn Company",
+   "kind": "MML Assignment",
+   "inst_date": "5 4 50",
+   "file_date": "5 13 50",
+   "file_time": "",
+   "book": "3",
+   "page": "58",
+   "remarks": "margin: MML"
+  },
+  {
+   "grantee": "Gibbs Bros. & Co. et al",
+   "grantor": "American Republics Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "8 8 50",
+   "file_date": "8 21 50",
+   "file_time": "",
+   "book": "19",
+   "page": "112",
+   "remarks": "Sub., Sec. 25, B-35, T-1-N"
+  },
+  {
+   "grantee": "Graham Natl Bank, Graham",
+   "grantor": "Mary Anne Sutphen, et al",
+   "kind": "chg Dep",
+   "inst_date": "9 28 50",
+   "file_date": "2 8 51",
+   "file_time": "",
+   "book": "20",
+   "page": "478",
+   "remarks": "S/2, NE/4, Sec 38, B-35, T-1-N, & other land"
+  },
+  {
+   "grantee": "Grady Consolidated Ind School Dist",
+   "grantor": "C. F. Standefer, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 29 50",
+   "file_date": "11 30 50",
+   "file_time": "",
+   "book": "59",
+   "page": "619",
+   "remarks": "SW/4, Sec 31, B-36, T-2-N; 15 ac"
+  }
+ ],
+ "notes": "Page 103 of Reverse General Index to Deeds, Martin County, Texas. Handwritten. Rest of page blank. Readings of some descriptions uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 670,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

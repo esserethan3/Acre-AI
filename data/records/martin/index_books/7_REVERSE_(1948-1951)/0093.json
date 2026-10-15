@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 93,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fairbairn, J. W.",
+   "grantor": "B. D. Buckley",
+   "kind": "Assign",
+   "inst_date": "4 8 50",
+   "file_date": "5 22 50",
+   "file_time": "",
+   "book": "18",
+   "page": "319",
+   "remarks": "SE/4, SW/4, Sec 51, B \"A\", B+C Lot 12, B-81, Lot 9, B-72, Lot; 40 acres"
+  },
+  {
+   "grantee": "Fahrlender, Eugene",
+   "grantor": "Ellen R. Dawson",
+   "kind": "W.D.",
+   "inst_date": "4 11 51",
+   "file_date": "5 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "617",
+   "remarks": "2, B-93, Lot 9, B-88, Lot 6, B-89"
+  }
+ ],
+ "notes": "Page 13 of the Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only two lines are filled in; the rest of the page is blank. The columns printed on the page are Grantee (Surname, Given Name), Grantor, Description of Land or Addition, No. of Acres or Lot or Blk, Kind of Instrument, Date of Instrument, Date of Filing (no hour or minute columns), Book, Page. The grantee given names and the land descriptions are hard to read, so the transcription of those is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 460,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

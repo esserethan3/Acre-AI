@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 111,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Goldman, M. Clarence",
+   "grantor": "Probate Proceedings",
+   "kind": "Probate",
+   "inst_date": "1 12 48",
+   "file_date": "3 24 48",
+   "file_time": "",
+   "book": "54",
+   "page": "380",
+   "remarks": "Probate"
+  },
+  {
+   "grantee": "Goddard, J. H.",
+   "grantor": "H. B. Dickinson",
+   "kind": "Assign O&GL",
+   "inst_date": "9 30 48",
+   "file_date": "10 14 48",
+   "file_time": "",
+   "book": "15",
+   "page": "149",
+   "remarks": "S/2 SW/4 Sec 32, Blk 36, T1S"
+  },
+  {
+   "grantee": "Goff, Gene",
+   "grantor": "Michael E. Hurtz",
+   "kind": "O&G+ML",
+   "inst_date": "1 15 49",
+   "file_date": "3 26 49",
+   "file_time": "",
+   "book": "16",
+   "page": "53",
+   "remarks": "N/2 Sec 20, Blk 35, T2N; 320 acres"
+  },
+  {
+   "grantee": "Gonzales, Pascual R.",
+   "grantor": "Pablo Ramos, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 29 49",
+   "file_date": "11 29 49",
+   "file_time": "",
+   "book": "57",
+   "page": "11",
+   "remarks": "Lot 2 & 3, Blk 97; Lot 8, W 20' Lots 9,10,11, Blk 78"
+  },
+  {
+   "grantee": "Goff, Gene",
+   "grantor": "J. F. McCrary",
+   "kind": "O&G+ML",
+   "inst_date": "12 28 49",
+   "file_date": "3 8 50",
+   "file_time": "",
+   "book": "17",
+   "page": "478",
+   "remarks": "S/2 Sec 21, Blk 35, T-2-N"
+  },
+  {
+   "grantee": "Goff, Gene",
+   "grantor": "A. A. Ayres, Jr.",
+   "kind": "Assign O&L",
+   "inst_date": "8 3 50",
+   "file_date": "9 5 50",
+   "file_time": "",
+   "book": "19",
+   "page": "210",
+   "remarks": "Labor 21, League 260, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Goff, D. C.",
+   "grantor": "Robert E. Smyth",
+   "kind": "Roy D.",
+   "inst_date": "10 26 50",
+   "file_date": "11 8 50",
+   "file_time": "",
+   "book": "60",
+   "page": "89",
+   "remarks": "Sec 16, B-38, T-1N"
+  },
+  {
+   "grantee": "Goff, D. C.",
+   "grantor": "Robert E. Smyth",
+   "kind": "Roy D.",
+   "inst_date": "10 26 50",
+   "file_date": "11 8 50",
+   "file_time": "",
+   "book": "60",
+   "page": "90",
+   "remarks": "Sec 17, B-38, T-1N"
+  },
+  {
+   "grantee": "Goff, Gene",
+   "grantor": "F. M. McLendon",
+   "kind": "Assign",
+   "inst_date": "8 16 50",
+   "file_date": "12 29 50",
+   "file_time": "",
+   "book": "21",
+   "page": "49",
+   "remarks": "SW/4, Sec 38, B-36, T-4N"
+  },
+  {
+   "grantee": "Goldson, W. L.",
+   "grantor": "Lawton Oil Corp",
+   "kind": "Assign",
+   "inst_date": "12 1 50",
+   "file_date": "1 17 50",
+   "file_time": "",
+   "book": "21",
+   "page": "73",
+   "remarks": "Sec 14, Blk 35, T-4N; SE/cor"
+  },
+  {
+   "grantee": "Gober, J. G.",
+   "grantor": "A. C. Woodward",
+   "kind": "Roy D.",
+   "inst_date": "8 9 51",
+   "file_date": "8 9 51",
+   "file_time": "",
+   "book": "64",
+   "page": "2",
+   "remarks": "SE/4, League 245, Kent Co. Sch. Land"
+  },
+  {
+   "grantee": "Gober, Alice Ruth",
+   "grantor": "J. G. Gober",
+   "kind": "Roy D.",
+   "inst_date": "8 23 51",
+   "file_date": "8 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "36",
+   "remarks": "SE/4, League 245, Kent Co. Sch. Ld."
+  },
+  {
+   "grantee": "Gober, J. G.",
+   "grantor": "A. C. Woodward",
+   "kind": "Roy D.",
+   "inst_date": "9 8 51",
+   "file_date": "9 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "429",
+   "remarks": "W/2, Sec 5, B-36, T-2N"
+  },
+  {
+   "grantee": "Gober, J. G.",
+   "grantor": "A. C. Woodward",
+   "kind": "Cor Roy D.",
+   "inst_date": "8 9 51",
+   "file_date": "9 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "430",
+   "remarks": "SE/4, League 245, Dickens Co. Sch. Land"
+  },
+  {
+   "grantee": "Gober, Alice Ruth",
+   "grantor": "J. G. Gober",
+   "kind": "Cor Roy D.",
+   "inst_date": "8 23 51",
+   "file_date": "9 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "432",
+   "remarks": "SE/4, League 245, Dickens Co. Sch. Land"
+  }
+ ],
+ "notes": "Page 41 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surname and given name in separate columns. Columns include Description of Land and No. of Acres; no filing time column. Surnames like Gober/Goff are uncertain handwriting readings. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1769,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

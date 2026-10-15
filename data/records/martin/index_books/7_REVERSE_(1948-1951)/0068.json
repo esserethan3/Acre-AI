@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 68,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Davison, Leland",
+   "grantor": "Minnie Lee Williams Gr.",
+   "kind": "O G+M",
+   "inst_date": "1 22 51",
+   "file_date": "1 22 51",
+   "file_time": "",
+   "book": "20",
+   "page": "361",
+   "remarks": "N/2 of NE/4, Sec 13, B-37, T-1S"
+  },
+  {
+   "grantee": "Darby, J. T.",
+   "grantor": "Leland Davison",
+   "kind": "Assign",
+   "inst_date": "11 24 50",
+   "file_date": "1 26 51",
+   "file_time": "",
+   "book": "20",
+   "page": "384",
+   "remarks": "SE/4, Sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Daugherty, Ulee, Millie Virginia",
+   "grantor": "T. L. Matson",
+   "kind": "Ray D.",
+   "inst_date": "1 17 51",
+   "file_date": "2 19 51",
+   "file_time": "",
+   "book": "61",
+   "page": "250",
+   "remarks": "S/2, Sec 46, B-36, T-2N; N/2 of"
+  },
+  {
+   "grantee": "Davison, Leland",
+   "grantor": "C. E. Stony, et ux",
+   "kind": "Ratif",
+   "inst_date": "4 11 51",
+   "file_date": "4 13 51",
+   "file_time": "",
+   "book": "21",
+   "page": "461",
+   "remarks": "NE/4, Sec 13, B-37, T-1S"
+  },
+  {
+   "grantee": "Davidson, Jr., L. W.",
+   "grantor": "Federal Land Bank",
+   "kind": "Subord.",
+   "inst_date": "5 10 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "22",
+   "page": "249",
+   "remarks": "SE/4, Sec 62, B-A, B+C"
+  },
+  {
+   "grantee": "Darby, J. T.",
+   "grantor": "N. T. Brady",
+   "kind": "Ray D.",
+   "inst_date": "5 21 51",
+   "file_date": "5 28 51",
+   "file_time": "",
+   "book": "62",
+   "page": "379",
+   "remarks": "Sec 22, B-37, T-1N; Pt of Sec 14, B-34, T-3N"
+  },
+  {
+   "grantee": "Davenport, Jr., Odessa L.",
+   "grantor": "Odessa Davenport",
+   "kind": "Ray Cano.",
+   "inst_date": "6 5 51",
+   "file_date": "6 5 51",
+   "file_time": "",
+   "book": "62",
+   "page": "416",
+   "remarks": "Pt of S/2, Sec 16, B-34, T-3N"
+  },
+  {
+   "grantee": "Darby, J. T.",
+   "grantor": "F. T. Anderson",
+   "kind": "Ray D.",
+   "inst_date": "7 5 51",
+   "file_date": "7 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "516",
+   "remarks": "SW/4, Sec 23, Bl-34, T-3-N"
+  },
+  {
+   "grantee": "Davis, Jefferson",
+   "grantor": "S. F. Weathers",
+   "kind": "Affi + Subord",
+   "inst_date": "6 1 51",
+   "file_date": "9 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "447",
+   "remarks": "S/2, Sec 23, B-35, T-2-N"
+  },
+  {
+   "grantee": "Doheny, et al, Patrick",
+   "grantor": "Tulane Gordon",
+   "kind": "Assign",
+   "inst_date": "11 28 51",
+   "file_date": "7 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "465",
+   "remarks": "NW/4 & NE/4, Sec 1, B-35, T-2-N"
+  },
+  {
+   "grantee": "Davidson, Mike",
+   "grantor": "J. N. Thames",
+   "kind": "W. D.",
+   "inst_date": "10 12 51",
+   "file_date": "10 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "251",
+   "remarks": "SW/4, Sec 1, B-35, T-2N"
+  }
+ ],
+ "notes": "Page number 63. Reverse General Index to Deeds, Martin County, Texas. Remainder of page is blank. Handwriting is difficult, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1289,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

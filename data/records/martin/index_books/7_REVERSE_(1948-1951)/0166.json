@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 166,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kydd, Aux George",
+   "grantor": "American Republic Corp",
+   "kind": "Rel O G L",
+   "inst_date": "11 10 49",
+   "file_date": "8 25 50",
+   "file_time": "",
+   "book": "19",
+   "page": "140",
+   "remarks": "N/3, Sec 13, B-35, T-1N"
+  }
+ ],
+ "notes": "Page 97 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Only one entry on the page; the rest is blank. The grantee given name is uncertain: the handwriting looks like 'Kydd, Aux George', which may be 'et ux'. The description field reads 'N/3, Sec 13, B-35, T-1N', and the acres/lot column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 254,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

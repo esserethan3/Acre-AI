@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 157,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John Hancock Mutual Life Ins. Co.",
+   "grantor": "Edmund Lom",
+   "kind": "Assign/L",
+   "inst_date": "9 16 48",
+   "file_date": "9 21 48",
+   "file_time": "",
+   "book": "55",
+   "page": "174",
+   "remarks": "Sec 20, Blk 36, T2N; 642 acres"
+  },
+  {
+   "grantee": "Honolulu Oil Corp.",
+   "grantor": "E. W. Anguish",
+   "kind": "Assign/L",
+   "inst_date": "2 23 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "15",
+   "page": "231",
+   "remarks": "E/2 S-32, B-34, T-3N"
+  },
+  {
+   "grantee": "Honolulu Oil Corp.",
+   "grantor": "E. W. Anguish",
+   "kind": "Assign/L",
+   "inst_date": "3 8 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "15",
+   "page": "232",
+   "remarks": "W/2 S-25, B-36, T-1S"
+  },
+  {
+   "grantee": "Honolulu Oil Corp.",
+   "grantor": "E. W. Anguish",
+   "kind": "Assign/L",
+   "inst_date": "5 13 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "15",
+   "page": "233",
+   "remarks": "SW/4 S-23, B-36, T-1S and 117 ac out of NW/4 S-23, B-36, T-1S"
+  },
+  {
+   "grantee": "Honolulu Oil Corp.",
+   "grantor": "E. W. Anguish",
+   "kind": "Assign/L",
+   "inst_date": "6 18 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "15",
+   "page": "234",
+   "remarks": "N/2 & E/2 of SE/4 Sec. 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Honolulu Oil Corp.",
+   "grantor": "E. W. Anguish",
+   "kind": "Assign/L",
+   "inst_date": "6 22 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "15",
+   "page": "235",
+   "remarks": "SW/4 S-11, B-36, T-1S"
+  },
+  {
+   "grantee": "Honolulu Oil Corp.",
+   "grantor": "E. W. Anguish",
+   "kind": "Assign/L",
+   "inst_date": "7 20 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "15",
+   "page": "236",
+   "remarks": "S/130 ac of SE/4 S-27, B-36, T-1S"
+  },
+  {
+   "grantee": "Honolulu Oil Corp.",
+   "grantor": "E. W. Anguish",
+   "kind": "Assign/L",
+   "inst_date": "7 20 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "15",
+   "page": "237",
+   "remarks": "S/2 of SW/4 of S-26, B-36, T-1S"
+  },
+  {
+   "grantee": "Honolulu Oil Corp.",
+   "grantor": "E. W. Anguish",
+   "kind": "Assign/L",
+   "inst_date": "7 27 48",
+   "file_date": "11 10 48",
+   "file_time": "",
+   "book": "15",
+   "page": "238",
+   "remarks": "S/150 ac of SW/4 S-2, B-36, T-1S"
+  },
+  {
+   "grantee": "Investors Royalty Co, Inc",
+   "grantor": "L. E. Nicholson",
+   "kind": "Roy D.",
+   "inst_date": "4 10 50",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "591",
+   "remarks": "Sec 3, B-36, T-2N; 640 acres"
+  },
+  {
+   "grantee": "Investors Royalty Co, Inc",
+   "grantor": "L. E. Nicholson",
+   "kind": "Roy D.",
+   "inst_date": "4 10 50",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "595",
+   "remarks": "all Sec 28 & 29, B-36, T-3N; 480 ac Sec 1, 320 ac Sec 2, B-36, T-2N; 2080 acres"
+  },
+  {
+   "grantee": "Investors Royalty Co, Inc",
+   "grantor": "L. E. Nicholson",
+   "kind": "",
+   "inst_date": "4 10 50",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "599",
+   "remarks": "See Record, several tracts; 4480 acres"
+  },
+  {
+   "grantee": "Investors Royalty Co, Inc",
+   "grantor": "L. E. Nicholson Tuttle, et vir",
+   "kind": "Roy D.",
+   "inst_date": "4 10 50",
+   "file_date": "5 23 50",
+   "file_time": "",
+   "book": "58",
+   "page": "208",
+   "remarks": "Sec 3, B-36, T-2N; 640 acres"
+  },
+  {
+   "grantee": "Investors Royalty Co, Inc",
+   "grantor": "L. E. Nicholson Tuttle, et vir",
+   "kind": "Roy D.",
+   "inst_date": "4 10 50",
+   "file_date": "5 23 50",
+   "file_time": "",
+   "book": "58",
+   "page": "210",
+   "remarks": "Sec 28 & 29, B-36, T-3N; N/2 & SE/4 Sec 1, E/2 Sec 2, B-36, T-2N; 2080 acres"
+  },
+  {
+   "grantee": "Investors Royalty Co, Inc",
+   "grantor": "L. E. Nicholson Tuttle, et vir",
+   "kind": "Roy D.",
+   "inst_date": "4 10 50",
+   "file_date": "5 23 50",
+   "file_time": "",
+   "book": "58",
+   "page": "212",
+   "remarks": "Several tracts, See Record; 4480 acres"
+  },
+  {
+   "grantee": "Intex Oil Company",
+   "grantor": "Senorah B. Epley, et al",
+   "kind": "O,G&M L.",
+   "inst_date": "1 30 51",
+   "file_date": "2 23 51",
+   "file_time": "",
+   "book": "20",
+   "page": "539",
+   "remarks": "SW/4 Sec 8, B-36, T-1N"
+  },
+  {
+   "grantee": "Intex Oil Company",
+   "grantor": "Equitable Life Assur. Soc.",
+   "kind": "Subrod",
+   "inst_date": "",
+   "file_date": "4 11 51",
+   "file_time": "",
+   "book": "21",
+   "page": "436",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jefferson Standard Life Ins. Co.",
+   "grantor": "H. M. Zimmerman",
+   "kind": "Iv V.L.",
+   "inst_date": "3 1 51",
+   "file_date": "4 18 51",
+   "file_time": "",
+   "book": "62",
+   "page": "156",
+   "remarks": "N/60 ft off of Lots 1,2,3,4,5, B-30, Stanton"
+  },
+  {
+   "grantee": "Jefferson Standard Life Ins. Co.",
+   "grantor": "H. M. Zimmerman",
+   "kind": "Iv V.L.",
+   "inst_date": "5 12 51",
+   "file_date": "5 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "78",
+   "remarks": "N/60 ft off Lots 1,2,3,4,5, B-30, Stanton"
+  },
+  {
+   "grantee": "Jefferson Standard Life Ins. Co.",
+   "grantor": "H. M. Zimmerman, Agt",
+   "kind": "Iv V.L.",
+   "inst_date": "- - 51",
+   "file_date": "6 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "421",
+   "remarks": "N/60 ft of Lots 1,2,3,4,5, B-30, Stanton; several tracts in"
+  },
+  {
+   "grantee": "Jeb Oil Company",
+   "grantor": "A. F. Boone, et al",
+   "kind": "Min D.",
+   "inst_date": "5 29 51",
+   "file_date": "9 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "427",
+   "remarks": "B-36, T-1S"
+  }
+ ],
+ "notes": "Page 107, Reverse General Index to Deeds, Martin County, Texas. Handwritten; descriptions are in the Description column and recorded under remarks. No crossed-out lines. Acres are included in remarks where present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2564,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

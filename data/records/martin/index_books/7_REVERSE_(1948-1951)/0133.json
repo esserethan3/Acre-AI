@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 133,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hearn, R.B.",
+   "grantor": "Kent County",
+   "kind": "Rel V.L.",
+   "inst_date": "7 23 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "62",
+   "page": "636",
+   "remarks": "Lots 12 & 13, Leag 264; Kent co. Sch. Land"
+  },
+  {
+   "grantee": "Hyatt, et al, George R.",
+   "grantor": "Margaret Edith Hyatt",
+   "kind": "W.D.",
+   "inst_date": "8 1 51",
+   "file_date": "12 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "422",
+   "remarks": "W 3/4 Leag 254 Wards co. Sch. Land"
+  },
+  {
+   "grantee": "Hyatt, Margaret Edith",
+   "grantor": "Robert H. Hyatt",
+   "kind": "Pasture Cutty Surface Lease",
+   "inst_date": "10 22 51",
+   "file_date": "12 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "423",
+   "remarks": "W-3/4 Leag 254"
+  },
+  {
+   "grantee": "Hyatt, Margaret Edith",
+   "grantor": "George R. Hyatt, et al",
+   "kind": "Surface Lease",
+   "inst_date": "12 26 51",
+   "file_date": "12 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "424",
+   "remarks": "Ward co. Sch. Land"
+  },
+  {
+   "grantee": "Hilburn, Sam E.",
+   "grantor": "W.D. Lane",
+   "kind": "Min. D.",
+   "inst_date": "1 29 51",
+   "file_date": "12 29 51",
+   "file_time": "",
+   "book": "64",
+   "page": "434",
+   "remarks": "Pt of SW/4 + NE/4 + S/2 of NW/4, Sec. 17, B-35 T-1-S; 254.05 acres"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee columns split into surname and given name. Handwritten entries; some words are uncertain, and the filing time column is not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 666,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

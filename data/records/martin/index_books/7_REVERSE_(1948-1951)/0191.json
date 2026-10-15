@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 191,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McAlpine, et al, Adelia Robertson",
+   "grantor": "Imperial Crown Royalty Corp.",
+   "kind": "Rel O+GL",
+   "inst_date": "3 31 44",
+   "file_date": "3 11 48",
+   "file_time": "",
+   "book": "13",
+   "page": "490",
+   "remarks": "N/2 of NW/4 Sec 47; Blk 36; T1N."
+  },
+  {
+   "grantee": "McAlister, Lonnie",
+   "grantor": "Herlinda Balcido Chavez, etvir",
+   "kind": "W.D.",
+   "inst_date": "2 1 49",
+   "file_date": "2 11 49",
+   "file_time": "",
+   "book": "56",
+   "page": "51",
+   "remarks": "Lots 1,2+3, Blk 79"
+  },
+  {
+   "grantee": "McAshan, Elinor June",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "75",
+   "remarks": "Sec 32, Blk 35, T3N"
+  },
+  {
+   "grantee": "McAdams, et ux, John Nathan",
+   "grantor": "T. G. Holloway",
+   "kind": "W.D.",
+   "inst_date": "3 23 50",
+   "file_date": "3 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "39",
+   "remarks": ""
+  },
+  {
+   "grantee": "McAdams, et ux, John Nathan",
+   "grantor": "A. W. Keisling, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 6 50",
+   "file_date": "1 23 51",
+   "file_time": "",
+   "book": "60",
+   "page": "436",
+   "remarks": "Pt of Blk 13, Union Addn, Stanton"
+  },
+  {
+   "grantee": "McAdams, et ux, James",
+   "grantor": "N. P. Morrison, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 9 51",
+   "file_date": "1 30 51",
+   "file_time": "",
+   "book": "61",
+   "page": "144",
+   "remarks": "S/2, Sec 7 + SW/4, Sec 8, B-36, T-1S"
+  },
+  {
+   "grantee": "McAfee, Kenneth",
+   "grantor": "C. E. McLaughry",
+   "kind": "Ray D.",
+   "inst_date": "3 19 51",
+   "file_date": "3 26 51",
+   "file_time": "",
+   "book": "61",
+   "page": "451",
+   "remarks": "Sec 39+40, B-35, T-2N"
+  },
+  {
+   "grantee": "McAfee, Kenneth E.",
+   "grantor": "C. E. McLaughry",
+   "kind": "Ray D.",
+   "inst_date": "4 9 51",
+   "file_date": "5 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "308",
+   "remarks": "E/2, Sec 19, B-35, T-1S"
+  },
+  {
+   "grantee": "McAfee, Kenneth E.",
+   "grantor": "C. E. McLaughry",
+   "kind": "Ray D.",
+   "inst_date": "4 9 51",
+   "file_date": "5 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "309",
+   "remarks": "Sec 43, B-35, T-1S; Sec 42, B-35, T-1S"
+  },
+  {
+   "grantee": "McAfee, Kenneth E.",
+   "grantor": "C. E. McLaughry",
+   "kind": "Ray D.",
+   "inst_date": "4 9 51",
+   "file_date": "5 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "311",
+   "remarks": "Sec 32, B-35, T-1S"
+  },
+  {
+   "grantee": "McAfee, Kenneth E.",
+   "grantor": "C. E. McLaughry",
+   "kind": "Ray D.",
+   "inst_date": "4 9 51",
+   "file_date": "5 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "312",
+   "remarks": "Secs 41, 30+31, B-35, T-1S"
+  },
+  {
+   "grantee": "McAdoo, L. M.",
+   "grantor": "J. E. Chartier",
+   "kind": "Min D.",
+   "inst_date": "11 30 51",
+   "file_date": "12 8 51",
+   "file_time": "",
+   "book": "64",
+   "page": "336",
+   "remarks": "SE/4, Sec 34, B-35, T-1-N"
+  },
+  {
+   "grantee": "McAdoo, L. M.",
+   "grantor": "J. E. Chartier",
+   "kind": "Ray D.",
+   "inst_date": "11 30 51",
+   "file_date": "12 8 51",
+   "file_time": "",
+   "book": "64",
+   "page": "337",
+   "remarks": "SW/4, Sec 9, B-36, T-1-N"
+  },
+  {
+   "grantee": "McMahon, et al, L. M., Jr., Trustee",
+   "grantor": "W. E. Parry",
+   "kind": "Assign.",
+   "inst_date": "11 6 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMahon Trust, et al, Susan Clayton",
+   "grantor": "W. E. Parry",
+   "kind": "Assign.",
+   "inst_date": "11 6 50",
+   "file_date": "11 24 50",
+   "file_time": "",
+   "book": "21",
+   "page": "13",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 27. Grantee surname/given name columns separate. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1701,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

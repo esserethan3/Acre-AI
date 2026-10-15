@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 182,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Manning, et vir, Mary Ella D.",
+   "grantor": "American Republics Corp.",
+   "kind": "Ref-O&L",
+   "inst_date": "3 2 50",
+   "file_date": "3 6 50",
+   "file_time": "",
+   "book": "17",
+   "page": "459",
+   "remarks": "of w/2 of 708 acres in NE/4 Sec. 15?, Blk G, Sub 15; 5/200"
+  },
+  {
+   "grantee": "Mapp, Sr., W. E.",
+   "grantor": "J. D. McCrless",
+   "kind": "Roy D.",
+   "inst_date": "1 16 51",
+   "file_date": "1 25 51",
+   "file_time": "",
+   "book": "60",
+   "page": "449",
+   "remarks": "Sec 15, B-37, T-1S"
+  },
+  {
+   "grantee": "Manning, Jr., Aug, J. S.",
+   "grantor": "J. A. Terrell Auy",
+   "kind": "W.D.",
+   "inst_date": "2 20 46",
+   "file_date": "9 5 51",
+   "file_time": "",
+   "book": "64",
+   "page": "71",
+   "remarks": "3 tracts, see Record"
+  }
+ ],
+ "notes": "Page 19, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only three lines are filled in; the rest of the page is blank. The acres column holds '5/200' on line 1. There is no filing time column. Handwriting is hard to read in places, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 471,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012uxgg6JPDeDCEfvnZwXjym"
+ },
+ "read": "2026-10-15 15:22"
+}

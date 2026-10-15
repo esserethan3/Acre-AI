@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 85,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "English, Executor, et al, H.E.",
+   "grantor": "Ellen Catherine English",
+   "kind": "Agreement & Mutual Deed",
+   "inst_date": "10 30 47",
+   "file_date": "1 31 48",
+   "file_time": "",
+   "book": "54",
+   "page": "305",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Enloe, et al, Guy",
+   "grantor": "Mrs Nannie E. Enloe, Estate of",
+   "kind": "Cert copy Will",
+   "inst_date": "7 12 50",
+   "file_date": "7 17 50",
+   "file_time": "",
+   "book": "59",
+   "page": "10",
+   "remarks": ""
+  },
+  {
+   "grantee": "Enloe, Virginia",
+   "grantor": "George R. Enloe Estate",
+   "kind": "Will & Judge c/c Probate",
+   "inst_date": "11 28 49",
+   "file_date": "8 4 50",
+   "file_time": "",
+   "book": "58",
+   "page": "506",
+   "remarks": ""
+  },
+  {
+   "grantee": "Enloe, Nannie E.",
+   "grantor": "Re: Estate of J. R. Enloe, Dec'd.",
+   "kind": "Proceedings",
+   "inst_date": "5 4 42",
+   "file_date": "4 21 51",
+   "file_time": "",
+   "book": "61",
+   "page": "545",
+   "remarks": ""
+  },
+  {
+   "grantee": "English, et al, Mildred Jeter",
+   "grantor": "Sarah B. Jeter",
+   "kind": "Min D",
+   "inst_date": "7 30 51",
+   "file_date": "8 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "334",
+   "remarks": "Description of land: See Record; 2255.5 acres"
+  }
+ ],
+ "notes": "Page 7 of Reverse General Index to Deeds, Martin County, Texas. Only five entries; the rest of the page is blank. Some handwriting in the kind column is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 589,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QqgvG8d1AxF5uNuxP8oxQN"
+ },
+ "read": "2026-10-15 15:22"
+}

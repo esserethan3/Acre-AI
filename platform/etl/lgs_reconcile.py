@@ -68,7 +68,7 @@ def load_pages(county: str) -> tuple[dict, dict]:
                     r = json.loads(line)
                     pos = tpos if tpos else r["pos"]
                     vols[(code, vol)][pos] = {"page_id": r["page_id"], "status": r["status"], "label": (r.get("printed_label") or {}).get("label"),
-                                             "text": (r.get("text") or "").upper(), "dup": r.get("duplicate_of")}
+                                             "text": (r.get("text") or "\n".join(l[5] for l in r.get("lines") or [])).upper(), "dup": r.get("duplicate_of")}
     return vols, man
 
 

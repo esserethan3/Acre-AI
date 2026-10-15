@@ -223,12 +223,58 @@ class HashStore:
         return self.db.execute("SELECT COUNT(*) FROM h").fetchone()[0]
 
 
+def text_layer(path: str, pos: int) -> dict | None:
+    """A PDF page's own text (a born-digital print, not a scan): the words exactly as stored, with their
+    line boxes in 300-dpi pixels. None when the page carries no text."""
+    r = subprocess.run(["pdftotext", "-f", str(pos), "-l", str(pos), "-bbox-layout", path, "-"], capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        return None
+    import html
+    k = DPI / 72.0
+    pm = re.search(r'<page width="([\d.]+)" height="([\d.]+)"', r.stdout)
+    words = []
+    for m in re.finditer(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>', r.stdout, re.S):
+        x0, y0, x1, y1 = (float(m.group(i)) * k for i in range(1, 5))
+        words.append((x0, y0, x1, y1, html.unescape(m.group(5))))
+    rows: list[list] = []                                                  # printed reports are tables: a line is a row across the columns
+    for wd in sorted(words, key=lambda w: ((w[1] + w[3]) / 2, w[0])):
+        cy = (wd[1] + wd[3]) / 2
+        if rows and abs(rows[-1][0] - cy) <= max(4.0, (wd[3] - wd[1]) * 0.4):
+            rows[-1][1].append(wd)
+        else:
+            rows.append([cy, [wd]])
+    lines = []
+    for _, ws in rows:
+        ws.sort(key=lambda w: w[0])
+        x0, y0 = min(w[0] for w in ws), min(w[1] for w in ws); x1, y1 = max(w[2] for w in ws), max(w[3] for w in ws)
+        lines.append([round(x0), round(y0), round(x1 - x0), round(y1 - y0), 100, " ".join(w[4] for w in ws)])
+    if sum(len(l[5]) for l in lines) < 40:
+        return None
+    w, h = (round(float(pm.group(1)) * k), round(float(pm.group(2)) * k)) if pm else (0, 0)
+    return {"lines": lines, "w": w, "h": h, "words": sum(len(l[5].split()) for l in lines)}
+
+
 def process_page(args: tuple) -> dict:
     path, fmt, pos, imgs, page_id = args[:5]
     t0 = time.time()
     rec = {"page_id": page_id, "pos": pos, "pipeline": PIPELINE, "processed": time.strftime("%Y-%m-%dT%H:%M:%S")}
     tmp = tempfile.mkdtemp(prefix="pg", dir=work_dir())
     try:
+        if fmt == "pdf" and not imgs:
+            tl = text_layer(path, pos)                                       # a printed report, not a scan: its own text is exact
+            if tl:
+                txt = "\n".join(l[5] for l in tl["lines"])
+                rec.update({"img_hash": "text:" + hashlib.sha1(txt.encode()).hexdigest(), "w": tl["w"], "h": tl["h"], "ocr_w": tl["w"], "ocr_h": tl["h"],
+                            "image_from": "embedded text layer", "words": tl["words"], "mean_conf": 100.0, "low_conf_share": 0.0, "lines": tl["lines"],
+                            "status": "transcribed", "text": txt, "text_source": "the PDF's own text layer (exact, no OCR)", "rotated": 0})
+                lab = printed_label(tl["lines"], tl["h"] or 3300)
+                if lab: rec["printed_label"] = lab
+                seen = _known(rec["img_hash"])
+                if seen and seen != page_id:
+                    rec = {k: rec[k] for k in ("page_id", "pos", "pipeline", "processed", "img_hash", "image_from")}
+                    rec.update({"status": "duplicate", "duplicate_of": seen})
+                rec["ms"] = int((time.time() - t0) * 1000)
+                return rec
         im, dpi, how = native_image(path, fmt, pos, tmp, imgs)
         rec.update({"img_hash": image_hash(im), "w": im.width, "h": im.height, "dpi": dpi, "mode": im.mode, "image_from": how})
         seen = _known(rec["img_hash"])
@@ -264,6 +310,11 @@ def process_page(args: tuple) -> dict:
 
 
 # ------------------------------------------------------------------- queue --
+def page_text(r: dict) -> str:
+    """A stored page's text: its lines joined (the text is not stored twice)."""
+    return r.get("text") or "\n".join(l[5] for l in r.get("lines") or [])
+
+
 def manifest(county: str) -> list[dict]:
     p = os.path.join(ROOT, "data", "records", county.lower(), "manifest", "files.jsonl")
     return [json.loads(l) for l in open(p)]
@@ -359,6 +410,8 @@ def write_result(dest: str, lines: list[dict]) -> None:
     tmp = dest + ".tmp"
     with gzip.open(tmp, "wt") as fh:
         for r in lines:
+            if r.get("lines") and "text" in r:
+                r = {k: v for k, v in r.items() if k != "text"}           # the text is the lines joined: stored once
             fh.write(json.dumps(r, separators=(",", ":")) + "\n")
     os.replace(tmp, dest)
 

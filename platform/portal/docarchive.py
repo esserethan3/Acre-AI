@@ -101,9 +101,9 @@ def build(county: str, force: bool = False) -> dict:
                             cur.execute("INSERT INTO pages VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                                         (r["page_id"], sid, r["pos"], r["status"], lab.get("label"), lab.get("where"), r.get("mean_conf"), r.get("words"),
                                          r.get("ink"), r.get("duplicate_of"), r.get("rotated"), r.get("w"), r.get("h"), r.get("ocr_w"), r.get("ocr_h"),
-                                         r.get("text_reliability"), r.get("error"), r.get("processed"), r.get("pipeline"), r.get("text") or "",
+                                         r.get("text_reliability"), r.get("error"), r.get("processed"), r.get("pipeline"), (r.get("text") or "\n".join(l[5] for l in r.get("lines") or [])),
                                          json.dumps(r.get("lines") or [])))
-                            cur.execute("INSERT INTO pages_fts(rowid, text) VALUES (last_insert_rowid(), ?)", (r.get("text") or "",))
+                            cur.execute("INSERT INTO pages_fts(rowid, text) VALUES (last_insert_rowid(), ?)", ((r.get("text") or "\n".join(l[5] for l in r.get("lines") or [])),))
                             n_pages += 1
                         cur.execute("UPDATE files SET state='read' WHERE source_id=?", (sid,))
                     else:

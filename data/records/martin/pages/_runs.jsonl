@@ -1,0 +1,2 @@
+{"at": "2026-10-15T19:24:11", "path": "Official Public Records/OPR Vol 1.pdf", "source_id": "S206b2ce8a987", "pages": 860, "result": "done", "seconds": 983, "pipeline": "pages-1", "engine": "tesseract 5.3.4 (eng, LSTM, psm 3, 300 dpi)", "workers": 3}
+{"at": "2026-10-15T19:37:02", "path": "Official Public Records/OPR VOL 1000.pdf", "source_id": "Sa65297ef75a3", "pages": 810, "result": "done", "seconds": 771, "pipeline": "pages-1", "engine": "tesseract 5.3.4 (eng, LSTM, psm 3, 300 dpi)", "workers": 3}

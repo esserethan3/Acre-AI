@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 296,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Melvin, Tom",
+   "grantor": "Eugene Jones",
+   "kind": "W.D.",
+   "inst_date": "Apr 12 28",
+   "file_date": "Jan 26 28",
+   "file_time": "2:00 P.M.",
+   "book": "30",
+   "page": "605",
+   "remarks": "Blk 3 - 22 Add. Stanton"
+  },
+  {
+   "grantee": "Morgan, Fannie R.",
+   "grantor": "Herman P. Faris",
+   "kind": "Sat. Lien",
+   "inst_date": "July 30 28",
+   "file_date": "Aug 2 28",
+   "file_time": "8:00 A.M.",
+   "book": "31",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Magnolia Pipe Line Co.",
+   "grantor": "F. A. King",
+   "kind": "Right of way",
+   "inst_date": "July 23 28",
+   "file_date": "Aug 2 28",
+   "file_time": "1:00 P.M.",
+   "book": "31",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murdoch, Joe",
+   "grantor": "Margaret Peters",
+   "kind": "W.D.",
+   "inst_date": "May 2 28",
+   "file_date": "Aug 15 28",
+   "file_time": "5:00 P.M.",
+   "book": "31",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moffett, J. E.",
+   "grantor": "N. Kodenski",
+   "kind": "W.D.",
+   "inst_date": "Sept 8 28",
+   "file_date": "Sept 26 28",
+   "file_time": "3:00 P.M.",
+   "book": "31",
+   "page": "118-119",
+   "remarks": "Lot 6 Blk 79"
+  },
+  {
+   "grantee": "Morton, R. P.",
+   "grantor": "N. G. Foudram",
+   "kind": "D.C.D.",
+   "inst_date": "Sept 10 28",
+   "file_date": "Oct 1 28",
+   "file_time": "2:00 P.M.",
+   "book": "31",
+   "page": "121",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Martin, Chester",
+   "grantor": "J. B. Wilkinson",
+   "kind": "Rel. D.T.",
+   "inst_date": "Oct 6 28",
+   "file_date": "Oct 11 28",
+   "file_time": "2:00 P.M.",
+   "book": "31",
+   "page": "141-142",
+   "remarks": ""
+  },
+  {
+   "grantee": "Miller, Adam B.",
+   "grantor": "Herman P. Faris",
+   "kind": "Satisfaction",
+   "inst_date": "Oct 11 28",
+   "file_date": "Oct 13 28",
+   "file_time": "2:00 P.M.",
+   "book": "31",
+   "page": "149",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin, Chas.",
+   "grantor": "Amicable Life Ins. Co.",
+   "kind": "Rel. Lien",
+   "inst_date": "May 12 28",
+   "file_date": "Oct 11 28",
+   "file_time": "2:00 P.M.",
+   "book": "31",
+   "page": "150",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin, Chas.",
+   "grantor": "",
+   "kind": "Rel. Lien",
+   "inst_date": "Oct 5 28",
+   "file_date": "Oct 11 28",
+   "file_time": "2:00 P.M.",
+   "book": "31",
+   "page": "151",
+   "remarks": ""
+  },
+  {
+   "grantee": "Moulton, J. R.",
+   "grantor": "Jno. N. Pee Et al.",
+   "kind": "Rel. L.",
+   "inst_date": "Oct 16 28",
+   "file_date": "Oct 16 28",
+   "file_time": "2:30 P.M.",
+   "book": "31",
+   "page": "162-163",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin, Charlie",
+   "grantor": "A. C. Woodward",
+   "kind": "Release of D.T.",
+   "inst_date": "Oct 23 28",
+   "file_date": "Oct 24 28",
+   "file_time": "5:30 P.M.",
+   "book": "31",
+   "page": "179",
+   "remarks": "SW 1/4 Sec 47, Blk 36"
+  },
+  {
+   "grantee": "Martin, Alice et al",
+   "grantor": "Herman P. Faris",
+   "kind": "Extension Contract",
+   "inst_date": "Oct 1 28",
+   "file_date": "Oct 29 28",
+   "file_time": "9:00 A.M.",
+   "book": "31",
+   "page": "181-182",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, J. A.",
+   "grantor": "F. A. Lewellyn",
+   "kind": "W.D.",
+   "inst_date": "Oct 9 28",
+   "file_date": "Nov 26 28",
+   "file_time": "? P.M.",
+   "book": "31",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Massingill, M. D.",
+   "grantor": "G. B. Pollock",
+   "kind": "W.D.",
+   "inst_date": "Nov 24 28",
+   "file_date": "Dec 4 28",
+   "file_time": "1:00 P.M.",
+   "book": "31",
+   "page": "363-364",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mellinger, J. F.",
+   "grantor": "W. O. Sonash",
+   "kind": "Cert copy Deed",
+   "inst_date": "Jan 5 29",
+   "file_date": "Jan 8 29",
+   "file_time": "8:01 A.M.",
+   "book": "31",
+   "page": "424-425",
+   "remarks": "S.W. 1/4 Sec 13 B 34 3 N"
+  },
+  {
+   "grantee": "Miller, W. M.",
+   "grantor": "J. F. Mellinger, et ux",
+   "kind": "Cert Copy Deed",
+   "inst_date": "Jan 5 29",
+   "file_date": "Jan 8 29",
+   "file_time": "8:02 A.M.",
+   "book": "31",
+   "page": "425-26-27",
+   "remarks": "S.W. 1/4 Sec 13 B 34 3 N"
+  }
+ ],
+ "notes": "Heading 'GENERAL INDEX OF DEEDS\u2014Reverse'. Columns printed Grantee then Grantor. First line has a struck-through 'Blk' in the description. Remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1919,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D44bTB2ZN3AHRauFjzP7AE"
+ },
+ "read": "2026-10-15 08:03"
+}

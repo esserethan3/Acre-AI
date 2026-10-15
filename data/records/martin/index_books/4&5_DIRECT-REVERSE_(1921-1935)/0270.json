@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 270,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Long, Mrs. Joon",
+   "grantor": "H H Woodard",
+   "kind": "W D",
+   "inst_date": "Dec 20 27",
+   "file_date": "Jan 3 28",
+   "file_time": "4:00 Pm",
+   "book": "30",
+   "page": "173-174",
+   "remarks": "Lots 14-15-16 Block 24, Stanton, Texas"
+  },
+  {
+   "grantee": "Lone Star Gas Co",
+   "grantor": "Wesley Heatley Et ux",
+   "kind": "Gas Lease",
+   "inst_date": "Feb 3 28",
+   "file_date": "Feb 13 28",
+   "file_time": "8:00 am",
+   "book": "30",
+   "page": "296-299",
+   "remarks": "Sec. 39, Blk 38, Twp-1-N"
+  },
+  {
+   "grantee": "Lewis, Jno B",
+   "grantor": "W P Clement",
+   "kind": "W D",
+   "inst_date": "Jan 1 28",
+   "file_date": "Jan 6 28",
+   "file_time": "5:00 Pm",
+   "book": "30",
+   "page": "571",
+   "remarks": "Lot 4 - Store"
+  },
+  {
+   "grantee": "Little, W A",
+   "grantor": "E W Ross",
+   "kind": "Mineral Deed",
+   "inst_date": "Oct 4 28",
+   "file_date": "Jan 15 28",
+   "file_time": "5:00 Pm",
+   "book": "30",
+   "page": "592",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyons, Raymond F",
+   "grantor": "Bob Slaughter",
+   "kind": "Rel. V.L.",
+   "inst_date": "Jun 12 28",
+   "file_date": "Aug 7 28",
+   "file_time": "8:00 Pm",
+   "book": "31",
+   "page": "24",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lyons, Raymond F",
+   "grantor": "Wm R Wood",
+   "kind": "Rel. D.T.",
+   "inst_date": "Jun 9 28",
+   "file_date": "Aug 7 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "25",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lowe, Mrs Bertha",
+   "grantor": "H A Lowe Et al",
+   "kind": "Q C D",
+   "inst_date": "Sept 17 28",
+   "file_date": "Oct 15 28",
+   "file_time": "3:00 Pm",
+   "book": "31",
+   "page": "158-159",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lane, Ladicker",
+   "grantor": "Payton, F. R.",
+   "kind": "Deed",
+   "inst_date": "Oct 22 28",
+   "file_date": "Oct 24 28",
+   "file_time": "3:00 P.m",
+   "book": "31",
+   "page": "183",
+   "remarks": "Lot 1, 2, Blk M"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'; printed columns are Grantee then Grantor. Remaining lines blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 930,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D44bTB2ZN3AHRauFjzP7AE"
+ },
+ "read": "2026-10-15 08:03"
+}

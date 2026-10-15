@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 276,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Lucas, John H.",
+   "grantee": "H. L. Hunter",
+   "kind": "Appt Sub Tr",
+   "inst_date": "Jan 5 35",
+   "file_date": "Feb 11 35",
+   "file_time": "9 am",
+   "book": "38",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Lowe, Edward",
+   "grantee": "A. D. Widner",
+   "kind": "Rel V.L.",
+   "inst_date": "Mar 8 35",
+   "file_date": "Mar 15 35",
+   "file_time": "2 PM",
+   "book": "38",
+   "page": "430",
+   "remarks": "Lot 7 Blk 8 Stanton"
+  },
+  {
+   "grantor": "Lupe, Wm B.",
+   "grantee": "San Antonio Joint S.R.D.B.R",
+   "kind": "Designation Sub Tr",
+   "inst_date": "May 9 35",
+   "file_date": "May 20 35",
+   "file_time": "3 PM",
+   "book": "38",
+   "page": "489-90",
+   "remarks": "See Rec."
+  },
+  {
+   "grantor": "Loving, A.",
+   "grantee": "John F. Priddy",
+   "kind": "Ext Lien",
+   "inst_date": "June 29 35",
+   "file_date": "June 29 35",
+   "file_time": "2 PM",
+   "book": "38",
+   "page": "530-31",
+   "remarks": "Lots 1-2-3-B33"
+  },
+  {
+   "grantor": "Lutter, A. M. (Mrs)",
+   "grantee": "Alta E. Burgess",
+   "kind": "W D",
+   "inst_date": "Sept 27 35",
+   "file_date": "Oct 3 35",
+   "file_time": "10 am",
+   "book": "39",
+   "page": "94-5",
+   "remarks": "See Rec"
+  },
+  {
+   "grantor": "Lowder, C. L.",
+   "grantee": "Garrett Boone",
+   "kind": "Cont",
+   "inst_date": "Sept 25 35",
+   "file_date": "Oct 3 35",
+   "file_time": "11:13 am",
+   "book": "39",
+   "page": "108",
+   "remarks": "See Rec"
+  },
+  {
+   "grantor": "Lewis, George G.",
+   "grantee": "Garrett Boone",
+   "kind": "Cont",
+   "inst_date": "Sept 25 35",
+   "file_date": "Oct 3 35",
+   "file_time": "11:16 am",
+   "book": "39",
+   "page": "111-12",
+   "remarks": "See Rec"
+  },
+  {
+   "grantor": "Lloyd, R. E.",
+   "grantee": "Norton Properties",
+   "kind": "Extension",
+   "inst_date": "Oct 11 35",
+   "file_date": "Oct 12 35",
+   "file_time": "10:30 am",
+   "book": "39",
+   "page": "126-7",
+   "remarks": "See Rec"
+  },
+  {
+   "grantor": "Lewis, Geo. G. el-ux",
+   "grantee": "Garrett Boone",
+   "kind": "Oil Lse",
+   "inst_date": "Sept 25 35",
+   "file_date": "Nov 20 35",
+   "file_time": "5:03 PM",
+   "book": "39",
+   "page": "205-8",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Grantor surnames begin with L. In the first row the grantee 'H. L. Hunter' appears struck through by a line, but the row is kept as an entry. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1024,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D44bTB2ZN3AHRauFjzP7AE"
+ },
+ "read": "2026-10-15 08:03"
+}

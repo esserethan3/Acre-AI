@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 262,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. W. Davenport",
+   "grantor": "Keisling, A. W. et al",
+   "kind": "W.D.",
+   "inst_date": "Feb 9 35",
+   "file_date": "Oct 4 35",
+   "file_time": "11 am",
+   "book": "39",
+   "page": "117-18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. W. V. Stokes",
+   "grantor": "Kenz, Mrs. Florence",
+   "kind": "Rel. V. L.",
+   "inst_date": "Oct 26 35",
+   "file_date": "Nov 12 35",
+   "file_time": "9 30 am",
+   "book": "39",
+   "page": "182",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "King, F. R.",
+   "kind": "Oil Lse",
+   "inst_date": "Nov 22 35",
+   "file_date": "Nov 22 35",
+   "file_time": "4 14 pm",
+   "book": "39",
+   "page": "209-13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Kadili, N. et ux",
+   "kind": "Oil Lse",
+   "inst_date": "Sept 25 35",
+   "file_date": "Nov 22 35",
+   "file_time": "4 10 pm",
+   "book": "39",
+   "page": "213-16",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014DIRECT (Hargreaves Printing Co., Dallas). Only four entries; the rest of the page is blank. Handwritten, with some uncertain readings (surnames Keisling, Kenz, Kadili; the grantee Stokes).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 528,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D44bTB2ZN3AHRauFjzP7AE"
+ },
+ "read": "2026-10-15 08:03"
+}

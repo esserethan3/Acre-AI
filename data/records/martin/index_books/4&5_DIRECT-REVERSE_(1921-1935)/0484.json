@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 484,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "United State Trust Co.",
+   "grantor": "George W. Norton Est.",
+   "kind": "Cert Copy Appt",
+   "inst_date": "Nov 1 26",
+   "file_date": "Nov 10 26",
+   "file_time": "2 P.M.",
+   "book": "20",
+   "page": "323-6",
+   "remarks": "description: ~ ~ ~"
+  },
+  {
+   "grantee": "United States Trust Co. etal.",
+   "grantor": "George W. Norton Est.",
+   "kind": "Cert Copy Resignation",
+   "inst_date": "Nov 1st 26",
+   "file_date": "Nov 10 26",
+   "file_time": "2 P.M.",
+   "book": "20",
+   "page": "326-328",
+   "remarks": ""
+  },
+  {
+   "grantee": "Upshaw S D",
+   "grantor": "Carrie Alvis",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "July 5 27",
+   "file_date": "July 7 27",
+   "file_time": "8:00 am",
+   "book": "29",
+   "page": "480-481",
+   "remarks": "Lot 1, 3-34 & 36 Stanton Sv; N W 1/4 Sec. 38"
+  },
+  {
+   "grantee": "Union Oil Co.",
+   "grantor": "Aaron A Chandler",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "Dec 8 27",
+   "file_date": "Jan 24 28",
+   "file_time": "5:00 Pm",
+   "book": "30",
+   "page": "263-265",
+   "remarks": "Blk. 35, Twp 1 N"
+  },
+  {
+   "grantee": "Union Oil Co.",
+   "grantor": "W E Currie",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "Dec 8 27",
+   "file_date": "Feb 1 28",
+   "file_time": "8:00 am",
+   "book": "30",
+   "page": "268-270",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'. Printed columns are Grantee then Grantor (grantee first). Only five lines filled; rest blank. Handwriting is difficult in the description column, so readings there are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 676,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

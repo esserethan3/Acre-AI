@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 481,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Thomason, W. A.",
+   "kind": "Cont.",
+   "inst_date": "Sept 25 35",
+   "file_date": "Oct 3 35",
+   "file_time": "11:02 AM",
+   "book": "39",
+   "page": "107",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Thomason, et al, W. A.",
+   "kind": "Oil Lse",
+   "inst_date": "Sept 25 35",
+   "file_date": "Nov 23 35",
+   "file_time": "10 AM",
+   "book": "39",
+   "page": "216-20",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Page heading: GENERAL INDEX OF DEEDS\u2014DIRECT. Only two lines are filled in; the rest is blank. The minutes in the first filing time are overwritten and hard to read (read as 02). The second line's minutes cell is blank. Ditto marks were expanded. The page number on the second line, '216-20', may be slightly cut off at the edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 339,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

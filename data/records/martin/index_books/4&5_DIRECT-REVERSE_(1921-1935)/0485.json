@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 485,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "U S Trust Co et al",
+   "grantee": "W. E. Ford",
+   "kind": "WD",
+   "inst_date": "Oct 19 28",
+   "file_date": "Mar 5 29",
+   "file_time": "10 - am",
+   "book": "31",
+   "page": "596-98",
+   "remarks": "E1/2 Sec 25-35-1-N-&c"
+  },
+  {
+   "grantor": "U S Trust Co et al",
+   "grantee": "Byrda Robertson Parker",
+   "kind": "Deed",
+   "inst_date": "June 29 29",
+   "file_date": "Oct 3 29",
+   "file_time": "11 am",
+   "book": "32",
+   "page": "605-606",
+   "remarks": "E1/2 Sec 23-B25-T1-N"
+  },
+  {
+   "grantor": "U. S Trust Co. et al",
+   "grantee": "W. S. Shaffer",
+   "kind": "Deed",
+   "inst_date": "Oct 24 29",
+   "file_date": "Nov 14 29",
+   "file_time": "11 am",
+   "book": "33",
+   "page": "61-63",
+   "remarks": "see record"
+  },
+  {
+   "grantor": "U. S Trust Co. et al",
+   "grantee": "Albert Sykes",
+   "kind": "Deed",
+   "inst_date": "Oct 24 29",
+   "file_date": "Nov 25 29",
+   "file_time": "9 am",
+   "book": "33",
+   "page": "87-9",
+   "remarks": "see record"
+  },
+  {
+   "grantor": "U. S. Trust Co. et al",
+   "grantee": "S. T. Hogg",
+   "kind": "Deed",
+   "inst_date": "Nov 22 29",
+   "file_date": "Dec 7 29",
+   "file_time": "10 40 am",
+   "book": "33",
+   "page": "110-112",
+   "remarks": "see record"
+  },
+  {
+   "grantor": "Upshaw D D et ux",
+   "grantee": "J A Lawrence",
+   "kind": "W D",
+   "inst_date": "Feb 7 30",
+   "file_date": "June 14 30",
+   "file_time": "3 pm",
+   "book": "34",
+   "page": "72-4",
+   "remarks": "Lots 14-15 Blk 36 Grantee"
+  },
+  {
+   "grantor": "Upshaw D D et ux",
+   "grantee": "J A Lawrence",
+   "kind": "W D",
+   "inst_date": "Feb 7 30",
+   "file_date": "June 14 30",
+   "file_time": "3 01 pm",
+   "book": "34",
+   "page": "74-5",
+   "remarks": "Lots 1 & 3 Blk 36 Grantee"
+  },
+  {
+   "grantor": "Upshaw Mrs Freddie Hadnott et vir",
+   "grantee": "E. P. Woodard",
+   "kind": "W D",
+   "inst_date": "July 22 30",
+   "file_date": "July 23 30",
+   "file_time": "3 01 pm",
+   "book": "34",
+   "page": "126-7",
+   "remarks": "Lots 4-5 Blk 13"
+  },
+  {
+   "grantor": "Ulmer M. C.",
+   "grantee": "Public",
+   "kind": "Affi",
+   "inst_date": "Dec 10 30",
+   "file_date": "Dec 29 30",
+   "file_time": "9 06 am",
+   "book": "34",
+   "page": "438",
+   "remarks": "Sec 12-39-1S"
+  },
+  {
+   "grantor": "Ulmer C F",
+   "grantee": "Public",
+   "kind": "Affi",
+   "inst_date": "Dec 29 30",
+   "file_date": "Jan 6 31",
+   "file_time": "9 01 am",
+   "book": "34",
+   "page": "505-6",
+   "remarks": "Secs 7-8-12 B 38 1 North"
+  },
+  {
+   "grantor": "University Lands (by Chairman)",
+   "grantee": "O. B. Holt",
+   "kind": "Gas Lease",
+   "inst_date": "Dec 30 31",
+   "file_date": "Feb 26 32",
+   "file_time": "1 02 pm",
+   "book": "35",
+   "page": "489-92",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "University of Texas",
+   "grantee": "C. D. Bird & Son",
+   "kind": "Lease (Release)",
+   "inst_date": "Dec 31 31",
+   "file_date": "Mar 26 32",
+   "file_time": "10 30 am",
+   "book": "35",
+   "page": "547-50",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Union Oil & Mining Co",
+   "grantee": "Aaron Chandler et ux",
+   "kind": "Oil & Gas Lease Release",
+   "inst_date": "Mar 30 32",
+   "file_date": "Nov 1 32",
+   "file_time": "1 pm",
+   "book": "36",
+   "page": "163-4",
+   "remarks": "N.W 1/4 Sec 38-13-35-1-N"
+  },
+  {
+   "grantor": "Union Oil & Mining Co",
+   "grantee": "W. E. Currie et ux",
+   "kind": "Rel Oil & Gas Lease",
+   "inst_date": "Mar 30 32",
+   "file_date": "Nov 1 32",
+   "file_time": "1 01 pm",
+   "book": "36",
+   "page": "164",
+   "remarks": "S.W 1/4 Sec 38-13-35-1-N"
+  },
+  {
+   "grantor": "Underwood Chas",
+   "grantee": "Public",
+   "kind": "Affi",
+   "inst_date": "Nov 2 32",
+   "file_date": "Nov 23 32",
+   "file_time": "10 02 am",
+   "book": "36",
+   "page": "183",
+   "remarks": "See Rec"
+  },
+  {
+   "grantor": "Union Compress & Warehouse Co",
+   "grantee": "Farmers Co-op Society",
+   "kind": "Rel V & L",
+   "inst_date": "May 31 33",
+   "file_date": "Oct 3 33",
+   "file_time": "10 am",
+   "book": "36",
+   "page": "578-9",
+   "remarks": "Ot-Sec 23-36-1S"
+  },
+  {
+   "grantor": "United States Dist Court",
+   "grantee": "John Albert Clements & Virgil Elvis Clements",
+   "kind": "Discharge Bankruptcy",
+   "inst_date": "May 3 34",
+   "file_date": "May 10 34",
+   "file_time": "11 am",
+   "book": "37",
+   "page": "473-",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014DIRECT. Hargreaves Printing Co., Dallas. Handwritten; remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 1919,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

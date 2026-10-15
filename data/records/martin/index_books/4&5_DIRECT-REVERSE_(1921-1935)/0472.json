@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 472,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tidal oil Co.",
+   "grantor": "M.H. Goode",
+   "kind": "Assignment oil & gas Lease",
+   "inst_date": "July 23 28",
+   "file_date": "Aug 14 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidal oil Co.",
+   "grantor": "M.H. Goode",
+   "kind": "Assign oil & Gas Lease",
+   "inst_date": "Aug 11 28",
+   "file_date": "Aug 29 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "49-50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidal oil Co.",
+   "grantor": "M.H. Goode",
+   "kind": "Assign oil & Gas Lease",
+   "inst_date": "Aug 11 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidal oil Co.",
+   "grantor": "M.H. Goode",
+   "kind": "Assign oil & Gas Lease",
+   "inst_date": "Aug 11 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidal oil Co.",
+   "grantor": "M.H. Goode",
+   "kind": "Assign oil & Gas Lease",
+   "inst_date": "Aug 11 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidal oil Co.",
+   "grantor": "M.H. Goode",
+   "kind": "Assign oil & Gas Lease",
+   "inst_date": "Aug 11 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidal oil Co.",
+   "grantor": "M.H. Goode",
+   "kind": "Assign oil & Gas Lease",
+   "inst_date": "Aug 11 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidal oil Co.",
+   "grantor": "M.H. Goode",
+   "kind": "Assign oil & Gas Lease",
+   "inst_date": "Aug 11 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidal oil Co.",
+   "grantor": "M.H. Goode",
+   "kind": "Assign oil & Gas Lease",
+   "inst_date": "Aug 6 28",
+   "file_date": "Aug 28 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "66",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turk, G.C.",
+   "grantor": "J.N. Gooch",
+   "kind": "Oil & gas Lease",
+   "inst_date": "Jan 5 28",
+   "file_date": "Oct 10 28",
+   "file_time": "2:00 pm",
+   "book": "31",
+   "page": "144",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tunstill, W.A.",
+   "grantor": "Clyde Gunter",
+   "kind": "Oil & gas Lease",
+   "inst_date": "Sept 24 28",
+   "file_date": "Oct 13 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "152-153",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tunstill, W.A.",
+   "grantor": "L.L. Franks",
+   "kind": "Oil & Gas Lease",
+   "inst_date": "Oct 6 28",
+   "file_date": "Oct 20 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "167-168",
+   "remarks": ""
+  },
+  {
+   "grantee": "Tunstill, W.A.",
+   "grantor": "W.S. Burger",
+   "kind": "Assign. Oil & Gas",
+   "inst_date": "Nov 5 28",
+   "file_date": "Nov 9 28",
+   "file_time": "8:00 am",
+   "book": "31",
+   "page": "211",
+   "remarks": "Sec. 14, Blk 35"
+  },
+  {
+   "grantee": "Texas & Pacific Ry. Co.",
+   "grantor": "Mrs. Cornelia Alice Morrow",
+   "kind": "W.D. Copy of",
+   "inst_date": "Nov 16 28",
+   "file_date": "Nov 16 28",
+   "file_time": "9:00 am",
+   "book": "31",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas & Pacific Ry. Co.",
+   "grantor": "State of Texas",
+   "kind": "Copy of Patent",
+   "inst_date": "Nov 3 28",
+   "file_date": "Nov 28 28",
+   "file_time": "4:00 pm",
+   "book": "31",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "J.D. Blackford",
+   "kind": "Right of way",
+   "inst_date": "Oct 25 28",
+   "file_date": "Dec 17 28",
+   "file_time": "9:00 am",
+   "book": "31",
+   "page": "336-337",
+   "remarks": ""
+  },
+  {
+   "grantee": "Thomas, L.H.",
+   "grantor": "Norton Properties",
+   "kind": "Rel.",
+   "inst_date": "Dec 13 28",
+   "file_date": "Dec 20 28",
+   "file_time": "10:00 am",
+   "book": "31",
+   "page": "358-359",
+   "remarks": ""
+  },
+  {
+   "grantee": "Taylor, Mrs. M.R.",
+   "grantor": "E.R. Taylor et ux",
+   "kind": "W.D.",
+   "inst_date": "Jan 5 29",
+   "file_date": "Jan 7 29",
+   "file_time": "2:14 pm",
+   "book": "31",
+   "page": "418-19",
+   "remarks": "Lots 11-12-13-14-15-16, Block C, Bell add"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Printed columns on this page are Grantee then Grantor (reverse index). Ditto check marks expanded. Some words in kind/grantee are uncertain (e.g., 'Texas Electric Service Co.').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2036,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

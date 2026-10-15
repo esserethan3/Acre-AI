@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 483,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Scharbauer Cattle Co.",
+   "grantor": "University of Texas",
+   "kind": "Lease Contract",
+   "inst_date": "Sept 12 1921",
+   "file_date": "Feb 16 1922",
+   "file_time": "10 AM",
+   "book": "19",
+   "page": "475-8",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "Roger F. Watson",
+   "grantor": "United States Fid & Gty Co",
+   "kind": "Power of Attorney",
+   "inst_date": "July 9 1923",
+   "file_date": "Nov 4 1926",
+   "file_time": "11 AM",
+   "book": "25",
+   "page": "616",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "David Fasken et al",
+   "grantor": "U. S. Dist Court",
+   "kind": "order dis",
+   "inst_date": "Mar 24 1926",
+   "file_date": "Apr 5 1926",
+   "file_time": "9 30 AM",
+   "book": "26",
+   "page": "395",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "Merland oil Co.",
+   "grantor": "U. S. Trust Co. N.Y.",
+   "kind": "Oil + gas Lease",
+   "inst_date": "Feb 16 27",
+   "file_date": "Jan 4 27",
+   "file_time": "1 00 PM",
+   "book": "29",
+   "page": "379",
+   "remarks": "1520 acres"
+  },
+  {
+   "grantee": "D. J. Simpson",
+   "grantor": "Upshaw S. D.",
+   "kind": "Lease Contract",
+   "inst_date": "Mch 19 28",
+   "file_date": "Mch 22 28",
+   "file_time": "3 00 PM",
+   "book": "30",
+   "page": "384",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Rows 4 and 5 have overwritten/corrected book and page numbers (e.g. 29/30 and 379/383, 384/385), so readings are uncertain. No lines were struck through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 622,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TuVWeVs3VNz4UAXwEYUAj6"
+ },
+ "read": "2026-10-15 09:03"
+}

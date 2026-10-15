@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 292,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Orgain, John C.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord.",
+   "inst_date": "2 21 67",
+   "file_date": "3 15 67",
+   "file_time": "",
+   "book": "44",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orgain, John C.",
+   "grantor": "Lula Brown, et al",
+   "kind": "OG+M L",
+   "inst_date": "2 17 67",
+   "file_date": "3 16 67",
+   "file_time": "",
+   "book": "44",
+   "page": "396",
+   "remarks": "S/2 Sec 48, Blk-36, T-4N; 320 acres"
+  },
+  {
+   "grantee": "Orgain, et al, John C.",
+   "grantor": "Robert C. Koger, et al",
+   "kind": "Lease Amend.",
+   "inst_date": "6 21 67",
+   "file_date": "7 19 67",
+   "file_time": "",
+   "book": "45",
+   "page": "69",
+   "remarks": "See Record; 160"
+  },
+  {
+   "grantee": "Orgain, et al, John C.",
+   "grantor": "Robert C. Koger, et al",
+   "kind": "Lease Amend.",
+   "inst_date": "6 21 67",
+   "file_date": "7 19 67",
+   "file_time": "",
+   "book": "45",
+   "page": "72",
+   "remarks": "See Record; 160"
+  },
+  {
+   "grantee": "Owens, et al, Frances Pauline",
+   "grantor": "Mary Ella Cox",
+   "kind": "Min. Deed",
+   "inst_date": "12 22 62",
+   "file_date": "7 22 67",
+   "file_time": "",
+   "book": "107",
+   "page": "285",
+   "remarks": "Sec. 11, Blk. 36, T-3-N; 640"
+  },
+  {
+   "grantee": "Owens, et al, Frances Pauline",
+   "grantor": "Mary Ella Cox",
+   "kind": "Min. Deed",
+   "inst_date": "12 22 62",
+   "file_date": "7 22 67",
+   "file_time": "",
+   "book": "107",
+   "page": "286",
+   "remarks": "SE/4 of Sec. 15, Blk. 36, T-3-N; 160"
+  },
+  {
+   "grantee": "Orgain, John C.",
+   "grantor": "The Federal Land Bank of Houston",
+   "kind": "Subordination of Lien OG+M L",
+   "inst_date": "2 21 67",
+   "file_date": "9 21 67",
+   "file_time": "",
+   "book": "45",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orgain, John C.",
+   "grantor": "The Federal Land Bank of Houston",
+   "kind": "Subordination of Lien OG+M L",
+   "inst_date": "2 21 67",
+   "file_date": "9 21 67",
+   "file_time": "",
+   "book": "45",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Overbey, et al, Lorna Geering",
+   "grantor": "John Kirkwood Overbey, et al",
+   "kind": "Deed + Assignment",
+   "inst_date": "9 29 67",
+   "file_date": "10 14 67",
+   "file_time": "",
+   "book": "109",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Overbey, et al, John Kirkwood",
+   "grantor": "John Kirkwood Overbey, et al",
+   "kind": "Deed + Assignment",
+   "inst_date": "9 29 67",
+   "file_date": "10 14 67",
+   "file_time": "",
+   "book": "109",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neal, Andy",
+   "grantor": "Norman Gandy",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "6 30 67",
+   "file_date": "1 10 68",
+   "file_time": "",
+   "book": "110",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orson, et al, H. G., Executor",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "12 15 67",
+   "file_date": "2 16 68",
+   "file_time": "",
+   "book": "45",
+   "page": "395",
+   "remarks": "N/2 Sec. 4, Blk. 38, T-2N; 323.60"
+  },
+  {
+   "grantee": "Orgain, et al, John C.",
+   "grantor": "Lone Star Producing Co., et al",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "3 11 68",
+   "file_date": "3 28 68",
+   "file_time": "",
+   "book": "112",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Owens, et al, Ethel Kadeeli",
+   "grantor": "H. H. Kadeeli, et al",
+   "kind": "Correction Deed",
+   "inst_date": "5 10 68",
+   "file_date": "6 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Overbey, et ux, S. B.",
+   "grantor": "Paul R. Kong",
+   "kind": "Release c/c Probate",
+   "inst_date": "8 6 68",
+   "file_date": "8 14 68",
+   "file_time": "",
+   "book": "M.M. 6",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neal, Mrs. G.E. (Anne), decd.",
+   "grantor": "Estate of",
+   "kind": "Proceeding",
+   "inst_date": "10 15 68",
+   "file_date": "11 2 68",
+   "file_time": "",
+   "book": "116",
+   "page": "338",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orson, et al, H. G.",
+   "grantor": "H. G. Orson, et al",
+   "kind": "Stipulation",
+   "inst_date": "10 12 68",
+   "file_date": "12 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "362",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ortiz, et ux, Joe V.",
+   "grantor": "First Federal Savings + Loan Association of Big Spring",
+   "kind": "W.D.",
+   "inst_date": "12 19 68",
+   "file_date": "12 28 68",
+   "file_time": "",
+   "book": "117",
+   "page": "482",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns also include Description of Land, No. of Acres; no time column. Names are O-section entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1957,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

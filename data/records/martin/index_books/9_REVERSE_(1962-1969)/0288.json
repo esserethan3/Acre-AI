@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 288,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "National Bank of Tulsa",
+   "grantor": "Kiowa Company",
+   "kind": "Collat. Assign. of Pmt. Contract",
+   "inst_date": "12 8 67",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "110",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "National Building Centers, Inc.",
+   "grantor": "Floyd H. Smith, et ux",
+   "kind": "M+M L",
+   "inst_date": "5 29 68",
+   "file_date": "7 8 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "537",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 103 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only two entries; the rest of the page is blank. The grantee column is split into surname and given name, but the names run across both columns. The kind of instrument on line 1 is a small handwritten note, partly uncertain. The description column reads 'See Record' on both lines, and I put it in remarks. There is no time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 366,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

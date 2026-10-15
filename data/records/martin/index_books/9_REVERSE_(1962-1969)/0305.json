@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 305,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Perry, et al, Horace M.",
+   "grantor": "Joyce Clardy Moore, et al",
+   "kind": "W.D.",
+   "inst_date": "7 6 67",
+   "file_date": "7 7 67",
+   "file_time": "",
+   "book": "107",
+   "page": "203",
+   "remarks": "Lots 11, 12, 13, 14, 15, + 16 Blk. 28, OT Stanton"
+  },
+  {
+   "grantee": "Pittman, et ux, A. Emmet",
+   "grantor": "Lois Madison",
+   "kind": "Release of Lien",
+   "inst_date": "12 8 67",
+   "file_date": "12 11 67",
+   "file_time": "",
+   "book": "110",
+   "page": "207",
+   "remarks": "NE/4 Sec. 29, Blk. 37, T-2N"
+  },
+  {
+   "grantee": "Pittman, A. Emmet",
+   "grantor": "Lois Madison",
+   "kind": "Release of Lien",
+   "inst_date": "12 8 67",
+   "file_date": "1 8 68",
+   "file_time": "",
+   "book": "110",
+   "page": "383",
+   "remarks": "N/2 Sec. 29, Blk 37, T-2N"
+  },
+  {
+   "grantee": "Pevehouse, B. J.",
+   "grantor": "J. W. Purser",
+   "kind": "Min. Deed",
+   "inst_date": "1 11 68",
+   "file_date": "1 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "34",
+   "remarks": "Sec. 3, Blk. 36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Pevehouse, B. J.",
+   "grantor": "J. W. Purser",
+   "kind": "Min. Deed",
+   "inst_date": "1 11 68",
+   "file_date": "1 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "35",
+   "remarks": "N/2 of the NE/4 Sec. 3, Blk. 36, T-1N; 80 acres"
+  },
+  {
+   "grantee": "Pitman, Hattie",
+   "grantor": "Humble Oil & Refining Company",
+   "kind": "Release OG+M L",
+   "inst_date": "1 15 68",
+   "file_date": "2 7 68",
+   "file_time": "",
+   "book": "45",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Persin, et al, Jack L.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "2 26 68",
+   "file_time": "",
+   "book": "111",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peterson, et al, Robert E.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "6 27 68",
+   "file_time": "",
+   "book": "114",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purifoy, John Morgan, decd.",
+   "grantor": "Estate of",
+   "kind": "C/c Probate Proceedings",
+   "inst_date": "9 4 68",
+   "file_date": "9 5 68",
+   "file_time": "",
+   "book": "115",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Perry, et al, Mrs. E.R.",
+   "grantor": "Mary L. Badgett",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "9 20 68",
+   "file_date": "10 10 68",
+   "file_time": "",
+   "book": "116",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Perry, et al, Estate of E.R., decd.",
+   "grantor": "Mary L. Badgett",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "9 20 68",
+   "file_date": "10 10 68",
+   "file_time": "",
+   "book": "116",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Perry, et al, Mrs. E.R.",
+   "grantor": "Noel E. Glendening, et ux",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "9 12 68",
+   "file_date": "10 10 68",
+   "file_time": "",
+   "book": "116",
+   "page": "20",
+   "remarks": "Sec. 1, Blk. 38, T-2N"
+  },
+  {
+   "grantee": "Perry, et al, Estate of E.R., decd.",
+   "grantor": "Noel E. Glendening, et ux",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "9 12 68",
+   "file_date": "10 10 68",
+   "file_time": "",
+   "book": "116",
+   "page": "20",
+   "remarks": "Sec. 1, Blk. 38, T-2N"
+  },
+  {
+   "grantee": "Peterman, Marguerite E., decd.",
+   "grantor": "Estate of",
+   "kind": "C/c Probate Proceedings",
+   "inst_date": "9 16 68",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "40",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Filing time columns are not present. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1623,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 120,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "English, et al, Mildred J.",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Release",
+   "inst_date": "8 29 69",
+   "file_date": "9 15 69",
+   "file_time": "",
+   "book": "121",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enfield, et al, Marion L.",
+   "grantor": "Reba Lee Johnson, et al",
+   "kind": "Power of Atty",
+   "inst_date": "8 27 71",
+   "file_date": "8 30 71",
+   "file_time": "",
+   "book": "138",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, H.E., Co-Trustee",
+   "grantor": "First City Nat'l Bank of Houston, Trustee, et al",
+   "kind": "Convey Trust",
+   "inst_date": "5 28 71",
+   "file_date": "11 8 71",
+   "file_time": "",
+   "book": "139",
+   "page": "1003",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, O.B. Co-Trustee",
+   "grantor": "First City Nat'l Bank of Houston, Trustee, et al",
+   "kind": "Convey Trust",
+   "inst_date": "5 28 71",
+   "file_date": "11 8 71",
+   "file_time": "",
+   "book": "139",
+   "page": "1003",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, J.M. Dec'd (by Will of) Co-Trustee",
+   "grantor": "First City Nat'l Bank of Houston, Trustee, et al",
+   "kind": "Convey Trust",
+   "inst_date": "5 28 71",
+   "file_date": "11 8 71",
+   "file_time": "",
+   "book": "139",
+   "page": "1003",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Enriquez, Antonio",
+   "grantor": "James W. Erwin, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 15 72",
+   "file_date": "3 6 72",
+   "file_time": "",
+   "book": "142",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emmons, et al, Bess C.",
+   "grantor": "Dean E. Emmons",
+   "kind": "Convey",
+   "inst_date": "5 17 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emmons, et al, Bess C.",
+   "grantor": "Avis Kimball",
+   "kind": "Convey",
+   "inst_date": "5 8 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emmons, et al, Bess C.",
+   "grantor": "Ellis C. Emmons",
+   "kind": "Convey",
+   "inst_date": "5 9 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emmons, et al, Bess C.",
+   "grantor": "Dianne Emmons",
+   "kind": "Convey",
+   "inst_date": "5 5 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emmons, et al, Bess C.",
+   "grantor": "Gordon A. Emmons",
+   "kind": "Convey",
+   "inst_date": "5 1 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emmons, et al, Bess C.",
+   "grantor": "Joyce Zate",
+   "kind": "Convey",
+   "inst_date": "5 3 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emmons, Harold J., Dec'd. Estate of",
+   "grantor": "",
+   "kind": "Probate",
+   "inst_date": "3 22 72",
+   "file_date": "6 16 72",
+   "file_time": "",
+   "book": "144",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, Mildred J.",
+   "grantor": "Cities Service Oil Co., et al",
+   "kind": "Release",
+   "inst_date": "5 31 72",
+   "file_date": "7 27 72",
+   "file_time": "",
+   "book": "144",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emerson, Mary Lee",
+   "grantor": "Knox Industries, Inc.",
+   "kind": "Assign",
+   "inst_date": "1 1 73",
+   "file_date": "2 12 73",
+   "file_time": "",
+   "book": "146",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eoff, et ux, Elmo E.",
+   "grantor": "John DePauw, et al",
+   "kind": "W.D.",
+   "inst_date": "12 28 72",
+   "file_date": "3 7 73",
+   "file_time": "",
+   "book": "147",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Engwall, et al, Carl",
+   "grantor": "First Natl. Bank, Artesia, N.M., Trustee",
+   "kind": "Assign.",
+   "inst_date": "1 25 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Engwall, et al, Carl",
+   "grantor": "First Natl. Bank at Artesia, N.M., Trustee",
+   "kind": "Assign.",
+   "inst_date": "2 24 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, H.E., Trustee",
+   "grantor": "Jake L. Hamon",
+   "kind": "Release",
+   "inst_date": "5 7 73",
+   "file_date": "5 18 73",
+   "file_time": "",
+   "book": "148",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, O.B., Trustee",
+   "grantor": "Jake L. Hamon",
+   "kind": "Release",
+   "inst_date": "5 7 73",
+   "file_date": "5 18 73",
+   "file_time": "",
+   "book": "148",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, J.M., dec'd (Will of)",
+   "grantor": "Jake L. Hamon",
+   "kind": "Release",
+   "inst_date": "5 7 73",
+   "file_date": "5 18 73",
+   "file_time": "",
+   "book": "148",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eoff, et ux, Elmo E.",
+   "grantor": "John DePauw, et al",
+   "kind": "W.D.",
+   "inst_date": "2 9 73",
+   "file_date": "7 19 73",
+   "file_time": "",
+   "book": "148",
+   "page": "869",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 7. Grantee section E (Eng\u2013Eof). Description of land column reads 'See Record' on every line; no acreage entries. Some kind-of-instrument and marginal notes (e.g. 'O&G' above Release on the Hamon lines) are partly illegible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2303,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

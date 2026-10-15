@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 115,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described general index of deeds. It is a blank printed Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.' (Cott Universal Index No. 1-4, made by The Cott Index Company, Columbus, Ohio). It has the columns 'Column 2', 'PAGE', 'Enter Names First in Column 1' and 'PAGE'. The mixed-group letter sections run E (page 99), F (101), G (103), H (105), I-J (107) and K (109). There are no grantee/grantor/instrument entries. The only handwriting is two marks in the 'Enter Names First in Column 1' column. One is a scrawl near the F section that looks like 'XV, Ltd' with no page number, and it is not clearly an entry. The other is '681 Joint Venture' with page 107, in the I-J block. These are index name entries, not deed records, so I left them out of rows. The lower part of the page is printed instructions.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 338,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 290,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oldfather, et al, Alan M.",
+   "grantor": "Citics Service Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "4 23 68",
+   "file_date": "8 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver, Floyd",
+   "grantor": "Beth Brandeberry, et al",
+   "kind": "W.D.",
+   "inst_date": "6 7 68",
+   "file_date": "10 21 68",
+   "file_time": "",
+   "book": "116",
+   "page": "211",
+   "remarks": "W/2 of the N/2 Sec. 138, Blk 'A', Mary A. Custis Surv.; 160 acres"
+  },
+  {
+   "grantee": "Oliver, Layton",
+   "grantor": "Beth Brandeberry, et al",
+   "kind": "W.D.",
+   "inst_date": "6 7 68",
+   "file_date": "10 21 68",
+   "file_time": "",
+   "book": "116",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oliver, et al, Donald M.",
+   "grantor": "Donald M. Oliver, Trustee, et al",
+   "kind": "Resig. of Trustee",
+   "inst_date": "9 1 68",
+   "file_date": "10 26 68",
+   "file_time": "",
+   "book": "116",
+   "page": "264",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63. Heading: Reverse General Index to Deeds, Martin County, Texas. Only four entries; the rest of the page is blank. The grantee surnames are 'Oldfather, et al' and 'Oliver'. The filing time column is not used.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 528,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

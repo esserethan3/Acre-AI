@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 99,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Drilling Program 1973, LTD, et al",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Assign",
+   "inst_date": "11 6 73",
+   "file_date": "11 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Investment Corp, Gen. Part, et al",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Assign",
+   "inst_date": "11 6 73",
+   "file_date": "11 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amarex, Inc.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "10 30 73",
+   "file_date": "11 21 73",
+   "file_time": "",
+   "book": "150",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Drilling Program 1973, Ltd",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Assign",
+   "inst_date": "11 29 73",
+   "file_date": "11 30 73",
+   "file_time": "",
+   "book": "150",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Drilling Program-1973 Ltd.",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Assign",
+   "inst_date": "5 24 73",
+   "file_date": "12 4 73",
+   "file_time": "",
+   "book": "150",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Drilling Program-1973 LTD",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Assign",
+   "inst_date": "5 24 73",
+   "file_date": "12 4 73",
+   "file_time": "",
+   "book": "150",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Drilling Program-1973 LTD",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Assign",
+   "inst_date": "6 5 73",
+   "file_date": "12 4 73",
+   "file_time": "",
+   "book": "150",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Monitor Resources Corp., et al",
+   "kind": "Assign",
+   "inst_date": "6 1 73",
+   "file_date": "12 4 73",
+   "file_time": "",
+   "book": "150",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Monitor Resources Corp., et al",
+   "kind": "Assign",
+   "inst_date": "11 1 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Monitor Resources Corp., et al",
+   "kind": "Assign",
+   "inst_date": "11 1 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company, et al",
+   "grantor": "Shoemaker, LTD, et al",
+   "kind": "Assign",
+   "inst_date": "11 15 73",
+   "file_date": "12 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Drilling Program-1973, LTD",
+   "grantor": "Adobe Oil Company",
+   "kind": "Assign",
+   "inst_date": "12 31 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "G. W. Alsup",
+   "kind": "Assign",
+   "inst_date": "12 15 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Claud Glaspie, Jr.",
+   "kind": "Ease.",
+   "inst_date": "1 4 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "W. D. Powell",
+   "kind": "Ease.",
+   "inst_date": "1 4 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Mrs. A. D. Franklin",
+   "kind": "Ease.",
+   "inst_date": "12 18 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Billy Mims",
+   "kind": "Ease",
+   "inst_date": "12 18 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Bobby Campbell",
+   "kind": "R/W+Ease",
+   "inst_date": "12 27 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "E. Mims",
+   "kind": "Ease",
+   "inst_date": "12 18 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amarex, Inc.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Ease",
+   "inst_date": "12 18 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "",
+   "grantor": "",
+   "kind": "Assign",
+   "inst_date": "1 9 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "742",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 77 handwritten top left. Heading: Reverse General Index to Deeds - Martin County, Texas. The last Amarex line has the Ease entry; the final Assign line (1 9 74) appears offset below with no grantee/grantor written, so the Amarex/RK Petroleum line's kind/dates may be misaligned. Remainder of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2103,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

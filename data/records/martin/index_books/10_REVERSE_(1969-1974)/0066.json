@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 66,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Curry, et al, William Hubert, Trustee",
+   "grantor": "Jim Zack, et al",
+   "kind": "Min. Deed",
+   "inst_date": "12 31 68",
+   "file_date": "2 4 69",
+   "file_time": "",
+   "book": "118",
+   "page": "340",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Frances Buck, Trustee",
+   "grantor": "Mrs. Ray M. Buck",
+   "kind": "M.D.",
+   "inst_date": "7 10 70",
+   "file_date": "8 7 70",
+   "file_time": "",
+   "book": "128",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, George M.",
+   "grantor": "George C. Minter",
+   "kind": "W.D.",
+   "inst_date": "2 9 71",
+   "file_date": "2 10 71",
+   "file_time": "",
+   "book": "133",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curry, et ux, H L",
+   "grantor": "H & Counts & Co.",
+   "kind": "Rel.",
+   "inst_date": "9 1 67",
+   "file_date": "2 10 71",
+   "file_time": "",
+   "book": "6",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, et ux, Harris L.",
+   "grantor": "First Nat'l Bank in Big Spring",
+   "kind": "Rel.",
+   "inst_date": "12 20 66",
+   "file_date": "2 10 71",
+   "file_time": "",
+   "book": "6",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, George M.",
+   "grantor": "Nita Currie",
+   "kind": "W.D.",
+   "inst_date": "3 9 71",
+   "file_date": "3 15 71",
+   "file_time": "",
+   "book": "134",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, George M.",
+   "grantor": "Irvin Currie, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 9 71",
+   "file_date": "3 30 71",
+   "file_time": "",
+   "book": "135",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, L. E.",
+   "grantor": "J. G. Alexander, et al",
+   "kind": "Release",
+   "inst_date": "2 20 70",
+   "file_date": "6 23 71",
+   "file_time": "",
+   "book": "137",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cunningham, et al, Mary Elizabeth",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 1 71",
+   "file_date": "7 16 71",
+   "file_time": "",
+   "book": "137",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cutler, et al, Mark L.",
+   "grantor": "RAM Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cude, et al, Annese",
+   "grantor": "Clyde W. Morris",
+   "kind": "W.D.",
+   "inst_date": "8 10 71",
+   "file_date": "8 13 71",
+   "file_time": "",
+   "book": "138",
+   "page": "226",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cude, et al, Michael",
+   "grantor": "Clyde W. Morris",
+   "kind": "W.D.",
+   "inst_date": "8 10 71",
+   "file_date": "8 13 71",
+   "file_time": "",
+   "book": "138",
+   "page": "226",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, George",
+   "grantor": "Higginbotham-Bartlett Co.",
+   "kind": "Special W.D.",
+   "inst_date": "8 20 71",
+   "file_date": "8 25 71",
+   "file_time": "",
+   "book": "138",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Curry, et al, William Hubert, Trustee",
+   "grantor": "William Hubert Curry, Trustee, et al",
+   "kind": "Roy. Pooling Agree. & Stip",
+   "inst_date": "7 7 71",
+   "file_date": "10 7 71",
+   "file_time": "",
+   "book": "139",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, George Milton",
+   "grantor": "James Grady Rotramel (Indiv. & Epecial)",
+   "kind": "W.D.",
+   "inst_date": "4 13 72",
+   "file_date": "5 17 72",
+   "file_time": "",
+   "book": "143",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cullison, Leo B.",
+   "grantor": "Norman Ray Wright, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 15 72",
+   "file_date": "5 25 72",
+   "file_time": "",
+   "book": "143",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, Margaret A., dec'd. Estate of",
+   "grantor": "",
+   "kind": "C/o Probate",
+   "inst_date": "8 2 72",
+   "file_date": "8 3 72",
+   "file_time": "",
+   "book": "144",
+   "page": "656",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Currie, George",
+   "grantor": "Nita Currie",
+   "kind": "W.D.",
+   "inst_date": "4 26 73",
+   "file_date": "5 14 73",
+   "file_time": "",
+   "book": "148",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cullison, Leo",
+   "grantor": "European Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "5 26 72",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "546",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 59. Columns include Description of Land, No. of Acres; 'See Record' is in the description column. Rows 4 and 5 books '6' have small marks above (possibly 'Mn.').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1906,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

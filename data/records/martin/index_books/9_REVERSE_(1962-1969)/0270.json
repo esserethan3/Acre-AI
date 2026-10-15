@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 270,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Morrison, et ux, Archie G.",
+   "grantor": "J. S. Morrison, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 27 68",
+   "file_date": "11 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "164",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 47 at top right. Only one line is filled in; the rest of the page is blank. The Description of Land column reads 'See Record' and the No. of Acres column is blank. The page has no hour/minute columns for filing.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 212,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

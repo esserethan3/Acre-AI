@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 119,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Elmore, et al, Darrell G., Trustee",
+   "grantor": "Jerome I. Ragsdale",
+   "kind": "Roy. Deed",
+   "inst_date": "11 23 70",
+   "file_date": "11 25 70",
+   "file_time": "",
+   "book": "131",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elmore, et al, Frank H., III, Trustee",
+   "grantor": "Jerome I. Ragsdale",
+   "kind": "Roy. Deed",
+   "inst_date": "11 23 70",
+   "file_date": "11 25 70",
+   "file_time": "",
+   "book": "131",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elmore, et al, Darrell G., Jr., by Trustee",
+   "grantor": "Jerome I. Ragsdale",
+   "kind": "Roy. Deed",
+   "inst_date": "11 23 70",
+   "file_date": "11 25 70",
+   "file_time": "",
+   "book": "131",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis, et al, J. Stanley",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Desig. of Unit",
+   "inst_date": "6 15 71",
+   "file_date": "6 15 71",
+   "file_time": "",
+   "book": "137",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis, et al, Patty Ellis",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Desig. of Unit",
+   "inst_date": "6 15 71",
+   "file_date": "6 15 71",
+   "file_time": "",
+   "book": "137",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, J. Winnie",
+   "grantor": "Amoco Production Co.",
+   "kind": "Release",
+   "inst_date": "7 23 71",
+   "file_date": "9 14 71",
+   "file_time": "",
+   "book": "138",
+   "page": "879",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, J. Winnie",
+   "grantor": "Amoco Production Co.",
+   "kind": "Release",
+   "inst_date": "10 12 71",
+   "file_date": "10 18 71",
+   "file_time": "",
+   "book": "139",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, J. H., Jr.",
+   "grantor": "Amoco Production Co.",
+   "kind": "Release",
+   "inst_date": "10 12 71",
+   "file_date": "10 18 71",
+   "file_time": "",
+   "book": "139",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elliott, Joel C.",
+   "grantor": "Evelyn Johnston Matthews",
+   "kind": "Min. Deed",
+   "inst_date": "9 30 71",
+   "file_date": "10 21 71",
+   "file_time": "",
+   "book": "139",
+   "page": "773",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elis, et al, Ludvick",
+   "grantor": "Joseph G. Kluthe, et ux",
+   "kind": "Assign",
+   "inst_date": "12 23 71",
+   "file_date": "1 10 72",
+   "file_time": "",
+   "book": "141",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elis, et al, Ludvick",
+   "grantor": "Joseph G. Kluthe, et ux",
+   "kind": "Assign",
+   "inst_date": "1 19 72",
+   "file_date": "1 26 72",
+   "file_time": "",
+   "book": "141",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elis, et al, Ludvick",
+   "grantor": "Joseph G. Kluthe, et al",
+   "kind": "Correct. Assign",
+   "inst_date": "2 11 72",
+   "file_date": "3 6 72",
+   "file_time": "",
+   "book": "142",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elis, et al, Ludvick",
+   "grantor": "Joseph G. Kluthe, et al",
+   "kind": "Correct. Assign",
+   "inst_date": "2 11 72",
+   "file_date": "3 6 72",
+   "file_time": "",
+   "book": "142",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, J. H., Jr., Trustee",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W.D.",
+   "inst_date": "3 2 72",
+   "file_date": "3 14 72",
+   "file_time": "",
+   "book": "142",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, Janice, by Trustee",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W.D.",
+   "inst_date": "3 2 72",
+   "file_date": "3 14 72",
+   "file_time": "",
+   "book": "142",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elis, et al, Ludvick",
+   "grantor": "Joseph G. Kluthe",
+   "kind": "Assign",
+   "inst_date": "11 10 72",
+   "file_date": "11 27 72",
+   "file_time": "",
+   "book": "145",
+   "page": "982",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elkin, et al, Price B.",
+   "grantor": "Price B. Elkin, et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "8 18 72",
+   "file_date": "5 2 73",
+   "file_time": "",
+   "book": "148",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elder, James David",
+   "grantor": "In the matter of",
+   "kind": "Order Approving Trustee's Bond",
+   "inst_date": "2 15 72",
+   "file_date": "11 1 73",
+   "file_time": "",
+   "book": "150",
+   "page": "219",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 5 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into Surname and Given Name columns. Description of land column holds 'See Record'; no acres/lot column entries. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1882,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

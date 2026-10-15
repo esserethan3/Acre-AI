@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 65,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "Mary Jane Reeves",
+   "kind": "Assign",
+   "inst_date": "6 18 73",
+   "file_date": "6 25 73",
+   "file_time": "",
+   "book": "148",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "Guy Maker, et al",
+   "kind": "OG&ML",
+   "inst_date": "7 20 73",
+   "file_date": "8 17 73",
+   "file_time": "",
+   "book": "149",
+   "page": "242",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "Seminole State Bank, et al",
+   "kind": "Subord",
+   "inst_date": "7 24 73",
+   "file_date": "8 17 73",
+   "file_time": "",
+   "book": "149",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "Guy Mabee, et al",
+   "kind": "OG&ML",
+   "inst_date": "10 12 72",
+   "file_date": "8 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, et al, J.H., Jr.",
+   "grantor": "John L. Cox",
+   "kind": "Assign",
+   "inst_date": "9 18 73",
+   "file_date": "9 19 73",
+   "file_time": "",
+   "book": "149",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crudup, et al, Edward H.",
+   "grantor": "Jack M. Crudup",
+   "kind": "Convey of Agreement",
+   "inst_date": "9 25 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "780",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crudup, et al, Jack M.",
+   "grantor": "Jack M. Crudup",
+   "kind": "Convey of Agmt",
+   "inst_date": "9 25 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "780",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crumley, et al, James J.",
+   "grantor": "J.M. Huber Corp.",
+   "kind": "Release",
+   "inst_date": "10 22 73",
+   "file_date": "10 30 73",
+   "file_time": "",
+   "book": "150",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "William J. Beren",
+   "kind": "OG&ML",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "B. Mith, et al",
+   "kind": "OG&ML",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "Calvin Ed Johnson, Jr., et al",
+   "kind": "OG&ML",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "John W. Cox, et al",
+   "kind": "OG&ML",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "528",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "Naomi Ross, et al",
+   "kind": "OG&ML",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "Eula Meyer",
+   "kind": "OG&ML",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, J.H., Jr.",
+   "grantor": "Seminole State Bank, et al",
+   "kind": "Subord",
+   "inst_date": "10 5 73",
+   "file_date": "11 27 73",
+   "file_time": "",
+   "book": "150",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, Jo Davis",
+   "grantor": "J.H. Crouch, Jr.",
+   "kind": "Assign",
+   "inst_date": "12 20 73",
+   "file_date": "12 26 73",
+   "file_time": "",
+   "book": "151",
+   "page": "9",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57. Heading: Reverse General Index to Deeds, Martin County, Texas (Cott index). Columns include Description of Land (all 'See Record') and No. of Acres (blank). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1630,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

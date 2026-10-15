@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 76,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Davies, et ux, W. M.",
+   "grantor": "C. W. Guthrie",
+   "kind": "Release",
+   "inst_date": "3 31 70",
+   "file_date": "4 3 70",
+   "file_time": "",
+   "book": "125",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et ux, Harold G.",
+   "grantor": "Bessie L. Jones, et al",
+   "kind": "W.D.",
+   "inst_date": "3 26 71",
+   "file_date": "4 26 71",
+   "file_time": "",
+   "book": "135",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et ux, Harold G.",
+   "grantor": "Bessie L. Jones, et al",
+   "kind": "W.D.",
+   "inst_date": "3 26 71",
+   "file_date": "4 26 71",
+   "file_time": "",
+   "book": "135",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et ux, Harold G.",
+   "grantor": "Donald B. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 22 71",
+   "file_date": "4 26 71",
+   "file_time": "",
+   "book": "135",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et ux, Harold G.",
+   "grantor": "Donald B. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 22 71",
+   "file_date": "4 26 71",
+   "file_time": "",
+   "book": "135",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et ux, Harold G.",
+   "grantor": "Edna Earl Cox, et vir",
+   "kind": "W.D.",
+   "inst_date": "3 26 71",
+   "file_date": "4 26 71",
+   "file_time": "",
+   "book": "135",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et ux, Harold G.",
+   "grantor": "Edna Earl Cox, et vir",
+   "kind": "W.D.",
+   "inst_date": "3 26 71",
+   "file_date": "4 26 71",
+   "file_time": "",
+   "book": "135",
+   "page": "456",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dowdle, et al, Nash J., Limited Partner",
+   "grantor": "Nash J. Dowdle, et al",
+   "kind": "Assign",
+   "inst_date": "12 1 70",
+   "file_date": "7 6 71",
+   "file_time": "",
+   "book": "137",
+   "page": "554",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douthit, et al, Lois Ophelia",
+   "grantor": "N. E. Glendening, et al",
+   "kind": "Transfer",
+   "inst_date": "7 6 71",
+   "file_date": "7 26 71",
+   "file_time": "",
+   "book": "137",
+   "page": "943",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douthit, et al, Lois Ophelia",
+   "grantor": "N. E. Glendening, et al",
+   "kind": "Mutual Release",
+   "inst_date": "6 18 71",
+   "file_date": "7 26 71",
+   "file_time": "",
+   "book": "137",
+   "page": "945",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et al, Virginia Katherine",
+   "grantor": "Van Ness, In the Matter of the Adoption of",
+   "kind": "C/C Request to be Adopted",
+   "inst_date": "11 29 71",
+   "file_date": "11 29 71",
+   "file_time": "",
+   "book": "140",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et al, Virginia Katherine",
+   "grantor": "Van Ness, In the Matter of the Adoption of",
+   "kind": "C/C Request to be Adopted",
+   "inst_date": "11 29 71",
+   "file_date": "11 29 71",
+   "file_time": "",
+   "book": "140",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douthit, et al, Lois Ophelia",
+   "grantor": "Pat Kingsfield, et al",
+   "kind": "Lease Agree.",
+   "inst_date": "7 14 72",
+   "file_date": "6 5 72",
+   "file_time": "",
+   "book": "148",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas, et ux, Earl E.",
+   "grantor": "Jimmy L. Conner, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 25 73",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douthit, et al, Lois Ophelia",
+   "grantor": "Pat Kingsfield Thompson, et vir",
+   "kind": "W.D.",
+   "inst_date": "12 21 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douthit, et vir, Lois Ophelia",
+   "grantor": "Citizens Natl. Bank in Abilene",
+   "kind": "Partial Release",
+   "inst_date": "12 21 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doss, et al, Hyle C.",
+   "grantor": "Chalfant, Mager & Hansen, Inc.",
+   "kind": "Assign of OR",
+   "inst_date": "12 18 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "259",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71 of Reverse General Index to Deeds, Martin County, Texas. Columns: Grantee surname/given, Grantor, Description (See Record), No. of Acres (blank), Kind, dates, Book, Page. No hour/min columns. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1844,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011g4Yh3jTiiwvW1grYr6Rmq"
+ },
+ "read": "2026-10-15 15:02"
+}

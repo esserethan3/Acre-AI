@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 311,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Purser, J. H.",
+   "grantor": "Beulah Carnike",
+   "kind": "O,G+M L",
+   "inst_date": "7 7 67",
+   "file_date": "7 14 67",
+   "file_time": "",
+   "book": "45",
+   "page": "61",
+   "remarks": "E/2 Sec. 16, Blk. 35, T-3-N; 323 acres"
+  },
+  {
+   "grantee": "Purser, J. H.",
+   "grantor": "Sam Saunders, Indep. Exec. of the Est. of Annie Catherine Odell, Decd.",
+   "kind": "Min. Deed",
+   "inst_date": "1 11 68",
+   "file_date": "1 26 68",
+   "file_time": "",
+   "book": "111",
+   "page": "20",
+   "remarks": "W/2 Sec. 3, Blk. 36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Purser, J. H.",
+   "grantor": "Sam Saunders, Indep. Exec. of the Est. of Annie Catherine Odell, Decd.",
+   "kind": "Min. Deed",
+   "inst_date": "1 11 68",
+   "file_date": "1 26 68",
+   "file_time": "",
+   "book": "111",
+   "page": "21",
+   "remarks": "N/2 of the NE/4 Sec. 3, Blk. 36, T-1N; 80 acres"
+  },
+  {
+   "grantee": "Purser, J. H.",
+   "grantor": "Bonnie Eugenia Dyer, et vir",
+   "kind": "O,G+M L",
+   "inst_date": "12 3 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "323",
+   "remarks": "Sec. 2, Blk. 35, T-2N; 675.7 acres"
+  }
+ ],
+ "notes": "Page number 83 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name in separate columns. The Odell acreage on the third line looks like 90 or 80; I read it as 80. No time-of-filing column is filled in. Only four entries; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 657,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

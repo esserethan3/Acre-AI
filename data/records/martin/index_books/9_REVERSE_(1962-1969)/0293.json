@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 293,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oil Well Supply, Div of U S Steel Corp",
+   "grantor": "Tri-Service Drilling Co.",
+   "kind": "Assign.",
+   "inst_date": "2 23 62",
+   "file_date": "3 10 62",
+   "file_time": "",
+   "book": "11",
+   "page": "46",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ohio Oil Co., The, et al",
+   "grantor": "Plymouth Oil Co.",
+   "kind": "Conveyance",
+   "inst_date": "4 3 62",
+   "file_date": "4 4 62",
+   "file_time": "",
+   "book": "37",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ohio Oil Co., The, et al",
+   "grantor": "Richard R. Morrison",
+   "kind": "Partial Re-assign. of O&G L",
+   "inst_date": "6 15 62",
+   "file_date": "7 9 62",
+   "file_time": "",
+   "book": "89",
+   "page": "458",
+   "remarks": "NE/4 6, SW/4 & NE/4 Sec 43, B 35, T-1N"
+  },
+  {
+   "grantee": "Ocatillo Petroleum Corp, et al",
+   "grantor": "Martin, Williams + Gudaon",
+   "kind": "Partial Assign. of O&G+M L",
+   "inst_date": "8 7 62",
+   "file_date": "8 9 62",
+   "file_time": "",
+   "book": "90",
+   "page": "63",
+   "remarks": "S1/2 Sec 45, SW/4 Sec 46, B 35, T-1-N"
+  },
+  {
+   "grantee": "Ocatillo Petroleum Corp, et al",
+   "grantor": "Martin, Williams + Gudaon, et al",
+   "kind": "Partial Assign. of O&G+M L",
+   "inst_date": "12 1 62",
+   "file_date": "12 8 62",
+   "file_time": "",
+   "book": "91",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odessa Aluminum Manuf. Co.",
+   "grantor": "C. G. Turner, et ux",
+   "kind": "M+M L",
+   "inst_date": "2 11 64",
+   "file_date": "2 19 64",
+   "file_time": "",
+   "book": "MML 5",
+   "page": "365",
+   "remarks": "Lot 1, B4, Clardy addn to city of Stanton"
+  },
+  {
+   "grantee": "Oklahoma Furniture Manuf. Co.",
+   "grantor": "R. H. Walker, agent",
+   "kind": "Roy. Deed",
+   "inst_date": "9 1 64",
+   "file_date": "12 21 64",
+   "file_time": "",
+   "book": "97",
+   "page": "341",
+   "remarks": "E1/2 of Sec 19, B 35, T-1-S; 320 acres"
+  },
+  {
+   "grantee": "Oklahoma Furniture Manuf. Co.",
+   "grantor": "R. H. Walker, agent",
+   "kind": "Roy. Deed",
+   "inst_date": "9 1 64",
+   "file_date": "12 21 64",
+   "file_time": "",
+   "book": "97",
+   "page": "343",
+   "remarks": "Sec 30, B 35, T-1-S; 646.5 acres"
+  },
+  {
+   "grantee": "Oklahoma Furniture Manuf. Co.",
+   "grantor": "R. H. Walker, agent",
+   "kind": "Roy. Deed",
+   "inst_date": "9 1 64",
+   "file_date": "12 21 64",
+   "file_time": "",
+   "book": "97",
+   "page": "344",
+   "remarks": "Sec 32, B 35, T-1-S; 646 acres"
+  },
+  {
+   "grantee": "Oklahoma Furniture Manuf. Co.",
+   "grantor": "R. H. Walker, agent",
+   "kind": "Roy. Deed",
+   "inst_date": "9 1 64",
+   "file_date": "12 21 64",
+   "file_time": "",
+   "book": "97",
+   "page": "345",
+   "remarks": "Sec 39+40, B 35, T-3-N; 1280 acres"
+  },
+  {
+   "grantee": "Oil Participations Inc.",
+   "grantor": "Austral Oil Co. Inc.",
+   "kind": "Assign.",
+   "inst_date": "3 22 66",
+   "file_date": "4 9 66",
+   "file_time": "",
+   "book": "101",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oil Participations Inc.",
+   "grantor": "Austral Oil Co. Inc.",
+   "kind": "Assign.",
+   "inst_date": "3 22 66",
+   "file_date": "4 9 66",
+   "file_time": "",
+   "book": "101",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odessa Aluminum Mfg. Co.",
+   "grantor": "Chester A. Hopper, et ux",
+   "kind": "M+M L",
+   "inst_date": "8 19 66",
+   "file_date": "10 20 66",
+   "file_time": "",
+   "book": "MML 6",
+   "page": "353",
+   "remarks": "Lot 7, B 1, Clardy addn to Stanton"
+  },
+  {
+   "grantee": "Odd Fellows, The Grand Lodge of Indp. order",
+   "grantor": "Patrick F. Rosier",
+   "kind": "W D",
+   "inst_date": "7 11 57",
+   "file_date": "11 14 66",
+   "file_time": "",
+   "book": "103",
+   "page": "562",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oat Development Company, et al",
+   "grantor": "Warren American Oil Co.",
+   "kind": "Conveyance + Assign.",
+   "inst_date": "1 11 67",
+   "file_date": "1 18 67",
+   "file_time": "",
+   "book": "104",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Odessa Meticntical Society, Inc., et al",
+   "grantor": "John G. McMillian, Jr. et al",
+   "kind": "Assign.",
+   "inst_date": "6 28 67",
+   "file_date": "7 22 67",
+   "file_time": "",
+   "book": "107",
+   "page": "271",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 105. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column is a single column (not split). Grantee names are hard to read in handwriting; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1911,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EUN5ifzPPGkWHr7GuUwak1"
+ },
+ "read": "2026-10-15 15:02"
+}

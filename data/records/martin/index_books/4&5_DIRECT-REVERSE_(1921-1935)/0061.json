@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 61,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Clements, E.",
+   "grantor": "Owen Ingram",
+   "kind": "W D",
+   "inst_date": "Jan 2? 1926",
+   "file_date": "Feb 3 1926",
+   "file_time": "2 05 P.M.",
+   "book": "26",
+   "page": "249",
+   "remarks": "S1/2 Sec 23-B35-2-N"
+  },
+  {
+   "grantee": "Clements, W.T.",
+   "grantor": "W.P. Clements, et al",
+   "kind": "Rel. V.L.",
+   "inst_date": "Feb 16 1926",
+   "file_date": "Feb 20 1926",
+   "file_time": "6 02 P.M.",
+   "book": "26",
+   "page": "308-9",
+   "remarks": "Part Sec 6 Blk 38 Tap 1 N"
+  },
+  {
+   "grantee": "Colain, G.H.",
+   "grantor": "Cara B. Cross, et al",
+   "kind": "T. V.L.",
+   "inst_date": "Oct 21 1910",
+   "file_date": "Feb 24 1926",
+   "file_time": "2 01 P.M.",
+   "book": "26",
+   "page": "319-20",
+   "remarks": "Part Sec 5 Blk 0H. and other lands"
+  },
+  {
+   "grantee": "Crowder, Susanna",
+   "grantor": "T.S. Crowder",
+   "kind": "W.D.",
+   "inst_date": "Jan 1 1926",
+   "file_date": "Mar 6 1926",
+   "file_time": "10 a.m.",
+   "book": "26",
+   "page": "346",
+   "remarks": "Lot 14 Blk 4 and Lots 1,2,3,4,5 Blk 29 Stanton"
+  },
+  {
+   "grantee": "Carter, D.H.",
+   "grantor": "G.T. Parker",
+   "kind": "Rel. V.S.",
+   "inst_date": "Mar 13 1926",
+   "file_date": "Mar 13 1926",
+   "file_time": "3 P.M.",
+   "book": "26",
+   "page": "355",
+   "remarks": "Lots 4 & 5 Blk 8 - 3rd Old Stanton"
+  }
+ ],
+ "notes": "Partial transcription only. Lines marked Error were left out: Cross, Cara B. et al / G.H. Colain, and Cross, Cara B. et al / K.A. Van Zandt. The ledger's lines for Castle J.E. and many later lines were not transcribed. Heading: GENERAL INDEX OF DEEDS\u2014Reverse.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 758,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V3iCoZkuyLu7LfLv6NfQjN"
+ },
+ "read": "2026-10-15 06:42"
+}

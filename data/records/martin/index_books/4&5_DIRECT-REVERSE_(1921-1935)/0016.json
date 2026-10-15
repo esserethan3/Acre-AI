@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 16,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Alexander Freeman",
+   "grantor": "Merle Alexander",
+   "kind": "Cert. Copy Decree",
+   "inst_date": "Sept 30 31",
+   "file_date": "Oct 12 35",
+   "file_time": "2 PM",
+   "book": "39",
+   "page": "127-8",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014REVERSE'. The printed columns put GRANTEE before GRANTOR, so I followed the page. Only the first line is filled in; the rest are blank. The description of property column reads 'See Rec.' and I put it in remarks. The 'Min.' column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 229,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V3iCoZkuyLu7LfLv6NfQjN"
+ },
+ "read": "2026-10-15 06:42"
+}

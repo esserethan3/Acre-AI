@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 15,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A C Woodward",
+   "grantor": "Amicable Life Ins Co",
+   "kind": "Appt Sub Tr",
+   "inst_date": "Jan 29 35",
+   "file_date": "Mar 20 35",
+   "file_time": "9:00 AM",
+   "book": "38",
+   "page": "440-2",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "J B Harvard",
+   "grantor": "Adams J M, et ux",
+   "kind": "W D",
+   "inst_date": "Nov 4 35",
+   "file_date": "Apr 5 35",
+   "file_time": "3 PM",
+   "book": "38",
+   "page": "459-60",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Texas Rural Com Inc",
+   "grantor": "Anderson G P",
+   "kind": "Lease",
+   "inst_date": "Feb 1 30",
+   "file_date": "May 30 35",
+   "file_time": "5:10",
+   "book": "38",
+   "page": "506-10",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "A C Woodward",
+   "grantor": "Amicable Life Ins",
+   "kind": "App. Sub. Tr.",
+   "inst_date": "June 24 35",
+   "file_date": "Aug 16 35",
+   "file_time": "11:02 AM",
+   "book": "38",
+   "page": "578-9",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Freeman Alexander",
+   "grantor": "Alexander Merle",
+   "kind": "Decree (Cert copy)",
+   "inst_date": "Sept 30 31",
+   "file_date": "Oct 12 35",
+   "file_time": "2 PM",
+   "book": "39",
+   "page": "127-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Garrett Boone",
+   "grantor": "Atchison John, Lux",
+   "kind": "Cont",
+   "inst_date": "Nov 20 35",
+   "file_date": "Nov 21 35",
+   "file_time": "5",
+   "book": "39",
+   "page": "208-9",
+   "remarks": "See Rec"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Rest of the page is blank. The grantor on the last line appears struck through or scribbled, but the line has full entries, so I kept it. Handwriting is uncertain in places; 'Lux' probably means 'et ux'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 706,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V3iCoZkuyLu7LfLv6NfQjN"
+ },
+ "read": "2026-10-15 06:42"
+}

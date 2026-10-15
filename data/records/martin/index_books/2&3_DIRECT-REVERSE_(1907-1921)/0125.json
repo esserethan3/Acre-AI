@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 125,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. T. Gills",
+   "grantor": "Eanes, M. S.",
+   "kind": "assign",
+   "inst_date": "Jan 21 1921",
+   "file_date": "Jan 26 1921",
+   "file_time": "1:03 PM",
+   "book": "19",
+   "page": "168",
+   "remarks": "Lot 624 in League 248 La Salle Co. School"
+  },
+  {
+   "grantee": "W. D. Smith",
+   "grantor": "Evergreen Cemetery",
+   "kind": "W.D.",
+   "inst_date": "Sept 30 1920",
+   "file_date": "Apr 18 1921",
+   "file_time": "2:00 PM",
+   "book": "15",
+   "page": "605",
+   "remarks": "Lot 9 in Blk no 38 - cemetery"
+  },
+  {
+   "grantee": "Lula Bush Elkie",
+   "grantor": "Elkin, F. G.",
+   "kind": "W.D.",
+   "inst_date": "May 12 1921",
+   "file_date": "May 30 1921",
+   "file_time": "2:30 PM",
+   "book": "19",
+   "page": "218-19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "N. R. Ebbersol",
+   "grantor": "Eidson, A. C. et ux",
+   "kind": "W.D.",
+   "inst_date": "Sept 6 1921",
+   "file_date": "Sept 13 1921",
+   "file_time": "8:00 am",
+   "book": "15",
+   "page": "612",
+   "remarks": "Lots nos 4-5-6 Blk no 12 Stanton"
+  },
+  {
+   "grantee": "A. D. Estes",
+   "grantor": "Estes, S. L.",
+   "kind": "W.D.",
+   "inst_date": "Dec 14 1921",
+   "file_date": "Dec 15 1921",
+   "file_time": "9:00 am",
+   "book": "19",
+   "page": "441",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Five entries; rest of page blank. Ditto marks expanded. Hours/minutes where blank were assumed (:00), and PM/am inferred from ditto marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 642,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NGuXmPAbHjGSgBzBBhEw7o"
+ },
+ "read": "2026-10-15 10:04"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 116,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Duffy, P. E.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Jan 22 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8 am",
+   "book": "2",
+   "page": "623",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Duffy, P. E.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 10 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:03 am",
+   "book": "2",
+   "page": "644",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Duffy, P. E.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:12 am",
+   "book": "3",
+   "page": "51",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Dyer, Charlie W.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:32 am",
+   "book": "3",
+   "page": "22",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Dietrick, Louis",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:50 am",
+   "book": "3",
+   "page": "38",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Donaldson, Peter",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Jan 14 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:53 am",
+   "book": "3",
+   "page": "40",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Donaldson, Mrs. Mary",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Jan 14 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:53 am",
+   "book": "3",
+   "page": "40",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Dittman, Charles C.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Sept 23 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:10 pm",
+   "book": "3",
+   "page": "60",
+   "remarks": "See Assign Record"
+  }
+ ],
+ "notes": "Heading reads 'General Index of Deeds\u2014Reverse'. Columns on this page are Grantee then Grantor. Ditto marks expanded. Some handwritten dates/times are uncertain (e.g. Aug 10, 8:12, 8:50), and the Donaldson Peter row's date of instrument was inferred. The Mrs. Mary Donaldson row's file time is inferred.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 1000,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NGuXmPAbHjGSgBzBBhEw7o"
+ },
+ "read": "2026-10-15 10:04"
+}

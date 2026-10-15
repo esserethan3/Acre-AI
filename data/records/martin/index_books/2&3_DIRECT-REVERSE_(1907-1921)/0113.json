@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 113,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S.S. Boulton",
+   "grantor": "Donahoe, William",
+   "kind": "assign",
+   "inst_date": "Mar 15 1921",
+   "file_date": "Apr 2 1921",
+   "file_time": "2 03 PM",
+   "book": "19",
+   "page": "186",
+   "remarks": "See Reed"
+  },
+  {
+   "grantee": "Bob Slaughter",
+   "grantor": "Dean, Carrie Slaughter",
+   "kind": "W. D.",
+   "inst_date": "Mar 15 1921",
+   "file_date": "Mar 25 1921",
+   "file_time": "1 PM",
+   "book": "15",
+   "page": "572",
+   "remarks": "Sec 65 Blk B Baxter Cockrell"
+  },
+  {
+   "grantee": "Carrie M. Alvis",
+   "grantor": "Davis, S. J. et ux",
+   "kind": "W. D.",
+   "inst_date": "July 5 1921",
+   "file_date": "July 5 1921",
+   "file_time": "3",
+   "book": "15",
+   "page": "609",
+   "remarks": "Lots 1 & 3 in Blk no. 56 Stanton"
+  },
+  {
+   "grantee": "Bob Slaughter",
+   "grantor": "Dean, Carrie Slaughter et vir",
+   "kind": "W. D.",
+   "inst_date": "Apr 20 1921",
+   "file_date": "Apr 15 1921",
+   "file_time": "10 AM",
+   "book": "15",
+   "page": "606",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bob Slaughter",
+   "grantor": "Dean, Carrie Slaughter, et vir",
+   "kind": "W. D.",
+   "inst_date": "Apr 20 1921",
+   "file_date": "Apr 15 1921",
+   "file_time": "10 01 AM",
+   "book": "15",
+   "page": "610",
+   "remarks": "Lots Nos. 7, 8 and 9 in Blk 86 Stanton"
+  },
+  {
+   "grantee": "Bob Slaughter",
+   "grantor": "Dean, Carrie Slaughter et vir",
+   "kind": "W. D.",
+   "inst_date": "Apr 20 1921",
+   "file_date": "Apr 15 1921",
+   "file_time": "10 02 AM",
+   "book": "19",
+   "page": "298",
+   "remarks": "Pt of N 1/2 of Sec no 13 Blk 34 Tsp 3-n; Sec no 36 Blk 35 3-n"
+  },
+  {
+   "grantee": "R. L. Price",
+   "grantor": "Davis, J. A. et ux",
+   "kind": "W. D.",
+   "inst_date": "Oct 8 1921",
+   "file_date": "Oct 10 1921",
+   "file_time": "10 05 AM",
+   "book": "19",
+   "page": "383",
+   "remarks": "Sec no 42 Blk 34 3-n"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Year 1921 inferred from ditto marks. Page has a stain at left; remaining lines blank. A mark after the page number on the Apr 20 row (19 298) is unclear. The page number on row 2 appears overwritten.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 947,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NGuXmPAbHjGSgBzBBhEw7o"
+ },
+ "read": "2026-10-15 10:04"
+}

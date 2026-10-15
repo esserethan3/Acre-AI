@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Harold D. Herndon + Co., et al",
@@ -327,7 +327,7 @@
    "legal": "See Record",
    "acres": "",
    "kind": "Blanket Rel. O+GL",
-   "inst_date": "10 12 85?",
+   "inst_date": "10 12 89",
    "file_date": "10 20 89",
    "book": "313",
    "page": "183"
@@ -515,5 +515,5 @@
    "page": "256"
   }
  ],
- "notes": "H firms tab, sixth page; the Herndon assignment page reads 605 here and 615 on page 158 (both kept, marked ?); the Hunt/Haddock blanket release's instrument year reads 85 (kept as written)"
+ "notes": "H firms tab, sixth page; the Herndon assignment page reads 605 here and 615 on page 158 (both kept, marked ?)"
 }

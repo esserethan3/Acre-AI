@@ -251,12 +251,22 @@ def coverage(county: str) -> dict:
             "(SELECT COUNT(*) FROM pages p JOIN files g ON g.source_id=p.source_id WHERE g.series=f.series) pages_read "
             "FROM files f GROUP BY f.series ORDER BY f.series")]
         docs = {r["kind"]: r["n"] for r in c.execute("SELECT kind, COUNT(*) n FROM docs GROUP BY kind")}
+        decades: dict = {}
+        for r in c.execute("SELECT extra, date_first FROM docs WHERE kind = 'instrument'"):
+            m = re.search(r'"filed":\s*"\d{1,2}/\d{1,2}/(\d{4})"', r["extra"] or "")
+            y, how = (int(m.group(1)), "index") if m else ((int(r["date_first"][:4]), "text") if r["date_first"] else (None, "undated"))
+            key = f"{y // 10 * 10}s" if y else "no date read"
+            decades.setdefault(key, {"instruments": 0, "dated_by_index": 0, "dated_by_text": 0})
+            decades[key]["instruments"] += 1
+            if how == "index": decades[key]["dated_by_index"] += 1
+            elif how == "text": decades[key]["dated_by_text"] += 1
         built = (c.execute("SELECT v FROM meta WHERE k='built'").fetchone() or [None])[0]
     finally:
         c.close()
     read = sum(st.values())
     return {"files": f["n"] or 0, "paged_files": f["paged"] or 0, "pages_counted": f["pages"] or 0, "paged_files_unknown_count": f["unknown"] or 0,
             "pages_read": read, "pages_by_status": st, "docs_by_kind": docs, "by_series": by, "built": built,
+            "instruments_by_decade": dict(sorted(decades.items())),
             "complete": bool(f["n"]) and not f["unknown"] and read >= (f["pages"] or 0),
             "note": "pages_counted leaves out files whose page count is not yet known; while any remain, coverage of the whole delivery is not claimed"}
 

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 190,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "I. L. Bakerchol",
+   "grantor": "Train, T. M. et ux",
+   "kind": "W. D.",
+   "inst_date": "Nov 26 1910",
+   "file_date": "Jan 5 1911",
+   "file_time": "8 a m",
+   "book": "13",
+   "page": "256",
+   "remarks": "W\u00bd Sec 9, Blk 35, Tsp 1 N."
+  },
+  {
+   "grantee": "C. C. Koger",
+   "grantor": "International Land Co.",
+   "kind": "Resolutions for sale of",
+   "inst_date": "Sept 25 1916",
+   "file_date": "Dec 23 1916",
+   "file_time": "3 P m",
+   "book": "17",
+   "page": "331",
+   "remarks": "See Inst. (the filing month 'Jan' is struck through and 'Dec' written above it)"
+  },
+  {
+   "grantee": "C. C. Koger",
+   "grantor": "International Land Co.",
+   "kind": "Deed",
+   "inst_date": "Sept 25 1916",
+   "file_date": "Jan 10 17",
+   "file_time": "9 a m",
+   "book": "17",
+   "page": "347",
+   "remarks": "See Inst."
+  },
+  {
+   "grantee": "R. L. Price",
+   "grantor": "International Land Co.",
+   "kind": "Deed",
+   "inst_date": "Feb 27 1917",
+   "file_date": "Mar 15 17",
+   "file_time": "2 P m",
+   "book": "17",
+   "page": "432",
+   "remarks": "NW Sec 30 Blk 34 Tsp 37"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "International Land Co.",
+   "kind": "Affin.",
+   "inst_date": "Feb 28 1917",
+   "file_date": "Mar 17 17",
+   "file_time": "2 P m",
+   "book": "17",
+   "page": "430-2",
+   "remarks": "See Inst."
+  },
+  {
+   "grantee": "Jim Tom",
+   "grantor": "International Trading Co.",
+   "kind": "Resolution for order of Sale",
+   "inst_date": "nov 8 1918",
+   "file_date": "Dec 11 1918",
+   "file_time": "3 P.m",
+   "book": "16",
+   "page": "605-8",
+   "remarks": "E\u00bd Sec No. 16 Blk No. 36 Tsp 2 north T & P Ry Co"
+  },
+  {
+   "grantee": "Jim Tom",
+   "grantor": "International Trading Co.",
+   "kind": "Gen. W. D.",
+   "inst_date": "nov 8 1918",
+   "file_date": "Dec 11 1918",
+   "file_time": "3 P.m",
+   "book": "16",
+   "page": "608-10",
+   "remarks": "E\u00bd Sec No. 16 Blk No. 36 Tsp 2 north T & P Co"
+  },
+  {
+   "grantee": "A. D. Faris",
+   "grantor": "Irwin, Austin St.",
+   "kind": "W. D.",
+   "inst_date": "Mar 4 1919",
+   "file_date": "Apr 8 1919",
+   "file_time": "8 a m",
+   "book": "18",
+   "page": "224",
+   "remarks": "Sec 22, Blk 35, Tsp 1 N. T & P Co."
+  }
+ ],
+ "notes": "Heading: General Index of Deeds--Direct. Page has 8 entries; the rest is blank. Handwritten and hard to read; some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 999,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 135,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Faris, A. D.",
+   "grantor": "Austin W. Irwin",
+   "kind": "W. D.",
+   "inst_date": "Mar 4 1919",
+   "file_date": "Apr 8 1919",
+   "file_time": "8 am",
+   "book": "18",
+   "page": "224",
+   "remarks": "Sec 22, Blk 35, Twp 1N, T&P Ry Co."
+  },
+  {
+   "grantee": "Forester, P. E.",
+   "grantor": "E. H. Forester and wife",
+   "kind": "W. D.",
+   "inst_date": "Nov 19 1918",
+   "file_date": "Mar 26 1919",
+   "file_time": "1 PM",
+   "book": "15",
+   "page": "479",
+   "remarks": "N\u00bd Sec 6, Blk 34, Twp 2-N, T&P Ry Co"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "Home National Bank",
+   "kind": "Tr. V. Notes",
+   "inst_date": "Feb 28 1919",
+   "file_date": "Apr 17 1919",
+   "file_time": "10:20 am",
+   "book": "7",
+   "page": "490-491",
+   "remarks": "See Deed of Trust"
+  },
+  {
+   "grantee": "Faris, Herman P.",
+   "grantor": "A. J. Hoover",
+   "kind": "Extention Contract",
+   "inst_date": "Mar 28 1919",
+   "file_date": "Apr 19 1919",
+   "file_time": "3 PM",
+   "book": "18",
+   "page": "233",
+   "remarks": "See Deed"
+  },
+  {
+   "grantee": "Federal Land Bk of Houston",
+   "grantor": "W. C. McClane et ux",
+   "kind": "Assign. of Royalty",
+   "inst_date": "Dec 29 1919",
+   "file_date": "Jan 1 1920",
+   "file_time": "2 PM",
+   "book": "18",
+   "page": "392-393",
+   "remarks": "E\u00bd of Sec No 27, Blk 36, Twp 2-N; SE\u00bc of Sec No 9"
+  },
+  {
+   "grantee": "Fain, R. G. B.",
+   "grantor": "J. A. Madera et ux",
+   "kind": "W. D.",
+   "inst_date": "Nov 5 1919",
+   "file_date": "Jan 28 1920",
+   "file_time": "5 PM",
+   "book": "15",
+   "page": "579",
+   "remarks": "Blk No 37, Twp 1-S"
+  },
+  {
+   "grantee": "Forman, C. A. et ux",
+   "grantor": "Herman P. Faris",
+   "kind": "Sale of Lien",
+   "inst_date": "Jan 30 1920",
+   "file_date": "Feb 7 1920",
+   "file_time": "3 PM",
+   "book": "18",
+   "page": "438-439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Faris, Herman P.",
+   "grantor": "The Home Natl Bk of Stanton",
+   "kind": "Conveyance of Lien",
+   "inst_date": "Feb 14 1920",
+   "file_date": "Feb 5 1920",
+   "file_time": "5 PM",
+   "book": "18",
+   "page": "429-430",
+   "remarks": "N\u00bd of Sec No 21, Blk 36, Twp 1-N"
+  },
+  {
+   "grantee": "Fisher, Lester",
+   "grantor": "Frank Orson et ux",
+   "kind": "W. D.",
+   "inst_date": "Feb 21 1920",
+   "file_date": "Feb 21 1920",
+   "file_time": "3 PM",
+   "book": "15",
+   "page": "534",
+   "remarks": "Lots 8, 9, 10 in Blk 20, Stanton"
+  },
+  {
+   "grantee": "Federal Land Bank Houston",
+   "grantor": "McCullough Jno. et ux",
+   "kind": "Assignment Royalties",
+   "inst_date": "Feb 24 1920",
+   "file_date": "Feb 26 1920",
+   "file_time": "5 PM",
+   "book": "18",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Federal Land Bank Houston",
+   "grantor": "J. W. Richards",
+   "kind": "Second lien Agreement",
+   "inst_date": "Feb 24 1920",
+   "file_date": "Feb 28 1920",
+   "file_time": "2:30 PM",
+   "book": "18",
+   "page": "483-484",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fain, R. G. B.",
+   "grantor": "Mollie Madera",
+   "kind": "Affid",
+   "inst_date": "Mar 13 1920",
+   "file_date": "Mar 18 1920",
+   "file_time": "1 PM",
+   "book": "18",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fain, E. C.",
+   "grantor": "B. P. Hobkins",
+   "kind": "Probat",
+   "inst_date": "May 20 1920",
+   "file_date": "May 20 1920",
+   "file_time": "9 am",
+   "book": "18",
+   "page": "580-586",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flewellen, V. H.",
+   "grantor": "H. W. Haynie",
+   "kind": "Assign",
+   "inst_date": "June 12 1920",
+   "file_date": "June 15 1920",
+   "file_time": "3 PM",
+   "book": "18",
+   "page": "606-607",
+   "remarks": "W\u00bd of Sec 110-48; Blk 37, Twp 1-N; Cert copy"
+  },
+  {
+   "grantee": "First National Bank of Mendian",
+   "grantor": "R. D. Robbins & J. D. Peters",
+   "kind": "Cert copy of a Judgement",
+   "inst_date": "April 15 1920",
+   "file_date": "Apr 16 1920",
+   "file_time": "10 am",
+   "book": "18",
+   "page": "548-549",
+   "remarks": "S\u00bd of N\u00bc of Sec 101, Blk 36, Twp 1-S"
+  },
+  {
+   "grantee": "French, J. R.",
+   "grantor": "E. A. & J. P. Jackson",
+   "kind": "W. D.",
+   "inst_date": "Apr 14 1917",
+   "file_date": "Nov 24 1920",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "57-58",
+   "remarks": "SE\u00bc Sec 25, Blk 35, Twp 3-N"
+  },
+  {
+   "grantee": "Faris, Herman P.",
+   "grantor": "Wm Buckner Kenner",
+   "kind": "Homestead Designation",
+   "inst_date": "Feb 2 1921",
+   "file_date": "Feb 4 1921",
+   "file_time": "3:48 PM",
+   "book": "19",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Faris, Herman P.",
+   "grantor": "J. M. Aydelotte",
+   "kind": "Homestead Designation",
+   "inst_date": "Jan 25 1921",
+   "file_date": "Feb 4 1921",
+   "file_time": "3:52 PM",
+   "book": "19",
+   "page": "141-2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Forester, P. E.",
+   "grantor": "J. W. Cook",
+   "kind": "Extension of Lien",
+   "inst_date": "Jan 14 1921",
+   "file_date": "Jan 15 1921",
+   "file_time": "2:05 PM",
+   "book": "19",
+   "page": "129-130",
+   "remarks": "Sec 6, Blk 34, Twp 2-N"
+  },
+  {
+   "grantee": "Finfrock, R. M.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1:20 PM",
+   "book": "1",
+   "page": "21",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Frank, J. J.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1:22 PM",
+   "book": "1",
+   "page": "23",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Faris, Herman P.",
+   "grantor": "Frank Orson",
+   "kind": "Homestead Designation",
+   "inst_date": "Mar 10 1921",
+   "file_date": "Mar 21 1921",
+   "file_time": "2:02 PM",
+   "book": "19",
+   "page": "162",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS---REVERSE (grantee column first on this page). Ink blot near heading. Several readings uncertain (handwriting, some descriptions, years of filing).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2634,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

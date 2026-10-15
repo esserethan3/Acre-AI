@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 189,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hughes, D. J.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "May 20 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1 49 PM",
+   "book": "2",
+   "page": "556",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hines, J. L.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 9 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1 52 PM",
+   "book": "2",
+   "page": "559",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hoffman, Mrs. Minta",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "May 20 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 07 PM",
+   "book": "2",
+   "page": "572",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hardin, C. F.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 6 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 10 PM",
+   "book": "2",
+   "page": "577",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hallberg, Charles",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 16 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 18 PM",
+   "book": "2",
+   "page": "585",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "H?ton, Irene",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 26 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 20 PM",
+   "book": "2",
+   "page": "587",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Huff, C. A.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Jan 17 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 23 PM",
+   "book": "2",
+   "page": "590",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hickman, Willis G.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Jan 18 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 26 PM",
+   "book": "2",
+   "page": "593",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hanstrom, C. J.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 26 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2 32 PM",
+   "book": "2",
+   "page": "599",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hurley, C. H.",
+   "grantor": "A. C. Butler",
+   "kind": "Assign of Oil Gas",
+   "inst_date": "Mar 25 1921",
+   "file_date": "Oct 3 1921",
+   "file_time": "8 02 AM",
+   "book": "19",
+   "page": "394-395",
+   "remarks": "NE 1/4 of SE 1/4 of Sec. No. 31, Blk 35 Twp 2 N"
+  },
+  {
+   "grantee": "Hicks, W. N.",
+   "grantor": "M. L. Garrett",
+   "kind": "W.D.",
+   "inst_date": "Feb 8 1921",
+   "file_date": "Dec 8 1921",
+   "file_time": "1 PM",
+   "book": "15",
+   "page": "623",
+   "remarks": "W 1/2 Sec 10, Blk 36 Twp 1 N"
+  },
+  {
+   "grantee": "Hefferman, D. C.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Jan 13 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8 09 AM",
+   "book": "3",
+   "page": "2",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hefferman, D. C.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Apr 20 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8 13 AM",
+   "book": "3",
+   "page": "6",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Henry, M. H.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Jan 24 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4 PM",
+   "book": "3",
+   "page": "50",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hardman, Lou",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Sept 8 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4 PM",
+   "book": "3",
+   "page": "52",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Hooker, Frank T.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Aug 29 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4 22 PM",
+   "book": "3",
+   "page": "72",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Harris, J. A.",
+   "grantor": "G. C. Fletcher et ux",
+   "kind": "W.D.",
+   "inst_date": "Apr 27 1910",
+   "file_date": "Mar 26 1910",
+   "file_time": "10 AM",
+   "book": "15",
+   "page": "626",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Hopkins, S. Phil Jr.",
+   "grantor": "Ben Allen",
+   "kind": "Mineral Lease",
+   "inst_date": "Dec 5 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "3 10 PM",
+   "book": "19",
+   "page": "424-427",
+   "remarks": "E 3/4 of SE 1/4 of Sec. No. 9, Blk 34 Twp 2 N"
+  },
+  {
+   "grantee": "Hudgins, A. F.",
+   "grantor": "P. E. Forester",
+   "kind": "W.D.",
+   "inst_date": "Nov 5 1921",
+   "file_date": "Dec 1 1921",
+   "file_time": "5 10 PM",
+   "book": "15",
+   "page": "631",
+   "remarks": ""
+  },
+  {
+   "grantee": "Haynie, T. S.",
+   "grantor": "A. L. Green",
+   "kind": "Q.C.D.",
+   "inst_date": "Sept 11 1922",
+   "file_date": "Sept 21 1922",
+   "file_time": "5 00 PM",
+   "book": "19",
+   "page": "537",
+   "remarks": "Lot 8, Blk 17 Stanton"
+  },
+  {
+   "grantee": "Hall, Mrs. Maude A.",
+   "grantor": "R. B. Smith",
+   "kind": "Transfer of Notes",
+   "inst_date": "Sept 11 1926",
+   "file_date": "Sept 13 1926",
+   "file_time": "9 00 AM",
+   "book": "27",
+   "page": "701-702",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Reverse; columns on this page are Grantee, then Grantor. The first grantee in the sixth row is partly blacked out. Page numbers on a few rows are overwritten or hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2439,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

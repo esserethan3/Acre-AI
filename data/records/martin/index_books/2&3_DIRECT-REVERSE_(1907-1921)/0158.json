@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 158,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. L. Hickey",
+   "grantor": "Goodner, W. B.",
+   "kind": "Rel. V.L.",
+   "inst_date": "Jan 17 1921",
+   "file_date": "Jan 29 1921",
+   "file_time": "8:01 a.m.",
+   "book": "19",
+   "page": "154",
+   "remarks": "N\u00bd Sec 22 Blk 35"
+  },
+  {
+   "grantee": "J. A. Harris",
+   "grantor": "Guiter, John",
+   "kind": "W.D.",
+   "inst_date": "Sept 11 1920",
+   "file_date": "Mch 23 1921",
+   "file_time": "8 a.m.",
+   "book": "19",
+   "page": "174-5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. D. Chesser",
+   "grantor": "Grisham, R. N.",
+   "kind": "Tr. V.L.N.",
+   "inst_date": "June 15 1921",
+   "file_date": "June 15 1921",
+   "file_time": "11 a.m.",
+   "book": "19",
+   "page": "249",
+   "remarks": "N E\u00bc Sec no 56 Block A B&C"
+  },
+  {
+   "grantee": "J. W. Chism",
+   "grantor": "Gist, A. C.",
+   "kind": "Deed",
+   "inst_date": "Nov 24 1920",
+   "file_date": "July 5 1921",
+   "file_time": "8:10 a.m.",
+   "book": "19",
+   "page": "260",
+   "remarks": "N E\u00bc Sec no 56 Block A B&C"
+  },
+  {
+   "grantee": "W. N. Hicks",
+   "grantor": "Garrett, M. L.",
+   "kind": "W.D.",
+   "inst_date": "Feb 8 1921",
+   "file_date": "Dec 8 1921",
+   "file_time": "1 PM",
+   "book": "15",
+   "page": "623",
+   "remarks": "W\u00bd 10, Blk 36-T4P 1-N."
+  },
+  {
+   "grantee": "Mrs. B. M. Goodall",
+   "grantor": "Goodall, T. T.",
+   "kind": "Assign",
+   "inst_date": "Sept 8 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "5:05 PM",
+   "book": "19",
+   "page": "247",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "J. L. Ward",
+   "grantor": "Glynn, John",
+   "kind": "Rel. V.L.",
+   "inst_date": "Sept 13 1920",
+   "file_date": "Nov 23 1921",
+   "file_time": "11 a.m.",
+   "book": "19",
+   "page": "422",
+   "remarks": "S\u00bc of N.W\u00bc and N\u00bd of S.W\u00bc of Sec 29 Blk 36-1-S"
+  },
+  {
+   "grantee": "T. S. Haynie",
+   "grantor": "Green, A. L.",
+   "kind": "Q.C. Deed",
+   "inst_date": "Sept 11 1922",
+   "file_date": "Sept 21 1922",
+   "file_time": "5 PM",
+   "book": "19",
+   "page": "537",
+   "remarks": "Lot 8, Blk 17, Stanton"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Grantors are alphabetically G names. Rest of page blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 984,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

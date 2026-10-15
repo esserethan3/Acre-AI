@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 136,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Faris, Herman P.",
+   "grantee": "Albert A. Wilson",
+   "kind": "Extension Contract",
+   "inst_date": "Mar 17 1921",
+   "file_date": "Apr 5 1921",
+   "file_time": "8 05 AM",
+   "book": "19",
+   "page": "182-3",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Faris, Herman P.",
+   "grantee": "Albert A. Wilson",
+   "kind": "Extension Contract",
+   "inst_date": "Mar 17 1921",
+   "file_date": "Apr 5 1921",
+   "file_time": "8 05 AM",
+   "book": "19",
+   "page": "184",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Faubion, Mary et vir",
+   "grantee": "S. C. Marshall",
+   "kind": "Rel V.L.",
+   "inst_date": "Mar 7 1921",
+   "file_date": "July 29 1921",
+   "file_time": "3 30 PM",
+   "book": "19",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Faris, Herman P.",
+   "grantee": "William A. Vaderlisius",
+   "kind": "Satisfaction Lien",
+   "inst_date": "July 1 1921",
+   "file_date": "June 30 1921",
+   "file_time": "6 PM",
+   "book": "19",
+   "page": "336",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Frick, H. R.",
+   "grantee": "L. K. Stager",
+   "kind": "Assignment",
+   "inst_date": "Sept 10 1921",
+   "file_date": "Sept 14 1921",
+   "file_time": "8 10 AM",
+   "book": "19",
+   "page": "375",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantor": "Faris, Herman P.",
+   "grantee": "James C. Mashburn",
+   "kind": "Satisfaction Lien",
+   "inst_date": "July 25 1921",
+   "file_date": "Oct 25 1921",
+   "file_time": "9 AM",
+   "book": "19",
+   "page": "397",
+   "remarks": "W/2 Sec 5, Blk 36-1-S"
+  },
+  {
+   "grantor": "Faris, Herman P.",
+   "grantee": "John N. Loop",
+   "kind": "Extension Contract",
+   "inst_date": "Oct 12 1921",
+   "file_date": "Oct 25 1921",
+   "file_time": "10 AM",
+   "book": "19",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Fletcher, G. C. et ux",
+   "grantee": "J. A. Harris",
+   "kind": "W. D.",
+   "inst_date": "April 27 1910",
+   "file_date": "Nov 26 1921",
+   "file_time": "10 AM",
+   "book": "15",
+   "page": "626",
+   "remarks": ""
+  },
+  {
+   "grantor": "Forester, R. E.",
+   "grantee": "A. F. Hudgins",
+   "kind": "W. D.",
+   "inst_date": "Nov 5 1921",
+   "file_date": "Dec 1 1921",
+   "file_time": "5 10 PM",
+   "book": "15",
+   "page": "631",
+   "remarks": "E 3/4 of S 1/2 of Sec no 8, Blk 34, Tp 3-N"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Some dates have overwriting/strikeouts (e.g. row 6 instrument date, row 5 filing day); readings uncertain. Rows 4 and 6 contain interlineated words.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1065,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

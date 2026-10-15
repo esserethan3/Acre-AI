@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 191,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Irwin, T. M.",
+   "grantor": "J. W. Bickerstaff",
+   "kind": "W. D.",
+   "inst_date": "July 71 1910",
+   "file_date": "Mar 18 1911",
+   "file_time": "3 P.M.",
+   "book": "13",
+   "page": "508",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Irwin, T. M.",
+   "grantor": "Miss Annie McLeod",
+   "kind": "Release",
+   "inst_date": "Feb 12 1910",
+   "file_date": "Mch 8 1915",
+   "file_time": "9 A.M.",
+   "book": "16",
+   "page": "435",
+   "remarks": "N1/2 + S W1/4 Sec 9 Blk 35, Tup 171"
+  },
+  {
+   "grantee": "International T. Co.",
+   "grantor": "Republic Trust Co.",
+   "kind": "Deed",
+   "inst_date": "May 14 1913",
+   "file_date": "Oct 7 1916",
+   "file_time": "8 ?",
+   "book": "17",
+   "page": "201-202",
+   "remarks": "See deed"
+  },
+  {
+   "grantee": "International T. Co.",
+   "grantor": "Republic Trust Co.",
+   "kind": "Release",
+   "inst_date": "Sept 20 1916",
+   "file_date": "Oct 6 1916",
+   "file_time": "3 P.M.",
+   "book": "17",
+   "page": "203-204",
+   "remarks": "See R."
+  },
+  {
+   "grantee": "International T. Co.",
+   "grantor": "Republic Trust Co.",
+   "kind": "Deed",
+   "inst_date": "May 14 1913",
+   "file_date": "Nov 6 1916",
+   "file_time": "2 -",
+   "book": "17",
+   "page": "229-30",
+   "remarks": "See D."
+  },
+  {
+   "grantee": "International T. Co.",
+   "grantor": "Republic Trust Co.",
+   "kind": "R. V. L.",
+   "inst_date": "Sept 20 1916",
+   "file_date": "Nov 6 1916",
+   "file_time": "2 -",
+   "book": "17",
+   "page": "231-3",
+   "remarks": "See D."
+  },
+  {
+   "grantee": "Isaacks, S. J.",
+   "grantor": "G. W. Moore et ux",
+   "kind": "W. D.",
+   "inst_date": "Nov 6 1913",
+   "file_date": "Mar 23 17",
+   "file_time": "9 A.M.",
+   "book": "17",
+   "page": "436-7",
+   "remarks": "pt. Sec. 14 Blk 36 Tup 12. Re-indexed"
+  },
+  {
+   "grantee": "Isaacks, S. J.",
+   "grantor": "G. W. Moore et ux",
+   "kind": "W. D.",
+   "inst_date": "Nov 6 1913",
+   "file_date": "Mar 23 17",
+   "file_time": "9 A.M.",
+   "book": "17",
+   "page": "519-20",
+   "remarks": "pt Sec. 14 Blk 36 1s."
+  },
+  {
+   "grantee": "Irwin, Austin W.",
+   "grantor": "A. S. Faris",
+   "kind": "W.D.",
+   "inst_date": "Nov 6 1919",
+   "file_date": "Nov 25 1919",
+   "file_time": "3 P.M.",
+   "book": "18",
+   "page": "370-371",
+   "remarks": "Sec. 22, Blk 35 Tup 1-N."
+  },
+  {
+   "grantee": "Indiahoma Refining Co.",
+   "grantor": "Wilson R. Page",
+   "kind": "Assign Oil & Gas",
+   "inst_date": "Dec 26 1919",
+   "file_date": "Jan 26 1920",
+   "file_time": "8 A.M.",
+   "book": "18",
+   "page": "427",
+   "remarks": "S1/2 Sec. No 2 Blk 36"
+  },
+  {
+   "grantee": "Ingram, S. F.",
+   "grantor": "H. N. Connell et ux",
+   "kind": "W. D.",
+   "inst_date": "March 12 1920",
+   "file_date": "April 26 1920",
+   "file_time": "2 P.M.",
+   "book": "18",
+   "page": "550-551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, S. F.",
+   "grantor": "J. H. T. Johnson et ux",
+   "kind": "W. D.",
+   "inst_date": "March 13 1920",
+   "file_date": "April 26 1920",
+   "file_time": "2 P.M.",
+   "book": "18",
+   "page": "552-553",
+   "remarks": "N 1/2 of S.W 1/4 of Sec. No 31 Blk 36 Tup 1 North"
+  }
+ ],
+ "notes": "Heading reads 'GENERAL INDEX OF DEEDS\u2014REVERSE'; the columns are Grantee then Grantor (reverse index). Remainder of page is blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1437,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

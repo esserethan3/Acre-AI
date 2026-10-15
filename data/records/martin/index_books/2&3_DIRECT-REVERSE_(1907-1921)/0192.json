@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 192,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ingram, J. C.",
+   "grantor": "S. E. J. Cox. Co.",
+   "kind": "Assignment",
+   "inst_date": "Jan 24 1921",
+   "file_date": "Mch 28 1921",
+   "file_time": "8:30 am",
+   "book": "1",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, S. F.",
+   "grantor": "J. H. T. Johnson",
+   "kind": "Rel. S. L",
+   "inst_date": "Oct 22 1921",
+   "file_date": "Oct 22 1921",
+   "file_time": "3 pm",
+   "book": "19",
+   "page": "417",
+   "remarks": "W 3/4 of E W 1/4 of Sec 20-31 - Blk 36, Twp 1 N"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'. Only two lines are filled in; the rest of the page is blank. The remarks for the first line and the property description of the second line are partly illegible handwriting. The inst_date of the first row is uncertain (day reads like 24). The second row's instrument year is a ditto mark, expanded to 1921.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 380,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

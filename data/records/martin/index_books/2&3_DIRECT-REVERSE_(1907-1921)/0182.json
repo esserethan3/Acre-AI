@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 182,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John Wristen",
+   "grantor": "N. M. Hogg et al",
+   "kind": "W. D.",
+   "inst_date": "Dec 31 1920",
+   "file_date": "Jan 10 1921",
+   "file_time": "2 30 PM",
+   "book": "15",
+   "page": "571",
+   "remarks": "Sec 15 Blk 35 3 N."
+  },
+  {
+   "grantee": "R. L. Johnson",
+   "grantor": "Hart, J. L.",
+   "kind": "Rel V L",
+   "inst_date": "Jan 3 1921",
+   "file_date": "Jan 22 1921",
+   "file_time": "11 05 AM",
+   "book": "19",
+   "page": "192",
+   "remarks": "Sec 14 Blk 30 Tsp 3 N"
+  },
+  {
+   "grantee": "V. J. Sadler",
+   "grantor": "Hamilton, H.",
+   "kind": "W. D.",
+   "inst_date": "Jan 25 1921",
+   "file_date": "Jan 25 1921",
+   "file_time": "9 AM",
+   "book": "15",
+   "page": "597",
+   "remarks": "see record"
+  }
+ ],
+ "notes": "Heading 'General Index of Deeds--Direct'. Only three entries; rest of page blank. Page numbers in rows 2 and 3 are partly unclear (row 2 may be 192-?).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 407,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfDWggUnqTgmmfRw254phc"
+ },
+ "read": "2026-10-15 10:24"
+}

@@ -170,9 +170,9 @@ first page in the same volume; the log carries no page count.
 | From the numeric return logs (Word, 1993 to 2019) | 1993 to 1995 and 1996 to 2019, one document a year to 2011 and one a month after |
 | From the numeric index PDFs (the vendor's web print, 2020 to 2026) | 2020 to August 2026, one a month |
 | Added from the yearly grantor index PDFs | 1,158, almost all in 2017, where the monthly logs miss two months |
-| Legal description parsed to a survey unit | 90,924 (68% of the 1993-on rows; the index books carry no legal description, every row of theirs is "See Record") |
-| "SEE RECORD" or another entry that names no land | 14,135 "SEE RECORD" in the vendor's index, plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references; every index-book row names no land |
-| Property files (`cad_local/property_files/Martin`) | 459 tracts, 317 MB: 498,172 instrument links (48,903 EXACT, 12,617 ABSTRACT, 436,652 NAME ONLY; 308,809 of them index-book rows on 319 tracts, 10,645 of those found only in a REVERSE book), 260 probate causes on 135 tracts, 1,920 land suits on 305 tracts; 14 tracts with no instrument. A tract's page is served from its file in about 60 ms |
+| Legal description parsed to a survey unit | 140,428: 90,925 of the 1993-on rows (68%) and 49,503 of the index-book rows (27%; the ledgers describe the land from the 1930s to the mid-1980s and write "See Record" after) |
+| "SEE RECORD" or another entry that names no land | 14,135 "SEE RECORD" in the vendor's index, plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references; 129,107 index-book rows (See Rec, ditto marks, acreage alone, references) |
+| Property files (`cad_local/property_files/Martin`, match pf-3) | 459 tracts, 463 MB: 667,933 instrument links (120,917 EXACT on 441 tracts, 9,273 ABSTRACT, 537,743 NAME ONLY); 350,651 of them index-book rows on 404 tracts (32,050 EXACT, 4,043 ABSTRACT, 314,558 NAME ONLY; 38,509 found only in a REVERSE book); 257 probate causes on 157 tracts, 4,601 land suits on 392 tracts; 14 tracts with no instrument. Before the land descriptions were read (pf-2): 498,172 links, 48,903 EXACT, 12,617 ABSTRACT. The NAME ONLY and court counts grew with the chains: more EXACT conveyances put more past owners in each tract's chain. A tract's page is served from its file in under 100 ms |
 | Duplicate file numbers across overlapping monthly prints | 9,495, the later print kept |
 | Without a party | 18 |
 

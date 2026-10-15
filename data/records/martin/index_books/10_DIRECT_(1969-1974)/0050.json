@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 50,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil Company, et al",
+   "grantor": "Burley, et al, Elizabeth Stinson, Indiv. & Atty-in-fact",
+   "kind": "O&G L",
+   "inst_date": "12 2 71",
+   "file_date": "11 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company, et al",
+   "grantor": "Burley, et al, Jerome A., by Atty-in-fact",
+   "kind": "O&G L",
+   "inst_date": "12 2 71",
+   "file_date": "11 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company, et al",
+   "grantor": "Burley, et al, James H., by Atty-in-fact",
+   "kind": "O&G L",
+   "inst_date": "12 2 71",
+   "file_date": "11 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Jones, et ux",
+   "grantor": "Butler, Eddye",
+   "kind": "W.D.",
+   "inst_date": "11 16 72",
+   "file_date": "11 20 72",
+   "file_time": "",
+   "book": "145",
+   "page": "929",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Butler, et al, John (In Re: Lizzie Gail)",
+   "kind": "Heirship Affid.",
+   "inst_date": "12 6 72",
+   "file_date": "1 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jell Ray Lender",
+   "grantor": "Burns, et ux, Jackie L.",
+   "kind": "W.D.",
+   "inst_date": "4 13 73",
+   "file_date": "4 23 73",
+   "file_time": "",
+   "book": "147",
+   "page": "835",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pete P. Armendarez, et ux",
+   "grantor": "Burleson, John M.",
+   "kind": "W.D.",
+   "inst_date": "6 27 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guy H. Spinks",
+   "grantor": "Burch, et al, Rodger G.",
+   "kind": "M.L. Cont.",
+   "inst_date": "7 2 73",
+   "file_date": "7 2 73",
+   "file_time": "",
+   "book": "7",
+   "page": "66",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leandro Gonzales, et ux",
+   "grantor": "Burleson, J. M.",
+   "kind": "Release",
+   "inst_date": "7 12 73",
+   "file_date": "7 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landerberger, Inc., et al",
+   "grantor": "Burgess, Alta",
+   "kind": "Rental Division Order Partition",
+   "inst_date": "8 23 72",
+   "file_date": "9 6 73",
+   "file_time": "",
+   "book": "149",
+   "page": "508",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Noble Burns, et al",
+   "grantor": "Burns, et al, James Noble",
+   "kind": "Deed",
+   "inst_date": "9 5 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry & Landerberger, Inc., et al",
+   "grantor": "Burleson, Lois",
+   "kind": "Rental D.O.",
+   "inst_date": "8 28 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Burke, Hazel H., dec'd",
+   "kind": "Probate Proceedings",
+   "inst_date": "9 12 73",
+   "file_date": "10 22 73",
+   "file_time": "",
+   "book": "150",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kirby Petroleum Co.",
+   "grantor": "Bullard, John S.",
+   "kind": "Assigmt",
+   "inst_date": "11 19 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "564",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marion Lea Snell, et ux",
+   "grantor": "Burns, et al, George",
+   "kind": "W.D.",
+   "inst_date": "12 12 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marion Lea Snell, et ux",
+   "grantor": "Burns, et al, Clyde",
+   "kind": "W.D.",
+   "inst_date": "12 12 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marion Lea Snell, et ux",
+   "grantor": "Burns, et al, Marvin Wayne",
+   "kind": "W.D.",
+   "inst_date": "12 12 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "749",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas; page number 37 top right. Grantor surname/given columns. Description of land column holds 'See Record'; acreage column blank. Handwriting is hard to read, so some names and kinds are best guesses. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1780,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

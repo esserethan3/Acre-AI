@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 1,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed index form (Cotco Universal Index No. 1-4, The Cott Index Company, Columbus, Ohio, 1961). Its heading reads 'First Search Frequently Occurring Names Below'. The columns are labeled Column 4, Page, Column 3, Page, Column 2, Page, 'Enter Names First in Column 1', Page, and a Key Table for Mixed Names (Alphabet Div., First Letters of Surname, Page). The key table covers A through D (Aa to Dy), with 'A to D Corporations, Firms and Special' at the lower right. The ruled lines are all empty, with no handwritten or typed entries and no crossed-out lines. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5398,
+  "output_tokens": 280,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

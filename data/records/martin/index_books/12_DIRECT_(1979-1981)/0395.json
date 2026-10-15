@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 395,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sun Oil Co., et al",
+   "grantor": "Texas Pacific Oil Co., Inc., et al",
+   "kind": "Suppl. Assign.",
+   "inst_date": "8 29 80",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert L. Woody, et al",
+   "grantor": "Tamarack Petroleum Co., Inc.",
+   "kind": "Rel. Oil Gas",
+   "inst_date": "9 30 81",
+   "file_date": "10 29 81",
+   "file_time": "",
+   "book": "211",
+   "page": "508",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter G. Froman, et ux",
+   "grantor": "Texas City Refining, Inc.",
+   "kind": "Rel. O&G",
+   "inst_date": "9 14 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "510",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas A. Johnson, et al",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Rel. O&G",
+   "inst_date": "9 28 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "General Petroleum Corp.",
+   "grantor": "Tricentrol United States, Inc.",
+   "kind": "Assign. O.R.G.",
+   "inst_date": "8 13 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Combs Valley Savings & Loan Assn",
+   "grantor": "Town & Country Home Builders &",
+   "kind": "Trans. Lien",
+   "inst_date": "10 28 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "MMC 8",
+   "page": "675",
+   "remarks": "See Record; San Angelo-Joy Elkins Add/Blk"
+  },
+  {
+   "grantee": "Steve Becker",
+   "grantor": "Triax Oil + Gas, Inc.",
+   "kind": "O/R Assign.",
+   "inst_date": "11 11 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John R. Parish",
+   "grantor": "Triax Oil + Gas, Inc.",
+   "kind": "O/R Assign.",
+   "inst_date": "11 11 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John R. Parish",
+   "grantor": "Triax Oil + Gas, Inc.",
+   "kind": "O/R Assign.",
+   "inst_date": "11 11 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steve Becker",
+   "grantor": "Triax Oil + Gas, Inc.",
+   "kind": "O/R Assign.",
+   "inst_date": "11 11 81",
+   "file_date": "11 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Tamarack Petroleum Co., Inc., et al",
+   "kind": "Unit Agreem.",
+   "inst_date": "10 7 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Operating",
+   "grantor": "Transco Exploration Co., et al",
+   "kind": "Oil Unit Desig.",
+   "inst_date": "9 4 81",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co., et al",
+   "grantor": "Texas Electric Service Co., et al",
+   "kind": "Easement",
+   "inst_date": "8 14 81",
+   "file_date": "12 4 81",
+   "file_time": "",
+   "book": "212",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Finance America Credit Corp. of Dallas, TX",
+   "grantor": "Tripoil Capital Corp.",
+   "kind": "Trans. Lien",
+   "inst_date": "7 13 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Transco Exploration Co., et al",
+   "grantor": "Transco Exploration Co., et al",
+   "kind": "Amend. Assign.",
+   "inst_date": "10 14 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. McCasey, Indiv.",
+   "grantor": "2100 Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "12 10 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "110",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column is not split into surname/given. Remainder of page blank. Several handwritten entries are hard to read, so the transcription is approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1724,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

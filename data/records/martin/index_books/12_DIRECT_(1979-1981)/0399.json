@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 399,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "United States Postal Service, et al",
+   "grantor": "United States Postal Service, et al",
+   "kind": "U.S. Postal Service Lease Amend",
+   "inst_date": "6 2 81",
+   "file_date": "6 29 81",
+   "file_time": "",
+   "book": "208",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "V Bar Ranch, Inc., Robert H. Dawson, Grat. ?",
+   "kind": "Cert. of Radiation",
+   "inst_date": "7 6 81",
+   "file_date": "7 13 81",
+   "file_time": "",
+   "book": "208",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Valley View Acres, Inc.",
+   "kind": "O&G L",
+   "inst_date": "5 18 81",
+   "file_date": "7 13 81",
+   "file_time": "",
+   "book": "208",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lupe Garza, et ux",
+   "grantor": "United Savings Assn.",
+   "kind": "Rel. M&M L",
+   "inst_date": "7 14 81",
+   "file_date": "7 27 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp., et al",
+   "grantor": "Union Texas Petroleum Corp., et al",
+   "kind": "Conveyance",
+   "inst_date": "12 31 79",
+   "file_date": "7 27 81",
+   "file_time": "",
+   "book": "209",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tamarack Petroleum Co. Inc.",
+   "grantor": "Union Oil Co. of Calif., et al",
+   "kind": "Assign.",
+   "inst_date": "7 10 81",
+   "file_date": "7 28 81",
+   "file_time": "",
+   "book": "209",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tamarack Petroleum Co., Inc.",
+   "grantor": "Union Oil Co. of Calif., et al",
+   "kind": "Assign.",
+   "inst_date": "7 14 81",
+   "file_date": "7 28 81",
+   "file_time": "",
+   "book": "209",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bob L. Bales",
+   "grantor": "United States of America, et al",
+   "kind": "Subord. of D.T.",
+   "inst_date": "8 20 81",
+   "file_date": "10 7 81",
+   "file_time": "",
+   "book": "211",
+   "page": "24",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frances Linney Herzog, et al",
+   "grantor": "Veterans' Land Board, State of Texas",
+   "kind": "Pooling Agmt.",
+   "inst_date": "5 18 81",
+   "file_date": "10 9 81",
+   "file_time": "",
+   "book": "211",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Veterans' Land Board, State of Texas",
+   "kind": "O&G L",
+   "inst_date": "8 3 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "116",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Modern Enterprise, Inc.",
+   "grantor": "United Savings Assn. of Texas",
+   "kind": "Assign. M&M L",
+   "inst_date": "10 6 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl W. Smith, et al",
+   "grantor": "Veterans' Land Board, State of Texas",
+   "kind": "Pooling Agt.",
+   "inst_date": "5 18 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co., et al",
+   "grantor": "University of Texas System, Board of Regents, et al",
+   "kind": "Easement",
+   "inst_date": "8 14 81",
+   "file_date": "12 4 81",
+   "file_time": "",
+   "book": "212",
+   "page": "579",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83 handwritten top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor not split into surname/given columns; full names in the surname column. Description column says See Record on all lines; acres column blank. No time of filing column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1418,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

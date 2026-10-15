@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 54,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. H. Gazzale",
+   "grantor": "Calvert, et al, Elsie Powers, Indiv. & Ind. Exec. & Trustee",
+   "kind": "Oil & Gas Md",
+   "inst_date": "6 7 72",
+   "file_date": "6 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Gazzale",
+   "grantor": "Calvert, et al, J. V. (Jack), dec'd, Will of",
+   "kind": "Oil & Gas Md",
+   "inst_date": "6 7 72",
+   "file_date": "6 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Calhoun, J. H., Dec'd",
+   "kind": "Probate",
+   "inst_date": "8 10 72",
+   "file_date": "8 14 72",
+   "file_time": "",
+   "book": "144",
+   "page": "740",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loma Callaway, et al",
+   "grantor": "Callaway, et al, B.C., Trustee",
+   "kind": "Resolutions, Amend. Dec., Rest. & Cov.",
+   "inst_date": "7 26 72",
+   "file_date": "10 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "338",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Loma Callaway, et al",
+   "grantor": "Callaway, et ux, B.C.",
+   "kind": "Amend. Dec., Rest. & Cov.",
+   "inst_date": "7 26 72",
+   "file_date": "10 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Matter of the Est. of",
+   "grantor": "Callaway, Jack M., deceased",
+   "kind": "Ck Prob. Record",
+   "inst_date": "10 30 72",
+   "file_date": "11 17 72",
+   "file_time": "",
+   "book": "145",
+   "page": "910",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The First National Bank of Lamesa",
+   "grantor": "Calhoun, et al, Eula, Indiv. & Ind. Exec.",
+   "kind": "Transfer of Vend. Lien",
+   "inst_date": "1 2 73",
+   "file_date": "1 4 73",
+   "file_time": "",
+   "book": "146",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The First National Bank of Lamesa",
+   "grantor": "Calhoun, et al, J. H., dec'd, Est. of, by Ind. Exec.",
+   "kind": "Transfer of Vend. Lien",
+   "inst_date": "1 2 73",
+   "file_date": "1 4 73",
+   "file_time": "",
+   "book": "146",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, Inc, a corp.",
+   "grantor": "Caffey, et ux, H. R.",
+   "kind": "Oil & Gas Md",
+   "inst_date": "1 30 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, Inc, et al",
+   "grantor": "Caffey, et al, H. R.",
+   "kind": "Option Agr.",
+   "inst_date": "1 30 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gladys H. Campbell",
+   "grantor": "Campbell, et al, Falconer E. Jr.",
+   "kind": "M. D.",
+   "inst_date": "4 23 73",
+   "file_date": "5 14 73",
+   "file_time": "",
+   "book": "148",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gladys H. Campbell",
+   "grantor": "Campbell, et al, Robert D.",
+   "kind": "M. D.",
+   "inst_date": "4 23 73",
+   "file_date": "5 14 73",
+   "file_time": "",
+   "book": "148",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Campbell, Falconer E., Dec'd",
+   "kind": "Auth. copy Probate",
+   "inst_date": "3 16 67",
+   "file_date": "5 14 73",
+   "file_time": "",
+   "book": "148",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Campbell, Kenneth F., Dec'd",
+   "kind": "Ck Will Probate",
+   "inst_date": "6 22 73",
+   "file_date": "9 7 73",
+   "file_time": "",
+   "book": "149",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Callaway, Jack M.",
+   "kind": "Inheritance Tax Receipt",
+   "inst_date": "10 9 73",
+   "file_date": "10 11 73",
+   "file_time": "",
+   "book": "150",
+   "page": "30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Campbell, et al",
+   "grantor": "Campbell, et al, Duron-Co-Trustee",
+   "kind": "Auth. Order appoint Successor Trustee",
+   "inst_date": "11 1 73",
+   "file_date": "11 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "vs Frank Campbell, et al",
+   "grantor": "Campbell, et al, John D., dec'd by, Co-Trustee",
+   "kind": "Auth. Order appoint Successor Trustee",
+   "inst_date": "11 1 73",
+   "file_date": "11 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Matter of the Estate of",
+   "grantor": "Campbell, et al, John D., dec'd",
+   "kind": "Auth. Probate Proceedings",
+   "inst_date": "11 1 73",
+   "file_date": "11 5 73",
+   "file_time": "",
+   "book": "150",
+   "page": "268",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Campbell, Bobby",
+   "kind": "Easement",
+   "inst_date": "12 18 73",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "692",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39. Heading: Direct General Index to Deeds, Martin County, Texas. One line (Crawford, et ux, Jimmie to David H. Anderson, et ux, W.D., 4 19 73, filed 5 15 73, Book 148 p 195) is struck through and marked Error, so omitted. Remaining ruled lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2160,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

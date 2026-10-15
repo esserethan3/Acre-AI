@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 32,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kimbell Inc.",
+   "grantor": "Bird, et al, Benjamin L. Estee",
+   "kind": "Conveyance Assignment",
+   "inst_date": "4 28 69",
+   "file_date": "5 26 69",
+   "file_time": "",
+   "book": "120",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James W. Ervin, et ux",
+   "grantor": "Bizzell, et ux, Benny",
+   "kind": "W.D.",
+   "inst_date": "1 29 70",
+   "file_date": "2 10 70",
+   "file_time": "",
+   "book": "124",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. A. Lively, et ux",
+   "grantor": "Bentley, et ux, E. C.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "2 20 70",
+   "file_date": "4 24 70",
+   "file_time": "",
+   "book": "126",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fraser E. Berg",
+   "grantor": "Berg, Lillian E.",
+   "kind": "W. D.",
+   "inst_date": "11 17 70",
+   "file_date": "11 18 70",
+   "file_time": "",
+   "book": "130",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson Oil & Gas Co.",
+   "grantor": "Bishop, William, Trustee",
+   "kind": "O&G ML",
+   "inst_date": "12 14 70",
+   "file_date": "1 12 71",
+   "file_time": "",
+   "book": "132",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Bittle, et al, Zetta Louise",
+   "kind": "O&G ML",
+   "inst_date": "3 30 71",
+   "file_date": "5 19 71",
+   "file_time": "",
+   "book": "136",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clarence E. Walker",
+   "grantor": "Bevers, et al, Lillian Parrish",
+   "kind": "W.D. with Vendor's Lien",
+   "inst_date": "6 1 71",
+   "file_date": "6 28 71",
+   "file_time": "",
+   "book": "137",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RH Petroleum Corp.",
+   "grantor": "Byl, Florence L.",
+   "kind": "O&G ML",
+   "inst_date": "5 3 71",
+   "file_date": "7 16 71",
+   "file_time": "",
+   "book": "137",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bingham, et al, Velma (Exec. of Estate of Johnnie Virgil Martin, Dec'd)",
+   "kind": "Affid",
+   "inst_date": "7 26 71",
+   "file_date": "8 5 71",
+   "file_time": "",
+   "book": "138",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City of Stanton, Martin Co., Tex, et al",
+   "grantor": "Burke, et al, John A., Indiv. and President",
+   "kind": "Agree.",
+   "inst_date": "9 14 71",
+   "file_date": "9 15 71",
+   "file_time": "",
+   "book": "138",
+   "page": "906",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Val Neil Byrom, et al",
+   "grantor": "Byrom, et al, Val Neil",
+   "kind": "Contract of Sale for ?",
+   "inst_date": "11 26 71",
+   "file_date": "11 30 71",
+   "file_time": "",
+   "book": "140",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gary J. Benton, et al",
+   "grantor": "Benton, et al, Gary J.",
+   "kind": "Contract for Labor and Material",
+   "inst_date": "3 9 72",
+   "file_date": "3 16 72",
+   "file_time": "",
+   "book": "MML 1",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Federal Savings & Loan Assn., Big Spring, Tex.",
+   "grantor": "Benton, et al, Gary J.",
+   "kind": "Assign",
+   "inst_date": "3 9 72",
+   "file_date": "3 16 72",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ronald J. Byers",
+   "grantor": "Byers, Constance E.",
+   "kind": "Mineral Deed",
+   "inst_date": "11 17 72",
+   "file_date": "12 1 72",
+   "file_time": "",
+   "book": "145",
+   "page": "1017",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Fed. Savings & Loan Assn. (Big Spring, Tex.)",
+   "grantor": "Benton, et al, Gary J.",
+   "kind": "M+M L",
+   "inst_date": "3 27 73",
+   "file_date": "4 17 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leslie E. Willison",
+   "grantor": "Bernsen, Franklin E.",
+   "kind": "M. D.",
+   "inst_date": "4 16 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "119",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19, Direct General Index to Deeds, Martin County, Texas. One line (Bye, Error, Bessie A. / A.C. Kimbell Error, Ratf., 7 19 71, filed 7 22 71, book 137) is struck through and marked Error, so it is omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1736,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

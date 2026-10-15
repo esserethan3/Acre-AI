@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 408,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gordon Stone, et ux",
+   "grantor": "Ware, et al, Herbert E., Jr.",
+   "kind": "Rel. O&G Lse",
+   "inst_date": "1 2 79",
+   "file_date": "3 1 79",
+   "file_time": "",
+   "book": "184",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Admin et al",
+   "grantor": "Warren, et ux, Lowell S.",
+   "kind": "Prior Subordination Agree",
+   "inst_date": "5 1 79",
+   "file_date": "5 16 79",
+   "file_time": "",
+   "book": "185",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pat N. Wardlaw, et al",
+   "grantor": "Wardlaw, et al, Pat N.",
+   "kind": "Correction Assign",
+   "inst_date": "7 1 79",
+   "file_date": "7 10 79",
+   "file_time": "",
+   "book": "186",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. R. Rowan",
+   "grantor": "Warren, et ux, Kirby J.",
+   "kind": "O,G&M L",
+   "inst_date": "5 29 79",
+   "file_date": "7 23 79",
+   "file_time": "",
+   "book": "186",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Energy Producing Co.",
+   "grantor": "Warden, et vir, Josephine P. (Admin/mg.)",
+   "kind": "O,G&M L",
+   "inst_date": "2 1 80",
+   "file_date": "3 20 80",
+   "file_time": "",
+   "book": "194",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Wansley, Billy F. Sr. Et",
+   "kind": "Affid. of Heirship",
+   "inst_date": "1 23 80",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "276",
+   "remarks": "See Record; (Jefferson Province Cave, decd)"
+  },
+  {
+   "grantee": "Hughey Warner, et al",
+   "grantor": "Warner, et al, Hughey",
+   "kind": "Nonparticipating Term. Roy. W.D.",
+   "inst_date": "5 29 81",
+   "file_date": "6 1 81",
+   "file_time": "",
+   "book": "207",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derrell W. Froman",
+   "grantor": "Ward, et al, Emma J. Beam",
+   "kind": "O,G&M L",
+   "inst_date": "4 29 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derrell W. Froman, et al",
+   "grantor": "Ward, Emma Jane Beam",
+   "kind": "Ratif + Rental AD",
+   "inst_date": "9 15 81",
+   "file_date": "9 25 81",
+   "file_time": "",
+   "book": "210",
+   "page": "617",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 51, Direct General Index to Deeds, Martin County, Texas. Six lines (Wade, et al entries; Sason Oil Co., book 205 pages 791 and 799) are struck through and marked 'Error - indexed wrong page', so they were omitted. Date of filing has no time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1052,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

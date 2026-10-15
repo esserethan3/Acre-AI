@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 103,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Donelson, et al, Addie Leota",
+   "kind": "O,G+M L.",
+   "inst_date": "6 30 69",
+   "file_date": "8 4 69",
+   "file_time": "",
+   "book": "121",
+   "page": "90",
+   "remarks": "W\u00bd Sec 3, Blk 37, T&P; 320 acres"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Donelson, et al, Addie Leota",
+   "kind": "O,G+M L.",
+   "inst_date": "6 30 69",
+   "file_date": "8 4 69",
+   "file_time": "",
+   "book": "121",
+   "page": "92",
+   "remarks": "E\u00bd Sec 45, Blk 37, T-11-T&P; 320 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Dobbs, et al, David L., Trust Officer",
+   "kind": "Affid.",
+   "inst_date": "12 19 69",
+   "file_date": "4 17 70",
+   "file_time": "",
+   "book": "125",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terry Stanka",
+   "grantor": "Doggett, et ux, James R.",
+   "kind": "A.D.",
+   "inst_date": "6 6 68",
+   "file_date": "6 4 70",
+   "file_time": "",
+   "book": "127",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George Minton",
+   "grantor": "Doggett, et ux, James R.",
+   "kind": "A.D.",
+   "inst_date": "7 14 70",
+   "file_date": "7 17 70",
+   "file_time": "",
+   "book": "128",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glen Morrison, et al",
+   "grantor": "Doggett, et al, James R.",
+   "kind": "Mining Contract",
+   "inst_date": "4 30 71",
+   "file_date": "4 30 71",
+   "file_time": "",
+   "book": "MML 6",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western States Producing Co.",
+   "grantor": "Doerr, Linda Louise",
+   "kind": "Ratif.",
+   "inst_date": "6 25 71",
+   "file_date": "7 13 71",
+   "file_time": "",
+   "book": "137",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. DeVein, Exec, et al",
+   "grantor": "Doersam, Mary E.",
+   "kind": "R.A.",
+   "inst_date": "8 23 71",
+   "file_date": "10 7 71",
+   "file_time": "",
+   "book": "139",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Donnelly, W. J.",
+   "kind": "Oil&Mn L.",
+   "inst_date": "10 26 71",
+   "file_date": "11 29 71",
+   "file_time": "",
+   "book": "140",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andrew Hancock",
+   "grantor": "Donnelly, W. J.",
+   "kind": "Oil&Mn L.",
+   "inst_date": "12 1 71",
+   "file_date": "1 10 72",
+   "file_time": "",
+   "book": "141",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Cockburn, Inc.",
+   "grantor": "Donnelly, W. J.",
+   "kind": "Oil&Mn L.",
+   "inst_date": "12 11 71",
+   "file_date": "1 25 72",
+   "file_time": "",
+   "book": "141",
+   "page": "506",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil Company",
+   "grantor": "Donnelly, W. J.",
+   "kind": "Oil&Mn L.",
+   "inst_date": "12 13 71",
+   "file_date": "2 3 72",
+   "file_time": "",
+   "book": "141",
+   "page": "714",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 69. Columns for Description of Land and No. of Acres are present; filing hour/min columns are absent, so file_time is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1272,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

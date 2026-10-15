@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 4,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ray B. Adams",
+   "grantor": "Adams, Bryan B. (Est. of Louise McNew)",
+   "kind": "M D",
+   "inst_date": "11 20 73",
+   "file_date": "12 6 73",
+   "file_time": "",
+   "book": "150",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Adcock, Vernon D.",
+   "kind": "Affidavit",
+   "inst_date": "12 17 73",
+   "file_date": "12 18 73",
+   "file_time": "",
+   "book": "150",
+   "page": "830",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clarence E. Airhart",
+   "grantor": "Airhart, et al, E.C.",
+   "kind": "W D",
+   "inst_date": "12 28 73",
+   "file_date": "12 28 73",
+   "file_time": "",
+   "book": "151",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clarence E. Airhart",
+   "grantor": "Airhart, et al, E.C.",
+   "kind": "W D",
+   "inst_date": "1 4 74",
+   "file_date": "1 10 74",
+   "file_time": "",
+   "book": "151",
+   "page": "289",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 1 at top left. Printed heading: Direct General Index to Deeds - Martin County, Texas (Cottco Universal Index form). Printed columns include Description of Land or Addition and No. of Acres or Lot or Blk; the description reads 'See Record' on every row and the acres column is blank. There is no filing time column. The remainder of the page is blank. The first row's given name is written 'Bryan B.' with '(Est. of Louise McNew)' beneath it.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 545,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

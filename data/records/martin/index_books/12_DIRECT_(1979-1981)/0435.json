@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 435,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Houston (Jackson, dec'd) In Re: Est of",
+   "grantor": "Zinn,",
+   "kind": "C/Probate",
+   "inst_date": "2 13 79",
+   "file_date": "2 15 79",
+   "file_time": "",
+   "book": "183",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Zimmerman, et al, Johnnie, Ind Exc.",
+   "kind": "O,G+M L",
+   "inst_date": "4 16 79",
+   "file_date": "7 20 79",
+   "file_time": "",
+   "book": "186",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Zimmerman, et al, H. M., dec'd, Ex Ind Exc.",
+   "kind": "O,G+M L",
+   "inst_date": "4 16 79",
+   "file_date": "7 20 79",
+   "file_time": "",
+   "book": "186",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dorothy Dove Ziklman, Jr, et al)",
+   "grantor": "Ziklman, et al, Edward Lewis",
+   "kind": "Assign OR",
+   "inst_date": "10 1 79",
+   "file_date": "3 27 80",
+   "file_time": "",
+   "book": "194",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dorothy Dove Ziklman, Jr, et al)",
+   "grantor": "Ziklman, et al, Dorothy Dove",
+   "kind": "Assign OR",
+   "inst_date": "10 1 79",
+   "file_date": "3 27 80",
+   "file_time": "",
+   "book": "194",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Zimmerman, et al, Vilma",
+   "kind": "O,G+M L",
+   "inst_date": "3 21 80",
+   "file_date": "5 9 80",
+   "file_time": "",
+   "book": "196",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Zimmerman, et al, Billy Jack",
+   "kind": "O,G+M L",
+   "inst_date": "3 21 80",
+   "file_date": "5 9 80",
+   "file_time": "",
+   "book": "196",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Zimmerman, et al, James B.",
+   "kind": "O,G+M L",
+   "inst_date": "3 21 80",
+   "file_date": "5 9 80",
+   "file_time": "",
+   "book": "196",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Zimmerman, Johnnie",
+   "kind": "O,G+M L",
+   "inst_date": "5 21 81",
+   "file_date": "6 5 81",
+   "file_time": "",
+   "book": "207",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Zimmerman, et al, Vilma",
+   "kind": "O,G+M L",
+   "inst_date": "5 22 81",
+   "file_date": "8 4 81",
+   "file_time": "",
+   "book": "209",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Zimmerman, et al, James B.",
+   "kind": "O,G+M L",
+   "inst_date": "5 22 81",
+   "file_date": "8 4 81",
+   "file_time": "",
+   "book": "209",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Zimmerman, et al, Billy Jack",
+   "kind": "O,G+M L",
+   "inst_date": "5 22 81",
+   "file_date": "8 4 81",
+   "file_time": "",
+   "book": "209",
+   "page": "343",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds \u2014 Martin County, Texas, page 77. Grantor section Z (Zinn, Zimmerman, Ziklman). Rest of page blank. Filing time column not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1331,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

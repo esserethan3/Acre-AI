@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 2,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form, not a filled-in deed index. Its heading is 'Frequently Occurring Corporations, Firms, Etc.' (Cott Universal Index No. 1-4, made by The Cott Index Company, Columbus, Ohio). It has ruled columns headed 'Column 2', 'PAGE', 'Enter Names First in Column 1' and 'PAGE'. A right-hand 'Mixed Group Pages of Corporation and Firm Names' column gives section A (Page 77), B (Page 79), C (Page 81) and D (Page 83). The lower part of the page prints instructions for the index. The side tab reads 'A to D Corporations, Firms and Special'. No ruled line carries a handwritten or typed entry, so there are no rows to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 278,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

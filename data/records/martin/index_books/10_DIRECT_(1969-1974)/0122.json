@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 122,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Epley, Tillman",
+   "kind": "Affid.",
+   "inst_date": "3 15 72",
+   "file_date": "3 17 72",
+   "file_time": "",
+   "book": "142",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. F. Epley, Trustee",
+   "grantor": "Epley, Lenarah B.",
+   "kind": "Deed of Gift",
+   "inst_date": "4 3 72",
+   "file_date": "4 3 72",
+   "file_time": "",
+   "book": "142",
+   "page": "922",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert H. Dawson, Trustee",
+   "grantor": "Epley, Lenarah B.",
+   "kind": "Deed of Gift",
+   "inst_date": "4 3 72",
+   "file_date": "4 3 72",
+   "file_time": "",
+   "book": "142",
+   "page": "925",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. F. Epley, Trustee",
+   "grantor": "Epley, Lenarah B.",
+   "kind": "Deed of Gift",
+   "inst_date": "4 3 72",
+   "file_date": "4 3 72",
+   "file_time": "",
+   "book": "142",
+   "page": "927",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dick Madison",
+   "grantor": "Epley, Lenarah B.",
+   "kind": "H. D.",
+   "inst_date": "5 16 72",
+   "file_date": "6 15 72",
+   "file_time": "",
+   "book": "144",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Epley, J. F., In Re: R. J. Kingfield Est.",
+   "kind": "Affid. of Wet. Bus.",
+   "inst_date": "7 18 72",
+   "file_date": "8 1 72",
+   "file_time": "",
+   "book": "144",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley & Epley",
+   "grantor": "Epley, et al, Lenarah B.",
+   "kind": "Deed",
+   "inst_date": "8 19 72",
+   "file_date": "8 23 72",
+   "file_time": "",
+   "book": "144",
+   "page": "835",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley & Epley",
+   "grantor": "Epley, et al, J. F.",
+   "kind": "Deed",
+   "inst_date": "8 19 72",
+   "file_date": "8 23 72",
+   "file_time": "",
+   "book": "144",
+   "page": "835",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. F. Epley",
+   "grantor": "Epley, Lenarah B.",
+   "kind": "Power of Atty.",
+   "inst_date": "5 5 71",
+   "file_date": "11 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Allar Company, et al",
+   "grantor": "Epley, et al, James Fillmore, Jr.",
+   "kind": "Desig. of Unit",
+   "inst_date": "8 15 72",
+   "file_date": "11 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "762",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Allar Company, et al",
+   "grantor": "Epley, et al, J. F., Atty-in-fact",
+   "kind": "Desig. of Unit",
+   "inst_date": "8 15 72",
+   "file_date": "11 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "762",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Allar Company, et al",
+   "grantor": "Epley, et al, John Edward, by Atty-in-fact",
+   "kind": "Desig. of Unit",
+   "inst_date": "8 15 72",
+   "file_date": "11 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "762",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp., et al",
+   "grantor": "Epley, et al, Lenarah B.",
+   "kind": "Easement",
+   "inst_date": "9 21 72",
+   "file_date": "1 11 73",
+   "file_time": "",
+   "book": "146",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp., et al",
+   "grantor": "Epley, et al, J. F.",
+   "kind": "Easement",
+   "inst_date": "9 21 72",
+   "file_date": "1 11 73",
+   "file_time": "",
+   "book": "146",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Epley, J. F., Dec'd",
+   "kind": "Ct. Probate Proceeding",
+   "inst_date": "3 28 73",
+   "file_date": "4 2 73",
+   "file_time": "",
+   "book": "147",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company, et al",
+   "grantor": "Epley, et al, James Clair",
+   "kind": "Lease",
+   "inst_date": "2 21 73",
+   "file_date": "4 3 73",
+   "file_time": "",
+   "book": "147",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Company",
+   "grantor": "Epley, et al, James Clair",
+   "kind": "Oil Contract",
+   "inst_date": "2 27 73",
+   "file_date": "4 3 73",
+   "file_time": "",
+   "book": "147",
+   "page": "542",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Domingo Equiniocas, et al",
+   "grantor": "Equiniones, et al, Domingo",
+   "kind": "Builders + M.b Cont.",
+   "inst_date": "6 11 73",
+   "file_date": "7 11 73",
+   "file_time": "",
+   "book": "7",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midland Savings Assn.",
+   "grantor": "Equiniones, et al, Domingo",
+   "kind": "Transfer M+M Note",
+   "inst_date": "6 11 73",
+   "file_date": "7 11 73",
+   "file_time": "",
+   "book": "7",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilbur Dean Ervin, et al",
+   "grantor": "Ervin, et al, Wilbur Dean",
+   "kind": "Contract",
+   "inst_date": "9 27 73",
+   "file_date": "10 11 73",
+   "file_time": "",
+   "book": "150",
+   "page": "51",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds - Martin County, Texas. Page number 9 at top right. Columns for description and acres are mostly 'See Record'/blank. Remaining lines are empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2054,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YRTGSgywLWgws657V4Rma4"
+ },
+ "read": "2026-10-15 05:32"
+}

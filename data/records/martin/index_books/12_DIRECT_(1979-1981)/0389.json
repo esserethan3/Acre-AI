@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 389,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Petroleum Corp. of Texas",
+   "grantor": "Trethaway, John",
+   "kind": "Partial Assign. O,G+M Lse.",
+   "inst_date": "5 1 79",
+   "file_date": "7 2 79",
+   "file_time": "",
+   "book": "186",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pete Benavidez, et ux",
+   "grantor": "Trevino, Luz Elva",
+   "kind": "W.D.",
+   "inst_date": "8 17 79",
+   "file_date": "8 17 79",
+   "file_time": "",
+   "book": "187",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Corp. of Texas",
+   "grantor": "Trautner, Edward",
+   "kind": "Partial Assign. O,G+M Lse.",
+   "inst_date": "9 1 79",
+   "file_date": "1 14 80",
+   "file_time": "",
+   "book": "191",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Trimble, et ux, Jim",
+   "kind": "O,G+M Lse.",
+   "inst_date": "5 19 80",
+   "file_date": "5 21 80",
+   "file_time": "",
+   "book": "197",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp.",
+   "grantor": "Trotinder, Jolene",
+   "kind": "Esmt.",
+   "inst_date": "12 18 80",
+   "file_date": "12 29 80",
+   "file_time": "",
+   "book": "203",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clissie Powers Calvert",
+   "grantor": "Traylor, et al, (Joel Lynn Calvert)",
+   "kind": "Ex. Deed Assign.",
+   "inst_date": "12 11 80",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "313",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas; page number 37. Columns include Description of Land or Addition and No. of Acres or Lot or Blk (blank except 'See Record'). No filing time column. Kind of instrument entries are hard to read for several rows. The grantor surnames are uncertain (Trethaway/Trevino/Trautner/Trotinder/Traylor).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 765,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

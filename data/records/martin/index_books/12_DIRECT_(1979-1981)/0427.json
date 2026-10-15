@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 427,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "Blank page: the printed form \"DIRECT GENERAL INDEX TO DEEDS \u2014 Martin County, Texas\", page number 69, has no handwritten or typed entries on any ruled line. Column headings printed on the page: Grantor (Surname, Given Name), Grantee, Description of Land or Addition, No. of Acres or Lot or Blk, Kind of Instrument, Date of Instrument (Month Day Year), Date of Filing (Month Day Year), Book, Page. There is no section letter and no crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 195,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KYVziZx3BcXx5e2XH3derK"
+ },
+ "read": "2026-10-15 05:32"
+}

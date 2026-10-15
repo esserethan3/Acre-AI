@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 11,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Allen K. Trobaugh",
+   "grantor": "Aycock, et ux, Cecil S., Jr.",
+   "kind": "Assign.",
+   "inst_date": "3 9 70",
+   "file_date": "3 16 70",
+   "file_time": "",
+   "book": "124",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen K. Trobaugh",
+   "grantor": "Aycock, et ux, Cecil S., Jr.",
+   "kind": "Assign.",
+   "inst_date": "3 9 70",
+   "file_date": "3 16 70",
+   "file_time": "",
+   "book": "124",
+   "page": "456",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale Investment Co.",
+   "grantor": "Atchison, et ux, C. T.",
+   "kind": "OG+ML",
+   "inst_date": "12 17 69",
+   "file_date": "3 19 70",
+   "file_time": "",
+   "book": "125",
+   "page": "15",
+   "remarks": "NE/4, Sect. 8, TWP 1N, Blk. 36, T&P Ry. Co. Survey"
+  },
+  {
+   "grantee": "Donald C. Thompson, et ux",
+   "grantor": "Avery, et ux, Billy R.",
+   "kind": "W.D.",
+   "inst_date": "4 13 71",
+   "file_date": "4 13 71",
+   "file_time": "",
+   "book": "135",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Avery, et al, Billy Ray",
+   "kind": "Affid.",
+   "inst_date": "4 12 71",
+   "file_date": "4 13 71",
+   "file_time": "",
+   "book": "135",
+   "page": "270",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ray Pace d/b/a The Lumber Biz",
+   "grantor": "Avery, et al, Billy Ray",
+   "kind": "Mech. Lien",
+   "inst_date": "5 8 71",
+   "file_date": "5 13 71",
+   "file_time": "",
+   "book": "MM 16",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midal Corporation",
+   "grantor": "Aycock, Cecil S., Jr.",
+   "kind": "Assign.",
+   "inst_date": "12 4 70",
+   "file_date": "5 27 71",
+   "file_time": "",
+   "book": "136",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midal Corporation",
+   "grantor": "Aycock, Cecil S., Jr.",
+   "kind": "Assign.",
+   "inst_date": "2 15 71",
+   "file_date": "5 27 71",
+   "file_time": "",
+   "book": "136",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred K. Albritton, Jr.",
+   "grantor": "Aycock, Cecil S., Jr.",
+   "kind": "Assign. O.R. Int.",
+   "inst_date": "9 7 71",
+   "file_date": "9 9 71",
+   "file_time": "",
+   "book": "138",
+   "page": "797",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. R. French, et al",
+   "grantor": "Aycock, Cecil S., Jr.",
+   "kind": "Assign. O.R. Int.",
+   "inst_date": "10 6 71",
+   "file_date": "10 18 71",
+   "file_time": "",
+   "book": "139",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Kennedy",
+   "grantor": "Atchison, et vir, Virgie",
+   "kind": "A.A.",
+   "inst_date": "10 27 71",
+   "file_date": "10 28 71",
+   "file_time": "",
+   "book": "139",
+   "page": "897",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Avery, Billie Ray",
+   "kind": "Ease.",
+   "inst_date": "8 26 71",
+   "file_date": "11 9 71",
+   "file_time": "",
+   "book": "140",
+   "page": "170",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Company",
+   "grantor": "Aycock, et al, Cecil S., Jr.",
+   "kind": "Assign of O.R. Int.",
+   "inst_date": "11 3 71",
+   "file_date": "11 10 71",
+   "file_time": "",
+   "book": "140",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leo Dail Atchison, et al",
+   "grantor": "Atchison, et al, Wilan Wight",
+   "kind": "Partition Deed",
+   "inst_date": "2 1 72",
+   "file_date": "3 13 72",
+   "file_time": "",
+   "book": "142",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leo Dail Atchison, et al",
+   "grantor": "Atchison, et al, Leo Dail",
+   "kind": "Partition Deed",
+   "inst_date": "2 1 72",
+   "file_date": "3 13 72",
+   "file_time": "",
+   "book": "142",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leo Dail Atchison, et al",
+   "grantor": "Atchison, et al, John Tella",
+   "kind": "Partition Deed",
+   "inst_date": "2 1 72",
+   "file_date": "3 13 72",
+   "file_time": "",
+   "book": "142",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leo Dail Atchison, et al",
+   "grantor": "Atchison, et al, Franklin Eugene",
+   "kind": "Partition Deed",
+   "inst_date": "2 1 72",
+   "file_date": "3 13 72",
+   "file_time": "",
+   "book": "142",
+   "page": "462",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Company",
+   "grantor": "Aycock, et al, Cecil S., Jr.",
+   "kind": "Re-Assign.",
+   "inst_date": "5 9 72",
+   "file_date": "6 1 72",
+   "file_time": "",
+   "book": "143",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ted Nunez",
+   "grantor": "Aycock, et al, Cecil S., Jr.",
+   "kind": "Carrit Assign.",
+   "inst_date": "4 17 72",
+   "file_date": "7 7 72",
+   "file_time": "",
+   "book": "144",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Harvard",
+   "grantor": "Avery, et ux, Howard O.",
+   "kind": "W.D.",
+   "inst_date": "9 - 73",
+   "file_date": "9 18 73",
+   "file_time": "",
+   "book": "149",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. L. Graves, et ux",
+   "grantor": "Atchison, et al, Virgie",
+   "kind": "W.D.",
+   "inst_date": "10 22 73",
+   "file_date": "10 23 73",
+   "file_time": "",
+   "book": "150",
+   "page": "159",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 9, Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres (mostly blank); no hour/minute column. Handwritten; some names uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2222,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D1L7JcZUzknQqNuJzSBdCK"
+ },
+ "read": "2026-10-15 05:32"
+}

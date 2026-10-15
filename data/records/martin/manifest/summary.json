@@ -1,0 +1,177 @@
+{
+ "built": "2026-10-15 23:25",
+ "by_series": {
+  "ACL": {
+   "files": 22,
+   "bytes": 639668333,
+   "files_counted": 22,
+   "page_occurrences": 15128,
+   "unique_pages": 15128,
+   "ext .pdf": 11,
+   "ext .tif": 11
+  },
+  "Abstract of Judgement": {
+   "files": 2,
+   "bytes": 53266913,
+   "files_counted": 2,
+   "page_occurrences": 1244,
+   "unique_pages": 1244,
+   "ext .pdf": 2
+  },
+  "DCM Index": {
+   "files": 5,
+   "bytes": 1644109,
+   "unpaged_files": 5,
+   "ext .xlsx": 5
+  },
+  "Deed Records": {
+   "files": 330,
+   "bytes": 17198954946,
+   "files_counted": 330,
+   "page_occurrences": 231941,
+   "unique_pages": 231941,
+   "ext .pdf": 330
+  },
+  "Deed Trust": {
+   "files": 32573,
+   "bytes": 14211715474,
+   "files_counted": 206,
+   "page_occurrences": 148739,
+   "unique_pages": 148739,
+   "ext .pdf": 134,
+   "paged_files_unknown_count": 32367,
+   "ext .tif": 32439,
+   "exact_duplicate_files": 2
+  },
+  "District Court Minutes": {
+   "files": 65,
+   "bytes": 3049872602,
+   "files_counted": 65,
+   "page_occurrences": 50583,
+   "unique_pages": 50583,
+   "ext .pdf": 65
+  },
+  "Federal Tax Lein": {
+   "files": 2,
+   "bytes": 31299072,
+   "files_counted": 2,
+   "page_occurrences": 652,
+   "unique_pages": 652,
+   "ext .pdf": 2
+  },
+  "Field Notes": {
+   "files": 2137,
+   "bytes": 911957558,
+   "paged_files_unknown_count": 2132,
+   "ext .tif": 2132,
+   "files_counted": 5,
+   "page_occurrences": 2132,
+   "unique_pages": 2132,
+   "ext .pdf": 5
+  },
+  "Index Books": {
+   "files": 10559,
+   "bytes": 7771813992,
+   "files_counted": 26,
+   "page_occurrences": 10535,
+   "unique_pages": 10535,
+   "ext .pdf": 26,
+   "paged_files_unknown_count": 10533,
+   "ext .tif": 10533
+  },
+  "Mechanics Lein": {
+   "files": 6,
+   "bytes": 337479802,
+   "files_counted": 6,
+   "page_occurrences": 4096,
+   "unique_pages": 4096,
+   "ext .pdf": 6
+  },
+  "OGL Records": {
+   "files": 45,
+   "bytes": 3706106253,
+   "files_counted": 45,
+   "page_occurrences": 26734,
+   "unique_pages": 26734,
+   "ext .pdf": 45
+  },
+  "OPR Index": {
+   "files": 751,
+   "bytes": 217110341,
+   "files_counted": 323,
+   "page_occurrences": 23491,
+   "unique_pages": 23491,
+   "ext .pdf": 323,
+   "unpaged_files": 428,
+   "ext .docx": 428
+  },
+  "Official Public Records": {
+   "files": 1123,
+   "bytes": 37076886434,
+   "files_counted": 1123,
+   "page_occurrences": 899069,
+   "unique_pages": 899069,
+   "ext .pdf": 1123
+  },
+  "Plats Vol 1-5": {
+   "files": 35,
+   "bytes": 91984274,
+   "files_counted": 35,
+   "page_occurrences": 202,
+   "unique_pages": 202,
+   "ext .pdf": 34,
+   "ext .jpg": 1
+  },
+  "Probate Index": {
+   "files": 23,
+   "bytes": 3282173,
+   "unpaged_files": 23,
+   "ext .xlsx": 23
+  },
+  "Probate Minutes": {
+   "files": 4416,
+   "bytes": 3044646194,
+   "unpaged_files": 21,
+   "ext .xlsx": 21,
+   "files_counted": 68,
+   "page_occurrences": 48052,
+   "unique_pages": 48052,
+   "ext .pdf": 53,
+   "ext .tif": 4342,
+   "paged_files_unknown_count": 4327
+  },
+  "State Tax Lein": {
+   "files": 1,
+   "bytes": 8185631,
+   "files_counted": 1,
+   "page_occurrences": 178,
+   "unique_pages": 178,
+   "ext .pdf": 1
+  },
+  "Updated OPR Indexes": {
+   "files": 60,
+   "bytes": 60098892,
+   "paged_files_unknown_count": 60,
+   "ext .pdf": 60
+  }
+ },
+ "total": {
+  "files": 52155,
+  "bytes": 88415972993,
+  "files_counted": 2259,
+  "page_occurrences": 1462776,
+  "unique_pages": 1462776,
+  "ext .pdf": 2220,
+  "ext .tif": 49457,
+  "unpaged_files": 477,
+  "ext .xlsx": 49,
+  "paged_files_unknown_count": 49419,
+  "exact_duplicate_files": 2,
+  "ext .docx": 428,
+  "ext .jpg": 1
+ },
+ "notes": [
+  "page_occurrences counts every supplied file's pages; unique_pages leaves out files that are exact duplicates (same size and drive checksum) of an earlier path",
+  "a paged file whose count could not be read is counted under paged_files_unknown_count, and while any remain no claim of complete page coverage is made"
+ ]
+}

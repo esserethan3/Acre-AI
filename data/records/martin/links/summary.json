@@ -1,26 +1,30 @@
 {
- "built": "2026-10-15 21:14",
+ "built": "2026-10-15 23:26",
  "links": "links-1",
- "documents": 2480,
+ "documents": 4145,
  "citations": {
-  "volume and page: not_read_yet": 3264,
-  "instrument number: not_located": 311,
-  "volume and page: not_delivered": 72,
-  "volume and page: other_county": 389,
-  "volume and page: resolved": 21,
-  "instrument number: resolved": 6
+  "instrument number: not_located": 1395,
+  "volume and page: not_read_yet": 6581,
+  "volume and page: other_county": 973,
+  "volume and page: resolved": 112,
+  "volume and page: not_delivered": 169,
+  "volume and page: page_not_found": 73,
+  "instrument number: resolved": 30
  },
  "tract_links": {
-  "candidate": 1148,
-  "names_only": 3448,
-  "corroborated": 427,
-  "same_survey_only": 1542,
-  "conflict": 34
+  "same_survey_only": 2776,
+  "candidate": 2412,
+  "names_only": 5059,
+  "corroborated": 1179,
+  "conflict": 60
  },
  "review_queue": {
-  "possible instrument without an index entry": 69,
-  "tract link: conflict": 34
+  "instrument boundary uncertain": 33,
+  "citation not found in a volume read": 73,
+  "possible instrument without an index entry": 152,
+  "tract link: conflict": 60
  },
  "tracts_considered": 460,
+ "tract_links_kept_from_last_run": false,
  "note": "links from the instruments read so far; a tract link is a lead with its evidence, not a title finding"
 }

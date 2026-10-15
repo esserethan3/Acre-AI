@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 32,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Broaddus, et al, H. S.",
+   "grantor": "J. B. Abbott et ux",
+   "kind": "O&G+ML",
+   "inst_date": "11 14 49",
+   "file_date": "11 17 49",
+   "file_time": "",
+   "book": "17",
+   "page": "128",
+   "remarks": "NE/4 + N/2 of NW/4 Sec 47, Blk 35, T-1-N"
+  },
+  {
+   "grantee": "Broaddus, W. I.",
+   "grantor": "Millie M. Cook, et al",
+   "kind": "O&G+ML",
+   "inst_date": "1 7 50",
+   "file_date": "2 15 50",
+   "file_time": "",
+   "book": "17",
+   "page": "365",
+   "remarks": "NW/4 & SE/4 Sec. 51, Blk \"A\" - B+C. Surv."
+  },
+  {
+   "grantee": "Browning, Charles P.",
+   "grantor": "Eoclena Hair",
+   "kind": "W. D.",
+   "inst_date": "1 21 50",
+   "file_date": "2 23 50",
+   "file_time": "",
+   "book": "57",
+   "page": "387",
+   "remarks": "Lot 13, Blk. 45; Stanton"
+  },
+  {
+   "grantee": "Broaddus, W. I.",
+   "grantor": "J. B. Abbott, et ux",
+   "kind": "Min. D.",
+   "inst_date": "5 20 50",
+   "file_date": "5 24 50",
+   "file_time": "",
+   "book": "58",
+   "page": "217",
+   "remarks": "N/2 of NW/4, Sec 47, B-35, T-1N; 40 acres"
+  },
+  {
+   "grantee": "Brooks, James T.",
+   "grantor": "Maggie Bates, Com. Admr.",
+   "kind": "C/C of Will + Court Order",
+   "inst_date": "7 31 50",
+   "file_date": "8 5 50",
+   "file_time": "",
+   "book": "59",
+   "page": "112",
+   "remarks": ""
+  },
+  {
+   "grantee": "Broaddus, W. I.",
+   "grantor": "G. I. Madison, et ux",
+   "kind": "Roy D.",
+   "inst_date": "10 11 50",
+   "file_date": "10 14 50",
+   "file_time": "",
+   "book": "60",
+   "page": "13",
+   "remarks": "W/80 ac. of N/2 of Sec. 34, Blk. 36, T-1N"
+  },
+  {
+   "grantee": "Broaddus, W. I.",
+   "grantor": "W. O. Washington, et ux",
+   "kind": "Min. D.",
+   "inst_date": "12 16 50",
+   "file_date": "12 22 50",
+   "file_time": "",
+   "book": "60",
+   "page": "266",
+   "remarks": "SE/4, Sec 35, T-1N"
+  },
+  {
+   "grantee": "Brooks, J. D.",
+   "grantor": "W. T. Lillard, et ux",
+   "kind": "M+ML",
+   "inst_date": "11 13 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "M&ML 3",
+   "page": "163",
+   "remarks": "S/2, Sec 65, B-\"B\", B+C"
+  }
+ ],
+ "notes": "Page 33 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Handwritten; remaining lines blank. Some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 996,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

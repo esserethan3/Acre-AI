@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 54,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Crockett, etux, John T.",
+   "grantor": "I. Weiner",
+   "kind": "Assign Oil Ro",
+   "inst_date": "9 12 51",
+   "file_date": "10 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "621",
+   "remarks": "S/2, Sec 54, B-A, B+C"
+  },
+  {
+   "grantee": "Crockett, etux, John T.",
+   "grantor": "I. Weiner",
+   "kind": "Assign Oil Ro",
+   "inst_date": "9 12 51",
+   "file_date": "10 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "622",
+   "remarks": "SW/4, Sec 24, B-35, T-2N"
+  },
+  {
+   "grantee": "Crockett, etux, John T.",
+   "grantor": "I. Weiner",
+   "kind": "Assign Oil Ro",
+   "inst_date": "9 12 51",
+   "file_date": "10 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "623",
+   "remarks": "SW/4 + N/2, Sec 14, B-35, T-2N"
+  },
+  {
+   "grantee": "Crockett, etux, John T.",
+   "grantor": "I. Weiner",
+   "kind": "Assign Oil Ro",
+   "inst_date": "9 12 51",
+   "file_date": "10 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "625",
+   "remarks": "W/2, Sec 60, B-A, B+C"
+  },
+  {
+   "grantee": "Crouch, Jr, J. N.",
+   "grantor": "Buck Baker",
+   "kind": "Cor Roy D",
+   "inst_date": "10 11 51",
+   "file_date": "10 11 51",
+   "file_time": "",
+   "book": "64",
+   "page": "205",
+   "remarks": "NE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Crouch, Jr, J. N.",
+   "grantor": "Buck Baker",
+   "kind": "O&G Lse",
+   "inst_date": "6 21 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "23",
+   "page": "287",
+   "remarks": "E/2 of NE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Crocker, Oren",
+   "grantor": "W. O. Robinson, et al",
+   "kind": "Min D.",
+   "inst_date": "11 24 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "637",
+   "remarks": "Labor 4, League 259, Bailey Co."
+  }
+ ],
+ "notes": "Page number 57. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwriting is hard to read, so some readings of the kind of instrument and the descriptions are uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 861,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 384,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Thompson, et al, Mary D.",
+   "grantor": "Henry Donelson, et al",
+   "kind": "Agreement",
+   "inst_date": "",
+   "file_date": "11 21 59",
+   "file_time": "",
+   "book": "81",
+   "page": "89",
+   "remarks": ""
+  },
+  {
+   "grantee": "Thomas, et ux, E. L.",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Rel. Lien",
+   "inst_date": "11 24 59",
+   "file_date": "11 24 59",
+   "file_time": "",
+   "book": "81",
+   "page": "105",
+   "remarks": "Lot 14, B-13, Stanton"
+  },
+  {
+   "grantee": "Thornton, Dewey",
+   "grantor": "Jerry Covington, trustee",
+   "kind": "Min. D.",
+   "inst_date": "8 29 59",
+   "file_date": "11 30 59",
+   "file_time": "",
+   "book": "81",
+   "page": "116",
+   "remarks": "E 1/2 Sec. 41 & W 1/2 Sec. 40, B-37, T-1N; 660 acres"
+  },
+  {
+   "grantee": "Thomas, J. P.",
+   "grantor": "Wayne Chandler, Jr.",
+   "kind": "N. D.",
+   "inst_date": "11 16 59",
+   "file_date": "12 8 59",
+   "file_time": "",
+   "book": "81",
+   "page": "134",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomason, Wendell",
+   "grantor": "Martin County, et al",
+   "kind": "Easement",
+   "inst_date": "1 4 60",
+   "file_date": "1 6 60",
+   "file_time": "",
+   "book": "81",
+   "page": "237",
+   "remarks": "SE 1/4 Sec. 24, B-36, T-1S"
+  },
+  {
+   "grantee": "Thomason, Wendell A.",
+   "grantor": "Henry Lauder, et ux",
+   "kind": "N. D.",
+   "inst_date": "1 25 60",
+   "file_date": "1 26 60",
+   "file_time": "",
+   "book": "81",
+   "page": "295",
+   "remarks": "W 1/2 of SE 1/4 Sec. 25, B-36, T-1S"
+  },
+  {
+   "grantee": "Thomason, Wendell A.",
+   "grantor": "Veterans' Land Board of Texas",
+   "kind": "Cd. V.L.",
+   "inst_date": "1 29 60",
+   "file_date": "2 2 60",
+   "file_time": "",
+   "book": "81",
+   "page": "318",
+   "remarks": "W 1/2 of NE 1/4 Sec. 25, B-36, T-1S; 80.93 acres"
+  },
+  {
+   "grantee": "Thornton, Alma",
+   "grantor": "Charles Eberley, et ux",
+   "kind": "N. D.",
+   "inst_date": "4 29 60",
+   "file_date": "4 29 60",
+   "file_time": "",
+   "book": "82",
+   "page": "113",
+   "remarks": "Lots 5 & 6, B-6, Stanton"
+  },
+  {
+   "grantee": "Thornton, Alma",
+   "grantor": "Jim Son, et ux",
+   "kind": "N. D.",
+   "inst_date": "5 19 60",
+   "file_date": "5 24 60",
+   "file_time": "",
+   "book": "82",
+   "page": "283",
+   "remarks": "Lot 4, B-1, Jim Son addn."
+  },
+  {
+   "grantee": "Thiggen, Ben B.",
+   "grantor": "Wayne Chandler, Jr.",
+   "kind": "Trans. V.L.",
+   "inst_date": "7 6 60",
+   "file_date": "7 27 60",
+   "file_time": "",
+   "book": "82",
+   "page": "517",
+   "remarks": "SE 1/4 Sec. 31, B-35, T-3N"
+  },
+  {
+   "grantee": "Thiggen, Ben B.",
+   "grantor": "Wayne Chandler, Jr.",
+   "kind": "Trans. V.L.",
+   "inst_date": "8 24 60",
+   "file_date": "9 2 60",
+   "file_time": "",
+   "book": "83",
+   "page": "7",
+   "remarks": "SW 1/4 Sec. 21, Blk 36, T-3-N, T&P"
+  },
+  {
+   "grantee": "Thames, C. S.",
+   "grantor": "Wayne Chandler, Jr.",
+   "kind": "Deed",
+   "inst_date": "11 20 60",
+   "file_date": "12 7 60",
+   "file_time": "",
+   "book": "83",
+   "page": "289",
+   "remarks": "Sec. 73 & 74, B-B, B&C Survey; 398.6 acres"
+  },
+  {
+   "grantee": "Thames, W. H.",
+   "grantor": "William E. Chandler",
+   "kind": "N. D.",
+   "inst_date": "2 6 61",
+   "file_date": "3 2 61",
+   "file_time": "",
+   "book": "84",
+   "page": "256",
+   "remarks": "Sec. 73 & 74, B-B, B&C Survey; 488 acres"
+  },
+  {
+   "grantee": "Thompson, Florence",
+   "grantor": "F. A. King",
+   "kind": "Rel. V.L.",
+   "inst_date": "9 29 30",
+   "file_date": "5 31 61",
+   "file_time": "",
+   "book": "85",
+   "page": "167",
+   "remarks": "NE 1/4 Sec. 10, B-35, T-2N; 162 3/4 acres"
+  },
+  {
+   "grantee": "Thraillill, R. C.",
+   "grantor": "J. H. Thraillill",
+   "kind": "N. D.",
+   "inst_date": "5 19 61",
+   "file_date": "7 7 61",
+   "file_time": "",
+   "book": "85",
+   "page": "393",
+   "remarks": "SW 1/4 & S 1/2 of NW 1/4 Sec. 12, B-35, T-2N"
+  },
+  {
+   "grantee": "Thornton, Alma",
+   "grantor": "Mary Lue Moffett",
+   "kind": "N. D.",
+   "inst_date": "9 5 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "86",
+   "page": "195",
+   "remarks": "Lot 3, B-10, Stanton"
+  },
+  {
+   "grantee": "Thiggen, Ben B.",
+   "grantor": "E. W. Chandler",
+   "kind": "Trans. V.L.",
+   "inst_date": "10 6 61",
+   "file_date": "10 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "343",
+   "remarks": "N 1/2 Sec. 76, B-B, B&C Survey"
+  },
+  {
+   "grantee": "Thomas, Leona",
+   "grantor": "J. E. Thornton, et al",
+   "kind": "W.D.",
+   "inst_date": "8 23 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "540",
+   "remarks": "Lot 11, Block 5, Ridgelea Subdiv."
+  },
+  {
+   "grantee": "Thomason, Wendell A.",
+   "grantor": "Wesley W. Best, et al",
+   "kind": "O.&M.L.",
+   "inst_date": "7 1 61",
+   "file_date": "12 15 61",
+   "file_time": "",
+   "book": "36",
+   "page": "161",
+   "remarks": "S 1/2 of NE 1/4 Sec. 12, B-36, T-1S; 80 acres"
+  }
+ ],
+ "notes": "Page number 33. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns; no filing time column. Handwritten, some readings uncertain (kinds, book 36 on last line as written, 83 vs 85).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2287,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

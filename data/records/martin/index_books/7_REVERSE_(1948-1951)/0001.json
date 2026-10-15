@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a deed-record ledger page. It is a Cottco Universal Index No. 1-4 'First Search Frequently Occurring Names Below' sheet, with a Key Table for Mixed Names on the right and an 'A to D, Corporations, Firms and Special' tab. It has no grantee/grantor/kind/date/book/page columns. The columns are Column 1-4, each with a PAGE column. Only four handwritten index entries appear, each a surname with an index page number: 'Brown' 34, 'Collins, W.B.' 50, 'Davis' 62, and 'Du Base' 76. The footer reads 'To the indexer: Assign the first set out name of this unit to page 85'. No deed entries are present, so rows is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 262,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

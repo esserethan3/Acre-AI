@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a general index of deeds with grantee/grantor columns. It is a Cottco Universal Index No. 1-4 'First Search Frequently Occurring Names Below' sheet (A to D, Corporations, Firms and Special), with columns 4, 3, 2 and 'Enter Names First in Column 1', each with a PAGE column, and a Key Table for Mixed Names on the right. Only two lines carry handwritten entries, both in Column 1 with a page number: 'J.G. Bettes Co' (page 19, in the Bi section) and 'Church of Christ' (page 45, in the Ce-Ch-Ci section). Neither has grantor, kind, dates, book or page fields, so no deed rows can be transcribed. Printed note at bottom: 'To the Indexer: Assign the first set out name of this unit to page 85'. The handwritten name is hard to read and may be 'J.G. Bettes Co'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 324,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

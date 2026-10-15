@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 59,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Clark, John M.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assgn. O&G L",
+   "inst_date": "8 21 61",
+   "file_date": "9 29 61",
+   "file_time": "",
+   "book": "35",
+   "page": "263",
+   "remarks": "SW1/4 Sec. 39, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Clark, et al, John M.",
+   "grantor": "Harve H. Mayfield",
+   "kind": "Partial assgn. O&G L",
+   "inst_date": "10 26 61",
+   "file_date": "10 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "413",
+   "remarks": "NW1/4 Sec. 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Clendenin, Sue",
+   "grantor": "Jimmie Standifer",
+   "kind": "Min D",
+   "inst_date": "10 27 61",
+   "file_date": "11 8 61",
+   "file_time": "",
+   "book": "86",
+   "page": "456",
+   "remarks": "W1/2 Sec. 5, B-38, T-2N"
+  },
+  {
+   "grantee": "Clark, et al, John M.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assgn Dr",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "see above"
+  },
+  {
+   "grantee": "Clements, et ux, Gene",
+   "grantor": "J. J. McAdams",
+   "kind": "Rd.",
+   "inst_date": "2 10 56",
+   "file_date": "11 15 61",
+   "file_time": "",
+   "book": "Misc",
+   "page": "337",
+   "remarks": "NW1/4 Sec. 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Clement, Robert S.",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "Contract of Purchase",
+   "inst_date": "12 6 61",
+   "file_date": "12 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "589",
+   "remarks": "SW1/4 Sec. 78, B-\"B\", B&C Survey; 160 acres"
+  },
+  {
+   "grantee": "Clement, R. Stansell",
+   "grantor": "Carson Echols",
+   "kind": "Min D",
+   "inst_date": "9 12 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "13",
+   "remarks": "SW1/4 Sec. 78, B-\"B\", B&C Survey; 160 acres"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 47 at top right. Grantee split into surname and given name columns. Remaining lines blank. Several handwritten entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 873,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 452,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wyant, I.a. +",
+   "grantor": "George R. Gibson",
+   "kind": "Contract",
+   "inst_date": "6 7 62",
+   "file_date": "8 13 62",
+   "file_time": "",
+   "book": "90",
+   "page": "76-77",
+   "remarks": "E1/2, Sec. 2, B36, T-1-S"
+  },
+  {
+   "grantee": "Wynn, et al, W.F.",
+   "grantor": "G.C. Stillwagon",
+   "kind": "assign",
+   "inst_date": "2 8 62",
+   "file_date": "1 24 63",
+   "file_time": "",
+   "book": "91",
+   "page": "335",
+   "remarks": "Sec. 46, E1/2, Sec. 45, B36, T-4-N"
+  },
+  {
+   "grantee": "Wyant, et al, W.F.",
+   "grantor": "Pierce + Davis, Partners d/b/a Pierce + Davis",
+   "kind": "assign O+G L",
+   "inst_date": "8 20 62",
+   "file_date": "1 30 63",
+   "file_time": "",
+   "book": "39",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyant, I.a.",
+   "grantor": "John L. Cox",
+   "kind": "assign O+G L",
+   "inst_date": "7 19 63",
+   "file_date": "8 2 63",
+   "file_time": "",
+   "book": "93",
+   "page": "207",
+   "remarks": "SW1/4 Sec. 7, B-34, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Wyant, I.a.",
+   "grantor": "G. N. Askew, Trustee",
+   "kind": "Rel + Satisfaction of Prod. payment",
+   "inst_date": "8 26 63",
+   "file_date": "9 5 63",
+   "file_time": "",
+   "book": "93",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyant, I.a.",
+   "grantor": "G. N. Askew, Trustee",
+   "kind": "Rel + Satisfaction of Prod. payment",
+   "inst_date": "8 26 63",
+   "file_date": "9 5 63",
+   "file_time": "",
+   "book": "93",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyant, I.a.",
+   "grantor": "John L. Cox",
+   "kind": "assign",
+   "inst_date": "2 14 64",
+   "file_date": "2 18 64",
+   "file_time": "",
+   "book": "94",
+   "page": "527",
+   "remarks": "NE1/4 of Sec. 2, B34, T-1-N"
+  },
+  {
+   "grantee": "Wyant, et al, I.a.",
+   "grantor": "George R. Gibson",
+   "kind": "assign",
+   "inst_date": "11 28 64",
+   "file_date": "12 17 64",
+   "file_time": "",
+   "book": "97",
+   "page": "308",
+   "remarks": "1/2 of E1/2 of Sec. 23, B36, T-1-S; 205 acres"
+  },
+  {
+   "grantee": "Wyant, et al, I.a.",
+   "grantor": "George R. Gibson",
+   "kind": "Corr assign",
+   "inst_date": "1 4 65",
+   "file_date": "1 12 65",
+   "file_time": "",
+   "book": "97",
+   "page": "424",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyant, et al, I.a.",
+   "grantor": "John L. Cox",
+   "kind": "Assign of O+G L",
+   "inst_date": "12 13 65",
+   "file_date": "12 6 65",
+   "file_time": "",
+   "book": "100",
+   "page": "272",
+   "remarks": "NE1/4 of Sec. 34, B35, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Wyatt, D.B.",
+   "grantor": "First Note Book, Big Spring, Tex.",
+   "kind": "Release",
+   "inst_date": "9 26 66",
+   "file_date": "1 26 67",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "379",
+   "remarks": "Lot 12, Blk. M, N. Addition O.T. Stout"
+  },
+  {
+   "grantee": "Wynne, Robert M.",
+   "grantor": "Gamedan Oil Corporation",
+   "kind": "Assign of overriding Roy. Int.",
+   "inst_date": "1 13 67",
+   "file_date": "1 25 67",
+   "file_time": "",
+   "book": "105",
+   "page": "19",
+   "remarks": "Recorded in Vol. 43, Page 216"
+  },
+  {
+   "grantee": "Wyatt, et al, William R.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign OG+ML",
+   "inst_date": "8 2 67",
+   "file_date": "8 9 67",
+   "file_time": "",
+   "book": "107",
+   "page": "380",
+   "remarks": "NW/4 Sec. 12, Blk. 39, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Wyatt, et al, Elmer C.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign OG+ML",
+   "inst_date": "8 2 67",
+   "file_date": "8 9 67",
+   "file_time": "",
+   "book": "107",
+   "page": "380",
+   "remarks": "NW/4 Sec. 12, Blk. 39, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Wyland, Robert B.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign",
+   "inst_date": "8 7 67",
+   "file_date": "8 24 67",
+   "file_time": "",
+   "book": "107",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyatt, et al, William R. (Trustee Trust No. 1)",
+   "grantor": "William R. Wyatt, et al",
+   "kind": "Assign OG+ML",
+   "inst_date": "2 13 68",
+   "file_date": "2 22 68",
+   "file_time": "",
+   "book": "111",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyatt, et al, Elmer C. (Trustee Trust No. 1)",
+   "grantor": "William R. Wyatt, et al",
+   "kind": "Assign OG+ML",
+   "inst_date": "2 13 68",
+   "file_date": "2 22 68",
+   "file_time": "",
+   "book": "111",
+   "page": "225",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas, page 67. Names of Wyant/Wyatt spelled variably. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1983,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01H2mTMnKg4KA1deD9J1KWYt"
+ },
+ "read": "2026-10-15 15:12"
+}

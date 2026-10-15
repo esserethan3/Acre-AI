@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 29,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brasher, Helen D.",
+   "grantor": "Robert E. Stripling",
+   "kind": "Roy & g.c.D.",
+   "inst_date": "11 2 50",
+   "file_date": "11 21 50",
+   "file_time": "",
+   "book": "59",
+   "page": "584",
+   "remarks": "Sec 44, B-37, T-1N; Sec 5, B-37, T-1S"
+  },
+  {
+   "grantee": "Bradford, Andrew A.",
+   "grantor": "William F. Stone",
+   "kind": "Roy D.",
+   "inst_date": "3 1 51",
+   "file_date": "3 19 51",
+   "file_time": "",
+   "book": "61",
+   "page": "401",
+   "remarks": "Sec 40 & 41, B-34, T-1S; Sec 23, B-36, T-1S; NE/4 & S/2 of"
+  },
+  {
+   "grantee": "Brawner, Jr., J. Douglas",
+   "grantor": "Joe S. Hill",
+   "kind": "Min. D.",
+   "inst_date": "7 28 50",
+   "file_date": "3 30 51",
+   "file_time": "",
+   "book": "62",
+   "page": "29",
+   "remarks": "NW/4, Sec 17, B-35, T-1S"
+  },
+  {
+   "grantee": "Bradford, Andrew A.",
+   "grantor": "Oren F. Crocker",
+   "kind": "Roy D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "71",
+   "remarks": "N/2 of NW/4 & W/2 of; NE/4, Sec 10, B-35, T-1S"
+  },
+  {
+   "grantee": "Bradford, Andrew A.",
+   "grantor": "Oren F. Crocker",
+   "kind": "Roy D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "72",
+   "remarks": "N/2 of NW/4, Sec 11, B-35, T-1S"
+  },
+  {
+   "grantee": "Bradford, Andrew A.",
+   "grantor": "Oren F. Crocker",
+   "kind": "Roy D.",
+   "inst_date": "4 4 51",
+   "file_date": "4 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "74",
+   "remarks": "E/2, Sec 2, B-35, T-1S"
+  },
+  {
+   "grantee": "Bradford, R. A.",
+   "grantor": "Ralph Lea",
+   "kind": "Roy D.",
+   "inst_date": "4 23 51",
+   "file_date": "5 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "67",
+   "remarks": "SW/4, Sec 29, B-35, T-1N"
+  },
+  {
+   "grantee": "Brady, H. T.",
+   "grantor": "Robert E. Stripling, et al",
+   "kind": "Roy D.",
+   "inst_date": "5 14 51",
+   "file_date": "5 28 51",
+   "file_time": "",
+   "book": "62",
+   "page": "381",
+   "remarks": "Sec 22, B-37, T-1N"
+  },
+  {
+   "grantee": "Brady, H. T.",
+   "grantor": "Hazel Rippy Pace",
+   "kind": "Roy D.",
+   "inst_date": "8 13 51",
+   "file_date": "8 24 51",
+   "file_time": "",
+   "book": "64",
+   "page": "31",
+   "remarks": "N/2, Sec 12, B-39, T-1N"
+  }
+ ],
+ "notes": "Page number 29. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres (blank). Remarks hold land descriptions; some are two-line and the line assignment is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1127,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

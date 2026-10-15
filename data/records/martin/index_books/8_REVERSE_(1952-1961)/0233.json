@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 233,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Luce, Inez W.",
+   "grantor": "Lillie W. Harvard, et vir",
+   "kind": "W.D.",
+   "inst_date": "",
+   "file_date": "12 15 52",
+   "file_time": "",
+   "book": "68",
+   "page": "1",
+   "remarks": "E/2, Sec. 23, B-37, T-2N; instrument year 52"
+  },
+  {
+   "grantee": "Lust, Lamar",
+   "grantor": "Mary Moline Daly",
+   "kind": "Min. D.",
+   "inst_date": "1 23 54",
+   "file_date": "2 1 56",
+   "file_time": "",
+   "book": "70",
+   "page": "285",
+   "remarks": "NW1/4 Sec 3, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Lyons, Raymond F.",
+   "grantor": "Mrs. A. F. Davenport",
+   "kind": "QCD",
+   "inst_date": "4 21 54",
+   "file_date": "4 29 54",
+   "file_time": "",
+   "book": "70",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyons, Raymond F.",
+   "grantor": "Arkely Independent School Dist",
+   "kind": "W.D.",
+   "inst_date": "9 23 54",
+   "file_date": "10 8 54",
+   "file_time": "",
+   "book": "71",
+   "page": "395",
+   "remarks": "Lots 10, 11 & 12, B-29, Arkely"
+  },
+  {
+   "grantee": "Lusby, C. H.",
+   "grantor": "W. H. Thames, et ux",
+   "kind": "M&ML",
+   "inst_date": "2 9 55",
+   "file_date": "2 18 55",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "507",
+   "remarks": "SE1/3 of NE 1/4, League 253 Mars Co. School land"
+  },
+  {
+   "grantee": "Lumpkin, W. A.",
+   "grantor": "F. G. Brookers, et ux",
+   "kind": "O&G+ML",
+   "inst_date": "2 15 55",
+   "file_date": "3 10 55",
+   "file_time": "",
+   "book": "26",
+   "page": "87",
+   "remarks": "SE1/4 Sec 29, B-35, T-2N; 162.7 acres"
+  },
+  {
+   "grantee": "Lumpkin, W. A.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subordination",
+   "inst_date": "2 25 55",
+   "file_date": "3 10 55",
+   "file_time": "",
+   "book": "26",
+   "page": "89",
+   "remarks": "SE1/4 Sec 29, B-35, T-2N; 162.7 acres"
+  },
+  {
+   "grantee": "Lujan, et ux, Manuel",
+   "grantor": "Harry Billington, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 2 55",
+   "file_date": "11 10 55",
+   "file_time": "",
+   "book": "73",
+   "page": "240",
+   "remarks": "Lot 12, B-4, Billington Addn."
+  },
+  {
+   "grantee": "Lyons, Richard F.",
+   "grantor": "Union Oil & Gas Corp of Louisiana",
+   "kind": "Overriding Royalty Assign.",
+   "inst_date": "8 30 56",
+   "file_date": "10 1 56",
+   "file_time": "",
+   "book": "74",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lusk, Pearlie",
+   "grantor": "R. W. Cates",
+   "kind": "QCD",
+   "inst_date": "1 14 58",
+   "file_date": "2 11 58",
+   "file_time": "",
+   "book": "76",
+   "page": "481",
+   "remarks": "Lot 9, B-1, Billington Addn."
+  },
+  {
+   "grantee": "Lust, et al, Lamar",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Rel. Oil & L",
+   "inst_date": "1 28 59",
+   "file_date": "2 21 59",
+   "file_time": "",
+   "book": "30",
+   "page": "257",
+   "remarks": "NW1/4 Sec. 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Lyerla, Mrs. Lois",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Rel. V L",
+   "inst_date": "9 10 59",
+   "file_date": "9 10 59",
+   "file_time": "",
+   "book": "80",
+   "page": "382",
+   "remarks": "Lot 3, B-L, North Stanton"
+  },
+  {
+   "grantee": "Lurie, Jerry",
+   "grantor": "Jerome S. Ragsdale",
+   "kind": "Roy. D.",
+   "inst_date": "11 14 59",
+   "file_date": "11 17 59",
+   "file_time": "",
+   "book": "81",
+   "page": "55",
+   "remarks": "E1/2 Sec. 40, B-37, T-1N; 5 acres"
+  },
+  {
+   "grantee": "Lynax, C. V.",
+   "grantor": "Jerry Covington",
+   "kind": "Partial assign. overriding Royalty",
+   "inst_date": "3 1 60",
+   "file_date": "3 11 60",
+   "file_time": "",
+   "book": "81",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lumpkin, et al, W. A.",
+   "grantor": "B. F. Grafa, et al",
+   "kind": "Assignment of Interest in Royalty",
+   "inst_date": "3 22 61",
+   "file_date": "4 4 61",
+   "file_time": "",
+   "book": "81",
+   "page": "412",
+   "remarks": "NW1/4 of (W1/2 + S1/2 NW1/4) Sec. 29, B-36, T-1S"
+  },
+  {
+   "grantee": "Lyons, Richard F.",
+   "grantor": "Union Texas Natural Gas Corp",
+   "kind": "Overriding Royalty",
+   "inst_date": "1 26 61",
+   "file_date": "5 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "585",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 15, Martin County, Texas, Reverse General Index to Deeds (Cott Universal Index). Handwritten entries, several readings uncertain. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1893,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

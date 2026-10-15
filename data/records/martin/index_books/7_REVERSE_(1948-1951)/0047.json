@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 47,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Coffee, Trustee, John A.",
+   "grantor": "H. S. Blocker",
+   "kind": "Ratif.",
+   "inst_date": "2 28 51",
+   "file_date": "3 9 51",
+   "file_time": "",
+   "book": "21",
+   "page": "189",
+   "remarks": "Sec 24, B-35, T-2N"
+  },
+  {
+   "grantee": "Coffee, John A.",
+   "grantor": "J. W. Meek",
+   "kind": "Min. D.",
+   "inst_date": "3 20 51",
+   "file_date": "3 21 51",
+   "file_time": "",
+   "book": "60",
+   "page": "604",
+   "remarks": "Sec 4, B-36, T-2N"
+  },
+  {
+   "grantee": "Coffee, et al, John A.",
+   "grantor": "C. B. Lawrence, et al",
+   "kind": "Ray. D.",
+   "inst_date": "3 23 51",
+   "file_date": "3 24 51",
+   "file_time": "",
+   "book": "61",
+   "page": "436",
+   "remarks": "Sec 44, B-A, B+C"
+  },
+  {
+   "grantee": "Coleman, Jr., George L.",
+   "grantor": "William F. Stone",
+   "kind": "Ray. D.",
+   "inst_date": "2 24 51",
+   "file_date": "3 26 51",
+   "file_time": "",
+   "book": "61",
+   "page": "447",
+   "remarks": "Sec 40&41, B-36, T-1S"
+  },
+  {
+   "grantee": "Coleman, V. J.",
+   "grantor": "Doyle Davis, et ux",
+   "kind": "M+ML",
+   "inst_date": "4 27 51",
+   "file_date": "6 8 51",
+   "file_time": "",
+   "book": "M&ML 3",
+   "page": "131",
+   "remarks": "W/2, Sec 46, B-34, T-3N"
+  },
+  {
+   "grantee": "Coates, et ux, W. J.",
+   "grantor": "T. I. Madison, et ux",
+   "kind": "W. D.",
+   "inst_date": "9 7 51",
+   "file_date": "9 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "104",
+   "remarks": "Lot 11, B-5, Ridglea Addn"
+  }
+ ],
+ "notes": "Page number 49. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index with surname/given name columns. Acres column blank for all rows. Remaining lines are empty. Handwritten entries; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 737,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

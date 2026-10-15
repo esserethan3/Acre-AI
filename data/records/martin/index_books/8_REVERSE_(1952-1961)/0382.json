@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 382,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tidwell, L.R.",
+   "grantor": "F.M. McLendon",
+   "kind": "Roy. D.",
+   "inst_date": "2 11 52",
+   "file_date": "3 3 52",
+   "file_time": "",
+   "book": "65",
+   "page": "345",
+   "remarks": "Tracts 19 + 20, Leag 264 Kent Co. Sch. Land"
+  },
+  {
+   "grantee": "Temple, Winnie",
+   "grantor": "Bell Investments, Inc",
+   "kind": "Roy. D.",
+   "inst_date": "2 13 52",
+   "file_date": "6 23 52",
+   "file_time": "",
+   "book": "66",
+   "page": "374",
+   "remarks": "Several tracts See Record"
+  },
+  {
+   "grantee": "Teague, G.W.",
+   "grantor": "Standard oil & Gas Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "11 6 53",
+   "file_date": "11 13 53",
+   "file_time": "",
+   "book": "24",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Teague, et ux, G.W.",
+   "grantor": "DeKalb Agricultural Assoc.",
+   "kind": "Rel. O&GL",
+   "inst_date": "8 8 53",
+   "file_date": "11 30 53",
+   "file_time": "",
+   "book": "24",
+   "page": "427",
+   "remarks": "Labors 3,4,5,6+7, League 260, Borden Co. Sch. land; 901.86 acres"
+  },
+  {
+   "grantee": "Teague, et al, Henry W.",
+   "grantor": "Daniel L. Bullard, etal",
+   "kind": "Conv. + Assign.",
+   "inst_date": "9 1 53",
+   "file_date": "6 23 55 / 7 2 55",
+   "file_time": "",
+   "book": "72 / 26",
+   "page": "558 / 248",
+   "remarks": ""
+  },
+  {
+   "grantee": "Teague, et ux, G.W.",
+   "grantor": "Magnolia Pet. Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "7 13 56",
+   "file_date": "7 25 56",
+   "file_time": "",
+   "book": "27",
+   "page": "462",
+   "remarks": "Labor 19, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Teague, et ux, G.W.",
+   "grantor": "Magnolia Pet. Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "7 13 56",
+   "file_date": "7 25 56",
+   "file_time": "",
+   "book": "27",
+   "page": "463",
+   "remarks": "Labor 3, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Teague, et ux, G.W.",
+   "grantor": "Magnolia Pet. Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "7 13 56",
+   "file_date": "7 25 56",
+   "file_time": "",
+   "book": "27",
+   "page": "464",
+   "remarks": "Labor 13, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Teague, et ux, G.W.",
+   "grantor": "Magnolia Pet. Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "7 13 56",
+   "file_date": "7 25 56",
+   "file_time": "",
+   "book": "27",
+   "page": "465",
+   "remarks": "Labor 18, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Teague, et ux, G.W.",
+   "grantor": "Magnolia Pet. Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "7 13 56",
+   "file_date": "7 25 56",
+   "file_time": "",
+   "book": "27",
+   "page": "466",
+   "remarks": "Labor 24, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Tiller, H.B.",
+   "grantor": "C.B. Wilkinson",
+   "kind": "Roy. D.",
+   "inst_date": "12 6 56",
+   "file_date": "12 14 56",
+   "file_time": "",
+   "book": "75",
+   "page": "21",
+   "remarks": "Sec. 39+40, B-35, T-3N E\u00bd; 1280 acres"
+  },
+  {
+   "grantee": "Tiller, H.B.",
+   "grantor": "C.B. Wilkinson",
+   "kind": "Roy. D.",
+   "inst_date": "12 6 56",
+   "file_date": "12 14 56",
+   "file_time": "",
+   "book": "75",
+   "page": "22",
+   "remarks": "Sec. 19, B-35, T-1S; 320 acres"
+  },
+  {
+   "grantee": "Tiller, H.B.",
+   "grantor": "C.B. Wilkinson",
+   "kind": "Roy. D.",
+   "inst_date": "12 6 56",
+   "file_date": "12 14 56",
+   "file_time": "",
+   "book": "75",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Timberlake, etal, Fred H.",
+   "grantor": "Cecil Miller, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 25 59",
+   "file_date": "6 24 59",
+   "file_time": "",
+   "book": "80",
+   "page": "142",
+   "remarks": "S\u00bd of NW\u00bc Sec. 9, B-35, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Tidwell, Lee Roy",
+   "grantor": "Veterans' Land Board of Texas",
+   "kind": "Contract of Sale + Purchase",
+   "inst_date": "9 25 59",
+   "file_date": "9 25 59",
+   "file_time": "",
+   "book": "81",
+   "page": "445",
+   "remarks": "NW\u00bc Sec. 17, B-36, T-3N"
+  },
+  {
+   "grantee": "Teague, et ux, N.B.",
+   "grantor": "Texaco Inc.",
+   "kind": "Rel.",
+   "inst_date": "8 21 59",
+   "file_date": "9 25 59",
+   "file_time": "",
+   "book": "31",
+   "page": "153",
+   "remarks": "See Record; 278.98 acres"
+  },
+  {
+   "grantee": "Teague, et ux, G.W.",
+   "grantor": "Texaco Inc.",
+   "kind": "Rel.",
+   "inst_date": "8 21 59",
+   "file_date": "1 16 60",
+   "file_time": "",
+   "book": "31",
+   "page": "357",
+   "remarks": "Labors 8,15,17,18,19 League 260 E\u00bd labor 24 League 259, Borden Co. Sch. land; 979.12 acres"
+  },
+  {
+   "grantee": "Teague, et ux, G.W.",
+   "grantor": "Lar\u00edo Oil + Gas Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "11 5 59",
+   "file_date": "1 16 60",
+   "file_time": "",
+   "book": "31",
+   "page": "358",
+   "remarks": "W\u00bd labor 24, League 259, Borden Co. Sch. land"
+  },
+  {
+   "grantee": "Teas, L.P.",
+   "grantor": "L.E. Windham",
+   "kind": "Roy. D.",
+   "inst_date": "10 22 51",
+   "file_date": "1 25 60",
+   "file_time": "",
+   "book": "81",
+   "page": "292",
+   "remarks": "Sec. 4, B-37, T-1S, S\u00bd of NE\u00bc; 672.1 acres"
+  },
+  {
+   "grantee": "Teas, L.P.",
+   "grantor": "L.E. Windham",
+   "kind": "Roy. D.",
+   "inst_date": "10 22 51",
+   "file_date": "1 25 60",
+   "file_time": "",
+   "book": "81",
+   "page": "293",
+   "remarks": "Sec. 3, B-37, T-1S; 80 acres"
+  },
+  {
+   "grantee": "Teague, et ux, N.B.",
+   "grantor": "Humble oil + Ref. Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "3 14 61",
+   "file_date": "4 8 61",
+   "file_time": "",
+   "book": "33",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Teague, et ux, N.B., et al",
+   "grantor": "Humble oil + Ref. Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "11 16 61",
+   "file_date": "11 24 61",
+   "file_time": "",
+   "book": "36",
+   "page": "2",
+   "remarks": "(See Vol. 33, Page 132)"
+  }
+ ],
+ "notes": "Page 29 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surname/given name columns combined. Handwritten; some readings uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2647,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

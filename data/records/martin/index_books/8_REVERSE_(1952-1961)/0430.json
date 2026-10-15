@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 430,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Usery, et ux, H. B.",
+   "grantor": "American Trading & Prod Co.",
+   "kind": "Rel. Oil & G.",
+   "inst_date": "12 17 57",
+   "file_date": "12 20 57",
+   "file_time": "",
+   "book": "28",
+   "page": "498",
+   "remarks": "SE 1/4 Sec. 7, B-36, T-3N; 160 acres"
+  },
+  {
+   "grantee": "\" et ux, \" \"",
+   "grantor": "M. M. Watkins, et al",
+   "kind": "Deed",
+   "inst_date": "2 20 59",
+   "file_date": "3 26 59",
+   "file_time": "",
+   "book": "79",
+   "page": "474",
+   "remarks": "SE 1/4 Sec. 7, B-36, T-3N"
+  },
+  {
+   "grantee": "Upchurch, Wadine J.",
+   "grantor": "Jerry Covington",
+   "kind": "Reg. D.",
+   "inst_date": "6 30 59",
+   "file_date": "7 1 59",
+   "file_time": "",
+   "book": "80",
+   "page": "163",
+   "remarks": "See Record; 8 1/3"
+  }
+ ],
+ "notes": "Page 41 of Reverse General Index to Deeds, Martin County, Texas. Only three entries; the rest of the page is blank. The second row's grantee is a ditto of the first (Usery, et ux, H. B.). The first row's kind may read 'Rel. Oil & G.'; the readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 456,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

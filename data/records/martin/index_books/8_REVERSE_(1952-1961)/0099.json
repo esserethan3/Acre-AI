@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 99,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a deed index page with the standard columns. It is a Cott Universal Index 'Frequently Occurring Corporations, Firms, Etc.' sheet, with columns 'Column 2 / PAGE / Enter Names First in Column 1 / PAGE'. It has no grantee, grantor, kind, date, book or page entries. Two handwritten index entries are present: 'First National Bank' with page 111 and 'Humble Oil & Refining Co' with page 107. The mixed-group key table on the right reads E Page 99, F Page 101 (with '108' handwritten beside it), G Page 103, H Page 105, I-J Page 107 (struck through and replaced by handwritten 115), K Page 109. The bottom of the sheet carries printed instructions and the imprint of The Geo. D. Barnard Company, Dallas, Texas.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 298,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

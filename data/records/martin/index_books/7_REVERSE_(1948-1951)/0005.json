@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 5,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Abilene State Bank - Re: Liquidation",
+   "grantor": "Banking Comr of Texas",
+   "kind": "Liquidation",
+   "inst_date": "6 13 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "64",
+   "page": "307",
+   "remarks": "Lot 16, B-31, Stanton; Several tracts"
+  },
+  {
+   "grantee": "Adams, Harriet",
+   "grantor": "Oliver N. Daniel",
+   "kind": "Roy D.",
+   "inst_date": "12 1 51",
+   "file_date": "12 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "627",
+   "remarks": "See Record; 10 ac. of SE/cor"
+  },
+  {
+   "grantee": "Acuff, et al, Grady",
+   "grantor": "T. J. Bitman, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 21 51",
+   "file_date": "12 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "406",
+   "remarks": "Sec 43, B-36, T-4N"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', handwritten '1-B' at top right. Only three entries; the rest of the page is blank. The columns for No. of Acres or Lot or Blk are blank. The kind of instrument for the second row is uncertain (read as 'Roy D.'). No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 456,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

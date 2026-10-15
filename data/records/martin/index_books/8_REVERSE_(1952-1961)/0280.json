@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 280,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oneal, J. S.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "5 12 60",
+   "file_date": "5 26 60",
+   "file_time": "",
+   "book": "92",
+   "page": "304",
+   "remarks": "NW 1/4 Survey 24, B-35, T-2N"
+  },
+  {
+   "grantee": "Orson, H. E.",
+   "grantor": "C. C. Martin, sux",
+   "kind": "W.D.",
+   "inst_date": "6 3 60",
+   "file_date": "6 7 60",
+   "file_time": "",
+   "book": "82",
+   "page": "391",
+   "remarks": "S 1/2 Sec. 18, B-32, T-2N; 254.5 acres"
+  },
+  {
+   "grantee": "O'Neal, Andy",
+   "grantor": "Entity, Inc.",
+   "kind": "Deed",
+   "inst_date": "1 20 61",
+   "file_date": "3 1 61",
+   "file_time": "",
+   "book": "84",
+   "page": "289",
+   "remarks": "W 20 ac of E 1/2 of SW 1/4 Sec. 11, B-B, B&C Survey"
+  },
+  {
+   "grantee": "Ory, et al, Elmo Earl",
+   "grantor": "Billy Roy Overby, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 7 61",
+   "file_date": "5 15 61",
+   "file_time": "",
+   "book": "85",
+   "page": "24",
+   "remarks": "Lots 9 & 10, B-93, orig. town"
+  },
+  {
+   "grantee": "Overby, Mrs. O. B.",
+   "grantor": "Evergreen cemetery assn",
+   "kind": "W.D.",
+   "inst_date": "8 9 61",
+   "file_date": "9 14 61",
+   "file_time": "",
+   "book": "85",
+   "page": "639",
+   "remarks": "W 1/2 lot 176, B-73, Evergreen Cemetery"
+  },
+  {
+   "grantee": "Overby, Jennie Lou",
+   "grantor": "Ruth Pearl Triplett, et al",
+   "kind": "Q.C. Deed",
+   "inst_date": "7 21 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "126",
+   "remarks": "NE 1/4 Sec 29, B-35, T-2N"
+  },
+  {
+   "grantee": "Overby, Mrs. O. B.",
+   "grantor": "John M. & R. D. Burleson",
+   "kind": "W.D.",
+   "inst_date": "9 9 61",
+   "file_date": "9 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "171",
+   "remarks": "N 1/2 B-5, second addn."
+  },
+  {
+   "grantee": "O'Neal, Andy",
+   "grantor": "Sam Brodly",
+   "kind": "W.D.",
+   "inst_date": "11 8 61",
+   "file_date": "11 10 61",
+   "file_time": "",
+   "book": "86",
+   "page": "471",
+   "remarks": "NE 1/4 & E 60 ac of SW 1/4 Sec. 11, B-B, B&C Survey"
+  },
+  {
+   "grantee": "Orson, et al, Frank & O. W.",
+   "grantor": "Cities Service Pet. Co",
+   "kind": "Cd. of S.",
+   "inst_date": "5 31 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "95",
+   "page": "569",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65. Heading: Reverse General Index to Deeds - Martin County, Texas. Rows below the last entry are blank. Land description appears in a column not in the schema, so it is placed in remarks. Some readings are uncertain (e.g. Sam Brodly, book numbers).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1138,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 342,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ranck, et al, N. H.",
+   "grantor": "Clem E. George",
+   "kind": "Assign.",
+   "inst_date": "5 31 62",
+   "file_date": "6 27 62",
+   "file_time": "",
+   "book": "89",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rayburn, O. B., Jr.",
+   "grantor": "Roy Haston",
+   "kind": "Correction Ry.",
+   "inst_date": "5 1 62",
+   "file_date": "6 28 62",
+   "file_time": "",
+   "book": "89",
+   "page": "395",
+   "remarks": "Lots 6, League 259, Borden CSL Sch. Land"
+  },
+  {
+   "grantee": "Rapp, Harold",
+   "grantor": "J. E. Connally d/b/a Connally Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "5 8 63",
+   "file_date": "5 27 63",
+   "file_time": "",
+   "book": "92",
+   "page": "442",
+   "remarks": "1/2 int. in Sec. 16, B34, T-1-N"
+  },
+  {
+   "grantee": "Rayford, Nellie",
+   "grantor": "Henry Rayford",
+   "kind": "Power of atty.",
+   "inst_date": "7 25 63",
+   "file_date": "5 6 63",
+   "file_time": "",
+   "book": "95",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Randals, Sidney, Decd.",
+   "grantor": "In Re: Est. of",
+   "kind": "C/C of Probate",
+   "inst_date": "7 14 64",
+   "file_date": "8 20 64",
+   "file_time": "",
+   "book": "96",
+   "page": "311",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ray, Troy G.",
+   "grantor": "Beryl D. Clinton, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 27 66",
+   "file_date": "7 28 66",
+   "file_time": "",
+   "book": "102",
+   "page": "446",
+   "remarks": "N 20 ft. of Lot 11 and all Lot 12, B3, Ridsela Addn. Stanton"
+  },
+  {
+   "grantee": "Ray, et al, G. T., Jr.",
+   "grantor": "Inez M. Turner, et al",
+   "kind": "OG+ML",
+   "inst_date": "7 16 67",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "45",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ray, et al, Harlan",
+   "grantor": "Inez M. Turner, et al",
+   "kind": "OG+ML",
+   "inst_date": "7 16 67",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "45",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ransom, R. L.",
+   "grantor": "R. H. Ransom",
+   "kind": "W.D.",
+   "inst_date": "2 23 68",
+   "file_date": "3 13 68",
+   "file_time": "",
+   "book": "111",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ray, et al, Nora Sue",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Release",
+   "inst_date": "7 31 68",
+   "file_date": "9 6 68",
+   "file_time": "",
+   "book": "115",
+   "page": "233",
+   "remarks": "Sec. 10, Blk. 36, T-3-N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 89. Grantee surnames Ra-. Handwritten entries; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1102,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 295,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Priddy, John F.",
+   "grantor": "Mrs. Mae Keefer",
+   "kind": "W.D.",
+   "inst_date": "2 2 53",
+   "file_date": "4 13 63",
+   "file_time": "",
+   "book": "64",
+   "page": "586",
+   "remarks": "Lot 4, B-33, orig. town"
+  },
+  {
+   "grantee": "Proctor, George",
+   "grantor": "R. D. and J. M. Burleson",
+   "kind": "W.D.",
+   "inst_date": "11 17 52",
+   "file_date": "5 26 53",
+   "file_time": "",
+   "book": "69",
+   "page": "103",
+   "remarks": "Lot 11, B-65, Stanton"
+  },
+  {
+   "grantee": "Price & Crook, D. U. and T. M.",
+   "grantor": "W. T. Reid",
+   "kind": "Roy. D.",
+   "inst_date": "6 8 53",
+   "file_date": "6 13 53",
+   "file_time": "",
+   "book": "64",
+   "page": "590",
+   "remarks": "Labors 445, Leag. 259, Borden Co. Sch. Ld."
+  },
+  {
+   "grantee": "Price, E.",
+   "grantor": "R L Fleming, et ux",
+   "kind": "Rel. V.L.",
+   "inst_date": "12 9 53",
+   "file_date": "12 12 53",
+   "file_time": "",
+   "book": "70",
+   "page": "130",
+   "remarks": "Lot 1, B-21, Stanton"
+  },
+  {
+   "grantee": "Price, et ux, E.",
+   "grantor": "Humble Oil & Refining Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "9 28 54",
+   "file_date": "10 2 56",
+   "file_time": "",
+   "book": "25",
+   "page": "412",
+   "remarks": "S/2 Sec. 7, B-36, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Price, et al, E.",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel. O&GL",
+   "inst_date": "10 26 53",
+   "file_date": "9 14 55",
+   "file_time": "",
+   "book": "27",
+   "page": "53",
+   "remarks": ""
+  },
+  {
+   "grantee": "Pratt, W. D.",
+   "grantor": "Harry Adams & L. H. Tyson",
+   "kind": "O&G+M L",
+   "inst_date": "9 5 56",
+   "file_date": "10 12 56",
+   "file_time": "",
+   "book": "28",
+   "page": "18",
+   "remarks": "See record; 460 acres"
+  },
+  {
+   "grantee": "Price, James A.",
+   "grantor": "Louise Miller Helton, et al",
+   "kind": "Roy. D.",
+   "inst_date": "4 16 58",
+   "file_date": "4 29 58",
+   "file_time": "",
+   "book": "77",
+   "page": "104",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Price, James A.",
+   "grantor": "Louise Miller Helton, et al",
+   "kind": "Roy. D.",
+   "inst_date": "4 2 58",
+   "file_date": "4 29 58",
+   "file_time": "",
+   "book": "77",
+   "page": "106",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Preston, Dorcas, Dec'd",
+   "grantor": "Estate of",
+   "kind": "c/c Probate",
+   "inst_date": "7 28 58",
+   "file_date": "8 8 58",
+   "file_time": "",
+   "book": "77",
+   "page": "373",
+   "remarks": ""
+  },
+  {
+   "grantee": "Proctor, Leonard",
+   "grantor": "Harold B. Shull",
+   "kind": "Roy. D.",
+   "inst_date": "9 4 58",
+   "file_date": "9 5 58",
+   "file_time": "",
+   "book": "77",
+   "page": "575",
+   "remarks": "N1/2 + SW 1/4 Sec. 12, B-35, T-1N; 20 acres"
+  },
+  {
+   "grantee": "Price, et al, D. U.",
+   "grantor": "Wyllye Ross, a Widow",
+   "kind": "c/c Judgment",
+   "inst_date": "11 3 58",
+   "file_date": "11 3 58",
+   "file_time": "",
+   "book": "78",
+   "page": "489",
+   "remarks": "Labors 415, Leagu 259, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Price, et ux, E.",
+   "grantor": "Lone Star Producing Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "1 29 59",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "30",
+   "page": "223",
+   "remarks": "NW 1/4 Sec. 2, B-36, T-1S; 80 acres"
+  },
+  {
+   "grantee": "Price, et ux, E.",
+   "grantor": "Alvis V. Gloyd, et ux",
+   "kind": "M.I.M.L.",
+   "inst_date": "3 17 61",
+   "file_date": "3 21 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "257",
+   "remarks": "E1/2 of NE1/4 Sec. 24, B-37, T-2N"
+  },
+  {
+   "grantee": "Price, et ux, E.",
+   "grantor": "James H. Jones",
+   "kind": "W.L. assign.",
+   "inst_date": "11 14 53",
+   "file_date": "3 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "367",
+   "remarks": "S1/2 of SE1/4 Sec. 14, B-37, T-2N; 92.24 1/2 acres"
+  },
+  {
+   "grantee": "Price, Noble H.",
+   "grantor": "Marion J. Key",
+   "kind": "Roy. D.",
+   "inst_date": "5 17 61",
+   "file_date": "5 23 61",
+   "file_time": "",
+   "book": "85",
+   "page": "88",
+   "remarks": "See Record; 10 acres"
+  }
+ ],
+ "notes": "Page 81, Reverse General Index to Deeds, Martin County, Texas. Handwritten; some readings uncertain. Remarks column holds land description and acres.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1807,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

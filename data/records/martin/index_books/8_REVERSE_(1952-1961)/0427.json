@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 427,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wrightsman, Charles B.",
+   "grantor": "Ruth A. Currie, et vir",
+   "kind": "Deed & Assignt",
+   "inst_date": "4 28 52",
+   "file_date": "7 18 52",
+   "file_time": "",
+   "book": "24",
+   "page": "21",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wright, etal, Gilbert G.",
+   "grantor": "Tide Water Associated Oil",
+   "kind": "Rel.",
+   "inst_date": "1 14 54",
+   "file_date": "1 15 54",
+   "file_time": "",
+   "book": "24",
+   "page": "514",
+   "remarks": "NE1/4 of SW1/4 Sec. 7, B-27, T-1S; 320 acres"
+  },
+  {
+   "grantee": "Wrightsman, Charles B.",
+   "grantor": "Lovett Abercrombie",
+   "kind": "Deed & Assgn.",
+   "inst_date": "1 13 54",
+   "file_date": "5 22 54",
+   "file_time": "",
+   "book": "71",
+   "page": "57",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wrightsman, Charles B.",
+   "grantor": "Wrightsman Oil Co.",
+   "kind": "Assgn.",
+   "inst_date": "4 16 54",
+   "file_date": "10 22 54",
+   "file_time": "",
+   "book": "25",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wrightsman, Charles B.",
+   "grantor": "Est. of Fford Burchell, Dec'd",
+   "kind": "Deed & Assgn.",
+   "inst_date": "6 10 50",
+   "file_date": "12 22 54",
+   "file_time": "",
+   "book": "25",
+   "page": "522",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, etal, Gilbert G. III",
+   "grantor": "Gilbert G. Wright, Jr.",
+   "kind": "Assign.",
+   "inst_date": "3 1 52",
+   "file_date": "6 13 55",
+   "file_time": "",
+   "book": "26",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et ux, Ray",
+   "grantor": "Sinclair Oil & Gas Co.",
+   "kind": "Rel.",
+   "inst_date": "6 10 55",
+   "file_date": "6 24 55",
+   "file_time": "",
+   "book": "26",
+   "page": "243",
+   "remarks": "Pt. Sec. 24, Blk. 36, T-1-S; 98.5 acres"
+  },
+  {
+   "grantee": "Wren, et ux, Chalmer",
+   "grantor": "E. L. Thomas",
+   "kind": "W.D.",
+   "inst_date": "8 23 55",
+   "file_date": "8 24 55",
+   "file_time": "",
+   "book": "73",
+   "page": "69",
+   "remarks": "S1/2 B-5, Second Addn."
+  },
+  {
+   "grantee": "Wrightsman, etal, Jayne Larkin",
+   "grantor": "Charles B. Wrightsman",
+   "kind": "Assign.",
+   "inst_date": "11 30 55",
+   "file_date": "12 17 55",
+   "file_time": "",
+   "book": "73",
+   "page": "325",
+   "remarks": "Sec. 34, B-36, T-3N; 643 acres"
+  },
+  {
+   "grantee": "Wright, H. W.",
+   "grantor": "Robert C. Pinkerton, et ux",
+   "kind": "Contract",
+   "inst_date": "9 10 56",
+   "file_date": "9 20 56",
+   "file_time": "",
+   "book": "74",
+   "page": "390",
+   "remarks": "S/2 of section 6, Blk 34, T2N T&P; 320 acres"
+  },
+  {
+   "grantee": "Wright, James C.",
+   "grantor": "H. H. Simmons",
+   "kind": "Roy. D.",
+   "inst_date": "4 15 57",
+   "file_date": "12 26 57",
+   "file_time": "",
+   "book": "76",
+   "page": "330",
+   "remarks": "Lots 2, League 259, Borden Co. School land; 75 acres"
+  },
+  {
+   "grantee": "Wright, James C.",
+   "grantor": "H. H. Simmons",
+   "kind": "Roy. D.",
+   "inst_date": "4 15 57",
+   "file_date": "12 26 57",
+   "file_time": "",
+   "book": "76",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, H. W.",
+   "grantor": "Flora Bell Wright",
+   "kind": "Deed",
+   "inst_date": "12 20 57",
+   "file_date": "12 26 57",
+   "file_time": "",
+   "book": "76",
+   "page": "332",
+   "remarks": "S1/2 Sec. 6, B-34, T-2N; 32. acres"
+  },
+  {
+   "grantee": "Wright, Stuart P.",
+   "grantor": "Ed Dele Wright Catt, et al",
+   "kind": "Power Atty.",
+   "inst_date": "3 17 58",
+   "file_date": "6 4 58",
+   "file_time": "",
+   "book": "77",
+   "page": "215",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wren, Chalmer",
+   "grantor": "L. A. Wren",
+   "kind": "W.D.",
+   "inst_date": "10 28 58",
+   "file_date": "10 28 58",
+   "file_time": "",
+   "book": "78",
+   "page": "477",
+   "remarks": "Lot 11, Blk 26, Orig. town; 1 lot"
+  },
+  {
+   "grantee": "Wren, et ux, Chalmer",
+   "grantor": "Mrs. Rebecca Welch",
+   "kind": "Rel. V.L.",
+   "inst_date": "2 23 59",
+   "file_date": "2 24 59",
+   "file_time": "",
+   "book": "77",
+   "page": "413",
+   "remarks": "S1/2 B-5, Second Addn."
+  },
+  {
+   "grantee": "Wurtz, Michael E.",
+   "grantor": "Colorado Oil & Gas Corp., et al",
+   "kind": "Rel. O&G L.",
+   "inst_date": "2 10 59",
+   "file_date": "3 7 59",
+   "file_time": "",
+   "book": "30",
+   "page": "286",
+   "remarks": "NE1/4 Sec. 20, B-35, T-2N; 160 acres"
+  }
+ ],
+ "notes": "Page 65 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Grantee index, W names. Handwritten; the Date of Filing has no time column. Some readings of the handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1968,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

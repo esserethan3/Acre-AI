@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 110,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "El Paso Natural Gas Co.",
+   "grantor": "Southwestern Life Ins Co.",
+   "kind": "Consent to Easement",
+   "inst_date": "7 13 59",
+   "file_date": "7 17 59",
+   "file_time": "",
+   "book": "80",
+   "page": "237",
+   "remarks": "S1/2 of W 160 ac. Sec. 16, B-34, T-2N"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co.",
+   "grantor": "J. B. McReynolds, et al",
+   "kind": "R.W.E.",
+   "inst_date": "9 29 59",
+   "file_date": "11 7 59",
+   "file_time": "",
+   "book": "81",
+   "page": "33",
+   "remarks": "pt. Sec. 5, B-38, T-1N"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co.",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Consent to Easement",
+   "inst_date": "11 7 59",
+   "file_date": "11 12 59",
+   "file_time": "",
+   "book": "81",
+   "page": "43",
+   "remarks": "pt. Sec. 5, K.N. Graham Survey E/2"
+  },
+  {
+   "grantee": "Entity, Inc.",
+   "grantor": "Coronet Investment Co., et al",
+   "kind": "Deed",
+   "inst_date": "3 17 60",
+   "file_date": "4 27 60",
+   "file_time": "",
+   "book": "82",
+   "page": "104",
+   "remarks": "Sec. 37, B-\"B\", B+C Sur."
+  },
+  {
+   "grantee": "Entity, Inc.",
+   "grantor": "High Crest Realty Co.",
+   "kind": "W.D.",
+   "inst_date": "1 16 58",
+   "file_date": "5 7 60",
+   "file_time": "",
+   "book": "82",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Equitable Life Assur. Soc. of U.S.",
+   "grantor": "R. O. Anderson",
+   "kind": "Transfer of Lien",
+   "inst_date": "9 2 60",
+   "file_date": "9 7 60",
+   "file_time": "",
+   "book": "4",
+   "page": "218",
+   "remarks": "Lots 8+9, B-2, Ridglea Addn."
+  },
+  {
+   "grantee": "Exeter Corp., The",
+   "grantor": "Robert E. Herzog",
+   "kind": "W.D.",
+   "inst_date": "2 1 61",
+   "file_date": "2 2 61",
+   "file_time": "",
+   "book": "83",
+   "page": "564",
+   "remarks": "Lot 12, + N 33.3 ft. lot 11, B-7 orig. town E-12"
+  },
+  {
+   "grantee": "El Charron Corp.",
+   "grantor": "Beulah D. Sale",
+   "kind": "O&G Lse.",
+   "inst_date": "6 21 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "34",
+   "page": "489",
+   "remarks": "Sec. 23, B-36, T-1S, 205 acres"
+  },
+  {
+   "grantee": "Entity, Inc.",
+   "grantor": "",
+   "kind": "Cert. of Resolution",
+   "inst_date": "11 9 61",
+   "file_date": "11 15 61",
+   "file_time": "",
+   "book": "86",
+   "page": "612",
+   "remarks": "E 240 ac. of Sec. 8, B-35, T-3N"
+  }
+ ],
+ "notes": "Page 99, Reverse General Index to Deeds, Martin County, Texas. Grantee column is a single column. Remaining lines blank. Grantor of last row is a line dash (blank).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1092,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

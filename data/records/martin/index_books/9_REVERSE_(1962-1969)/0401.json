@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 401,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tinere, et ux, M. W.",
+   "grantor": "Paul K. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 10 63",
+   "file_date": "8 12 63",
+   "file_time": "",
+   "book": "93",
+   "page": "235",
+   "remarks": "SW 10 acres of the NW1/4, Sec. 13, B36, T-1-S"
+  },
+  {
+   "grantee": "Terrell, J. V.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "5 1 64",
+   "file_date": "5 4 64",
+   "file_time": "",
+   "book": "95",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrell, J. V.",
+   "grantor": "N. B. Garner",
+   "kind": "Royalty Deed",
+   "inst_date": "2 5 65",
+   "file_date": "2 6 65",
+   "file_time": "",
+   "book": "97",
+   "page": "504",
+   "remarks": "Sec 10, Blk 36, T-1S"
+  },
+  {
+   "grantee": "Terrell, J. V.",
+   "grantor": "N. B. Garner",
+   "kind": "Royalty Deed",
+   "inst_date": "2 5 65",
+   "file_date": "2 6 65",
+   "file_time": "",
+   "book": "97",
+   "page": "505",
+   "remarks": "E/2 sec 44, SW/4 sec 40, Blk 36, T-1N"
+  },
+  {
+   "grantee": "Terrell, J. V.",
+   "grantor": "George B. Gibson",
+   "kind": "Roy. Deed",
+   "inst_date": "7 20 65",
+   "file_date": "7 21 65",
+   "file_time": "",
+   "book": "99",
+   "page": "164",
+   "remarks": "W1/2 of NW1/4, Sec. 2, B.36, T-1-S"
+  },
+  {
+   "grantee": "Terrell, J. V.",
+   "grantor": "George B. Gibson",
+   "kind": "Min. Deed",
+   "inst_date": "7 20 65",
+   "file_date": "7 21 65",
+   "file_time": "",
+   "book": "99",
+   "page": "165",
+   "remarks": "E1/2 of NW1/4, Sec. 2, B.36, T-1-S"
+  },
+  {
+   "grantee": "Terrell, J. V.",
+   "grantor": "George B. Gibson",
+   "kind": "Assign. OB&M Lease, Assign. Overriding Roy.",
+   "inst_date": "7 20 65",
+   "file_date": "7 21 65",
+   "file_time": "",
+   "book": "99",
+   "page": "166",
+   "remarks": "W1/2 NW1/4, Sec. 2, B.36, T-1-S"
+  },
+  {
+   "grantee": "Terrell, J. V.",
+   "grantor": "George B. Gibson",
+   "kind": "Assign. OB&M Lease, Assign. Overriding Roy.",
+   "inst_date": "7 20 65",
+   "file_date": "7 21 65",
+   "file_time": "",
+   "book": "99",
+   "page": "167",
+   "remarks": "NW1/4, Sec. 2, B.36, T-1-S"
+  },
+  {
+   "grantee": "Terrell, John V.",
+   "grantor": "Mike Kjar",
+   "kind": "Roy. Deed Corr.",
+   "inst_date": "9 2 65",
+   "file_date": "9 7 65",
+   "file_time": "",
+   "book": "99",
+   "page": "405",
+   "remarks": "Sec. 16, B.34, T-1-N"
+  },
+  {
+   "grantee": "Terrell, John V.",
+   "grantor": "Mike Kjar",
+   "kind": "Roy. Deed",
+   "inst_date": "9 17 65",
+   "file_date": "9 21 65",
+   "file_time": "",
+   "book": "99",
+   "page": "452",
+   "remarks": "Sec. 16, B.34, T-1-N"
+  },
+  {
+   "grantee": "Terry, et ux, William H., Jr.",
+   "grantor": "Doyle Edmiston, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 14 67",
+   "file_date": "6 15 67",
+   "file_time": "",
+   "book": "107",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrell, J. V., Decd",
+   "grantor": "Estate of",
+   "kind": "Ck Probate",
+   "inst_date": "11 30 67",
+   "file_date": "2 20 68",
+   "file_time": "",
+   "book": "111",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tixier, et al, Allene K.",
+   "grantor": "H. H. Kaderli, et al",
+   "kind": "Affidavit of Heirship, Note Probate Will",
+   "inst_date": "2 29 68",
+   "file_date": "2 29 68",
+   "file_time": "",
+   "book": "111",
+   "page": "298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tixier, et al, Allene K.",
+   "grantor": "H. H. Kaderli, et al",
+   "kind": "Correction Deed",
+   "inst_date": "5 10 68",
+   "file_date": "6 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tutsch, Floyd F.",
+   "grantor": "Dale C. Stokes",
+   "kind": "Power of Attorney",
+   "inst_date": "7 10 68",
+   "file_date": "7 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "330",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31, Reverse General Index to Deeds, Martin County, Texas. Handwritten; some surnames uncertain (Tinere, Tixier, Tutsch). Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1721,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

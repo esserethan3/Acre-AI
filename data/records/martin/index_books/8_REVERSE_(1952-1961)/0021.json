@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 21,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Baxter, R. H.",
+   "grantor": "Murphy H. Baxter",
+   "kind": "Assgn. O&G L",
+   "inst_date": "6 13 61",
+   "file_date": "8 5 61",
+   "file_time": "",
+   "book": "34",
+   "page": "341",
+   "remarks": "SW/4 + N50 ac. of SE/4, 40 ac. of NE/4 Sec. 27, B-36, T-15; acreage figure 230 struck through"
+  },
+  {
+   "grantee": "Baxter, et al Murphy H.",
+   "grantor": "David Fasken, et al",
+   "kind": "Designation of Pooled Unit",
+   "inst_date": "6 14 61",
+   "file_date": "9 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "21",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Baxter, et al R. H.",
+   "grantor": "David Fasken, et al",
+   "kind": "Designation of Pooled Unit",
+   "inst_date": "6 14 61",
+   "file_date": "9 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "21",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Baxter, Murphy H.",
+   "grantor": "Frank E. McNalley, et al",
+   "kind": "Assgn O&G L",
+   "inst_date": "6 5 61",
+   "file_date": "9 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "23",
+   "remarks": "SE/4 Sec 27, B-36, T-15; 30 acres"
+  },
+  {
+   "grantee": "Bayes, Mamie, a Person of Unsound Mind",
+   "grantor": "",
+   "kind": "C/C Probate Proc.",
+   "inst_date": "9 17 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "86",
+   "page": "199",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Baxter, Murphy H.",
+   "grantor": "D. S. Roberts",
+   "kind": "Assgn. O&G L",
+   "inst_date": "11 14 61",
+   "file_date": "11 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "563",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Baxter, Murphy H.",
+   "grantor": "D. S. Roberts",
+   "kind": "",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 15 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column is split into Surname and Given Name. The acreage '230' on the first line is struck through, leaving 40 ac. The last line has only ditto marks and no other data.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 837,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 335,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rumfield, et ux, Cecil W.",
+   "grantor": "Frank L. Inge Jr. et ux",
+   "kind": "W.D.",
+   "inst_date": "12 21 51",
+   "file_date": "1 11 52",
+   "file_time": "",
+   "book": "65",
+   "page": "69",
+   "remarks": "Lot 7, B.2, Clardy Addn"
+  },
+  {
+   "grantee": "Russell, et ux, Verna H.",
+   "grantor": "Martin County Const. Co. Inc",
+   "kind": "W.D.",
+   "inst_date": "6 11 52",
+   "file_date": "7 1 52",
+   "file_time": "",
+   "book": "66",
+   "page": "397",
+   "remarks": "Pt of Lots 3 & 4, Blk 5, Clardy add"
+  },
+  {
+   "grantee": "Russell, et al, C. L.",
+   "grantor": "A. C. Woodward",
+   "kind": "W.D.",
+   "inst_date": "9 20 54",
+   "file_date": "10 9 54",
+   "file_time": "",
+   "book": "71",
+   "page": "401",
+   "remarks": "Sec. 4, B-37, T-2N; Sec. 1, B-37, T-2N"
+  },
+  {
+   "grantee": "Russell, et al, C. L.",
+   "grantor": "C. W. Hollingsworth, et al, Trustee",
+   "kind": "W.D.",
+   "inst_date": "9 20 54",
+   "file_date": "10 9 54",
+   "file_time": "",
+   "book": "71",
+   "page": "405",
+   "remarks": "Sec. 4, B-37, T-2N; 3.21 acres"
+  },
+  {
+   "grantee": "Russell, et al, C. L.",
+   "grantor": "A. C. Woodward",
+   "kind": "W.D.",
+   "inst_date": "9 20 54",
+   "file_date": "10 9 54",
+   "file_time": "",
+   "book": "71",
+   "page": "408",
+   "remarks": "Sec. 4, B-37, T-2N; .276 acres"
+  },
+  {
+   "grantee": "Russell, et al, C. L.",
+   "grantor": "A. C. Woodward",
+   "kind": "QCD",
+   "inst_date": "10 8 54",
+   "file_date": "10 23 54",
+   "file_time": "",
+   "book": "71",
+   "page": "429",
+   "remarks": "Sec. 4, B-37, T-2N"
+  },
+  {
+   "grantee": "Russell, et al, Wilma H.",
+   "grantor": "W. E. Hazlewood, et ux",
+   "kind": "Assign.",
+   "inst_date": "4 1 55",
+   "file_date": "6 9 55",
+   "file_time": "",
+   "book": "72",
+   "page": "523",
+   "remarks": ""
+  },
+  {
+   "grantee": "Rutherford, et al, P. R.",
+   "grantor": "F. L. Houghton, Jr.",
+   "kind": "O,G&M L",
+   "inst_date": "10 27 55",
+   "file_date": "12 12 55",
+   "file_time": "",
+   "book": "27",
+   "page": "161",
+   "remarks": "Labor 13, League 259, Borden Co. School land; 177.12"
+  },
+  {
+   "grantee": "Rutherford, P. R., Jr.",
+   "grantor": "F. L. Houghton, Jr.",
+   "kind": "Min. D.",
+   "inst_date": "10 28 55",
+   "file_date": "12 21 55",
+   "file_time": "",
+   "book": "73",
+   "page": "337",
+   "remarks": "Labor 13, League 259, Borden Co. School land; 177.12"
+  },
+  {
+   "grantee": "Rutter, A. N.",
+   "grantor": "Rutter Royalty Co.",
+   "kind": "Conveyance",
+   "inst_date": "11 12 57",
+   "file_date": "11 22 57",
+   "file_time": "",
+   "book": "76",
+   "page": "244",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, et al, Wilma",
+   "grantor": "W. E. Hazlewood, et ux",
+   "kind": "Min. D.",
+   "inst_date": "1 15 58",
+   "file_date": "1 15 58",
+   "file_time": "",
+   "book": "76",
+   "page": "372",
+   "remarks": "Sec. 47, W\u00bd Sec. 48, B-37, T-1N; NW\u00bc Sec. 2, B-37, T-1S; 1126.00"
+  },
+  {
+   "grantee": "Rudescal, et al, John L.",
+   "grantor": "Pan American Pet Corp",
+   "kind": "Rel. O&G L",
+   "inst_date": "11 5 58",
+   "file_date": "11 13 58",
+   "file_time": "",
+   "book": "30",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, et al, C. L.",
+   "grantor": "A. C. Woodward",
+   "kind": "Rel. V L",
+   "inst_date": "3 14 56",
+   "file_date": "8 21 59",
+   "file_time": "",
+   "book": "80",
+   "page": "350",
+   "remarks": "Sec. 4, B-37, T-2N & Sec. 1, B-37, T-2N"
+  },
+  {
+   "grantee": "Russell, Lottie Hamilton",
+   "grantor": "Veterans Land Board of Texas",
+   "kind": "Contract of Sale/Purchase",
+   "inst_date": "1 13 60",
+   "file_date": "1 12 60",
+   "file_time": "",
+   "book": "81",
+   "page": "260",
+   "remarks": "SE\u00bc Sec. 21, B-36, T-3N"
+  },
+  {
+   "grantee": "Rubio, et ux, Petra G.",
+   "grantor": "Pearl Shelburn, et vir",
+   "kind": "W.D.",
+   "inst_date": "1 31 60",
+   "file_date": "2 1 60",
+   "file_time": "",
+   "book": "81",
+   "page": "310",
+   "remarks": "Lot 13, B-48, Stanton"
+  },
+  {
+   "grantee": "Rutherford, Michael Giles",
+   "grantor": "The National Bank of Commerce of Houston, et al, Trustees",
+   "kind": "Assign.",
+   "inst_date": "6 24 60",
+   "file_date": "6 27 60",
+   "file_time": "",
+   "book": "82",
+   "page": "440",
+   "remarks": "Labor 13, League 259, Borden Co. School land; 177.12"
+  },
+  {
+   "grantee": "Rutledge, James Henry",
+   "grantor": "C. H. Good, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 19 60",
+   "file_date": "10 29 60",
+   "file_time": "",
+   "book": "83",
+   "page": "183",
+   "remarks": "SW\u00bc Sec. 27, SE\u00bc Sec. 27, B-37, T-1S"
+  },
+  {
+   "grantee": "Russell, et ux, C. L.",
+   "grantor": "Honolulu Oil Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 19 60",
+   "file_date": "1 7 61",
+   "file_time": "",
+   "book": "33",
+   "page": "213",
+   "remarks": "(See Vol. 24, Page 135)"
+  },
+  {
+   "grantee": "Russell, et al, C. L.",
+   "grantor": "L. R. French, Jr.",
+   "kind": "Rel. O&G L",
+   "inst_date": "3 9 61",
+   "file_date": "3 10 61",
+   "file_time": "",
+   "book": "33",
+   "page": "354",
+   "remarks": "SE\u00bc Sec. 1, B-37, T-1N"
+  }
+ ],
+ "notes": "Page 97, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Surname R section (Rumfield to Russell). Remaining lines blank. Hand-written entries; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2280,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

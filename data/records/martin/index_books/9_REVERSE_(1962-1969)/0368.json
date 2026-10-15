@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 368,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Shoemaker, T.R.",
+   "grantor": "The Colorado River Municipal Water District",
+   "kind": "Release",
+   "inst_date": "2 2 68",
+   "file_date": "3 19 68",
+   "file_time": "",
+   "book": "111",
+   "page": "481",
+   "remarks": "N/4, Sec. 40, Blk. 37, T-1N"
+  },
+  {
+   "grantee": "Shorter, et al, R. J.",
+   "grantor": "Estate of Russell Maguire, et al",
+   "kind": "Release",
+   "inst_date": "1 29 68",
+   "file_date": "3 29 68",
+   "file_time": "",
+   "book": "45",
+   "page": "507",
+   "remarks": "E/2 Sec. ?, Blk. 34, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Schulke, et al, Cecil, Individ. as Agent and Atty. in Fact",
+   "grantor": "O. B. Cave, et al",
+   "kind": "MJML",
+   "inst_date": "6 3 68",
+   "file_date": "6 6 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "527",
+   "remarks": "N/2 Lot 11 + all of Lot 12, Blk 6, Park Place Addn, Stanton"
+  },
+  {
+   "grantee": "Schulke, et al, Louise by Agent & Atty in Fact",
+   "grantor": "O. B. Cave, et al",
+   "kind": "M&ML",
+   "inst_date": "6 3 68",
+   "file_date": "6 6 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "527",
+   "remarks": "N/2 Lot 11 + all Lot 12, Blk 6, Park Place Addn, Stanton"
+  },
+  {
+   "grantee": "Shorter, et al, Helen Boyce",
+   "grantor": "Tejota Oil Co.",
+   "kind": "Release",
+   "inst_date": "6 13 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shofner, et al, Kathleen",
+   "grantor": "Doris Jean Foster, et vir",
+   "kind": "Min. Deed",
+   "inst_date": "5 31 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shofner, et al, Kathleen",
+   "grantor": "Sybil Parham, et vir",
+   "kind": "Min. Deed",
+   "inst_date": "5 31 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shofner, et al, Kathleen",
+   "grantor": "Genevieve Eoff, et vir",
+   "kind": "Min. Deed",
+   "inst_date": "5 31 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "409",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 9 at top left. Grantee surname and given name in separate columns. Remaining lines blank. No file time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 997,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

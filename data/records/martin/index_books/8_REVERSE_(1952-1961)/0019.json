@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 19,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Barber, J. Dell",
+   "grantor": "M. E. Smith, Jr., et al",
+   "kind": "O&G Lse",
+   "inst_date": "7 22 61",
+   "file_date": "9 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "56",
+   "remarks": "W 1/2 Sec. 23, B-34, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Barber, J. Dell",
+   "grantor": "M. E. Smith, Jr., et al",
+   "kind": "O&G Lse",
+   "inst_date": "7 22 61",
+   "file_date": "9 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "58",
+   "remarks": "E 1/2 Sec. 23, B-34, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Barnhill, Lavada",
+   "grantor": "Elvis Brewer, et al",
+   "kind": "W.D.",
+   "inst_date": "9 24 61",
+   "file_date": "10 7 61",
+   "file_time": "",
+   "book": "86",
+   "page": "324",
+   "remarks": "Pt. Sec. 14, B-36, T-1S; 1 acre"
+  }
+ ],
+ "notes": "Page number 13. Heading: Reverse General Index to Deeds, Martin County, Texas. Kind of instrument for the first two rows is written like '08M L' and is a best guess (O&G Lse). Rest of page blank. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 453,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

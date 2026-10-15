@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 47,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Baptist Church of Stanton, First",
+   "grantor": "Anita M. De Lay",
+   "kind": "W.D.",
+   "inst_date": "4 20 61",
+   "file_date": "5 10 61",
+   "file_time": "",
+   "book": "84",
+   "page": "595",
+   "remarks": "Lot 15, B-17, Stanton"
+  },
+  {
+   "grantee": "Blanco Oil Co., et al",
+   "grantor": "J. E. Jones Drilling Co.",
+   "kind": "Assign. O&G L",
+   "inst_date": "5 12 61",
+   "file_date": "5 16 61",
+   "file_time": "",
+   "book": "85",
+   "page": "25",
+   "remarks": "Sec. 13, B-35, T-1N; N1/2 of SW1/4"
+  },
+  {
+   "grantee": "Blanco Oil Co., et al",
+   "grantor": "J. E. Jones d/b/a J. E. Jones Drilling Co.",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 1 61",
+   "file_date": "7 14 61",
+   "file_time": "",
+   "book": "85",
+   "page": "445",
+   "remarks": "S/2 sec 1, B-35, T-1S"
+  },
+  {
+   "grantee": "Blanco Oil Co., et al",
+   "grantor": "J. E. Jones d/b/a J. E. Jones Drilling Co.",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 6 61",
+   "file_date": "7 25 61",
+   "file_time": "",
+   "book": "85",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Basin Oil Co.",
+   "grantor": "Jack Borolin, et ux",
+   "kind": "O&G M L",
+   "inst_date": "8 7 61",
+   "file_date": "8 9 61",
+   "file_time": "",
+   "book": "34",
+   "page": "356",
+   "remarks": "SW1/4 Sec. 13, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Blanco Oil Co., et al",
+   "grantor": "Dean H. Stotty",
+   "kind": "Assign. O&G L",
+   "inst_date": "8 17 61",
+   "file_date": "8 22 61",
+   "file_time": "",
+   "book": "86",
+   "page": "54",
+   "remarks": "NW1/4 Sec. 6, B-34, T-1N"
+  },
+  {
+   "grantee": "Bauer + Cockrell",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "8 29 61",
+   "file_date": "9 9 61",
+   "file_time": "",
+   "book": "86",
+   "page": "166",
+   "remarks": "Survey 74, B-B, B+C Survey"
+  },
+  {
+   "grantee": "Bauer + Cockrell",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "8 29 61",
+   "file_date": "9 9 61",
+   "file_time": "",
+   "book": "86",
+   "page": "167",
+   "remarks": "Survey 75, B-B, B+C Survey"
+  },
+  {
+   "grantee": "Baptist Church, Stanton, Tx., First",
+   "grantor": "B. F. White, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 6 61",
+   "file_date": "11 8 61",
+   "file_time": "",
+   "book": "86",
+   "page": "464",
+   "remarks": "Lots 6-7, B-A, North Stanton"
+  },
+  {
+   "grantee": "B & A Oil Producers",
+   "grantor": "George W. Echols",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 12 61",
+   "file_date": "11 13 61",
+   "file_time": "",
+   "book": "86",
+   "page": "494",
+   "remarks": "Sec. 27, B-36, T-1S"
+  },
+  {
+   "grantee": "B & A Oil Producers",
+   "grantor": "Frank E. McNally, et al",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 3 61",
+   "file_date": "11 13 61",
+   "file_time": "",
+   "book": "86",
+   "page": "496",
+   "remarks": "540 ac. of NE 1/4 Sec. 27, B-36, T-1S"
+  },
+  {
+   "grantee": "Baptist Church, Stanton, First",
+   "grantor": "B. F. White, et al",
+   "kind": "Rd. V L",
+   "inst_date": "12 7 61",
+   "file_date": "12 12 61",
+   "file_time": "",
+   "book": "87",
+   "page": "71",
+   "remarks": "Lots 11, 12, 13 + 14, B-17, Stanton"
+  }
+ ],
+ "notes": "Page 79, Reverse General Index to Deeds, Martin County, Texas. Two lines under the first entry are crossed out and marked 'Error' in the margin; they were omitted. Some description text is struck through in the Baptist Church (B. F. White) line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1457,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

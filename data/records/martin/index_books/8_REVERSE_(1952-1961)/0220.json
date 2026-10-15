@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 220,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described deed index layout. It is a Cott Universal Index sheet, 'Frequently Occurring Corporations, Firms, Etc.', with the columns Column 2 / PAGE / Enter Names First in Column 1 / PAGE. It has no grantee, grantor, kind, date, book or page columns, so no deed rows can be transcribed. The handwritten entries are index references only: 'Martin County' page 113 (remark 'also 21', next to section M, Page 101); 'Martin County Court Co.' page 101; 'The Public' page 111 (in the P/Q/R block). The section letters printed at right are L (Page 99), M (101), N (103), O (105), P (107), Q, and R (109). The footer reads 'The Geo. D. Barnard Company, Dallas, Texas'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 285,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

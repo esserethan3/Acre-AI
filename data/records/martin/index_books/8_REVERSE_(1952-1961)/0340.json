@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 340,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sale, Beulah D.",
+   "grantor": "Ronald C. Tom, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 6 54",
+   "file_date": "12 23 54",
+   "file_time": "",
+   "book": "72",
+   "page": "15",
+   "remarks": "Lot 7, B-32, Stanton"
+  },
+  {
+   "grantee": "Salazar, Frank B.",
+   "grantor": "Mrs. F. R. Higgins",
+   "kind": "W.D.",
+   "inst_date": "12 5 56",
+   "file_date": "12 27 56",
+   "file_time": "",
+   "book": "75",
+   "page": "82",
+   "remarks": "Lot 9, B-15, Aekely"
+  },
+  {
+   "grantee": "Sale, J.C.",
+   "grantor": "Delmar Hamm",
+   "kind": "M+ML assign.",
+   "inst_date": "11 19 57",
+   "file_date": "2 20 58",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "63",
+   "remarks": "Lots 9+10 of Blk 11, B-7, Stanton"
+  },
+  {
+   "grantee": "St. Germain, R.J.",
+   "grantor": "James A. Price",
+   "kind": "Roy. D.",
+   "inst_date": "4 18 58",
+   "file_date": "5 1 58",
+   "file_time": "",
+   "book": "77",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, Woodford",
+   "grantor": "Sale Sub-Division",
+   "kind": "Restrictions + Protective Covenants",
+   "inst_date": "12 30 58",
+   "file_date": "2 9 59",
+   "file_time": "",
+   "book": "79",
+   "page": "361",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Saenz, Felipe",
+   "grantor": "George G. Lewis, et ux",
+   "kind": "Q-C D",
+   "inst_date": "4 13 59",
+   "file_date": "4 13 59",
+   "file_time": "",
+   "book": "79",
+   "page": "510",
+   "remarks": "Lots 2, 3, 4, 5+6, B-E, Bell addn."
+  },
+  {
+   "grantee": "Sale, et ux, J.W.",
+   "grantor": "S. W. Wheeler, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 13 58",
+   "file_date": "5 2 59",
+   "file_time": "",
+   "book": "80",
+   "page": "6",
+   "remarks": "B-11+12, Dickason addn"
+  },
+  {
+   "grantee": "Sale, J.C.",
+   "grantor": "Annie R. Miller",
+   "kind": "W.D.",
+   "inst_date": "7 6 59",
+   "file_date": "8 18 59",
+   "file_time": "",
+   "book": "80",
+   "page": "346",
+   "remarks": "E\u00bd Lot 1, B-34, Evergreen Cemetery"
+  },
+  {
+   "grantee": "Saleh, John, Odette + Sam",
+   "grantor": "Bill + Dox Balch",
+   "kind": "W.D.",
+   "inst_date": "1 6 60",
+   "file_date": "1 8 60",
+   "file_time": "",
+   "book": "81",
+   "page": "446",
+   "remarks": "Sec. 29, B-56, T-2N; 306.3 acres"
+  },
+  {
+   "grantee": "Sale, et ux, J.W.",
+   "grantor": "Guy A. Eiland, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 5 59",
+   "file_date": "4 4 60",
+   "file_time": "",
+   "book": "81",
+   "page": "570",
+   "remarks": "S\u00bd of E\u00bd, B-E, North Stanton"
+  },
+  {
+   "grantee": "St. Germain, R.J., Jr.",
+   "grantor": "Fay Warner, Ind + Exec.",
+   "kind": "OG+ML",
+   "inst_date": "4 30 60",
+   "file_date": "5 3 60",
+   "file_time": "",
+   "book": "32",
+   "page": "96",
+   "remarks": "Lobars 12+13, League 266, Kent Co. Sch. land; 354 acres"
+  },
+  {
+   "grantee": "Sample, et al, R.H., et ux",
+   "grantor": "Bidwell Oil Co.",
+   "kind": "Rel. OGL",
+   "inst_date": "4 16 60",
+   "file_date": "5 6 60",
+   "file_time": "",
+   "book": "32",
+   "page": "105",
+   "remarks": "NE\u00bc Sec. 56, B-A, B1C Survey"
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Handwritten; some entries uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1390,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

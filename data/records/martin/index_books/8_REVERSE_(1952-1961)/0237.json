@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 237,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Madison, et ux, Lois",
+   "grantor": "Gulf Oil Corp",
+   "kind": "Rel.",
+   "inst_date": "11 13 58",
+   "file_date": "11 18 58",
+   "file_time": "",
+   "book": "30",
+   "page": "87",
+   "remarks": "(See Vol 20, Page 594)"
+  },
+  {
+   "grantee": "Mabrey, et al, Robert A.",
+   "grantor": "Pan American Pet Corp",
+   "kind": "Rel. O&G L",
+   "inst_date": "2 19 59",
+   "file_date": "2 24 59",
+   "file_time": "",
+   "book": "30",
+   "page": "260",
+   "remarks": "Lots 1,2,13, B-10, Orig. town, Aberly; .48"
+  },
+  {
+   "grantee": "Madison, et ux, Dick R.",
+   "grantor": "Jack Cowan, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 25 59",
+   "file_date": "3 2 59",
+   "file_time": "",
+   "book": "79",
+   "page": "423",
+   "remarks": "Lot 8, & N1/2 lot 7, B-2, Sunset Plan"
+  },
+  {
+   "grantee": "Madison, G. L., Jr.",
+   "grantor": "E. H. Aker, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 28 59",
+   "file_date": "12 10 59",
+   "file_time": "",
+   "book": "81",
+   "page": "154",
+   "remarks": "Lot 8, B-4, Ridgelea Addn."
+  },
+  {
+   "grantee": "Madison, E. P.",
+   "grantor": "P. N. Obrient",
+   "kind": "Contract",
+   "inst_date": "11 6 59",
+   "file_date": "1 5 60",
+   "file_time": "",
+   "book": "81",
+   "page": "235",
+   "remarks": "NW1/4 Sec. 37, B-35, T-1N; 160"
+  },
+  {
+   "grantee": "Madison, E. P.",
+   "grantor": "P. N. Obrient",
+   "kind": "W.D.",
+   "inst_date": "1 12 60",
+   "file_date": "1 12 60",
+   "file_time": "",
+   "book": "81",
+   "page": "265",
+   "remarks": "NW1/4 Sec. 37, B-35, T-1N"
+  },
+  {
+   "grantee": "Maguire, Russell",
+   "grantor": "Jerry Covington",
+   "kind": "Partial assignment of Royalty",
+   "inst_date": "3 1 60",
+   "file_date": "3 16 60",
+   "file_time": "",
+   "book": "81",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, et ux, Louie V.",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "2 28 60",
+   "file_date": "3 24 60",
+   "file_time": "",
+   "book": "31",
+   "page": "519",
+   "remarks": "NW1/4 Sec. 10, B-36, T-1N"
+  },
+  {
+   "grantee": "Madison, G. L.",
+   "grantor": "Harold C. Price",
+   "kind": "Rel O+G",
+   "inst_date": "7 1 60",
+   "file_date": "7 7 60",
+   "file_time": "",
+   "book": "32",
+   "page": "285",
+   "remarks": "NW/4, Sect 27 Blk 36-T-2N; 160"
+  },
+  {
+   "grantee": "Madison, G. L.",
+   "grantor": "Dick R. Madison",
+   "kind": "W.D.",
+   "inst_date": "4 1 60",
+   "file_date": "9 16 60",
+   "file_time": "",
+   "book": "83",
+   "page": "72",
+   "remarks": "SE1/4 Sec 17 Blk 36, T-2-N, T&P; 26 2/3"
+  },
+  {
+   "grantee": "Madison, G. L., Jr.",
+   "grantor": "John M. Hale",
+   "kind": "Deed of R/W",
+   "inst_date": "9 1 60",
+   "file_date": "10 5 60",
+   "file_time": "",
+   "book": "83",
+   "page": "142",
+   "remarks": "SW1/4 Sec. 27, B-36, T-2N; 6"
+  },
+  {
+   "grantee": "Madison, Lois",
+   "grantor": "Daisy Lloyd, et al",
+   "kind": "W.D.",
+   "inst_date": "9 15 60",
+   "file_date": "10 13 60",
+   "file_time": "",
+   "book": "83",
+   "page": "153",
+   "remarks": "NE1/4 Sec. 29, B-37, T-2N"
+  },
+  {
+   "grantee": "Madison, Lois, et ux",
+   "grantor": "The Atlantic Refining Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "2 1 61",
+   "file_date": "2 21 61",
+   "file_time": "",
+   "book": "33",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mabee, et al, J. E.",
+   "grantor": "Hugh M. Foster, Jr.",
+   "kind": "C/C Judgment",
+   "inst_date": "2 17 61",
+   "file_date": "2 18 61",
+   "file_time": "",
+   "book": "84",
+   "page": "181",
+   "remarks": "Sec. 13, B-38, T-1S"
+  },
+  {
+   "grantee": "Madison, E. P.",
+   "grantor": "D. H. Hoover, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 12 61",
+   "file_date": "5 12 61",
+   "file_time": "",
+   "book": "85",
+   "page": "1",
+   "remarks": "NE/4 of sec 5, Blk 35 1N"
+  },
+  {
+   "grantee": "Madison, Louie V.",
+   "grantor": "Veterans' Land Board of Texas",
+   "kind": "Rel.",
+   "inst_date": "5 16 61",
+   "file_date": "5 19 61",
+   "file_time": "",
+   "book": "85",
+   "page": "68",
+   "remarks": "NW1/4 Sec. 10, B-36, T-1N; 160"
+  },
+  {
+   "grantee": "Madison, Lois",
+   "grantor": "Tommie Newton White, et vir",
+   "kind": "W.D.",
+   "inst_date": "9 13 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "241",
+   "remarks": "Lot 3, B-21, Orig. Town"
+  },
+  {
+   "grantee": "Madison, G. L., Jr.",
+   "grantor": "Dick R. Madison",
+   "kind": "W.D.",
+   "inst_date": "10 25 61",
+   "file_date": "10 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "417",
+   "remarks": "Sec. 17, B-36, T-2N"
+  },
+  {
+   "grantee": "Madison, G. L., Sr.",
+   "grantor": "Dick R. Madison",
+   "kind": "Q-C Deed",
+   "inst_date": "10 25 61",
+   "file_date": "10 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "418",
+   "remarks": "Sec. 27, B-36, T-2N"
+  },
+  {
+   "grantee": "Madison, E. P.",
+   "grantor": "Roy Phillips, et ux",
+   "kind": "Q-C Deed",
+   "inst_date": "9 11 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "86",
+   "page": "468",
+   "remarks": "SE1/4 Sec. 24, B-35, T-2N; 120"
+  },
+  {
+   "grantee": "Mabee, et al, Guy",
+   "grantor": "L. E. Mabee, et al",
+   "kind": "Div. of Partnership Property",
+   "inst_date": "7 11 61",
+   "file_date": "12 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mabee, et al, L. E.",
+   "grantor": "L. E. Mabee, et al",
+   "kind": "Div. of Partnership Property",
+   "inst_date": "7 11 61",
+   "file_date": "12 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "593",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 17 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include description of land, No. of acres (put in remarks). No hour/minute columns. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2513,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

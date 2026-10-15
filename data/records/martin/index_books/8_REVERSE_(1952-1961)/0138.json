@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 138,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "John L. Cox",
+   "kind": "Partial Assign.",
+   "inst_date": "9 22 61",
+   "file_date": "9 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "238",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "9 25 61",
+   "file_date": "9 30 61",
+   "file_time": "",
+   "book": "86",
+   "page": "294",
+   "remarks": "pt. Sec. 21, B-36, T-1S; 14.3 acres"
+  },
+  {
+   "grantee": "Gibson, et al, George R.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "9 23 61",
+   "file_date": "9 30 61",
+   "file_time": "",
+   "book": "86",
+   "page": "296",
+   "remarks": "pt. Sec. 21, B-36, T-1S"
+  },
+  {
+   "grantee": "Gibson, Kenneth",
+   "grantor": "F. A. Forrest, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 10 61",
+   "file_date": "10 19 61",
+   "file_time": "",
+   "book": "86",
+   "page": "345",
+   "remarks": "Sec. 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Gibson, George K.",
+   "grantor": "J. K. Barfield, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "10 25 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "407",
+   "remarks": "Sec. 40, 42, 44, B-35, T-1N"
+  },
+  {
+   "grantee": "Gibson, et al, George K.",
+   "grantor": "Flora N. Warley",
+   "kind": "Ratification of O&G L",
+   "inst_date": "11 4 61",
+   "file_date": "11 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "541",
+   "remarks": "SE-1/4 & pt. SW 1/4 Sec. 28, B-36, T-1S; 290 acres"
+  },
+  {
+   "grantee": "Gibson, et al, George K.",
+   "grantor": "Mary Louise Whitley",
+   "kind": "Ratification of O&G L",
+   "inst_date": "11 8 61",
+   "file_date": "11 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "544",
+   "remarks": "SE 1/4 & pt. SW 1/4 Sec. 28, B-36, T-1S; 290 acres"
+  },
+  {
+   "grantee": "Gibson, et al, George K.",
+   "grantor": "H. L. Harrison",
+   "kind": "Gas Processing Royalty Pmt?",
+   "inst_date": "11 17 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, Martin L.",
+   "grantor": "Leonard D. Gibson, et al",
+   "kind": "Power of Attorney",
+   "inst_date": "11 15 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "S. M. Wilkinson, et al",
+   "kind": "Oil & Mn L",
+   "inst_date": "10 4 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "127",
+   "remarks": "NW 1/4 Sec. 2, B-36, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "State Nat'l Bank, Big Spring",
+   "kind": "Subord.",
+   "inst_date": "11 2 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "129",
+   "remarks": "NW 1/4 Sec. 2, B-36, T-1S"
+  },
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord.",
+   "inst_date": "10 30 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "130",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gibson, et al, George R.",
+   "grantor": "B. W. Clements, et ux",
+   "kind": "Ratification of O&G L",
+   "inst_date": "11 1 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "135",
+   "remarks": "W 1/2 of NW 1/4 Sec. 2, B-36, T-1S"
+  },
+  {
+   "grantee": "Gibson, George R.",
+   "grantor": "H. L. Harrison",
+   "kind": "Production Payment",
+   "inst_date": "12 11 61",
+   "file_date": "12 19 61",
+   "file_time": "",
+   "book": "87",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, et al, Martin L. & Carl P.",
+   "grantor": "Leonard D. Gibson, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 19 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "87",
+   "page": "105",
+   "remarks": "S 1/2 Sec. 9, B-36, T-1N"
+  },
+  {
+   "grantee": "Gibson, et al, Marion M. & Charles Duane",
+   "grantor": "Leonard D. Gibson, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 19 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "87",
+   "page": "105",
+   "remarks": "S 1/2 Sec. 9, B-36, T-1N"
+  },
+  {
+   "grantee": "Gibson, et al, Michael Allen",
+   "grantor": "Leonard D. Gibson, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 19 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "87",
+   "page": "105",
+   "remarks": "S 1/2 Sec. 9, B-36, T-1N"
+  }
+ ],
+ "notes": "Heading: 'REVERSE' handwritten over struck 'DIRECT' GENERAL INDEX TO DEEDS, Martin County, Texas; page number 35. Headings corrected by hand to GRANTEE / GRANTOR. Several handwritten words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2017,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

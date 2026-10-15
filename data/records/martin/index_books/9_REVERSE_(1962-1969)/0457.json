@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 457,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Y Corporation, a Texas Corporation",
+   "grantor": "L. R. Trunch, Jr.",
+   "kind": "Conveyance of Prod. Payment",
+   "inst_date": "12 20 67",
+   "file_date": "12 30 67",
+   "file_time": "",
+   "book": "110",
+   "page": "309",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: REVERSE GENERAL INDEX TO DEEDS - Martin County, Texas; page number 87. Only one entry on the page; the rest of the ruled lines are blank. The grantee is written in a single entry spanning the surname and given name columns, and the first letter of the grantee may be 'Y' (partially unclear). The grantor surname is uncertain (read as 'Trunch'). No Hour/Min filing columns are printed on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 279,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01H2mTMnKg4KA1deD9J1KWYt"
+ },
+ "read": "2026-10-15 15:12"
+}

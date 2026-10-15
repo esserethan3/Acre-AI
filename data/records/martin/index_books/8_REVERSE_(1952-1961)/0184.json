@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 184,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hurt, Harry",
+   "grantor": "Francis A. Callery",
+   "kind": "Power of attorney",
+   "inst_date": "11 21 49",
+   "file_date": "1 7 52",
+   "file_time": "",
+   "book": "64",
+   "page": "469",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hurt, Harry",
+   "grantor": "Francis A. Callery",
+   "kind": "Revocation of Power Atty",
+   "inst_date": "12 28 51",
+   "file_date": "1 11 52",
+   "file_time": "",
+   "book": "65",
+   "page": "61",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hurt, et ux, Harry H.",
+   "grantor": "Sinclair oil & Gas Co.",
+   "kind": "Rel.",
+   "inst_date": "1 12 54",
+   "file_date": "1 18 54",
+   "file_time": "",
+   "book": "24",
+   "page": "519",
+   "remarks": "SW1/4 Sec. 25, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Hunt, R.C., Trustee",
+   "grantor": "Wilma McDonnell, et al",
+   "kind": "Min D.",
+   "inst_date": "5 4 55",
+   "file_date": "5 21 55",
+   "file_time": "",
+   "book": "72",
+   "page": "495",
+   "remarks": "SW1/4 Sec. 25, B-35, T-3N"
+  },
+  {
+   "grantee": "Husband, etal, Polly",
+   "grantor": "Daniel R. Bullard, etal",
+   "kind": "Cont. & assgn.",
+   "inst_date": "9 1 53",
+   "file_date": "6 23 55 / 7 2 55",
+   "file_time": "",
+   "book": "72 / 26",
+   "page": "558 / 248",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hunt, R.C.",
+   "grantor": "Coronet Investment Co., etal",
+   "kind": "W.D.",
+   "inst_date": "1 14 59",
+   "file_date": "2 4 59",
+   "file_time": "",
+   "book": "79",
+   "page": "338",
+   "remarks": "NE1/4 Sec. 32, B-35, T-3N; 161.7 acres"
+  },
+  {
+   "grantee": "Hunt, Robert R.",
+   "grantor": "Coronet Investment Co., etal",
+   "kind": "W.D.",
+   "inst_date": "1 14 59",
+   "file_date": "2 4 59",
+   "file_time": "",
+   "book": "79",
+   "page": "344",
+   "remarks": "SE1/4 Sec. 32, B-35, T-3N; 161.7 acres"
+  },
+  {
+   "grantee": "Hunt, Robert R.",
+   "grantor": "R.C. Hunt",
+   "kind": "M.M.L.",
+   "inst_date": "2 12 59",
+   "file_date": "2 13 59",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "112",
+   "remarks": "NE1/4 Sec. 32, B-35, T-3N"
+  },
+  {
+   "grantee": "Hunt, et ux, Harry H.",
+   "grantor": "Standard oil Co. of Texas",
+   "kind": "Rel.",
+   "inst_date": "7 21 59",
+   "file_date": "9 1 59",
+   "file_time": "",
+   "book": "31",
+   "page": "113",
+   "remarks": "(See Vol 27 Page 519)"
+  },
+  {
+   "grantee": "Hunt, R.C.",
+   "grantor": "Charlie Gauttney, etal",
+   "kind": "Power of attorney",
+   "inst_date": "6 16 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "496",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 71, Reverse General Index to Deeds, Martin County, Texas. Hurt/Hunt surnames, handwriting uncertain. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1151,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

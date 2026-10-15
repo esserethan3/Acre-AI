@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 380,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stanton, City of",
+   "grantor": "Harry Billington, et ux",
+   "kind": "Dedication",
+   "inst_date": "2 19 52",
+   "file_date": "2 19 52",
+   "file_time": "",
+   "book": "65",
+   "page": "286",
+   "remarks": "Sec 23, B-36, T-1S"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 89. Only one entry on the page; the rest of the lines are blank. The land description has a small handwritten note above it, possibly 'O+G', which is unclear. The 'Hour' and 'Min' columns are not printed on this page. The No. of Acres or Lot or Blk column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 240,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

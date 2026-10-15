@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 276,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Newmont Oil Co.",
+   "grantor": "Humble Oil + Ref. Co.",
+   "kind": "Rel.",
+   "inst_date": "11 25 59",
+   "file_date": "1 2 60",
+   "file_time": "",
+   "book": "31",
+   "page": "319",
+   "remarks": "E\u00bd Sec. 45 B-35, T-4N; 320 acres"
+  },
+  {
+   "grantee": "Norton Properties, The",
+   "grantor": "Humble Oil + Ref. Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 17 60",
+   "file_date": "7 26 60",
+   "file_time": "",
+   "book": "32",
+   "page": "544",
+   "remarks": "NE-\u00bc Sec. 11, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Noranda Oil Corp, et al",
+   "grantor": "Richard A. Combs",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 21 60",
+   "file_date": "11 2 60",
+   "file_time": "",
+   "book": "33",
+   "page": "31",
+   "remarks": "E\u00bd Sec. 8, B-35, T-1N"
+  },
+  {
+   "grantee": "Noranda Oil Corp, et al",
+   "grantor": "Richard A. Combs",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 21 60",
+   "file_date": "11 2 60",
+   "file_time": "",
+   "book": "33",
+   "page": "32",
+   "remarks": "W\u00bd Sec. 8, B-35, T-1N"
+  },
+  {
+   "grantee": "Northern Natural Gas Co.",
+   "grantor": "Permian Basin Pipeline Co.",
+   "kind": "Deed + Bill of Sale, assign. Easements + R/W",
+   "inst_date": "12 30 60",
+   "file_date": "1 21 61",
+   "file_time": "",
+   "book": "83",
+   "page": "484",
+   "remarks": ""
+  },
+  {
+   "grantee": "Northern Natural Gas Co.",
+   "grantor": "Permian Basin Pipeline Co.",
+   "kind": "Assign. Easements + R/W",
+   "inst_date": "12 30 60",
+   "file_date": "2 26 61",
+   "file_time": "",
+   "book": "84",
+   "page": "197",
+   "remarks": "See Rcvrs"
+  },
+  {
+   "grantee": "Northern Natural Gas Co.",
+   "grantor": "Permian Basin Pipeline Co.",
+   "kind": "Assign. Easements + R/W",
+   "inst_date": "12 30 60",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "498",
+   "remarks": "See Rcvrs"
+  },
+  {
+   "grantee": "Norton Properties, The",
+   "grantor": "Humble Oil + Ref. Co.",
+   "kind": "Rel. O&G",
+   "inst_date": "10 11 61",
+   "file_date": "10 14 61",
+   "file_time": "",
+   "book": "35",
+   "page": "357",
+   "remarks": "See Vol. 29 pgs. 104 & 10?"
+  }
+ ],
+ "notes": "Page number 103. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; many readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 977,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

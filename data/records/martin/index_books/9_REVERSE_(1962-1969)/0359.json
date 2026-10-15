@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 359,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "St. Germain, Isabel D., Trust for Beverly Jean St. Germain",
+   "grantor": "Telba Corp.",
+   "kind": "Assign.",
+   "inst_date": "12 21 64",
+   "file_date": "1 2 65",
+   "file_time": "",
+   "book": "97",
+   "page": "369",
+   "remarks": "Description of land: see record"
+  },
+  {
+   "grantee": "St. Germain, et al, Germain Fadrique, Trust for Raymond J., Jr.",
+   "grantor": "Telba Corp.",
+   "kind": "Assign.",
+   "inst_date": "12 21 64",
+   "file_date": "1 2 65",
+   "file_time": "",
+   "book": "97",
+   "page": "369",
+   "remarks": "Description of land: see record"
+  },
+  {
+   "grantee": "St. Germain, et al, Raymond J. Jr., Trust",
+   "grantor": "Telba Corp.",
+   "kind": "Assign.",
+   "inst_date": "12 21 64",
+   "file_date": "1 2 65",
+   "file_time": "",
+   "book": "97",
+   "page": "369",
+   "remarks": "Description of land: see record"
+  },
+  {
+   "grantee": "St. Germain, et al, Tom Raymond J. St. Germain",
+   "grantor": "Telba Corp.",
+   "kind": "Assign.",
+   "inst_date": "12 21 64",
+   "file_date": "1 2 65",
+   "file_time": "",
+   "book": "97",
+   "page": "369",
+   "remarks": "Description of land: see record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 2 at top right. The given-name column entries are cramped and overlapping, so the grantee readings on lines 2-4 are uncertain. No acres/lot entries; no time columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 540,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

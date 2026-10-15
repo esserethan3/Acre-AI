@@ -1,0 +1,209 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 432,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Veed, et al, Ella Gothman",
+   "grantor": "Champlin Oil & Rf. Co.",
+   "kind": "Rel.",
+   "inst_date": "2 26 67",
+   "file_date": "3 2 62",
+   "file_time": "",
+   "book": "37",
+   "page": "57",
+   "remarks": "(See Vol. 20 Page 68)"
+  },
+  {
+   "grantee": "Villa, et ux, Manuel",
+   "grantor": "R. D. & John M. Burleson",
+   "kind": "W.D.",
+   "inst_date": "6 15 62",
+   "file_date": "6 20 62",
+   "file_time": "",
+   "book": "89",
+   "page": "361",
+   "remarks": "Lot 10, B-A-26, East Addn. sec 5, R.N. Girdano Sur."
+  },
+  {
+   "grantee": "Vinson, etal, Martha",
+   "grantor": "Joe B. McReynolds, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 6 63",
+   "file_date": "4 18 63",
+   "file_time": "",
+   "book": "92",
+   "page": "279",
+   "remarks": "S.F. 6883, Abst 938"
+  },
+  {
+   "grantee": "Viau, et al, Monette",
+   "grantor": "Mary Ella Cox",
+   "kind": "Roy. Deed",
+   "inst_date": "12 22 62",
+   "file_date": "6 25 63",
+   "file_time": "",
+   "book": "93",
+   "page": "121",
+   "remarks": "Sec. 11, B36, T-3-N"
+  },
+  {
+   "grantee": "Viau, et al, Monette",
+   "grantor": "Mary Ella Cox",
+   "kind": "Roy. Deed",
+   "inst_date": "12 22 62",
+   "file_date": "6 25 63",
+   "file_time": "",
+   "book": "93",
+   "page": "122",
+   "remarks": "SE/4, Sec 15, B36, T-3-N"
+  },
+  {
+   "grantee": "Vest, et al, Gertha Hix",
+   "grantor": "Husky Oil Co.",
+   "kind": "Release O+G Lse. Cov.",
+   "inst_date": "5 8 64",
+   "file_date": "5 14 64",
+   "file_time": "",
+   "book": "40",
+   "page": "315",
+   "remarks": "N/2 & SW/4 Sec 4, B-36, T-2N"
+  },
+  {
+   "grantee": "Vinson, et al, Martha",
+   "grantor": "Allie Belle McReynolds Bell, etal",
+   "kind": "Deed",
+   "inst_date": "5 14 45",
+   "file_date": "5 28 65",
+   "file_time": "",
+   "book": "98",
+   "page": "404",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux, Rudolph",
+   "grantor": "Lula Jean Blaylock, et vir",
+   "kind": "W.D.",
+   "inst_date": "7 1 65",
+   "file_date": "7 7 65",
+   "file_time": "",
+   "book": "99",
+   "page": "26",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, Manuel",
+   "grantor": "H. S. Blacker",
+   "kind": "W.D.",
+   "inst_date": "11 26 65",
+   "file_date": "11 26 65",
+   "file_time": "",
+   "book": "100",
+   "page": "213",
+   "remarks": "NW Corner B.2, High School Addn. City of Stanton, 20x 50 ft East & 920 ft North"
+  },
+  {
+   "grantee": "Vernon, et al, E. M.",
+   "grantor": "Union Producing Co.",
+   "kind": "Rel. of O+G Lease",
+   "inst_date": "4 29 66",
+   "file_date": "7 19 66",
+   "file_time": "",
+   "book": "43",
+   "page": "145",
+   "remarks": "See (Vol. 34, Page 31)"
+  },
+  {
+   "grantee": "Villa, Felipe",
+   "grantor": "Alvis Brewer, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 2 66",
+   "file_date": "12 17 66",
+   "file_time": "",
+   "book": "104",
+   "page": "280",
+   "remarks": "Lots 5,6,7,8 Blk. 71, O.T. Stanton"
+  },
+  {
+   "grantee": "Villa, et ux, Felipe",
+   "grantor": "White Motor Co, Inc, et al",
+   "kind": "W.D.",
+   "inst_date": "5 30 67",
+   "file_date": "5 31 67",
+   "file_time": "",
+   "book": "107",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Viau, et al, Monnette",
+   "grantor": "Mary Ella Cox",
+   "kind": "Min Deed",
+   "inst_date": "12 22 62",
+   "file_date": "7 22 67",
+   "file_time": "",
+   "book": "107",
+   "page": "285",
+   "remarks": "Sec. 11, Blk. 36, T-3-N",
+   "acres": "640"
+  },
+  {
+   "grantee": "Viau, et al, Monnette",
+   "grantor": "Mary Ella Cox",
+   "kind": "Min Deed",
+   "inst_date": "12 22 62",
+   "file_date": "7 22 67",
+   "file_time": "",
+   "book": "107",
+   "page": "286",
+   "remarks": "SE/4 Sec. 15, Blk 36, T-3N; Gail Williams Indiv. & as Administratrix (interlined)"
+  },
+  {
+   "grantee": "Veschuren, et al",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Release O+G L",
+   "inst_date": "6 30 67",
+   "file_date": "8 11 67",
+   "file_time": "",
+   "book": "45",
+   "page": "120",
+   "remarks": "2 tracts out of Sec. 46, Blk. A, B+C Survey; 120 acres"
+  },
+  {
+   "grantee": "Villa, Joe",
+   "grantor": "Lula Jean Blaylock, et vir",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "10 10 67",
+   "file_date": "10 20 67",
+   "file_time": "",
+   "book": "109",
+   "page": "234",
+   "remarks": "Lot 9, Blk. 2, Billington Addn, Stanton"
+  },
+  {
+   "grantee": "Veprin, et al, William",
+   "grantor": "Southwestern Natural Gas, Inc, etal",
+   "kind": "Partial Assgn.",
+   "inst_date": "2 5 68",
+   "file_date": "4 6 68",
+   "file_time": "",
+   "book": "112",
+   "page": "136",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 45, Reverse General Index to Deeds, Martin County, Texas. Columns include description of land and acres. No filing time column. Grantee surname and given name merged as Surname, Given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2006,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

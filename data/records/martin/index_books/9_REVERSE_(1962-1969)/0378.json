@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 378,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Spivack, Joseph",
+   "grantor": "Connelley Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spiars, et al, Bubba, d/b/a BACA Fudure, (a partnership) d/b/a",
+   "grantor": "George T. Ellis, Jr., et al d/b/a BACA Fudure, (a partnership) et al",
+   "kind": "Lease",
+   "inst_date": "9 25 67",
+   "file_date": "1 20 68",
+   "file_time": "",
+   "book": "110",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spruill, Charles Esker",
+   "grantor": "The State of Texas",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "1 24 68",
+   "file_date": "1 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, et al, Guy",
+   "grantor": "R. L. Strout, et al",
+   "kind": "M+ML Contract",
+   "inst_date": "2 19 68",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, Guy",
+   "grantor": "Bessie Lou Spinks",
+   "kind": "Power of Attorney",
+   "inst_date": "2 19 68",
+   "file_date": "2 23 68",
+   "file_time": "",
+   "book": "111",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Springer, et al, Julia Marie",
+   "grantor": "Southwestern Natural Gas Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "6 26 68",
+   "file_time": "",
+   "book": "114",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, et al, Guy H.",
+   "grantor": "Dan Meek, et al",
+   "kind": "M+MX",
+   "inst_date": "7 22 68",
+   "file_date": "11 20 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "553",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee split into Surname and Given Name columns. Page has a Description of Land column (all 'See Record') and a blank No. of Acres column; no filing time column. Remainder of page blank. Several handwritten readings are uncertain (e.g. 'Spiars', 'Fudure', 'Strout').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 880,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 44,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Burnett, M. E.",
+   "grantor": "Don C. Glaser, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 12 60",
+   "file_date": "10 14 60",
+   "file_time": "",
+   "book": "83",
+   "page": "160",
+   "remarks": "E 40 ft lot 14, all lot 15 & 16, B-14, Stanton"
+  },
+  {
+   "grantee": "Butler, Henry",
+   "grantor": "J. C. Clearman",
+   "kind": "W.D.",
+   "inst_date": "10 20 60",
+   "file_date": "10 27 60",
+   "file_time": "",
+   "book": "83",
+   "page": "182",
+   "remarks": "Lots 7 & 8, B-1, Jirise (?) Billington addn."
+  },
+  {
+   "grantee": "Bullard, James W.",
+   "grantor": "W. C. Greenhaw, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 10 60",
+   "file_date": "12 5 60",
+   "file_time": "",
+   "book": "83",
+   "page": "253",
+   "remarks": "See Record; R-filed"
+  },
+  {
+   "grantee": "Burns, et ux, George",
+   "grantor": "Union Oil Co. of Calif.",
+   "kind": "Rd O&L",
+   "inst_date": "12 1 60",
+   "file_date": "12 6 60",
+   "file_time": "",
+   "book": "33",
+   "page": "129",
+   "remarks": "SW1/4 Sec. 8 & S 83 1/2 ac. of SW1/4 Sec. 18, B-34, T-3N"
+  },
+  {
+   "grantee": "Bullard, Fay",
+   "grantor": "Alvis V. Blaze, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 3 60",
+   "file_date": "12 12 60",
+   "file_time": "",
+   "book": "83",
+   "page": "307",
+   "remarks": "E 1/2 Sec. 39, B-36, T-2N"
+  },
+  {
+   "grantee": "Burnside, L. R.",
+   "grantor": "W. A. Lumpkin",
+   "kind": "Roy. D.",
+   "inst_date": "4 6 51",
+   "file_date": "12 14 60",
+   "file_time": "",
+   "book": "83",
+   "page": "318",
+   "remarks": "N1/2 of SW1/4, S1/4 of NW1/4 Sec. 29, B-36, T-1S"
+  },
+  {
+   "grantee": "Bullard, Fay",
+   "grantor": "C. B. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 2 60",
+   "file_date": "12 31 60",
+   "file_time": "",
+   "book": "83",
+   "page": "384",
+   "remarks": "NW1/4 Sec. 39, B-36, T-2N"
+  },
+  {
+   "grantee": "Bullard, Fay",
+   "grantor": "C. B. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 2 60",
+   "file_date": "12 31 60",
+   "file_time": "",
+   "book": "83",
+   "page": "386",
+   "remarks": "NW1/4 Sec. 39, B-36, T-2N; 42.49 acres"
+  },
+  {
+   "grantee": "Butler, Mrs. Eddye",
+   "grantor": "Carl Clardy, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 11 61",
+   "file_date": "1 11 61",
+   "file_time": "",
+   "book": "83",
+   "page": "436",
+   "remarks": "E1/2 lots 7 & 8 & E 1/2 of S 33 1/3 ft lot 9, B-6, Stanton"
+  },
+  {
+   "grantee": "Burchell, Landon",
+   "grantor": "C. A. Nichols",
+   "kind": "W.D.",
+   "inst_date": "11 8 60",
+   "file_date": "2 15 61",
+   "file_time": "",
+   "book": "84",
+   "page": "159",
+   "remarks": "N1/2 Sec. 82, B-B, B&C Survey"
+  },
+  {
+   "grantee": "Bullard, Faye",
+   "grantor": "Alexaido Hernandez, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 15 61",
+   "file_date": "2 17 61",
+   "file_time": "",
+   "book": "84",
+   "page": "175",
+   "remarks": "NW1/4 Sec. 39, B-36, T-2N"
+  },
+  {
+   "grantee": "Burnside, et al, L. R.",
+   "grantor": "B. E. Grafa, et al",
+   "kind": "Declaration of Trust",
+   "inst_date": "3 22 61",
+   "file_date": "4 4 61",
+   "file_time": "",
+   "book": "84",
+   "page": "412",
+   "remarks": "N1/2 of SW1/4 & S1/4 of NW1/4 Sec. 29, B-36, T-1S"
+  },
+  {
+   "grantee": "Butler, Henry",
+   "grantor": "Howard McClaris",
+   "kind": "W.D.",
+   "inst_date": "5 19 61",
+   "file_date": "5 22 61",
+   "file_time": "",
+   "book": "85",
+   "page": "79",
+   "remarks": "Lot 6, B-1, Billington addn."
+  },
+  {
+   "grantee": "Burleson, J. M.",
+   "grantor": "Eddie Cook, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 12 61",
+   "file_date": "8 12 61",
+   "file_time": "",
+   "book": "85",
+   "page": "635",
+   "remarks": "B-A-29, East addn."
+  },
+  {
+   "grantee": "Burleson, John M. & R. D.",
+   "grantor": "R. L. Strauft, et al",
+   "kind": "W.D.",
+   "inst_date": "8 26 61",
+   "file_date": "8 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "86",
+   "remarks": "N1/2 B-5, Second addn."
+  },
+  {
+   "grantee": "Burleson, R. D. & J. M.",
+   "grantor": "Mrs. J. B. Collier",
+   "kind": "W.D.",
+   "inst_date": "11 27 61",
+   "file_date": "11 29 61",
+   "file_time": "",
+   "book": "86",
+   "page": "579",
+   "remarks": "Lots 7-8, B-9, Stanton"
+  }
+ ],
+ "notes": "Page number 37 at top left. Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres, included in remarks. Remainder of page blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1948,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

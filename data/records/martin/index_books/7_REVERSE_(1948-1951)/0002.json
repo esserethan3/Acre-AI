@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 2,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described deed-index layout. It is a Cott Universal index sheet titled 'Frequently Occurring Corporations, Firms, Etc.', with no grantee/grantor/instrument/date/book columns. The only columns are 'Column 2' with PAGE, and 'Enter Names First in Column-1' with PAGE, plus 'First Letter of First Principal Word'. The handwritten entries are a name list with page references, so they are not deed entries and I left them out of rows. The entries are: Amicable Life Ins Co 87; American Life Ins Co 78; Atlantic Pipe Line Co 85; Atlantic Refining Co, The 89; American Republics Corp 77; American Trading & Production Corp 78; Anderson-Prichard Oil Corp 78; Barnsdall Oil Co 80; British-American Oil Producing Co 79; Cities Service Oil Co 82; County of Martin (Under 'M' Page 22) with no page; Chicago Corporation 81; Colorado River Municipal Water Dist 81. Letter blocks printed on the sheet: A Page 77, B Page 79, C Page 81, D Page 83. The block for D is empty. The bottom of the page carries printed COTTCO UNIVERSAL instructions from Geo. D. Barnard Stationery Co., Dallas, Texas.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 468,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 21,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Billings, Opal",
+   "grantor": "Estate of W. M. Billings",
+   "kind": "Proof of Heirship",
+   "inst_date": "3 22 51",
+   "file_date": "3 27 51",
+   "file_time": "",
+   "book": "62",
+   "page": "13",
+   "remarks": "description: \u2014"
+  },
+  {
+   "grantee": "Bell, Kelly",
+   "grantor": "S. B. Hayter",
+   "kind": "O,G+M",
+   "inst_date": "3 28 51",
+   "file_date": "4 10 51",
+   "file_time": "",
+   "book": "22",
+   "page": "129",
+   "remarks": "NW/4, Sec 34, B-A, B+C, Katons 8 +9, Twp 259"
+  },
+  {
+   "grantee": "Bell Investment Co., Inc.",
+   "grantor": "W. A. Chambers",
+   "kind": "Ray. D.",
+   "inst_date": "4 11 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "62",
+   "page": "211",
+   "remarks": "Borden co. School Land"
+  },
+  {
+   "grantee": "Bell, Joe H.",
+   "grantor": "L. H. Tyson",
+   "kind": "Min. D.",
+   "inst_date": "9 27 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "63",
+   "page": "105",
+   "remarks": "NE/4, Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Binkley, et al, Ann",
+   "grantor": "S. M. Wilkinson, et al",
+   "kind": "W. D.",
+   "inst_date": "3 - 51",
+   "file_date": "6 1 51",
+   "file_time": "",
+   "book": "62",
+   "page": "401",
+   "remarks": "Lot 10, B-3, Oak Place Addn; W/2, Sec 20, and all Sec"
+  },
+  {
+   "grantee": "Beindorf, et ux, J. M.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Ray. D.",
+   "inst_date": "7 23 51",
+   "file_date": "7 26 51",
+   "file_time": "",
+   "book": "62",
+   "page": "574",
+   "remarks": "19, 25, +26, B-36, T-3N"
+  },
+  {
+   "grantee": "Beindorf, et ux, J. M.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Ray. D.",
+   "inst_date": "7 23 51",
+   "file_date": "7 26 51",
+   "file_time": "",
+   "book": "62",
+   "page": "576",
+   "remarks": "S/2, Sec 16, B-35, T-2N"
+  },
+  {
+   "grantee": "Beindorf, et ux, J. M.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Ray. D.",
+   "inst_date": "7 23 51",
+   "file_date": "7 26 51",
+   "file_time": "",
+   "book": "62",
+   "page": "577",
+   "remarks": "Sec 39+40, B-35, T-3N"
+  },
+  {
+   "grantee": "Bearden, et ux, N. J.",
+   "grantor": "American Republics",
+   "kind": "Rel O G L",
+   "inst_date": "7 24 51",
+   "file_date": "8 3 51",
+   "file_time": "",
+   "book": "23",
+   "page": "160",
+   "remarks": "S/2 of N/2, Sec 42, B36, T-4N"
+  },
+  {
+   "grantee": "Bearden, Otto",
+   "grantor": "Lucas Whitehead, et ux",
+   "kind": "Min. D.",
+   "inst_date": "8 15 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "387",
+   "remarks": "N/2, Sec 9, B-36, T-2N"
+  },
+  {
+   "grantee": "Bearden, et ux, Otto",
+   "grantor": "The Ohio Oil Co.",
+   "kind": "Release",
+   "inst_date": "10 25 51",
+   "file_date": "11 10 51",
+   "file_time": "",
+   "book": "23",
+   "page": "314",
+   "remarks": "SW/4, Sec 23, B-36, T-3N"
+  }
+ ],
+ "notes": "Page number 17. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns also include Description of Land and No. of Acres, which are put in remarks. Handwriting is hard to read, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1300,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

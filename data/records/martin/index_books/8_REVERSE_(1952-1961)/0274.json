@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 274,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nuttall, Linda Lee",
+   "grantor": "W. E. Hazlewood, et ux",
+   "kind": "Assign. c/c Off of Commissioners Court",
+   "inst_date": "4 1 55",
+   "file_date": "6 9 55",
+   "file_time": "",
+   "book": "72",
+   "page": "523",
+   "remarks": "Description of land blank (a dash is drawn in the cell)"
+  },
+  {
+   "grantee": "Nunally, C.C., agent",
+   "grantor": "Borden County, Texas",
+   "kind": "Comm. Court",
+   "inst_date": "12 27 57",
+   "file_date": "12 28 57",
+   "file_time": "",
+   "book": "76",
+   "page": "337",
+   "remarks": "Borden Co. Sch. Land; Sec. 47, W 1/2 Sec. 48, B-37, T-1N"
+  },
+  {
+   "grantee": "Nuttall, et al, Esta Lee",
+   "grantor": "W. E. Hazlewood, et ux",
+   "kind": "Mor. D. assign.",
+   "inst_date": "1 15 51",
+   "file_date": "1 15 58",
+   "file_time": "",
+   "book": "76",
+   "page": "392",
+   "remarks": "NW 1/4 Sec. 2, B-37, T-1S; 1126.00 acres"
+  },
+  {
+   "grantee": "Nye, et al, George L.",
+   "grantor": "Robert L. Gordon, trustee",
+   "kind": "Rly. Sch.",
+   "inst_date": "4 9 59",
+   "file_date": "4 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "436",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 61 of Reverse General Index to Deeds, Martin County, Texas. Only four lines are filled in; the rest of the page is blank. Handwriting is hard to read, so the kind of instrument and some description entries are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 584,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

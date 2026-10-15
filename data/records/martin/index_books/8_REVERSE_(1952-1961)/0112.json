@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 112,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Farrington, et ux, D. E.",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Cl. O&GL",
+   "inst_date": "2 28 53",
+   "file_date": "4 2 53",
+   "file_time": "",
+   "book": "24",
+   "page": "181",
+   "remarks": "SE1/4, Sec. 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Faulkner, B T",
+   "grantor": "Mrs. Flora Morris",
+   "kind": "M M L",
+   "inst_date": "2 10 54",
+   "file_date": "2 16 54",
+   "file_time": "",
+   "book": "3",
+   "page": "439",
+   "remarks": "all of Lots 7-8-9, Blk 15, orig town Stanton"
+  },
+  {
+   "grantee": "Faulkner, B. J. d/b/a Pioneer Builders",
+   "grantor": "A. L. Houston, et ux",
+   "kind": "Mc M L",
+   "inst_date": "2 8 55",
+   "file_date": "3 16 55",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "517",
+   "remarks": "N1/2 lot 14, B-27, Stanton"
+  },
+  {
+   "grantee": "Faulkner, B. J. d/b/a Pioneer Builders",
+   "grantor": "First Baptist Church of Stanton",
+   "kind": "Mc M L",
+   "inst_date": "3 29 56",
+   "file_date": "4 4 56",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "599",
+   "remarks": "Lots 1, 2, 3, 4 + 5, B-17, orig town"
+  },
+  {
+   "grantee": "Fasken, et al, David; Jr., Robert",
+   "grantor": "The State of Texas",
+   "kind": "Removal c/c order of",
+   "inst_date": "10 14 57",
+   "file_date": "10 18 57",
+   "file_time": "",
+   "book": "76",
+   "page": "145",
+   "remarks": ""
+  },
+  {
+   "grantee": "FHA - U.S. Dept of Ag.",
+   "grantor": "Emily L. Worrell",
+   "kind": "Assign. from Real Estate",
+   "inst_date": "6 2 58",
+   "file_date": "7 5 58",
+   "file_time": "",
+   "book": "29",
+   "page": "389",
+   "remarks": "SW/4 of Sec. 43, Blk. 36, T-1-N, T+P Ry Co. Sur.; 160 acres"
+  },
+  {
+   "grantee": "Faulkner, B. J.",
+   "grantor": "Kenneth Manuel, et ux",
+   "kind": "W. D.",
+   "inst_date": "2 13 59",
+   "file_date": "5 12 57",
+   "file_time": "",
+   "book": "80",
+   "page": "28",
+   "remarks": "Lots 4+5, B-1, Park Place addn"
+  },
+  {
+   "grantee": "Faulkner, B. J.",
+   "grantor": "H. S. Blocker, et ux",
+   "kind": "W. D.",
+   "inst_date": "10 22 59",
+   "file_date": "10 23 59",
+   "file_time": "",
+   "book": "80",
+   "page": "538",
+   "remarks": "Lots 3,4,5,6+7, B-2, Ridglea addn"
+  },
+  {
+   "grantee": "Faulkner, B. J.",
+   "grantor": "H. S. Blocker, et ux",
+   "kind": "Partial Rel.",
+   "inst_date": "1 15 60",
+   "file_date": "1 18 60",
+   "file_time": "",
+   "book": "81",
+   "page": "272",
+   "remarks": "Lot 3, B-2, Ridglea addn"
+  },
+  {
+   "grantee": "Faulkner, B. J.",
+   "grantor": "H. S. Blocker, et ux",
+   "kind": "Partial Rel.",
+   "inst_date": "1 15 60",
+   "file_date": "1 19 60",
+   "file_time": "",
+   "book": "81",
+   "page": "283",
+   "remarks": "Lot 7, B-2, Ridglea addn"
+  },
+  {
+   "grantee": "Faulkner, B. J.",
+   "grantor": "H. S. Blocker, et ux",
+   "kind": "W. D.",
+   "inst_date": "3 21 60",
+   "file_date": "4 8 60",
+   "file_time": "",
+   "book": "81",
+   "page": "604",
+   "remarks": "Lots 13+14, B-3, Ridglea addn"
+  },
+  {
+   "grantee": "Fasken, David",
+   "grantor": "Murphy H. Baxter",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 10 61",
+   "file_date": "3 27 61",
+   "file_time": "",
+   "book": "33",
+   "page": "394",
+   "remarks": "NW1/4 Sec. 36, B-36, T-1S; 164.66 acres"
+  },
+  {
+   "grantee": "Fasken, David",
+   "grantor": "Murphy H. Baxter",
+   "kind": "Assign. O&G L",
+   "inst_date": "4 19 61",
+   "file_date": "5 2 61",
+   "file_time": "",
+   "book": "33",
+   "page": "480",
+   "remarks": "S 130 ac. of SE1/4 Sec. 27, B-36, T-1S; 130 acres"
+  },
+  {
+   "grantee": "Fasken, David",
+   "grantor": "Murphy H. Baxter",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 13 61",
+   "file_date": "6 21 61",
+   "file_time": "",
+   "book": "34",
+   "page": "79",
+   "remarks": "SW1/4 + N 90 ac of SE1/4 + 540 ac; NE1/4, Sec. 27, B-36, T-1S"
+  },
+  {
+   "grantee": "Farner, B. R.",
+   "grantor": "R. R. Morrison",
+   "kind": "Lease Assign.",
+   "inst_date": "7 28 61",
+   "file_date": "7 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "531",
+   "remarks": "NE1/4 Sec. 47, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Fasken, et al, David",
+   "grantor": "David Fasken, et al",
+   "kind": "Designation of Pooled Unit",
+   "inst_date": "6 14 61",
+   "file_date": "9 6 61",
+   "file_time": "",
+   "book": "35",
+   "page": "21",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Fasken, et al, David",
+   "grantor": "Inez S. Fasken",
+   "kind": "Power of Attorney",
+   "inst_date": "8 21 61",
+   "file_date": "11 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "477",
+   "remarks": ""
+  },
+  {
+   "grantee": "Farner, B. R.",
+   "grantor": "Richard R. Morrison",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 31 61",
+   "file_date": "11 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "491",
+   "remarks": "SW1/4 Sec. 6, B-35, T-1S"
+  },
+  {
+   "grantee": "Fasken, et ux, David",
+   "grantor": "Union Texas Natural Gas Corp., et al",
+   "kind": "Rel.",
+   "inst_date": "9 3 61",
+   "file_date": "11 29 61",
+   "file_time": "",
+   "book": "36",
+   "page": "55",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 15 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Handwritten entries; the rest of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2263,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

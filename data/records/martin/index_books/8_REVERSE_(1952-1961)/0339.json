@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 339,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a deed index with the expected columns. It is a printed Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.' (Column 2 / Page / Enter Names First in Column 1 / Page), with a key table on the right (S page 79 changed by hand to 80, T 81, U V 83, W 85, X Y Z 87). Handwritten entries in Column 1 are name-to-page references, not deed records: 'Sinclair Oil & Gas Co, et al' 80; 'Standard Oil & Gas Co, et al' 80; 'Sun Oil Company' 80; 'State of Texas, The' 79; 'Stanton, City of' 89; 'The Texas Co.' 81. There is also a handwritten 'S - 80' in the key area. Because none of these lines has grantor, instrument kind, dates, book or page columns, no deed rows are transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5399,
+  "output_tokens": 322,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

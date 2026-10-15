@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 60,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Daily, Paul",
+   "grantor": "R. L. Cook",
+   "kind": "Roy D.",
+   "inst_date": "6 6 49",
+   "file_date": "6 7 49",
+   "file_time": "",
+   "book": "56",
+   "page": "294",
+   "remarks": "S/2 Sec 19, Blk 35, T2N."
+  },
+  {
+   "grantee": "Daniel, B. J.",
+   "grantor": "J. H. Britton, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 11 49",
+   "file_date": "7 1 49",
+   "file_time": "",
+   "book": "56",
+   "page": "340",
+   "remarks": "SE/4 Sec 22, Blk 35, T2N"
+  },
+  {
+   "grantee": "Daniel, B. J.",
+   "grantor": "Chas J. Wohlford",
+   "kind": "Min D.",
+   "inst_date": "5 4 50",
+   "file_date": "5 9 50",
+   "file_time": "",
+   "book": "58",
+   "page": "140",
+   "remarks": "NW/4 SE/4, Sec 27, B-35, T-1N"
+  },
+  {
+   "grantee": "Daly, Mary Maxine",
+   "grantor": "Lamar Lunt",
+   "kind": "Min D.",
+   "inst_date": "5 22 50",
+   "file_date": "5 23 50",
+   "file_time": "",
+   "book": "58",
+   "page": "214",
+   "remarks": "NW/4, Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Daniel, Mrs Maggie",
+   "grantor": "American Republics Corp",
+   "kind": "Rel of O.G.L.",
+   "inst_date": "7 5 50",
+   "file_date": "7 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "466",
+   "remarks": "SE/4, Sec 29, B-35, T-1N"
+  },
+  {
+   "grantee": "Daniel, et al, Maggie",
+   "grantor": "Paul L. Davis",
+   "kind": "Rel of O.G.L.",
+   "inst_date": "2 2 50",
+   "file_date": "7 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "474",
+   "remarks": "NW/4, Sec 23, B-35, T-2N"
+  },
+  {
+   "grantee": "Dalton, Harry L.",
+   "grantor": "Ted Wines",
+   "kind": "Assign",
+   "inst_date": "5 2 51",
+   "file_date": "5 7 51",
+   "file_time": "",
+   "book": "22",
+   "page": "198",
+   "remarks": "NW/4 & SE/4, Sec 24, B-36, T-1N; NW/4 NW/4, Sec 8, B-35, T-1N"
+  },
+  {
+   "grantee": "Dabney, et ux, Geo W.",
+   "grantor": "R D & J. M. Burleson",
+   "kind": "W.D.",
+   "inst_date": "10 9 51",
+   "file_date": "10 20 51",
+   "file_time": "",
+   "book": "64",
+   "page": "254",
+   "remarks": "Lot 4, B-1, Belvue Addn"
+  },
+  {
+   "grantee": "Daniel, et al, Oliver",
+   "grantor": "George O. Carr, et al",
+   "kind": "Div of Int",
+   "inst_date": "11 16 51",
+   "file_date": "11 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "321",
+   "remarks": "S/2, Sec 16, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 61, Reverse General Index to Deeds, Martin County, Texas. Remaining ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1068,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

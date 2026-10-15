@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 37,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Burton-Lingo Company",
+   "grantor": "Theodore D. Peacock, Trus.",
+   "kind": "Lien Contract",
+   "inst_date": "3 1 49",
+   "file_date": "3 3 49",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "4",
+   "remarks": "Pt of Sec. 57, Blk \"A\", B&C. Sur."
+  },
+  {
+   "grantee": "Brownfield State Bk. + Trust Co.",
+   "grantor": "G. A. Jones",
+   "kind": "Tr. of L.",
+   "inst_date": "4 2 49",
+   "file_date": "4 12 49",
+   "file_time": "",
+   "book": "56",
+   "page": "210",
+   "remarks": "S/2 Sec 23, Blk 35, T3N."
+  },
+  {
+   "grantee": "Bankers Life Company, et al",
+   "grantor": "Henry T. Holcott, et ux",
+   "kind": "Order",
+   "inst_date": "6 4 49",
+   "file_date": "6 20 49",
+   "file_time": "",
+   "book": "56",
+   "page": "320",
+   "remarks": ""
+  },
+  {
+   "grantee": "Byrd-Frost, Inc.",
+   "grantor": "Jack Frost",
+   "kind": "Assign",
+   "inst_date": "6 20 49",
+   "file_date": "7 2 49",
+   "file_time": "",
+   "book": "17",
+   "page": "50",
+   "remarks": ""
+  },
+  {
+   "grantee": "Byrd-Frost, Inc.",
+   "grantor": "D. H. Byrd",
+   "kind": "Assign",
+   "inst_date": "6 20 49",
+   "file_date": "7 2 49",
+   "file_time": "",
+   "book": "17",
+   "page": "51",
+   "remarks": ""
+  },
+  {
+   "grantee": "Bridwell Oil Company",
+   "grantor": "C. W. Snoddy",
+   "kind": "Assign O&L",
+   "inst_date": "3 6 50",
+   "file_date": "5 1 50",
+   "file_time": "",
+   "book": "18",
+   "page": "174",
+   "remarks": "SW/4 + N/2 of SE/4 Sec 35, B-35, T-2N; 240 acres"
+  },
+  {
+   "grantee": "Bridwell Oil Company",
+   "grantor": "C. W. Snoddy",
+   "kind": "Assign O&L",
+   "inst_date": "4 15 50",
+   "file_date": "5 1 50",
+   "file_time": "",
+   "book": "18",
+   "page": "179",
+   "remarks": "NE/4, Sec 56, B-\"A\", B&C; 160 acres"
+  },
+  {
+   "grantee": "British American Oil Producing Co",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign O&L",
+   "inst_date": "5 8 50",
+   "file_date": "6 5 50",
+   "file_time": "",
+   "book": "19",
+   "page": "99",
+   "remarks": "Labor 13, Leag 259 Borden Co Sch Land"
+  },
+  {
+   "grantee": "British American Oil Producing Co",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign O&L",
+   "inst_date": "5 8 50",
+   "file_date": "6 5 50",
+   "file_time": "",
+   "book": "19",
+   "page": "101",
+   "remarks": "Labor 13, Leag 259 Borden Co Sch Land; 177.12 acres"
+  },
+  {
+   "grantee": "British American Oil Producing Co",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign O&L",
+   "inst_date": "5 2 50",
+   "file_date": "6 5 50",
+   "file_time": "",
+   "book": "18",
+   "page": "362",
+   "remarks": "Labor 21, Leag 259 Borden Co Sch Land; 190.42 acres"
+  },
+  {
+   "grantee": "British American Oil Producing Co",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign O&L",
+   "inst_date": "5 2 50",
+   "file_date": "6 5 50",
+   "file_time": "",
+   "book": "18",
+   "page": "363",
+   "remarks": "Labor 21, Leag 259 Borden Co Sch Land"
+  },
+  {
+   "grantee": "British American Oil Producing Co",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign O&L",
+   "inst_date": "5 30 50",
+   "file_date": "10 4 50",
+   "file_time": "",
+   "book": "19",
+   "page": "377",
+   "remarks": "Labor 4 + 5, Leag 262 Borden Co Sch Land"
+  },
+  {
+   "grantee": "British American Oil Producing Co",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign O&L",
+   "inst_date": "5 2 50",
+   "file_date": "10 7 50",
+   "file_time": "",
+   "book": "19",
+   "page": "396",
+   "remarks": "Labor 16, Leag 262 Borden Co Sch Land"
+  },
+  {
+   "grantee": "British American Oil Producing Co",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign O&L",
+   "inst_date": "5 2 50",
+   "file_date": "10 7 50",
+   "file_time": "",
+   "book": "19",
+   "page": "397",
+   "remarks": "Labor 16, Leag 262 Borden Co Sch Land"
+  },
+  {
+   "grantee": "British American Oil Producing Co",
+   "grantor": "W. O. Stallings",
+   "kind": "Assign O&L",
+   "inst_date": "5 31 50",
+   "file_date": "10 7 50",
+   "file_time": "",
+   "book": "19",
+   "page": "399",
+   "remarks": "Labor 16, Leag 262 Borden Co Sch Land"
+  },
+  {
+   "grantee": "Brinkerhoff Drilling Co",
+   "grantor": "Ind Chambers, et al",
+   "kind": "Assign O&L",
+   "inst_date": "8 3 50",
+   "file_date": "10 12 50",
+   "file_time": "",
+   "book": "19",
+   "page": "431",
+   "remarks": "W/2, Sec 43, B-36, T-2N"
+  },
+  {
+   "grantee": "Buffalo Oil Co",
+   "grantor": "P. W. D. Bone",
+   "kind": "Assign O&L",
+   "inst_date": "10 4 50",
+   "file_date": "12 7 50",
+   "file_time": "",
+   "book": "20",
+   "page": "182",
+   "remarks": "Labor 12, Leag 262 Kent Co. Sch. Land and lots in ?"
+  },
+  {
+   "grantee": "Big Basin Lease + Royalty Co",
+   "grantor": "Mrs Pearl Dalton, et vir",
+   "kind": "O&G Lse",
+   "inst_date": "1 30 51",
+   "file_date": "2 16 51",
+   "file_time": "",
+   "book": "20",
+   "page": "504",
+   "remarks": "B-36, T-1S, Stanton"
+  },
+  {
+   "grantee": "Baptist Church, Flower Grove Missionary",
+   "grantor": "C. A. Hellingworth, Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "4 2 48",
+   "file_date": "5 4 48",
+   "file_time": "",
+   "book": "55",
+   "page": "87",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 79, Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). Handwritten entries; the columns include Description of Land and No. of Acres, which are put in remarks. Ditto marks expanded. Some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2234,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

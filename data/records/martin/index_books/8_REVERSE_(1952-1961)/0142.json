@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 142,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glendening, et al N.E.",
+   "grantor": "A. C. Woodward",
+   "kind": "Rel. V.L.",
+   "inst_date": "3 14 56",
+   "file_date": "8 21 59",
+   "file_time": "",
+   "book": "80",
+   "page": "350",
+   "remarks": "Sec. 4, B-37, T-2N & Sec. 1, B-37, T-2N"
+  },
+  {
+   "grantee": "Glynn, Geo. J.",
+   "grantor": "W. S. Blocker",
+   "kind": "W.D.",
+   "inst_date": "2 1 60",
+   "file_date": "2 1 60",
+   "file_time": "",
+   "book": "81",
+   "page": "357",
+   "remarks": "Lot 9, B-2, Ridglea addn."
+  },
+  {
+   "grantee": "Glynn, et ux, Geo. J.",
+   "grantor": "W. S. Blocker",
+   "kind": "W.D.",
+   "inst_date": "2 1 60",
+   "file_date": "2 1 60",
+   "file_time": "",
+   "book": "81",
+   "page": "358",
+   "remarks": "Lot 8, B-2, Ridglea addn."
+  },
+  {
+   "grantee": "Glaze, J. L.",
+   "grantor": "Carl D. Glaze, et al",
+   "kind": "Deed",
+   "inst_date": "3 12 60",
+   "file_date": "3 14 60",
+   "file_time": "",
+   "book": "81",
+   "page": "501",
+   "remarks": "SW/4 Sec. 19, B-37, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Glynn, et ux, George J.",
+   "grantor": "Midland Nat'l Bank, Inc.",
+   "kind": "Rel. Lien",
+   "inst_date": "6 11 59",
+   "file_date": "6 19 59",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "148",
+   "remarks": "SE/4 Sec. 16, B-36, T-1S"
+  },
+  {
+   "grantee": "Glynn, et ux, George J.",
+   "grantor": "Midland Nat'l Bank, Inc.",
+   "kind": "Rel. Lien",
+   "inst_date": "6 8 60",
+   "file_date": "6 9 60",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "192",
+   "remarks": "SE/4 Sec. 16, B-36, T-1S"
+  },
+  {
+   "grantee": "Glynn, et ux, George J.",
+   "grantor": "W. S. Blocker",
+   "kind": "Rel. Lien",
+   "inst_date": "6 17 60",
+   "file_date": "6 17 60",
+   "file_time": "",
+   "book": "82",
+   "page": "409",
+   "remarks": "Lot 9, B-2, Ridglea addn."
+  },
+  {
+   "grantee": "Glynn, George J.",
+   "grantor": "Douglas J. Church",
+   "kind": "ROW",
+   "inst_date": "6 8 60",
+   "file_date": "9 7 60",
+   "file_time": "",
+   "book": "83",
+   "page": "12",
+   "remarks": ""
+  },
+  {
+   "grantee": "Glass, George Holt",
+   "grantor": "George W. Glass, Trustee of the George W. Glass Trust No. 1",
+   "kind": "Conveyance",
+   "inst_date": "11 22 60",
+   "file_date": "12 6 60",
+   "file_time": "",
+   "book": "83",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glass, George Holt",
+   "grantor": "George W. Glass, Trustee of the George W. Glass Trust No. 1",
+   "kind": "Conveyance",
+   "inst_date": "12 20 60",
+   "file_date": "12 28 60",
+   "file_time": "",
+   "book": "83",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glascock, et vir, Fannye Kate",
+   "grantor": "Honolulu Oil Corp.",
+   "kind": "Rel. O&G",
+   "inst_date": "12 19 60",
+   "file_date": "1 7 61",
+   "file_time": "",
+   "book": "33",
+   "page": "210",
+   "remarks": "(See Vol. 20, Page 170)"
+  },
+  {
+   "grantee": "Glynn, et al, Tom R., George S. & James",
+   "grantor": "J. F. Egly, et al",
+   "kind": "W.D.",
+   "inst_date": "12 16 60",
+   "file_date": "2 1 61",
+   "file_time": "",
+   "book": "83",
+   "page": "556",
+   "remarks": "S1/2 Sec. 44, B-36, T-2N; 322.5 acres"
+  },
+  {
+   "grantee": "Glaze, O. V.",
+   "grantor": "P. M. Bristow, II",
+   "kind": "Rel. V.L.",
+   "inst_date": "1 20 61",
+   "file_date": "2 16 61",
+   "file_time": "",
+   "book": "84",
+   "page": "171",
+   "remarks": "E-1/2 Sec. 39, B-36, T-2N"
+  },
+  {
+   "grantee": "Glaspie, Claude, Jr.",
+   "grantor": "Helen Hughes, et vir",
+   "kind": "W.D.",
+   "inst_date": "2 24 61",
+   "file_date": "3 1 61",
+   "file_time": "",
+   "book": "84",
+   "page": "346",
+   "remarks": "S55 ft. Lot 7, B-J, North Stanton; S65 ft. Lot 6, B-J, North Stanton"
+  },
+  {
+   "grantee": "Glaspie, Claude, Jr.",
+   "grantor": "Mrs. K. D. Pollard",
+   "kind": "Rel. V.L.",
+   "inst_date": "10 20 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "408",
+   "remarks": "Lot 7, B-J, North addn."
+  },
+  {
+   "grantee": "Glascock, Fannie K.",
+   "grantor": "Sarah Elizabeth Loving",
+   "kind": "Power of Attorney",
+   "inst_date": "10 27 61",
+   "file_date": "10 28 61",
+   "file_time": "",
+   "book": "86",
+   "page": "421",
+   "remarks": ""
+  },
+  {
+   "grantee": "Glascock, Ira, Jr.",
+   "grantor": "Bernice L. Glascock",
+   "kind": "?",
+   "inst_date": "9 29 61",
+   "file_date": "11 3 61",
+   "file_time": "",
+   "book": "86",
+   "page": "436",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 39, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Gl-. Handwritten; no hour/min columns. Some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1970,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

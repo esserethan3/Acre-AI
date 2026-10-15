@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 342,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Scott, et ux, H.D.",
+   "grantor": "Bill Green, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 5 54",
+   "file_date": "8 31 54",
+   "file_time": "",
+   "book": "71",
+   "page": "305",
+   "remarks": "NW 1/4 Sec. 23, B-35, T-2N; 38 acres"
+  },
+  {
+   "grantee": "Scott, et ux, H.D.",
+   "grantor": "Wynell Green, et vir",
+   "kind": "QCD",
+   "inst_date": "9 15 54",
+   "file_date": "9 28 54",
+   "file_time": "",
+   "book": "71",
+   "page": "379",
+   "remarks": "NW 1/4 Sec. 23, B-35, T-2N; 38 acres"
+  },
+  {
+   "grantee": "Scott, Emily Elizabeth",
+   "grantor": "T.P. Scott, et al",
+   "kind": "OCD",
+   "inst_date": "9 16 55",
+   "file_date": "1 20 56",
+   "file_time": "",
+   "book": "73",
+   "page": "423",
+   "remarks": "Lots 11, 12, Blk 10, w1/2 of Lots 9, 10, Blk D; 3 lots"
+  },
+  {
+   "grantee": "SCVAK Telephone Co.",
+   "grantor": "W. D. Berry, et al",
+   "kind": "W.D.",
+   "inst_date": "3 28 56",
+   "file_date": "4 10 56",
+   "file_time": "",
+   "book": "74",
+   "page": "35",
+   "remarks": "Lot 3, B-12, ackerly"
+  },
+  {
+   "grantee": "Scrogin, John M.",
+   "grantor": "Edna E. Johnson",
+   "kind": "OG+ML",
+   "inst_date": "4 23 56",
+   "file_date": "5 31 56",
+   "file_time": "",
+   "book": "27",
+   "page": "361",
+   "remarks": "E1/2 Sec. 4, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Scarborough Properties Corp, et al",
+   "grantor": "The Atlantic Refining Co., et al",
+   "kind": "Stipulation",
+   "inst_date": "",
+   "file_date": "10 3 57",
+   "file_time": "",
+   "book": "76",
+   "page": "82",
+   "remarks": "Labor 3, League 259 Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Scattenburg, Ruth K.",
+   "grantor": "Texas & Eastern Investment Corp",
+   "kind": "Min. D.",
+   "inst_date": "12 2 57",
+   "file_date": "12 7 57",
+   "file_time": "",
+   "book": "76",
+   "page": "287",
+   "remarks": "SE1/4 Sec. 9, B-37, T-1S"
+  },
+  {
+   "grantee": "Scott, et ux, Travis L.",
+   "grantor": "Roy Mosley, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 12 57",
+   "file_date": "12 27 57",
+   "file_time": "",
+   "book": "76",
+   "page": "335",
+   "remarks": "Lot 11, B-1, Burleson addn."
+  },
+  {
+   "grantee": "Scott, et al, Donald Jr.",
+   "grantor": "Houston Oil Co. of Texas, et al",
+   "kind": "Indenture & Conveyance",
+   "inst_date": "7 30 59",
+   "file_date": "10 29 59",
+   "file_time": "",
+   "book": "81",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott, John S., Dec'd",
+   "grantor": "Estate of:",
+   "kind": "Affid. of Heirship",
+   "inst_date": "3 18 60",
+   "file_date": "3 25 60",
+   "file_time": "",
+   "book": "81",
+   "page": "526",
+   "remarks": ""
+  },
+  {
+   "grantee": "Scott, J.D.",
+   "grantor": "Katye E. Scott, et al",
+   "kind": "Power of Attorney",
+   "inst_date": "2 6 60",
+   "file_date": "6 7 60",
+   "file_time": "",
+   "book": "82",
+   "page": "388",
+   "remarks": ""
+  },
+  {
+   "grantee": "Scarborough, et al, Warren",
+   "grantor": "W. A. Moncrief, Jr.",
+   "kind": "Partial Assgt. O&G L",
+   "inst_date": "8 29 60",
+   "file_date": "9 21 60",
+   "file_time": "",
+   "book": "83",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scurlark, et ux, Warren Clyde",
+   "grantor": "Harry Billington, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 26 51",
+   "file_date": "10 7 60",
+   "file_time": "",
+   "book": "83",
+   "page": "149",
+   "remarks": "Lot 10, B-1, Billington addn."
+  },
+  {
+   "grantee": "Scott, J.A.",
+   "grantor": "Borden County, Texas",
+   "kind": "Rel. V.L.",
+   "inst_date": "11 3 60",
+   "file_date": "11 28 60",
+   "file_time": "",
+   "book": "83",
+   "page": "229",
+   "remarks": "Labor 4, League 262, Borden Co. Sch. Land; 177.12 acres"
+  },
+  {
+   "grantee": "Scott, et ux, Travis L.",
+   "grantor": "Roy Mosley, et ux",
+   "kind": "Rel. V.L.",
+   "inst_date": "4 24 61",
+   "file_date": "4 25 61",
+   "file_time": "",
+   "book": "84",
+   "page": "514",
+   "remarks": "Lot 11, B-1, Burleson addn."
+  },
+  {
+   "grantee": "Scurlark, J.C.",
+   "grantor": "W. H. Dosher",
+   "kind": "W.D. Assgt.",
+   "inst_date": "7 22 61",
+   "file_date": "7 26 61",
+   "file_time": "",
+   "book": "85",
+   "page": "514",
+   "remarks": "Lot 8, B-90, Stanton"
+  },
+  {
+   "grantee": "Scoboda, A.W.",
+   "grantor": "Richard R. Morrison",
+   "kind": "O&G L",
+   "inst_date": "10 31 61",
+   "file_date": "11 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "488",
+   "remarks": "SW 1/4 Sec. 6, B-35, T-1S"
+  }
+ ],
+ "notes": "Page 5 of Reverse General Index to Deeds, Martin County, Texas. One line (Scott, J.H. / Sinclair Oil & Gas Co., Rel., 4 21 61, filed 5 1 61, book 83 page 479) is struck through and omitted. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5399,
+  "output_tokens": 2021,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 252,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McWharter, Betty Ruth Grow Brown",
+   "grantor": "Ralph M. Wharter, et ux",
+   "kind": "Min Deed",
+   "inst_date": "6 17 60",
+   "file_date": "6 21 61",
+   "file_time": "",
+   "book": "82",
+   "page": "427",
+   "remarks": "Sec 30 NE1/4 Sec 31, Sec 33, B-35, T-1N; 1440 acres"
+  },
+  {
+   "grantee": "McReynolds, H. M., Sr.",
+   "grantor": "Mrs. Pinkie Jones",
+   "kind": "Ld. T. L.",
+   "inst_date": "3 29 61",
+   "file_date": "5 2 61",
+   "file_time": "",
+   "book": "84",
+   "page": "569",
+   "remarks": ""
+  },
+  {
+   "grantee": "McMillian, John G., Jr.",
+   "grantor": "Dave Elder",
+   "kind": "Roy. D.",
+   "inst_date": "8 22 58",
+   "file_date": "8 9 61",
+   "file_time": "",
+   "book": "85",
+   "page": "609",
+   "remarks": "N1/2 + SW1/4 Sec 17, B-35, T-1N; 3 acres"
+  },
+  {
+   "grantee": "McMillian, John G., Jr.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assgn. O&G L",
+   "inst_date": "8 21 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "60",
+   "remarks": "NW1/4 Sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "McMillian, John G., Jr.",
+   "grantor": "Hugh Story",
+   "kind": "Assgn. O&G L",
+   "inst_date": "8 30 61",
+   "file_date": "8 31 61",
+   "file_time": "",
+   "book": "34",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMillian, et al, John G., Jr.",
+   "grantor": "Harve H. Mayfield",
+   "kind": "Partial Assgn. O&G L",
+   "inst_date": "10 24 61",
+   "file_date": "10 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "413",
+   "remarks": "NW1/4 Sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "McMillian, et al, John G., Jr.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign O&G L",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "All recd"
+  },
+  {
+   "grantee": "McMurry, et ux, Y. D.",
+   "grantor": "Fred Douglas McMurry",
+   "kind": "J.C. Deed",
+   "inst_date": "12 18 61",
+   "file_date": "12 18 61",
+   "file_time": "",
+   "book": "87",
+   "page": "97",
+   "remarks": "NW1/4 Sec 45, B-35, T-1N; 160 acres"
+  }
+ ],
+ "notes": "Page number 37. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten; some readings uncertain. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 983,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

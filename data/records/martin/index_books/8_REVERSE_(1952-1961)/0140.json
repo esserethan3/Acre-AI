@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 140,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Getz, James B.",
+   "grantor": "R. V. Butler",
+   "kind": "assign. O&GL",
+   "inst_date": "7 10 58",
+   "file_date": "3 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "358",
+   "remarks": "Sec. 13, B-\"X\" Jesse F. Crowder; 191 acres"
+  },
+  {
+   "grantee": "Getz, James B.",
+   "grantor": "R. V. Butler",
+   "kind": "assign. O&GL",
+   "inst_date": "7 10 58",
+   "file_date": "3 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "359",
+   "remarks": "Sec. 8, B-35, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Getz, James B.",
+   "grantor": "R. V. Butler",
+   "kind": "assign. O&GL",
+   "inst_date": "7 10 58",
+   "file_date": "3 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "360",
+   "remarks": "W/2 Sec. 16, B-35, T-3N"
+  },
+  {
+   "grantee": "Getz, James B.",
+   "grantor": "R. V. Butler",
+   "kind": "assign. O&GL",
+   "inst_date": "7 10 58",
+   "file_date": "3 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "361",
+   "remarks": "Sec. 17, B-35, T-3N"
+  },
+  {
+   "grantee": "Getz, James B.",
+   "grantor": "R. V. Butler",
+   "kind": "assign. O&GL",
+   "inst_date": "7 10 58",
+   "file_date": "3 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "362",
+   "remarks": "Sec. 19, B-35, T-3N"
+  },
+  {
+   "grantee": "Getz, James B.",
+   "grantor": "R. V. Butler",
+   "kind": "assign. O&GL",
+   "inst_date": "7 10 58",
+   "file_date": "3 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "363",
+   "remarks": "Sec. 20, B-35, T-3N"
+  },
+  {
+   "grantee": "Getz, James B.",
+   "grantor": "R. V. Butler",
+   "kind": "assign. O&GL",
+   "inst_date": "7 10 58",
+   "file_date": "3 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "364",
+   "remarks": "Sec. 27, B-35, T-3N"
+  },
+  {
+   "grantee": "Getz, James B.",
+   "grantor": "R. V. Butler",
+   "kind": "assign. O&GL",
+   "inst_date": "7 10 58",
+   "file_date": "3 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "365",
+   "remarks": "Sec. 32, B-35, T-3N"
+  }
+ ],
+ "notes": "Page number 37. Heading: Reverse General Index to Deeds, Martin County, Texas. Only the first 8 ruled lines have entries; the rest are blank. Letter tabs at right edge. Description and acres columns are placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 929,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

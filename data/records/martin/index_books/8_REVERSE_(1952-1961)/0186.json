@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 186,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hunt Oil Co.",
+   "grantor": "J. A. McCrary",
+   "kind": "Rental Div. order, Deputy",
+   "inst_date": "5 20 57",
+   "file_date": "5 24 57",
+   "file_time": "",
+   "book": "28",
+   "page": "283",
+   "remarks": "Sec. 149, B-71, c.c. Collins, orig. grantee"
+  },
+  {
+   "grantee": "Henry Oil Co., et al",
+   "grantor": "Atlantic Refining Co., et al",
+   "kind": "Ratification",
+   "inst_date": "- - -",
+   "file_date": "10 3 57",
+   "file_time": "",
+   "book": "76",
+   "page": "88",
+   "remarks": "Labor 3, League 259, Borden Co. Sch. land; 177.12"
+  },
+  {
+   "grantee": "Houston Payment Co., et al",
+   "grantor": "Atlantic Refining Co., et al",
+   "kind": "Ratification",
+   "inst_date": "- - -",
+   "file_date": "10 3 57",
+   "file_time": "",
+   "book": "76",
+   "page": "103",
+   "remarks": "Labor 3, League 259, Borden Co. Sch. land; 177.12"
+  },
+  {
+   "grantee": "Hunt Oil Co.",
+   "grantor": "Fay Flynt, et vir",
+   "kind": "O&G ML",
+   "inst_date": "9 24 57",
+   "file_date": "11 1 57",
+   "file_time": "",
+   "book": "28",
+   "page": "434",
+   "remarks": "Labor 20, League 241, Hurley Co. Sch. land; 177.1"
+  },
+  {
+   "grantee": "Home-Stake Royalty Corp., The",
+   "grantor": "James A. Price",
+   "kind": "Roy. D.",
+   "inst_date": "4 28 58",
+   "file_date": "5 3 58",
+   "file_time": "",
+   "book": "77",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Home-Stake Oil & Gas Co., The",
+   "grantor": "James A. Price",
+   "kind": "Roy. D.",
+   "inst_date": "4 28 58",
+   "file_date": "5 3 58",
+   "file_time": "",
+   "book": "77",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Husky Oil Co.",
+   "grantor": "Ketta Belle Knox, et vir",
+   "kind": "O&G ML",
+   "inst_date": "1 9 58",
+   "file_date": "5 16 58",
+   "file_time": "",
+   "book": "29",
+   "page": "295",
+   "remarks": "3386.2"
+  },
+  {
+   "grantee": "High Crest Realty Co.",
+   "grantor": "E. H. Chandler & William K. Chandler",
+   "kind": "Min. D.",
+   "inst_date": "8 1 58",
+   "file_date": "8 9 58",
+   "file_time": "",
+   "book": "77",
+   "page": "388",
+   "remarks": "25,281.58"
+  }
+ ],
+ "notes": "Page 105, Reverse General Index to Deeds, Martin County, Texas. The page continues with many more rows (Houston Oil Co. of Texas ratifications, Husky Oil Co., Highcrest Realty, Hunt Oil Co.) that I did not transcribe, so this list is incomplete.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 986,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

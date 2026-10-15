@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 408,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hugh Corrigan",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "O+G L",
+   "inst_date": "5 8 61",
+   "file_date": "5 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "519",
+   "remarks": "Labor 2, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Hugh Corrigan",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "O+G L",
+   "inst_date": "5 8 61",
+   "file_date": "5 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "520",
+   "remarks": "Labor 9, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "James M. Mims, et al",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "Ratification of Lease",
+   "inst_date": "4 18 61",
+   "file_date": "5 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "522",
+   "remarks": "Labor 6, League 261, Borden Co. Sch. land; 190.42 acres"
+  },
+  {
+   "grantee": "B. J. Shaw",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "Ratification of Lease",
+   "inst_date": "4 25 61",
+   "file_date": "5 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "524",
+   "remarks": "Labor 6, League 261, Borden Co. Sch. land; 190.42 acres"
+  },
+  {
+   "grantee": "John Y. Francis",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "O+G L",
+   "inst_date": "5 22 61",
+   "file_date": "5 29 61",
+   "file_time": "",
+   "book": "33",
+   "page": "583",
+   "remarks": "Labor 9, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "John Y. Francis",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "O+G L",
+   "inst_date": "5 22 61",
+   "file_date": "5 29 61",
+   "file_time": "",
+   "book": "33",
+   "page": "584",
+   "remarks": "Labor 2, League 260, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Olga P. Novik",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "Ratification of Lease",
+   "inst_date": "5 17 61",
+   "file_date": "6 1 61",
+   "file_time": "",
+   "book": "33",
+   "page": "596",
+   "remarks": "Labor 9, League 260, Borden School land"
+  },
+  {
+   "grantee": "R. L. Hover",
+   "grantor": "Waldschmidt, W. A.",
+   "kind": "Roy. D.",
+   "inst_date": "6 19 61",
+   "file_date": "6 27 61",
+   "file_time": "",
+   "book": "85",
+   "page": "377",
+   "remarks": "NE1/4 Sec. 19, B-36, T-1-N; 5/50 int. of SE1/4, W30 int."
+  },
+  {
+   "grantee": "Juana Henke",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "Change of Depositary",
+   "inst_date": "8 22 61",
+   "file_date": "9 14 61",
+   "file_time": "",
+   "book": "35",
+   "page": "106",
+   "remarks": "Labor 2, League 260, Borden Co. School land; 177.12 acres"
+  },
+  {
+   "grantee": "Juana Henke",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "Change of Depositary",
+   "inst_date": "8 22 61",
+   "file_date": "9 14 61",
+   "file_time": "",
+   "book": "35",
+   "page": "107",
+   "remarks": "Labor 9, League 260, Borden Co. School land; 177.12 acres"
+  },
+  {
+   "grantee": "A. C. Hale, Executor",
+   "grantor": "Waldrop, W. B.",
+   "kind": "Rel. V.L.",
+   "inst_date": "9 30 61",
+   "file_date": "11 15 61",
+   "file_time": "",
+   "book": "86",
+   "page": "511",
+   "remarks": "Lots 4, 5, 6, B-84, Stanton"
+  },
+  {
+   "grantee": "Irvin Snell, et ux",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "D&Mnl",
+   "inst_date": "11 3 61",
+   "file_date": "11 20 61",
+   "file_time": "",
+   "book": "35",
+   "page": "585",
+   "remarks": "E1/2 Labor 22, League 260, Borden Co. Sch. land; 88.56 acres"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "Subord",
+   "inst_date": "11 9 61",
+   "file_date": "11 20 61",
+   "file_time": "",
+   "book": "35",
+   "page": "586",
+   "remarks": ""
+  },
+  {
+   "grantee": "S. P. Bruce, Jr., attorney in fact",
+   "grantor": "Walker, Webb, Jr.",
+   "kind": "O+G L",
+   "inst_date": "11 7 61",
+   "file_date": "11 29 61",
+   "file_time": "",
+   "book": "36",
+   "page": "46",
+   "remarks": "Labor 23, League 260, Borden Co. Sch. land; 177.12 acres"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas, page 49. Columns are printed Grantor first then Grantee (direct index), not reverse. Handwriting is hard to read; several values are uncertain. No file times given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1744,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

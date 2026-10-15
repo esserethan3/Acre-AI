@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 418,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wilkes, John A., Jr.",
+   "grantor": "R. L. Straub",
+   "kind": "MML",
+   "inst_date": "12 18 61",
+   "file_date": "12 20 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "345",
+   "remarks": "B-55, orig. town"
+  },
+  {
+   "grantee": "Wilkinson, Joel E. + Elna",
+   "grantor": "H. H. Wilkinson, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 22 61",
+   "file_date": "12 26 61",
+   "file_time": "",
+   "book": "87",
+   "page": "119",
+   "remarks": "SE 1/4 Sec. 37, B-\"A\" B+C Survey"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas. Handwritten number 57 at top left. Only two entries on the page; the rest is blank. The Description of Land column is included in remarks. The No. of Acres column is blank. The file_time column is not present on the page. The first surname is read as Wilkes and the kind of instrument is read as MML, both uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 364,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 334,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Media Meek, et al",
+   "kind": "OG&MX",
+   "inst_date": "6 15 61",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "34",
+   "page": "497",
+   "remarks": "W1/2 of NE-1/4 Sec 29, B-35, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "O. R. Overby, et ux",
+   "kind": "OG&MX",
+   "inst_date": "6 15 61",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "34",
+   "page": "499",
+   "remarks": "E-1/2 of NE-1/4 Sec 29, B-35, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Odie Grantham, et ux",
+   "kind": "OG&MX",
+   "inst_date": "8 21 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "35",
+   "page": "15",
+   "remarks": "NE/4 Sec 50, Blk A, B&C; 160 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Connecticut General Life Ins. Co.",
+   "kind": "Subord. Agree.",
+   "inst_date": "6 9 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "35",
+   "page": "16",
+   "remarks": ""
+  },
+  {
+   "grantee": "Roberts, et al, D. S.",
+   "grantor": "L. R. Hanson, et al",
+   "kind": "Plated Stipulation",
+   "inst_date": "6 8 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "35",
+   "page": "18",
+   "remarks": ""
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Margaret Scharf, et vir",
+   "kind": "OG&MX",
+   "inst_date": "8 9 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "36",
+   "page": "111",
+   "remarks": "S1/2 Sec 53, B-A, B&C survey; 320 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Donn W. Knight",
+   "kind": "Receipt, etc.",
+   "inst_date": "9 11 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "112",
+   "remarks": "S1/2 Sec 53, B-A, B&C survey; 320 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Emmett Grantham, et al",
+   "kind": "Receipt, etc.",
+   "inst_date": "8 14 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Ethel Clark Sparks, et al",
+   "kind": "Receipt, etc.",
+   "inst_date": "8 8 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Hazel Flynn Baker, et al",
+   "kind": "Receipt, etc.",
+   "inst_date": "8 11 61",
+   "file_date": "9 15 61",
+   "file_time": "",
+   "book": "35",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Benjamin F. Wells",
+   "kind": "Receipt, etc.",
+   "inst_date": "9 13 61",
+   "file_date": "9 21 61",
+   "file_time": "",
+   "book": "35",
+   "page": "180",
+   "remarks": "S1/2 Sec 53, B-A, B&C Survey; 320 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Bessie A. Stuart",
+   "kind": "OG&MX",
+   "inst_date": "6 27 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "36",
+   "page": "227",
+   "remarks": "N1/2 of SE/4 & 2/3 of SW/4 Sec 27, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Jessie G. Dillon, et vir",
+   "kind": "OG&MX",
+   "inst_date": "6 27 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "35",
+   "page": "229",
+   "remarks": "N1/2 of SE/4 & 1/2 of SW/4 Sec 27, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Clarence W. Fryar, et ux",
+   "kind": "OG&MX",
+   "inst_date": "6 12 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "35",
+   "page": "230",
+   "remarks": "NE/4 Sec 23, B-35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Gladys Myers",
+   "kind": "Rental Division Order",
+   "inst_date": "9 13 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "35",
+   "page": "231",
+   "remarks": ""
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Equitable Life Assurance Society of the United States, et al",
+   "kind": "Subord",
+   "inst_date": "9 20 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "35",
+   "page": "232",
+   "remarks": ""
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "E. W. Forister, et al",
+   "kind": "OG&MX",
+   "inst_date": "6 16 61",
+   "file_date": "10 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "366",
+   "remarks": "N1/2 Sec 6, B-34, T-2N; 323 acres"
+  },
+  {
+   "grantee": "Roberts, D. S.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "9 25 61",
+   "file_date": "10 16 61",
+   "file_time": "",
+   "book": "36",
+   "page": "368",
+   "remarks": ""
+  },
+  {
+   "grantee": "Rodgers, Don V.",
+   "grantor": "J. W. Middleton, et ux",
+   "kind": "OG&MX",
+   "inst_date": "9 29 61",
+   "file_date": "11 20 61",
+   "file_time": "",
+   "book": "35",
+   "page": "591",
+   "remarks": "W1/2 Sec 24, B-34, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Rodgers, Don V.",
+   "grantor": "R. V. Middleton",
+   "kind": "Ratification of Lease",
+   "inst_date": "10 23 61",
+   "file_date": "11 20 61",
+   "file_time": "",
+   "book": "35",
+   "page": "594",
+   "remarks": "W1/2 Sec 24, B-34, T-3N"
+  },
+  {
+   "grantee": "Robinson, Frank J. & William",
+   "grantor": "Bertha P. Robinson",
+   "kind": "Deed",
+   "inst_date": "10 25 61",
+   "file_date": "12 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robinson, Frank J. & William",
+   "grantor": "Bertha P. Robinson",
+   "kind": "Deed",
+   "inst_date": "10 25 61",
+   "file_date": "12 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "605",
+   "remarks": "N1/2 Sec 9, B-35, T-3N; 320 acres"
+  }
+ ],
+ "notes": "Page number 95 handwritten top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres. One word struck through in the Donn W. Knight description (before S1/2). No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2524,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

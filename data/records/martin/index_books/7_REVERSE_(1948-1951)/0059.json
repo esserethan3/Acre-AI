@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 59,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "The Norton Properties",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 25 50",
+   "file_date": "12 21 50",
+   "file_time": "",
+   "book": "20",
+   "page": "262",
+   "remarks": "N/2 of SE/4, Sec 19, B-35, T-1N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "The Norton Properties",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 25 50",
+   "file_date": "12 21 50",
+   "file_time": "",
+   "book": "20",
+   "page": "265",
+   "remarks": "SE/4, Sec 1, B-36, T-1N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "The Norton Properties",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 25 50",
+   "file_date": "12 21 50",
+   "file_time": "",
+   "book": "20",
+   "page": "269",
+   "remarks": "NE/4, Sec 23, B-35, T-2N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Kentex Mineral Co",
+   "kind": "Cov of Lease Deve?",
+   "inst_date": "2 6 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "21",
+   "page": "521",
+   "remarks": "NE/4, Sec 23, B-36, T-1N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "Carl Rountree, et al",
+   "kind": "O,G+M Lse.",
+   "inst_date": "4 10 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "23",
+   "page": "106",
+   "remarks": "N/2, Sec 2, B-35, T-3N"
+  },
+  {
+   "grantee": "Cities Service Oil Co",
+   "grantor": "M. N. Stafford, et al",
+   "kind": "O,G+M Lse.",
+   "inst_date": "7 19 51",
+   "file_date": "10 8 51",
+   "file_time": "",
+   "book": "22",
+   "page": "626",
+   "remarks": "Sec 2, B-35, T-3N"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname column holds 'Cities Service Oil Co' with given name column blank/ditto. Acres column blank. Small 'N/2' note written above the first description.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 767,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

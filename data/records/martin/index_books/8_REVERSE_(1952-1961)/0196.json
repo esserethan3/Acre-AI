@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 196,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jenkins, et ux Ina M.",
+   "grantor": "Martin Co. Construction Co.",
+   "kind": "W.D.",
+   "inst_date": "3 5 52",
+   "file_date": "3 20 52",
+   "file_time": "",
+   "book": "65",
+   "page": "431",
+   "remarks": "Lot 5, B-4, Clardy Addn"
+  },
+  {
+   "grantee": "Jenkins, Pearl C.",
+   "grantor": "The Ohio Oil Co.",
+   "kind": "Bar Rel O&G L",
+   "inst_date": "10 27 52",
+   "file_date": "11 3 52",
+   "file_time": "",
+   "book": "24",
+   "page": "100",
+   "remarks": "NE/4 Survey 245 Dickens Co. Sch Land"
+  },
+  {
+   "grantee": "Jenkins, et ux O. J.",
+   "grantor": "J. B. Harward, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 23 53",
+   "file_date": "9 25 53",
+   "file_time": "",
+   "book": "69",
+   "page": "357",
+   "remarks": "W 40' Lots 14 & 15, B-29, Orig. Town"
+  },
+  {
+   "grantee": "Jenkins, Pearl C.",
+   "grantor": "The Ohio Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "12 15 53",
+   "file_date": "12 23 53",
+   "file_time": "",
+   "book": "24",
+   "page": "492",
+   "remarks": "See Record; 691 acres"
+  },
+  {
+   "grantee": "Jenkins, et ux O. J.",
+   "grantor": "J. B. Harward, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 18 54",
+   "file_date": "2 19 54",
+   "file_time": "",
+   "book": "70",
+   "page": "359",
+   "remarks": "Lots 14, 15, B-49, Stanton"
+  },
+  {
+   "grantee": "Jenkins, Lee",
+   "grantor": "The Big Lake State Bank",
+   "kind": "W.D.",
+   "inst_date": "7 7 54",
+   "file_date": "7 23 54",
+   "file_time": "",
+   "book": "71",
+   "page": "192",
+   "remarks": "N1/2 Sec. 3, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Jenkins, O. J.",
+   "grantor": "Bernard Houston, et al",
+   "kind": "Ratification Deed",
+   "inst_date": "8 9 54",
+   "file_date": "8 10 54",
+   "file_time": "",
+   "book": "71",
+   "page": "261",
+   "remarks": "pt. Sec. 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Jenkins, O. J.",
+   "grantor": "Bernard Houston, Admin.",
+   "kind": "Administrator's Deed",
+   "inst_date": "8 9 54",
+   "file_date": "8 10 54",
+   "file_time": "",
+   "book": "71",
+   "page": "266",
+   "remarks": "pt. Sec. 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Jenkins, O. J.",
+   "grantor": "Eleanor Houston Pic, Admx.",
+   "kind": "Guardian's Deed",
+   "inst_date": "8 9 54",
+   "file_date": "8 10 54",
+   "file_time": "",
+   "book": "71",
+   "page": "267",
+   "remarks": "Sec. 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Jennings, et al Ruth",
+   "grantor": "Daniel R. Bullard, et al",
+   "kind": "Conv. & Assign.",
+   "inst_date": "9 1 53",
+   "file_date": "7 2 55",
+   "file_time": "",
+   "book": "26",
+   "page": "248",
+   "remarks": "additional filing date 6 23 55, book 72 page 558"
+  },
+  {
+   "grantee": "Jennings, et ux Dowell D.",
+   "grantor": "R. D. & J. M. Burleson",
+   "kind": "Contract",
+   "inst_date": "7 1 56",
+   "file_date": "1 26 56",
+   "file_time": "",
+   "book": "73",
+   "page": "439",
+   "remarks": "pt. Lots 15 & 16, B-14, Stanton"
+  },
+  {
+   "grantee": "Jenkins, O. J. et ux",
+   "grantor": "Lillian Harward Ind. & Exec.",
+   "kind": "Cor. D.",
+   "inst_date": "7 3 56",
+   "file_date": "7 12 56",
+   "file_time": "",
+   "book": "74",
+   "page": "243",
+   "remarks": "E 80', L-14 & 15, B-29, T-1S"
+  },
+  {
+   "grantee": "Jeter, et al Sarah B.",
+   "grantor": "Elizabeth Rollow, et al",
+   "kind": "W.D.",
+   "inst_date": "9 12 56",
+   "file_date": "11 5 56",
+   "file_time": "",
+   "book": "74",
+   "page": "466",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jeter, et al Sarah B.",
+   "grantor": "Elizabeth Rollow, et al",
+   "kind": "M.D.",
+   "inst_date": "9 12 56",
+   "file_date": "11 5 56",
+   "file_time": "",
+   "book": "74",
+   "page": "469",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jeffcoat, Elmer Ind. & Trustee",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "4 17 57",
+   "file_date": "6 28 57",
+   "file_time": "",
+   "book": "28",
+   "page": "341",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jenkins, O. J.",
+   "grantor": "Eddye Butler",
+   "kind": "O&G M Lse.",
+   "inst_date": "1 4 58",
+   "file_date": "1 13 58",
+   "file_time": "",
+   "book": "28",
+   "page": "526",
+   "remarks": "N1/2 Sec. 11, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Jenkins, et ux O. J.",
+   "grantor": "Mrs. J. B. Harward",
+   "kind": "Rel. V.L.",
+   "inst_date": "2 18 59",
+   "file_date": "2 19 59",
+   "file_time": "",
+   "book": "79",
+   "page": "400",
+   "remarks": "E 80 ft. Lots 14 & 15, B-29, Orig. town"
+  },
+  {
+   "grantee": "Jeffcoat, et al Cleo",
+   "grantor": "Sinclair Oil & Gas Co.",
+   "kind": "Rel.",
+   "inst_date": "3 21 60",
+   "file_date": "3 28 60",
+   "file_time": "",
+   "book": "81",
+   "page": "526",
+   "remarks": "SW/4 Sec. 26, B-35, T-2N; 162.3 acres"
+  },
+  {
+   "grantee": "Jeter, Sarah B., Probate of Will",
+   "grantor": "Sarah B. Jeter",
+   "kind": "Certified Copy",
+   "inst_date": "6 30 60",
+   "file_date": "7 20 60",
+   "file_time": "",
+   "book": "82",
+   "page": "505",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jeter, et al William C. & Earl Floyd",
+   "grantor": "W. H. Rollow, et al",
+   "kind": "Agreement",
+   "inst_date": "1 31 61",
+   "file_date": "3 21 61",
+   "file_time": "",
+   "book": "84",
+   "page": "320",
+   "remarks": "S2/3 of E1/2 League 253, Ward Co. School Land"
+  },
+  {
+   "grantee": "Jeffcoat, et vir Allie Mae",
+   "grantor": "Sun Oil Co.",
+   "kind": "Rel.",
+   "inst_date": "8 17 61",
+   "file_date": "8 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "533",
+   "remarks": "See Vol. 2, Page 210"
+  },
+  {
+   "grantee": "Jeffcoat, et vir Allie Mae",
+   "grantor": "Socony Mobil Oil Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "8 18 61",
+   "file_date": "8 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "534",
+   "remarks": "SW/4 Sec. 41, B-36, T-3N; 160 acres"
+  }
+ ],
+ "notes": "Page 79 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surnames J (Jenkins, Jennings, Jeter, Jeffcoat). Columns have no hour/min; the page's handwriting is hard to read, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2614,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

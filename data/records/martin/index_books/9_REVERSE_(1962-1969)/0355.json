@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 355,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described Texas deed index. It is a printed Cott Universal Index No. 2-4 sheet headed 'First Search Frequently Occurring Names Below', with a 'Key Table for Mixed Names' on the right. The ruled columns are Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each followed by a PAGE column. There are no grantee, grantor, instrument, date, book or page columns. The only handwritten entry is 'St. Germain' with page '2' in Column 1, in the Sk to Sz block. It is a name-and-page index entry, not a deed record, so I left it out of rows. The footer reads 'To the indexer: Assign the first set out name of this unit to page 89'. The side tab reads 'S to Z Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 285,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 260,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Morrison, et ux J. S.",
+   "grantor": "Harry Billington, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 1 60",
+   "file_date": "4 6 60",
+   "file_time": "",
+   "book": "81",
+   "page": "595",
+   "remarks": "SW1/4 Sec. 23, B-36, T-1S; 42.66 acres"
+  },
+  {
+   "grantee": "Morrison, et ux W.P.",
+   "grantor": "E. E. Fogelson",
+   "kind": "Rel. O&G L",
+   "inst_date": "7 19 60",
+   "file_date": "8 3 60",
+   "file_time": "",
+   "book": "32",
+   "page": "355",
+   "remarks": "W1/2 of 130 ac. of SW1/4 Sec. 28, B-36, T-1S"
+  },
+  {
+   "grantee": "Morris, et al L. C., et ux",
+   "grantor": "Union Oil Co. of Calif",
+   "kind": "Rel. O&G L",
+   "inst_date": "9 15 60",
+   "file_date": "10 4 60",
+   "file_time": "",
+   "book": "32",
+   "page": "524",
+   "remarks": "NW1/4 Sec. 2, B-35, T-1N"
+  },
+  {
+   "grantee": "Morris, et al Will",
+   "grantor": "J. W. Blackstock",
+   "kind": "V.L.",
+   "inst_date": "3 3 61",
+   "file_date": "3 7 61",
+   "file_time": "",
+   "book": "84",
+   "page": "264",
+   "remarks": "Lots N1/2 Block 4, High School Addn"
+  },
+  {
+   "grantee": "Mowers, Leota",
+   "grantor": "Ethel Sypes",
+   "kind": "W.D.",
+   "inst_date": "12 17 53",
+   "file_date": "3 8 61",
+   "file_time": "",
+   "book": "84",
+   "page": "271",
+   "remarks": "Lot 2, Blk Stanton"
+  },
+  {
+   "grantee": "Morrison, W.P.",
+   "grantor": "O. E. Hamlin",
+   "kind": "Rel. Lien",
+   "inst_date": "2 7 61",
+   "file_date": "3 8 61",
+   "file_time": "",
+   "book": "84",
+   "page": "274",
+   "remarks": "Sec. 140, B-\"A\", E.C. Collins, orig. grantee; 298.75 acres"
+  },
+  {
+   "grantee": "Morgan, et ux Lloyd W.",
+   "grantor": "Humble Oil & Rfg. Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "3 21 61",
+   "file_date": "4 5 61",
+   "file_time": "",
+   "book": "33",
+   "page": "413",
+   "remarks": "Sec. 38, B-35, T-2N; 650.52 acres"
+  },
+  {
+   "grantee": "Morgan, et ux Lloyd W.",
+   "grantor": "The Pure Oil Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "4 11 61",
+   "file_date": "4 19 61",
+   "file_time": "",
+   "book": "33",
+   "page": "454",
+   "remarks": "N1/2 of SW1/4 & S1/2 of SE1/4 Sec. 27, B-35, T-2N"
+  },
+  {
+   "grantee": "Morrison, et ux W.P.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Declaration of Pooling",
+   "inst_date": "5 5 61",
+   "file_date": "5 22 61",
+   "file_time": "",
+   "book": "33",
+   "page": "550",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Morgan, Gurlene",
+   "grantor": "Susie Hatten, et vir",
+   "kind": "Min. D.",
+   "inst_date": "6 7 61",
+   "file_date": "7 10 61",
+   "file_time": "",
+   "book": "85",
+   "page": "398",
+   "remarks": "S1/2 Sec. 43, B-\"A\", B&C Survey"
+  },
+  {
+   "grantee": "Morrison, R. R.",
+   "grantor": "John L. Cox",
+   "kind": "O&G L assign.",
+   "inst_date": "6 12 61",
+   "file_date": "7 29 61",
+   "file_time": "",
+   "book": "85",
+   "page": "526",
+   "remarks": "SW1/4 Sec. 48, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Morrison, R. R.",
+   "grantor": "John L. Cox",
+   "kind": "O&G L assign.",
+   "inst_date": "6 12 61",
+   "file_date": "7 29 61",
+   "file_time": "",
+   "book": "85",
+   "page": "527",
+   "remarks": "NE1/4 Sec. 47, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Morrison, R. R.",
+   "grantor": "John L. Cox, et al",
+   "kind": "O&G L assign.",
+   "inst_date": "5 18 61",
+   "file_date": "7 29 61",
+   "file_time": "",
+   "book": "85",
+   "page": "529",
+   "remarks": "S1/2 Sec. 47, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Morron, Alice Mae",
+   "grantor": "Mrs. J. E. Regus, et al",
+   "kind": "Power of Attorney",
+   "inst_date": "9 1 59",
+   "file_date": "9 1 61",
+   "file_time": "",
+   "book": "86",
+   "page": "107",
+   "remarks": ""
+  },
+  {
+   "grantee": "Morrison, Richard R.",
+   "grantor": "Plymouth Oil Co.",
+   "kind": "O&G L assign.",
+   "inst_date": "10 3 61",
+   "file_date": "11 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "481",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 47. Heading: Reverse General Index to Deeds - Martin County, Texas. Handwritten; several readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1778,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

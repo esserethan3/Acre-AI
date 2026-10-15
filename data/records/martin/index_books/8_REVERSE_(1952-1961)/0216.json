@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 216,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kretschmer, Mrs Grace S.",
+   "grantor": "Leila S. Streich, et vir",
+   "kind": "M.D.",
+   "inst_date": "4 12 57",
+   "file_date": "7 24 57",
+   "file_time": "",
+   "book": "75",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kretschmer, Mrs Grace S.",
+   "grantor": "Leila S. Streich, et vir",
+   "kind": "M.D.",
+   "inst_date": "4 12 57",
+   "file_date": "7 24 57",
+   "file_time": "",
+   "book": "75",
+   "page": "490",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kretschmer, Mrs Grace S.",
+   "grantor": "Mrs. L. S. Streich, et vir",
+   "kind": "M.D.",
+   "inst_date": "4 12 57",
+   "file_date": "7 24 57",
+   "file_time": "",
+   "book": "75",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kretschmer, Mrs Grace S.",
+   "grantor": "Mrs. L. S. Streich, et vir",
+   "kind": "M.D.",
+   "inst_date": "4 12 57",
+   "file_date": "7 24 57",
+   "file_time": "",
+   "book": "75",
+   "page": "494",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kretschmer, Mrs Grace S.",
+   "grantor": "Mrs. L. S. Streich, et vir",
+   "kind": "M.D.",
+   "inst_date": "4 12 57",
+   "file_date": "7 24 57",
+   "file_time": "",
+   "book": "75",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kretschmer, Mrs Grace S.",
+   "grantor": "Mrs. L. S. Streich, et vir",
+   "kind": "M.D.",
+   "inst_date": "4 12 57",
+   "file_date": "7 24 57",
+   "file_time": "",
+   "book": "75",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kretschmer, Mrs Grace S.",
+   "grantor": "Mrs. L. S. Streich, et vir",
+   "kind": "M.D.",
+   "inst_date": "4 12 57",
+   "file_date": "7 24 57",
+   "file_time": "",
+   "book": "75",
+   "page": "500",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kreps, W. E.",
+   "grantor": "Robert J. Cook, et al",
+   "kind": "Roy D.",
+   "inst_date": "10 30 58",
+   "file_date": "11 10 58",
+   "file_time": "",
+   "book": "78",
+   "page": "513",
+   "remarks": "S\u00bd Sec. 15, B-36, T-1N"
+  },
+  {
+   "grantee": "Kraus, Herman A.",
+   "grantor": "Dave Elder",
+   "kind": "Roy. D.",
+   "inst_date": "8 22 58",
+   "file_date": "7 27 61",
+   "file_time": "",
+   "book": "85",
+   "page": "519",
+   "remarks": "N\u00bd + SW\u00bc Sec. 12, B-35, T-1N; < 7 acres"
+  }
+ ],
+ "notes": "Page number 95. Printed Cott index form, Martin County, Texas. Filing time column not present; left blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 997,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

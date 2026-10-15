@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 458,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zant, et al, Harry & Zona, Trust Indiv. & as Trustee",
+   "grantor": "Harry and Zona Zant Trust, et al",
+   "kind": "Amended Instrument",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dale Gene",
+   "grantor": "Harry and Zona Zant Trust, et al",
+   "kind": "Amended Instrument",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dudley Dwain",
+   "grantor": "Harry and Zona Zant Trust, et al",
+   "kind": "Amended Instrument",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Joe Don",
+   "grantor": "Harry and Zona Zant Trust, et al",
+   "kind": "Amended Instrument",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Warren Nathan",
+   "grantor": "Harry and Zona Zant Trust, et al",
+   "kind": "Amended Instrument",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Max Harlan",
+   "grantor": "Harry and Zona Zant Trust, et al",
+   "kind": "Amended Instrument",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Oral Cates",
+   "grantor": "Harry and Zona Zant Trust, et al",
+   "kind": "Amended Instrument",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Rep Andrew",
+   "grantor": "Harry and Zona Zant Trust, et al",
+   "kind": "Amended Instrument",
+   "inst_date": "12 31 62",
+   "file_date": "2 26 63",
+   "file_time": "",
+   "book": "91",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zachary, et al, J. M.",
+   "grantor": "Neville G. Penrose, Inc.",
+   "kind": "Conveyance Assign.",
+   "inst_date": "2 8 63",
+   "file_date": "4 19 63",
+   "file_time": "",
+   "book": "92",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et ux, Trustee, Harry Nathan",
+   "grantor": "Harry Nathan Zant, et ux, Settlors",
+   "kind": "Cont. + Trust Agreement",
+   "inst_date": "12 5 49",
+   "file_date": "2 19 64",
+   "file_time": "",
+   "book": "95",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et ux, D. C.",
+   "grantor": "Jerusha Estella McWhorter",
+   "kind": "Easement",
+   "inst_date": "8 20 54",
+   "file_date": "5 1 67",
+   "file_time": "",
+   "book": "106",
+   "page": "356",
+   "remarks": "NE/4 of Blk. 3, First Addn., Stanton"
+  },
+  {
+   "grantee": "Zem, et al, Joseph L.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "7 16 68",
+   "file_time": "",
+   "book": "114",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zem, et al, Betty Ann",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "7 16 68",
+   "file_time": "",
+   "book": "114",
+   "page": "319",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 75. Grantee surnames Zant/Zachary/Zem. No struck-through lines. Description column holds 'See Record'; no time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1491,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01H2mTMnKg4KA1deD9J1KWYt"
+ },
+ "read": "2026-10-15 15:12"
+}

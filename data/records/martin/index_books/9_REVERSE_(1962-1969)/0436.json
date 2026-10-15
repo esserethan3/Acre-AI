@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 436,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wascell, et al, Mac",
+   "grantor": "Cecil Miller, et al",
+   "kind": "agreem.",
+   "inst_date": "1 31 63",
+   "file_date": "3 12 63",
+   "file_time": "",
+   "book": "92",
+   "page": "75",
+   "remarks": "S\u00bd, NW\u00bc, Sec.9, B36, T-2-N"
+  },
+  {
+   "grantee": "Waugh, et al, Mary M.",
+   "grantor": "C. W. Clift",
+   "kind": "Deed",
+   "inst_date": "1 27 65",
+   "file_date": "2 15 65",
+   "file_time": "",
+   "book": "97",
+   "page": "548",
+   "remarks": "Sec.4, B.36, T-2-N"
+  },
+  {
+   "grantee": "Waugh, et al, Mary M.",
+   "grantor": "C. W. Clift",
+   "kind": "Deed",
+   "inst_date": "1 27 65",
+   "file_date": "2 15 65",
+   "file_time": "",
+   "book": "97",
+   "page": "549",
+   "remarks": "Sec.30, B.36, T-3-N"
+  },
+  {
+   "grantee": "Waugh, et al, Mary M.",
+   "grantor": "C. W. Clift",
+   "kind": "Deed",
+   "inst_date": "1 27 65",
+   "file_date": "2 15 65",
+   "file_time": "",
+   "book": "97",
+   "page": "550",
+   "remarks": "N\u00bd of Sec.9, B.36, T-2-N"
+  },
+  {
+   "grantee": "Waugh, et al, Mary M.",
+   "grantor": "C. W. Clift",
+   "kind": "Deed",
+   "inst_date": "1 27 65",
+   "file_date": "2 15 65",
+   "file_time": "",
+   "book": "97",
+   "page": "551",
+   "remarks": "Sec.25+26, B.36, T-3-N"
+  },
+  {
+   "grantee": "Watson, Dorothy Lee, Trustee 1957 Trust",
+   "grantor": "O. A. Watson",
+   "kind": "Mineral Deed",
+   "inst_date": "1 18 67",
+   "file_date": "1 21 67",
+   "file_time": "",
+   "book": "105",
+   "page": "6",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wasson, et al, Harold J.",
+   "grantor": "Cities Service Oil Company",
+   "kind": "Bl. oil & L",
+   "inst_date": "3 31 67",
+   "file_date": "5 19 67",
+   "file_time": "",
+   "book": "44",
+   "page": "501",
+   "remarks": "1/2 Sec.13, BLK-35, T-2N"
+  },
+  {
+   "grantee": "Wasmuth, Kermit J.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "372",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 53 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Handwritten entries; the rest of the page is blank. Some words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 930,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 172,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hightower, et al, K. S.",
+   "grantor": "British-American Oil Producing Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 28 60",
+   "file_date": "1 6 61",
+   "file_time": "",
+   "book": "33",
+   "page": "205",
+   "remarks": "Labor 31, League 257, Borden Co. School Land"
+  },
+  {
+   "grantee": "Heller, Bonnie P.",
+   "grantor": "Neil, et als, Lea.",
+   "kind": "Roy. D.",
+   "inst_date": "5 28 60",
+   "file_date": "1 20 61",
+   "file_time": "",
+   "book": "83",
+   "page": "478",
+   "remarks": "See Record; 2 acres"
+  },
+  {
+   "grantee": "Heller, Bonnie P.",
+   "grantor": "Neil, et als, Lea.",
+   "kind": "Roy. D.",
+   "inst_date": "5 28 60",
+   "file_date": "1 20 61",
+   "file_time": "",
+   "book": "83",
+   "page": "479",
+   "remarks": "Sec. 39, Blk. B-35, T-3N; 1,280 acres"
+  },
+  {
+   "grantee": "Hedrick, Robbie",
+   "grantor": "Bobby L. Hedrick, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 7 61",
+   "file_date": "2 7 61",
+   "file_time": "",
+   "book": "83",
+   "page": "577",
+   "remarks": "Pt. Sec. 24, B-36, T-1S; 98.5 acres"
+  },
+  {
+   "grantee": "Hightower, et ux, Prentis",
+   "grantor": "Brutus B. Hooks, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 21 61",
+   "file_date": "2 21 61",
+   "file_time": "",
+   "book": "84",
+   "page": "191",
+   "remarks": "Lot 3 B-2, Ruffles Assn."
+  },
+  {
+   "grantee": "Hyatt, et al, Margaret Edith",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "4 19 61",
+   "file_date": "4 25 61",
+   "file_time": "",
+   "book": "33",
+   "page": "564",
+   "remarks": "League 254, Mart County School Land; 1080 acres"
+  },
+  {
+   "grantee": "Hill, A. G.",
+   "grantor": "A. E. Black",
+   "kind": "Assgn. O&G L",
+   "inst_date": "3 11 58",
+   "file_date": "5 10 61",
+   "file_time": "",
+   "book": "33",
+   "page": "497",
+   "remarks": "W\u00bd of SE\u00bc Sec. 18, B-36, T-1S"
+  },
+  {
+   "grantee": "Hill, A. G.",
+   "grantor": "A. E. Black",
+   "kind": "Assgn. O&G L",
+   "inst_date": "3 11 58",
+   "file_date": "5 10 61",
+   "file_time": "",
+   "book": "33",
+   "page": "498",
+   "remarks": "NW\u00bc Sec. 17, B-36, T-1S E\u00bd; SE\u00bc Sec. 18, B-36, T-1S"
+  },
+  {
+   "grantee": "Higginson, Maggie, Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Last Will & Testament",
+   "inst_date": "7 21 61",
+   "file_date": "8 3 61",
+   "file_time": "",
+   "book": "85",
+   "page": "576",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 59 handwritten top right. Handwriting is hard to read, so some names and descriptions are uncertain. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1120,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

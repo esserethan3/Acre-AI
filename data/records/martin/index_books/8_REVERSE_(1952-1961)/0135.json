@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 135,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gaskins, J. W.",
+   "grantor": "Billie Joe Marris",
+   "kind": "D.C. Deed",
+   "inst_date": "8 28 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "185",
+   "remarks": "SW 1/4 Sec. 48, B-A, B+c Survey; 55 acres"
+  }
+ ],
+ "notes": "Page number 33 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only one line carries an entry; the rest are blank. The grantor surname and the kind of instrument are uncertain readings from handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 216,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

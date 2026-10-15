@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 33,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bowers, Robert S.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Assign O&L",
+   "inst_date": "1 18 52",
+   "file_date": "1 23 52",
+   "file_time": "",
+   "book": "23",
+   "page": "443",
+   "remarks": "NW/4, Sec 10, B-37, T-2N"
+  },
+  {
+   "grantee": "Bowlin, Jack",
+   "grantor": "E. W. Lauderdale, et al",
+   "kind": "W. D.",
+   "inst_date": "6 12 52",
+   "file_date": "7 15 52",
+   "file_time": "",
+   "book": "66",
+   "page": "451",
+   "remarks": "SW/4, Sec 13, B-34, T-3N"
+  },
+  {
+   "grantee": "Bowie, Jr., G. D.",
+   "grantor": "J. J. Bentley, et ux",
+   "kind": "W. D.",
+   "inst_date": "11 3 53",
+   "file_date": "12 10 53",
+   "file_time": "",
+   "book": "70",
+   "page": "127",
+   "remarks": "Lots 1+2, B-41, Stanton"
+  },
+  {
+   "grantee": "Boswell, J. R.",
+   "grantor": "E. W. Schenecker",
+   "kind": "Roy. D.",
+   "inst_date": "2 24 54",
+   "file_date": "2 26 54",
+   "file_time": "",
+   "book": "70",
+   "page": "364",
+   "remarks": "Sec 24, B-38, T-1N"
+  },
+  {
+   "grantee": "Bozman, C. J.",
+   "grantor": "Mark T. Wilson, Jr.",
+   "kind": "Assign. O&GL",
+   "inst_date": "9 24 54",
+   "file_date": "9 29 54",
+   "file_time": "",
+   "book": "25",
+   "page": "409",
+   "remarks": "N1/2 Sec 21, B-37, T-1S"
+  },
+  {
+   "grantee": "Bozman, C. J.",
+   "grantor": "Mark T. Wilson, Jr.",
+   "kind": "Assign. O&GL",
+   "inst_date": "9 24 54",
+   "file_date": "10 5 54",
+   "file_time": "",
+   "book": "25",
+   "page": "414",
+   "remarks": "S1/2 Sec 21, B-37, T-1S"
+  },
+  {
+   "grantee": "Brown, et al, C. F.",
+   "grantor": "United States of America",
+   "kind": "Dedication",
+   "inst_date": "6 4 55",
+   "file_date": "7 8 55",
+   "file_time": "",
+   "book": "72",
+   "page": "584",
+   "remarks": "Secs 16&21, B-35, T-1N; 345 acres; C/C Judgment, struck-through words"
+  },
+  {
+   "grantee": "Bowlin, et ux, Jack",
+   "grantor": "J. A. Humphrey, et al",
+   "kind": "Release O&G L",
+   "inst_date": "10 16 56",
+   "file_date": "10 26 56",
+   "file_time": "",
+   "book": "28",
+   "page": "37",
+   "remarks": "SW/4 of sec. 13, Blk 34-3N; acres \u2014"
+  },
+  {
+   "grantee": "Boyle, R. E.",
+   "grantor": "P. C. Bundy",
+   "kind": "Min. D.",
+   "inst_date": "5 17 60",
+   "file_date": "5 24 60",
+   "file_time": "",
+   "book": "82",
+   "page": "294",
+   "remarks": "NW1/4 Sec 36, B-36, T-2N"
+  },
+  {
+   "grantee": "Bowlin, et al, Jack",
+   "grantor": "State of Texas, et al",
+   "kind": "C/C Judgment",
+   "inst_date": "11 10 60",
+   "file_date": "11 14 60",
+   "file_time": "",
+   "book": "83",
+   "page": "209",
+   "remarks": "SW1/4 Sec 13, B-34, T-3N; 6.85 acres"
+  },
+  {
+   "grantee": "Boyle, et al, James & Susan May",
+   "grantor": "Robert L. Gordon, Trustee",
+   "kind": "?",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "See Reverse"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 27. Cott index form. Last row has only grantee, grantor and 'See Reverse' filled in; kind column has illegible scribbles.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1304,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

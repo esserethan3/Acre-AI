@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 24,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Blair, R. G.",
+   "grantor": "W. A. Kaderle, Sr.",
+   "kind": "W.D.",
+   "inst_date": "7 9 51",
+   "file_date": "7 19 51",
+   "file_time": "",
+   "book": "62",
+   "page": "546",
+   "remarks": "Lot 11, B-65; Lot 8, B-88, Stanton"
+  },
+  {
+   "grantee": "Blair, R. G.",
+   "grantor": "R. L. Wanval Barnett, et al",
+   "kind": "Q.C.D.",
+   "inst_date": "7 23 51",
+   "file_date": "7 25 51",
+   "file_time": "",
+   "book": "62",
+   "page": "571",
+   "remarks": "Lots 4, 5 & 6, B-A10, E/A Odessa; Lot 3, B-48 and"
+  },
+  {
+   "grantee": "Blocker, N. S.",
+   "grantor": "Mrs. Lenora B. Epley",
+   "kind": "W.D.",
+   "inst_date": "6 24 48",
+   "file_date": "9 11 51",
+   "file_time": "",
+   "book": "64",
+   "page": "83",
+   "remarks": "Lot 8, B-10, Stanton"
+  },
+  {
+   "grantee": "Blocker, et al, J. W.",
+   "grantor": "Magnolia Pet Co.",
+   "kind": "Rel O&G",
+   "inst_date": "12 5 51",
+   "file_date": "12 31 51",
+   "file_time": "",
+   "book": "23",
+   "page": "394",
+   "remarks": "Several tracts, See Record"
+  }
+ ],
+ "notes": "Page 21 of Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). Grantee surnames Blair/Blocker. Remaining lines blank. Handwriting is partly uncertain, especially the description of land and the kind of instrument on the last line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 566,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

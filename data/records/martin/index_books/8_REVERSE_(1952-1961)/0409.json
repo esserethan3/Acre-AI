@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 409,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Warner, et ux, H.C.",
+   "grantor": "Sam Wilkinson, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 1 55",
+   "file_date": "8 15 55",
+   "file_time": "",
+   "book": "72",
+   "page": "214",
+   "remarks": "Lot 1, B-\"B\", north addn."
+  },
+  {
+   "grantee": "Warren & King & Dye",
+   "grantor": "Carl B. King Drilling Co.",
+   "kind": "assign. O&G L",
+   "inst_date": "2 - 55",
+   "file_date": "4 7 55",
+   "file_time": "",
+   "book": "26",
+   "page": "137",
+   "remarks": "E 1/4 of SE 1/4 Sec. 10, B-35, T-1S"
+  },
+  {
+   "grantee": "Warren, V.H.",
+   "grantor": "J.R. Hatch, et al",
+   "kind": "Roy. D.",
+   "inst_date": "11 20 51",
+   "file_date": "2 13 57",
+   "file_time": "",
+   "book": "75",
+   "page": "187",
+   "remarks": "S 1/2 Sec. 33, B-37, T-1N"
+  },
+  {
+   "grantee": "Ward, Don",
+   "grantor": "Jerome T. Ragsdale",
+   "kind": "Roy. D.",
+   "inst_date": "9 17 58",
+   "file_date": "9 18 58",
+   "file_time": "",
+   "book": "77",
+   "page": "611",
+   "remarks": "NW 1/4 Sec. 39, B-37, T-1N; 5 acres; Int. in"
+  },
+  {
+   "grantee": "Ward, et ux, Elvin",
+   "grantor": "Betty D. Stogner",
+   "kind": "N.D.",
+   "inst_date": "5 6 59",
+   "file_date": "10 14 59",
+   "file_time": "",
+   "book": "80",
+   "page": "498",
+   "remarks": "Lot 16, B-12, orig. town; Int. in"
+  },
+  {
+   "grantee": "Ward, et ux, Elvin",
+   "grantor": "Orris Neville, et al",
+   "kind": "N.D.",
+   "inst_date": "7 - 59",
+   "file_date": "10 14 59",
+   "file_time": "",
+   "book": "80",
+   "page": "491",
+   "remarks": "Int. in Lot 16, B-12, orig. town"
+  },
+  {
+   "grantee": "Ward, et ux, Elvin",
+   "grantor": "H.C. Burnam, et ux",
+   "kind": "N.D.",
+   "inst_date": "9 22 60",
+   "file_date": "9 24 60",
+   "file_time": "",
+   "book": "83",
+   "page": "96",
+   "remarks": "Lot 10, B-37, Stanton"
+  },
+  {
+   "grantee": "Warren, J.E.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min. D.",
+   "inst_date": "8 16 60",
+   "file_date": "10 4 60",
+   "file_time": "",
+   "book": "83",
+   "page": "125",
+   "remarks": "W 1/2 Sec. 20, B-36, T-3N; 381.15 acres"
+  },
+  {
+   "grantee": "Warren, J.E.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min. D.",
+   "inst_date": "8 16 60",
+   "file_date": "10 4 60",
+   "file_time": "",
+   "book": "83",
+   "page": "127",
+   "remarks": "Sec. 25 & 26, B-36, T-3N; 1280 acres"
+  },
+  {
+   "grantee": "Warren, J.E.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min. D.",
+   "inst_date": "8 16 60",
+   "file_date": "10 4 60",
+   "file_time": "",
+   "book": "83",
+   "page": "130",
+   "remarks": "Sec. 19, B-36, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Warren, J.E.",
+   "grantor": "Phil Yeckel",
+   "kind": "Min. D.",
+   "inst_date": "8 16 60",
+   "file_date": "10 4 60",
+   "file_time": "",
+   "book": "83",
+   "page": "132",
+   "remarks": "Sec. 19, 25, 26 & W 1/2 Sec. 20, B-36, T-3N; 2301.15 acres"
+  },
+  {
+   "grantee": "Warren, Kirby J.",
+   "grantor": "Claude E. Neely",
+   "kind": "Min. D.",
+   "inst_date": "2 7 61",
+   "file_date": "2 11 61",
+   "file_time": "",
+   "book": "83",
+   "page": "601",
+   "remarks": "N 1/2 Sec. 65, B-\"A\", B&C Survey; 320 acres"
+  },
+  {
+   "grantee": "Ware, et al, Thomas K.",
+   "grantor": "John L. Cox",
+   "kind": "assign. O&G L",
+   "inst_date": "8 17 61",
+   "file_date": "8 18 61",
+   "file_time": "",
+   "book": "86",
+   "page": "18",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number partly cut off (5?). Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1530,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

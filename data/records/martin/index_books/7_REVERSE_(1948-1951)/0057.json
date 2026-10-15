@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 57,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "Loyd Hasting",
+   "kind": "Contract Agree",
+   "inst_date": "6 8 51",
+   "file_date": "7 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "501",
+   "remarks": "SW/4, Sec 39, B-37, T-1N; SE/4, Sec 40, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "R. A. Kelly, et ux",
+   "kind": "Agree",
+   "inst_date": "8 6 51",
+   "file_date": "8 8 51",
+   "file_time": "",
+   "book": "63",
+   "page": "357",
+   "remarks": "SE/4, Sec 39, B-37, T-1N"
+  },
+  {
+   "grantee": "Champlin Refining Co",
+   "grantor": "Kent County",
+   "kind": "O&G Lse",
+   "inst_date": "7 9 51",
+   "file_date": "8 8 51",
+   "file_time": "",
+   "book": "23",
+   "page": "172",
+   "remarks": "Labor 7, League 264, Kent Co School Land"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "Mrs B. F. Walker",
+   "kind": "R.W.E.",
+   "inst_date": "8 11 51",
+   "file_date": "8 17 51",
+   "file_time": "",
+   "book": "64",
+   "page": "18",
+   "remarks": "NE/4, Sec 34, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "Clara Shoemaker",
+   "kind": "Agree",
+   "inst_date": "8 23 51",
+   "file_date": "8 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "37",
+   "remarks": "SW/4, Sec 40, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "L. R. Shoemaker",
+   "kind": "Agree",
+   "inst_date": "8 23 51",
+   "file_date": "8 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "40",
+   "remarks": "NW/4, Sec 40, B-37, T-1N"
+  },
+  {
+   "grantee": "C. and M. Company",
+   "grantor": "Tony B. Laughlin, et ux",
+   "kind": "Min D.",
+   "inst_date": "9 6 51",
+   "file_date": "9 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "444",
+   "remarks": "E/2, Sec 41, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "Loyd Hasting, et ux",
+   "kind": "Agree",
+   "inst_date": "9 8 51",
+   "file_date": "9 25 51",
+   "file_time": "",
+   "book": "63",
+   "page": "448",
+   "remarks": "SW/4, Sec 39, B-37, T-1N; SE/4, Sec 40, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "C. M. Houston, et ux",
+   "kind": "Agree",
+   "inst_date": "9 24 51",
+   "file_date": "9 28 51",
+   "file_time": "",
+   "book": "63",
+   "page": "455",
+   "remarks": "S/2, Sec 6, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "C. M. Houston, et ux",
+   "kind": "Agree",
+   "inst_date": "9 24 51",
+   "file_date": "9 28 51",
+   "file_time": "",
+   "book": "63",
+   "page": "456",
+   "remarks": "S/200 ac out of Sec 3, 4 & 5, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "Clara Shoemaker",
+   "kind": "Agree",
+   "inst_date": "8 23 51",
+   "file_date": "10 10 51",
+   "file_time": "",
+   "book": "64",
+   "page": "199",
+   "remarks": "SW/4, Sec 40, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "L. R. Shoemaker",
+   "kind": "Agree",
+   "inst_date": "8 23 51",
+   "file_date": "10 10 51",
+   "file_time": "",
+   "book": "64",
+   "page": "202",
+   "remarks": "NW/4, Sec 40, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "W. E. Hazlewood, et ux",
+   "kind": "Agree",
+   "inst_date": "10 16 51",
+   "file_date": "10 17 51",
+   "file_time": "",
+   "book": "63",
+   "page": "545",
+   "remarks": "Sec 47 & W/2 Sec 48, B-37, T-1N"
+  },
+  {
+   "grantee": "Colorado River Municipal Water Dist",
+   "grantor": "Kyle Shoemaker, et ux",
+   "kind": "Agree",
+   "inst_date": "11 30 51",
+   "file_date": "12 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "630",
+   "remarks": "N/4, Sec 39, B-37, T-1-N"
+  }
+ ],
+ "notes": "Page number 81. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column is split into surname/given name but entries are written across both. No time column. Land description column and acres column exist; descriptions put in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1708,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CbQbBa8PRic4TkDAYWrod9"
+ },
+ "read": "2026-10-15 15:12"
+}

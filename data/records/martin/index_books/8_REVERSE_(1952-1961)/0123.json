@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 123,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Faddis, et ux, Don A.",
+   "grantor": "M. F. Bass, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 2 52",
+   "file_date": "4 2 52",
+   "file_time": "",
+   "book": "65",
+   "page": "514",
+   "remarks": "et al; NE/4, B-2, Links Addn"
+  },
+  {
+   "grantee": "Gallant, C. J.",
+   "grantor": "C. E. McCaughey",
+   "kind": "Min. D.",
+   "inst_date": "7 28 54",
+   "file_date": "8 30 54",
+   "file_time": "",
+   "book": "71",
+   "page": "297",
+   "remarks": "Sec. 25126, B-36, T-3N; 1/2"
+  },
+  {
+   "grantee": "Gandy, Norman",
+   "grantor": "Coronet Investment Co. et al",
+   "kind": "W.D.",
+   "inst_date": "10 16 58",
+   "file_date": "10 20 58",
+   "file_time": "",
+   "book": "76",
+   "page": "459",
+   "remarks": "SW/4 Sec. 17, B-36, T-3N"
+  },
+  {
+   "grantee": "Gandy, Norman",
+   "grantor": "Andy O. Neal",
+   "kind": "W.D.",
+   "inst_date": "1 6 59",
+   "file_date": "2 10 59",
+   "file_time": "",
+   "book": "79",
+   "page": "365",
+   "remarks": "Sec. 17, B-36, T-3N; 9.17 acres"
+  }
+ ],
+ "notes": "Page 31 of Reverse General Index to Deeds, Martin County, Texas. Only the first four lines are filled in; the rest of the page is blank. Handwriting is hard to read in places, so some readings are uncertain, such as the filing year of the third row, which could be 51 or 58.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 545,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

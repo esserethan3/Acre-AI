@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 358,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Swearingin, et al, Carinne",
+   "grantor": "J. F. Kennedy et ux",
+   "kind": "Min D.",
+   "inst_date": "12 28 60",
+   "file_date": "12 29 60",
+   "file_time": "",
+   "book": "83",
+   "page": "376",
+   "remarks": "SE-14 Sec. 5, B-38, T-2N; 80 acres"
+  },
+  {
+   "grantee": "Swisher, Jack H., Jr., Trustee",
+   "grantor": "Jerome T. Ragsdale",
+   "kind": "Roy D.",
+   "inst_date": "3 9 61",
+   "file_date": "3 11 61",
+   "file_time": "",
+   "book": "84",
+   "page": "219",
+   "remarks": "NW-14 Sec. 39, B-37, T-1N; 5 acres"
+  }
+ ],
+ "notes": "Page 25 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Only two lines are filled in; the rest of the page is blank. The handwriting is hard to read, so some names, the kind of instrument and the page numbers are uncertain. The printed headings have no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 371,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

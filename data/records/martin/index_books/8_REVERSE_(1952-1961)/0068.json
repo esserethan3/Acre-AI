@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 68,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Craven, Joe H.",
+   "grantor": "Cyrus H. Searcy",
+   "kind": "Power of attorney assign. O&GL",
+   "inst_date": "6 3 52",
+   "file_date": "9 26 53",
+   "file_time": "",
+   "book": "69",
+   "page": "359",
+   "remarks": "N\u00bd Sec. 8, B-36, T-1N"
+  },
+  {
+   "grantee": "Craig, C. Robert",
+   "grantor": "Humble Oil & Ry. Co.",
+   "kind": "Assign. O&GL",
+   "inst_date": "10 22 53",
+   "file_date": "11 5 53",
+   "file_time": "",
+   "book": "84",
+   "page": "374",
+   "remarks": "S\u00bd of NW\u00bc Sec. 59, B-A, B&C Sur. pt."
+  },
+  {
+   "grantee": "Crimm, Roy",
+   "grantor": "Arnold Dorbant & Burt F. Rose",
+   "kind": "W.D.",
+   "inst_date": "1 8 54",
+   "file_date": "1 21 54",
+   "file_time": "",
+   "book": "70",
+   "page": "258",
+   "remarks": "Sec. 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Crane, et ux, R. A.",
+   "grantor": "J. B. Harward, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 11 54",
+   "file_date": "7 16 54",
+   "file_time": "",
+   "book": "71",
+   "page": "179",
+   "remarks": "SW\u00bc Sec. 24, B-37, T-1S; 3"
+  },
+  {
+   "grantee": "Creech, J. R.",
+   "grantor": "Brick P. Edson, et ux",
+   "kind": "O&G+M Lse",
+   "inst_date": "2 5 55",
+   "file_date": "3 2 55",
+   "file_time": "",
+   "book": "26",
+   "page": "70",
+   "remarks": "Labor 18, League 259, Borden Co. School land; 177.12"
+  },
+  {
+   "grantee": "Crawford, et al, George M.",
+   "grantor": "George L. Burr, et al",
+   "kind": "Deed",
+   "inst_date": "7 28 55",
+   "file_date": "8 8 55",
+   "file_time": "",
+   "book": "73",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crawford, et al, George M.",
+   "grantor": "George L. Burr, et al",
+   "kind": "Deed",
+   "inst_date": "7 28 55",
+   "file_date": "8 8 55",
+   "file_time": "",
+   "book": "73",
+   "page": "38",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crowe, Lloyd P.",
+   "grantor": "E. B. Dickenson",
+   "kind": "O&G+M Lse",
+   "inst_date": "1 26 56",
+   "file_date": "2 8 56",
+   "file_time": "",
+   "book": "27",
+   "page": "219",
+   "remarks": "N\u00bd Sec. 16, B-37, T-1N; 335.8"
+  },
+  {
+   "grantee": "Crowe, Lloyd P.",
+   "grantor": "E. B. Dickenson",
+   "kind": "O&G+M Lse",
+   "inst_date": "1 26 56",
+   "file_date": "2 8 56",
+   "file_time": "",
+   "book": "27",
+   "page": "221",
+   "remarks": "S\u00bd Sec. 16, B-37, T-1N; 336.25"
+  },
+  {
+   "grantee": "Crowe, Lloyd P.",
+   "grantor": "E. B. Dickenson",
+   "kind": "O&G+M Lse",
+   "inst_date": "1 26 56",
+   "file_date": "2 8 56",
+   "file_time": "",
+   "book": "27",
+   "page": "224",
+   "remarks": "N\u00bd Sec. 33, B-37, T-1N; 320"
+  },
+  {
+   "grantee": "Craig, et al, Mary Webster Weid, Est.",
+   "grantor": "Leavell Coal Co.",
+   "kind": "Min. + Roy. D.",
+   "inst_date": "5 31 56",
+   "file_date": "6 8 56",
+   "file_time": "",
+   "book": "74",
+   "page": "162",
+   "remarks": "N\u00bd + SW\u00bc Sec. 69, + N\u00bd SW\u00bc Sec. 70, B-B, B&C Sur.; 960"
+  },
+  {
+   "grantee": "Creech, et ux, R. B.",
+   "grantor": "Guy A. Eland, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "7 31 58",
+   "file_date": "12 2 58",
+   "file_time": "",
+   "book": "79",
+   "page": "11",
+   "remarks": "NE\u00bc Sec. 34, B-37, T-1N; 167.9"
+  },
+  {
+   "grantee": "Crider, L. B.",
+   "grantor": "Eunice Wilcox, et vir",
+   "kind": "Stipulation",
+   "inst_date": "4 11 59",
+   "file_date": "5 5 59",
+   "file_time": "",
+   "book": "80",
+   "page": "8",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cravens, D. C.",
+   "grantor": "C. L. Russell, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 19 59",
+   "file_date": "10 20 59",
+   "file_time": "",
+   "book": "80",
+   "page": "503",
+   "remarks": "S\u00bd Sec. 1, B-37, T-1N"
+  },
+  {
+   "grantee": "Crawley, E. R.",
+   "grantor": "B. C. Kizig, et ux",
+   "kind": "M&M L + assign.",
+   "inst_date": "11 25 59",
+   "file_date": "12 2 59",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "157",
+   "remarks": "NE\u00bc Sec. 72, B-B, B&C Survey"
+  },
+  {
+   "grantee": "Cravens, D. C.",
+   "grantor": "C. L. Russell",
+   "kind": "Rel. V.L.",
+   "inst_date": "1 6 60",
+   "file_date": "1 14 60",
+   "file_time": "",
+   "book": "81",
+   "page": "266",
+   "remarks": "S\u00bd Sec. 1, B-37, T-1N"
+  },
+  {
+   "grantee": "Cremin, et al, W. C.",
+   "grantor": "Forest Oil Corp, et al",
+   "kind": "Rel. of Lse. in O&GL",
+   "inst_date": "2 10 60",
+   "file_date": "3 23 60",
+   "file_time": "",
+   "book": "31",
+   "page": "515",
+   "remarks": "See Vol. 26, Page 158"
+  },
+  {
+   "grantee": "Cravens, C. L., Guardian",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Rel. O&GL",
+   "inst_date": "6 8 60",
+   "file_date": "6 15 60",
+   "file_time": "",
+   "book": "32",
+   "page": "197",
+   "remarks": "NW\u00bc Sec. 17, B-35, T-2N; 100"
+  },
+  {
+   "grantee": "Crain, W. L.",
+   "grantor": "Virginia Beal",
+   "kind": "Min. D.",
+   "inst_date": "6 29 60",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "269",
+   "remarks": "S\u00bd Sec. 65, B-A, B&C Survey"
+  },
+  {
+   "grantee": "Crawford, et al, George M.",
+   "grantor": "Texas Pacific Land Trust",
+   "kind": "Cert. of Election",
+   "inst_date": "10 2 61",
+   "file_date": "10 10 61",
+   "file_time": "",
+   "book": "86",
+   "page": "332",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cravatt, et al, Lota Carter",
+   "grantor": "Myrtle Carter Long et vir",
+   "kind": "Deed",
+   "inst_date": "11 22 61",
+   "file_date": "11 28 61",
+   "file_time": "",
+   "book": "86",
+   "page": "575",
+   "remarks": "SE\u00bc of SE\u00bc Sec. 2, B-35, T-1N"
+  }
+ ],
+ "notes": "Page 55, Reverse General Index to Deeds, Martin County, Texas (grantee index, Cr surnames). Columns include description of land and acres; placed in remarks. No file time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2449,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

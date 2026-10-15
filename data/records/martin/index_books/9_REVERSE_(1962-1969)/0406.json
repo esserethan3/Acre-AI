@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 406,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Trobaugh, et al, Allen K.",
+   "grantor": "B&a oil Producers",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 23 61",
+   "file_date": "2 9 62",
+   "file_time": "",
+   "book": "87",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trevino, Bill",
+   "grantor": "Nora Wilma Ooley, et al",
+   "kind": "N.D.",
+   "inst_date": "",
+   "file_date": "5 19 62",
+   "file_time": "",
+   "book": "89",
+   "page": "110",
+   "remarks": "Sec. 10, B-34, T-3N"
+  },
+  {
+   "grantee": "Trobaugh, et al, Allen K.",
+   "grantor": "C. S. Turnbow, et ux",
+   "kind": "Amendment O&G L",
+   "inst_date": "8 21 62",
+   "file_date": "9 13 62",
+   "file_time": "",
+   "book": "38",
+   "page": "280",
+   "remarks": "Labor 13, League 267, Garden Co School Land"
+  },
+  {
+   "grantee": "Trobaugh, et al, Allen K.",
+   "grantor": "Walter D. Glaenzlmer",
+   "kind": "Partial Assign. O&G L",
+   "inst_date": "10 23 62",
+   "file_date": "11 24 62",
+   "file_time": "",
+   "book": "90",
+   "page": "524",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trail, et al, Mrs. B. T.",
+   "grantor": "Curtis Norman, et al",
+   "kind": "Partnership Agreement",
+   "inst_date": "12 11 62",
+   "file_date": "12 21 62",
+   "file_time": "",
+   "book": "91",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trobaugh, et al, Allen K.",
+   "grantor": "Tri-Service Drlg. Co.,",
+   "kind": "Assign. of Oil Payment No. 82",
+   "inst_date": "2 18 64",
+   "file_date": "2 22 64",
+   "file_time": "",
+   "book": "95",
+   "page": "78",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trimble, et ux, Jim W.",
+   "grantor": "W. T. Wells",
+   "kind": "W D",
+   "inst_date": "2 25 64",
+   "file_date": "3 2 64",
+   "file_time": "",
+   "book": "95",
+   "page": "145",
+   "remarks": "Lot 16, B 31, orig. Twn. of Stanton, in Martin Co."
+  },
+  {
+   "grantee": "Trobaugh, Allen K.",
+   "grantor": "James La Fleur, et ux",
+   "kind": "Assign.",
+   "inst_date": "8 31 64",
+   "file_date": "9 15 64",
+   "file_time": "",
+   "book": "96",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trobaugh, et al, Allen K.",
+   "grantor": "Allen K. Trobaugh, et al",
+   "kind": "Assign.",
+   "inst_date": "5 11 66",
+   "file_date": "6 23 66",
+   "file_time": "",
+   "book": "102",
+   "page": "169",
+   "remarks": "W/2, N/2 SE/4 + SW/4 of SE/4, Sec 25, all N/2 of Sec. 36, B 37 T&P"
+  },
+  {
+   "grantee": "Trobaugh, et al, Allen K.",
+   "grantor": "Caswell Minerals, Ltd., et al",
+   "kind": "Rel. of Oil Payments no. 1180A + 1180",
+   "inst_date": "10 6 66",
+   "file_date": "10 8 66",
+   "file_time": "",
+   "book": "103",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tretheway, John A.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign. of OG+M Lease",
+   "inst_date": "11 7 66",
+   "file_date": "11 9 66",
+   "file_time": "",
+   "book": "103",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trombley, et ux, Wilbur W.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign. of OG+M Lease",
+   "inst_date": "11 7 66",
+   "file_date": "11 9 66",
+   "file_time": "",
+   "book": "103",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Treece, George L.",
+   "grantor": "Connally Oil Company",
+   "kind": "Assign O+G Lease",
+   "inst_date": "11 21 6-",
+   "file_date": "11 25 66",
+   "file_time": "",
+   "book": "104",
+   "page": "56",
+   "remarks": "See Record; 160 acres"
+  },
+  {
+   "grantee": "Tretheway, John A.",
+   "grantor": "Connally Oil Company",
+   "kind": "Assign O+G Lease",
+   "inst_date": "11 28 66",
+   "file_date": "11 29 66",
+   "file_time": "",
+   "book": "104",
+   "page": "117",
+   "remarks": "See Record; 160 acres"
+  },
+  {
+   "grantee": "Tretheway, John A.",
+   "grantor": "Connally Oil Co.",
+   "kind": "Assign. O+G L",
+   "inst_date": "4 5 67",
+   "file_date": "4 20 67",
+   "file_time": "",
+   "book": "106",
+   "page": "203",
+   "remarks": "Part of Sec. 23+24 Blk 37, T-1-S, T&P Ry. Sur."
+  },
+  {
+   "grantee": "Treece, Maxine",
+   "grantor": "Connally Oil C., Inc",
+   "kind": "Assign.",
+   "inst_date": "8 7 67",
+   "file_date": "8 24 67",
+   "file_time": "",
+   "book": "107",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Treece, George L.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign. OG+M L",
+   "inst_date": "8 7 67",
+   "file_date": "8 24 67",
+   "file_time": "",
+   "book": "107",
+   "page": "504",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Treece, George L.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Treece, et al, Lloyd L.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Treece, et al, Roma J.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Treece, Maxine",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "361",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 37. Printed Cotto form. No filing time column; the Description of Land and Acres columns are given under remarks. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2314,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

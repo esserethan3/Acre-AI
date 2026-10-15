@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 400,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Teague, G. W.",
+   "grantor": "Borden county, Texas",
+   "kind": "Court case of W. Deed",
+   "inst_date": "3 13 62",
+   "file_date": "3 15 62",
+   "file_time": "",
+   "book": "88",
+   "page": "75",
+   "remarks": "Labor 8, League 269, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Teague, G. W.",
+   "grantor": "George C. Fraser, III",
+   "kind": "Reg. D.",
+   "inst_date": "3 13 62",
+   "file_date": "3 17 62",
+   "file_time": "",
+   "book": "88",
+   "page": "108",
+   "remarks": "Labor 8, League 269, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Timberlake, et al, Fred H.",
+   "grantor": "Cecil Miller, et al",
+   "kind": "Agreement",
+   "inst_date": "1 31 63",
+   "file_date": "3 12 63",
+   "file_time": "",
+   "book": "92",
+   "page": "74",
+   "remarks": "S\u00bd, N\u00bc, Sec 9, B35, T-2-N"
+  },
+  {
+   "grantee": "Teague, et ux, G. W.",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Release O+G L",
+   "inst_date": "8 20 63",
+   "file_date": "8 26 63",
+   "file_time": "",
+   "book": "39",
+   "page": "357",
+   "remarks": "Labors 6, 7, 13+14 Leag. 260, BC S L; 715-36 acres"
+  },
+  {
+   "grantee": "Teague, et ux, G. W.",
+   "grantor": "Champlin Oil + Ref. Co. et al",
+   "kind": "Release",
+   "inst_date": "7 15 63",
+   "file_date": "9 11 63",
+   "file_time": "",
+   "book": "39",
+   "page": "391",
+   "remarks": "Labors 3, 4+5, Leag. 269, Borden C.S. Land"
+  },
+  {
+   "grantee": "Teinert, Eldora",
+   "grantor": "A. A. Baumann",
+   "kind": "Conveyance",
+   "inst_date": "4 18 66",
+   "file_date": "6 22 66",
+   "file_time": "",
+   "book": "102",
+   "page": "168",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Teinert, Leona",
+   "grantor": "A. A. Baumann",
+   "kind": "Conveyance",
+   "inst_date": "5 31 66",
+   "file_date": "6 30 66",
+   "file_time": "",
+   "book": "102",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Timberlake, Fred H.",
+   "grantor": "Mid-State Homes, Inc.",
+   "kind": "Appointment Sub. Trustee",
+   "inst_date": "5 23 66",
+   "file_date": "7 8 66",
+   "file_time": "",
+   "book": "MML 6",
+   "page": "121",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 29. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 928,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

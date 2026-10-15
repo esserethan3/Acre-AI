@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 243,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mayex, Carl L.",
+   "grantor": "Chas R. Rider",
+   "kind": "Min. D.",
+   "inst_date": "12 27 51",
+   "file_date": "1 4 52",
+   "file_time": "",
+   "book": "64",
+   "page": "453",
+   "remarks": "S/2, Sec 9, B-37, T-1S"
+  },
+  {
+   "grantee": "Mayex, et al Carl L.",
+   "grantor": "Pan American Prod. Co., et al",
+   "kind": "Unitization agmt.",
+   "inst_date": "6 8 56",
+   "file_date": "8 29 56",
+   "file_time": "",
+   "book": "74",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, Mrs Roy, Deceased",
+   "grantor": "",
+   "kind": "L.T.",
+   "inst_date": "4 13 56",
+   "file_date": "11 21 56",
+   "file_time": "",
+   "book": "74",
+   "page": "515",
+   "remarks": ""
+  },
+  {
+   "grantee": "Maxson, John A.",
+   "grantor": "Bright & Schiff",
+   "kind": "Roy. D.",
+   "inst_date": "4 30 51",
+   "file_date": "5 6 56",
+   "file_time": "",
+   "book": "77",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maxson, Virginia D.",
+   "grantor": "Bright & Schiff",
+   "kind": "Roy. D.",
+   "inst_date": "4 30 58",
+   "file_date": "5 6 58",
+   "file_time": "",
+   "book": "77",
+   "page": "138",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mayfield, et al H.C.",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Rel. O&GL",
+   "inst_date": "8 6 59",
+   "file_date": "8 14 59",
+   "file_time": "",
+   "book": "31",
+   "page": "103",
+   "remarks": "SE1/4 Sec 9, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Mayfield, et al Roy P.",
+   "grantor": "Pan American Pet. Corp.",
+   "kind": "Rel. O&GL",
+   "inst_date": "8 6 59",
+   "file_date": "8 14 59",
+   "file_time": "",
+   "book": "31",
+   "page": "103",
+   "remarks": "NE1/4 Sec 18, N1/2 SE1/4 Sec 19, B-34, T-3N; 240 acres"
+  },
+  {
+   "grantee": "Mayfield, et al H.H.",
+   "grantor": "Colson Petroleum Co.",
+   "kind": "Assgn.",
+   "inst_date": "12 15 60",
+   "file_date": "12 22 60",
+   "file_time": "",
+   "book": "83",
+   "page": "383",
+   "remarks": "SE1/4 Sec 29, B-36, T-1S; 160 acres"
+  },
+  {
+   "grantee": "Mayfield, et al H.H.",
+   "grantor": "Colson Petroleum Co.",
+   "kind": "Assgn.",
+   "inst_date": "12 15 60",
+   "file_date": "12 22 60",
+   "file_time": "",
+   "book": "83",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, et al H.H.",
+   "grantor": "Colson Petroleum Co.",
+   "kind": "Assign. O&GL",
+   "inst_date": "1 27 61",
+   "file_date": "2 17 61",
+   "file_time": "",
+   "book": "84",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, et al H.H.",
+   "grantor": "Colson Petroleum Co.",
+   "kind": "Assign. O&GL",
+   "inst_date": "2 24 61",
+   "file_date": "2 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, et al H.H.",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Assignment Rw. Contract",
+   "inst_date": "1 17 61",
+   "file_date": "4 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "431",
+   "remarks": "pt. Sec 29 132, B-36, T-1S"
+  },
+  {
+   "grantee": "Mayfield, et al Harve H.",
+   "grantor": "Chase Pet. Co. et al",
+   "kind": "Assign. O&GL",
+   "inst_date": "5 31 61",
+   "file_date": "6 2 61",
+   "file_time": "",
+   "book": "85",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, et al Harve H.",
+   "grantor": "Chase Pet. Co. et al",
+   "kind": "Assign. O&GL",
+   "inst_date": "6 17 61",
+   "file_date": "6 20 61",
+   "file_time": "",
+   "book": "85",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, et al Harve H.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign. O&GL",
+   "inst_date": "8 21 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "60",
+   "remarks": "NW1/4 Sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Mayfield, et al Harve H.",
+   "grantor": "Hugh Story",
+   "kind": "Assign. O&GL",
+   "inst_date": "8 30 61",
+   "file_date": "8 31 61",
+   "file_time": "",
+   "book": "34",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayfield, et al Harve H.",
+   "grantor": "John M. Clark",
+   "kind": "Assign.",
+   "inst_date": "9 19 61",
+   "file_date": "9 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "225",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mays, et ux Earl",
+   "grantor": "Mrs. Pearl N. Dutton, et vir",
+   "kind": "W.D.",
+   "inst_date": "9 12 61",
+   "file_date": "10 9 61",
+   "file_time": "",
+   "book": "86",
+   "page": "326",
+   "remarks": "Lots 5 16, B-13, Orig. Town"
+  },
+  {
+   "grantee": "Mayfield, et ux R.P.",
+   "grantor": "Texaco Seaboard, Inc.",
+   "kind": "Rel.",
+   "inst_date": "10 22 60",
+   "file_date": "10 10 61",
+   "file_time": "",
+   "book": "35",
+   "page": "311",
+   "remarks": "SW1/4 Sec 7, B-34, T-3N"
+  },
+  {
+   "grantee": "Mayfield, et al Harve H.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign. O&GL",
+   "inst_date": "11 16 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "530",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25. Reverse General Index to Deeds, Martin County, Texas. Handwriting is hard to read; some values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2156,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

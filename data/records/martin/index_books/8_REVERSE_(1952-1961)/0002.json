@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 2,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described general index of deeds. It is a printed Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.', with Column 2, Page, and 'Enter Names First in Column 1' headings. It has no grantee, grantor, instrument, date, book or page columns. The right side has Mixed Group page references: A Page 77, B Page 79, C Page 81, D Page 83. The side tab reads 'A to D Corporations, Firms and Special'. Only three handwritten name-to-page index entries appear, in the 'Enter Names First in Column 1' column: 'Amicable Life Ins Co' page 77, 'Anchor Petro. Co' page 77, and 'Buffalo Oil Company' page 79. These are not deed entries, so none are transcribed as rows. The rest of the sheet is blank, apart from printed instructions at the bottom (The Geo. D. Barnard Company, Dallas, Texas).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 340,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017wLykyNA495vxqxk9sbp6y"
+ },
+ "read": "2026-10-15 15:12"
+}

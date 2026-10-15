@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 282,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pace, Edward",
+   "grantor": "Bell Investments, Inc.",
+   "kind": "Roy D.",
+   "inst_date": "2 13 52",
+   "file_date": "6 21 52",
+   "file_time": "",
+   "book": "66",
+   "page": "361",
+   "remarks": "Sw end tract. See Record"
+  },
+  {
+   "grantee": "Page, W. T.",
+   "grantor": "H. L. Shipp",
+   "kind": "W.D.",
+   "inst_date": "7 15 52",
+   "file_date": "7 23 52",
+   "file_time": "",
+   "book": "67",
+   "page": "49",
+   "remarks": "Lots 1, 2 & 3, B-38, Stanton"
+  },
+  {
+   "grantee": "Padgett, etux, Hammond H.",
+   "grantor": "Martin Co. Construction Co.",
+   "kind": "W.D.",
+   "inst_date": "3 26 53",
+   "file_date": "3 26 53",
+   "file_time": "",
+   "book": "68",
+   "page": "257",
+   "remarks": "S 4 ft. lot 8, & N 44 ft. lot 9, B-K north addn."
+  },
+  {
+   "grantee": "Palmer, Helen Files",
+   "grantor": "H. R. Hamilton",
+   "kind": "QCD",
+   "inst_date": "12 15 54",
+   "file_date": "12 22 54",
+   "file_time": "",
+   "book": "72",
+   "page": "6",
+   "remarks": "E\u00bd Sec. 25, B-36, T-1S; 32 acres"
+  },
+  {
+   "grantee": "Painter, etux, B. F.",
+   "grantor": "Magnolia Pet. Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "7 13 56",
+   "file_date": "7 25 56",
+   "file_time": "",
+   "book": "27",
+   "page": "459",
+   "remarks": "Labor 22, League 26, Borden Co. Sch. land; 177.12 acres"
+  },
+  {
+   "grantee": "Pace, Blake",
+   "grantor": "John A. Padgett, et al",
+   "kind": "QCD",
+   "inst_date": "2 1 58",
+   "file_date": "2 28 58",
+   "file_time": "",
+   "book": "76",
+   "page": "558",
+   "remarks": "W 80 ac. SE\u00bc Sec. 1, & E 80 ac. NW\u00bc Sec. 4, B-38, T-1N. Surname 'Pace' with a struck-through word"
+  },
+  {
+   "grantee": "Pace, Blake",
+   "grantor": "Eunice McMillan, Ind. Exec.",
+   "kind": "Exec. Deed",
+   "inst_date": "4 11 58",
+   "file_date": "4 15 58",
+   "file_time": "",
+   "book": "77",
+   "page": "61",
+   "remarks": "W 80 ac. SE\u00bc Sec. 1 & W 80 ac. NW\u00bc Sec. 4, B-38, T-1N"
+  },
+  {
+   "grantee": "Pace, et al, Blake",
+   "grantor": "Doyle Hale",
+   "kind": "Agreement",
+   "inst_date": "2 28 58",
+   "file_date": "4 15 58",
+   "file_time": "",
+   "book": "77",
+   "page": "64",
+   "remarks": ""
+  },
+  {
+   "grantee": "Padilla, Jose",
+   "grantor": "Fermin Gonzales",
+   "kind": "W.D.",
+   "inst_date": "7 3 54",
+   "file_date": "5 12 58",
+   "file_time": "",
+   "book": "77",
+   "page": "170",
+   "remarks": "W 80 ft. lot 10, B-78, Stanton"
+  },
+  {
+   "grantee": "Paley, et al, Williams",
+   "grantor": "Herman Brown",
+   "kind": "Assgn O&G L",
+   "inst_date": "6 11 59",
+   "file_date": "7 1 59",
+   "file_time": "",
+   "book": "80",
+   "page": "168",
+   "remarks": "W\u00bd league 253, E\u00bd league 254, Nueces Sch. land; 3,316.2 acres"
+  },
+  {
+   "grantee": "Painter, etux, C. S.",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 28 60",
+   "file_date": "8 1 60",
+   "file_time": "",
+   "book": "32",
+   "page": "354",
+   "remarks": "Labor 21, League 26, Borden Co. Sch. land; 190.42 acres"
+  },
+  {
+   "grantee": "Papasan, Bobbie L.",
+   "grantor": "Kenneth Fincher, etux",
+   "kind": "W.D.",
+   "inst_date": "8 4 60",
+   "file_date": "9 7 60",
+   "file_time": "",
+   "book": "83",
+   "page": "15",
+   "remarks": "Lot 4, Blk 2, Park Place addition, Town of Stanton"
+  },
+  {
+   "grantee": "Panzer, Harold J.",
+   "grantor": "R. R. Morrison",
+   "kind": "Lease Assgn",
+   "inst_date": "7 28 61",
+   "file_date": "7 29 61",
+   "file_time": "",
+   "book": "85",
+   "page": "532",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Panzer, Harold J.",
+   "grantor": "Richard R. Morrison",
+   "kind": "Assgn O&G L",
+   "inst_date": "10 31 61",
+   "file_date": "11 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "493",
+   "remarks": "SW\u00bc Sec. 6, B-35, T-1S"
+  }
+ ],
+ "notes": "Page number 67; Martin County, Texas Reverse General Index to Deeds (Cott Universal Index). Grantee split into surname and given name columns. The word struck through in 'Pace, ___, Blake' is only a correction within the name, not a deleted line. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1727,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

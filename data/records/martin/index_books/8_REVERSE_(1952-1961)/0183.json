@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 183,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Huff, Bob",
+   "grantor": "Lillie Brothers, et al",
+   "kind": "W. D.",
+   "inst_date": "11 5 60",
+   "file_date": "11 19 60",
+   "file_time": "",
+   "book": "83",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hull, et al, Donie",
+   "grantor": "American Trading & Production Co",
+   "kind": "Rel. Of E.",
+   "inst_date": "1 31 61",
+   "file_date": "2 7 61",
+   "file_time": "",
+   "book": "33",
+   "page": "292",
+   "remarks": "N 204.2 ac. of E-12 Sec. 2, B-39, T-1S"
+  },
+  {
+   "grantee": "Hubbard, W. C.",
+   "grantor": "Beulah H. Reeldon Carnrike, et vir",
+   "kind": "OG&M L",
+   "inst_date": "4 12 61",
+   "file_date": "5 16 61",
+   "file_time": "",
+   "book": "33",
+   "page": "511",
+   "remarks": "E-12 Sec. 16, B-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Hubbard, Walter C.",
+   "grantor": "Rufus J. Green, et al",
+   "kind": "OG&M L",
+   "inst_date": "5 10 61",
+   "file_date": "6 21 61",
+   "file_time": "",
+   "book": "34",
+   "page": "80",
+   "remarks": "Sec 15, B-35, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Hubbard, Walter C.",
+   "grantor": "Rufus J. Green, et al",
+   "kind": "OG&M L",
+   "inst_date": "5 10 61",
+   "file_date": "6 21 61",
+   "file_time": "",
+   "book": "34",
+   "page": "81",
+   "remarks": "Sec 15, B-35, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Hubbard, Walter C.",
+   "grantor": "Rufus J. Green, et al",
+   "kind": "OG&M L",
+   "inst_date": "5 10 61",
+   "file_date": "6 21 61",
+   "file_time": "",
+   "book": "34",
+   "page": "83",
+   "remarks": "Sec 15, B-35, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Hubbard, Walter C.",
+   "grantor": "Rufus J. Green, et al",
+   "kind": "OG&M L",
+   "inst_date": "5 10 61",
+   "file_date": "6 21 61",
+   "file_time": "",
+   "book": "34",
+   "page": "84",
+   "remarks": "Sec 15, B-35, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Hubbard, Walter C.",
+   "grantor": "Rufus J. Green, et al",
+   "kind": "OG&M L",
+   "inst_date": "5 10 61",
+   "file_date": "6 21 61",
+   "file_time": "",
+   "book": "34",
+   "page": "86",
+   "remarks": "Sec 15, B-35, T-3N; 640 acres"
+  },
+  {
+   "grantee": "Hughes, V. R.",
+   "grantor": "Vera Lee Overby, et vir",
+   "kind": "Q-C Deed",
+   "inst_date": "6 20 61",
+   "file_date": "6 29 61",
+   "file_time": "",
+   "book": "85",
+   "page": "382",
+   "remarks": "SE1/4 Sec. 57, B-A, B&C Survey"
+  },
+  {
+   "grantee": "Hughes, Bud",
+   "grantor": "Audie Hatton, et vir",
+   "kind": "Min. D.",
+   "inst_date": "6 7 61",
+   "file_date": "7 10 61",
+   "file_time": "",
+   "book": "86",
+   "page": "396",
+   "remarks": "S1/2 Sec. 43, B-A, B&C Survey"
+  },
+  {
+   "grantee": "Hughes, Nathan",
+   "grantor": "Audie Hatton, et vir",
+   "kind": "Min. D.",
+   "inst_date": "6 7 61",
+   "file_date": "7 10 61",
+   "file_time": "",
+   "book": "85",
+   "page": "399",
+   "remarks": "S1/2 Sec. 43, B-A, B&C Survey"
+  },
+  {
+   "grantee": "Hubbard, W. C.",
+   "grantor": "S. Butcher, et ux",
+   "kind": "OG&M L",
+   "inst_date": "5 23 61",
+   "file_date": "7 8 61",
+   "file_time": "",
+   "book": "34",
+   "page": "159",
+   "remarks": "N1/2 Sec. 21, B-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Hull, et ux, L. Donald",
+   "grantor": "Federal Housing Commission",
+   "kind": "W. D.",
+   "inst_date": "9 28 61",
+   "file_date": "11 1 61",
+   "file_time": "",
+   "book": "86",
+   "page": "430",
+   "remarks": "Lot 10, B-1, Clady add'n."
+  }
+ ],
+ "notes": "Page number 69. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1520,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019BEi2iJwaGW6gYn8mck2ae"
+ },
+ "read": "2026-10-15 15:12"
+}

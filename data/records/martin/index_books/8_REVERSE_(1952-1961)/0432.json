@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 432,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young, et ux, Otis",
+   "grantor": "Eugenia Lawler, et vir",
+   "kind": "W.D.",
+   "inst_date": "9 11 53",
+   "file_date": "10 14 53",
+   "file_time": "",
+   "book": "69",
+   "page": "418",
+   "remarks": "Lot 8, B-95, Stanton"
+  },
+  {
+   "grantee": "Young, Emma Suter",
+   "grantor": "Deceased",
+   "kind": "cc Probate",
+   "inst_date": "8 4 53",
+   "file_date": "12 31 53",
+   "file_time": "",
+   "book": "70",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, Emma Suter",
+   "grantor": "",
+   "kind": "cc Death certificate",
+   "inst_date": "8 4 53",
+   "file_date": "12 31 53",
+   "file_time": "",
+   "book": "70",
+   "page": "197",
+   "remarks": ""
+  },
+  {
+   "grantee": "Yoder, et al, Helen Sieler",
+   "grantor": "George C. Burke, et ux",
+   "kind": "Min D.",
+   "inst_date": "5 24 56",
+   "file_date": "5 28 56",
+   "file_time": "",
+   "book": "71",
+   "page": "63",
+   "remarks": "E\u00bd Sec. 39, B-25, T-1N, 320 acres"
+  },
+  {
+   "grantee": "Young, et ux, Otis",
+   "grantor": "Eugenia Lawler, et vir",
+   "kind": "Rel. V.L.",
+   "inst_date": "6 21 56",
+   "file_date": "6 22 56",
+   "file_time": "",
+   "book": "74",
+   "page": "207",
+   "remarks": "Lot 8, B-95, Stanton"
+  },
+  {
+   "grantee": "Young, et ux, J. T. Sr.",
+   "grantor": "Milburn L. Dashiel, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 31 56",
+   "file_date": "9 4 56",
+   "file_time": "",
+   "book": "74",
+   "page": "370",
+   "remarks": "Lot 13, B \"M\" North Stanton"
+  }
+ ],
+ "notes": "Page number 73, Martin County, Texas. Reverse General Index to Deeds (Grantee). Handwritten; some readings of grantor names and descriptions are uncertain. Part of the last description appears struck through/underlined.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 705,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Qg1TG1C4EtjxZsC9exrrrm"
+ },
+ "read": "2026-10-15 15:12"
+}

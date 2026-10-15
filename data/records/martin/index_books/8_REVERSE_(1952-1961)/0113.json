@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 113,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fedra, Edward J.",
+   "grantor": "Harold H. Hudkins",
+   "kind": "Min. D.",
+   "inst_date": "1 13 54",
+   "file_date": "3 29 54",
+   "file_time": "",
+   "book": "70",
+   "page": "450",
+   "remarks": "S\u00bd Sec. 16, B-35, T-2N"
+  },
+  {
+   "grantee": "Fedra, Edward J.",
+   "grantor": "Harold H. Hudkins",
+   "kind": "Min. D.",
+   "inst_date": "1 13 54",
+   "file_date": "3 29 54",
+   "file_time": "",
+   "book": "70",
+   "page": "451",
+   "remarks": "W\u00bd Sec. 23, Sec. 19, 25, 26, B-36, T-3N; SW\u00bc"
+  },
+  {
+   "grantee": "Fikes, Leland",
+   "grantor": "G. E. Hall",
+   "kind": "Assign.",
+   "inst_date": "6 8 54",
+   "file_date": "8 5 54",
+   "file_time": "",
+   "book": "25",
+   "page": "337",
+   "remarks": "Sec. 16, B-7 University Lands"
+  },
+  {
+   "grantee": "Fell, et al, Georgie & H. B.",
+   "grantor": "Simpson-Fell Oil Co.",
+   "kind": "Deed",
+   "inst_date": "3 11 57",
+   "file_date": "3 22 57",
+   "file_time": "",
+   "book": "75",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fields, Alyne Trust",
+   "grantor": "Basin Oil Co",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 12 59",
+   "file_date": "11 7 59",
+   "file_time": "",
+   "book": "31",
+   "page": "204",
+   "remarks": "W220 ac of N\u00bd, Sec. 13, B-34, T-3N"
+  },
+  {
+   "grantee": "Fields, Alyne Trust",
+   "grantor": "Basin Oil Co",
+   "kind": "Assign. O&G L",
+   "inst_date": "10 12 59",
+   "file_date": "11 7 59",
+   "file_time": "",
+   "book": "31",
+   "page": "205",
+   "remarks": "W220 ac of N\u00bd, Sec. 13, B-34, T-3N"
+  },
+  {
+   "grantee": "Fields, Alyne Trust",
+   "grantor": "Basin Oil Co",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 25 60",
+   "file_date": "4 25 60",
+   "file_time": "",
+   "book": "32",
+   "page": "77",
+   "remarks": "W220 ac of N\u00bd, Sec. 13, B-34, T-3N; 220 acres"
+  },
+  {
+   "grantee": "Fields, et al, E. Kirvin",
+   "grantor": "Calvert & Manley, Inc.",
+   "kind": "Min. D.",
+   "inst_date": "4 29 60",
+   "file_date": "5 2 60",
+   "file_time": "",
+   "book": "82",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feaster, et ux, Lawrence",
+   "grantor": "Union Texas Natural Gas Corp.",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 30 61",
+   "file_date": "9 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "49",
+   "remarks": "SE\u00bc Sec. 39, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 17, Reverse General Index to Deeds, Martin County, Texas (Cott index). Handwritten, partly hard to read; ink blots obscure some dates (row 6 day, row 8 month). Kind and description readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1106,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

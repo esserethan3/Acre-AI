@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 104,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Endicott, Mrs Jess D.",
+   "grantor": "W. T. Reid",
+   "kind": "Ray D",
+   "inst_date": "4 5 52",
+   "file_date": "4 11 52",
+   "file_time": "",
+   "book": "66",
+   "page": "59",
+   "remarks": "Lots 4+5, Leag 259, Borden Co. Sch Land"
+  },
+  {
+   "grantee": "Emmons, et al, Harold J.",
+   "grantor": "Sara B. Emmons",
+   "kind": "QCD",
+   "inst_date": "7 16 54",
+   "file_date": "7 24 54",
+   "file_time": "",
+   "book": "71",
+   "page": "194",
+   "remarks": "NW 1/4 Sec 17 B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Emmons, et al, Burton",
+   "grantor": "Sara B. Emmons",
+   "kind": "QCD",
+   "inst_date": "7 16 54",
+   "file_date": "7 24 54",
+   "file_time": "",
+   "book": "71",
+   "page": "194",
+   "remarks": "NW 1/4 Sec 17 B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Emmons, et al, Dean E.",
+   "grantor": "Sara B. Emmons",
+   "kind": "QCD",
+   "inst_date": "7 16 54",
+   "file_date": "7 24 54",
+   "file_time": "",
+   "book": "71",
+   "page": "194",
+   "remarks": "NW 1/4 Sec 17 B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Emmons, et al, Ellis C.",
+   "grantor": "",
+   "kind": "QCD",
+   "inst_date": "7 16 54",
+   "file_date": "7 24 54",
+   "file_time": "",
+   "book": "71",
+   "page": "194",
+   "remarks": "Sec 17 B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Emmons, George W.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "6 5 53",
+   "file_date": "7 29 54",
+   "file_time": "",
+   "book": "71",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emmons,",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "6 5 53",
+   "file_date": "7 29 54",
+   "file_time": "",
+   "book": "71",
+   "page": "226",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Endicott, et al, Jess D. et ux",
+   "grantor": "Wyllye Rose, a Widow",
+   "kind": "C/C Judgment",
+   "inst_date": "11 3 58",
+   "file_date": "11 3 58",
+   "file_time": "",
+   "book": "78",
+   "page": "489",
+   "remarks": "Labors 4+5 League 259, Borden Co. School land"
+  },
+  {
+   "grantee": "Eoff, Genevieve",
+   "grantor": "Andy O'Neal, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 22 59",
+   "file_date": "12 24 59",
+   "file_time": "",
+   "book": "81",
+   "page": "198",
+   "remarks": "Lot in S 1/2 of SW 1/4 Sec 12 B-36, T-3N"
+  },
+  {
+   "grantee": "Eoff, Genevieve",
+   "grantor": "Andy O'Neal, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 1 60",
+   "file_date": "1 12 60",
+   "file_time": "",
+   "book": "81",
+   "page": "251",
+   "remarks": "Lot in S 1/2 of SW 1/4 Sec 12 B-36, T-3N"
+  },
+  {
+   "grantee": "Emmons, et ux, G.A.",
+   "grantor": "Sohio Petroleum Co.",
+   "kind": "Rel. Oil & G.",
+   "inst_date": "1 10 60",
+   "file_date": "2 2 60",
+   "file_time": "",
+   "book": "81",
+   "page": "379",
+   "remarks": "NW 1/4 Sec 17 B-34, T-3N"
+  },
+  {
+   "grantee": "English, et al, Mildred J.",
+   "grantor": "W. H. Rollow, et al",
+   "kind": "Agreement",
+   "inst_date": "1 31 61",
+   "file_date": "3 21 61",
+   "file_time": "",
+   "book": "84",
+   "page": "320",
+   "remarks": "S 2/3 of E 1/2 League 253, Ward Co. School Land"
+  },
+  {
+   "grantee": "English, Estate of J. M., Deceased",
+   "grantor": "",
+   "kind": "C/C Probate",
+   "inst_date": "6 30 61",
+   "file_date": "7 11 61",
+   "file_time": "",
+   "book": "85",
+   "page": "400",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "English, et al, Henry E. + O.B.",
+   "grantor": "Ellen Catherine English Webster, et al",
+   "kind": "C/C Judgment",
+   "inst_date": "6 29 61",
+   "file_date": "7 11 61",
+   "file_time": "",
+   "book": "85",
+   "page": "413",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 7 of Reverse General Index to Deeds, Martin County, Texas (Cott index). Printed headings show a Description of Land, acres column and separate filing date columns; no time column. Handwritten, partly hard to read; some numbers are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1633,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

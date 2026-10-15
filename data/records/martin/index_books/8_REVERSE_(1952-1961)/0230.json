@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 230,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Logan, James E.",
+   "grantor": "Cities Service oil Co.",
+   "kind": "assign.",
+   "inst_date": "4 7 53",
+   "file_date": "5 22 53",
+   "file_time": "",
+   "book": "24",
+   "page": "239",
+   "remarks": "W/2 SE/4 Sec. 22, B-36, T-1S"
+  },
+  {
+   "grantee": "Logan, James E.",
+   "grantor": "Cities Service oil co.",
+   "kind": "assign.",
+   "inst_date": "9 16 53",
+   "file_date": "11 3 53",
+   "file_time": "",
+   "book": "24",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Logan, James E. + Thomas H. Cole",
+   "grantor": "Mrs. Grace M. Nanu",
+   "kind": "OG+ML",
+   "inst_date": "11 9 53",
+   "file_date": "12 3 53",
+   "file_time": "",
+   "book": "24",
+   "page": "433",
+   "remarks": "See Record; 200 acres"
+  },
+  {
+   "grantee": "Logan, James E. + Thomas H. Cole",
+   "grantor": "Milt Yater, et ux",
+   "kind": "OG+ML",
+   "inst_date": "11 17 53",
+   "file_date": "12 3 53",
+   "file_time": "",
+   "book": "24",
+   "page": "439",
+   "remarks": "See Record; 219 acres"
+  },
+  {
+   "grantee": "Logan, et al, James E.",
+   "grantor": "McElroy Ranch Co., et al",
+   "kind": "OG&L / assign.",
+   "inst_date": "4 18 55",
+   "file_date": "4 20 55",
+   "file_time": "",
+   "book": "26",
+   "page": "161",
+   "remarks": "E1/2 of SW/4 Sec. 17, B-36, T-1S; N1/2 of SE/4 Sec. 13, B-37, T-1S"
+  },
+  {
+   "grantee": "Lockwood, et al, C. B.",
+   "grantor": "David R. Bullard, et al",
+   "kind": "Cont. + assign.",
+   "inst_date": "9 1 53",
+   "file_date": "6 23 55 / 7 2 55",
+   "file_time": "",
+   "book": "72 / 26",
+   "page": "551 / 261",
+   "remarks": "filing date and book/page show two entries"
+  },
+  {
+   "grantee": "Loek, et al, John L.",
+   "grantor": "Zapata Petroleum Corp",
+   "kind": "Assign. OG+ML",
+   "inst_date": "10 6 58",
+   "file_date": "10 29 58",
+   "file_time": "",
+   "book": "30",
+   "page": "40-41",
+   "remarks": "NE/4, SW/4 Sec. 27 N44 Sec. 34, Blk. 37, T-1S, T&P Ry. Co. Survey"
+  },
+  {
+   "grantee": "Loera, et ux, Juan",
+   "grantor": "Mariano Hernandez, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 21 59",
+   "file_date": "1 18 60",
+   "file_time": "",
+   "book": "81",
+   "page": "270",
+   "remarks": "Lot 142, B-H, Billington Addn."
+  }
+ ],
+ "notes": "Page 11 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Handwritten entries only in the top 8 lines; the rest is blank. Some handwriting is hard to read; the Lockwood line has doubled filing and book/page values.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 1057,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

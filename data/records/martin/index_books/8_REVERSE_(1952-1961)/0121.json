@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 121,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fraser, J.A.",
+   "grantor": "Grove N. Graves",
+   "kind": "O&G M?",
+   "inst_date": "8 26 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "336",
+   "remarks": "Pt. NE1/4 & SE1/4, Sec. 19, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Fraser, et al, George C., III",
+   "grantor": "Texas Pacific Land Trust",
+   "kind": "Cert. of Election",
+   "inst_date": "10 2 61",
+   "file_date": "10 10 61",
+   "file_time": "",
+   "book": "86",
+   "page": "332",
+   "remarks": ""
+  },
+  {
+   "grantee": "Frankel, J.R.",
+   "grantor": "Texas National Petroleum Co.",
+   "kind": "Assgn. of O&G L?",
+   "inst_date": "11 7 61",
+   "file_date": "11 10 61",
+   "file_time": "",
+   "book": "35",
+   "page": "540",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fromax, Joe",
+   "grantor": "Wayne Chandler, Jr.",
+   "kind": "W.D.",
+   "inst_date": "11 29 61",
+   "file_date": "11 29 61",
+   "file_time": "",
+   "book": "86",
+   "page": "580",
+   "remarks": "N1/2 Sec. 19, B-35, T-3N; 293.85 acres"
+  },
+  {
+   "grantee": "Franklin, Delbert C.",
+   "grantor": "Clark S. Hamilton, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 12 61",
+   "file_date": "12 18 61",
+   "file_time": "",
+   "book": "87",
+   "page": "95",
+   "remarks": "Lots 9, 10, 11, 12 & 13, B-38, orig. town"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 27 at top right. Handwritten, 1961 entries. Some words are hard to read; the kind of instrument on lines 1 and 3 is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 650,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01UBQiGQ9ztV1Ug71PxUXbAx"
+ },
+ "read": "2026-10-15 15:12"
+}

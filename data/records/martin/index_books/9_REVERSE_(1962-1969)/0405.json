@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 405,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tom, Mattie Zimmerman",
+   "grantor": "Ann Davis, etal",
+   "kind": "Quit Claim Deed",
+   "inst_date": "2 26 68",
+   "file_date": "3 22 68",
+   "file_time": "",
+   "book": "112",
+   "page": "1",
+   "remarks": "1/2 interest in Lots 1,2+3, Blk. 3, Stebs Addn, Stanton"
+  },
+  {
+   "grantee": "Tom, et ux, Jim",
+   "grantor": "Jim Tom, etal",
+   "kind": "Correction H.D.",
+   "inst_date": "3 26 68",
+   "file_date": "3 27 68",
+   "file_time": "",
+   "book": "112",
+   "page": "25",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The page has only two entries; the rest of the ledger is blank. The kind of instrument on line 2 is hard to read and may be 'Correction H.D.' or 'Correction W.D.'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 341,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

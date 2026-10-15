@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 341,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ramos, et ux, Augustine",
+   "grantor": "Senaido Hernandez",
+   "kind": "W.D.",
+   "inst_date": "2 26 62",
+   "file_date": "3 8 62",
+   "file_time": "",
+   "book": "88",
+   "page": "41",
+   "remarks": "N 36 43 ft. lot 9&10, B-A, East Addn"
+  },
+  {
+   "grantee": "Ragsdale, Jerry",
+   "grantor": "W.C. Wood",
+   "kind": "Roy. D.",
+   "inst_date": "6 19 62",
+   "file_date": "7 5 62",
+   "file_time": "",
+   "book": "89",
+   "page": "443",
+   "remarks": "NW-1/4 Sec 58, B-A, B1 C Survey"
+  },
+  {
+   "grantee": "Ragsdale, Jerry",
+   "grantor": "W.C. Wood",
+   "kind": "Roy. D.",
+   "inst_date": "6 19 62",
+   "file_date": "7 5 62",
+   "file_time": "",
+   "book": "89",
+   "page": "444",
+   "remarks": "NE 1/4 Sec 56, B-A, B1 C Survey"
+  },
+  {
+   "grantee": "Ramsland, et al, Russell J.",
+   "grantor": "G.C. Stillwagon",
+   "kind": "Assign.",
+   "inst_date": "2 8 62",
+   "file_date": "1 24 63",
+   "file_time": "",
+   "book": "91",
+   "page": "335",
+   "remarks": "Sec 46, E1/2 Sec 45, B36, T-4-N"
+  },
+  {
+   "grantee": "Ramsland, et al, R.J.",
+   "grantor": "Pierce + Davis, Partners d/b/a Pierce & Davis",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 20 62",
+   "file_date": "1 30 63",
+   "file_time": "",
+   "book": "39",
+   "page": "54",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsey, Max E.",
+   "grantor": "Ray Harton",
+   "kind": "Assign of Overriding Roy",
+   "inst_date": "12 15 62",
+   "file_date": "7 10 63",
+   "file_time": "",
+   "book": "93",
+   "page": "149",
+   "remarks": "Labor 6, League 259, Borden Co. School Land, Martin Co."
+  },
+  {
+   "grantee": "Ramsey, Max E.",
+   "grantor": "R.K. Harton",
+   "kind": "Assign of Overriding Roy",
+   "inst_date": "12 15 62",
+   "file_date": "7 13 63",
+   "file_time": "",
+   "book": "93",
+   "page": "157",
+   "remarks": "Labor 14, League 259, Borden Co School Land, Martin Co."
+  },
+  {
+   "grantee": "Ramos, et ux, Leonardo",
+   "grantor": "L.C. Clearman",
+   "kind": "W.D.",
+   "inst_date": "11 21 55",
+   "file_date": "10 7 63",
+   "file_time": "",
+   "book": "93",
+   "page": "400",
+   "remarks": "Eadden of Stanton, Martin Co., W1/2, B.A16"
+  },
+  {
+   "grantee": "Ramsey, et ux, W.L.",
+   "grantor": "Husky Oil Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "1 13 64",
+   "file_date": "2 3 64",
+   "file_time": "",
+   "book": "40",
+   "page": "137",
+   "remarks": "E1/2 4 Sec. 6, B.35, T-2-N"
+  },
+  {
+   "grantee": "Rains, Bobby L.",
+   "grantor": "Veterans' Land Board of Tex.",
+   "kind": "Cont. of Sale Purchase",
+   "inst_date": "7 8 64",
+   "file_date": "7 18 64",
+   "file_time": "",
+   "book": "96",
+   "page": "209",
+   "remarks": "E1/2 of NE1/4 of Sec. 7, B.35, T-1-S"
+  },
+  {
+   "grantee": "Ramos, et ux, Leonardo",
+   "grantor": "Minnie Heaton",
+   "kind": "B-C Deed",
+   "inst_date": "12 - 64",
+   "file_date": "8 13 65",
+   "file_time": "",
+   "book": "99",
+   "page": "244",
+   "remarks": "Lot 11, B.22, orig. town of City of Stanton, form. Marienfield"
+  },
+  {
+   "grantee": "Ragsdal, Johnie B. Dorothy Ann Doran",
+   "grantor": "Veterans' Land Board of the State of Texas",
+   "kind": "Deed",
+   "inst_date": "9 2 65",
+   "file_date": "9 8 65",
+   "file_time": "",
+   "book": "99",
+   "page": "406",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Radliff, Ann Doran",
+   "grantor": "Ray E. Brown",
+   "kind": "B-C Deed",
+   "inst_date": "11 21 65",
+   "file_date": "12 9 65",
+   "file_time": "",
+   "book": "100",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramos, Joe and Mary",
+   "grantor": "Pedro Esparza, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 2 64",
+   "file_date": "7 20 66",
+   "file_time": "",
+   "book": "102",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramos, et ux, Joe",
+   "grantor": "John W. Martin, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 20 66",
+   "file_date": "7 22 66",
+   "file_time": "",
+   "book": "102",
+   "page": "420",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ramsey, et ux, W.L.",
+   "grantor": "H.L. Harrison",
+   "kind": "Rel. of O+G L",
+   "inst_date": "8 19 66",
+   "file_date": "8 26 66",
+   "file_time": "",
+   "book": "43",
+   "page": "373",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ramsey, W.L.",
+   "grantor": "David Richard Brown, Dal",
+   "kind": "W.D.",
+   "inst_date": "11 17 66",
+   "file_date": "11 29 66",
+   "file_time": "",
+   "book": "104",
+   "page": "119",
+   "remarks": "N/2 of SE1/4 of Sec. 29, Blk 35 T 1N"
+  },
+  {
+   "grantee": "Raigorodsky, et al, Paul M.",
+   "grantor": "Gordon Knox & H. Epler, Co.",
+   "kind": "Assign",
+   "inst_date": "5 15 68",
+   "file_date": "5 29 68",
+   "file_time": "",
+   "book": "114",
+   "page": "22",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87, Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index No. 1-4). Grantee surname R section (Ra-). Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2087,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

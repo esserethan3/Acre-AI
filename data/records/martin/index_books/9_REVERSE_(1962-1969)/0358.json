@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 358,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sales, et al, Ollie",
+   "grantor": "Della Corbitt, et al",
+   "kind": "Disclaimer",
+   "inst_date": "6 9 67",
+   "file_date": "12 14 67",
+   "file_time": "",
+   "book": "110",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, et al, J. Woodford",
+   "grantor": "Adobe Oil Company",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "12 1 67",
+   "file_date": "1 10 68",
+   "file_time": "",
+   "book": "110",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saltman, et al, Peter L.",
+   "grantor": "Southwestern Natural Gas, Inc., A Texas Corp., et al",
+   "kind": "Partial Assign. O+G L",
+   "inst_date": "9 6 67",
+   "file_date": "1 22 68",
+   "file_time": "",
+   "book": "110",
+   "page": "504",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saltman, et al, Pauline",
+   "grantor": "Southwestern Natural Gas, Inc., A Texas Corp., et al",
+   "kind": "Partial Assign. O+G L",
+   "inst_date": "9 6 67",
+   "file_date": "1 22 68",
+   "file_time": "",
+   "book": "110",
+   "page": "504",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, et al, J. C., Indep. Exec. Estate of E.B. Dickinson, Dec'd",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "5 6 68",
+   "file_date": "6 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "204",
+   "remarks": "E/2 Sec. 5, Blk. 37, T-15, 320 acres"
+  },
+  {
+   "grantee": "Sale, J. C., Indep. Exec. Est. of E. B. Dickinson, Dec'd",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "5 6 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, J. Woodford",
+   "grantor": "Beulah D. Sale",
+   "kind": "Power of Atty.",
+   "inst_date": "7 22 68",
+   "file_date": "7 23 68",
+   "file_time": "",
+   "book": "114",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saltman, et al, Peter L.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "8 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saltman, et al, Pauline",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "8 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saltman, et al, Peter L.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "8 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saltman, et al, Pauline",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "8 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "499",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas (Cotto Universal Index No. 1-4). Handwritten section letter in the top left appears to be 'k'. Columns: Grantee (surname, given name), Grantor, Description of Land, No. of Acres or Lot or Blk, Kind of Instrument, dates, Book, Page. No time columns on this page. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1356,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

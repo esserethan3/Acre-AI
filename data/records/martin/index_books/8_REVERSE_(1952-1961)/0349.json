@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 349,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Slaughter, Mrs Elma L.",
+   "grantor": "Shell Oil Co",
+   "kind": "Release",
+   "inst_date": "1 22 52",
+   "file_date": "2 4 52",
+   "file_time": "",
+   "book": "23",
+   "page": "445",
+   "remarks": "Sec 22, B-36, T-3N; 93.5 acres"
+  },
+  {
+   "grantee": "Shelton, J E",
+   "grantor": "Windell Area Thomason, Exr",
+   "kind": "Rel lien",
+   "inst_date": "4 9 53",
+   "file_date": "4 10 53",
+   "file_time": "",
+   "book": "68",
+   "page": "304",
+   "remarks": "W/2 NE/4, Sec 25, B36 T-1S"
+  },
+  {
+   "grantee": "Skrabacz, C. F.",
+   "grantor": "Lamar Lunt",
+   "kind": "Min. D.",
+   "inst_date": "5 9 50",
+   "file_date": "5 22 53",
+   "file_time": "",
+   "book": "69",
+   "page": "67",
+   "remarks": "NW/4 Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "Shell Oil Co., Inc.",
+   "kind": "Rel. O&G L C.C.",
+   "inst_date": "4 23 54",
+   "file_date": "4 27 54",
+   "file_time": "",
+   "book": "25",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, Herbert H.",
+   "grantor": "M. T. George, et ux",
+   "kind": "M. D.",
+   "inst_date": "12 7 55",
+   "file_date": "3 2 56",
+   "file_time": "",
+   "book": "73",
+   "page": "539",
+   "remarks": "S1/2 Sec 26, B-34, T-3N; 323.3 acres"
+  },
+  {
+   "grantee": "Slaughter, George III",
+   "grantor": "F. Springer, et al",
+   "kind": "O&G M L",
+   "inst_date": "4 14 56",
+   "file_date": "5 12 56",
+   "file_time": "",
+   "book": "27",
+   "page": "387",
+   "remarks": "NE1/4 Sec 27 + E 80 ac. of S1/2 Sec 18, B-37, T-2N; 240 acres"
+  },
+  {
+   "grantee": "Slaughter, E. Dick",
+   "grantor": "Caroline L Slaughter",
+   "kind": "Cert. Copy Judgment",
+   "inst_date": "5 28 41",
+   "file_date": "1 11 57",
+   "file_time": "",
+   "book": "75",
+   "page": "128",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slaughter, R L",
+   "grantor": "Carrie A. Slaughter",
+   "kind": "Cert. Copy Judgment",
+   "inst_date": "6 28 57",
+   "file_date": "7 29 57",
+   "file_time": "",
+   "book": "75",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, C. C. Dec'd",
+   "grantor": "Estate of",
+   "kind": "Probate C.C.",
+   "inst_date": "7 29 57",
+   "file_date": "7 29 57",
+   "file_time": "",
+   "book": "75",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slagle, Mrs L C",
+   "grantor": "L. N. Moller",
+   "kind": "Deed",
+   "inst_date": "6 12 1891",
+   "file_date": "11 2 57",
+   "file_time": "",
+   "book": "76",
+   "page": "165",
+   "remarks": "Lots 9,10,11&12, B-7, Stanton; Re-filed"
+  },
+  {
+   "grantee": "Slaughter, et al, Elma L.",
+   "grantor": "American Trading & Prod. Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "12 17 57",
+   "file_date": "12 20 57",
+   "file_time": "",
+   "book": "28",
+   "page": "496",
+   "remarks": "Sec 9, 12 & 13, B-36, T-3N; 1925 acres"
+  },
+  {
+   "grantee": "Slaughter, et al, Est. of E. Dick",
+   "grantor": "Dallas Community Trust",
+   "kind": "Assignment & Resig. of Trustee",
+   "inst_date": "10 13 58",
+   "file_date": "11 18 58",
+   "file_time": "",
+   "book": "78",
+   "page": "533",
+   "remarks": ""
+  },
+  {
+   "grantee": "Skrabacz, et al, Chester F.",
+   "grantor": "Phillips Pet. Co.",
+   "kind": "Rel. O&G L",
+   "inst_date": "6 28 59",
+   "file_date": "7 13 59",
+   "file_time": "",
+   "book": "31",
+   "page": "33",
+   "remarks": "NW 1/4 Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Slaughter, C. C. Estate",
+   "grantor": "Shell Pipe Line Corporation",
+   "kind": "Rel",
+   "inst_date": "7 11 60",
+   "file_date": "7 16 60",
+   "file_time": "",
+   "book": "82",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skalicky, dux J. F.",
+   "grantor": "Tidewater Oil Co",
+   "kind": "Rel. O&G L",
+   "inst_date": "8 15 61",
+   "file_date": "11 3 61",
+   "file_time": "",
+   "book": "35",
+   "page": "458",
+   "remarks": "NE-1/4 Sec 6, B-35, T-1N"
+  }
+ ],
+ "notes": "Page 13 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Handwritten; some readings uncertain. No crossed-out lines. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1745,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

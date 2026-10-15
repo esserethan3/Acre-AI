@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 339,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Mrs. J. T. Armstrong",
+   "kind": "R/W Grant",
+   "inst_date": "11 21 68",
+   "file_date": "12 5 68",
+   "file_time": "",
+   "book": "117",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United, Inc.",
+   "grantor": "Louise Corn Clemens, Indiv, et al",
+   "kind": "O&G M L",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United, Inc.",
+   "grantor": "First National Bank of Lubbock, Indep. Exec. Trustee, et al",
+   "kind": "Oil & Hydrocarbon",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United, Inc.",
+   "grantor": "Marion K. Luker, Indiv & Exec, et al",
+   "kind": "Ratification of Lease",
+   "inst_date": "11 18 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Finley Rhodes (H.R. Est. H.L. Rhodes, decd)",
+   "kind": "Affidavit",
+   "inst_date": "12 10 68",
+   "file_date": "12 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration + Operating Corp.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign.",
+   "inst_date": "8 19 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration + Operating Corp.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign.",
+   "inst_date": "8 19 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration + Operating Corp.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign.",
+   "inst_date": "8 6 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration + Operating Corp.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign.",
+   "inst_date": "8 6 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration + Operating Corp.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign.",
+   "inst_date": "8 6 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petroleum Exploration + Operating Corp.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Direction Assign.",
+   "inst_date": "8 6 68",
+   "file_date": "12 20 68",
+   "file_time": "",
+   "book": "117",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Public, The",
+   "grantor": "Carl W. Covington (Est. of Sallie Oreon Covington, decd)",
+   "kind": "Heirship Affidavit",
+   "inst_date": "10 24 68",
+   "file_date": "12 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "355",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; handwritten page number 107 at top left. Description of land column reads 'See Record' on every line (placed in remarks); acreage column blank. No filing time column filled. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1350,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01HZmhTp2RC21z5eSnQvpZGU"
+ },
+ "read": "2026-10-15 15:12"
+}

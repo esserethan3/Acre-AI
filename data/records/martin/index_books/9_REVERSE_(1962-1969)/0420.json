@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 420,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Usry, et al, H.B.",
+   "grantor": "Cities Service oil co.",
+   "kind": "Rel. O+G L.",
+   "inst_date": "7 31 63",
+   "file_date": "9 23 63",
+   "file_time": "",
+   "book": "39",
+   "page": "401",
+   "remarks": "SE\u00bc, Sec 7, B 36, T-3-N containing 160 acres more or less"
+  },
+  {
+   "grantee": "Ulmer, et al, M.H.",
+   "grantor": "Cities Service oil Co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 23 66",
+   "file_date": "9 10 66",
+   "file_time": "",
+   "book": "43",
+   "page": "451",
+   "remarks": "SW\u00bc Sec 9, B 35, T-1-N; 160 acres"
+  },
+  {
+   "grantee": "Underwood, et al, Nettie K.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign. O+G L",
+   "inst_date": "9 6 67",
+   "file_date": "9 19 67",
+   "file_time": "",
+   "book": "108",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, et al, H.B.",
+   "grantor": "Sinclair Oil Corp.",
+   "kind": "Release",
+   "inst_date": "11 29 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "325",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41, Reverse General Index to Deeds, Martin County, Texas. Printed Cottco Universal Index No. 1-4. Filing date columns have no hour/minute columns. Handwritten entries; some words are uncertain. The form has punch-hole marks at the left.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 557,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YLgEdWP5PYi7CC6hTDZCWz"
+ },
+ "read": "2026-10-15 15:12"
+}

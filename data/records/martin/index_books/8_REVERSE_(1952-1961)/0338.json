@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 338,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page has no entries. It is a blank Cott Universal Index sheet with ruled lines and no handwritten or typed content. The printed headings are 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW', the column labels (Column 4, Column 3, Column 2, Enter Names First in Column 1, each with a PAGE column), and a 'KEY TABLE for MIXED NAMES' listing surname letter groups (Sa to Z) with page numbers. The footer reads 'TO THE INDEXER: Assign the first \"set out\" name of this unit to page 89'. A side tab reads 'S to Z Corporations, Firms and Special', and there is a 'W' tab at the right edge. The only marks on the ruled lines are scan blemishes and ink spots.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 282,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ddw61uGxywh2BR7u3Uyx4u"
+ },
+ "read": "2026-10-15 15:12"
+}

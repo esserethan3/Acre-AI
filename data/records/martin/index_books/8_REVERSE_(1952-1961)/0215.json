@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 215,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Konz, Paul R.",
+   "grantor": "Harry Hudslip",
+   "kind": "Assign M+M Lien",
+   "inst_date": "8 29 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "MM 4",
+   "page": "337",
+   "remarks": "Tract Sec 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Koger, M. R.",
+   "grantor": "H. A. Burdine",
+   "kind": "O,G+M L",
+   "inst_date": "9 25 61",
+   "file_date": "9 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "207",
+   "remarks": "S1/2 Sec 39, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Koger, C. C., Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "12 4 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, Ethel, Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "12 4 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al Robert C., Trustee",
+   "grantor": "Ex Parte",
+   "kind": "C/C Final Judgment",
+   "inst_date": "12 2 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al C. C., Dec'd",
+   "grantor": "Ex Parte",
+   "kind": "C/C Final Judgment",
+   "inst_date": "12 2 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al Robert Burnadi",
+   "grantor": "Ex Parte",
+   "kind": "C/C Final Judgment",
+   "inst_date": "12 2 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al Evelyn, Trustee",
+   "grantor": "Ex Parte",
+   "kind": "C/C Final Judgment",
+   "inst_date": "12 2 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Koger, et al Thomas Charles",
+   "grantor": "Ex Parte",
+   "kind": "C/C Final Judgment",
+   "inst_date": "12 2 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kolb, Luna",
+   "grantor": "Floyd D. Martin, et ux",
+   "kind": "Agreement",
+   "inst_date": "11 9 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "158",
+   "remarks": "SE1/4 Sec 8 + NE1/4 Sec 17, B-36, T-2N; 320 acres"
+  }
+ ],
+ "notes": "Page 93, Reverse General Index to Deeds, Martin County, Texas. Handwritten. Grantee 'Kolb, Luna' has '+' after it (possibly '+ [husband]'). Readings of some names (Konz/Koger, Hudslip, Burdine) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1137,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011s1JZfJRa4ouqUJnwZxdcP"
+ },
+ "read": "2026-10-15 15:12"
+}

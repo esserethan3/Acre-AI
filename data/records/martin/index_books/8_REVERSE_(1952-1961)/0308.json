@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "8 REVERSE (1952-1961)",
+ "page": 308,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "C. C. Kelly, et ux",
+   "kind": "R/W Grant",
+   "inst_date": "12 20 61",
+   "file_date": "12 28 61",
+   "file_time": "",
+   "book": "87",
+   "page": "147",
+   "remarks": "NW/4 Sec. 17, B-36, T-15"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Mrs. Grace M. Nance",
+   "kind": "R/W Grant",
+   "inst_date": "12 12 61",
+   "file_date": "12 28 61",
+   "file_time": "",
+   "book": "87",
+   "page": "148",
+   "remarks": "N/2 of NW/4 Sec. 29, B-36, T-15"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', with 107 handwritten at top left. The grantee column is split into Surname and Given Name, but the company name runs across both. The page has no hour/minute columns. Only two lines are filled in. The kind of instrument is hard to read and looks like 'R/W Grant'. The grantor on line 2 is a best reading. The land description is written partly above the line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 389,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019VFJCnXHNkhoXahHnxpv4R"
+ },
+ "read": "2026-10-15 15:12"
+}

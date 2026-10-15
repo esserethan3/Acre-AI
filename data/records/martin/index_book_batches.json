@@ -1,0 +1,15 @@
+[
+ {
+  "id": "msgbatch_01JpBmkcJ1wXa8SzzDYpEbGu",
+  "book": "14 DIRECT (1985-1987)",
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "pages": [
+   141,
+   142,
+   143
+  ],
+  "submitted": "2026-10-15 04:41",
+  "collected": null
+ }
+]

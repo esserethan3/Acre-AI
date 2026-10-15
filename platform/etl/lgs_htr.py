@@ -5,6 +5,10 @@ lgs_htr — handwritten (and typed) index-book pages read by a vision model into
     python3 platform/etl/lgs_htr.py --county Martin --book "14 DIRECT (1985-1987)" --all --workers 6
     python3 platform/etl/lgs_htr.py --county Martin --book ... --pages 40 --model claude-haiku-5-5 --out-root /tmp/pilot/haiku
     python3 platform/etl/lgs_htr.py --county Martin --book ... --pages 40 --dry-run
+    python3 platform/etl/lgs_htr.py --county Martin --book "13 DIRECT (1982-1984)" --all --batch --effort low --workers 4
+    python3 platform/etl/lgs_htr.py --county Martin --collect
+--batch submits the pages as Message Batches (half the price, answers within 24 hours) and logs them in
+data/records/<county>/index_book_batches.json; --collect writes the pages of every finished batch.
 The book's PDF is under cad_local/raw/<county>/Index Books/ (lgs_drive.py --get); pages are rendered
 at 200 dpi, scaled to the largest image the model takes, and each is sent to the model with the
 ledger's own column headings and a fixed JSON shape. The answer is written to
@@ -127,41 +131,159 @@ def image_b64(png: str, edge: int) -> tuple[str, str]:
     return base64.b64encode(buf.getvalue()).decode(), "image/png"
 
 
-def ask(client, model: str, png: str, side: str, effort: str | None) -> tuple[dict, dict]:
+def request_params(model: str, png: str, side: str, effort: str | None) -> dict:
+    """The Messages API request for one page: the page image and the prompt for its side."""
     b64, media = image_b64(png, max_edge(model))
     label, columns = SIDES[side]
-    extra = {"output_config": {"effort": effort}} if effort else {}
-    t0 = time.time()
-    msg = client.messages.create(model=model, max_tokens=16000,
-                                 messages=[{"role": "user", "content": [{"type": "image", "source": {"type": "base64", "media_type": media, "data": b64}},
-                                                                         {"type": "text", "text": PROMPT.format(side=label, columns=columns)}]}], **extra)
+    params: dict = {"model": model, "max_tokens": 16000,
+                    "messages": [{"role": "user", "content": [{"type": "image", "source": {"type": "base64", "media_type": media, "data": b64}},
+                                                              {"type": "text", "text": PROMPT.format(side=label, columns=columns)}]}]}
+    if effort: params["output_config"] = {"effort": effort}
+    return params
+
+
+def parse_answer(msg) -> dict:
+    """The rows and notes from the model's answer; an answer without JSON is kept raw, with no rows."""
     text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
     m = re.search(r"\{.*\}", text, re.S)
     try:
         data = json.loads(m.group(0)) if m else None
     except json.JSONDecodeError:
         data = None
-    if data is None: data = {"rows": [], "notes": "no JSON in the answer", "raw": text[:2000]}
+    return data if isinstance(data, dict) else {"rows": [], "notes": "no JSON in the answer", "raw": text[:2000]}
+
+
+def ask(client, model: str, png: str, side: str, effort: str | None) -> tuple[dict, dict]:
+    t0 = time.time()
+    msg = client.messages.create(**request_params(model, png, side, effort))
     usage = {"model": model, "effort": effort, "input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens,
              "seconds": round(time.time() - t0, 1), "stop_reason": msg.stop_reason}
-    return data, usage
+    return parse_answer(msg), usage
+
+
+def record_book_of(book: str, given: str | None = None) -> str:
+    return "OPR" if given is None and re.search(r"\(1A\)", book) else (given or "DR")
+
+
+def write_page(fn: str, county: str, book: str, page: int, side: str, record_book: str, model: str, data: dict, usage: dict) -> dict:
+    rec = {"county": county, "book": book, "page": page, "side": side, "record_book": record_book, "model": model,
+           "read_by": f"{model} via lgs_htr.py; '?' marks a word not read with confidence",
+           "rows": data.get("rows", []), "notes": data.get("notes", ""), "usage": usage, "read": time.strftime("%Y-%m-%d %H:%M")}
+    if "raw" in data: rec["raw"] = data["raw"]
+    with open(fn + ".tmp", "w") as fh: json.dump(rec, fh, indent=1)
+    os.replace(fn + ".tmp", fn)
+    return rec
+
+
+# Batches (--batch, --collect): half the price, answers within 24 hours. Each submitted batch is logged in
+# data/records/<county>/index_book_batches.json (in the repository, so a new session can collect it); a
+# request's custom_id carries its page and side, so the log needs only the book.
+BATCH_BYTES = 180_000_000      # the API takes 256 MB a batch; one page is about 2 MB
+
+
+def batch_log_path(county: str) -> str:
+    return os.path.join(ROOT, "data", "records", county.lower(), "index_book_batches.json")
+
+
+def load_log(county: str) -> list[dict]:
+    p = batch_log_path(county)
+    return json.load(open(p)) if os.path.exists(p) else []
+
+
+def save_log(county: str, log: list[dict]) -> None:
+    p = batch_log_path(county); os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + ".tmp", "w") as fh: json.dump(log, fh, indent=1)
+    os.replace(p + ".tmp", p)
+
+
+def submit_batches(client, a, pdf: str, img_dir: str, todo: list[int], default_side: str, mixed: bool) -> None:
+    log = load_log(a.county)
+    pending = {p for e in log if e["book"] == a.book and not e.get("collected") for p in e["pages"]}
+    todo = [p for p in todo if p not in pending]
+    if len(pending): print(f"{a.book}: {len(pending)} pages already in batches not yet collected, left out", flush=True)
+    code = re.sub(r"[^A-Za-z0-9]+", "_", a.book).strip("_")[:50]
+
+    def prep(p: int) -> tuple[int, str, dict]:
+        existed = os.path.exists(os.path.join(img_dir, f"{p:04d}.png"))
+        png = render(pdf, p, img_dir)
+        side = side_of(png, default_side, mixed)
+        params = request_params(a.model, png, side, a.effort)
+        if not existed: os.remove(png)          # renders made only for the batch are not kept (disk)
+        return p, side, params
+
+    def send(chunk: list[tuple[int, str, dict]]) -> None:
+        reqs = [{"custom_id": f"{code}-{side[0]}-{p:04d}", "params": params} for p, side, params in chunk]
+        b = client.messages.batches.create(requests=reqs)  # type: ignore[arg-type]
+        log.append({"id": b.id, "book": a.book, "model": a.model, "effort": a.effort, "pages": [p for p, _, _ in chunk],
+                    "submitted": time.strftime("%Y-%m-%d %H:%M"), "collected": None})
+        save_log(a.county, log)
+        print(f"{a.book}: batch {b.id} submitted, {len(chunk)} pages ({chunk[0][0]}-{chunk[-1][0]})", flush=True)
+
+    group = 64
+    with ThreadPoolExecutor(max_workers=max(1, a.workers)) as ex:
+        for i in range(0, len(todo), group):
+            ready = list(ex.map(prep, todo[i:i + group]))
+            chunk: list[tuple[int, str, dict]] = []; size = 0
+            for item in ready:
+                n = len(item[2]["messages"][0]["content"][0]["source"]["data"])
+                if chunk and size + n > BATCH_BYTES: send(chunk); chunk, size = [], 0
+                chunk.append(item); size += n
+            if chunk: send(chunk)
+
+
+def collect_batches(client, county: str) -> None:
+    """Write the pages of every ended batch in the log; a page that errored or expired stays unwritten for the next submit."""
+    log = load_log(county); open_left = 0
+    for e in log:
+        if e.get("collected"): continue
+        b = client.messages.batches.retrieve(e["id"])
+        if b.processing_status != "ended":
+            c = b.request_counts; open_left += 1
+            print(f"{e['book']}: batch {e['id']} {b.processing_status}, {c.processing} processing, {c.succeeded} done", flush=True)
+            continue
+        out_dir = reading_dir(county, e["book"]); os.makedirs(out_dir, exist_ok=True)
+        ok = bad = rows = tin = tout = 0
+        for r in client.messages.batches.results(e["id"]):
+            _, s, pg = r.custom_id.rsplit("-", 2); page = int(pg); side = "reverse" if s == "r" else "direct"
+            if r.result.type != "succeeded":
+                bad += 1; print(f"{e['book']} p{page}: {r.result.type}", flush=True); continue
+            msg = r.result.message
+            usage = {"model": e["model"], "effort": e.get("effort"), "input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens,
+                     "stop_reason": msg.stop_reason, "batch": e["id"]}
+            rec = write_page(os.path.join(out_dir, f"{page:04d}.json"), county, e["book"], page, side, record_book_of(e["book"]), e["model"], parse_answer(msg), usage)
+            ok += 1; rows += len(rec["rows"]); tin += usage["input_tokens"]; tout += usage["output_tokens"]
+        e.update({"collected": time.strftime("%Y-%m-%d %H:%M"), "succeeded": ok, "failed": bad, "rows": rows, "input_tokens": tin, "output_tokens": tout})
+        save_log(county, log)
+        print(f"{e['book']}: batch {e['id']} collected, {ok} pages ({rows:,} rows), {bad} failed, {tin:,} input + {tout:,} output tokens", flush=True)
+    print(f"{open_left} batches still running", flush=True)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--county", required=True); ap.add_argument("--book", required=True)
+    ap.add_argument("--county", required=True); ap.add_argument("--book")
     ap.add_argument("--pages", help="e.g. 1-40 or 7,9,12"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--model", default=MODEL); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--side", default=None, help="direct or reverse when the heading cannot be read")
     ap.add_argument("--effort", default=None, help="output_config effort (low, medium, high) for models that take it; omitted, the model's default")
-    ap.add_argument("--workers", type=int, default=1, help="pages read at once")
+    ap.add_argument("--workers", type=int, default=1, help="pages read (or prepared, with --batch) at once")
     ap.add_argument("--out-root", default=None, help="write readings under this folder (<out-root>/<book>/<page>.json) instead of the repository")
     ap.add_argument("--record-book", default=None, help="the record book the index points into: DR (deed records, the default) or OPR (the 1991-1992 book)")
+    ap.add_argument("--batch", action="store_true", help="submit the pages as Message Batches (half price, answers within 24 hours) instead of reading them now")
+    ap.add_argument("--collect", action="store_true", help="write the pages of every finished batch in the county's batch log")
     a = ap.parse_args()
+    client = None
+    if not a.dry_run:
+        key = api_key()
+        if not key: sys.exit(f"no API key: set ANTHROPIC_API_KEY or put the key in {KEY_FILE} (use --dry-run to size the job)")
+        import anthropic
+        client = anthropic.Anthropic(api_key=key, max_retries=6)
+    if a.collect:
+        collect_batches(client, a.county); return
+    if not a.book: sys.exit("--book is needed (or --collect)")
     pdf = book_pdf(a.county, a.book); total = n_pages(pdf)
     slug = re.sub(r"[^A-Za-z0-9()&.-]+", "_", a.book)
     img_dir = os.path.join(ROOT, "cad_local", "raw", a.county.lower(), "indexbooks", slug); os.makedirs(img_dir, exist_ok=True)
     out_dir = reading_dir(a.county, a.book, a.out_root); os.makedirs(out_dir, exist_ok=True)
-    record_book = "OPR" if a.record_book is None and re.search(r"\(1A\)", a.book) else (a.record_book or "DR")
+    record_book = record_book_of(a.book, a.record_book)
     if a.all: pages = list(range(1, total + 1))
     elif a.pages:
         pages = []
@@ -179,10 +301,9 @@ def main() -> None:
         print(f"{len(todo)} pages to read ({len(pages) - len(todo)} already done), rendered under {img_dir}; "
               f"about {len(todo) * (image_tokens + 600):,} input and {len(todo) * 2800:,} output tokens")
         return
-    key = api_key()
-    if not key: sys.exit(f"no API key: set ANTHROPIC_API_KEY or put the key in {KEY_FILE} (use --dry-run to size the job)")
-    import anthropic
-    client = anthropic.Anthropic(api_key=key, max_retries=6)
+    if a.batch:
+        if a.out_root: sys.exit("--batch writes into the repository's readings; --out-root is for direct runs")
+        submit_batches(client, a, pdf, img_dir, todo, default_side, mixed); return
     lock = threading.Lock(); tot = {"pages": 0, "rows": 0, "in": 0, "out": 0, "errors": 0}
 
     def one(p: int) -> None:
@@ -195,12 +316,7 @@ def main() -> None:
             with lock:
                 tot["errors"] += 1; print(f"{a.book} p{p}: {type(e).__name__}: {str(e)[:300]}", flush=True)
             return
-        rec = {"county": a.county, "book": a.book, "page": p, "side": side, "record_book": record_book, "model": a.model,
-               "read_by": f"{a.model} via lgs_htr.py; '?' marks a word not read with confidence",
-               "rows": data.get("rows", []), "notes": data.get("notes", ""), "usage": usage, "read": time.strftime("%Y-%m-%d %H:%M")}
-        if "raw" in data: rec["raw"] = data["raw"]
-        with open(fn + ".tmp", "w") as fh: json.dump(rec, fh, indent=1)
-        os.replace(fn + ".tmp", fn)
+        rec = write_page(fn, a.county, a.book, p, side, record_book, a.model, data, usage)
         with lock:
             tot["pages"] += 1; tot["rows"] += len(rec["rows"]); tot["in"] += usage["input_tokens"]; tot["out"] += usage["output_tokens"]
             print(f"{a.book} p{p} ({side}): {len(rec['rows'])} rows, {usage['input_tokens']}+{usage['output_tokens']} tokens, "

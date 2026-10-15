@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "IXL?, Inc.",
@@ -284,7 +284,7 @@
    "grantor": "Jim Walter Homes, Inc., A-I-F, et al",
    "surname": "Jim Walter Homes, Inc., A-I-F, et al",
    "given": "",
-   "grantee": "Warren C. Scurlock?, et al",
+   "grantee": "Warren C. Scurlock, et al",
    "legal": "See Record",
    "acres": "",
    "kind": "Spec. W.D.",

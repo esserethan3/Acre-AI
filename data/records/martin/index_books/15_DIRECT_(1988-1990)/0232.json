@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Miller, Edward C., et ux",
@@ -190,9 +190,9 @@
    "page": "670"
   },
   {
-   "grantor": "Middleton, Anne Holton, for Minimar? Farms",
+   "grantor": "Middleton, Anne Holton, for Midmar Farms",
    "surname": "Middleton",
-   "given": "Anne Holton, for Minimar? Farms",
+   "given": "Anne Holton, for Midmar Farms",
    "grantee": "CapRock Electric Coop., Inc.",
    "legal": "See Record",
    "acres": "",

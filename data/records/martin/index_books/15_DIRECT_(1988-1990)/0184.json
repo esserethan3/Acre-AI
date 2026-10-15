@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "James Murphy + Co., Inc.",
@@ -392,10 +392,10 @@
    "legal": "See Record",
    "acres": "",
    "kind": "Assign. of Int. in O+GL",
-   "inst_date": "1 31 90?",
+   "inst_date": "1 31 90",
    "file_date": "3 2 90",
    "book": "317",
-   "page": "558?"
+   "page": "558"
   },
   {
    "grantor": "Jet Oil Co.",
@@ -515,5 +515,5 @@
    "page": "243"
   }
  ],
- "notes": "I and J firms tab, third page; three rows point into MML 10; the IJS Drilling row is faint (dates and page marked ?); lower rows blank"
+ "notes": "I and J firms tab, third page; three rows point into MML 10; lower rows blank"
 }

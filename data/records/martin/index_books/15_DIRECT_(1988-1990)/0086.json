@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Damson Instit. Oil + Gas Corp., et al",
@@ -510,7 +510,7 @@
    "acres": "",
    "kind": "Partial Assign. O+GL",
    "inst_date": "2 21 90",
-   "file_date": "3 13? 90",
+   "file_date": "3 13 90",
    "book": "318",
    "page": "116"
   }

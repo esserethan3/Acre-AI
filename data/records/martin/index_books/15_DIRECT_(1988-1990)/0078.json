@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Donelson, A. G., et al",
@@ -167,7 +167,7 @@
    "grantor": "Donnelly, Jacqueline Lee Pruitt, et al",
    "surname": "Donnelly, et al",
    "given": "Jacqueline Lee Pruitt",
-   "grantee": "ML? Trust, as Succ. Trust, Trustee, et al",
+   "grantee": "M Trust, as Succ. Trust, Trustee, et al",
    "legal": "See Record",
    "acres": "",
    "kind": "Assign. OG+ML",

@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Kirkendoll, Jim",
@@ -411,9 +411,9 @@
    "page": "81"
   },
   {
-   "grantor": "King, Elna Jane? Waldrop, et al",
+   "grantor": "King, Elna Jane Waldrop, et al",
    "surname": "King, et al",
-   "given": "Elna Jane? Waldrop",
+   "given": "Elna Jane Waldrop",
    "grantee": "Ola Bonnetta Waldrop, Self",
    "legal": "See Record",
    "acres": "",

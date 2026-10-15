@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Huckaby, J. B., A-I-F, et al",
@@ -437,9 +437,9 @@
    "page": "579"
   },
   {
-   "grantor": "Huggins, Bob G. (In Re: Wesley B. Treadaway?, Sr., aka W. B. Treadaway?, Sr.)",
+   "grantor": "Huggins, Bob G. (In Re: Wesley B. Waldrop, Sr., aka W. B. Waldrop, Sr.)",
    "surname": "Huggins",
-   "given": "Bob G. (In Re: Wesley B. Treadaway?, Sr., aka W. B. Treadaway?, Sr.)",
+   "given": "Bob G. (In Re: Wesley B. Waldrop, Sr., aka W. B. Waldrop, Sr.)",
    "grantee": "The Public",
    "legal": "See Record",
    "acres": "",

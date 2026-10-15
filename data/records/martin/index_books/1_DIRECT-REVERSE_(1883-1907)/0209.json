@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 209,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vance, J.R.",
+   "grantor": "State of Texas",
+   "kind": "P. of O.",
+   "inst_date": "May 5 1906",
+   "file_date": "Nov 27 1906",
+   "file_time": "6:30 P.M",
+   "book": "6",
+   "page": "224",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, J.R.",
+   "grantor": "State of Texas",
+   "kind": "P. of O.",
+   "inst_date": "June 22 1906",
+   "file_date": "Nov 27 1906",
+   "file_time": "6:11 P.M",
+   "book": "6",
+   "page": "225",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vann, John W.",
+   "grantor": "J.R. Gannaway, et ux",
+   "kind": "W.D.",
+   "inst_date": "Nov 17 1906",
+   "file_date": "Jan 2 1907",
+   "file_time": "9 A.M",
+   "book": "6",
+   "page": "305",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vann, B.E.",
+   "grantor": "J.R. Gannaway, et ux",
+   "kind": "W.D.",
+   "inst_date": "Nov 17 1906",
+   "file_date": "Jan 2 1907",
+   "file_time": "9 A.M",
+   "book": "6",
+   "page": "303",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, J.R. & J.H. Green",
+   "grantor": "F.O. Eiken & H. Mumm",
+   "kind": "W.D.",
+   "inst_date": "June 4 1906",
+   "file_date": "Mar 7 1907",
+   "file_time": "10 A.M",
+   "book": "7",
+   "page": "151",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vickery, J.B.",
+   "grantor": "R.L. Slaughter",
+   "kind": "W.D.",
+   "inst_date": "June 25 1907",
+   "file_date": "June 11 1907",
+   "file_time": "8 A.M",
+   "book": "7",
+   "page": "159",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vickery, E.C.",
+   "grantor": "R.L. Slaughter",
+   "kind": "W.D.",
+   "inst_date": "June 25 1907",
+   "file_date": "June 11 1907",
+   "file_time": "8 A.M",
+   "book": "7",
+   "page": "161",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, J.R. & R.M. Grisham",
+   "grantor": "E. & L.C. Slagle",
+   "kind": "S.W.D.",
+   "inst_date": "Mar 27 1907",
+   "file_date": "Mar 27 1907",
+   "file_time": "5 P.M",
+   "book": "6",
+   "page": "109",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, J.R.",
+   "grantor": "M.A. Grisham",
+   "kind": "W.D.",
+   "inst_date": "Jan 27 1906",
+   "file_date": "Apr 30 1907",
+   "file_time": "8 A.M",
+   "book": "7",
+   "page": "288",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, J.R.",
+   "grantor": "A. Richardson",
+   "kind": "W.D.",
+   "inst_date": "Jan 21 1907",
+   "file_date": "Apr 30 1907",
+   "file_time": "8 A.M",
+   "book": "7",
+   "page": "287",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, J.R.",
+   "grantor": "T.J. Barnewetz, R.M. et al",
+   "kind": "W.D.",
+   "inst_date": "Mar 13 1907",
+   "file_date": "Apr 30 1907",
+   "file_time": "8 A.M",
+   "book": "7",
+   "page": "286",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, J.R.",
+   "grantor": "Loving & Grisham",
+   "kind": "W.D.",
+   "inst_date": "Jan 2 1907",
+   "file_date": "Apr 30 1907",
+   "file_time": "8 A.M",
+   "book": "6",
+   "page": "588",
+   "remarks": ""
+  },
+  {
+   "grantee": "Van Metre, O.H.",
+   "grantor": "D.J. Wilson",
+   "kind": "W.D.",
+   "inst_date": "May 29 1907",
+   "file_date": "May 6 1907",
+   "file_time": "9 A.M",
+   "book": "6",
+   "page": "630",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vance, J.R.",
+   "grantor": "G.W. Flanagan",
+   "kind": "Release",
+   "inst_date": "June 17 1907",
+   "file_date": "June 17 1907",
+   "file_time": "4 P.M",
+   "book": "8",
+   "page": "227",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vaughan, W.S.",
+   "grantor": "R.L. Slaughter",
+   "kind": "W.D.",
+   "inst_date": "Dec 14 1906",
+   "file_date": "July 23 1907",
+   "file_time": "5 P.M",
+   "book": "7",
+   "page": "513",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vanherschaven, P.",
+   "grantor": "G.C. Fletcher Co.",
+   "kind": "W.D.",
+   "inst_date": "Aug 28 1907",
+   "file_date": "Aug 29 1907",
+   "file_time": "1 P.M",
+   "book": "8",
+   "page": "325",
+   "remarks": ""
+  },
+  {
+   "grantee": "Vanherschaven, P.",
+   "grantor": "Joseph Bell",
+   "kind": "W.D.",
+   "inst_date": "Sep 17 1907",
+   "file_date": "Sep 18 1907",
+   "file_time": "3:52",
+   "book": "7",
+   "page": "624",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS.\u2014Reverse. Printed columns are Grantee then Grantor (reverse index). Entries are V surnames. Some readings are uncertain (names, times).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 1735,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

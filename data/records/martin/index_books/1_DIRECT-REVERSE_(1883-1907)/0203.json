@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 203,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "Blank page: the printed heading is 'GENERAL INDEX OF DEEDS.\u2014Direct.' and the column headings are present (Grantor, Grantee, Kind of Instrument, Date of Instrument, Date of Filing with Hour/Min., Book, Page). No ruled line carries an entry. Nothing is struck through. The scan has dark noise at the top and bottom left.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 143,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

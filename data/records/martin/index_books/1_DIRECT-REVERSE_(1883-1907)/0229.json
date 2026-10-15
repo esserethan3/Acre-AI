@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 229,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jinn, S. F.",
+   "grantor": "Oscar Thornton",
+   "kind": "Deed",
+   "inst_date": "Nov 30 1905",
+   "file_date": "Nov 30 1905",
+   "file_time": "9 30",
+   "book": "5",
+   "page": "154",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jinn, S. F.",
+   "grantor": "Wilma Lally",
+   "kind": "Release",
+   "inst_date": "Oct 25 1906",
+   "file_date": "Nov 20 1906",
+   "file_time": "9 A M",
+   "book": "6",
+   "page": "196",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS.---Reverse.' The printed columns run Grantee then Grantor, which is the reverse of the order given in the prompt, and I followed the page. The grantee name is hard to read and the first-name reading 'Wilma' is uncertain. The second grantee is a ditto mark, expanded. Only two lines are filled in and the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 336,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

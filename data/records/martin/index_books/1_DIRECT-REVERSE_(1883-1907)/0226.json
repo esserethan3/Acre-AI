@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 226,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harriet J. Snyder",
+   "grantor": "Young, C. W.",
+   "kind": "W. Deed",
+   "inst_date": "Feb 11 1889",
+   "file_date": "Apr 3 1889",
+   "file_time": "5 00 P.M.",
+   "book": "2",
+   "page": "355",
+   "remarks": ""
+  },
+  {
+   "grantee": "William S. Young",
+   "grantor": "Young, Isaac S.",
+   "kind": "Will",
+   "inst_date": "Dec 21 1892",
+   "file_date": "Nov 1 1895",
+   "file_time": "",
+   "book": "3",
+   "page": "240",
+   "remarks": ""
+  },
+  {
+   "grantee": "Bertram L. Young",
+   "grantor": "Young, Isaac S.",
+   "kind": "Will",
+   "inst_date": "Dec 21 1892",
+   "file_date": "Nov 1 1895",
+   "file_time": "",
+   "book": "3",
+   "page": "240",
+   "remarks": ""
+  },
+  {
+   "grantee": "Edwin S. Young",
+   "grantor": "Young, Isaac S.",
+   "kind": "Will",
+   "inst_date": "Dec 21 1892",
+   "file_date": "Nov 1 1895",
+   "file_time": "",
+   "book": "3",
+   "page": "240",
+   "remarks": ""
+  },
+  {
+   "grantee": "Haire and Anton Oppenheimer",
+   "grantor": "Young, Bertram L.",
+   "kind": "Deed",
+   "inst_date": "Oct 19 1895",
+   "file_date": "Nov 1 1895",
+   "file_time": "",
+   "book": "3",
+   "page": "242",
+   "remarks": ""
+  },
+  {
+   "grantee": "Oppenheimer",
+   "grantor": "Young, Edwin S.",
+   "kind": "Deed",
+   "inst_date": "Oct 19 1895",
+   "file_date": "Nov 1 1895",
+   "file_time": "",
+   "book": "3",
+   "page": "242",
+   "remarks": ""
+  },
+  {
+   "grantee": "D. & A. Oppenheimer",
+   "grantor": "Young, William S.",
+   "kind": "Deed",
+   "inst_date": "? 3 1896",
+   "file_date": "May 27 1897",
+   "file_time": "",
+   "book": "3",
+   "page": "333",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. G. Slaughter",
+   "grantor": "Yates, E. R.",
+   "kind": "Lease Cont",
+   "inst_date": "Sept 21 1902",
+   "file_date": "Sept 23 1902",
+   "file_time": "10 A.M.",
+   "book": "3",
+   "page": "630",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. L. Slaughter",
+   "grantor": "Young, W. P.",
+   "kind": "Lease Cont",
+   "inst_date": "July 28 1903",
+   "file_date": "July 29 1903",
+   "file_time": "7 A.M.",
+   "book": "4",
+   "page": "187",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. L. Slaughter",
+   "grantor": "Young, W. P.",
+   "kind": "Lease Cont",
+   "inst_date": "Nov 1 1904",
+   "file_date": "Nov 3 1904",
+   "file_time": "2 30 P.M.",
+   "book": "4",
+   "page": "376",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. L. Slaughter",
+   "grantor": "Young, W. P.",
+   "kind": "Q.C.D.",
+   "inst_date": "Dec 3 1904",
+   "file_date": "Dec 3 1904",
+   "file_time": "5 P.M.",
+   "book": "4",
+   "page": "389",
+   "remarks": "grantor entry reads 'Young, W. P. et ux'"
+  },
+  {
+   "grantee": "A. V. Pollan",
+   "grantor": "E. R. Yates et ux",
+   "kind": "W.D. with V.L.",
+   "inst_date": "Feb 2 1906",
+   "file_date": "Feb 8 1906",
+   "file_time": "8 30 P.M.",
+   "book": "5",
+   "page": "344-5",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. Goldstucker",
+   "grantor": "Young, Isaac S.",
+   "kind": "Copy Decree",
+   "inst_date": "Dec 31 1906",
+   "file_date": "Jan 28 1907",
+   "file_time": "11 30 A.M.",
+   "book": "6",
+   "page": "347",
+   "remarks": ""
+  },
+  {
+   "grantee": "Chas Ebbersol",
+   "grantor": "Yates, J. H.",
+   "kind": "W.D.",
+   "inst_date": "Feb 11 1907",
+   "file_date": "Feb 23 1907",
+   "file_time": "2 P.M.",
+   "book": "7",
+   "page": "137",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jas. H. Green",
+   "grantor": "Young, J. F.",
+   "kind": "2 C.O.",
+   "inst_date": "May 29 1907",
+   "file_date": "May 30 1907",
+   "file_time": "10 A.M.",
+   "book": "8",
+   "page": "169",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. F. Tom",
+   "grantor": "Young, J. F.",
+   "kind": "2 C.O.",
+   "inst_date": "May 29 1907",
+   "file_date": "May 30 1907",
+   "file_time": "10 A.M.",
+   "book": "8",
+   "page": "170",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mrs. Ira Fletcher",
+   "grantor": "Young, J. Fetus",
+   "kind": "W.D.",
+   "inst_date": "July 3 1907",
+   "file_date": "July 5 1907",
+   "file_time": "2 30 P.M.",
+   "book": "7",
+   "page": "472",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS.\u2014Direct.' Alphabet tab edge at left. Handwritten; several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 1709,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

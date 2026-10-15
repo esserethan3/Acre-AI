@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 199,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "Blank page: the printed heading is 'GENERAL INDEX OF DEEDS.\u2014Direct.' (Geo. D. Barnard & Co., Blank Book Manufacturers, No. 46). The columns are Grantor, Grantee, Kind of Instrument, Date of Instrument (Month, Day, Year), Date of Filing (Month, Day, Year, Hour, Min, A.M./P.M.), Book and Page. No ruled line carries an entry. The scan has noise, specks and a dark smudge at the bottom left.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 195,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

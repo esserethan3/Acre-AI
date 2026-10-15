@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 224,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "Blank page: the printed headings read 'GENERAL INDEX OF DEEDS.\u2014Direct.' (Geo. D. Barnard & Co., Blank Book Manufacturers, No. 46 6-843). The ruled lines have no entries in any column. Some handwriting is visible at the far right edge, beyond the Book and Page columns, on the adjoining page. It is cut off and unreadable, and it is not part of this page's columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 160,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD"
+ },
+ "read": "2026-10-15 12:35"
+}

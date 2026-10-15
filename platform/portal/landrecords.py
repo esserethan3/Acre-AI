@@ -265,7 +265,7 @@ def tract(county: str, apn: str) -> dict | None:
                     rings, src = r, "district boundary (StratMap large-tract pull)"
             legal = rec.get("_legal") or ""
             _TRACT[k] = {"county": county, "apn": str(apn), "rings": rings, "lon": lon, "lat": lat, "acres": acres,
-                         "source": src, "_legal": legal}
+                         "source": src, "_legal": legal, "_owner": rec.get("_owner") or ""}
             return _TRACT[k]
     if rings:
         xs = [c[0] for r in rings for c in r]; ys = [c[1] for r in rings for c in r]

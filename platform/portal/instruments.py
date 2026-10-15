@@ -85,11 +85,18 @@ def _norm(s: str | None) -> str:
     return re.sub(r"[^A-Z0-9 ]", "", re.sub(r"\s+", " ", (s or "").upper())).strip()
 
 
+# what a party's name carries besides the name: "et al", the capacity it signed in, a note in brackets
+# ("Foster, et al, Hugh M., III", "Fay Holt, Deceased, Co-Indep. Exec. of the Est. of", "SMITH JOHN TRUSTEE")
+_ROLE = re.compile(r"\b(?:ET ?AL|ET ?UX|ET ?VIR|DECEASED|DECD|DEC D|TRUSTEES?|A I F|AIF|AGENT|ATTY IN FACT|ATTORNEY IN FACT|"
+                   r"CO ?IND\w* EXEC\w*|IND\w* EXEC\w*|EXEC\w*|ADMR\w*|ADMINISTRAT\w*|GUARDIAN\w*|SUCCESSORS?(?: IN INT\w*)?|INDIV\w*|"
+                   r"IN RE|EST OF|ESTATE OF|OF THE EST(?:ATE)? OF)\b")
+
+
 def _party(s: str) -> str:
-    n = _norm(s)
+    n = _norm(re.sub(r"\([^)]*\)", " ", s or ""))
     n = re.sub(r"^(THE )?ESTATE OF ", "", n)
-    n = re.sub(r" (DECEASED|DECD|ET UX|ET AL|ETUX|ETAL)$", "", n)
-    return n
+    n = _ROLE.sub(" ", n)
+    return re.sub(r"\s+", " ", n).strip()
 
 
 _CLERK_CACHE: dict = {}
@@ -264,6 +271,16 @@ def surveys_cached(county: str, apn: str) -> dict:
 
 
 def for_tract(county: str, apn: str, use_sample: bool = False) -> dict:
+    """Everything recorded that runs with the tract. Served from the tract's property file when one was
+    built from the county's current files (property_files.py), else matched now."""
+    if not use_sample:
+        pf = property_file(county, apn)
+        if pf is not None:
+            return pf
+    return for_tract_live(county, apn, use_sample)
+
+
+def for_tract_live(county: str, apn: str, use_sample: bool = False) -> dict:
     sv = surveys_cached(county, apn)
     surveys = sv.get("surveys") or []
     rows = clerk_rows(county)
@@ -273,9 +290,12 @@ def for_tract(county: str, apn: str, use_sample: bool = False) -> dict:
     keys = _survey_keys(surveys)
     first = [(r, match(r, surveys, set(), keys)) for r in rows]
     # the tract's chain: the parties on the conveyances and probate matched EXACT (the owners), not the
-    # operators on every lease and assignment, whose names run through the whole county's index
+    # operators on every lease and assignment, whose names run through the whole county's index; and the
+    # owner the appraisal district has on the roll today
     owners = [r for r, m in first if m["label"] == "EXACT" and kind_of(r.get("type"))[0] == "conveyance"]
     chain = set().union(*(_names_of(r) for r in owners)) if owners else set()
+    own = owner_forms(county, apn) if source == "clerk" else set()
+    chain = {n for n in chain | own if _chain_name(n)}
     out = []
     for r, m in first:
         if m["label"] is None:
@@ -287,9 +307,120 @@ def for_tract(county: str, apn: str, use_sample: bool = False) -> dict:
     out.sort(key=lambda r: (r.get("filed") or r.get("dated") or "", r["id"]))
     for i, r in enumerate(out, 1):
         r["no"] = i
+    probate, court = court_records_for(county, chain) if source == "clerk" else ([], [])
     return {"instruments": out, "source": source if rows else None, "surveys": surveys,
             "sample_available": sample_available(county, apn) and not clerk_rows(county),
-            "clerk_loaded": bool(clerk_rows(county))}
+            "clerk_loaded": bool(clerk_rows(county)), "probate": probate, "court": court, "owner_names": sorted(own)}
+
+
+# ------------------------------------------------- owner, probate, court --
+# a name too common or too official to tie a record to one tract
+_GENERIC = re.compile(r"^(?:(?:THE )?STATE OF TEXAS|STATE|TEXAS|.*\bCOUNTY\b.*|UNKNOWN.*|(?:THE )?PUBLIC|CITY OF .*|UNITED STATES.*|USA|"
+                      r"RECORD OWNERS?|OWNERS?|HEIRS?|VARIOUS|NONE)$")
+
+
+def _chain_name(n: str) -> bool:
+    """A name that can stand for the tract's chain: two words at least, not an official or generic one."""
+    return len(n.split()) >= 2 and len(n) >= 6 and not _GENERIC.match(n)
+
+
+def owner_forms(county: str, apn: str) -> set:
+    """The roll's owner of the tract, in the forms an index writes it (the first owner of an '&' pair too)."""
+    o = ((landrecords.tract(county, apn) or {}).get("_owner") or "").strip()
+    if not o:
+        return set()
+    out = _name_forms(o)
+    if "&" in o:
+        out |= _name_forms(o.split("&")[0])
+    return {n for n in out if _chain_name(n)}
+
+
+_COURT_TAGS = re.compile(r"\b(?:IMOM|IMO|ITIO|ITO|NCP|IN RE|AS REP\w*|A CHILD|ET ?AL|ET ?UX)\b")
+_SIDE_CACHE: dict = {}
+
+
+def _side_files(county: str) -> list[str]:
+    return [os.path.join(ROOT, "cad_local", f"{county}.{k}.json") for k in ("probate", "court")]
+
+
+def court_index(county: str) -> dict:
+    """The county's probate causes and land suits (lgs_courtindex.py), with every party name in the forms
+    an index writes it, read once per file version."""
+    paths = _side_files(county)
+    stamp = tuple((os.path.getmtime(p), os.path.getsize(p)) if os.path.exists(p) else None for p in paths)
+    hit = _SIDE_CACHE.get(county)
+    if hit and hit[0] == stamp:
+        return hit[1]
+    probate = json.load(open(paths[0])) if os.path.exists(paths[0]) else []
+    court = json.load(open(paths[1])) if os.path.exists(paths[1]) else []
+    by: dict = {}
+    for i, p in enumerate(probate):
+        for f in _name_forms(p.get("name") or ""):
+            if not _FIRM.search(f):
+                by.setdefault(f, []).append(("probate", i))
+    for i, c in enumerate(court):
+        for side in ("plaintiff", "defendant"):
+            for f in _name_forms(_COURT_TAGS.sub(" ", (c.get(side) or "").upper())):
+                by.setdefault(f, []).append(("court", i))
+    out = {"probate": probate, "court": court, "by_name": by}
+    _SIDE_CACHE[county] = (stamp, out)
+    return out
+
+
+def court_records_for(county: str, chain: set) -> tuple[list[dict], list[dict]]:
+    """Probate causes whose decedent, and land suits a party to which, is a name in the tract's chain."""
+    ix = court_index(county)
+    hits: dict = {"probate": {}, "court": {}}
+    for n in chain:
+        for kind, i in ix["by_name"].get(n, []):
+            hits[kind].setdefault(i, set()).add(n)
+    probate = [{**ix["probate"][i], "match": "NAME ONLY", "match_why": f"the decedent is a party in the tract's chain ({', '.join(sorted(ns))})"}
+               for i, ns in sorted(hits["probate"].items())]
+    court = [{**ix["court"][i], "match": "NAME ONLY", "match_why": f"a party to the suit is in the tract's chain ({', '.join(sorted(ns))})"}
+             for i, ns in sorted(hits["court"].items())]
+    probate.sort(key=lambda r: r.get("filed") or ""); court.sort(key=lambda r: r.get("filed") or "")
+    return probate, court
+
+
+# --------------------------------------------------------- property files --
+# A tract's property file holds everything for_tract_live finds, built ahead (property_files.py) so the
+# tract's page opens on it at once. It is served only while it was built from the county's current
+# instrument, probate and court files and the current matcher; otherwise the tract is matched live.
+PROPERTY_FILES = os.path.join(ROOT, "cad_local", "property_files")
+MATCH_VERSION = "pf-1"
+_PF_CACHE: dict = {}
+
+
+def property_stamp(county: str) -> list:
+    paths = [os.path.join(ROOT, "cad_local", f"{county}.instruments.json")] + _side_files(county)
+    return [MATCH_VERSION] + [[os.path.getmtime(p), os.path.getsize(p)] if os.path.exists(p) else None for p in paths]
+
+
+def property_file_path(county: str, apn: str) -> str:
+    return os.path.join(PROPERTY_FILES, county, re.sub(r"[^A-Za-z0-9._-]", "_", str(apn)) + ".json")
+
+
+def property_file(county: str, apn: str) -> dict | None:
+    p = property_file_path(county, apn)
+    if not os.path.exists(p):
+        return None
+    st = os.path.getmtime(p)
+    hit = _PF_CACHE.get(p)
+    if hit and hit[0] == st:
+        d = hit[1]
+    else:
+        d = json.load(open(p)); _PF_CACHE[p] = (st, d)
+    return d if d.get("stamp") == property_stamp(county) else None
+
+
+def write_property_file(county: str, apn: str, t: dict) -> str:
+    p = property_file_path(county, apn); os.makedirs(os.path.dirname(p), exist_ok=True)
+    clean = {**t, "instruments": [{k: v for k, v in r.items() if not k.startswith("_")} for r in t["instruments"]],
+             "county": county, "apn": str(apn), "stamp": property_stamp(county), "built": time.strftime("%Y-%m-%d %H:%M")}
+    with open(p + ".tmp", "w") as fh:
+        json.dump(clean, fh, separators=(",", ":"), default=list)
+    os.replace(p + ".tmp", p)
+    return p
 
 
 def ref_of(r: dict) -> str:

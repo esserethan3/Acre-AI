@@ -195,10 +195,25 @@ async function recAdvanced() {
 function recDocTable(rows, o = {}) {
   return `<div class="tbl"><table class="rec-doc"><thead><tr>${o.select ? '<th></th>' : ''}<th class="n">#</th><th>Instrument</th><th>Grantor → grantee</th><th>Filed</th><th>Vol/Pg or Inst.</th>${o.compact ? '' : '<th class="n">Pages</th>'}<th>Match</th>${o.compact ? '' : '<th class="n">Copy</th><th></th>'}</tr></thead><tbody>
     ${rows.map(r => `<tr data-id="${esc(r.id)}">${o.select ? `<td><input type="checkbox" class="rdSel" value="${esc(r.id)}" aria-label="select #${r.no}"></td>` : ''}<td class="n">${r.no}</td>
-      <td><span class="dot k-${esc(r.class)}"></span>${esc(r.type)}${r.sample ? ' <span class="rec-src acre">sample</span>' : ''}</td><td>${parties(r)}</td><td class="mono small">${esc(r.filed || '')}</td><td class="mono small">${esc(r.ref || '')}</td>
+      <td><span class="dot k-${esc(r.class)}"></span>${esc(r.type)}${r.sample ? ' <span class="rec-src acre">sample</span>' : ''}</td><td>${parties(r)}</td><td class="mono small">${esc(r.filed || '')}</td><td class="mono small">${r.book && r.book !== 'OPR' && r.volume ? `${esc(r.book)} ` : ''}${esc(r.ref || '')}</td>
       ${o.compact ? '' : `<td class="n">${r.pages || '—'}</td>`}<td>${mlab(r.match)}</td>
       ${o.compact ? '' : `<td class="n small">$${fmt((r.pages || 1) * 1, 2)}</td><td>${r.readable ? `<a class="rdOpen" href="#/records/doc/${encodeURIComponent(o.county_name || '')}/${encodeURIComponent(o.apn || '')}/${esc(r.id)}">Preview</a>` : '<span class="small mute">index only</span>'}</td>`}</tr>`).join('')}
     </tbody></table></div>`;
+}
+
+/* The clerk's probate index and district civil index, tied to the tract by a name in its chain or the roll owner. */
+function recSideRecords(d) {
+  const p = d.probate || [], c = d.court || [];
+  if (!p.length && !c.length) return '';
+  const why = r => `<span class="small mute">${esc(r.match_why || '')}</span>`;
+  const td = v => `<td class="mono small">${esc(v || '')}</td>`;
+  return `<div class="card" id="rdSide" style="margin-top:14px"><div class="up">Probate and court records tied by name</div>
+    <p class="small mute">From the county clerk's probate index and district civil index. A cause is listed when a name on it is a party in this tract's chain or the owner on the roll — by name only, so a person should confirm it concerns this land. Guardianships and family cases are never listed.</p>
+    ${p.length ? `<h4 style="margin:12px 0 6px">Probate (${p.length})</h4><div class="tbl"><table><thead><tr><th>Cause</th><th>Estate of</th><th>Kind</th><th>Filed</th><th>Order</th><th>Minutes vol-page</th><th>Why it is here</th></tr></thead><tbody>
+      ${p.map(r => `<tr>${td(r.cause)}<td>${esc(r.name)}</td><td>${esc(r.kind || '')}</td>${td(r.filed)}${td(r.order)}${td(r.minutes)}<td>${why(r)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${c.length ? `<h4 style="margin:12px 0 6px">District court — land suits (${c.length})</h4><div class="tbl"><table><thead><tr><th>Cause</th><th>Plaintiff v. defendant</th><th>Suit</th><th>Filed</th><th>Disposition</th><th>Minutes vol-page</th><th>Why it is here</th></tr></thead><tbody>
+      ${c.map(r => `<tr>${td(r.cause)}<td>${esc(r.plaintiff || '')}${r.defendant ? ` <span class="mute">v.</span> ${esc(r.defendant)}` : ''}</td><td>${esc(r.suit_type || '')}</td>${td(r.filed)}<td class="small">${esc(r.disposition || '')}</td>${td(r.minutes)}<td>${why(r)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  </div>`;
 }
 
 /* ------------------------------------------------------------------ water --- */
@@ -296,7 +311,7 @@ async function recOverview(h, county, apn, body) {
         <div><b class="n" style="font-size:24px">${fmt(w.on_tract)}</b><div class="small mute">wells on the tract</div></div>
         <div><b class="n" style="font-size:24px">${fmt(w.within_radius)}</b><div class="small mute">wells within 2 mi</div></div></div>
         ${w.laterals_under ? `<p class="small" style="margin:10px 0 0">${fmt(w.laterals_under)} horizontal lateral${w.laterals_under === 1 ? ' runs' : 's run'} under the tract.</p>` : ''}${w.pipelines_crossing ? `<p class="small" style="margin:6px 0 0">${fmt(w.pipelines_crossing)} mapped pipeline segments cross it.</p>` : ''}</div>
-      <div class="card" id="ovDocs">${h.documents ? `<div class="up">Recorded instruments</div><p>${Object.entries(h.chips || {}).map(([k, n]) => `<span class="chip static">${esc(k)} ${n}</span>`).join('')}</p><a class="ul" href="${recHash(county, apn, 'documents')}">Open the ${h.documents} documents →</a>` : recNoDocs(h, county, apn)}</div>
+      <div class="card" id="ovDocs">${h.documents ? `<div class="up">Recorded instruments</div><p>${Object.entries(h.chips || {}).map(([k, n]) => `<span class="chip static">${esc(k)} ${n}</span>`).join('')}</p><a class="ul" href="${recHash(county, apn, 'documents')}">Open the ${h.documents} documents →</a>` : recNoDocs(h, county, apn)}${h.probate || h.court ? `<p class="small" style="margin:8px 0 0">Also ${h.probate ? `${h.probate} probate cause${h.probate === 1 ? '' : 's'}` : ''}${h.probate && h.court ? ' and ' : ''}${h.court ? `${h.court} land suit${h.court === 1 ? '' : 's'}` : ''} tied by name — on the <a class="ul" href="${recHash(county, apn, 'documents')}">documents</a> tab.</p>` : ''}</div>
     </div></div>`;
   recBindSample(county, apn);
   const zw = await api(`${recPath(county, apn)}/wells?radius=2`, {quiet: true}).catch(() => null);
@@ -317,7 +332,7 @@ async function recOverview(h, county, apn, body) {
 
 async function recDocuments(h, county, apn, body) {
   const d = await api(`${recPath(county, apn)}/documents${recQS(county, apn)}`);
-  if (!d.instruments.length) { body.innerHTML = `<div class="card">${recNoDocs(h, county, apn)}</div>`; recBindSample(county, apn); return; }
+  if (!d.instruments.length) { body.innerHTML = `<div class="card">${recNoDocs(h, county, apn)}</div>${recSideRecords(d)}`; recBindSample(county, apn); return; }
   const chips = ['All'].concat([...new Set(d.instruments.map(r => r.chip))]);
   const nName = d.instruments.filter(r => r.match === 'NAME ONLY').length;
   let on = 'All', match = nName > 200 && nName < d.instruments.length ? 'named' : 'all';   // a loaded county: thousands of name-only rows start folded
@@ -338,7 +353,9 @@ async function recDocuments(h, county, apn, body) {
     <div class="grid" style="grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start"><div class="card" id="rdTable"></div>
     <div class="card" id="rdLegend"><div class="up">How these were matched</div><div class="rec-legend" style="margin-top:8px">
       <span>${mlab('EXACT')}</span><span>${esc(d.labels.EXACT)}</span><span>${mlab('ABSTRACT')}</span><span>${esc(d.labels.ABSTRACT)}</span><span>${mlab('NAME ONLY')}</span><span>${esc(d.labels['NAME ONLY'])}</span></div>
-      <p class="small mute" style="margin-bottom:0">Copy: Texas clerks charge up to $1.00 a page for a non-certified copy. "Index only" rows have no copy in hand yet.</p></div></div>
+      <p class="small mute" style="margin-bottom:0">Copy: Texas clerks charge up to $1.00 a page for a non-certified copy. "Index only" rows have no copy in hand yet.</p>
+      ${d.built ? `<p class="small mute" style="margin:8px 0 0">Property file built ${esc(d.built)}: every record above was gathered for this tract ahead of time.</p>` : ''}</div></div>
+    ${recSideRecords(d)}
     <div class="rec-bar"><span id="rdSelN"></span><button class="pri right" id="rdBuild" disabled>Build copy request</button></div>`;
   $('#rdChips').querySelectorAll('.chip').forEach(c => c.onclick = () => { on = c.dataset.k; draw(); sel(); });
   if (nName) { const b = document.createElement('button'); b.id = 'rdMatch'; b.className = 'sec'; b.style.marginLeft = 'auto'; b.onclick = () => { match = match === 'all' ? 'named' : 'all'; draw(); sel(); }; $('#rdChips').appendChild(b); }

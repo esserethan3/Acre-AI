@@ -3157,7 +3157,7 @@ def records_tract(request: Request, county: str, apn: str, sample: int = 0):
     for r in t["instruments"]:
         chips[r["chip"]] = chips.get(r["chip"], 0) + 1
     h.update({"documents": len(t["instruments"]), "chips": chips, "source": t["source"], "sample_available": t["sample_available"],
-              "clerk_loaded": t["clerk_loaded"]})
+              "clerk_loaded": t["clerk_loaded"], "probate": len(t.get("probate") or []), "court": len(t.get("court") or [])})
     return h
 
 
@@ -3169,6 +3169,7 @@ def records_documents(request: Request, county: str, apn: str, sample: int = 0):
     for r in t["instruments"]:
         r["readable"] = bool(instruments.pages_of(r))
     return {"instruments": t["instruments"], "source": t["source"], "sample_available": t["sample_available"], "clerk_loaded": t["clerk_loaded"],
+            "probate": t.get("probate") or [], "court": t.get("court") or [], "built": t.get("built"),
             "labels": {"EXACT": "the legal description names this tract's survey unit (abstract or survey, and its section and block)",
                        "ABSTRACT": "the legal description names the abstract or survey only — it may cover another part of it",
                        "NAME ONLY": "no legal description names the tract; a party on it is in the tract's chain"},

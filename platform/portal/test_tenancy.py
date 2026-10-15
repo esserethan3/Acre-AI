@@ -243,6 +243,17 @@ def main() -> None:
     # A memo's share link opens for anyone holding it ('link', the behaviour every
     # earlier link keeps) or for its workspace's signed-in members ('workspace');
     # either can lapse. The server decides, on the HTML, the markdown and the PDF.
+    print("\nthe delivered archive: county records are shared, people's checks of them are not")
+    if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "records", "martin", "manifest", "files.jsonl")):
+        A.x("insert into archive_reviews (workspace_id, county, doc_id, target, value_as_read, verdict, corrected, note, by_user, by_email, at) "
+            "values (?,?,?,?,?,?,?,?,?,?,?)", (bws, "Martin", "S1:d0001", "field:0", "x", "wrong", "b-secret correction", "confidential", buid, "b@example.com", n))
+        r = c.get("/api/archive/Martin/doc/S1:d0001/reviews")
+        check(r.status_code == 200 and not r.json()["reviews"] and not any(sx in r.text for sx in SECRETS), "A does not see B's check of an archive value")
+        r = c.get("/api/archive/Martin/reviews.jsonl")
+        check(r.status_code == 200 and not any(sx in r.text for sx in SECRETS), "and B's checks are not in A's export")
+    else:
+        print("  (no delivered archive in this checkout: skipped)")
+
     print("\nshare links: anyone with the link, workspace only, expiry")
     anon = TestClient(A.app)
     ml = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1"})

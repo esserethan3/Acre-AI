@@ -3230,23 +3230,23 @@ def archive_search(request: Request, county: str, q: str = "", series: str | Non
     return docarchive.search(c, q, series, kind, status, date_from, date_to, field, max(1, min(limit, 200)), max(0, offset))
 
 
-@app.get("/api/archive/{county}/doc/{doc_id}.csv")
-def archive_doc_csv(request: Request, county: str, doc_id: str):
+@app.get("/api/archive/{county}/doc/{doc}.csv")
+def archive_doc_csv(request: Request, county: str, doc: str):
     current(request)
     c = _arch_county(county)
     docarchive.build(c)
-    body = docarchive.export_doc_csv(c, doc_id)
+    body = docarchive.export_doc_csv(c, doc)
     if not body:
         raise HTTPException(404, "no such document")
-    return Response(body, media_type="text/csv", headers={"content-disposition": f'attachment; filename="{re.sub(r"[^A-Za-z0-9_-]", "_", doc_id)}.csv"'})
+    return Response(body, media_type="text/csv", headers={"content-disposition": f'attachment; filename="{re.sub(r"[^A-Za-z0-9_-]", "_", doc)}.csv"'})
 
 
-@app.get("/api/archive/{county}/doc/{doc_id}")
-def archive_doc(request: Request, county: str, doc_id: str):
+@app.get("/api/archive/{county}/doc/{doc}")
+def archive_doc(request: Request, county: str, doc: str):
     current(request)
     c = _arch_county(county)
     docarchive.build(c)
-    d = docarchive.doc(c, doc_id)
+    d = docarchive.doc(c, doc)
     if d is None:
         raise HTTPException(404, "no such document")
     return d
@@ -3314,24 +3314,24 @@ def archive_report(request: Request, county: str):
 ARCHIVE_VERDICTS = ("correct", "wrong", "unsure")
 
 
-@app.get("/api/archive/{county}/doc/{doc_id}/reviews")
-def archive_doc_reviews(request: Request, county: str, doc_id: str):
+@app.get("/api/archive/{county}/doc/{doc}/reviews")
+def archive_doc_reviews(request: Request, county: str, doc: str):
     """People's checks of this instrument's extracted values, oldest first (the last for a value is its standing verdict)."""
     u = current(request)
     c = _arch_county(county)
     return {"reviews": [dict(r) for r in q("select id, target, value_as_read, verdict, corrected, note, by_email, at from archive_reviews "
-                                           "where workspace_id=? and county=? and doc_id=? order by id", (u["workspace_id"], c, doc_id))]}
+                                           "where workspace_id=? and county=? and doc_id=? order by id", (u["workspace_id"], c, doc))]}
 
 
-@app.post("/api/archive/{county}/doc/{doc_id}/reviews")
-async def archive_doc_review_add(request: Request, county: str, doc_id: str):
+@app.post("/api/archive/{county}/doc/{doc}/reviews")
+async def archive_doc_review_add(request: Request, county: str, doc: str):
     u = current(request); require(u, "admin", "analyst")
     c = _arch_county(county); d = await body(request)
     target = str(d.get("target") or "")[:60]; verdict = str(d.get("verdict") or "")
     if not re.fullmatch(r"(field|clause):\d+|boundary|land:[A-Za-z0-9_.-]+|page:[A-Za-z0-9_#.-]+", target) or verdict not in ARCHIVE_VERDICTS:
         raise HTTPException(400, "target is field:<n>, clause:<n>, boundary, land:<apn> or page:<id>; verdict is correct, wrong or unsure")
     x("insert into archive_reviews (workspace_id, county, doc_id, target, value_as_read, verdict, corrected, note, by_user, by_email, at) values (?,?,?,?,?,?,?,?,?,?,?)",
-      (u["workspace_id"], c, doc_id, target, str(d.get("value_as_read") or "")[:2000], verdict, (str(d["corrected"])[:2000] if d.get("corrected") else None),
+      (u["workspace_id"], c, doc, target, str(d.get("value_as_read") or "")[:2000], verdict, (str(d["corrected"])[:2000] if d.get("corrected") else None),
        (str(d["note"])[:2000] if d.get("note") else None), u["id"], u.get("email"), now()))
     return {"ok": True}
 
@@ -3346,13 +3346,13 @@ def archive_reviews_export(request: Request, county: str):
     return Response("".join(json.dumps({**dict(r), "review_kind": "human"}) + "\n" for r in rows), media_type="application/x-ndjson")
 
 
-@app.get("/api/archive/{county}/page/{page_id}.png")
-def archive_page_png(request: Request, county: str, page_id: str):
+@app.get("/api/archive/{county}/page/{page}.png")
+def archive_page_png(request: Request, county: str, page: str):
     current(request)
     c = _arch_county(county)
     import lgs_pageimg
     try:
-        p = lgs_pageimg.page_png(c, page_id)
+        p = lgs_pageimg.page_png(c, page)
     except KeyError:
         raise HTTPException(404, "no such page in the delivery")
     except Exception as e:                                                     # noqa: BLE001 - the drive is out of reach, or the page will not render
@@ -3361,12 +3361,12 @@ def archive_page_png(request: Request, county: str, page_id: str):
         return Response(fh.read(), media_type="image/png", headers={"cache-control": "private, max-age=86400"})
 
 
-@app.get("/api/archive/{county}/page/{page_id}")
-def archive_page(request: Request, county: str, page_id: str):
+@app.get("/api/archive/{county}/page/{page}")
+def archive_page(request: Request, county: str, page: str):
     current(request)
     c = _arch_county(county)
     docarchive.build(c)
-    pg = docarchive.page(c, page_id)
+    pg = docarchive.page(c, page)
     if pg is None:
         raise HTTPException(404, "no such page")
     return pg

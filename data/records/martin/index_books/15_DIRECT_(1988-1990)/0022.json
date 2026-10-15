@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Byars, Vinita M.",
@@ -60,10 +60,10 @@
    "page": "382"
   },
   {
-   "grantor": "Betteston?, Arthur Johnson (A. J.), Sr.",
-   "surname": "Betteston?, Sr.",
+   "grantor": "Betterton, Arthur Johnson (A. J.), Sr.",
+   "surname": "Betterton, Sr.",
    "given": "Arthur Johnson (A. J.)",
-   "grantee": "Arthur Johnson Betteston, Jr.",
+   "grantee": "Arthur Johnson Betterton, Jr.",
    "legal": "See Record",
    "acres": "",
    "kind": "Power of Atty.",

@@ -262,32 +262,56 @@ def main() -> None:
             by_year[year] += added
             print(f"{year}: {len(recs):6,d} in the grantor index, {added:,d} added (not in a return log)", flush=True)
     if a.index_books:
-        n_ib = 0
+        n_ib = merged = only_rev = 0
+        # Direct pages first (by grantor), then the reverse pages (by grantee): a reverse row is the same
+        # instrument a direct row already holds, so it adds its names to that row (matched on record book,
+        # volume and page) and only a row no direct page carries becomes an instrument of its own.
+        pages = []
         for book in sorted(os.listdir(a.index_books)):
             bd = os.path.join(a.index_books, book)
             if not os.path.isdir(bd) or book == "gold": continue
             m_span = re.search(r"\((\d{4})-(\d{4})\)", book)
             span = (int(m_span.group(1)), int(m_span.group(2))) if m_span else None
             for f in sorted(os.listdir(bd)):
-                if not f.endswith(".json"): continue
-                pg = json.load(open(os.path.join(bd, f)))
-                for i, row in enumerate(pg.get("rows") or [], 1):
-                    bk = str(row.get("book") or "").strip(); pgno = str(row.get("page") or "").strip()
-                    m_bk = re.match(r"^([A-Za-z]+)\s*(\d.*)$", bk)      # "MML 10": the mechanics-lien book, volume 10
-                    rb = m_bk.group(1).upper() if m_bk else (pg.get("record_book") or "DR")
-                    if m_bk: bk = m_bk.group(2)
-                    key = f"IB-{book}-{pg['page']:04d}-{i:02d}"
-                    if key in records: continue
-                    g1 = [x for x in [row.get("grantor", "")] if x]; g2 = [x for x in [row.get("grantee", "")] if x]
-                    records[key] = {"file_no": key, "type_code": row.get("kind") or "", "volume": bk.lstrip("0") or bk, "page": pgno.split("-")[0].lstrip("0") or pgno,
-                                    "page_span_text": pgno, "file_date_raw": ledger_date(row.get("file_date"), span), "inst_date_raw": ledger_date(row.get("inst_date"), span), "acres": row.get("acres") or "",
-                                    "_grantors": g1, "_grantees": g2, "_legal": parse_legal(row.get("legal") or ""), "legal_raw": row.get("legal") or "",
-                                    "book": rb, "found": True, "index_year": book, "retrieved": today,
-                                    "source": f"index book {book} page {pg['page']} line {i} ({pg.get('read_by') or pg.get('model') or 'reading'})",
-                                    "index_side": pg.get("side"), "read_confidence": "the page's reading; '?' marks words not read"}
-                    n_ib += 1
+                if f.endswith(".json"):
+                    pg = json.load(open(os.path.join(bd, f)))
+                    pages.append((pg.get("side") == "reverse", book, span, pg))
+        pages.sort(key=lambda t: t[0])
+        by_ref: dict = {}
+        _nm = lambda x: re.sub(r"[^A-Z0-9]", "", x.upper())
+        for is_rev, book, span, pg in pages:
+            for i, row in enumerate(pg.get("rows") or [], 1):
+                bk = str(row.get("book") or "").strip(); pgno = str(row.get("page") or "").strip()
+                m_bk = re.match(r"^([A-Za-z]+)\s*(\d.*)$", bk)      # "MML 10": the mechanics-lien book, volume 10
+                rb = m_bk.group(1).upper() if m_bk else (pg.get("record_book") or "DR")
+                if m_bk: bk = m_bk.group(2)
+                vol, pno = bk.lstrip("0") or bk, pgno.split("-")[0].lstrip("0") or pgno
+                key = f"IB-{book}-{pg['page']:04d}-{i:02d}"
+                if key in records: continue
+                g1 = [x for x in [row.get("grantor", "")] if x]; g2 = [x for x in [row.get("grantee", "")] if x]
+                fdate = ledger_date(row.get("file_date"), span)
+                ref = (rb, vol, pno)
+                if is_rev and vol and pno and by_ref.get(ref):
+                    cands = [records[k] for k in by_ref[ref]]
+                    hit = next((r for r in cands if r.get("file_date_raw") == fdate), cands[0])
+                    for side, names in (("_grantors", g1), ("_grantees", g2)):
+                        have = {_nm(x) for x in hit[side]}
+                        hit[side] += [x for x in names if _nm(x) not in have]
+                    hit.setdefault("reverse_lines", []).append(f"{book} page {pg['page']} line {i}")
+                    merged += 1
+                    continue
+                records[key] = {"file_no": key, "type_code": row.get("kind") or "", "volume": vol, "page": pno,
+                                "page_span_text": pgno, "file_date_raw": fdate, "inst_date_raw": ledger_date(row.get("inst_date"), span), "acres": row.get("acres") or "",
+                                "_grantors": g1, "_grantees": g2, "_legal": parse_legal(row.get("legal") or ""), "legal_raw": row.get("legal") or "",
+                                "book": rb, "found": True, "index_year": book, "retrieved": today,
+                                "source": f"index book {book} page {pg['page']} line {i} ({pg.get('read_by') or pg.get('model') or 'reading'})"
+                                          + (" — found only in the reverse index" if is_rev else ""),
+                                "index_side": pg.get("side"), "read_confidence": "the page's reading; '?' marks words not read"}
+                if vol and pno: by_ref.setdefault(ref, []).append(key)
+                n_ib += 1; only_rev += is_rev
         by_year["index books"] = n_ib
-        print(f"index books: {n_ib:,d} rows from {a.index_books}", flush=True)
+        print(f"index books: {n_ib:,d} instruments from {a.index_books} ({only_rev:,d} found only in a reverse index); "
+              f"{merged:,d} reverse lines added their names to an instrument a direct page holds", flush=True)
     types = collections.Counter(r["type_code"] for r in records.values())
     with_legal = sum(1 for r in records.values() if r["_legal"])
     see_record = sum(1 for r in records.values() if r["legal_raw"].upper() == "SEE RECORD")

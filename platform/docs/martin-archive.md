@@ -156,6 +156,23 @@ from the first cue in fixed order, so a filing date after a notary's block was c
 (now the nearest cue decides); ruled tables printed sideways read poorly with the page-layout mode (the
 page is kept `partial` and in the viewer); cursive is not read at all.
 
+## Keeping it running, and what survives
+
+Each cycle is a foreground job of its session: nothing reads pages between cycles, and nothing continues
+after a session ends. Any always-on machine with Python, tesseract 5 and poppler can carry the run instead:
+
+    git clone <this repository> && cd Acre-AI && git checkout claude/real-estate-scoring-platform-ncahlg
+    pip install -r requirements.txt python-docx==1.2.0 pypdf==6.19.0    # numpy, scipy, Pillow, openpyxl; docx and pypdf for the index loaders
+    sudo apt-get install tesseract-ocr poppler-utils
+    export ACRE_LGS_LINK='<the share link>'
+    while platform/etl/lgs_cycle.sh Martin 2 4; do :; done   # each cycle reads for 2 hours, then commits and pushes
+
+What survives a machine going away: every finished file's readings, the instruments, the anchors, links,
+verification and manifest are committed to the branch at the end of each cycle. A file being read when the
+machine stops keeps its pages in `cad_local/ocr_work/<source_id>.partial.jsonl` while that disk lives; on a
+new machine it is read again from its first page. The duplicate-scan store and the portal's archive database
+are rebuilt from the committed results.
+
 ## Known limits and what would change them
 
 - **Handwriting.** The local reader does not read cursive (tesseract's mean confidence on the 1880s
@@ -166,5 +183,10 @@ page is kept `partial` and in the viewer); cursive is not read at all.
   0.4 KB a page for the instruments: on the order of 2 GB for the whole delivery. The scans themselves
   stay on the share and are fetched a page at a time for the viewer. If the repository should not carry
   that, the results need a durable home of their own (a bucket or the portal's own disk).
-- **Throughput.** About 3,200 typed pages an hour on 4 workers; handwritten and plat pages take 3 to 10
-  times longer each. The whole delivery is several hundred CPU-hours: it advances one cycle at a time.
+- **Throughput and where it runs.** About 3,200 typed pages an hour on 4 workers, 1,300 for cursive. The
+  whole delivery is on the order of 400 to 500 hours of a 4-core machine. In a session it advances one
+  two-hour cycle at a time; finishing it needs a machine that keeps running the loop above (the smallest
+  step: run it on a computer you already have; a hosted worker would be billable and needs your say-so).
+- **Human verification.** No value has been checked by a person yet. The ✓ ✗ ? marks in the document
+  view are where that starts; a few dozen checked instruments per record family would give the first
+  measured accuracy that is not a machine's.

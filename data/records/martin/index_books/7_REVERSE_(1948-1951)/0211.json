@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 211,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nabarete, Maria",
+   "grantor": "Santos P. Sosa",
+   "kind": "W.D.",
+   "inst_date": "5 20 49",
+   "file_date": "7 11 49",
+   "file_time": "",
+   "book": "56",
+   "page": "374",
+   "remarks": "Lot 9, Blk 56, Stanton"
+  },
+  {
+   "grantee": "Nabours, N. L.",
+   "grantor": "Loyd M. Wiggins, et ux",
+   "kind": "Mech. Lien Cont",
+   "inst_date": "12 15 49",
+   "file_date": "12 16 49",
+   "file_time": "",
+   "book": "3",
+   "page": "80",
+   "remarks": ""
+  },
+  {
+   "grantee": "Nances, et ux, M. H.",
+   "grantor": "S. J. Graves, Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "1 7 50",
+   "file_date": "1 9 50",
+   "file_time": "",
+   "book": "57",
+   "page": "247",
+   "remarks": "Lot 13 + W/2 Lot 12, Blk 34"
+  },
+  {
+   "grantee": "Nance, et ux, M. H.",
+   "grantor": "Lucas Whitehead, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 27 50",
+   "file_date": "6 27 50",
+   "file_time": "",
+   "book": "58",
+   "page": "340",
+   "remarks": "Several tracts See Record"
+  },
+  {
+   "grantee": "Nance, et ux, M. H.",
+   "grantor": "John Wallace Kelly, et ux",
+   "kind": "Q.C.D.",
+   "inst_date": "6 15 50",
+   "file_date": "7 21 50",
+   "file_time": "",
+   "book": "58",
+   "page": "462",
+   "remarks": "S/2 of SW/4 Sec 32, B-36, T-1S; Several tracts"
+  },
+  {
+   "grantee": "Nail, Jr., James H.",
+   "grantor": "Chloe A. Nail, et al",
+   "kind": "Tr. agree.",
+   "inst_date": "12 5 50",
+   "file_date": "12 18 50",
+   "file_time": "",
+   "book": "61",
+   "page": "9",
+   "remarks": "See Record (Nail Land)"
+  },
+  {
+   "grantee": "Nail, Jr., James H.",
+   "grantor": "Chloe A. Nail",
+   "kind": "Exchange Conveyance",
+   "inst_date": "1 1 51",
+   "file_date": "6 13 51",
+   "file_time": "",
+   "book": "62",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nail, Jr., James H.",
+   "grantor": "Chloe A. Nail",
+   "kind": "Agree. Sum",
+   "inst_date": "1 1 51",
+   "file_date": "6 13 51",
+   "file_time": "",
+   "book": "62",
+   "page": "457",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 53, Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. Handwritten entries; some kind-of-instrument readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 921,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

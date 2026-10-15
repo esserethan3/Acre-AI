@@ -11561,7 +11561,12 @@
    256
   ],
   "submitted": "2026-10-15 15:12",
-  "collected": null
+  "collected": "2026-10-15 15:43",
+  "succeeded": 63,
+  "failed": 1,
+  "rows": 1473,
+  "input_tokens": 337635,
+  "output_tokens": 165507
  },
  {
   "id": "msgbatch_01XHfQZ5rSHQN4s2hQ9FLmAX",

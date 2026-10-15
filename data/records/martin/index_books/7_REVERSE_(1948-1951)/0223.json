@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 223,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Barfet, C. C.",
+   "grantor": "C. E. Marshall",
+   "kind": "Roy D.",
+   "inst_date": "6 25 51",
+   "file_date": "6 29 51",
+   "file_time": "",
+   "book": "62",
+   "page": "485",
+   "remarks": "S/2, Sec 12, B-39, T-1N"
+  }
+ ],
+ "notes": "Page number 69 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only the first ruled line has an entry; the rest of the page is blank. The grantee surname is hard to read (could be Barfet or Barfot). The kind of instrument reads 'Roy D.' (probably a royalty deed). The land description is placed in the remarks field. The acres/lot column is blank. There are no hour/minute columns on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 268,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

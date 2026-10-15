@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 237,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pacific Western Oil Corp.",
+   "grantor": "North Central Texas Oil Co., Inc., The",
+   "kind": "Chg of Dept",
+   "inst_date": "5 23 49",
+   "file_date": "5 26 49",
+   "file_time": "",
+   "book": "16",
+   "page": "255",
+   "remarks": "(should be J. W. McMillan); SW/4 Sec. 70, Blk \"B\", RRC Sur."
+  },
+  {
+   "grantee": "Pacific Western Oil Corp.",
+   "grantor": "North Central Texas Oil Co. Inc.",
+   "kind": "Chg of Dept",
+   "inst_date": "5 16 49",
+   "file_date": "5 26 49",
+   "file_time": "",
+   "book": "16",
+   "page": "256",
+   "remarks": "SW/4 Sec. 70, B-\"B\"-RRC Sur."
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 107-A at top right. A marginal note at the left of the first line reads 'Error - in Grantor' (the grantor correction appears in the first row as '(should be J. W. McMillan)'). The rest of the page is blank. The 'Description of Land' text is placed in remarks since it has no key of its own. Kind of instrument is read as 'Chg of Dept' (uncertain).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 435,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

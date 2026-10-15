@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 218,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ory, Mrs. Pearl",
+   "grantor": "Dr. Paul Beckman",
+   "kind": "W.D.",
+   "inst_date": "1 15 48",
+   "file_date": "1 29 48",
+   "file_time": "",
+   "book": "54",
+   "page": "301",
+   "remarks": "Lot 11-12, Blk 20, Stanton"
+  },
+  {
+   "grantee": "Ory, et al, Mrs Pearl",
+   "grantor": "B. G. Grafa",
+   "kind": "Rel O&G L",
+   "inst_date": "4 27 48",
+   "file_date": "5 7 48",
+   "file_time": "",
+   "book": "14",
+   "page": "73",
+   "remarks": "SE/4 Sec 8, Blk 36, T1S"
+  },
+  {
+   "grantee": "O'Neal, et ux, G. E.",
+   "grantor": "R. R. Herrell",
+   "kind": "W.D.",
+   "inst_date": "6 29 48",
+   "file_date": "10 2 48",
+   "file_time": "",
+   "book": "15",
+   "page": "91",
+   "remarks": "NE/4 Sec. 15, Blk. 36, T-1N"
+  },
+  {
+   "grantee": "Overby, O. B.",
+   "grantor": "S. F. Weathers",
+   "kind": "W.D.",
+   "inst_date": "8 19 47",
+   "file_date": "4 29 49",
+   "file_time": "",
+   "book": "56",
+   "page": "241",
+   "remarks": "S/2 of Sec 28, B-35, T-2N"
+  },
+  {
+   "grantee": "Oakley, et al, M. E.",
+   "grantor": "Mrs B. J. Harrison",
+   "kind": "O&G L.",
+   "inst_date": "2 25 50",
+   "file_date": "3 11 50",
+   "file_time": "",
+   "book": "17",
+   "page": "513",
+   "remarks": "SE/4 Sec 23, B35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Osbarne, Fernadine A.",
+   "grantor": "H. T. Brady",
+   "kind": "Ray D.",
+   "inst_date": "5 8 50",
+   "file_date": "5 16 50",
+   "file_time": "",
+   "book": "58",
+   "page": "174",
+   "remarks": "Sec 12, B-39, T-1N"
+  },
+  {
+   "grantee": "Orren, et ux, Pat",
+   "grantor": "John N. Poe, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 4 50",
+   "file_date": "7 31 50",
+   "file_time": "",
+   "book": "58",
+   "page": "489",
+   "remarks": "pt of Sec 14, B-36, T-1S; 55' x 200'"
+  },
+  {
+   "grantee": "Overby, O.B.",
+   "grantor": "J. W. Meek, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 13 46",
+   "file_date": "8 3 50",
+   "file_time": "",
+   "book": "58",
+   "page": "500",
+   "remarks": "pt of NE/4, Sec 29, B-35, T-2N"
+  },
+  {
+   "grantee": "Ory, et ux, Dwayne E.",
+   "grantor": "M. L. Koonce, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 6 50",
+   "file_date": "12 19 50",
+   "file_time": "",
+   "book": "60",
+   "page": "241",
+   "remarks": "pt of Sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Ory, Mrs Pearl",
+   "grantor": "M. L. Koonce, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 7 51",
+   "file_date": "3 9 51",
+   "file_time": "",
+   "book": "61",
+   "page": "354",
+   "remarks": "pt of Sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "O'Neal, Andy",
+   "grantor": "L. W. Freeman",
+   "kind": "W.D.",
+   "inst_date": "4 14 51",
+   "file_date": "4 18 51",
+   "file_time": "",
+   "book": "62",
+   "page": "158",
+   "remarks": "pt of Labor 25, Leg 259, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Ontjes, Sophia",
+   "grantor": "O. A. Ontjes",
+   "kind": "c/o of Will",
+   "inst_date": "3 16 51",
+   "file_date": "4 23 51",
+   "file_time": "",
+   "book": "62",
+   "page": "178",
+   "remarks": "-"
+  },
+  {
+   "grantee": "Osborne, Paul",
+   "grantor": "Yale A. Lewis, et ux",
+   "kind": "Assgn",
+   "inst_date": "2 19 51",
+   "file_date": "5 10 51",
+   "file_time": "",
+   "book": "22",
+   "page": "211",
+   "remarks": "S/2 of SE/4, Sec 35, B-35, T-2N; Sec 40&41, B-36, T-1S Midland Co"
+  },
+  {
+   "grantee": "Oxley, John T.",
+   "grantor": "T. J. Anderson",
+   "kind": "Ray D.",
+   "inst_date": "3 5 51",
+   "file_date": "9 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "152",
+   "remarks": "Sec 33, B-36, T-1S, Midland & Martin Co"
+  }
+ ],
+ "notes": "Page 65 of Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee split into surname/given name columns. Columns include description of land and number of acres. Rest of page blank. Handwriting hard to read; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1670,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

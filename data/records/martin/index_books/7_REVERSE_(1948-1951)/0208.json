@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 208,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mabee Oil + Gas Co.",
+   "grantor": "J. E. Mabee et ux",
+   "kind": "O+GL",
+   "inst_date": "9 1 42",
+   "file_date": "4 21 48",
+   "file_time": "",
+   "book": "13",
+   "page": "563",
+   "remarks": "Sec 11, Blk 39, T 1 N"
+  },
+  {
+   "grantee": "Memorial Hospital of Martin Co.",
+   "grantor": "Otie James",
+   "kind": "W.D.",
+   "inst_date": "11 15 46",
+   "file_date": "5 4 49",
+   "file_time": "",
+   "book": "56",
+   "page": "250",
+   "remarks": "Part of Sec 14, Blk 36, T 1 S."
+  },
+  {
+   "grantee": "Mayhughen Company",
+   "grantor": "Creslenn Oil company",
+   "kind": "Ray D.",
+   "inst_date": "3 2 50",
+   "file_date": "5 19 50",
+   "file_time": "",
+   "book": "58",
+   "page": "202",
+   "remarks": "W/2, NE/4, Sec 33, B-34, T-3N; 80 acres"
+  },
+  {
+   "grantee": "Mayhughen Company",
+   "grantor": "S. N. Van West",
+   "kind": "Ray D.",
+   "inst_date": "3 2 50",
+   "file_date": "5 19 50",
+   "file_time": "",
+   "book": "58",
+   "page": "201",
+   "remarks": "W/2, NE/4, Sec 33, B-34, T-3N; 80 acres"
+  },
+  {
+   "grantee": "Montoya Oil Company, Inc.",
+   "grantor": "Curtis R. Inman",
+   "kind": "assign O&G L",
+   "inst_date": "6 6 50",
+   "file_date": "6 21 50",
+   "file_time": "",
+   "book": "18",
+   "page": "436",
+   "remarks": "Labor 20, League 259 Bodon Co. School land"
+  },
+  {
+   "grantee": "Mabee Petroleum Corp.",
+   "grantor": "Mabee Oil + Gas co",
+   "kind": "Assign",
+   "inst_date": "9 1 50",
+   "file_date": "9 18 50",
+   "file_time": "",
+   "book": "19",
+   "page": "283",
+   "remarks": "Sec 14, B-39, T-2N"
+  },
+  {
+   "grantee": "Mabee Petroleum Corp",
+   "grantor": "Mabee Oil + Gas co",
+   "kind": "Assign",
+   "inst_date": "9 1 50",
+   "file_date": "9 18 50",
+   "file_time": "",
+   "book": "19",
+   "page": "284",
+   "remarks": "Sec 11, B-39, T-1N"
+  },
+  {
+   "grantee": "Mortgage Investment Corp",
+   "grantor": "John W. Martin",
+   "kind": "Assign M+ML",
+   "inst_date": "12 6 50",
+   "file_date": "12 8 50",
+   "file_time": "",
+   "book": "M+ML 3",
+   "page": "100",
+   "remarks": "Lot 4, tract 3, Tom Addn."
+  },
+  {
+   "grantee": "Murphy Corporation",
+   "grantor": "J. P. Wilkinson",
+   "kind": "Assign",
+   "inst_date": "2 1 51",
+   "file_date": "2 5 51",
+   "file_time": "",
+   "book": "20",
+   "page": "461",
+   "remarks": "S/2, Sec 20, B-36, T-1N"
+  },
+  {
+   "grantee": "Mortgage Investment Corp",
+   "grantor": "A. L. Lauder",
+   "kind": "Assign M+ML",
+   "inst_date": "2 17 51",
+   "file_date": "2 20 51",
+   "file_time": "",
+   "book": "M+ML 3",
+   "page": "106",
+   "remarks": "Lot 7, B-3, Tom Addn, Stanton"
+  },
+  {
+   "grantee": "Murphy corporation",
+   "grantor": "George C. Fraser, et al",
+   "kind": "O&G L",
+   "inst_date": "1 25 51",
+   "file_date": "2 22 51",
+   "file_time": "",
+   "book": "20",
+   "page": "534",
+   "remarks": "NE/4, Sec 41, B-35, T-1N"
+  },
+  {
+   "grantee": "Marshall + Winston, Inc",
+   "grantor": "S. L. Barham",
+   "kind": "Min D.",
+   "inst_date": "2 5 51",
+   "file_date": "2 23 51",
+   "file_time": "",
+   "book": "60",
+   "page": "533",
+   "remarks": "Sec 32, B-37, T-1N"
+  },
+  {
+   "grantee": "Murphy corporation, et al",
+   "grantor": "C. H. Murphy Jr.",
+   "kind": "Assign",
+   "inst_date": "12 1 50",
+   "file_date": "2 27 51",
+   "file_time": "",
+   "book": "20",
+   "page": "569",
+   "remarks": "Several sections in Res-35, T-2N"
+  },
+  {
+   "grantee": "Murphy Corporation",
+   "grantor": "The Norton Properties",
+   "kind": "O&G+ML",
+   "inst_date": "2 2 51",
+   "file_date": "3 8 51",
+   "file_time": "",
+   "book": "21",
+   "page": "148",
+   "remarks": "S/2 of SE/4, Sec 21, B-36, T-1N"
+  },
+  {
+   "grantee": "Montoya Oil Company",
+   "grantor": "G. L. Attaway",
+   "kind": "Ray D.",
+   "inst_date": "3 5 51",
+   "file_date": "4 6 51",
+   "file_time": "",
+   "book": "62",
+   "page": "76",
+   "remarks": "Sec 47, B-34, T-2N"
+  },
+  {
+   "grantee": "Martin County Fresh Water Dist.",
+   "grantor": "W. D. Howell, ux",
+   "kind": "Water Pipe Line/E",
+   "inst_date": "4 30 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "62",
+   "page": "227",
+   "remarks": "SW/4, Sec 35, B-36, T-2N"
+  },
+  {
+   "grantee": "Martin County Fresh Water Dist.",
+   "grantor": "W. D. Howell, ux",
+   "kind": "Water Pipe Line/E",
+   "inst_date": "4 30 51",
+   "file_date": "4 30 51",
+   "file_time": "",
+   "book": "62",
+   "page": "228",
+   "remarks": "SE/4, Sec 35, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 101, Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. Some readings of handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1931,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

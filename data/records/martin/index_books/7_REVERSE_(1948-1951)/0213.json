@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 213,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nichols, et ux, O. B.",
+   "grantor": "The Standard Oil Co. (Ohio)",
+   "kind": "Rel O+GL",
+   "inst_date": "3 15 48",
+   "file_date": "6 10 48",
+   "file_time": "",
+   "book": "14",
+   "page": "236",
+   "remarks": "W/2 of NW/4 Sec 17, Blk 34, T2N"
+  },
+  {
+   "grantee": "Nichols, J. P.",
+   "grantor": "Arthur + Floyd Blagrave, Jus",
+   "kind": "W.D.",
+   "inst_date": "9 7 48",
+   "file_date": "9 22 48",
+   "file_time": "",
+   "book": "55",
+   "page": "177",
+   "remarks": "N/2 of NW/4 of Sec 57, B+C Sur, 80 acres"
+  },
+  {
+   "grantee": "Nicolin, Edward F.",
+   "grantor": "Standard Oil Co. of Kans",
+   "kind": "Deed",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "82",
+   "remarks": "Sec 34, Blk 35, T3N"
+  },
+  {
+   "grantee": "Nichols, E. A.",
+   "grantor": "C. A. Casteberry, Jus",
+   "kind": "W.D.",
+   "inst_date": "1 16 50",
+   "file_date": "1 20 50",
+   "file_time": "",
+   "book": "57",
+   "page": "281",
+   "remarks": "N/2 of N/2 of Sec 21, B-35, T-2N"
+  },
+  {
+   "grantee": "Nicholson, L. E.",
+   "grantor": "H. T. Brady",
+   "kind": "Roy D",
+   "inst_date": "7 7 49",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "593",
+   "remarks": "Sec 3, B-36, T-2N, 640 acres"
+  },
+  {
+   "grantee": "Nicholson, L. E.",
+   "grantor": "H. T. Brady",
+   "kind": "Roy D",
+   "inst_date": "6 7 49",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "597",
+   "remarks": "all Sec 28&29, B-36, T-3N; E/2 Sec 2, N/2, SE/4 Sec 1, B-36, T-2N, 2080 acres"
+  },
+  {
+   "grantee": "Nicholson, L. E.",
+   "grantor": "F. B. Carden",
+   "kind": "Roy D",
+   "inst_date": "11 21 49",
+   "file_date": "4 17 50",
+   "file_time": "",
+   "book": "57",
+   "page": "601",
+   "remarks": "Several tracts, See Record, 4480 acres"
+  },
+  {
+   "grantee": "Nichols, Claude",
+   "grantor": "J. P. Nichols, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 7 50",
+   "file_date": "10 11 50",
+   "file_time": "",
+   "book": "59",
+   "page": "336",
+   "remarks": "NW/4, Sec-19, B-34, T-3N"
+  },
+  {
+   "grantee": "Nichols, J. P. Jr",
+   "grantor": "J. P. Nichols, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 7 50",
+   "file_date": "10 11 50",
+   "file_time": "",
+   "book": "59",
+   "page": "337",
+   "remarks": "SW/4, Sec-19, B-34, T-3N"
+  },
+  {
+   "grantee": "Nichols, John W.",
+   "grantor": "James N. Nail Jr.",
+   "kind": "O+GL",
+   "inst_date": "3 7 51",
+   "file_date": "3 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "49",
+   "remarks": "N/2, Sec 6, B-38, T-1S"
+  },
+  {
+   "grantee": "Nichols, John W.",
+   "grantor": "P. H. Wiggins, Jr, et al",
+   "kind": "Assgn",
+   "inst_date": "3 15 51",
+   "file_date": "3 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "51",
+   "remarks": "SW/4, Sec 1, B-39, T-1S"
+  },
+  {
+   "grantee": "Nix, Olin",
+   "grantor": "J. M. Carruth",
+   "kind": "Roy D.",
+   "inst_date": "1 23 51",
+   "file_date": "3 29 51",
+   "file_time": "",
+   "book": "61",
+   "page": "460",
+   "remarks": "Labor 2, League 259, Borden Co. Sch. Land"
+  },
+  {
+   "grantee": "Nichols, Jno W.",
+   "grantor": "Joy Proctor",
+   "kind": "Consent",
+   "inst_date": "3 26 51",
+   "file_date": "4 6 51",
+   "file_time": "",
+   "book": "61",
+   "page": "498",
+   "remarks": "Several sections, See Record"
+  },
+  {
+   "grantee": "Nichols, Mrs Arillas",
+   "grantor": "Ida L. Joyner, et al",
+   "kind": "Q C D",
+   "inst_date": "4 16 51",
+   "file_date": "4 17 51",
+   "file_time": "",
+   "book": "62",
+   "page": "152",
+   "remarks": "NE/4, B-3, Lin Addn"
+  },
+  {
+   "grantee": "Nichols, Elma",
+   "grantor": "J. C. Newland, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 25 50",
+   "file_date": "8 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "42",
+   "remarks": "SW/4, Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Nichols, Elma",
+   "grantor": "Fant Lindsay",
+   "kind": "Rel VL",
+   "inst_date": "11 6 51",
+   "file_date": "11 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "588",
+   "remarks": "SW/4, Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Nichols, Elma",
+   "grantor": "Fant Lindsay",
+   "kind": "Rel VL",
+   "inst_date": "11 13 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "597",
+   "remarks": "SW/4, Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Nichols, Elma",
+   "grantor": "Jim Tom, et al",
+   "kind": "Q C D",
+   "inst_date": "11 10 51",
+   "file_date": "11 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "598",
+   "remarks": "SW/4, Sec 11, B-36, T-1S"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 57. Grantee surname/given name columns. Filing time columns absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2059,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

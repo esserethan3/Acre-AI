@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 220,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Occidental Life Ins. Co. of Calif.",
+   "grantor": "Lubbock N Bank, Lubbock",
+   "kind": "Tr of D/T",
+   "inst_date": "2 1 50",
+   "file_date": "3 7 50",
+   "file_time": "",
+   "book": "24",
+   "page": "489",
+   "remarks": "Lot 3 in W 1/2 of Blk \"E\""
+  },
+  {
+   "grantee": "Olson Oil Company - R.",
+   "grantor": "L. M. Ester",
+   "kind": "O,G+M L",
+   "inst_date": "3 7 50",
+   "file_date": "4 25 50",
+   "file_time": "",
+   "book": "18",
+   "page": "151",
+   "remarks": "Labors 17, 18, 22, 23 Leag 264, Kent Co. Sch. Ld."
+  },
+  {
+   "grantee": "Olsen Oil Company - R.",
+   "grantor": "County Judge of Kent County",
+   "kind": "c/e of convt orde",
+   "inst_date": "? 18 50",
+   "file_date": "5 19 50",
+   "file_time": "",
+   "book": "58",
+   "page": "204",
+   "remarks": ""
+  },
+  {
+   "grantee": "Olsen Oil Company - R.",
+   "grantor": "Comrs of Kent County",
+   "kind": "Stipulation + agree",
+   "inst_date": "4 24 50",
+   "file_date": "5 19 50",
+   "file_time": "",
+   "book": "58",
+   "page": "205",
+   "remarks": "Labors 17, 18, 22, 22 Kent Co. School Land"
+  }
+ ],
+ "notes": "Page 105, Reverse General Index to Deeds, Martin County, Texas. Grantee is in surname/given columns but entries span both. Handwriting is hard to read in places; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 542,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 254,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ringener, H.A.",
+   "grantor": "Cynthia Sanders, et al",
+   "kind": "W.D.",
+   "inst_date": "11 26 48",
+   "file_date": "12 14 48",
+   "file_time": "",
+   "book": "55",
+   "page": "432",
+   "remarks": "Blk 16, Stanton Heights"
+  },
+  {
+   "grantee": "Ringener, et ux, H.A.",
+   "grantor": "Mrs. Linnie Pollard",
+   "kind": "Rel V.L.T.",
+   "inst_date": "11 15 49",
+   "file_date": "11 22 49",
+   "file_time": "",
+   "book": "56",
+   "page": "631",
+   "remarks": "Blk 16, Stanton Heights"
+  },
+  {
+   "grantee": "Rives, et ux, Roy Eugene",
+   "grantor": "B. B. Cauble, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 3 50",
+   "file_date": "3 7 50",
+   "file_time": "",
+   "book": "57",
+   "page": "437",
+   "remarks": "Blk \"A-16\" East Addn-Stanton"
+  },
+  {
+   "grantee": "Ringener, H. J.",
+   "grantor": "J. W. Meek, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 13 50",
+   "file_date": "3 8 50",
+   "file_time": "",
+   "book": "57",
+   "page": "444",
+   "remarks": "SE/4, Sec 35, Blk 36, T-1-S"
+  },
+  {
+   "grantee": "Ringener, et ux, William August",
+   "grantor": "Thomas E. Graham, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 22 50",
+   "file_date": "6 26 50",
+   "file_time": "",
+   "book": "58",
+   "page": "332",
+   "remarks": "Lot 2, B-E, N-Addn-Stanton"
+  },
+  {
+   "grantee": "Reynolds, Inc., Jno. J.",
+   "grantor": "W. J. Montgomery Trustee",
+   "kind": "Roy D.",
+   "inst_date": "10 11 50",
+   "file_date": "11 10 50",
+   "file_time": "",
+   "book": "59",
+   "page": "510",
+   "remarks": "Several tracts, See Record"
+  },
+  {
+   "grantee": "Reynolds, Inc., Jno. J.",
+   "grantor": "Stanley Weiner",
+   "kind": "Assign Roy",
+   "inst_date": "11 28 50",
+   "file_date": "1 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "86",
+   "remarks": "Several tracts of Earl Powell Land"
+  },
+  {
+   "grantee": "Rives, et ux, Roy Eugene",
+   "grantor": "John Atchison",
+   "kind": "Rel M+ML",
+   "inst_date": "1 19 51",
+   "file_date": "1 25 51",
+   "file_time": "",
+   "book": "M+ML 3",
+   "page": "104",
+   "remarks": "B-A16, E/addn, Stanton"
+  },
+  {
+   "grantee": "Rix, Lewis B.",
+   "grantor": "Paul A. Rix, et al",
+   "kind": "W.D.",
+   "inst_date": "3 - 51",
+   "file_date": "4 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "475",
+   "remarks": "Lot 12, B-91, Stanton"
+  }
+ ],
+ "notes": "Page 93, Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). Grantee split into surname and given name columns. Filing time columns not present. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1076,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

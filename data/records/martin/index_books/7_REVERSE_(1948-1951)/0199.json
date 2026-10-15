@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 199,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McReynolds, Sr, A. M.",
+   "grantor": "W. T. Colwell",
+   "kind": "Rel V L.",
+   "inst_date": "2 14 51",
+   "file_date": "2 27 51",
+   "file_time": "",
+   "book": "61",
+   "page": "303",
+   "remarks": "Pts of Lots 14, 15 & 16, B-35, Stanton"
+  },
+  {
+   "grantee": "McReynolds, Sr, A. M.",
+   "grantor": "Ann Bickley, et al",
+   "kind": "W. D.",
+   "inst_date": "3 17 51",
+   "file_date": "3 19 51",
+   "file_time": "",
+   "book": "61",
+   "page": "405",
+   "remarks": "Lot 15 & 16, B-5, Stanton"
+  },
+  {
+   "grantee": "McMillen, J. W.",
+   "grantor": "George F. Mulkey, et ux",
+   "kind": "Roy D.",
+   "inst_date": "4 9 51",
+   "file_date": "4 19 51",
+   "file_time": "",
+   "book": "61",
+   "page": "529",
+   "remarks": "7 tracts in Blk 35, T-1S"
+  },
+  {
+   "grantee": "McNamara, Matthew",
+   "grantor": "S. A. Davis et ux",
+   "kind": "Roy D.",
+   "inst_date": "7 11 51",
+   "file_date": "7 19 51",
+   "file_time": "",
+   "book": "63",
+   "page": "262",
+   "remarks": "N/2 Sec 1, B-35, T1N"
+  },
+  {
+   "grantee": "McReynolds, Sr, Joseph B.",
+   "grantor": "Benjamin A. McReynolds",
+   "kind": "Power Atty",
+   "inst_date": "6 8 51",
+   "file_date": "8 4 51",
+   "file_time": "",
+   "book": "63",
+   "page": "331",
+   "remarks": ""
+  },
+  {
+   "grantee": "McReynolds, Jr, A. M.",
+   "grantor": "W. M. Nittson",
+   "kind": "Rel V L",
+   "inst_date": "10 1 51",
+   "file_date": "10 8 51",
+   "file_time": "",
+   "book": "64",
+   "page": "193",
+   "remarks": "S/2, B-3, 1st Addn"
+  },
+  {
+   "grantee": "McReynolds, Sr, A. M.",
+   "grantor": "A. M. McReynolds, Jr, et ux",
+   "kind": "W. D.",
+   "inst_date": "9 6 51",
+   "file_date": "10 8 51",
+   "file_time": "",
+   "book": "64",
+   "page": "195",
+   "remarks": "S/2, B-3, 1st Addn"
+  },
+  {
+   "grantee": "McReynolds et al, J. B.",
+   "grantor": "Ollie Belle Richter, et vir",
+   "kind": "Min D.",
+   "inst_date": "6 5 45",
+   "file_date": "10 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "539",
+   "remarks": "E/80 ac of Sec 15, B-0N, RNH Survey"
+  }
+ ],
+ "notes": "Page 37, Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; no crossed-out lines. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 947,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

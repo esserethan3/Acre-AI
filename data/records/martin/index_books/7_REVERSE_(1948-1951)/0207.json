@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 207,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Murphy, et ux, J. A.",
+   "grantor": "Paul L. Davis",
+   "kind": "Rel O&GL",
+   "inst_date": "2 16 48",
+   "file_date": "2 17 48",
+   "file_time": "",
+   "book": "13",
+   "page": "416",
+   "remarks": "S1/2 of Sec 114 the N1/2 of Sec 19, Blk 35, T 2N"
+  },
+  {
+   "grantee": "Mundloch, Margaret",
+   "grantor": "Addie Mundloch",
+   "kind": "2.C.D.",
+   "inst_date": "3 8 48",
+   "file_date": "3 12 48",
+   "file_time": "",
+   "book": "53",
+   "page": "628",
+   "remarks": "S1/2 of SE1/4 Sec 1, Blk 36, T1S"
+  },
+  {
+   "grantee": "Mundloch, Margaret",
+   "grantor": "Elisabeth Mundloch",
+   "kind": "2.C.D.",
+   "inst_date": "3 8 48",
+   "file_date": "3 12 48",
+   "file_time": "",
+   "book": "53",
+   "page": "629",
+   "remarks": "S1/2 of SE1/4 Sec 1, Blk 36, T1S"
+  },
+  {
+   "grantee": "Mulkey, Estate of, Mrs. Frances C.",
+   "grantor": "Probate Proceedings",
+   "kind": "Probate",
+   "inst_date": "3 31 48",
+   "file_date": "4 3 48",
+   "file_time": "",
+   "book": "54",
+   "page": "422",
+   "remarks": ""
+  },
+  {
+   "grantee": "Murphy, Jr., C. H.",
+   "grantor": "Fred J. Hill",
+   "kind": "Assign-Or&GL",
+   "inst_date": "8 18 48",
+   "file_date": "8 27 48",
+   "file_time": "",
+   "book": "14",
+   "page": "551",
+   "remarks": "NE/4 Sec 25, Blk 36, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Murphy, Jr., C. H.",
+   "grantor": "Fred J. Hill",
+   "kind": "Assign O&GL",
+   "inst_date": "8 11 48",
+   "file_date": "9 1 48",
+   "file_time": "",
+   "book": "14",
+   "page": "588",
+   "remarks": "N1/3 Sec 32, Blk 35, T2N"
+  },
+  {
+   "grantee": "Murphy, Jr., C. H.",
+   "grantor": "Fred J. Hill",
+   "kind": "Assign O&GL",
+   "inst_date": "8 11 48",
+   "file_date": "9 10 48",
+   "file_time": "",
+   "book": "14",
+   "page": "610",
+   "remarks": "SW/4 & S/2 of NW/4 of Sec 12, Blk 35, T2N"
+  },
+  {
+   "grantee": "Murphree, J. R.",
+   "grantor": "M. H. Ulmer, et ux",
+   "kind": "Corr. Deed",
+   "inst_date": "2 25 50",
+   "file_date": "3 8 50",
+   "file_time": "",
+   "book": "57",
+   "page": "441",
+   "remarks": "SW1/4, Sec 9, Blk 35, T-1-N"
+  },
+  {
+   "grantee": "Murphree, et ux, A. O.",
+   "grantor": "J. R. Murphree",
+   "kind": "W.D.",
+   "inst_date": "1 7 50",
+   "file_date": "3 8 50",
+   "file_time": "",
+   "book": "57",
+   "page": "443",
+   "remarks": "SW1/4, Sec 9, Blk 35, T-1-N"
+  },
+  {
+   "grantee": "Mueller, Christian H.",
+   "grantor": "B. D. Buckley",
+   "kind": "Assign",
+   "inst_date": "4 17 50",
+   "file_date": "11 3 50",
+   "file_time": "",
+   "book": "19",
+   "page": "548",
+   "remarks": "N1/2 of SW1/4 Sec 57, Blk A, B&C"
+  },
+  {
+   "grantee": "Mulkey, George F.",
+   "grantor": "Ethel M. Stuckert, et al",
+   "kind": "Q.C.D.",
+   "inst_date": "12 20 50",
+   "file_date": "1 10 51",
+   "file_time": "",
+   "book": "60",
+   "page": "336",
+   "remarks": "Several sections Mulkey Land"
+  },
+  {
+   "grantee": "Mulkey, George F.",
+   "grantor": "Madge Mulkey",
+   "kind": "Q.C.D.",
+   "inst_date": "1 11 51",
+   "file_date": "1 25 51",
+   "file_time": "",
+   "book": "60",
+   "page": "443",
+   "remarks": "Several sections in Blk-35, T-1-S"
+  },
+  {
+   "grantee": "Murray, Harry S. et al",
+   "grantor": "L. A. Eiland",
+   "kind": "Roy. D.",
+   "inst_date": "2 14 51",
+   "file_date": "2 14 51",
+   "file_time": "",
+   "book": "61",
+   "page": "22",
+   "remarks": "N3/4, Sec 27, B-34, T-1-S"
+  },
+  {
+   "grantee": "Mulkey, Geo. F.",
+   "grantor": "L. E. Windham",
+   "kind": "Roy. D.",
+   "inst_date": "2 8 51",
+   "file_date": "2 16 51",
+   "file_time": "",
+   "book": "61",
+   "page": "233",
+   "remarks": "Several sections in Blk-35, T-1-S"
+  },
+  {
+   "grantee": "Mulkey, Geo. F.",
+   "grantor": "Ethel M. Stuckert, et al",
+   "kind": "Q.C.D.",
+   "inst_date": "3 3 51",
+   "file_date": "3 22 51",
+   "file_time": "",
+   "book": "60",
+   "page": "616",
+   "remarks": "Several sections in B-35, T-1-S"
+  },
+  {
+   "grantee": "Murdock, N. D.",
+   "grantor": "F. T. Anderson",
+   "kind": "Roy. D.",
+   "inst_date": "3 16 51",
+   "file_date": "4 4 51",
+   "file_time": "",
+   "book": "61",
+   "page": "487",
+   "remarks": "Sec 33,40,41, B-34, T-1S; several tracts"
+  },
+  {
+   "grantee": "Mulkey, et al, N. F.",
+   "grantor": "Geo. F. Mulkey, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "1 10 51",
+   "file_date": "5 2 51",
+   "file_time": "",
+   "book": "61",
+   "page": "621",
+   "remarks": "see Record (Mulkey Land)"
+  },
+  {
+   "grantee": "Murray, et al, N. S.",
+   "grantor": "Eugene Z. Clements, et ux",
+   "kind": "Roy. D.",
+   "inst_date": "4 17 51",
+   "file_date": "5 15 51",
+   "file_time": "",
+   "book": "62",
+   "page": "323",
+   "remarks": "NW/4, Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Munn, et ux, A. E.",
+   "grantor": "Brick P. Eidson",
+   "kind": "W.D.",
+   "inst_date": "8 6 51",
+   "file_date": "8 9 51",
+   "file_time": "",
+   "book": "64",
+   "page": "3",
+   "remarks": "Lot 5, B-4, Parks Place Add"
+  }
+ ],
+ "notes": "Page 49, Reverse General Index to Deeds, Martin County, Texas. Columns are surname/given name, grantor, description, acres, kind, dates. No file time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2250,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

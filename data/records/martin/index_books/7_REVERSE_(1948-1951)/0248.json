@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 248,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Wyllye Ross, et al",
+   "kind": "Affid",
+   "inst_date": "9 13 51",
+   "file_date": "12 3 51",
+   "file_time": "",
+   "book": "63",
+   "page": "621",
+   "remarks": "Yoakum Co."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Oliver Vaughan, et ux",
+   "kind": "Homestead Designation",
+   "inst_date": "12 3 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "640",
+   "remarks": "W/2, Sec. # 756-B-D"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hoyt Britton, et al",
+   "kind": "Affid",
+   "inst_date": "11 9 51",
+   "file_date": "12 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "371",
+   "remarks": "S/2, Sec 23, B-35, T-2N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Mrs Lenorah B. Epley",
+   "kind": "Heirship Affid",
+   "inst_date": "11 29 51",
+   "file_date": "12 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "373",
+   "remarks": "(Weathers)"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "A. D. Brown, et al",
+   "kind": "Affid",
+   "inst_date": "12 14 51",
+   "file_date": "12 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "392",
+   "remarks": "(Slipp)"
+  }
+ ],
+ "notes": "Page number 119. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee column has 'The Public' on the first line, with ditto marks for the rest. The second line's kind reads 'Homestead Designation'. The fourth line's kind appears as 'Heirship Affid'. Some handwriting is uncertain. There are no filing times on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 612,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

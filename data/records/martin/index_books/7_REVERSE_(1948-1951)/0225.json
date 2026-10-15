@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 225,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Peeler, Glen D.",
+   "grantor": "Martin McCullough, et al",
+   "kind": "Assign",
+   "inst_date": "4 12 51",
+   "file_date": "4 24 51",
+   "file_time": "",
+   "book": "21",
+   "page": "522",
+   "remarks": "S/2, Sec 43, B-A, B+C"
+  },
+  {
+   "grantee": "Peeler, et al, Glen D.",
+   "grantor": "Edna E. Johnson",
+   "kind": "O+G+ML",
+   "inst_date": "4 12 51",
+   "file_date": "5 17 51",
+   "file_time": "",
+   "book": "22",
+   "page": "221",
+   "remarks": "E/2, Sec 4, B-36, T-1N"
+  },
+  {
+   "grantee": "Peeler, et al, Glen D.",
+   "grantor": "Newell W. Johnson, et al",
+   "kind": "Ratif",
+   "inst_date": "6 14 51",
+   "file_date": "6 22 51",
+   "file_time": "",
+   "book": "23",
+   "page": "79",
+   "remarks": "E/2, Sec 4, B-36, T-1N"
+  },
+  {
+   "grantee": "Peeler, et al, Glen D.",
+   "grantor": "Margaret Scharf, et vir",
+   "kind": "O+G+ML",
+   "inst_date": "4 26 51",
+   "file_date": "6 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "374",
+   "remarks": "S/2, Sec 53, B-A, B+C"
+  },
+  {
+   "grantee": "Peeler, Glen D.",
+   "grantor": "Robert E. Strickling, et al",
+   "kind": "Ray D. Assigng",
+   "inst_date": "6 - 51",
+   "file_date": "6 28 51",
+   "file_time": "",
+   "book": "62",
+   "page": "480",
+   "remarks": "Sec 22, B-37, T-1N"
+  },
+  {
+   "grantee": "Peeler, Raymond M.",
+   "grantor": "Glen D. Peeler",
+   "kind": "Assign of Oil Pay",
+   "inst_date": "6 12 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "427",
+   "remarks": "SE/4, Sec 27, B-37, T-2N"
+  },
+  {
+   "grantee": "Peeler, Raymond M.",
+   "grantor": "Glen D. Peeler",
+   "kind": "Assign of Oil Pay",
+   "inst_date": "6 12 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "428",
+   "remarks": "SE/4, Sec 34, B-35, T-2N"
+  },
+  {
+   "grantee": "Peeler, Raymond M.",
+   "grantor": "Glen D. Peeler",
+   "kind": "Assign of Oil Pay",
+   "inst_date": "6 12 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "429",
+   "remarks": "W/2, Sec 56, B-A, B+C"
+  },
+  {
+   "grantee": "Peeler, Raymond M.",
+   "grantor": "Glen D. Peeler",
+   "kind": "Assign of Oil Pay",
+   "inst_date": "6 12 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "430",
+   "remarks": "S/2, Sec 43, B-A, B+C"
+  },
+  {
+   "grantee": "Peeler, Raymond M.",
+   "grantor": "Glen D. Peeler",
+   "kind": "Assign of Oil Pay",
+   "inst_date": "6 12 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "431",
+   "remarks": "Sec 22, B-35, T-1N"
+  },
+  {
+   "grantee": "Peeler, Raymond M.",
+   "grantor": "Glen D. Peeler",
+   "kind": "Assign of Oil Pay",
+   "inst_date": "6 12 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "432",
+   "remarks": "N/4, Sec 27, B-35, T-1N"
+  },
+  {
+   "grantee": "Peeler, Raymond M.",
+   "grantor": "Glen D. Peeler",
+   "kind": "Assign of Oil Pay",
+   "inst_date": "6 12 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "433",
+   "remarks": "W/2, Sec 31, B-35, T-2N"
+  },
+  {
+   "grantee": "Peeler, Glen D.+Raymond M.",
+   "grantor": "C. R. Craig",
+   "kind": "Assign",
+   "inst_date": "5 1 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "435",
+   "remarks": "NE/4, Sec 17, B-36, T-1S & of"
+  },
+  {
+   "grantee": "Peeler, Glen D.+Raymond M.",
+   "grantor": "C. R. Craig",
+   "kind": "Assign",
+   "inst_date": "6 18 51",
+   "file_date": "7 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "436",
+   "remarks": "Sec 24, B-37, T-1S; several tracts"
+  },
+  {
+   "grantee": "Peeler Brothers",
+   "grantor": "E. Van Arsdale",
+   "kind": "Assign of Prod Pay",
+   "inst_date": "7 7 51",
+   "file_date": "8 2 51",
+   "file_time": "",
+   "book": "23",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pickens, et al, W. L.",
+   "grantor": "E. O. Gilbert",
+   "kind": "Ray Assign",
+   "inst_date": "8 13 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "383",
+   "remarks": "NE/4, Sec 46, B-36, T-1N"
+  },
+  {
+   "grantee": "Pickens, et al, W. L.",
+   "grantor": "E. O. Gilbert",
+   "kind": "Ray Assign",
+   "inst_date": "8 13 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "384",
+   "remarks": "SW/4 & W/2 of SE/4, Sec 47, B-36, T-1N"
+  },
+  {
+   "grantee": "Pickens, et al, W. L.",
+   "grantor": "E. O. Gilbert",
+   "kind": "Ray Assign",
+   "inst_date": "8 13 51",
+   "file_date": "8 15 51",
+   "file_time": "",
+   "book": "63",
+   "page": "386",
+   "remarks": "N/2 of SE/4, Sec 39, B-36, T-1N"
+  }
+ ],
+ "notes": "Page 71, Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land, No. of Acres. No filing time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2104,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

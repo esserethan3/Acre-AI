@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 REVERSE (1948-1951)",
+ "page": 231,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Prather, S.B.",
+   "grantor": "Johnie Sherman",
+   "kind": "W.D.",
+   "inst_date": "8 6 48",
+   "file_date": "8 11 48",
+   "file_time": "",
+   "book": "55",
+   "page": "111",
+   "remarks": "Lot 16 in Blk 12"
+  },
+  {
+   "grantee": "Preston, W.B.",
+   "grantor": "J. P. Defew, et ux",
+   "kind": "Min D",
+   "inst_date": "2 14 49",
+   "file_date": "3 2 49",
+   "file_time": "",
+   "book": "56",
+   "page": "102",
+   "remarks": "1/2 of Sec. 10, B-38, T-1N; 65 acres"
+  },
+  {
+   "grantee": "Presley, J. Howard",
+   "grantor": "Sun Oil Company",
+   "kind": "Power of attorney",
+   "inst_date": "3 20 41",
+   "file_date": "7 21 49",
+   "file_time": "",
+   "book": "56",
+   "page": "413",
+   "remarks": ""
+  },
+  {
+   "grantee": "Pruitt, O.M.",
+   "grantor": "Ackerly Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "",
+   "file_date": "9 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "489",
+   "remarks": "Lots 1-2-3-4, Blk 121"
+  },
+  {
+   "grantee": "Pribyla, et ux, Raymond",
+   "grantor": "Lone Star Producing Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "12 16 49",
+   "file_date": "12 30 49",
+   "file_time": "",
+   "book": "17",
+   "page": "225",
+   "remarks": "SW/4 Sec 17, Blk 36, T2N; 160 acres"
+  },
+  {
+   "grantee": "Prichard, C.E.",
+   "grantor": "W. L. Simmons",
+   "kind": "Roy D",
+   "inst_date": "4 15 50",
+   "file_date": "4 20 50",
+   "file_time": "",
+   "book": "18",
+   "page": "621",
+   "remarks": "Sec 33, B-40, T-1N; 640 acres"
+  },
+  {
+   "grantee": "Proctor, et vir, Patricia D",
+   "grantor": "Paul L. Davis",
+   "kind": "Rel O&G L",
+   "inst_date": "10 24 50",
+   "file_date": "8 3 50",
+   "file_time": "",
+   "book": "18",
+   "page": "567",
+   "remarks": "SW/4, Sec 18, B-35, T-2N"
+  },
+  {
+   "grantee": "Pringle, John",
+   "grantor": "J. Hugh Liedtke",
+   "kind": "Roy D.",
+   "inst_date": "8 28 50",
+   "file_date": "9 28 50",
+   "file_time": "",
+   "book": "59",
+   "page": "275",
+   "remarks": "W/2, Sec 41, B-37, T-1N"
+  },
+  {
+   "grantee": "Price, Harold C.",
+   "grantor": "T. C. Vaughn",
+   "kind": "Assign",
+   "inst_date": "10 10 50",
+   "file_date": "10 17 50",
+   "file_time": "",
+   "book": "19",
+   "page": "465",
+   "remarks": "NE/4, Sec 37, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 81, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Pr-. No time column filled. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1022,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FuduTtiw8oR3ZSE73iU32s"
+ },
+ "read": "2026-10-15 15:43"
+}

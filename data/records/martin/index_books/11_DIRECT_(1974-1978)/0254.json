@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 254,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vada Lee Pace",
+   "grantor": "McCormick, et al, Claudine",
+   "kind": "M D",
+   "inst_date": "7 14 76",
+   "file_date": "8 2 76",
+   "file_time": "",
+   "book": "168",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fay W. McCoy, et al",
+   "grantor": "McCoy, et al, Fay W.",
+   "kind": "Pet. & Agree.",
+   "inst_date": "12 24 47",
+   "file_date": "8 26 76",
+   "file_time": "",
+   "book": "169",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "McCaughey, C. E., dec'd",
+   "kind": "Ch Cert No Tax due",
+   "inst_date": "9 20 76",
+   "file_date": "9 27 76",
+   "file_time": "",
+   "book": "169",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don L. Tollison",
+   "grantor": "McCreless, Beatrice",
+   "kind": "W D",
+   "inst_date": "9 24 76",
+   "file_date": "9 28 76",
+   "file_time": "",
+   "book": "169",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "McCarty, et al, L. A., atty-in-fact",
+   "kind": "Casinghead Gas Cont",
+   "inst_date": "10 11 76",
+   "file_date": "12 17 76",
+   "file_time": "",
+   "book": "171",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowell Littleton",
+   "grantor": "McCullough, et al, L. L., agent A.I.F.",
+   "kind": "Assign O&G L",
+   "inst_date": "5 5 75",
+   "file_date": "1 31 78",
+   "file_time": "",
+   "book": "177",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowell Littleton",
+   "grantor": "McCullough, et al, L. L., agent A.I.F. In Est. of W. W. McClure, dec'd",
+   "kind": "Assign O&G L",
+   "inst_date": "5 5 75",
+   "file_date": "1 31 78",
+   "file_time": "",
+   "book": "177",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McClure, Dorothy M.",
+   "kind": "Declaration of Comm. Property",
+   "inst_date": "4 27 78",
+   "file_date": "5 5 78",
+   "file_time": "",
+   "book": "179",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McClure, Est. of W. W. dec'd",
+   "kind": "Declaration of Comm. Property",
+   "inst_date": "4 27 78",
+   "file_date": "5 5 78",
+   "file_time": "",
+   "book": "179",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "McClure, W. W. dec'd",
+   "kind": "Ltr Probate",
+   "inst_date": "7 11 78",
+   "file_date": "7 17 78",
+   "file_time": "",
+   "book": "180",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kial Oil Co., et al",
+   "grantor": "McCreary, et al, D. T., atty-in-fact",
+   "kind": "Assign.",
+   "inst_date": "4 17 78",
+   "file_date": "8 23 78",
+   "file_time": "",
+   "book": "180",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kial Oil Co., et al",
+   "grantor": "McCreary, et al, D. T., atty-in-fact",
+   "kind": "Assign",
+   "inst_date": "4 17 78",
+   "file_date": "8 23 78",
+   "file_time": "",
+   "book": "180",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "McCoulskey, Jamie L.",
+   "kind": "Ratif. of Lse.",
+   "inst_date": "2 23 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "McCaughey, Helen",
+   "kind": "O&G M L",
+   "inst_date": "2 27 78",
+   "file_date": "9 22 78",
+   "file_time": "",
+   "book": "181",
+   "page": "189",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. Several readings of names and instrument kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1503,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

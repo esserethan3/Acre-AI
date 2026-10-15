@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 426,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Vogler, Henry",
+   "kind": "Pipeline Easement",
+   "inst_date": "12 28 84",
+   "file_date": "1 28 85",
+   "file_time": "",
+   "book": "251",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Vogler, Henry",
+   "kind": "Pipeline Easement",
+   "inst_date": "3 8 85",
+   "file_date": "3 21 85",
+   "file_time": "",
+   "book": "253",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mike Adams, et al",
+   "grantor": "Vogler, et al, David L.",
+   "kind": "MMLX Assign.",
+   "inst_date": "8 8 85",
+   "file_date": "8 16 85",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Exploration Co.",
+   "grantor": "Voorhies, et al, Sylvia S.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 2 85",
+   "file_date": "12 11 85",
+   "file_time": "",
+   "book": "266",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynn Henson, et al",
+   "grantor": "Vogler, et al, Ed. A.",
+   "kind": "Partial Assign. O,G+M Lse.",
+   "inst_date": "12 20 85",
+   "file_date": "4 15 85",
+   "file_time": "",
+   "book": "272",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Voyles, Claude W., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "7 2 85",
+   "file_date": "9 18 86",
+   "file_time": "",
+   "book": "277",
+   "page": "104",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Voyles, Madeline, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "7 2 85",
+   "file_date": "9 18 86",
+   "file_time": "",
+   "book": "277",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Vossler, Margie",
+   "kind": "Affidavit Regarding Mtg. of Heirs",
+   "inst_date": "3 17 87",
+   "file_date": "3 15 87",
+   "file_time": "",
+   "book": "285",
+   "page": "235",
+   "remarks": "See Record; handwritten note above grantor: Herb + Danny's Destin Pass(?)"
+  }
+ ],
+ "notes": "Page numbered 47, Martin County, Texas Direct General Index to Deeds. Handwritten entries; several words uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 885,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

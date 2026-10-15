@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 357,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries, so there are no rows to transcribe. The heading reads 'FREQUENTLY OCCURRING CORPORATIONS, FIRMS, ETC.' (Cott Universal Index No. 1-4, 1941, made by the Cott Index Company, Columbus, Ohio). The columns are 'Column 2', PAGE, 'Enter Names First in Column 1', PAGE. A key table on the right lists letter groups with page numbers: S Page 79, T Page 81, U V Page 83, W Page 85, X Y Z Page 87. The lower part of the page holds the printed 'Cottco Universal - The Adaptable Index - Instructions'. The section letter 'B' appears in the left margin, and the right edge carries the tab 'S to Z Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 300,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

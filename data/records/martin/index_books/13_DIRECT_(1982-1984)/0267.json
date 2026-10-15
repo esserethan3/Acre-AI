@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 267,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Susie Littles, Ind Re: Est",
+   "grantor": "McKenney Deit, ?",
+   "kind": "Inheritance Dep Resign",
+   "inst_date": "7 13 83",
+   "file_date": "7 15 83",
+   "file_time": "",
+   "book": "229",
+   "page": "790",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc",
+   "grantor": "McKinney, Ruthel",
+   "kind": "R.W.E.",
+   "inst_date": "3 31 82",
+   "file_date": "9 28 83",
+   "file_time": "",
+   "book": "232",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George Jeffery Hyatt, et al",
+   "grantor": "McIntosh, Jack W.",
+   "kind": "Partial Rel. O+G Lse.",
+   "inst_date": "11 14 82",
+   "file_date": "10 6 83",
+   "file_time": "",
+   "book": "232",
+   "page": "694",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norma Geneva W Ruder, et vir",
+   "grantor": "McIntosh, et al, Jack W.",
+   "kind": "Rel. O+G Lse.",
+   "inst_date": "9 15 83",
+   "file_date": "10 26 83",
+   "file_time": "",
+   "book": "233",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Viola Irene Shortes",
+   "grantor": "McIntosh, et al, Jack W.",
+   "kind": "Rel. O+G Lse.",
+   "inst_date": "9 15 83",
+   "file_date": "10 26 83",
+   "file_time": "",
+   "book": "233",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barbara F. McKernin",
+   "grantor": "McKernin, Vincent L.",
+   "kind": "Assign.",
+   "inst_date": "9 1 83",
+   "file_date": "11 16 83",
+   "file_time": "",
+   "book": "234",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "McKeehle, et vir, Billie Pat",
+   "kind": "O&G+M Lse.",
+   "inst_date": "9 1 83",
+   "file_date": "11 28 83",
+   "file_time": "",
+   "book": "234",
+   "page": "446",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shore Energy, Inc",
+   "grantor": "McKnight, et al, Joan Tom",
+   "kind": "O+G Lse.",
+   "inst_date": "11 4 83",
+   "file_date": "12 12 83",
+   "file_time": "",
+   "book": "235",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco, Inc",
+   "grantor": "McIntosh, et al, Jack W.",
+   "kind": "Rel. O+G Lse.",
+   "inst_date": "10 24 83",
+   "file_date": "12 15 83",
+   "file_time": "",
+   "book": "235",
+   "page": "88",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barbara F McKernin",
+   "grantor": "McKernin, Vincent L.",
+   "kind": "Assign.",
+   "inst_date": "9 1 83",
+   "file_date": "12 30 83",
+   "file_time": "",
+   "book": "235",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John B. Shockley, et al",
+   "grantor": "McIntosh, et al, Jack W.",
+   "kind": "Rel. O+G Lse.",
+   "inst_date": "12 7 83",
+   "file_date": "1 18 84",
+   "file_time": "",
+   "book": "236",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Boyd",
+   "grantor": "McKeehle, et al, Billie Pat",
+   "kind": "O&G+M Lse.",
+   "inst_date": "11 18 83",
+   "file_date": "1 25 84",
+   "file_time": "",
+   "book": "236",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Boyd",
+   "grantor": "McKeehle, et al, Dudley",
+   "kind": "O&G+M Lse.",
+   "inst_date": "11 18 83",
+   "file_date": "1 25 84",
+   "file_time": "",
+   "book": "236",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Una Lee Morris, et vir",
+   "grantor": "McIntosh, et al, Jack W.",
+   "kind": "Rel. O+G Lse.",
+   "inst_date": "12 5 83",
+   "file_date": "2 3 84",
+   "file_time": "",
+   "book": "236",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John Elmer Pugh, et ux",
+   "grantor": "McIntosh, et al, John W.",
+   "kind": "Rel. O+G Lse.",
+   "inst_date": "2 6 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Boyd",
+   "grantor": "McKeehle, et al, Billie Pat",
+   "kind": "Extension O&G Lse.",
+   "inst_date": "4 30 84",
+   "file_date": "5 4 84",
+   "file_time": "",
+   "book": "240",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Boyd",
+   "grantor": "McKeehle, et al, Dudley",
+   "kind": "Extension O&G Lse.",
+   "inst_date": "4 30 84",
+   "file_date": "5 4 84",
+   "file_time": "",
+   "book": "240",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "McKittrick, et al, T.L., A-S-F",
+   "kind": "Rel. O+G Lse.",
+   "inst_date": "12 15 83",
+   "file_date": "7 11 84",
+   "file_time": "",
+   "book": "242",
+   "page": "568",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries, McK-Mc section; the first row's grantor given name is hard to read. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1904,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

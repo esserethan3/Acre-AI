@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 277,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. S. Adkins, Jr. et al.",
+   "grantor": "Merchant, et al, Richard C.",
+   "kind": "Assgt. of Oil & Gas Lse.",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "248",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miranda Energy Corp., et al",
+   "grantor": "Mitchell, et al, Beecom L., Partner, Ind. &",
+   "kind": "Assgt. of O&G Lse.",
+   "inst_date": "10 1 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eddie L. Odom, et al.",
+   "grantor": "Meyer, Jr., et al, Maurice",
+   "kind": "Special W.D.",
+   "inst_date": "11 5 84",
+   "file_date": "11 6 84",
+   "file_time": "",
+   "book": "247",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amon G. Carter Foundation",
+   "grantor": "Milcox, et al, M.L., b.s.f.",
+   "kind": "Rel. O,G+M",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Meyers, Eula",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 22 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "26",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas, page 43. Only five lines are filled in; the rest of the page is blank. Handwriting is hard to read, so the kind of instrument and some names are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 633,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

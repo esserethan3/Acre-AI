@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 407,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tamarack Petroleum Co., Inc., et al",
+   "grantor": "Terry, et al, Samuel C., A-I-F",
+   "kind": "Decl. of Pooling",
+   "inst_date": "11 25 81",
+   "file_date": "3 10 82",
+   "file_time": "",
+   "book": "214",
+   "page": "686",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tamarack Petroleum Co., Inc.",
+   "grantor": "Terry, et al, Samuel C., A-I-F",
+   "kind": "Assign",
+   "inst_date": "3 25 82",
+   "file_date": "4 2 82",
+   "file_time": "",
+   "book": "215",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Teach, Annie Laurie, Decd",
+   "kind": "C/E Probate",
+   "inst_date": "6 5 79",
+   "file_date": "4 2 82",
+   "file_time": "",
+   "book": "215",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp., et al",
+   "grantor": "Terrell, et al, K.V., A-I-F",
+   "kind": "O+G L",
+   "inst_date": "4 19 82",
+   "file_date": "6 25 82",
+   "file_time": "",
+   "book": "218",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. M. Wilkinson, et al",
+   "grantor": "Terry, et al, Samuel C., A-I-F",
+   "kind": "Surrender O+G L",
+   "inst_date": "12 9 82",
+   "file_date": "12 22 82",
+   "file_time": "",
+   "book": "223",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert Lee Mullins, et ux",
+   "grantor": "Terry, et al, Samuel C., A-I-F",
+   "kind": "Surrender O+G L",
+   "inst_date": "12 9 82",
+   "file_date": "12 22 82",
+   "file_time": "",
+   "book": "223",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carl Clardy, et ux",
+   "grantor": "Terry, et al, Samuel C., A-I-F",
+   "kind": "Surrender O+G L",
+   "inst_date": "12 9 82",
+   "file_date": "12 22 82",
+   "file_time": "",
+   "book": "223",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. M. McGarr, et al",
+   "grantor": "Terry, et al, Samuel C., A-I-F",
+   "kind": "Surrender O+G L",
+   "inst_date": "12 9 82",
+   "file_date": "12 22 82",
+   "file_time": "",
+   "book": "223",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc., et al",
+   "grantor": "Terrell, et al, K.V., A-I-F",
+   "kind": "O+G L",
+   "inst_date": "1 19 83",
+   "file_date": "3 21 83",
+   "file_time": "",
+   "book": "226",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petro. Inc.",
+   "grantor": "Terry, et al, Samuel C., AIF",
+   "kind": "Assign",
+   "inst_date": "5 24 83",
+   "file_date": "6 6 83",
+   "file_time": "",
+   "book": "228",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robbie L. Van",
+   "grantor": "Tewksbury Family Trust, et al Closed, By A-I-F",
+   "kind": "O+G L",
+   "inst_date": "7 26 83",
+   "file_date": "10 10 83",
+   "file_time": "",
+   "book": "233",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Montgomery Family Partners",
+   "grantor": "Tinsley, et al, Catherine Melinda Montgomery, Marjorie Tipton aka Marjorie Pinkerton Baker, Ans. Trustee",
+   "kind": "Assign O+G Lse",
+   "inst_date": "9 26 83",
+   "file_date": "12 7 83",
+   "file_time": "",
+   "book": "234",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyle C. Doss, et al",
+   "grantor": "Tipton, et al, Marjorie Pinkerton, aka",
+   "kind": "Rental D/L",
+   "inst_date": "1 11 84",
+   "file_date": "2 9 84",
+   "file_time": "",
+   "book": "237",
+   "page": "154",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robbie L. Van",
+   "grantor": "Tewksbury Family Trust, et al Closed",
+   "kind": "O+G L",
+   "inst_date": "2 2 84",
+   "file_date": "3 8 84",
+   "file_time": "",
+   "book": "238",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosewood Resources (POC), Inc.",
+   "grantor": "Tipton, et al, Marjie",
+   "kind": "O+G L",
+   "inst_date": "1 13 84",
+   "file_date": "3 26 84",
+   "file_time": "",
+   "book": "238",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold R. Hart",
+   "grantor": "Tidwell, Allene Koletti",
+   "kind": "O+G+M",
+   "inst_date": "4 10 84",
+   "file_date": "5 11 84",
+   "file_time": "",
+   "book": "240",
+   "page": "436",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31 of Direct General Index to Deeds, Martin County, Texas. Handwritten and hard to read; several names are uncertain. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1779,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AD16HQihrsuYgQeuiYtgJE"
+ },
+ "read": "2026-10-15 05:15"
+}

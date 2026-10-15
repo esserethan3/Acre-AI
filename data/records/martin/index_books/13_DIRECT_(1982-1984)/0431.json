@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 431,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mike Hale, et ux",
+   "grantor": "Wagner, C. H.",
+   "kind": "Assign & O&G Lse",
+   "inst_date": "8 30 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "249",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosewood Resources (PC) Inc, etal",
+   "grantor": "Walker, Mable Clair",
+   "kind": "Rental D/O",
+   "inst_date": "5 21 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, etal",
+   "grantor": "Walter, etal (Elizabeth), Elizabeth C. (Ann Cowan)",
+   "kind": "Commingling Agreement",
+   "inst_date": "4 25 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradley S. Schlachter",
+   "grantor": "Walt, etal, George J.",
+   "kind": "O,G&M Lse",
+   "inst_date": "9 25 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradley S. Schlachter",
+   "grantor": "Walt, etal, Nancy H.",
+   "kind": "O,G&M Lse",
+   "inst_date": "9 25 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "523",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 259 at top right. Only five entries; the rest of the page is blank. Handwriting is hard to read, so some names and kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 604,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AD16HQihrsuYgQeuiYtgJE"
+ },
+ "read": "2026-10-15 05:15"
+}

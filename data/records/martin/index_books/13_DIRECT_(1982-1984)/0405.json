@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 405,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Percy Tate, etal",
+   "grantor": "Tate, et al, Percy",
+   "kind": "Contract of Sale Purchase",
+   "inst_date": "5 9 64",
+   "file_date": "5 9 84",
+   "file_time": "",
+   "book": "240",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George L. Gibson",
+   "grantor": "Tanby, Robbie Lee",
+   "kind": "Ratif. O&G L",
+   "inst_date": "8 29 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whitten Engineering Co., Inc.",
+   "grantor": "Taylor, K. D.",
+   "kind": "Assign. of O&G Lse.",
+   "inst_date": "11 4 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whitten Engineering Co., Inc.",
+   "grantor": "Taylor, K. D.",
+   "kind": "Assign. O&G L",
+   "inst_date": "11 14 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "39",
+   "remarks": "see Record"
+  }
+ ],
+ "notes": "Page number 27 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only four entries; the rest of the page is blank. Handwriting is hard to read, so some values are uncertain, such as the instrument years (written 64 but probably 84) and the kinds of instrument. The page has no filing-time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 522,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AD16HQihrsuYgQeuiYtgJE"
+ },
+ "read": "2026-10-15 05:15"
+}

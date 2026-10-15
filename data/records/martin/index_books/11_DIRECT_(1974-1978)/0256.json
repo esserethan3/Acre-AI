@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 256,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. William Cone",
+   "grantor": "McGinnis, Bertha",
+   "kind": "O&G Lse",
+   "inst_date": "2 6 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. H. Webster, et ux",
+   "grantor": "McGinnis, Bertha",
+   "kind": "WD",
+   "inst_date": "10 16 74",
+   "file_date": "10 18 74",
+   "file_time": "",
+   "book": "158",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "McGinnis, et al, Bertha, Indiv & Indep Exec",
+   "kind": "Deed",
+   "inst_date": "12 12 74",
+   "file_date": "1 15 75",
+   "file_time": "",
+   "book": "159",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State of Texas",
+   "grantor": "McGinnis, et al, Est of T.R., decd, By Indep Exec",
+   "kind": "Deed",
+   "inst_date": "12 12 74",
+   "file_date": "1 15 75",
+   "file_time": "",
+   "book": "159",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp.",
+   "grantor": "McGill, et al, Alex A.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 7 76",
+   "file_time": "",
+   "book": "169",
+   "page": "704",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp.",
+   "grantor": "McGill, et al, Erma V.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 7 76",
+   "file_time": "",
+   "book": "169",
+   "page": "704",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. Hansen",
+   "grantor": "McGee, et vir, Nadine",
+   "kind": "O,G&M L",
+   "inst_date": "5 2 77",
+   "file_date": "6 13 77",
+   "file_time": "",
+   "book": "174",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum Drilling Co, Trustee, et al",
+   "grantor": "McGuire, et al, Denna M., Ey Trustee",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 15 77",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "142",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum Drilling Co, Trustee, et al",
+   "grantor": "McGuire, et al, Denna M., Ey Trustee",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 15 77",
+   "file_date": "1 9 78",
+   "file_time": "",
+   "book": "177",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum Drilling Co, Trustee, et al",
+   "grantor": "McGuire, et al, Denna M., Ey Trustee",
+   "kind": "Declar of Trust",
+   "inst_date": "12 15 77",
+   "file_date": "1 13 78",
+   "file_time": "",
+   "book": "177",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Believe Church of Christ",
+   "grantor": "McGee, et ux, Harold D.",
+   "kind": "MD Deed",
+   "inst_date": "4 5 78",
+   "file_date": "4 5 78",
+   "file_time": "",
+   "book": "178",
+   "page": "543",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor names McG-. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1171,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 447,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Joy Bowder, et al.",
+   "grantor": "Wiesner, et al, Gary G.",
+   "kind": "Unit Agreement",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Shackelford",
+   "grantor": "West, et al, Charles L.",
+   "kind": "Amend. O+G L",
+   "inst_date": "8 4 87",
+   "file_date": "9 28 87",
+   "file_time": "",
+   "book": "288",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phoenix Grayburg Field Waterflood Rem Cyree)",
+   "grantor": "Winkler, et al, Geraldine",
+   "kind": "Ratif.",
+   "inst_date": "6 22 87",
+   "file_date": "10 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Senaida Garza",
+   "grantor": "Winslow, et al, Zoea Lou Houston",
+   "kind": "Deed",
+   "inst_date": "4 3 87",
+   "file_date": "11 5 87",
+   "file_time": "",
+   "book": "290",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lois Carpenter aka Lois Nell Carpenter",
+   "grantor": "West, Lorretta H.",
+   "kind": "Convey",
+   "inst_date": "11 2 87",
+   "file_date": "11 9 87",
+   "file_time": "",
+   "book": "290",
+   "page": "126",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lois Carpenter aka Lois Nell Carpenter",
+   "grantor": "West, Lorretta H.",
+   "kind": "Convey",
+   "inst_date": "11 2 87",
+   "file_date": "11 9 87",
+   "file_time": "",
+   "book": "290",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Wisley, Paul Gene",
+   "kind": "Affd. of Heirship",
+   "inst_date": "11 18 87",
+   "file_date": "11 24 87",
+   "file_time": "",
+   "book": "290",
+   "page": "593",
+   "remarks": "See Record; In Re: Era MacCarter (Dec'd)"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "West, W. W. Dec'd",
+   "kind": "c/c Probate",
+   "inst_date": "11 3 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "174",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59 at top left. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Handwritten entries; the remainder of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 885,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

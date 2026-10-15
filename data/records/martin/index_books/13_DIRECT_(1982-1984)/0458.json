@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 458,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Veterans' Land Board of Texas, et al",
+   "grantor": "Yater, et al, Jody Powell",
+   "kind": "Desig. & Pol. Unit",
+   "inst_date": "6 21 84",
+   "file_date": "6 25 84",
+   "file_time": "",
+   "book": "242",
+   "page": "124",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnny Garcia, et al",
+   "grantor": "Yater, et al, Carrol",
+   "kind": "W.D.",
+   "inst_date": "6 13 84",
+   "file_date": "7 2 84",
+   "file_time": "",
+   "book": "242",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnny Garcia, et al",
+   "grantor": "Yater, et al, Bonnie",
+   "kind": "W.D.",
+   "inst_date": "6 13 84",
+   "file_date": "7 2 84",
+   "file_time": "",
+   "book": "242",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Janie Newman",
+   "grantor": "Yater, Nilla Jo (formerly Nilla Jo Petru)",
+   "kind": "W.D.",
+   "inst_date": "7 18 84",
+   "file_date": "9 5 84",
+   "file_time": "",
+   "book": "245",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "430",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd, et al",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "Ratification + ROO.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "436",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd, et al",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "Ratification + ROO.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd, et al",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "Ratification + ROO.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd, et al",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "Ratification + ROO.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "O,G+M Lse.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "469",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. E. Floyd, et al",
+   "grantor": "Yater, et al, Bobbye Jean",
+   "kind": "Ratification + ROO.",
+   "inst_date": "8 13 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonnie Yater",
+   "grantor": "Yater, Carrol",
+   "kind": "W.D.",
+   "inst_date": "9 12 84",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Ortiz, et ux",
+   "grantor": "Yater, et al, Carrol",
+   "kind": "W.D.",
+   "inst_date": "9 15 84",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Ortiz, et ux",
+   "grantor": "Yater, et al, Bonnie",
+   "kind": "W.D.",
+   "inst_date": "9 15 84",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonnie J. Yater",
+   "grantor": "Yater, Carrol",
+   "kind": "Deed",
+   "inst_date": "7 30 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "278",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bonnie Yater",
+   "grantor": "Yater, Carrol",
+   "kind": "Deed",
+   "inst_date": "7 24 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "T.S.T. Services Co., Inc.",
+   "grantor": "Yater, et al, Jody",
+   "kind": "Gen. W.D.",
+   "inst_date": "11 13 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp.",
+   "grantor": "Yell, et al, Patricia L.",
+   "kind": "Ratif. & Corr. Assign.",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten; some surnames (Yater/Yell) and kind abbreviations are uncertain. Remarks column holds 'See Record' in the description field.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2181,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fch1FgRJU8fAhKNTckiXW8"
+ },
+ "read": "2026-10-15 05:15"
+}

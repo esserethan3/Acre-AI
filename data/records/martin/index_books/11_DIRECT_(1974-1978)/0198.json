@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 198,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Billie Leon Cox",
+   "grantor": "Jinks, et al, Vera Lucile",
+   "kind": "WD",
+   "inst_date": "3 13 78",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. N. Cox, et ux",
+   "grantor": "Jinks, et al, Vera Lucile",
+   "kind": "WD",
+   "inst_date": "3 10 78",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "690",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olin L. Cox",
+   "grantor": "Jinks, et al, Vera Lucile",
+   "kind": "WD",
+   "inst_date": "3 14 78",
+   "file_date": "4 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luther Gossett, et ux",
+   "grantor": "Jessen, et ux, Herman G.",
+   "kind": "WD",
+   "inst_date": "5 23 78",
+   "file_date": "5 23 78",
+   "file_time": "",
+   "book": "179",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Jeffcoat, et ux",
+   "grantor": "Jeffcoat, Addie Lee",
+   "kind": "Gift Deed",
+   "inst_date": "2 17 78",
+   "file_date": "6 2 78",
+   "file_time": "",
+   "book": "179",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L K Petroleum Corp, et al",
+   "grantor": "Jenkins, et al, Annie Tate",
+   "kind": "Gwl Cont.",
+   "inst_date": "9 20 78",
+   "file_date": "10 17 78",
+   "file_time": "",
+   "book": "181",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L K Petroleum Corp, et al",
+   "grantor": "Jenkins, et al, Mary S.",
+   "kind": "Gwl Cont.",
+   "inst_date": "9 20 78",
+   "file_date": "10 17 78",
+   "file_time": "",
+   "book": "181",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe C. Ramos, et ux",
+   "grantor": "Jessen, et ux, Herman G.",
+   "kind": "WD",
+   "inst_date": "11 15 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe C. Ramos, et ux",
+   "grantor": "Jessen, et ux, Herman G.",
+   "kind": "Transfer of Lien",
+   "inst_date": "11 15 78",
+   "file_date": "11 27 78",
+   "file_time": "",
+   "book": "182",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Carl Jeffcoat, et al",
+   "grantor": "Jeffcoat, et al, Addie Lee a/k/a James Jeffcoat",
+   "kind": "Correction Deed",
+   "inst_date": "2 15 75",
+   "file_date": "12 12 78",
+   "file_time": "",
+   "book": "182",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Carl Jeffcoat, et al",
+   "grantor": "Jeffcoat, et al, James Carl",
+   "kind": "Correction Deed",
+   "inst_date": "2 15 75",
+   "file_date": "12 12 78",
+   "file_time": "",
+   "book": "182",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Carl Jeffcoat, et al",
+   "grantor": "Jeffcoat, et al, Loray",
+   "kind": "Correction Deed",
+   "inst_date": "2 15 75",
+   "file_date": "12 12 78",
+   "file_time": "",
+   "book": "182",
+   "page": "659",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79. Heading: Direct General Index to Deeds, Martin County, Texas. Filing date has no hour/min columns. The land description column reads 'See Record' on every row; it is placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1292,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

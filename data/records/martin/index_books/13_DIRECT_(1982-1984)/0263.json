@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 263,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Opal McClane",
+   "grantor": "McClane, et al, Vestal",
+   "kind": "Deed",
+   "inst_date": "10 20 83",
+   "file_date": "3 12 84",
+   "file_time": "",
+   "book": "238",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Opal McClane",
+   "grantor": "McClane, et al, Nollie Truman",
+   "kind": "Deed",
+   "inst_date": "10 20 83",
+   "file_date": "3 12 84",
+   "file_time": "",
+   "book": "238",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Opal McClane",
+   "grantor": "McClane, et al, Billy J.",
+   "kind": "Deed",
+   "inst_date": "10 20 83",
+   "file_date": "3 12 84",
+   "file_time": "",
+   "book": "238",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shoe Oil + Cattle Co.",
+   "grantor": "McCormick, et al, Edith Claudine (Pace)",
+   "kind": "O G M",
+   "inst_date": "2 23 84",
+   "file_date": "3 14 84",
+   "file_time": "",
+   "book": "238",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petex, Ltd., et al",
+   "grantor": "McClymond, J. L., Exe. Ste., et al",
+   "kind": "Corr. O&G Mineral Assign.",
+   "inst_date": "1 18 84",
+   "file_date": "3 22 84",
+   "file_time": "",
+   "book": "238",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James W. Cornett, et al",
+   "grantor": "McCullough, et al, Richard, A-I-F",
+   "kind": "O&G Ast",
+   "inst_date": "3 20 84",
+   "file_date": "3 22 84",
+   "file_time": "",
+   "book": "238",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarrell W. Hedrick, et al",
+   "grantor": "McCool, et al, Cathay, Byp & F",
+   "kind": "W.D. Assign.",
+   "inst_date": "5 1 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Muriel L. Carr, et al",
+   "grantor": "Mc Cullough, et al, Richard, A-I-F",
+   "kind": "O&G Assign.",
+   "inst_date": "5 1 84",
+   "file_date": "5 21 84",
+   "file_time": "",
+   "book": "240",
+   "page": "708",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis Moore, et al dba Moore + Moore Partnership",
+   "grantor": "McCrary, Giles C.",
+   "kind": "O&G Assign.",
+   "inst_date": "7 30 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis Moore, et al dba Moore + Moore Partnership",
+   "grantor": "McCrary, Trust #1, Giles C.",
+   "kind": "O&G Assign.",
+   "inst_date": "7 30 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosewood Resources (POC, Inc.)",
+   "grantor": "McComb, et al, Ann Currie",
+   "kind": "Ratfn.",
+   "inst_date": "7 30 84",
+   "file_date": "8 30 84",
+   "file_time": "",
+   "book": "245",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "McClane, Ervin R., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "8 29 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "McCaughey, Helen Marie, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "10 1 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "McCulloch, E.B., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "11 16 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Superior Oil Co., et al",
+   "grantor": "McCoy, et al, C. L.",
+   "kind": "Assign.",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "738",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Mc- surnames section. Rest of page blank. Handwritten, some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1600,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 319,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dan P. Black, partnership, etal",
+   "grantor": "Rickland, etal, Eileen M.",
+   "kind": "Lease",
+   "inst_date": "1 7 81",
+   "file_date": "9 4 81",
+   "file_time": "",
+   "book": "210",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, etal",
+   "grantor": "Richardson, etal, Ethel Laverne",
+   "kind": "Ratif + Amend D/T",
+   "inst_date": "2 4 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, etal",
+   "grantor": "Richardson, etal, Ethel Laverne",
+   "kind": "Ratif + Amend D/T",
+   "inst_date": "2 4 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Reese, Donald L.",
+   "kind": "R-W-E",
+   "inst_date": "6 12 81",
+   "file_date": "10 20 81",
+   "file_time": "",
+   "book": "211",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Reid, Stanley",
+   "kind": "R-W-E",
+   "inst_date": "7 16 81",
+   "file_date": "10 20 81",
+   "file_time": "",
+   "book": "211",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Reagan, Kathy Prather",
+   "kind": "O&G Lse",
+   "inst_date": "10 11 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Reagan, Kathy Prather",
+   "kind": "O&G Lse",
+   "inst_date": "10 11 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Durrell W. Thomas",
+   "grantor": "Rider, Robert L.",
+   "kind": "O&G Lse",
+   "inst_date": "9 10 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Claude C. Roper, Jr., etal",
+   "grantor": "Reid, etal, Gary E.",
+   "kind": "M/M",
+   "inst_date": "12 17 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "681",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 91 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the filing time column is absent. Some readings of the kind-of-instrument column are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 976,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

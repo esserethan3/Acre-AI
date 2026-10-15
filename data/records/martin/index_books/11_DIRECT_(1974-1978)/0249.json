@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 249,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First Nat'l Bank, Stanton",
+   "grantor": "Mashburn, James B.",
+   "kind": "Transfer of Lien",
+   "inst_date": "11 1 78",
+   "file_date": "11 10 78",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "4 17 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "734",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "4 11 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "4 11 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "736",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "1 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "738",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 9 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "2 20 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "740",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp",
+   "grantor": "Matthews, J. a.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "741",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 23. Heading: Direct General Index to Deeds - Martin County, Texas. The 'See Record' text is in the Description of Land column, recorded under remarks. No hour/min columns are filled. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1105,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

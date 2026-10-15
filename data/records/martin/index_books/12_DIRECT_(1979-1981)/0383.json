@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 383,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. R. Lowen",
+   "grantor": "Teague, et al, Inez L. Addie Exp.",
+   "kind": "O,G&M",
+   "inst_date": "7 16 79",
+   "file_date": "8 17 79",
+   "file_time": "",
+   "book": "187",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. R. Lowen",
+   "grantor": "Teague, et al, Inez Re: Est of: Norman P. Deck",
+   "kind": "O,G&M",
+   "inst_date": "7 16 79",
+   "file_date": "8 17 79",
+   "file_time": "",
+   "book": "187",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Helen Lemon",
+   "grantor": "Teimourian, Dr. Bakman",
+   "kind": "Assign & Reservation",
+   "inst_date": "4 30 79",
+   "file_date": "4 2 80",
+   "file_time": "",
+   "book": "195",
+   "page": "60",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earl R. Bruno",
+   "grantor": "Teague, et ux, N.B. G.W. Teague, decd",
+   "kind": "Deed & ?",
+   "inst_date": "12 10 80",
+   "file_date": "1 7 81",
+   "file_time": "",
+   "book": "203",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Teague, et al, N.B. In Re:",
+   "kind": "Cert Affid of Heirship",
+   "inst_date": "2 4 81",
+   "file_date": "2 5 81",
+   "file_time": "",
+   "book": "203",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Teague, et al, G.W. decd",
+   "kind": "Cert Affid of Heirship",
+   "inst_date": "2 4 81",
+   "file_date": "2 5 81",
+   "file_time": "",
+   "book": "203",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Teague, et al, Re: Cola B, Decd",
+   "kind": "Affid of Heirship",
+   "inst_date": "2 4 81",
+   "file_date": "2 5 81",
+   "file_time": "",
+   "book": "203",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S M Properties, Partnership",
+   "grantor": "Tillett, W.C.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "9 1 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rail oil Co.",
+   "grantor": "Tietje, et ux, H.B.",
+   "kind": "O,G&M",
+   "inst_date": "10 10 79",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "611",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 29 of Direct General Index to Deeds, Martin County, Texas. Handwritten entries are hard to read; the rest of the page is blank. Some surnames and instrument types are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 968,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V57QaMzZ2mDpAgScsefhkX"
+ },
+ "read": "2026-10-15 05:15"
+}

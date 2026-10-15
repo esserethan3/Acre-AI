@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 411,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. M. Day, et al",
+   "grantor": "Tubb, Francis Howy",
+   "kind": "Assign.",
+   "inst_date": "2 1 86",
+   "file_date": "8 25 86",
+   "file_time": "",
+   "book": "275",
+   "page": "648",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Tunnell, J.C.",
+   "kind": "Pipeline Easement",
+   "inst_date": "1 27 86",
+   "file_date": "9 8 86",
+   "file_time": "",
+   "book": "276",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Benjamine C. Huffman, et al",
+   "grantor": "Turner, Lee 2.",
+   "kind": "Easement",
+   "inst_date": "9 11 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anadarko Petroleum Corp.",
+   "grantor": "Turman, Don",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 23 86",
+   "file_date": "9 29 86",
+   "file_time": "",
+   "book": "277",
+   "page": "380",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anadarko Petroleum Corp.",
+   "grantor": "Turman, Don",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 23 86",
+   "file_date": "9 29 86",
+   "file_time": "",
+   "book": "277",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anadarko Petroleum Corp.",
+   "grantor": "Turman, Don",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 8 86",
+   "file_date": "9 29 86",
+   "file_time": "",
+   "book": "277",
+   "page": "384",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Producing, Inc. et al",
+   "grantor": "Tunnell, Cullen",
+   "kind": "R/W Grant",
+   "inst_date": "7 9 86",
+   "file_date": "12 24 86",
+   "file_time": "",
+   "book": "283",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charlie DeWayne Stokes, et al",
+   "grantor": "Tunnell, et al, Glynda Rose Welch",
+   "kind": "Amend. of Commingling Agmt.",
+   "inst_date": "8 15 86",
+   "file_date": "1 15 87",
+   "file_time": "",
+   "book": "280",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charlie DeWayne Stokes, et al",
+   "grantor": "Tunnell, et al, James Coy",
+   "kind": "Amend. of Commingling Agmt.",
+   "inst_date": "8 15 86",
+   "file_date": "1 15 87",
+   "file_time": "",
+   "book": "280",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tyson, Frank H., Exec. (Estate of Alice Martin, Dec'd)",
+   "kind": "Affid.",
+   "inst_date": "11 16 81",
+   "file_date": "3 9 87",
+   "file_time": "",
+   "book": "282",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beach Exploration, Inc.",
+   "grantor": "Tubb, Jack",
+   "kind": "Assign. O&G L",
+   "inst_date": "1 1 87",
+   "file_date": "5 6 87",
+   "file_time": "",
+   "book": "285",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alton Turner",
+   "grantor": "Turner, Leo",
+   "kind": "Power of Atty.",
+   "inst_date": "6 4 87",
+   "file_date": "6 4 87",
+   "file_time": "",
+   "book": "285",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Turner, Hobart Virgil, Dec'd",
+   "kind": "C.P. Probate",
+   "inst_date": "6 25 87",
+   "file_date": "7 20 87",
+   "file_time": "",
+   "book": "286",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roy J. Dunn, Jr.",
+   "grantor": "Tuck, Jo Denton",
+   "kind": "O&G M L",
+   "inst_date": "4 23 87",
+   "file_date": "7 31 87",
+   "file_time": "",
+   "book": "287",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlow Corp.",
+   "grantor": "Tucker, Melville",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 1 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlow Corp.",
+   "grantor": "Tucker, Earline",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 1 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mather Corp.",
+   "grantor": "Tubb, et al, J.C., Ind. + Trustee",
+   "kind": "Partial Rel. of Lien",
+   "inst_date": "7 22 87",
+   "file_date": "9 1 87",
+   "file_time": "",
+   "book": "288",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alvis R. Meek, et al",
+   "grantor": "Tyler, et al, Neila Mae",
+   "kind": "Statement Not in Mineral",
+   "inst_date": "8 11 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jay Bowder, et al",
+   "grantor": "Tuck, et al, Byron",
+   "kind": "Unit Agreement",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Shackelford",
+   "grantor": "Turk, et al, J. Byron",
+   "kind": "Amend. O&G L",
+   "inst_date": "8 4 87",
+   "file_date": "9 28 87",
+   "file_time": "",
+   "book": "288",
+   "page": "735",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor surnames T (Tubb through Turk). Columns include Description of Land, No. of Acres (all blank except 'See Record' in description). No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2078,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

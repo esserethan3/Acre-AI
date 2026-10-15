@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 272,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Nemee, Mrs. Pete (A.G. Ila Moffitt Marks Deed)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "4 22 81",
+   "file_date": "6 26 81",
+   "file_time": "",
+   "book": "208",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil + Gas Corp.",
+   "grantor": "Newland, et al, J.C., Jr., Ind. + A-I-F",
+   "kind": "OG+MZ",
+   "inst_date": "6 4 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil + Gas Corp.",
+   "grantor": "Newland, et al, J.C., Ayt-I-F",
+   "kind": "OG+MZ",
+   "inst_date": "6 4 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil + Gas Corp.",
+   "grantor": "Newland, et al, M.G., Ayt-I-F",
+   "kind": "OG+MZ",
+   "inst_date": "6 4 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil + Gas Corp.",
+   "grantor": "Newland, et al, E.B., Ayt-I-F",
+   "kind": "OG+MZ",
+   "inst_date": "6 4 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil + Gas Corp.",
+   "grantor": "Newland, et al, F.F., Ayt-I-F",
+   "kind": "OG+MZ",
+   "inst_date": "6 4 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil + Gas Corp.",
+   "grantor": "Newland, et al, J.C., Jr., Ind. + A-I-F",
+   "kind": "OG+MZ",
+   "inst_date": "6 4 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil + Gas Corp.",
+   "grantor": "Newland, et al, M.G., Ayt-I-F",
+   "kind": "OG+MZ",
+   "inst_date": "6 4 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil + Gas Corp.",
+   "grantor": "Newland, et al, E.B., Ayt-I-F",
+   "kind": "OG+MZ",
+   "inst_date": "6 4 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil + Gas Corp.",
+   "grantor": "Newland, et al, F.F.",
+   "kind": "OG+MZ",
+   "inst_date": "6 4 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James C. Barr, Inc.",
+   "grantor": "Nelms, et al, Cleadus Mae",
+   "kind": "N.D.",
+   "inst_date": "9 10 81",
+   "file_date": "12 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "675",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten; the first line's given-name cell is crowded with extra writing, and readings of the handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1265,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

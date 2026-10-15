@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 378,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "American Telephone + Telegraph Co",
+   "grantor": "Snell, Glynn I",
+   "kind": "R/W Easmt",
+   "inst_date": "8 9 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kretmer Oil Co",
+   "grantor": "Smith, Earl H",
+   "kind": "O,G+M Lse",
+   "inst_date": "8 6 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. S. Adkins Jr, et al",
+   "grantor": "Smith, et al, S. Z.",
+   "kind": "Assign 7 Int in O&G Lse",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone + Telegraph Co",
+   "grantor": "Snell, et al, F. E.",
+   "kind": "R.W.E.",
+   "inst_date": "9 12 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone + Telegraph Co",
+   "grantor": "Snell, et al, Phyllis",
+   "kind": "R.W.E.",
+   "inst_date": "9 12 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone + Telegraph Co",
+   "grantor": "Snell, et al, F. E.",
+   "kind": "R.W.E.",
+   "inst_date": "9 12 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone + Telegraph Co",
+   "grantor": "Snell, et al, Phyllis",
+   "kind": "R.W.E.",
+   "inst_date": "9 12 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone + Telegraph Co",
+   "grantor": "Snell, et al, Duane",
+   "kind": "R.W.E.",
+   "inst_date": "9 12 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone + Telegraph Co",
+   "grantor": "Snell, et al, Jolene",
+   "kind": "R.W.E.",
+   "inst_date": "9 12 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Smart, et al, Helen J.",
+   "kind": "Affid of Heirship",
+   "inst_date": "4 2 84",
+   "file_date": "10 8 84",
+   "file_time": "",
+   "book": "246",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone + Telegraph Co",
+   "grantor": "Smith, et al, Jean Ann",
+   "kind": "R/W Easmt",
+   "inst_date": "10 2 84",
+   "file_date": "10 16 84",
+   "file_time": "",
+   "book": "246",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Smallwood, et al, Helen Ruth",
+   "kind": "Affid",
+   "inst_date": "8 24 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "126",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Costilla Resources, Inc.",
+   "grantor": "Smith, W. Brett",
+   "kind": "Assign",
+   "inst_date": "11 13 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Brett Smith",
+   "grantor": "Smith, et al, W. Brett",
+   "kind": "Assign",
+   "inst_date": "10 31 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Patricia L. Stewart, et al",
+   "grantor": "Smoot, William J.",
+   "kind": "Q.C. Deed",
+   "inst_date": "10 11 84",
+   "file_date": "11 30 84",
+   "file_time": "",
+   "book": "248",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Smith, et al, Howell E., co-trustee",
+   "kind": "Ratif + Corr Assign",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas. Page number 15 at top right. Handwritten entries; the lower part of the page is blank. Some surnames (Snell/Smith/Smoot) and kinds of instrument are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1660,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

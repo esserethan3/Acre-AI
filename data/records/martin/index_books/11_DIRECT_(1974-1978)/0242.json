@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 242,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wallace M. Mailand, et al",
+   "grantor": "Mailand, Wallace M.",
+   "kind": "Assign OR",
+   "inst_date": "4 12 78",
+   "file_date": "4 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Maguire, et al, Carey M.",
+   "kind": "Assign",
+   "inst_date": "5 9 72",
+   "file_date": "5 1 78",
+   "file_time": "",
+   "book": "179",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Macha, et al, Jerome (In Re: Raymond M. Phibyla, decd)",
+   "kind": "Affid Heirship",
+   "inst_date": "4 25 78",
+   "file_date": "5 9 78",
+   "file_time": "",
+   "book": "179",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Machas, et al, Millie, In Re: (Raymond M. Phibyla, decd)",
+   "kind": "Affid Heirship",
+   "inst_date": "4 25 78",
+   "file_date": "5 9 78",
+   "file_time": "",
+   "book": "179",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Mabee, Guy",
+   "kind": "Pipeline Easement",
+   "inst_date": "7 27 78",
+   "file_date": "8 7 78",
+   "file_time": "",
+   "book": "180",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Diana Davidson Macdonald",
+   "grantor": "Macdonald, et al, Diana Davidson (By Trustee, Trust)",
+   "kind": "Deed",
+   "inst_date": "11 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "510",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Remaining lines are blank. Some handwriting is hard to read, so kinds and the grantor/grantee names on the Macha, Machas and Macdonald lines are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 725,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 431,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Allen C. King, etal",
+   "grantor": "Warren, etal, J. N. D. Partner",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "12 31 84",
+   "file_date": "3 4 85",
+   "file_time": "",
+   "book": "252",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HK Asset Partnership",
+   "grantor": "Warren, etal, J. N.",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "4 11 85",
+   "file_date": "4 15 85",
+   "file_time": "",
+   "book": "254",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HK Asset Partnership",
+   "grantor": "Warren, etal, Maxine Cheshire",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "4 11 85",
+   "file_date": "4 15 85",
+   "file_time": "",
+   "book": "254",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. S. Hitt",
+   "grantor": "Warnecke, etal, H. L.",
+   "kind": "Rel. Lien",
+   "inst_date": "2 6 85",
+   "file_date": "4 29 85",
+   "file_time": "",
+   "book": "255",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ward, Dana",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "4 26 85",
+   "file_date": "5 15 85",
+   "file_time": "",
+   "book": "256",
+   "page": "236",
+   "remarks": "In Re: Est of Ruth Renner (Nixon) Reps Deed. See Record"
+  },
+  {
+   "grantee": "R. V. Pipper",
+   "grantor": "Ward, Dana",
+   "kind": "Royalty Deed",
+   "inst_date": "4 22 85",
+   "file_date": "5 15 85",
+   "file_time": "",
+   "book": "256",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynnell Rinewalt",
+   "grantor": "Warren, etux, Lowell D.",
+   "kind": "Partial Rel Lien",
+   "inst_date": "6 28 85",
+   "file_date": "7 10 85",
+   "file_time": "",
+   "book": "259",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyndell Rinewalt",
+   "grantor": "Warren, etux, Lowell D.",
+   "kind": "Partial Rel Lien",
+   "inst_date": "8 6 85",
+   "file_date": "8 8 85",
+   "file_time": "",
+   "book": "260",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Warren, etal, Allene",
+   "kind": "Possession Affidavit",
+   "inst_date": "7 30 85",
+   "file_date": "8 9 85",
+   "file_time": "",
+   "book": "260",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petro. Co.",
+   "grantor": "Wardlaw, etal, Pat N.",
+   "kind": "Assign of Int in Oil Gas",
+   "inst_date": "9 30 85",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Warly, III, Dess H.",
+   "kind": "Affidavit",
+   "inst_date": "1 16 86",
+   "file_date": "1 20 86",
+   "file_time": "",
+   "book": "268",
+   "page": "639",
+   "remarks": "In Re: Midland Resources Inc. See Record"
+  },
+  {
+   "grantee": "Kanel Production Co.",
+   "grantor": "Warwick, Grady H.",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "9 1 85",
+   "file_date": "1 27 86",
+   "file_time": "",
+   "book": "269",
+   "page": "222",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jost oil company",
+   "grantor": "Warren, etal, Cynthia V.",
+   "kind": "O G M L",
+   "inst_date": "1 9 86",
+   "file_date": "2 27 86",
+   "file_time": "",
+   "book": "270",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips 66 Natural Gas Co., etal",
+   "grantor": "Ware, etal, Herbert E., Jr.",
+   "kind": "Carry forward contract",
+   "inst_date": "1 15 86",
+   "file_date": "9 15 86",
+   "file_time": "",
+   "book": "277",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. D. Adcock, etal",
+   "grantor": "Warren, etal, Lowell D.",
+   "kind": "Lease Agreement",
+   "inst_date": "9 23 86",
+   "file_date": "10 9 86",
+   "file_time": "",
+   "book": "278",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emma L. Joslin",
+   "grantor": "Warnake, Glenwood",
+   "kind": "Assign O G M L",
+   "inst_date": "12 16 86",
+   "file_date": "12 18 86",
+   "file_time": "",
+   "book": "279",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosewood Resources, Inc.",
+   "grantor": "Wardlow, Laura",
+   "kind": "O G M L",
+   "inst_date": "12 12 86",
+   "file_date": "1 12 87",
+   "file_time": "",
+   "book": "280",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ware, James K.",
+   "kind": "Affidavit of Identity",
+   "inst_date": "10 22 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "289",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., etal",
+   "grantor": "Warrinne, etal, George M., Jr.",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "747",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 51. Grantor surnames War-/Ward-/Ware-. Handwriting is hard to read; some names and kinds are approximate. Columns for acres and description mostly 'See Record'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2004,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

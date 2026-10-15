@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 347,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Shick, et al Ed of Mae M., Dec'd",
+   "kind": "Affid",
+   "inst_date": "8 27 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth",
+   "grantor": "Shepard, et al, O. Bryan, Jr.",
+   "kind": "O,G&M L",
+   "inst_date": "2 21 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth",
+   "grantor": "Shepard, et al, O. Bryan, Jr.",
+   "kind": "O,G&M L",
+   "inst_date": "2 21 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Shepard, et al, O. Bryan, Jr.",
+   "kind": "Ratif + Rental D/A",
+   "inst_date": "3 28 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Shepard, et al, O. Bryan, Jr.",
+   "kind": "Ratif + Rental D/A",
+   "inst_date": "3 28 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "254",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Shick, et al Ed of Mae M., Dec'd",
+   "kind": "Affid + Rel",
+   "inst_date": "10 16 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Katheryn Billingsley, Exec, et al",
+   "grantor": "Shick, et al Ed of Mae M., Dec'd",
+   "kind": "Affid + Rel",
+   "inst_date": "10 13 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc",
+   "grantor": "Schiek, Thomas Q.",
+   "kind": "O,G&M L",
+   "inst_date": "10 13 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc",
+   "grantor": "Schiek, Laura K.",
+   "kind": "O,G&M L",
+   "inst_date": "10 13 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dr. John Bennett",
+   "grantor": "Shoffer, et al, M.C., Ind Co-Exec",
+   "kind": "Corr O&G L",
+   "inst_date": "4 1 81",
+   "file_date": "Re: 11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dr. John Bennett",
+   "grantor": "Shoffer, et al, Clarence, Ind Co-Exec",
+   "kind": "Corr O&G L",
+   "inst_date": "4 1 81",
+   "file_date": "Re: 11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dr. John Bennett",
+   "grantor": "Shoffer, et al, Est of E.S., Dec'd",
+   "kind": "Corr O&G L",
+   "inst_date": "4 1 81",
+   "file_date": "Re: 11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dr. John Bennett",
+   "grantor": "Shoffer, et al, Est of W.S., Dec'd",
+   "kind": "Corr O&G L",
+   "inst_date": "4 1 81",
+   "file_date": "Re: 11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nettie Hale aka Nettie Elizabeth Pace Hale",
+   "grantor": "Scharbauer, et al, Clarence, Trustee",
+   "kind": "Rel O&G L",
+   "inst_date": "10 16 81",
+   "file_date": "12 1 81",
+   "file_time": "",
+   "book": "212",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Shaw, Ben J.",
+   "kind": "O,G&M L",
+   "inst_date": "11 9 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co, et al",
+   "grantor": "Shaw, Ben J.",
+   "kind": "Rental D/A",
+   "inst_date": "11 10 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James C. Barr, Jr.",
+   "grantor": "Shanks, Lola Dale",
+   "kind": "W.D. c/c",
+   "inst_date": "9 10 81",
+   "file_date": "12 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Shive, U.D., Dec'd",
+   "kind": "Probate",
+   "inst_date": "11 16 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Geomar Corp, (New Corp, et al)",
+   "grantor": "Scharffenberger, et al",
+   "kind": "Assign",
+   "inst_date": "8 1 81",
+   "file_date": "12 11 81",
+   "file_time": "",
+   "book": "212",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baytech, Inc.",
+   "grantor": "Shepard, Bonnie",
+   "kind": "O,G&M L",
+   "inst_date": "11 18 81",
+   "file_date": "12 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "771",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas; page number 7 at top right. Lower half of page is blank. Handwriting is hard to read, so some names and instrument kinds are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2140,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V57QaMzZ2mDpAgScsefhkX"
+ },
+ "read": "2026-10-15 05:15"
+}

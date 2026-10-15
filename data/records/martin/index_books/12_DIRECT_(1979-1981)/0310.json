@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 310,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Purgason, et al, K.C., A-I-F",
+   "kind": "Bill of Sale & Assign. O&G",
+   "inst_date": "1 14 80",
+   "file_date": "1 28 80",
+   "file_time": "",
+   "book": "191",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert L. Hoover, et al",
+   "grantor": "Purvis, J.H.",
+   "kind": "OR Convey.",
+   "inst_date": "2 12 80",
+   "file_date": "2 22 80",
+   "file_time": "",
+   "book": "193",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert L. Hoover, et al",
+   "grantor": "Purvis, J.H.",
+   "kind": "Correction OR Convey.",
+   "inst_date": "3 17 80",
+   "file_date": "3 20 80",
+   "file_time": "",
+   "book": "194",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Helen Lemon",
+   "grantor": "Purvis, J.H.",
+   "kind": "Assign & Reservation",
+   "inst_date": "4 30 79",
+   "file_date": "4 2 80",
+   "file_time": "",
+   "book": "195",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Purvis, J.H., In Re: Mary Elmer Cox, et al",
+   "kind": "Affid.",
+   "inst_date": "4 29 80",
+   "file_date": "5 8 80",
+   "file_time": "",
+   "book": "196",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Lugar, et al, Joe",
+   "kind": "O&G Mx",
+   "inst_date": "6 3 80",
+   "file_date": "6 5 80",
+   "file_time": "",
+   "book": "197",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Purser, et al, W.L.",
+   "kind": "O&G Mx",
+   "inst_date": "7 28 80",
+   "file_date": "8 20 80",
+   "file_time": "",
+   "book": "200",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kent Morgan, et al",
+   "grantor": "Purvis, J.H.",
+   "kind": "Lease Assign",
+   "inst_date": "8 28 80",
+   "file_date": "9 15 80",
+   "file_time": "",
+   "book": "200",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Pullen, L.B. decd",
+   "kind": "Ck Probate",
+   "inst_date": "4 28 78",
+   "file_date": "10 22 80",
+   "file_time": "",
+   "book": "201",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Piper Petroleum Co. et al",
+   "grantor": "Puckett, et al, Gerald C.",
+   "kind": "Cor. Assign O&G",
+   "inst_date": "10 1 80",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Piper Petroleum Co. et al",
+   "grantor": "Puckett, et al, Roger",
+   "kind": "Cor Assign O&G",
+   "inst_date": "10 1 80",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis, et al",
+   "grantor": "Purvis, et al, J.H.",
+   "kind": "Assign O&G Mx",
+   "inst_date": "4 16 81",
+   "file_date": "7 7 81",
+   "file_time": "",
+   "book": "208",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis, et al",
+   "grantor": "Purvis, et al, J.H.",
+   "kind": "Assign O&G Mx",
+   "inst_date": "4 16 81",
+   "file_date": "7 7 81",
+   "file_time": "",
+   "book": "208",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Magnatex Corp, et al",
+   "grantor": "Purvis, J.H.",
+   "kind": "Assign O&G Mx",
+   "inst_date": "9 25 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Landmark Oil & Gas Co. Inc, et al",
+   "grantor": "Purvis, J.H.",
+   "kind": "Assign O&G Mx",
+   "inst_date": "9 25 81",
+   "file_date": "9 28 81",
+   "file_time": "",
+   "book": "210",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boley B. Embrey, et al",
+   "grantor": "Purvis, J.H.",
+   "kind": "O&G Convey.",
+   "inst_date": "8 1 81",
+   "file_date": "10 15 81",
+   "file_time": "",
+   "book": "211",
+   "page": "222",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 83, Direct General Index to Deeds, Martin County, Texas. Remainder of page blank. Handwriting hard to read in places; kinds of instrument approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1663,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

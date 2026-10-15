@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 261,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Laura Jean Hofer, et al",
+   "grantor": "Murchison, et al, Ruth Guitar, Trustee",
+   "kind": "Acceptance of Resignation, Dec. of Trust",
+   "inst_date": "1 24 80",
+   "file_date": "2 19 80",
+   "file_time": "",
+   "book": "192",
+   "page": "686",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Murray, Harry S., decd.",
+   "kind": "Probate Corr. Assgn.",
+   "inst_date": "9 3 25",
+   "file_date": "3 4 80",
+   "file_time": "",
+   "book": "193",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deal Oil Co.",
+   "grantor": "Munson, et al, Elwood",
+   "kind": "O&G L",
+   "inst_date": "9 19 79",
+   "file_date": "4 15 80",
+   "file_time": "",
+   "book": "195",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. A. Walker",
+   "grantor": "Mustian, C. Dee Walker",
+   "kind": "Mn. Deed",
+   "inst_date": "7 14 80",
+   "file_date": "7 21 80",
+   "file_time": "",
+   "book": "199",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joy Petroleum Corp.",
+   "grantor": "Mullins, Mike",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 28 80",
+   "file_date": "8 1 80",
+   "file_time": "",
+   "book": "199",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tamarack Petroleum Co., Inc.",
+   "grantor": "Mundlocky, et al, Herbert",
+   "kind": "O&G L",
+   "inst_date": "5 11 81",
+   "file_date": "5 28 81",
+   "file_time": "",
+   "book": "207",
+   "page": "447",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor surname/given name columns. Description of land column holds 'See Record'; I put it in remarks. Handwriting is hard to read, so several kinds of instrument and names are uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 725,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

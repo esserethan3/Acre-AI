@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 381,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. S. Adkins, Jr., et al",
+   "grantor": "Spyzer, et al, Henry R.",
+   "kind": "Assign. of int. in O&G L",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "JX2S Corp.",
+   "grantor": "Sparks, et al, W. Jeffrey, Ttee",
+   "kind": "Assign.",
+   "inst_date": "6 8 84",
+   "file_date": "8 21 84",
+   "file_time": "",
+   "book": "244",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "JX2S Corp.",
+   "grantor": "Sparks, et al, Kevin D., Ttee",
+   "kind": "Assign.",
+   "inst_date": "6 8 84",
+   "file_date": "8 21 84",
+   "file_time": "",
+   "book": "244",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "JX2S Corp.",
+   "grantor": "Sparks, et al, Dox, custodian",
+   "kind": "Assign.",
+   "inst_date": "6 8 84",
+   "file_date": "8 21 84",
+   "file_time": "",
+   "book": "244",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "JX2S Corp.",
+   "grantor": "Sparks, et al, Christopher Todd, Ttee",
+   "kind": "Assign.",
+   "inst_date": "6 8 84",
+   "file_date": "8 21 84",
+   "file_time": "",
+   "book": "244",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Sprayberry, et al, R. F.",
+   "kind": "Right of Way Grant",
+   "inst_date": "7 11 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Sprayberry, et al, Charlene",
+   "kind": "Right of Way Grant",
+   "inst_date": "7 11 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. S. Adkins, Jr., et al",
+   "grantor": "Spyzer, et al, Henry R.",
+   "kind": "Assign. of Int. in O&G Lse.",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover M. Springer, et al",
+   "grantor": "Springer, et al, Grover M.",
+   "kind": "Partition Deed & Convey.",
+   "inst_date": "10 24 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover M. Springer, et al",
+   "grantor": "Springer, et al, Denver L.",
+   "kind": "Partition Deed & Convey.",
+   "inst_date": "10 24 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover M. Springer, et al",
+   "grantor": "Springer, et al, Hoyt F.",
+   "kind": "Partition Deed & Convey.",
+   "inst_date": "10 24 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover M. Springer, et al",
+   "grantor": "Springer, et al, J. S., II",
+   "kind": "Partition Deed & Convey.",
+   "inst_date": "10 24 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "785",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen Springer, et ux",
+   "grantor": "Springer, et al, Grover Marlin",
+   "kind": "W.D.",
+   "inst_date": "10 30 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allen Springer, et ux",
+   "grantor": "Springer, et al, Denver Allen",
+   "kind": "W.D.",
+   "inst_date": "10 30 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John Preston Springer, et ux",
+   "grantor": "Springer, et ux, Allen",
+   "kind": "W.D.",
+   "inst_date": "11 5 84",
+   "file_date": "11 7 84",
+   "file_time": "",
+   "book": "247",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyle C. Doss",
+   "grantor": "Springfield, et al, Thelma",
+   "kind": "O&G Mz",
+   "inst_date": "8 30 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "538",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Pullin",
+   "grantor": "Sparks, In Re: Discovery operating, Inc., Dox L.",
+   "kind": "Notice of Operating Right",
+   "inst_date": "12 4 84",
+   "file_date": "12 6 84",
+   "file_time": "",
+   "book": "248",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mirdler Construction & Paving, et al",
+   "grantor": "Springer, et al, John Preston",
+   "kind": "M/M?",
+   "inst_date": "12 11 84",
+   "file_date": "12 12 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baytech, Inc.",
+   "grantor": "Spain, et al, Linda Gayle, trustee",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 1 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "149",
+   "page": "161",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19. Heading: Direct General Index to Deeds, Martin County, Texas. Grantors are in the S section. Handwriting is hard to read, so some names and kinds are uncertain. The lower half of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2032,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

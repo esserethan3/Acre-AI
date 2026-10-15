@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 455,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G. Ernest Gilkeroon, et al",
+   "grantor": "X-Pert Energy Corp, et al",
+   "kind": "Partial Assign. O&G Mx",
+   "inst_date": "12 15 81",
+   "file_date": "4 14 82",
+   "file_time": "",
+   "book": "215",
+   "page": "827",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. Ernest Gilkeroon, et al",
+   "grantor": "X-Pert Energy Corp, et al",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "12 15 81",
+   "file_date": "5 10 82",
+   "file_time": "",
+   "book": "216",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. Ernest Gilkeroon, et al",
+   "grantor": "X-Pert Energy Corp, et al",
+   "kind": "Partial Assign. O&G Mx",
+   "inst_date": "12 15 81",
+   "file_date": "5 28 82",
+   "file_time": "",
+   "book": "217",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "X-Pert Energy Co, et al",
+   "grantor": "X-Pert Energy Corp, et al",
+   "kind": "Partial Assign. O&G Mx",
+   "inst_date": "9 21 81",
+   "file_date": "5 28 82",
+   "file_time": "",
+   "book": "217",
+   "page": "248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. Ernest Gilkeroon, et al",
+   "grantor": "X-Pert Energy Corp, et al",
+   "kind": "Partial Assign. O&G Mx",
+   "inst_date": "12 15 81",
+   "file_date": "6 9 82",
+   "file_time": "",
+   "book": "217",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp",
+   "grantor": "XV, Ltd, et al",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "12 1 82",
+   "file_date": "1 3 83",
+   "file_time": "",
+   "book": "223",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yeager Development Co, Ltd 81, et al",
+   "grantor": "Yeager Development Co, Ltd 81, et al",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "4 1 83",
+   "file_date": "3 29 83",
+   "file_time": "",
+   "book": "226",
+   "page": "475",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yeager Development Co, Ltd 81",
+   "grantor": "Yeager Development Co, Ltd 81, et al",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "4 1 83",
+   "file_date": "3 29 83",
+   "file_time": "",
+   "book": "226",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. B. McInnis, et al",
+   "grantor": "XOIL Energy Resources, Inc",
+   "kind": "Assign. O&R",
+   "inst_date": "6 23 83",
+   "file_date": "6 29 83",
+   "file_time": "",
+   "book": "229",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "XOIL 1981 Special Drilling Partners, L.P.",
+   "grantor": "XOIL Energy Resources, Inc",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "6 23 83",
+   "file_date": "6 29 83",
+   "file_time": "",
+   "book": "229",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. B. McInnis, et al",
+   "grantor": "XOIL Energy Resources, Inc",
+   "kind": "Assign. O&R",
+   "inst_date": "6 23 83",
+   "file_date": "6 29 83",
+   "file_time": "",
+   "book": "229",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "XOIL 1981 Special Drilling Partners, L.P.",
+   "grantor": "XOIL Energy Resources, Inc",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "6 23 83",
+   "file_date": "6 29 83",
+   "file_time": "",
+   "book": "229",
+   "page": "324",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "A. B. McInnis, et al",
+   "grantor": "XOIL Energy Resources, Inc",
+   "kind": "Assign. O&R",
+   "inst_date": "6 23 83",
+   "file_date": "6 29 83",
+   "file_time": "",
+   "book": "229",
+   "page": "328",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "XOIL 1981 Special Drilling Partners, L.P.",
+   "grantor": "XOIL Energy Resources, Inc",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "6 23 83",
+   "file_date": "6 29 83",
+   "file_time": "",
+   "book": "229",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson Energy, Inc",
+   "grantor": "XOIL Energy Resources, Inc, L.P., et al",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "7 1 84",
+   "file_date": "8 2 84",
+   "file_time": "",
+   "book": "243",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson Energy, Inc",
+   "grantor": "XOIL 1981 Special Drilling Partners, Bx. Ptr.",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "7 1 84",
+   "file_date": "8 2 84",
+   "file_time": "",
+   "book": "243",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson Energy, Inc",
+   "grantor": "XOIL Energy Resources, Inc",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "7 1 84",
+   "file_date": "8 2 84",
+   "file_time": "",
+   "book": "243",
+   "page": "641",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 87, Direct General Index to Deeds, Martin County, Texas. Handwritten; the Description of Land column contains 'See Record'. Kind of instrument entries are hard to read. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1937,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fch1FgRJU8fAhKNTckiXW8"
+ },
+ "read": "2026-10-15 05:15"
+}

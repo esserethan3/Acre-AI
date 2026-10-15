@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 379,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nestor Hernandez, et al",
+   "grantor": "Sorley, Jr., Floyd H.",
+   "kind": "W.D.",
+   "inst_date": "5 25 82",
+   "file_date": "6 2 82",
+   "file_time": "",
+   "book": "217",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the matter of the Estate of: See Record",
+   "grantor": "Sorenson, Harold, dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "6 16 82",
+   "file_date": "7 15 82",
+   "file_time": "",
+   "book": "218",
+   "page": "388",
+   "remarks": ""
+  },
+  {
+   "grantee": "June Davis",
+   "grantor": "Sorenson, et al, Dorothy",
+   "kind": "Deed",
+   "inst_date": "9 7 82",
+   "file_date": "12 22 82",
+   "file_time": "",
+   "book": "223",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James W. Doyle, et al",
+   "grantor": "Sorels, et al, N.I.",
+   "kind": "Rel of Lien",
+   "inst_date": "2 24 83",
+   "file_date": "2 28 83",
+   "file_time": "",
+   "book": "225",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James W. Doyle, et al",
+   "grantor": "Sorels, et al, Edith R.",
+   "kind": "Rel. Lien",
+   "inst_date": "2 24 83",
+   "file_date": "2 28 83",
+   "file_time": "",
+   "book": "225",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petro. Corp. of Texas",
+   "grantor": "Sowers, et al, Kenneth",
+   "kind": "Rel. Lien",
+   "inst_date": "5 27 83",
+   "file_date": "6 6 83",
+   "file_time": "",
+   "book": "228",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Petro Corp of Texas",
+   "grantor": "Sowers, et al, Bernice",
+   "kind": "Rel. Lien",
+   "inst_date": "5 27 83",
+   "file_date": "6 6 83",
+   "file_time": "",
+   "book": "228",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas American Bank, et al",
+   "grantor": "Southerland, et al, Robert D.",
+   "kind": "Resig. & Appoint. of Tr.",
+   "inst_date": "6 6 83",
+   "file_date": "7 5 83",
+   "file_time": "",
+   "book": "229",
+   "page": "468",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hurks Denny Skatin' Place, Inc.",
+   "grantor": "Sorley, et al, Floyd H., Jr.",
+   "kind": "W.D.",
+   "inst_date": "8 5 83",
+   "file_date": "9 9 83",
+   "file_time": "",
+   "book": "232",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. S. Kirkpatrick, et al.",
+   "grantor": "Sotels, et al, Valentina",
+   "kind": "M&M Lien",
+   "inst_date": "1 19 84",
+   "file_date": "1 31 84",
+   "file_time": "",
+   "book": "9",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sun Exploration & Production Co.",
+   "grantor": "Soderman, et al, J. W., A-I-F",
+   "kind": "Assign.",
+   "inst_date": "3 16 84",
+   "file_date": "4 25 84",
+   "file_time": "",
+   "book": "239",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Brian Martin, et al",
+   "grantor": "Southerland, et al, Robert D.",
+   "kind": "Resig. & Appoint. Sub. Tr.",
+   "inst_date": "7 29 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "805",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten, hard to read; the Description column holds 'See Record' and is placed under remarks. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1295,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

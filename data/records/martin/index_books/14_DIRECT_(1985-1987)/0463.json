@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 463,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wood + Locke, Inc, et al",
+   "grantor": "Wood + Locke, Inc, et al",
+   "kind": "Judgment & Disposal Clause",
+   "inst_date": "10 29 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood + Locke, Inc, et al",
+   "grantor": "Wood + Locke, Inc, et al",
+   "kind": "Salt Water Disposal Lease",
+   "inst_date": "10 29 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood + Locke, Inc, et al",
+   "grantor": "Wood + Locke, Inc, et al",
+   "kind": "Salt Water Disposal Lease",
+   "inst_date": "10 29 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker-Parsley Petroleum Co, et al",
+   "grantor": "Wyant Ventures, Ltd, et al",
+   "kind": "Assign. Bill of Sale",
+   "inst_date": "9 ? 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Westland Oil Development, Inc, et al",
+   "kind": "C/C Notice of Filing Ch. 11 under US Bankruptcy Code",
+   "inst_date": "12 14 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "31",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. The Kind of Instrument entries are cramped and hard to read, so those readings are uncertain. The Westland grantor surname and given name run together across the column divider. The day on the Wyant Ventures instrument date is unclear, possibly blank. No hour or minute columns are printed. The No. of Acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 704,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

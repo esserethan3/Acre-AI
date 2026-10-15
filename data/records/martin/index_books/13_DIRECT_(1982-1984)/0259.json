@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 259,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. P. Robison, et al.",
+   "grantor": "Matthews, Est. of Ella Irvin +, Indv. Exec., et al",
+   "kind": "Conveyance, Appointment of Agent + Att",
+   "inst_date": "7 1 82",
+   "file_date": "7 19 82",
+   "file_time": "",
+   "book": "218",
+   "page": "433",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative, Inc.",
+   "grantor": "Mason, John M.",
+   "kind": "Right-of-way Easement",
+   "inst_date": "4 12 82",
+   "file_date": "7 19 82",
+   "file_time": "",
+   "book": "218",
+   "page": "460",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karen Matthews, et al",
+   "grantor": "Matthews, et al, J. Scott",
+   "kind": "Agreem.",
+   "inst_date": "7 23 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Karen Matthews, et al",
+   "grantor": "Matthews, et al, Karen",
+   "kind": "Agreem.",
+   "inst_date": "7 23 82",
+   "file_date": "7 28 82",
+   "file_time": "",
+   "book": "218",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. R. Rowan, et al",
+   "grantor": "Matson, et al, Don D.",
+   "kind": "Easement",
+   "inst_date": "3 23 82",
+   "file_date": "9 7 82",
+   "file_time": "",
+   "book": "220",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don O'Neill",
+   "grantor": "Master, P. S.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "10 29 82",
+   "file_date": "11 30 82",
+   "file_time": "",
+   "book": "222",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stringer Joint Venture dba Stringer Oil + Gas, et al",
+   "grantor": "Master, P. S.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "12 17 82",
+   "file_date": "12 22 82",
+   "file_time": "",
+   "book": "223",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas E. Master",
+   "grantor": "Master, P. D.",
+   "kind": "Assign. O.R.I.",
+   "inst_date": "1 15 83",
+   "file_date": "1 18 83",
+   "file_time": "",
+   "book": "224",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. L. Matthews",
+   "grantor": "Matthews, Francie Lird",
+   "kind": "O&G Lse",
+   "inst_date": "12 15 83",
+   "file_date": "1 10 84",
+   "file_time": "",
+   "book": "235",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Mathis, et al, Jack L. A-I-F",
+   "kind": "Assign.",
+   "inst_date": "12 31 83",
+   "file_date": "3 2 84",
+   "file_time": "",
+   "book": "237",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "National Bank of Odessa, Trustee, et al",
+   "grantor": "Mattingly, Emily",
+   "kind": "D.T.",
+   "inst_date": "7 5 74",
+   "file_date": "5 14 84",
+   "file_time": "",
+   "book": "240",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bobby G. Matthews, et al",
+   "grantor": "Matthews, et al, Bobby G., Jr.",
+   "kind": "Contract of Sale + Purchase",
+   "inst_date": "8 1 84",
+   "file_date": "6 25 84",
+   "file_time": "",
+   "book": "242",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Co., U.S.A.",
+   "grantor": "Mascher, Revocable Trust, et al, James",
+   "kind": "O+G Lse",
+   "inst_date": "7 16 84",
+   "file_date": "8 9 84",
+   "file_time": "",
+   "book": "244",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "Mascher, Revocable Tr., et al, James A. Jr.",
+   "kind": "O+G Lse",
+   "inst_date": "7 16 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "254",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Matthews, et al, Mary",
+   "kind": "Right of Way Easmt",
+   "inst_date": "7 11 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "260",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23, Direct General Index to Deeds, Martin County, Texas; surnames Mat-/Mas-/Mar-. Two lines struck through and marked 'Error' omitted: Marquez, Anastacio Montez to Juanita (now) Marquez (10 26 82, filed 10 29 82, Book 221); and Mears(?), Gary, Comm. Grantor to Ramok J. Brockey(?), et al (Judgment, 6 6 84, filed 9 18 84, Book 245 p. 609). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5398,
+  "output_tokens": 1719,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

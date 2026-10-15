@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 336,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R+A Petroleum",
+   "grantor": "Quisenbury, Marilyn Pollock",
+   "kind": "O,G+M",
+   "inst_date": "3 5 82",
+   "file_date": "4 8 82",
+   "file_time": "",
+   "book": "215",
+   "page": "667",
+   "remarks": "Ind Exec + Trustee"
+  },
+  {
+   "grantee": "Kenneth Walker, et al",
+   "grantor": "Quadt, et al, Raymond L., Indiv",
+   "kind": "C/C Family Sale Lse",
+   "inst_date": "4 13 82",
+   "file_date": "4 15 82",
+   "file_time": "",
+   "book": "216",
+   "page": "5",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kenneth Walker, et al",
+   "grantor": "Quadt, et al, Jean",
+   "kind": "C/C Family Sale Lse",
+   "inst_date": "4 13 82",
+   "file_date": "4 15 82",
+   "file_time": "",
+   "book": "216",
+   "page": "5",
+   "remarks": ""
+  },
+  {
+   "grantee": "Alice L. Snell, trustee, et al",
+   "grantor": "Queen, et al, Annie L., Ind. +",
+   "kind": "Carrier Addl Lse",
+   "inst_date": "1 14 82",
+   "file_date": "6 17 82",
+   "file_time": "",
+   "book": "217",
+   "page": "549",
+   "remarks": "Sr."
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Queen, et al, Sharon",
+   "kind": "R/W Grant",
+   "inst_date": "7 26 82",
+   "file_date": "8 25 82",
+   "file_time": "",
+   "book": "219",
+   "page": "495",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Queen, et al, Annie L., Ind. +",
+   "kind": "R/W Grant",
+   "inst_date": "7 26 82",
+   "file_date": "8 25 82",
+   "file_time": "",
+   "book": "219",
+   "page": "495",
+   "remarks": "Trustee"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Queen, et al, Walter Elvin",
+   "kind": "R/W Grant",
+   "inst_date": "7 26 82",
+   "file_date": "8 25 82",
+   "file_time": "",
+   "book": "219",
+   "page": "495",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. R. Rowan, et al",
+   "grantor": "Qualia, et al, C. F.",
+   "kind": "Assign Lse",
+   "inst_date": "3 23 82",
+   "file_date": "9 7 82",
+   "file_time": "",
+   "book": "220",
+   "page": "3",
+   "remarks": "Amendment"
+  },
+  {
+   "grantee": "Marcia Steiner Gering",
+   "grantor": "Qualls, Ruth",
+   "kind": "Royalty Deed",
+   "inst_date": "11 16 82",
+   "file_date": "11 17 82",
+   "file_time": "",
+   "book": "222",
+   "page": "135",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Quattlebaum, Billy",
+   "kind": "R/W Ease",
+   "inst_date": "11 3 82",
+   "file_date": "1 28 83",
+   "file_time": "",
+   "book": "224",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "RK Petroleum Corp.",
+   "grantor": "Quinn, et al, Jo Ann",
+   "kind": "O,G+M",
+   "inst_date": "1 1 83",
+   "file_date": "3 23 83",
+   "file_time": "",
+   "book": "226",
+   "page": "329",
+   "remarks": ""
+  },
+  {
+   "grantee": "RK Petroleum Corp., et al",
+   "grantor": "Quinn, et al, Jo Ann",
+   "kind": "Rental D/A",
+   "inst_date": "2 1 83",
+   "file_date": "3 23 83",
+   "file_time": "",
+   "book": "226",
+   "page": "334",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. S. Adkins, Jr., et al",
+   "grantor": "Quinn, et al, Ellis M., Jr.",
+   "kind": "Assign Int. in O+G Lse",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. S. Adkin, Jr. et al",
+   "grantor": "Quinn, Jr., et al, Ellis M.",
+   "kind": "Assign. of Int. in O+G Lse",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": ""
+  },
+  {
+   "grantee": "Robert Wayne Quaid",
+   "grantor": "Quaid, et ux, Darrell",
+   "kind": "Gift Deed",
+   "inst_date": "9 19 84",
+   "file_date": "9 24 84",
+   "file_time": "",
+   "book": "245",
+   "page": "715",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Quaid, Darrell",
+   "kind": "Affd. of Possession Non-Prod",
+   "inst_date": "10 1 84",
+   "file_date": "10 4 84",
+   "file_time": "",
+   "book": "246",
+   "page": "270",
+   "remarks": "(Li: Henry Petroleum Corp, Tester #1 Well)"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Quaid, Darrell",
+   "kind": "R.R.E.",
+   "inst_date": "10 25 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "176",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 85 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Many kind-of-instrument entries and some names are hard to read; the readings are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1795,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

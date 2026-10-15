@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 404,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Tracy Lee Timme 1984 Trust",
+   "grantor": "Timme, et al, Eileen Lowery",
+   "kind": "Ex'rs Min D. + Roy D.",
+   "inst_date": "4 26 85",
+   "file_date": "5 2 85",
+   "file_time": "",
+   "book": "255",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Tracy Lee Timme 1984 Trust",
+   "grantor": "Timme, et al, Tracy Lee, Minor",
+   "kind": "Ex'rs Min D. + Roy D.",
+   "inst_date": "4 26 85",
+   "file_date": "5 2 85",
+   "file_time": "",
+   "book": "255",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Tracy Lee Timme 1984 Trust",
+   "grantor": "Timme, et al, Michael Hugh, Minor",
+   "kind": "Ex'rs Min D. + Roy D.",
+   "inst_date": "4 26 85",
+   "file_date": "5 2 85",
+   "file_time": "",
+   "book": "255",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Yeager",
+   "grantor": "Timme, et al, Eileen Lowery, Jr.",
+   "kind": "O,G+M Lse",
+   "inst_date": "4 24 85",
+   "file_date": "6 6 85",
+   "file_time": "",
+   "book": "257",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Yeager",
+   "grantor": "Timme, et al, Tracy Lee, 1984 Tr.",
+   "kind": "O,G+M L",
+   "inst_date": "4 24 85",
+   "file_date": "6 6 85",
+   "file_time": "",
+   "book": "257",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Yeager",
+   "grantor": "Timme, et al, Eileen Lowery, Guardian",
+   "kind": "O,G+M L",
+   "inst_date": "4 24 85",
+   "file_date": "6 6 85",
+   "file_time": "",
+   "book": "257",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Yeager",
+   "grantor": "Timme, et al, Michael Hugh, a minor",
+   "kind": "O,G+M L",
+   "inst_date": "4 24 85",
+   "file_date": "6 6 85",
+   "file_time": "",
+   "book": "257",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martha Alice Chitty Tillett",
+   "grantor": "Tillett, L.C.",
+   "kind": "Assgn.",
+   "inst_date": "10 22 85",
+   "file_date": "12 19 85",
+   "file_time": "",
+   "book": "266",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "EP Operating Co.",
+   "grantor": "Tidmore, et al, Lisa Allbright",
+   "kind": "O,G+M L",
+   "inst_date": "1 6 86",
+   "file_date": "1 27 86",
+   "file_time": "",
+   "book": "269",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barney Mims, et al",
+   "grantor": "Tietz, et al, Frederic A-I-F",
+   "kind": "Release O+G L",
+   "inst_date": "12 30 85",
+   "file_date": "4 14 86",
+   "file_time": "",
+   "book": "272",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sue Alice Slaughter, et al",
+   "grantor": "Teel, et al, James C., Trustee",
+   "kind": "Settlement + Partition Agee",
+   "inst_date": "7 6 71",
+   "file_date": "9 2 86",
+   "file_time": "",
+   "book": "276",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nolan Vogler",
+   "grantor": "Teaff, et ux, E.B.",
+   "kind": "Roy. Deed",
+   "inst_date": "10 6 86",
+   "file_date": "10 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michael Hugh (Timme) Clary",
+   "grantor": "Timme, et al, Eileen Lowery, Exr.",
+   "kind": "Exr. Min + Roy Deed",
+   "inst_date": "6 18 86",
+   "file_date": "12 1 86",
+   "file_time": "",
+   "book": "279",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tracy Lee (Timme) Clary",
+   "grantor": "Timme, et al, Eileen Lowery, Trustee",
+   "kind": "Trustee's Min + Roy Deed",
+   "inst_date": "7 16 86",
+   "file_date": "12 1 86",
+   "file_time": "",
+   "book": "279",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tracy Lee (Timme) Clary",
+   "grantor": "Timme, et al, Tracy Lee, Trust 1984",
+   "kind": "Trustee's Min + Roy Deed",
+   "inst_date": "7 16 86",
+   "file_date": "12 1 86",
+   "file_time": "",
+   "book": "279",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips 66 Natural Gas Co., et al",
+   "grantor": "Tilley, et al, C.M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "11 1 87",
+   "file_date": "10 12 87",
+   "file_time": "",
+   "book": "289",
+   "page": "262",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29. Heading: Direct General Index to Deeds, Martin County, Texas. Two lines (Tiny/King, et al, Frank G., Joint Venture, book 285 pages 189 and 192, dated 5 12 87) are struck through and marked 'Error', so they are omitted. Remaining lines are blank. No filing time column is present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1858,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

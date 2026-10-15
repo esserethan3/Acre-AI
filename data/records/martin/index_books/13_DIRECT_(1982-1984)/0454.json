@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 454,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Byron McGough, trustee",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "Assign",
+   "inst_date": "10 15 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byron McGough, trustee",
+   "grantor": "Walker Exploration, Inc., Gen. Ptr.",
+   "kind": "Assign",
+   "inst_date": "10 15 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc., et al",
+   "grantor": "William Moss Properties, Inc., et al",
+   "kind": "Option & Begin O&L",
+   "inst_date": "6 19 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walker Energy Group, et al",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "Operating Agmt",
+   "inst_date": "8 3 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walker Energy Group, et al",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "Operating Agmt",
+   "inst_date": "6 24 83",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Home Savings & Loan Assn, Midland, Tx",
+   "grantor": "Western State Bank",
+   "kind": "Transfer of Lien",
+   "inst_date": "11 5 84",
+   "file_date": "11 5 84",
+   "file_time": "",
+   "book": "9",
+   "page": "313",
+   "remarks": "See Record; book possibly marked with a prefix"
+  },
+  {
+   "grantee": "O & R Energy Development, Inc., et al",
+   "grantor": "William Moss Properties, Inc.",
+   "kind": "Partial Assign O&G Lse",
+   "inst_date": "5 26 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hal S. Dean",
+   "grantor": "William Moss Properties, Inc.",
+   "kind": "Assign ORR",
+   "inst_date": "5 26 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George Lindahl, III",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "O&R Conveyance",
+   "inst_date": "11 7 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George Lindahl, III",
+   "grantor": "Walker Exploration, Inc., Gen. Ptr.",
+   "kind": "O&R Conveyance",
+   "inst_date": "11 7 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wade Choate",
+   "grantor": "Wade Choate Corp. (Now Choate Co., Inc.)",
+   "kind": "B-C Deed",
+   "inst_date": "12 3 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Walker Energy Group, et al",
+   "kind": "Ratif & Corr Assign",
+   "inst_date": "10 3 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "613",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor given as a single column in practice. Handwriting is hard to read; some entries are approximate. Rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1309,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fch1FgRJU8fAhKNTckiXW8"
+ },
+ "read": "2026-10-15 05:15"
+}

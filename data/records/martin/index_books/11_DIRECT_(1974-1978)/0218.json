@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 218,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hulen Lemon",
+   "grantor": "Kuzmick, et al, R. W.",
+   "kind": "Assignt O-G&L",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hulen Lemon",
+   "grantor": "Kuzmick, et al, Mary Ann",
+   "kind": "Assignt O-G&L",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hulen Lemon",
+   "grantor": "Kuzmick, et al, R. W.",
+   "kind": "Assignt O-G&L",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hulen Lemon",
+   "grantor": "Kuzmick, et al, Mary Ann",
+   "kind": "Assignt O-G&L",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hulen Lemon",
+   "grantor": "Kuzmick, et al, R. W.",
+   "kind": "Assignt O-G&L",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hulen Lemon",
+   "grantor": "Kuzmick, et al, Mary Ann",
+   "kind": "Assignt O-G&L",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hulen Lemon",
+   "grantor": "Kuzmick, et al, R. W.",
+   "kind": "Assignt O-G&L",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hulen Lemon",
+   "grantor": "Kuzmick, et al, Mary Ann",
+   "kind": "Assignt O-G&L",
+   "inst_date": "9 30 78",
+   "file_date": "11 16 78",
+   "file_time": "",
+   "book": "182",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Kuzmick, et al, Clinton J.",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Kuzmick, et al, Thomas M.",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Kuzmick, et al, Stephen W.",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Kuzmick, et al, John S.",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Kuzmick, et al, Mary Ann",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Kuzmick, et al, L. W.",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "11 29 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "744",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Security Bank & Trust Co. of Mt. Carmel, Ill.",
+   "grantor": "Kuzmick, et al, Thomas M.",
+   "kind": "Security Assign",
+   "inst_date": "11 30 78",
+   "file_date": "12 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "855",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 97 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Remainder of page blank. Grantee names and kind abbreviations are read from cursive handwriting and may be imperfect.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1664,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

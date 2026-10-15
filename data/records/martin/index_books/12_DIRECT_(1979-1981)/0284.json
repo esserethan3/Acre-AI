@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 284,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Santa Fe Energy Co.",
+   "grantor": "Oil Development Co. of Texas",
+   "kind": "Stmt. of Name Change",
+   "inst_date": "1 29 79",
+   "file_date": "2 9 79",
+   "file_time": "",
+   "book": "183",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Income Fund-Series 1978-1, et al Damson 1977-78 Natural Gas",
+   "grantor": "Oil Properties Investment Co., et al",
+   "kind": "Assign. & D.T.",
+   "inst_date": "12 31 78",
+   "file_date": "4 19 79",
+   "file_time": "",
+   "book": "185",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. N. Crockett, Inc., et al",
+   "grantor": "Osprey Investment Co., et al, dba Richard O. Arnowitt",
+   "kind": "Assign",
+   "inst_date": "6 19 79",
+   "file_date": "7 25 79",
+   "file_time": "",
+   "book": "186",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. R. Cowan",
+   "grantor": "Oak Royalty Co.",
+   "kind": "O&GL",
+   "inst_date": "9 18 79",
+   "file_date": "9 26 79",
+   "file_time": "",
+   "book": "187",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louis Duque, et al",
+   "grantor": "Odessa Aluminum Mfg. Co., aka H. R. Land, et al",
+   "kind": "Release of Lien",
+   "inst_date": "12 6 79",
+   "file_date": "12 7 79",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olympia Oil Co., Inc., et al",
+   "grantor": "Olympia Oil Co., Inc., et al",
+   "kind": "Assign.",
+   "inst_date": "2 22 80",
+   "file_date": "2 25 80",
+   "file_time": "",
+   "book": "193",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnnie Zimmerman, Indiv. & Ind. Exec., et al",
+   "grantor": "Olix Industries, et al",
+   "kind": "Lse. O&G M&L",
+   "inst_date": "6 7 79",
+   "file_date": "4 21 80",
+   "file_time": "",
+   "book": "195",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L H Petroleum Corp.",
+   "grantor": "Grand Lodge of the Ind. Order of the Odd Fellows of the State of Texas",
+   "kind": "O&G M&L",
+   "inst_date": "8 22 80",
+   "file_date": "10 16 80",
+   "file_time": "",
+   "book": "201",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ensource, Inc.",
+   "grantor": "Oppenheimer Oil + Gas, Inc.",
+   "kind": "Assign. & P.O.A.",
+   "inst_date": "7 1 81",
+   "file_date": "10 23 81",
+   "file_time": "",
+   "book": "211",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ensource, Inc.",
+   "grantor": "Oppenheimer Oil + Gas, Inc.",
+   "kind": "Assign. & P.O.A.",
+   "inst_date": "7 1 81",
+   "file_date": "10 23 81",
+   "file_time": "",
+   "book": "211",
+   "page": "459",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 105, Direct General Index to Deeds, Martin County, Texas. Grantor column is split into surname and given name but entries are written across as company names. No filing times. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1172,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

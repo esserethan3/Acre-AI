@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 285,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Palmer, et al, Helen J.",
+   "kind": "Affid of Heirship",
+   "inst_date": "3 5 79",
+   "file_date": "3 19 79",
+   "file_time": "",
+   "book": "184",
+   "page": "359",
+   "remarks": "In Re: Robert Daniel Heffernan, decd"
+  },
+  {
+   "grantee": "Carlton Beal",
+   "grantor": "Palma, Ellen H.",
+   "kind": "Assign",
+   "inst_date": "10 4 78",
+   "file_date": "4 2 79",
+   "file_time": "",
+   "book": "184",
+   "page": "607",
+   "remarks": ""
+  },
+  {
+   "grantee": "Carlton Beal",
+   "grantor": "Palma, Ellen H.",
+   "kind": "Re-assign",
+   "inst_date": "10 4 78",
+   "file_date": "10 8 79",
+   "file_time": "",
+   "book": "188",
+   "page": "185",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gary W. Whitlow",
+   "grantor": "Painter, et ux, C.G.",
+   "kind": "O&G M L",
+   "inst_date": "9 5 78",
+   "file_date": "11 9 79",
+   "file_time": "",
+   "book": "189",
+   "page": "266",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Safford, et al, Fae",
+   "kind": "Affid of Title",
+   "inst_date": "3 17 80",
+   "file_date": "3 20 80",
+   "file_time": "",
+   "book": "194",
+   "page": "257",
+   "remarks": "In Re: W. L. Pickens, etal"
+  },
+  {
+   "grantee": "The Housing Authority of the City of Stanton",
+   "grantor": "Pace, et al, Homer E.",
+   "kind": "WD",
+   "inst_date": "8 1 80",
+   "file_date": "8 5 80",
+   "file_time": "",
+   "book": "199",
+   "page": "407",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clemente Villa, Jr. et ux",
+   "grantor": "Padilla, et al, Humberto",
+   "kind": "WD",
+   "inst_date": "8 27 80",
+   "file_date": "9 5 80",
+   "file_time": "",
+   "book": "200",
+   "page": "357",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clemente Villa, Jr. et ux",
+   "grantor": "Padilla, et al, Cresencio",
+   "kind": "WD",
+   "inst_date": "8 27 80",
+   "file_date": "9 5 80",
+   "file_time": "",
+   "book": "200",
+   "page": "357",
+   "remarks": ""
+  },
+  {
+   "grantee": "Clemente Villa, Jr. et ux",
+   "grantor": "Padilla, et al, Joe",
+   "kind": "WD",
+   "inst_date": "8 27 80",
+   "file_date": "9 5 80",
+   "file_time": "",
+   "book": "200",
+   "page": "357",
+   "remarks": ""
+  },
+  {
+   "grantee": "Juanita Vasquez Lopez",
+   "grantor": "Padron, et al, Herminia",
+   "kind": "WD",
+   "inst_date": "5 8 80",
+   "file_date": "12 3 80",
+   "file_time": "",
+   "book": "202",
+   "page": "387",
+   "remarks": ""
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Padilla, et ux, Jose",
+   "kind": "O&G M L",
+   "inst_date": "5 13 81",
+   "file_date": "7 24 81",
+   "file_time": "",
+   "book": "209",
+   "page": "9",
+   "remarks": ""
+  },
+  {
+   "grantee": "Gary W. Whitlow",
+   "grantor": "Painter, C.G.",
+   "kind": "O&G+M L",
+   "inst_date": "7 15 81",
+   "file_date": "8 18 81",
+   "file_time": "",
+   "book": "209",
+   "page": "643",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 67. Heading: Direct General Index to Deeds, Martin County, Texas. No time-of-filing columns. Entries are P surnames (Palmer to Painter). Description column says 'See Record' on all lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1201,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

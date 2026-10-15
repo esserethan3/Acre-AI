@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 385,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Leon Jeffcoat, Trustee",
+   "grantor": "Stonfort, et al, Dorothy",
+   "kind": "O,G+M Lse",
+   "inst_date": "4 23 84",
+   "file_date": "7 23 84",
+   "file_time": "",
+   "book": "243",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rita Mae Linkstone",
+   "grantor": "Stark, et al, John",
+   "kind": "W.D.",
+   "inst_date": "7 31 84",
+   "file_date": "8 1 84",
+   "file_time": "",
+   "book": "243",
+   "page": "535",
+   "remarks": "See Record; By 6-2-9"
+  },
+  {
+   "grantee": "Eddon Co., H.S.A.",
+   "grantor": "Stanfill Management Trust, et al, Lovice",
+   "kind": "O+G Lse",
+   "inst_date": "7 16 84",
+   "file_date": "8 9 84",
+   "file_time": "",
+   "book": "244",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corporation",
+   "grantor": "Stanfill Management Tr., Lovice, et al",
+   "kind": "O+G Lse",
+   "inst_date": "7 16 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "257",
+   "remarks": "See Record; Cause No. 3,925 - Shell Oil Corp. & John A. Stanfill, et al"
+  },
+  {
+   "grantee": "Parallel Petroleum Corp.",
+   "grantor": "Stephenson, Doris, Receiver, et al",
+   "kind": "O,G+M Lse",
+   "inst_date": "10 12 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "635",
+   "remarks": "See Record; In Re: Estate of Geo. D. Kidd, Decd"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Stillwell, Hazel",
+   "kind": "Affid. of Heirship",
+   "inst_date": "10 6 84",
+   "file_date": "11 7 84",
+   "file_time": "",
+   "book": "247",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amber Energy, Inc.",
+   "grantor": "Stewart, et al, Fred",
+   "kind": "O,G+M Lse",
+   "inst_date": "12 10 84",
+   "file_date": "12 11 84",
+   "file_time": "",
+   "book": "249",
+   "page": "81",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas. Page number 21 handwritten at top left. Handwriting is hard to read, so some names and kinds are approximate. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 846,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AD16HQihrsuYgQeuiYtgJE"
+ },
+ "read": "2026-10-15 05:15"
+}

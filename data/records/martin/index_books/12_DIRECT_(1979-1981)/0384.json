@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 384,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gulf Energy Producing Co.",
+   "grantor": "Tidier, et vir, Allene Kaderli",
+   "kind": "O,G&M L",
+   "inst_date": "6 27 79",
+   "file_date": "7 30 79",
+   "file_time": "",
+   "book": "186",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Terrell, Gladys",
+   "kind": "O,G&M L",
+   "inst_date": "12 11 79",
+   "file_date": "1 18 80",
+   "file_time": "",
+   "book": "191",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Tidier, et vir, Allene Kaderli",
+   "kind": "O,G&M L",
+   "inst_date": "5 23 80",
+   "file_date": "6 5 80",
+   "file_time": "",
+   "book": "197",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eugene G. Clements, et ux",
+   "grantor": "Terry, et al, Samuel C., atty-in-fact",
+   "kind": "Surrender of O&G L",
+   "inst_date": "9 15 80",
+   "file_date": "9 22 80",
+   "file_time": "",
+   "book": "200",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eufemia Aguirre",
+   "grantor": "Tenenuque, et al, Anita",
+   "kind": "Qc Deed",
+   "inst_date": "9 18 80",
+   "file_date": "10 3 80",
+   "file_time": "",
+   "book": "201",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Paul K. Jones, et ux",
+   "grantor": "Terry, et al, Samuel C., A-I-F",
+   "kind": "Partial Surrender O&G L",
+   "inst_date": "12 29 80",
+   "file_date": "2 16 81",
+   "file_time": "",
+   "book": "204",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ben T. Hale, et ux",
+   "grantor": "Terry, Samuel C., A-I-F",
+   "kind": "Surrender O&G L",
+   "inst_date": "1 13 81",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Terrell, et vir, (Mary Agnes Hourigan)",
+   "kind": "O,G&M L",
+   "inst_date": "5 4 81",
+   "file_date": "5 20 81",
+   "file_time": "",
+   "book": "207",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Robert Creech",
+   "grantor": "Tidier, et al, Allene Kaderli",
+   "kind": "Subord. Agree.",
+   "inst_date": "5 18 81",
+   "file_date": "6 11 81",
+   "file_time": "",
+   "book": "207",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edgar S. Keefe",
+   "grantor": "Tidier, et vir, Allene Kaderli",
+   "kind": "O,G&M L",
+   "inst_date": "5 5 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton, TX",
+   "grantor": "Tidier, et al, Allene Kaderli",
+   "kind": "Assign. Lien",
+   "inst_date": "7 1 81",
+   "file_date": "7 22 81",
+   "file_time": "",
+   "book": "208",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Terrell, et al, Gladys",
+   "kind": "Ratif. O,G&M L",
+   "inst_date": "10 1 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "166",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31 of Direct General Index to Deeds, Martin County, Texas. The 'Description of Land' column holds 'See Record' on every line, which I put in remarks. The filing-time columns are absent. Handwriting is hard to read in places, so some names are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1342,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V57QaMzZ2mDpAgScsefhkX"
+ },
+ "read": "2026-10-15 05:15"
+}

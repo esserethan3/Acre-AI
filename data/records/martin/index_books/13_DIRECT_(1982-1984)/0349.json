@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 349,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mike Davidson",
+   "grantor": "Russell, Dale Lane",
+   "kind": "W.D.",
+   "inst_date": "9 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum, Inc",
+   "grantor": "Runge, et al, Carl, Jr., Ind. & A-I-F",
+   "kind": "OG&MX",
+   "inst_date": "7 30 84",
+   "file_date": "9 27 84",
+   "file_time": "",
+   "book": "246",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum, Inc",
+   "grantor": "Runge, et al, Lydia",
+   "kind": "OG&MX",
+   "inst_date": "7 30 84",
+   "file_date": "9 27 84",
+   "file_time": "",
+   "book": "246",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hanley Petroleum, Inc",
+   "grantor": "Runge, et al, Thos M",
+   "kind": "OG&MX",
+   "inst_date": "7 30 84",
+   "file_date": "9 27 84",
+   "file_time": "",
+   "book": "246",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Ryan, et al, William S.",
+   "kind": "Assign. of ORRI",
+   "inst_date": "8 27 84",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cima Exploration, Inc.",
+   "grantor": "Rust, Dee E.",
+   "kind": "Assign",
+   "inst_date": "10 1 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Russell, Donna Helen Hanzry",
+   "kind": "OG&MX",
+   "inst_date": "10 22 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eastman Oil Co",
+   "grantor": "Runge, Carl, Jr.",
+   "kind": "OG&MX",
+   "inst_date": "10 3 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "694",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eastman Oil Co.",
+   "grantor": "Runge, et al Lydia M. By A-I-F",
+   "kind": "OG&MX",
+   "inst_date": "10 16 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eastman Oil Co.",
+   "grantor": "Runge, et al, Carl, Jr., Ind. & A-I-F",
+   "kind": "OG&MX",
+   "inst_date": "10 16 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eastman Oil Co.",
+   "grantor": "Runge, et al, Thomas M.",
+   "kind": "OG&MX",
+   "inst_date": "10 16 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dolphin Pools, etal",
+   "grantor": "Rutherford, etal, Johnny",
+   "kind": "MM Lse",
+   "inst_date": "12 13 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "389",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 97 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; grantor surname and given name in separate columns. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1265,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XSrCrJPxexTthQ8hP7ge4d"
+ },
+ "read": "2026-10-15 05:15"
+}

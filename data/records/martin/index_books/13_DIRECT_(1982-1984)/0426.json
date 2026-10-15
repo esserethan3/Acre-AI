@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 426,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Vogler, David L.",
+   "kind": "R/W Easmt",
+   "inst_date": "11 18 81",
+   "file_date": "1 22 82",
+   "file_time": "",
+   "book": "213",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp",
+   "grantor": "Voorhies, et al, Sylvia S., Trustee",
+   "kind": "O.B.G. N.S.",
+   "inst_date": "8 4 82",
+   "file_date": "10 28 82",
+   "file_time": "",
+   "book": "221",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp, et al",
+   "grantor": "Voorhies, et al, Sylvia S., Trustee",
+   "kind": "R.D.O.",
+   "inst_date": "8 12 82",
+   "file_date": "10 28 82",
+   "file_time": "",
+   "book": "221",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Voorhies, et al, Sylvia S., Trustee",
+   "kind": "Assignmt",
+   "inst_date": "2 16 83",
+   "file_date": "5 12 83",
+   "file_time": "",
+   "book": "227",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evmar Oil Corp",
+   "grantor": "Voss, Jr., Don H.",
+   "kind": "Assignt Agreement",
+   "inst_date": "3 3 83",
+   "file_date": "7 5 83",
+   "file_time": "",
+   "book": "229",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evmar Oil Corp",
+   "grantor": "Voss, Nina P.",
+   "kind": "Assignt Agreement",
+   "inst_date": "3 3 83",
+   "file_date": "7 7 83",
+   "file_time": "",
+   "book": "229",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Vogler, Henry",
+   "kind": "Pipeline Easement",
+   "inst_date": "8 22 83",
+   "file_date": "8 30 83",
+   "file_time": "",
+   "book": "231",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd Smith",
+   "grantor": "Vutech, Bobby",
+   "kind": "Power Atty.",
+   "inst_date": "10 3 83",
+   "file_date": "12 27 83",
+   "file_time": "",
+   "book": "235",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald B. Keston, et ux",
+   "grantor": "Vutech, et al, Bobby",
+   "kind": "W.D.",
+   "inst_date": "1 6 84",
+   "file_date": "2 8 84",
+   "file_time": "",
+   "book": "237",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarrell W. Hedrick, et al",
+   "grantor": "Vutech, et al, Bobby, By Atty",
+   "kind": "W.D.",
+   "inst_date": "5 1 84",
+   "file_date": "5 16 84",
+   "file_time": "",
+   "book": "240",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Vogler, et al, Henry",
+   "kind": "Pipeline Easement",
+   "inst_date": "7 31 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "801",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Telephone & Telegraph Co.",
+   "grantor": "Vogler, Henry",
+   "kind": "R/W Easmt",
+   "inst_date": "8 29 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. S. Adkins Jr., et al",
+   "grantor": "Voss, et al, Steve C.",
+   "kind": "Assignmt in O&G Lse",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edd Vogler, et al",
+   "grantor": "Vogler, et al, Edd",
+   "kind": "O+GL",
+   "inst_date": "9 17 84",
+   "file_date": "9 19 84",
+   "file_time": "",
+   "book": "245",
+   "page": "623",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47 of Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No hour/minute columns. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1476,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AD16HQihrsuYgQeuiYtgJE"
+ },
+ "read": "2026-10-15 05:15"
+}

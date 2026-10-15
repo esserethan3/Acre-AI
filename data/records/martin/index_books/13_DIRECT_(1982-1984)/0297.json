@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 297,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Northey, et vir, Mrs. Gilbert",
+   "kind": "O,G+M Lse.",
+   "inst_date": "7 30 81",
+   "file_date": "1 13 82",
+   "file_time": "",
+   "book": "213",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil + Minerals Corp., et al",
+   "grantor": "Northcutt, et al, W/H/O Preston G.",
+   "kind": "Rental D/O",
+   "inst_date": "3 4 82",
+   "file_date": "5 5 82",
+   "file_time": "",
+   "book": "216",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sammuel L. Norris",
+   "grantor": "Norris, Kerry L.",
+   "kind": "Spec. W.D.",
+   "inst_date": "5 7 82",
+   "file_date": "5 27 82",
+   "file_time": "",
+   "book": "217",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. B. White, Jr.",
+   "grantor": "Nolen, Lynn D.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 24 82",
+   "file_date": "6 21 82",
+   "file_time": "",
+   "book": "217",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank B. Haughton, Jr.",
+   "grantor": "Norris, et al, Myrle Kilpatrick",
+   "kind": "O+M Lse.",
+   "inst_date": "6 8 82",
+   "file_date": "7 21 82",
+   "file_time": "",
+   "book": "218",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank B. Haughton, Jr.",
+   "grantor": "Norris, et al, Marvin C.",
+   "kind": "O+M Lse.",
+   "inst_date": "6 8 82",
+   "file_date": "7 21 82",
+   "file_time": "",
+   "book": "218",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dan Saunders",
+   "grantor": "Nolen, Carl E.",
+   "kind": "W.D.",
+   "inst_date": "7 19 82",
+   "file_date": "7 22 82",
+   "file_time": "",
+   "book": "218",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil & Minerals Corp.",
+   "grantor": "Norman, Mark W.",
+   "kind": "Assign. O,G+M L.",
+   "inst_date": "11 14 79",
+   "file_date": "8 9 82",
+   "file_time": "",
+   "book": "219",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ola Jewell Hare",
+   "grantor": "Nolen, Carl E.",
+   "kind": "M.D.",
+   "inst_date": "2 14 83",
+   "file_date": "2 17 83",
+   "file_time": "",
+   "book": "225",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Elec. Corp. Inc.",
+   "grantor": "Norman, H. S.",
+   "kind": "R.O.W. Easmt.",
+   "inst_date": "3 10 83",
+   "file_date": "4 19 83",
+   "file_time": "",
+   "book": "227",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wanda P. Norman",
+   "grantor": "Norman, John V.",
+   "kind": "Roy. Deed",
+   "inst_date": "4 21 83",
+   "file_date": "5 2 83",
+   "file_time": "",
+   "book": "227",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raymond Lee Nolles, et al",
+   "grantor": "Nolles, et al, Raymond Lee",
+   "kind": "Contract of Sale + Purchase",
+   "inst_date": "6 20 83",
+   "file_date": "6 13 83",
+   "file_time": "",
+   "book": "228",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy B. Baker, et al",
+   "grantor": "Newlin, et ux, Claude N.",
+   "kind": "W.D.",
+   "inst_date": "7 19 83",
+   "file_date": "7 19 83",
+   "file_time": "",
+   "book": "230",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sleder Acres, Inc.",
+   "grantor": "Norton, J. L.",
+   "kind": "Min. D.",
+   "inst_date": "9 20 83",
+   "file_date": "9 26 83",
+   "file_time": "",
+   "book": "232",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William Moss Properties, Inc.",
+   "grantor": "Norest, et ux, R. A.",
+   "kind": "O,G+M",
+   "inst_date": "6 1 83",
+   "file_date": "10 12 83",
+   "file_time": "",
+   "book": "233",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holly Energy, Inc.",
+   "grantor": "Norman, et al Curtis Norman 4/4/10, Curtis Norman, dec'd",
+   "kind": "Assign. O,G+M",
+   "inst_date": "9 14 83",
+   "file_date": "11 14 83",
+   "file_time": "",
+   "book": "234",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas American Bank/126 North, NA, Lubbock, et al",
+   "grantor": "Nolen, et al, D. A.",
+   "kind": "Declaration of Earned Acreage",
+   "inst_date": "9 30 83",
+   "file_date": "12 5 83",
+   "file_time": "",
+   "book": "234",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas American Bank/126 North, NA, Lubbock, et al",
+   "grantor": "Nolen, et al, D. A.",
+   "kind": "Declaration of Earned Acreage",
+   "inst_date": "9 30 83",
+   "file_date": "12 5 83",
+   "file_time": "",
+   "book": "234",
+   "page": "572",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deann Mgee, +Co.",
+   "grantor": "Northey, Joyce",
+   "kind": "O,G+M",
+   "inst_date": "3 19 84",
+   "file_date": "5 8 84",
+   "file_time": "",
+   "book": "240",
+   "page": "276",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James B. Lewis Lewis Oil Co.",
+   "grantor": "Norman, George D.",
+   "kind": "Rel. O,G+M",
+   "inst_date": "9 10 84",
+   "file_date": "10 30 84",
+   "file_time": "",
+   "book": "247",
+   "page": "171",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 59, Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land, No. of Acres, Kind of Instrument; no filing time column. Handwriting is hard to read; several entries are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 2151,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01U1pT5RoR13Y7swiKYtUMub"
+ },
+ "read": "2026-10-15 05:15"
+}

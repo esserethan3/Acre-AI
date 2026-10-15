@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 448,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Woodad, Cecil Mary Alice, Jr. Ri. Hill",
+   "kind": "Declaration",
+   "inst_date": "9 1 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Woody, Jr. et al, J. N.",
+   "kind": "Easement",
+   "inst_date": "8 20 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Woody, Houston, et al.",
+   "kind": "Easement",
+   "inst_date": "8 20 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Woody, et al, John Cal",
+   "kind": "Easement",
+   "inst_date": "8 20 84",
+   "file_date": "9 13 84",
+   "file_time": "",
+   "book": "245",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George L. Gibson",
+   "grantor": "Wolk, Elizabeth",
+   "kind": "Ratif. O+G Lse",
+   "inst_date": "8 29 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J R Gas, Inc.",
+   "grantor": "Woodside, Mark",
+   "kind": "Assign. Lease",
+   "inst_date": "8 1 84",
+   "file_date": "10 2 84",
+   "file_time": "",
+   "book": "246",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southwest Royalties, Inc.",
+   "grantor": "Hammack II, W. H. Deceased et al Tertiary",
+   "kind": "Partial Assign. O,G+M Lse",
+   "inst_date": "9 5 84",
+   "file_date": "11 6 84",
+   "file_time": "",
+   "book": "247",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Woodward, John",
+   "kind": "Pipeline Easement",
+   "inst_date": "10 15 84",
+   "file_date": "11 16 84",
+   "file_time": "",
+   "book": "248",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Wooten, John E., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "10 30 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "121",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas. Page number 63 handwritten at top right. Grantor surnames begin with W. Handwriting is difficult to read, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 958,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AD16HQihrsuYgQeuiYtgJE"
+ },
+ "read": "2026-10-15 05:15"
+}

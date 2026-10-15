@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 216,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Apex Oil Corporation",
+   "grantor": "Kretschmer, Grace Ann",
+   "kind": "Okms2",
+   "inst_date": "5 16 74",
+   "file_date": "6 28 74",
+   "file_time": "",
+   "book": "155",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Krafve, Richard E., decd.",
+   "kind": "C/R Probate",
+   "inst_date": "12 3 76",
+   "file_date": "12 13 76",
+   "file_time": "",
+   "book": "171",
+   "page": "48",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Krafve, Virginia H., decd.",
+   "kind": "C/R Probate",
+   "inst_date": "12 3 76",
+   "file_date": "12 13 76",
+   "file_time": "",
+   "book": "171",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Andres Valles, etux",
+   "grantor": "Kruyenbuhl, et al, Shirley",
+   "kind": "WD",
+   "inst_date": "12 1 76",
+   "file_date": "1 28 77",
+   "file_time": "",
+   "book": "171",
+   "page": "933",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Krueger, et al, William by AIF",
+   "kind": "Release O&G L",
+   "inst_date": "5 16 77",
+   "file_date": "5 23 77",
+   "file_time": "",
+   "book": "173",
+   "page": "629",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp.",
+   "grantor": "Krueger, et al, William by AIF",
+   "kind": "Release O&G L",
+   "inst_date": "5 16 77",
+   "file_date": "5 23 77",
+   "file_time": "",
+   "book": "173",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp.",
+   "grantor": "Krueger, et al, William by AIF",
+   "kind": "Release O&G L",
+   "inst_date": "5 16 77",
+   "file_date": "5 23 77",
+   "file_time": "",
+   "book": "173",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Kretschmer, Grace S.",
+   "kind": "O&G ML",
+   "inst_date": "9 15 77",
+   "file_date": "10 11 77",
+   "file_time": "",
+   "book": "175",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "(The Public)",
+   "grantor": "Kreps, et al, William E. & Edna D. Memorial Trust",
+   "kind": "Affid.",
+   "inst_date": "11 1 77",
+   "file_date": "11 7 77",
+   "file_time": "",
+   "book": "176",
+   "page": "160",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 95. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column split into surname and given name. Handwritten; some readings uncertain (kinds of instrument, surnames). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 975,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

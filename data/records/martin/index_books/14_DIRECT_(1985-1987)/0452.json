@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 452,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jay Bowden, et al.",
+   "grantor": "Welfork, et al, Juanita",
+   "kind": "Unit Agreement",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.C. Kimball",
+   "grantor": "Wehefork, Jerit Neal",
+   "kind": "O,G+M",
+   "inst_date": "9 11 87",
+   "file_date": "9 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Wolf, Ilsa B., Decd",
+   "kind": "C/C Probate",
+   "inst_date": "9 24 87",
+   "file_date": "10 23 87",
+   "file_time": "",
+   "book": "289",
+   "page": "568",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gwen F. Wood",
+   "grantor": "Wood, Arthur L.",
+   "kind": "M.D.",
+   "inst_date": "11 4 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gwen F Wood",
+   "grantor": "Wood, Arthur L",
+   "kind": "M.D.",
+   "inst_date": "11 4 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "313",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Page number 63 handwritten at top right. Columns include Description of Land or Addition and No. of Acres or Lot or Blk (blank); the 'See Record' entries are from the description column. No filing time column. Rest of page is blank. Handwriting is hard to read for the surnames in rows 1-3.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 608,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 196,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. William Cone",
+   "grantor": "Jackson, et ux, H. A.",
+   "kind": "O&M L",
+   "inst_date": "1 22 74",
+   "file_date": "2 13 74",
+   "file_time": "",
+   "book": "152",
+   "page": "392",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coahoma State Bank",
+   "grantor": "Jarnagin, Mel",
+   "kind": "Transfer M&M L",
+   "inst_date": "3 14 74",
+   "file_date": "3 15 74",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. William Cone",
+   "grantor": "James, et al, Cora",
+   "kind": "O&M L",
+   "inst_date": "2 12 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. Williams Cone",
+   "grantor": "Jackson, Georgia",
+   "kind": "O&M L",
+   "inst_date": "3 15 74",
+   "file_date": "5 7 74",
+   "file_time": "",
+   "book": "154",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. L. Threewhanger, et ux",
+   "grantor": "James, et ux, Eddie C.",
+   "kind": "W D",
+   "inst_date": "11 25 74",
+   "file_date": "11 26 74",
+   "file_time": "",
+   "book": "158",
+   "page": "745",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Jackson, et al, John L. Indiv (by Indep. Exec.)",
+   "kind": "Rental DO",
+   "inst_date": "5 13 75",
+   "file_date": "7 25 75",
+   "file_time": "",
+   "book": "162",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Jackson, et al, Est. of Connie L. (decd) (Indep. Exec.)",
+   "kind": "Rental DO",
+   "inst_date": "5 13 75",
+   "file_date": "7 25 75",
+   "file_time": "",
+   "book": "162",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Jackson, et al, John L. Indiv (by Indep. Exec.)",
+   "kind": "Rental DO",
+   "inst_date": "5 13 75",
+   "file_date": "7 25 75",
+   "file_time": "",
+   "book": "162",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Jackson, et al, Est. of Connie L. (decd)",
+   "kind": "Rental DO",
+   "inst_date": "5 13 75",
+   "file_date": "7 25 75",
+   "file_time": "",
+   "book": "162",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard O. Hanousek & atty-in-fact Agent",
+   "grantor": "Jacob, et al, Ronald J.",
+   "kind": "Agency Agmt & POA",
+   "inst_date": "4 20 76",
+   "file_date": "7 7 76",
+   "file_time": "",
+   "book": "168",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blanche E. James",
+   "grantor": "James, Newlin C.",
+   "kind": "W D",
+   "inst_date": "9 17 76",
+   "file_date": "10 6 76",
+   "file_time": "",
+   "book": "169",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp",
+   "grantor": "Jacobs, et al, Raymond C.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 7 76",
+   "file_time": "",
+   "book": "169",
+   "page": "656",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp",
+   "grantor": "Jacobs, et al, Rosazette L.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 7 76",
+   "file_time": "",
+   "book": "169",
+   "page": "656",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don K. Jackson, et al",
+   "grantor": "Jackson, et al, Don K.",
+   "kind": "Exp. of Lse",
+   "inst_date": "6 30 76",
+   "file_date": "10 7 76",
+   "file_time": "",
+   "book": "169",
+   "page": "686",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp",
+   "grantor": "Jackson, Donald K.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 7 76",
+   "file_time": "",
+   "book": "169",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amco Energy Corp",
+   "grantor": "Jakubcik, Antonin",
+   "kind": "Assign O&G L",
+   "inst_date": "6 30 76",
+   "file_date": "10 13 76",
+   "file_time": "",
+   "book": "170",
+   "page": "74",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Jacobs, Myron C. decd",
+   "kind": "C/C Probate",
+   "inst_date": "10 8 76",
+   "file_date": "10 25 76",
+   "file_time": "",
+   "book": "170",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Jacobs, Myron C. Sr. decd",
+   "kind": "C/C Order",
+   "inst_date": "10 25 76",
+   "file_date": "10 25 76",
+   "file_time": "",
+   "book": "170",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert J. Galloway, et al",
+   "grantor": "Jacob, et al, Ronald J.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "1 1 77",
+   "file_date": "3 29 77",
+   "file_time": "",
+   "book": "172",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James R. Hensen, et ux",
+   "grantor": "James, Virginia L.",
+   "kind": "W D",
+   "inst_date": "6 28 77",
+   "file_date": "6 28 77",
+   "file_time": "",
+   "book": "174",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally Oil Co., Inc.",
+   "grantor": "Jaffe, et ux, Henry L.",
+   "kind": "Assign O&G L",
+   "inst_date": "2 14 78",
+   "file_date": "2 23 78",
+   "file_time": "",
+   "book": "178",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guy H. Spinks, et al",
+   "grantor": "Jamison, et al, J. H.",
+   "kind": "M&M L",
+   "inst_date": "10 16 78",
+   "file_date": "12 11 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "125",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 77 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames Jack- to Jam-. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2278,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

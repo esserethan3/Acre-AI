@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 212,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "James W. Brock, et al",
+   "grantor": "Kingrea, et al, George W.",
+   "kind": "Partial assign. O&G L",
+   "inst_date": "9 1 78",
+   "file_date": "10 9 78",
+   "file_time": "",
+   "book": "181",
+   "page": "339",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 89 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Only one entry on the page; the rest of the lines are blank. The description column reads 'See Record' and the acres column is blank. The kind of instrument is hard to read and may be 'Partial assign. O&G L.'",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 219,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

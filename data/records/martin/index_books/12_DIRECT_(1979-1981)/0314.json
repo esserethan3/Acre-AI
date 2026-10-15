@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 314,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Ratliff, Dr Charles",
+   "kind": "Trasp. Affid.",
+   "inst_date": "1 22 81",
+   "file_date": "1 23 81",
+   "file_time": "",
+   "book": "203",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ratliff, Est. J C, Jr, Dec'd",
+   "kind": "Trasp. Affid.",
+   "inst_date": "1 22 81",
+   "file_date": "1 23 81",
+   "file_time": "",
+   "book": "203",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Rash, James L., Jr. a A-I-F",
+   "kind": "Grant of Easement",
+   "inst_date": "2 2 81",
+   "file_date": "2 17 81",
+   "file_time": "",
+   "book": "204",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William A. Chalfant",
+   "grantor": "Ray, et al, G. F. Jr., Indiv, Trustee",
+   "kind": "O,G&M Lse.",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William A. Chalfant",
+   "grantor": "Ray, et al, Ruth Trust",
+   "kind": "O,G&M Lse.",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William A. Chalfant",
+   "grantor": "Ray, et al, G. F. Sr. by A-I-F",
+   "kind": "O,G&M Lse.",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William A. Chalfant",
+   "grantor": "Ray, et al, Martha Harris",
+   "kind": "O,G&M Lse.",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William A. Chalfant",
+   "grantor": "Ray, et al, G. F. Jr., Indiv, Trustee",
+   "kind": "O,G&M Lse.",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William A. Chalfant",
+   "grantor": "Ray, et al, Ruth Trust",
+   "kind": "O,G&M Lse.",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William A. Chalfant",
+   "grantor": "Ray, et al, G. F. Sr. by A-I-F",
+   "kind": "O,G&M Lse.",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William A. Chalfant",
+   "grantor": "Ray, et al, Martha Harris",
+   "kind": "O,G&M Lse.",
+   "inst_date": "3 20 81",
+   "file_date": "4 21 81",
+   "file_time": "",
+   "book": "206",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Ray, Ruth, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "5 8 80",
+   "file_date": "7 17 81",
+   "file_time": "",
+   "book": "208",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sapon Oil Co.",
+   "grantor": "Raynes, Ruby-Trust",
+   "kind": "O,G&M",
+   "inst_date": "7 27 81",
+   "file_date": "9 3 81",
+   "file_time": "",
+   "book": "210",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruby Raynes, et al",
+   "grantor": "Raynes, et al, Ruby",
+   "kind": "Ex. of Trust",
+   "inst_date": "2 27 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "675",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 89. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the ditto grantee/instrument values were expanded. No filing time column is present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1491,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Y6GXfSwxnmARmg4v24LnZb"
+ },
+ "read": "2026-10-15 05:15"
+}

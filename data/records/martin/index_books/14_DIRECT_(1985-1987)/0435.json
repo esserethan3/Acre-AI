@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 435,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robert Grothe, et ux",
+   "grantor": "Weinbaum, et al, Ernstein",
+   "kind": "Roy. Deed",
+   "inst_date": "11 30 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shell Western E & P Inc.",
+   "grantor": "Wiggins, et al A-T-F, Roger",
+   "kind": "Assign. O+G&M",
+   "inst_date": "12 4 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "209",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'DIRECT GENERAL INDEX TO DEEDS \u2014 Martin County, Texas', page number 55 handwritten at top right. Columns on the page: Grantor (Surname, Given Name), Grantee, Description of Land or Addition, No. of Acres or Lot or Blk, Kind of Instrument, Date of Instrument, Date of Filing (no time columns), Book, Page. Only two entries; the rest of the page is blank. The description column reads 'See Record' for both entries. Handwriting is uncertain for the first grantor surname (read as 'Weinbaum, et al') and for the 'Kind' of the second entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 438,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

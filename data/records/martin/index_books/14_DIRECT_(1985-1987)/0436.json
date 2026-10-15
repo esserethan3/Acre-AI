@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 436,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Robert Grothe, et ux",
+   "grantor": "Weinkauf, et al, Ernstein",
+   "kind": "Roy. Deed",
+   "inst_date": "11 30 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shell Western E+P Inc.",
+   "grantor": "Wiggins, et al A-I-F, Roger",
+   "kind": "Assign. O+G&",
+   "inst_date": "12 4 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "209",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas. Page number 55 at top right. Only two entries; the rest of the page is blank. The Description of Land column reads 'See Record' for both, and I put that in remarks. The page has no hour/minute columns. The grantor surnames and the kind of instrument on line 2 are uncertain readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 339,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0192yfGHQGLH4N19eMKjKyop"
+ },
+ "read": "2026-10-15 05:15"
+}

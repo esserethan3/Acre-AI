@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 245,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Eva Mae Cook",
+   "grantor": "Manning, et al, Ina Corene",
+   "kind": "WD",
+   "inst_date": "3 5 74",
+   "file_date": "5 8 74",
+   "file_time": "",
+   "book": "154",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eva Mae Cook",
+   "grantor": "Manning, et al, Ina Corene",
+   "kind": "WD",
+   "inst_date": "3 8 74",
+   "file_date": "5 8 74",
+   "file_time": "",
+   "book": "154",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kim-Brant Oil Company",
+   "grantor": "Manaugh, etap, J. W.",
+   "kind": "Assgn.",
+   "inst_date": "5 17 74",
+   "file_date": "5 30 74",
+   "file_time": "",
+   "book": "155",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Company",
+   "grantor": "Mancill, et al, Jerry Eugene",
+   "kind": "O,G+M L",
+   "inst_date": "9 17 74",
+   "file_date": "10 28 74",
+   "file_time": "",
+   "book": "158",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Company",
+   "grantor": "Mancill, et al, James Thornton",
+   "kind": "O,G+M L",
+   "inst_date": "9 17 74",
+   "file_date": "10 28 74",
+   "file_time": "",
+   "book": "158",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Company",
+   "grantor": "Mancill, et al, Billy Kirk",
+   "kind": "O,G+M L",
+   "inst_date": "9 17 74",
+   "file_date": "10 28 74",
+   "file_time": "",
+   "book": "158",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charlie DeWayne Stokes, et al",
+   "grantor": "Manaugh, et al, Jacque W.",
+   "kind": "Co-Mingling Agmt Assign",
+   "inst_date": "8 22 74",
+   "file_date": "11 1 74",
+   "file_time": "",
+   "book": "158",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. Craig Manaugh",
+   "grantor": "Manaugh, J. W. (J. R. Murphy Minerals Corp.)",
+   "kind": "Assign O&G Lse",
+   "inst_date": "1 1 75",
+   "file_date": "12 30 74",
+   "file_time": "",
+   "book": "159",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Manaugh, et al, J. W.",
+   "kind": "Affid",
+   "inst_date": "8 28 75",
+   "file_date": "9 2 75",
+   "file_time": "",
+   "book": "163",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruce L. Hey, et ux",
+   "grantor": "Manaugh, et al, Jacque W.",
+   "kind": "D&L",
+   "inst_date": "8 22 75",
+   "file_date": "9 11 75",
+   "file_time": "",
+   "book": "163",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ranger Operating Co.",
+   "grantor": "Mansfield, et ux, R. N.",
+   "kind": "MD",
+   "inst_date": "9 7 77",
+   "file_date": "9 16 77",
+   "file_time": "",
+   "book": "175",
+   "page": "440",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Mancill, et al, Jerry Eugene",
+   "kind": "O,G+M L",
+   "inst_date": "3 12 78",
+   "file_date": "3 16 78",
+   "file_time": "",
+   "book": "178",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Mancill, et al, James Thornton",
+   "kind": "O,G+M L",
+   "inst_date": "3 12 78",
+   "file_date": "3 16 78",
+   "file_time": "",
+   "book": "178",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Mancill, et al, Billy Kirk",
+   "kind": "O,G+M L",
+   "inst_date": "3 12 78",
+   "file_date": "3 16 78",
+   "file_time": "",
+   "book": "178",
+   "page": "386",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas; page number 19. Columns include Description of Land and No. of Acres (blank except 'See Record'). No filing time column. Handwritten; some kind-of-instrument entries uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1473,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 422,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Paul Crosthwait, et ux",
+   "grantor": "Ulmer, et ux, Jerry G.",
+   "kind": "W.D.",
+   "inst_date": "11 8 82",
+   "file_date": "11 9 82",
+   "file_time": "",
+   "book": "222",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J.A. Luyton",
+   "grantor": "Ulmer, et ux, Jerry G.",
+   "kind": "W.D.",
+   "inst_date": "10 27 82",
+   "file_date": "11 9 82",
+   "file_time": "",
+   "book": "222",
+   "page": "25",
+   "remarks": "See Record; Lot 8"
+  },
+  {
+   "grantee": "BJA Oil Producers, et al",
+   "grantor": "Urid, et al, Harold D. Dill",
+   "kind": "Assgt",
+   "inst_date": "1 1 83",
+   "file_date": "5 12 83",
+   "file_time": "",
+   "book": "227",
+   "page": "727",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark E. Payne",
+   "grantor": "Urina, et al, Joy Lina",
+   "kind": "O&G Lse",
+   "inst_date": "11 9 83",
+   "file_date": "1 26 84",
+   "file_time": "",
+   "book": "236",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Modern Exteriors, Inc, et al",
+   "grantor": "Urbina, et al, Hilario R.",
+   "kind": "Contract for Improvements",
+   "inst_date": "1 21 84",
+   "file_date": "3 2 84",
+   "file_time": "",
+   "book": "9",
+   "page": "271",
+   "remarks": "See Record; Mechanic's lien"
+  },
+  {
+   "grantee": "Woodside & Payne, Inc.",
+   "grantor": "Urina, Joy Lina White",
+   "kind": "O&G M Lse",
+   "inst_date": "2 6 84",
+   "file_date": "4 26 84",
+   "file_time": "",
+   "book": "239",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woodside & Payne, Inc.",
+   "grantor": "Urina, Joy Lina White",
+   "kind": "O&G M Lse",
+   "inst_date": "2 6 84",
+   "file_date": "4 26 84",
+   "file_time": "",
+   "book": "239",
+   "page": "674",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woodside & Payne, Inc.",
+   "grantor": "Urina, Joy Lina White",
+   "kind": "O&G M Lse",
+   "inst_date": "2 6 84",
+   "file_date": "4 26 84",
+   "file_time": "",
+   "book": "239",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "River Oaks Trust Co., co-trustee, et al",
+   "grantor": "Underwood, et al, R. Clay, co-trustee",
+   "kind": "Inst. of Conveyance",
+   "inst_date": "6 1 84",
+   "file_date": "6 18 84",
+   "file_time": "",
+   "book": "241",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill",
+   "grantor": "Ulmer, et al, F.A.",
+   "kind": "D+Z",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill",
+   "grantor": "Ulmer, et al, Maron",
+   "kind": "D+Z",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill",
+   "grantor": "Ulmer, et al, Ray",
+   "kind": "D+Z",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill",
+   "grantor": "Ulmer, et al, Yuel",
+   "kind": "D+Z",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill, et al",
+   "grantor": "Ulmer, et al, F.A.",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill, et al",
+   "grantor": "Ulmer, et al, Maron",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill, et al",
+   "grantor": "Ulmer, et al, Ray",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill, et al",
+   "grantor": "Ulmer, et al, Yuel",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "183",
+   "remarks": "See Record; (Fr. Blanche Mary Garrett Lizenby Paris)"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Neker, et al, Jewel L. Paris",
+   "kind": "Aff. of Heirship",
+   "inst_date": "8 27 84",
+   "file_date": "9 24 84",
+   "file_time": "",
+   "book": "245",
+   "page": "723",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41 of Direct General Index to Deeds, Martin County, Texas (Grantor index, U section). Handwritten; many readings uncertain. Columns for acres and hour/min not used.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1932,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01AD16HQihrsuYgQeuiYtgJE"
+ },
+ "read": "2026-10-15 05:15"
+}

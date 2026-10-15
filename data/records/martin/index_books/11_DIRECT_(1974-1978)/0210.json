@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 210,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Equitable Petroleum Corp",
+   "grantor": "Kimball, W. C., Trust, by Trustee",
+   "kind": "Assign O&G L",
+   "inst_date": "4 7 78",
+   "file_date": "6 1 78",
+   "file_time": "",
+   "book": "179",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wayne Dickenson, et al",
+   "grantor": "Kelly, et al, C. J. Management",
+   "kind": "Partial Release Patrick Diesel Rocket Unit",
+   "inst_date": "5 31 78",
+   "file_date": "7 18 78",
+   "file_time": "",
+   "book": "180",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James H. Neil Jr., Trustee",
+   "grantor": "Kihneman, et al, L. J., Jr., atty-in-fact",
+   "kind": "Partial Release",
+   "inst_date": "7 13 78",
+   "file_date": "7 26 78",
+   "file_time": "",
+   "book": "180",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Petroleum Corp",
+   "grantor": "Kinsey, Dorothy Faye, atty-in-fact",
+   "kind": "Assign O,G+M L",
+   "inst_date": "11 5 76",
+   "file_date": "9 11 78",
+   "file_time": "",
+   "book": "181",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exchange Oil & Gas Corp",
+   "grantor": "Kuley, et al, Philip M., atty-in-fact",
+   "kind": "Release O&G L",
+   "inst_date": "10 27 78",
+   "file_date": "11 10 78",
+   "file_time": "",
+   "book": "181",
+   "page": "685",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bill F. Boles, et al",
+   "grantor": "Keith, et ux, J. L.",
+   "kind": "O,G+M L",
+   "inst_date": "10 9 78",
+   "file_date": "11 15 78",
+   "file_time": "",
+   "book": "182",
+   "page": "85",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 87 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only the first six lines are filled; the rest is blank. The printed form has no hour/minute columns. Handwriting is hard to read, so some names and kinds are uncertain (e.g. Kuley/Kelley, Boles/Boles, Kihneman). The 'See Record' text is in the description column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 797,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

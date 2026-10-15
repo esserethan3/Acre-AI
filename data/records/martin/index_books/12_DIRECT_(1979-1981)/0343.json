@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 343,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Sarraino, Frances Rose, Dec'd",
+   "kind": "Certified copy",
+   "inst_date": "10 24 81",
+   "file_date": "11 4 81",
+   "file_time": "",
+   "book": "211",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Sarraino, Frances Rose, Dec'd",
+   "kind": "Certified copy",
+   "inst_date": "10 24 81",
+   "file_date": "11 4 81",
+   "file_time": "",
+   "book": "211",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Sarraino, Frances Rose, Dec'd",
+   "kind": "Certified copy",
+   "inst_date": "10 24 81",
+   "file_date": "11 4 81",
+   "file_time": "",
+   "book": "211",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luz Lucio",
+   "grantor": "Saunders, Dan",
+   "kind": "Sheriff's Deed",
+   "inst_date": "9 24 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arthur D. Sarkisian, et al",
+   "grantor": "Sarkisian, Flora G.",
+   "kind": "Power of Atty.",
+   "inst_date": "12 7 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "802",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil + Gas Corp",
+   "grantor": "Sawyer, G.D.",
+   "kind": "Easement",
+   "inst_date": "11 13 81",
+   "file_date": "12 18 81",
+   "file_time": "",
+   "book": "212",
+   "page": "807",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martine E. Westley, Trustee, et al",
+   "grantor": "Sanders, Clarence W. aka C. W. Sanders",
+   "kind": "Royalty",
+   "inst_date": "12 12 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "75",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds \u2014 Martin County, Texas, page 3. Kind of instrument entries are cramped and partly illegible. Description of land column reads 'See Record' on each line, recorded in remarks. No acreage entries. No struck lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 797,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V57QaMzZ2mDpAgScsefhkX"
+ },
+ "read": "2026-10-15 05:15"
+}

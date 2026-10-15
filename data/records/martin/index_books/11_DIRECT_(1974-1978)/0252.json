@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 252,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chalfant, Magee & Clifton, Inc.",
+   "grantor": "McAdams, et al, Donald G.",
+   "kind": "Ratif Cutal DD",
+   "inst_date": "11 - 78",
+   "file_date": "12 6 78",
+   "file_time": "",
+   "book": "182",
+   "page": "583",
+   "remarks": "See Record; small superscript note beside the grantee, unreadable"
+  },
+  {
+   "grantee": "Chalfant, Magee & Clifton, Inc.",
+   "grantor": "McAdams, et al, Terry Lynn",
+   "kind": "Ratif Cutal DD",
+   "inst_date": "11 - 78",
+   "file_date": "12 6 78",
+   "file_time": "",
+   "book": "182",
+   "page": "583",
+   "remarks": "See Record; small superscript note beside the grantee, unreadable"
+  },
+  {
+   "grantee": "Chalfant, Magee & Clifton, Inc.",
+   "grantor": "McAdams, Thomas J.",
+   "kind": "? Ratif ?",
+   "inst_date": "11 3 78",
+   "file_date": "12 6 78",
+   "file_time": "",
+   "book": "182",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, Magee & Clifton, Inc.",
+   "grantor": "McAdams, Thomas J.",
+   "kind": "Ratif ? ?",
+   "inst_date": "11 13 78",
+   "file_date": "12 6 78",
+   "file_time": "",
+   "book": "182",
+   "page": "589",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 27 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Columns on the page: Grantor (Surname, Given Name), Grantee, Description of Land or Addition, No. of Acres or Lot or Blk, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. There is no time column. The description column reads 'See Record' on every entry. Only 4 lines are filled; the rest of the page is blank. The kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 658,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

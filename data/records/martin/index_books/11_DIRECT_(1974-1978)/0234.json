@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 DIRECT (1974-1978)",
+ "page": 234,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Richard D. Hancock, agent & atty-in-fact",
+   "grantor": "Love, et al, Clarence A.",
+   "kind": "Agency Agmt & POA",
+   "inst_date": "4 20 76",
+   "file_date": "7 7 76",
+   "file_time": "",
+   "book": "168",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Inskar Buildings, Inc., et al",
+   "grantor": "Louder, et al, Marshall",
+   "kind": "M&M L",
+   "inst_date": "7 21 76",
+   "file_date": "7 22 76",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "421",
+   "remarks": "See Record; also written: Jimmie Dee Johnson, decd"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Long, et al, Irene",
+   "kind": "Affid. Heirship",
+   "inst_date": "9 7 76",
+   "file_date": "9 14 76",
+   "file_time": "",
+   "book": "169",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Louder, Marshall",
+   "kind": "R/W Easm",
+   "inst_date": "10 18 76",
+   "file_date": "11 5 76",
+   "file_time": "",
+   "book": "170",
+   "page": "494",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nicolas Sanchez, et ux",
+   "grantor": "Long, et al, Brenda Clements",
+   "kind": "W D",
+   "inst_date": "8 24 76",
+   "file_date": "12 6 76",
+   "file_time": "",
+   "book": "171",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vera Lee Overby",
+   "grantor": "Long, et al, Lavern",
+   "kind": "W D",
+   "inst_date": "2 21 77",
+   "file_date": "3 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vera Lee Overby",
+   "grantor": "Long, et al, Deatton Ray",
+   "kind": "W D",
+   "inst_date": "2 21 77",
+   "file_date": "3 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vera Lee Overby",
+   "grantor": "Long, et al, Vernon Ray",
+   "kind": "W D",
+   "inst_date": "2 21 77",
+   "file_date": "3 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert J. Gallivan, et al",
+   "grantor": "Love, et al, Clarence A.",
+   "kind": "Partial Assgn O&G L",
+   "inst_date": "1 1 77",
+   "file_date": "3 29 77",
+   "file_time": "",
+   "book": "172",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Long, et al, Elmer J.",
+   "kind": "Proof of Heirship",
+   "inst_date": "5 27 77",
+   "file_date": "5 27 77",
+   "file_time": "",
+   "book": "173",
+   "page": "709",
+   "remarks": "See Record; also written: Est. of Viola Louder, decd"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Louder, et al, Est of Viola, decd",
+   "kind": "Proof of Heirship",
+   "inst_date": "5 27 77",
+   "file_date": "5 27 77",
+   "file_time": "",
+   "book": "173",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Louder, Est of Viola Mae, decd",
+   "kind": "Affid",
+   "inst_date": "6 8 77",
+   "file_date": "6 8 77",
+   "file_time": "",
+   "book": "174",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Simon Correa",
+   "grantor": "Louder, Tull Ray",
+   "kind": "M&M L",
+   "inst_date": "3 6 78",
+   "file_date": "3 29 78",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George C. Hamilton, et ux",
+   "grantor": "Louder, et al, Wanda, I. as agent for A-I-F",
+   "kind": "W D",
+   "inst_date": "- - 78",
+   "file_date": "5 2 78",
+   "file_time": "",
+   "book": "179",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gary E. Reid, et ux",
+   "grantor": "Love, et ux, Joel Isaac",
+   "kind": "W D",
+   "inst_date": "7 27 78",
+   "file_date": "7 27 78",
+   "file_time": "",
+   "book": "180",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kial Oil Co.",
+   "grantor": "Loper, et al, Jo Ann Lemon",
+   "kind": "O,G&M L",
+   "inst_date": "5 26 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "181",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kial Oil Co.",
+   "grantor": "Loper, et al, Jo Ann Lemon",
+   "kind": "O,G&M L",
+   "inst_date": "5 26 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "181",
+   "page": "562",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kial Oil Co.",
+   "grantor": "Loper, et al, Jo Ann Lemon",
+   "kind": "O,G&M L",
+   "inst_date": "5 26 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "181",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kial Oil Co.",
+   "grantor": "Loper, et al, Jo Ann Lemon",
+   "kind": "O,G&M L",
+   "inst_date": "5 26 78",
+   "file_date": "10 30 78",
+   "file_time": "",
+   "book": "181",
+   "page": "572",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor entries Lo- (Love, Louder, Long, Loper). No time column filled. Handwritten readings of some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1989,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019bogktBGwuomH6YSmwPSYW"
+ },
+ "read": "2026-10-15 05:15"
+}

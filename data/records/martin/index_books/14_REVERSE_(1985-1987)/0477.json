@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 477,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Villa, et ux Jose",
+   "grantor": "Almira Dilkie, Indiv & Indep Exec et al",
+   "kind": "W.D.",
+   "inst_date": "5 29 85",
+   "file_date": "5 30 85",
+   "file_time": "",
+   "book": "257",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Victora, etal Alex P. A-I-F",
+   "grantor": "Missouri Pacific Railroad Co et al",
+   "kind": "OG&L",
+   "inst_date": "4 30 85",
+   "file_date": "6 20 85",
+   "file_time": "",
+   "book": "258",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vest, etal Bonnie E.",
+   "grantor": "Amoco Production Co., etal",
+   "kind": "Rel of OG&M L",
+   "inst_date": "6 26 85",
+   "file_date": "7 1 85",
+   "file_time": "",
+   "book": "259",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux Johnny L.",
+   "grantor": "Homer E. Hanson, etal",
+   "kind": "W.D.",
+   "inst_date": "7 26 85",
+   "file_date": "7 26 85",
+   "file_time": "",
+   "book": "260",
+   "page": "136",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vittrup, Bennie Donald, David",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceeding",
+   "inst_date": "9 13 85",
+   "file_date": "9 16 85",
+   "file_time": "",
+   "book": "262",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux Clemente",
+   "grantor": "J. M. Yates, etal",
+   "kind": "W.D.",
+   "inst_date": "2 4 86",
+   "file_date": "4 16 86",
+   "file_time": "",
+   "book": "272",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux Jimmy",
+   "grantor": "Manuel Villa, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 24 86",
+   "file_date": "7 25 86",
+   "file_time": "",
+   "book": "274",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux Fabian A.",
+   "grantor": "Bess E. Stewart, admin, et al",
+   "kind": "W.D.",
+   "inst_date": "9 30 86",
+   "file_date": "11 3 86",
+   "file_time": "",
+   "book": "278",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, et ux Fabian A.",
+   "grantor": "Edward Glenn Stewart,",
+   "kind": "Admin Deed",
+   "inst_date": "11 3 86",
+   "file_date": "11 3 86",
+   "file_time": "",
+   "book": "278",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Viau, etal Monnette, by A-I-F",
+   "grantor": "Atkins Petroleum Corp.",
+   "kind": "Release of OG&L",
+   "inst_date": "11 21 86",
+   "file_date": "12 10 86",
+   "file_time": "",
+   "book": "279",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vinson, M.C.",
+   "grantor": "Gene Mays Oil Co.",
+   "kind": "Rel of Lien",
+   "inst_date": "6 15 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Villa, Freddy",
+   "grantor": "Mary Ater",
+   "kind": "W.D.",
+   "inst_date": "8 20 87",
+   "file_date": "8 21 87",
+   "file_time": "",
+   "book": "287",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Viau, et al Monnette",
+   "grantor": "Henry Petroleum Corp., et al",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 45 of Reverse General Index to Deeds, Martin County, Texas. One line (Vasadore, etal Mike L.; grantor John Robert Wason; mineral deed 9 18 87; book 288 page 513) is struck through and marked Error, so it is omitted. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1416,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

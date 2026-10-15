@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 266,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lynd, et al Donna, Indep Exec Trustee, et al",
+   "grantor": "Truman O'Neil Estate, et al",
+   "kind": "agree concerning Note",
+   "inst_date": "11 19 79",
+   "file_date": "9 26 86",
+   "file_time": "",
+   "book": "277",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luhs, et al Molly, Scott Armstrong",
+   "grantor": "Richard R. Cruse, temporary admin, et al",
+   "kind": "Memorandum of Settlement",
+   "inst_date": "10 30 86",
+   "file_date": "11 3 86",
+   "file_time": "",
+   "book": "278",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luck, et al Nell, Sub Trustee",
+   "grantor": "Small Business Admin (In Re, Floyd N. Sailey Jr, et al)",
+   "kind": "Removal of Trustee & appoint of Sub. Trustee",
+   "inst_date": "3 13 87",
+   "file_date": "3 16 87",
+   "file_time": "",
+   "book": "283",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lutz, et al Robert M.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign Int. O&G L",
+   "inst_date": "3 24 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynch, et al P.F.",
+   "grantor": "Federal Deposit Ins Corp, et al",
+   "kind": "Removal of & appoint of sub. Trustee",
+   "inst_date": "11 6 87",
+   "file_date": "11 9 87",
+   "file_time": "",
+   "book": "290",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luna, Corrine",
+   "grantor": "Carene Manning",
+   "kind": "Mineral & Roy. Deed",
+   "inst_date": "11 12 87",
+   "file_date": "11 18 87",
+   "file_time": "",
+   "book": "290",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lund, et al C. Russell T., Trustee",
+   "grantor": "Russell T. Lund, Trustee, et al",
+   "kind": "Assign O&G L in Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lund, et al H. Ted Jr., Trustee",
+   "grantor": "Russell T. Lund, Trustee, et al",
+   "kind": "Assign O&G L & Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lund, et al Russell T., OP Trust",
+   "grantor": "Russell T. Lund, Trustee, et al",
+   "kind": "Assign O&G L & Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "36",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 15 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee columns split into Surname and Given Name; Description of Land column holds 'See Record'. Handwritten; some words uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1122,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

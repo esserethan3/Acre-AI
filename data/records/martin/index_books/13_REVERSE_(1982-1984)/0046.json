@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 46,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bruno, Earl R, Jr",
+   "grantor": "Earl R. Bruno",
+   "kind": "Assign of Overriding Royalty Int",
+   "inst_date": "9 11 82",
+   "file_date": "10 12 82",
+   "file_time": "",
+   "book": "221",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Earl R, Jr",
+   "grantor": "Earl R. Bruno & Son",
+   "kind": "assign",
+   "inst_date": "12 1 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Frank Lee",
+   "grantor": "Earl R. Bruno & Son",
+   "kind": "assign",
+   "inst_date": "12 1 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Penny P.",
+   "grantor": "Earl R. Bruno & Son",
+   "kind": "assign",
+   "inst_date": "12 1 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, Earl L.",
+   "grantor": "Joe M. Overton Jr.",
+   "kind": "assign",
+   "inst_date": "12 1 82",
+   "file_date": "1 24 83",
+   "file_time": "",
+   "book": "224",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruton, et al, Virginia L.",
+   "grantor": "Amoco Prod Co et al",
+   "kind": "Rel of O&G M",
+   "inst_date": "4 13 83",
+   "file_date": "5 2 83",
+   "file_time": "",
+   "book": "227",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brunson, et al, Jimmie",
+   "grantor": "True Andrew Bunger etal",
+   "kind": "Builders & Mechanics Lien contract",
+   "inst_date": "4 14 83",
+   "file_date": "5 6 83",
+   "file_time": "",
+   "book": "?",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruce, et al, Patsy A.",
+   "grantor": "Lewis & Atkins Oil & Gas, Inc.",
+   "kind": "Partial assign",
+   "inst_date": "12 26 83",
+   "file_date": "1 9 84",
+   "file_time": "",
+   "book": "235",
+   "page": "612",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Earl R",
+   "grantor": "Exxon Corp., et al",
+   "kind": "assign.",
+   "inst_date": "4 1 84",
+   "file_date": "5 10 84",
+   "file_time": "",
+   "book": "240",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Penny Patricia",
+   "grantor": "Earl R. Bruno",
+   "kind": "assign",
+   "inst_date": "4 1 84",
+   "file_date": "6 11 84",
+   "file_time": "",
+   "book": "241",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Lee",
+   "grantor": "Earl R. Bruno",
+   "kind": "assign",
+   "inst_date": "4 1 84",
+   "file_date": "6 11 84",
+   "file_time": "",
+   "book": "241",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Randy",
+   "grantor": "Earl R. Bruno",
+   "kind": "assign",
+   "inst_date": "4 1 84",
+   "file_date": "6 11 84",
+   "file_time": "",
+   "book": "241",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Earl R.",
+   "grantor": "Texas Pacific Oil Co, Inc.",
+   "kind": "assign",
+   "inst_date": "11 5 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Earl R, Jr",
+   "grantor": "Texas Pacific Oil Co, Inc.",
+   "kind": "assign",
+   "inst_date": "11 5 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Frank Lee",
+   "grantor": "Texas Pacific Oil Co, Inc.",
+   "kind": "assign",
+   "inst_date": "11 5 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruno, et al, Penny P.",
+   "grantor": "Texas Pacific Oil Co, Inc.",
+   "kind": "assign",
+   "inst_date": "11 5 84",
+   "file_date": "11 28 84",
+   "file_time": "",
+   "book": "248",
+   "page": "319",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 35. Columns: Grantee (surname, given name), Grantor, Description of Land, No. of Acres, Kind of Instrument, dates, Book, Page. The 'See Record' entries are in the Description column (put in remarks). No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1721,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

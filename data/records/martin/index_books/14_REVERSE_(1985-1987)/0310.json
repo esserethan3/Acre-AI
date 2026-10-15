@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 310,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Never, etal Robert Worth",
+   "grantor": "Pauline Norwood",
+   "kind": "W.D.",
+   "inst_date": "4 20 87",
+   "file_date": "4 27 87",
+   "file_time": "",
+   "book": "284",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Never, etal Lewell Gene",
+   "grantor": "Pauline Norwood",
+   "kind": "W.D.",
+   "inst_date": "4 20 87",
+   "file_date": "4 27 87",
+   "file_time": "",
+   "book": "284",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neely, etal Bryson",
+   "grantor": "Alhanco Energy Corp.",
+   "kind": "assign O+G L",
+   "inst_date": "3 3 87",
+   "file_date": "7 15 87",
+   "file_time": "",
+   "book": "286",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Neely, etal Bryson",
+   "grantor": "Alhanco Energy Corp",
+   "kind": "assign O+G L",
+   "inst_date": "9 18 87",
+   "file_date": "9 21 87",
+   "file_time": "",
+   "book": "288",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nelson, etal I.P., Dec'd",
+   "grantor": "Henry Petroleum Corp. etal",
+   "kind": "unit agre",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nelson, etal Gloria J., Indiv, Exec.",
+   "grantor": "Henry Petroleum Corp. etal",
+   "kind": "unit agre",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 55 handwritten at top left. Columns include Description of Land (filled 'See Record'), No. of Acres or Lot or Blk (blank). No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 690,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

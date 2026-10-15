@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 59,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Campbell, W Scott",
+   "grantor": "Paul Daily",
+   "kind": "OGMLse",
+   "inst_date": "9 5 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cain, etal A.J.",
+   "grantor": "Pitts Energy Co.",
+   "kind": "O+G L",
+   "inst_date": "8 28 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "707",
+   "remarks": "See Record; Partial assig."
+  },
+  {
+   "grantee": "Campbell, Calvin D.",
+   "grantor": "Hombre oil + Gas Co. a sex. Gen. Partnership, et al",
+   "kind": "Deed",
+   "inst_date": "10 18 84",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "753",
+   "remarks": "See Record; non-participating royalty"
+  },
+  {
+   "grantee": "Caffey, etal Woodie S.",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift W.D.",
+   "inst_date": "12 11 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caffey, etal Ralph",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift W.D.",
+   "inst_date": "12 11 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caffey, etal Ralph",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift Roy. Deed",
+   "inst_date": "12 11 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caffey, etal Woodie S.",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift Roy. Deed",
+   "inst_date": "12 11 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "261",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 39 at top left. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No file time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 798,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

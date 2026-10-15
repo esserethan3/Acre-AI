@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 380,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Riley, et al, Naomi",
+   "grantor": "Marcum Drilling Co., et al",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richardson, et al, Larry",
+   "grantor": "Marcum Drilling Co., et al",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richardson, et al, Ramona I.",
+   "grantor": "Marcum Drilling Co., et al",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Regan, et al, Roberta M. David",
+   "grantor": "Mobil Producing Texas and New Mexico, Inc., et al",
+   "kind": "Rel O&G L",
+   "inst_date": "12 3 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "506",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Record owner",
+   "grantor": "TOGA Petroleum Corp.",
+   "kind": "Corr Partial Rel O&G L",
+   "inst_date": "12 2 87",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "598",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 91 at top right. Columns include Description of Land and No. of Acres, which are mostly blank except 'See Record'. Kind of instrument entries are hard to read, so the transcriptions are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 620,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015m98jDWPYH7Rc4EeZE1Cxt"
+ },
+ "read": "2026-10-15 14:01"
+}

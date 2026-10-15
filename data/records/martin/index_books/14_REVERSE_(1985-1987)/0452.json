@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 452,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Trumble, et al, Jim W.",
+   "grantor": "Jim W. Trumble, et al",
+   "kind": "Contract for labor & material, Mech. lien, Deed & Assign.",
+   "inst_date": "3 29 85",
+   "file_date": "5 1 85",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trice, et al, James F.",
+   "grantor": "Montgomery Production Co",
+   "kind": "Assign. O&G?",
+   "inst_date": "8 1 85",
+   "file_date": "8 21 85",
+   "file_time": "",
+   "book": "261",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Treece, et al, George L.",
+   "grantor": "Joseph D. Dinders as Personal Rep, et al",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "7 1 85",
+   "file_date": "9 20 85",
+   "file_time": "",
+   "book": "263",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trione, et al, Henry F.",
+   "grantor": "BTA oil Producers, a Partnership, et al",
+   "kind": "assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trione, et al, Mark H.",
+   "grantor": "BTA oil Producers, a Partnership, et al",
+   "kind": "assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trione, et al, Victor S.",
+   "grantor": "BTA oil Producers, a Partnership, et al",
+   "kind": "assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trobaugh, et al, Georgia K.",
+   "grantor": "Melba Y. Trobaugh, Indiv & Indep Exec, et al",
+   "kind": "assign & convey",
+   "inst_date": "8 1 85",
+   "file_date": "12 10 85",
+   "file_time": "",
+   "book": "266",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trobaugh, et al, Susan Ann",
+   "grantor": "Melba Y. Trobaugh, Indiv & Indep Exec, et al",
+   "kind": "assign & convey",
+   "inst_date": "8 1 85",
+   "file_date": "12 10 85",
+   "file_time": "",
+   "book": "266",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trobaugh, et al, Thomas A.",
+   "grantor": "Melba Y. Trobaugh, Indiv & Indep Exec, et al",
+   "kind": "assign & convey",
+   "inst_date": "8 1 85",
+   "file_date": "12 10 85",
+   "file_time": "",
+   "book": "266",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trusler, G.T. Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "9 19 83",
+   "file_date": "12 11 85",
+   "file_time": "",
+   "book": "266",
+   "page": "170",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trolinder, et al, Jolene",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Agree of Communitization",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trimble, et ux, Jim W.",
+   "grantor": "First Nat'l Bank, Stanton",
+   "kind": "Rel of Lien",
+   "inst_date": "7 13 87",
+   "file_date": "7 17 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "723",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include description of land and acres, filled 'See Record'. No time columns. Some kind entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1358,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

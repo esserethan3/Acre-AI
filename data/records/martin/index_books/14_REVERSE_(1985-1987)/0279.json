@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 279,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mcalister, Ida et al, Grandchildren Trusts",
+   "grantor": "DeAlva Elizabeth Graham et vir",
+   "kind": "Correction Mineral Deed",
+   "inst_date": "12 27 85",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "302",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "McAshan, Susan Clayton",
+   "grantor": "S M McAshan Jr, Trustee, et al",
+   "kind": "Assign",
+   "inst_date": "2 10 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "668",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas, page number 27. Only two entries on the page; the rest is blank. Some words are uncertain: the first grantee's surname and given name are written with 'Grandchildren Trusts' above the given-name column, and 'et vir' and 'et al' are written above the grantor names. The Acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 363,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

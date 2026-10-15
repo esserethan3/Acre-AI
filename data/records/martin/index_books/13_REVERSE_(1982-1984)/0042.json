@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 42,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bryant, etal James M.",
+   "grantor": "Goldking Properties Co, etal",
+   "kind": "assign of Int in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brennand, etal R S, Trust",
+   "grantor": "Tom Brown, Inc",
+   "kind": "Assign",
+   "inst_date": "7 31 84",
+   "file_date": "8 15 84",
+   "file_time": "",
+   "book": "244",
+   "page": "290",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briseno, et ux Jesus, Jr.",
+   "grantor": "Santiago H. Flores, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 25 84",
+   "file_date": "9 4 84",
+   "file_time": "",
+   "book": "245",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briscoe, etal John A.",
+   "grantor": "Alta Energy Corp.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "9 5 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briscoe, etal Roberta L.",
+   "grantor": "Alta Energy Corp",
+   "kind": "Partial assign O&GL",
+   "inst_date": "9 5 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briscoe, etal John A.",
+   "grantor": "Alta Energy Corp.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "9 5 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "276",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briscoe, etal Roberta L.",
+   "grantor": "Alta Energy Corp.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "9 5 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "276",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bryant, etal James M.",
+   "grantor": "Goldking Properties Co. etal",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brennand, etal R.S. Trust",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Assign.",
+   "inst_date": "9 19 84",
+   "file_date": "9 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "38",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brennand, etal R. S. Trust",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "9 20 84",
+   "file_date": "9 26 84",
+   "file_time": "",
+   "book": "246",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briggs, etal Marc",
+   "grantor": "Atkin Petroleum Corp.",
+   "kind": "Partial assign of OG&M",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briggs, etal Marc",
+   "grantor": "Atkin Petroleum Corp.",
+   "kind": "Partial assign of OG&M",
+   "inst_date": "9 3 84",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briggs, etal Marc",
+   "grantor": "Atkin Petroleum Corp.",
+   "kind": "Partial assign of OG&M",
+   "inst_date": "9 3 81",
+   "file_date": "10 25 84",
+   "file_time": "",
+   "book": "247",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Britton, et ux J. W.",
+   "grantor": "United Savings Assn of Texas",
+   "kind": "Rel of Mechanics Lien",
+   "inst_date": "9 4 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Briggs, etal Mary Ina",
+   "grantor": "Guy C. Henson, etal",
+   "kind": "Deed of Partition",
+   "inst_date": "10 18 84",
+   "file_date": "11 12 84",
+   "file_time": "",
+   "book": "247",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bulger, Sarah Elizabeth, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "11 9 84",
+   "file_date": "11 19 84",
+   "file_time": "",
+   "book": "248",
+   "page": "218",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 31. Grantee column split into surname and given name. Remainder of page blank. Description column reads 'See Record' on each line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1687,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

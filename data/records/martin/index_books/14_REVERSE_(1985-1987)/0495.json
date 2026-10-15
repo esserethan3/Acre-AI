@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 495,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wright, Evelyn, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Last will and testament and letters probate",
+   "inst_date": "5 23 84",
+   "file_date": "3 20 85",
+   "file_time": "",
+   "book": "253",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, Evelyn, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "12 20 84",
+   "file_date": "3 20 85",
+   "file_time": "",
+   "book": "253",
+   "page": "308",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, etal, Roberta",
+   "grantor": "Roberta Wright etal",
+   "kind": "Partition",
+   "inst_date": "5 28 85",
+   "file_date": "7 8 85",
+   "file_time": "",
+   "book": "259",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, William D., Dec'd",
+   "grantor": "In Re: Est. of",
+   "kind": "Probate Proceedings",
+   "inst_date": "9 12 85",
+   "file_date": "9 16 85",
+   "file_time": "",
+   "book": "262",
+   "page": "542",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, Patricia Raye",
+   "grantor": "Zonetta Moore",
+   "kind": "Assign O&G ML",
+   "inst_date": "1 28 86",
+   "file_date": "1 31 86",
+   "file_time": "",
+   "book": "269",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, Stuart Phillip, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "1 22 86",
+   "file_date": "2 18 86",
+   "file_time": "",
+   "book": "270",
+   "page": "44",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, etal, Anna M.",
+   "grantor": "Cities Service Oil & Gas Corp., etal",
+   "kind": "Release O,G Lse",
+   "inst_date": "12 2 86",
+   "file_date": "12 18 86",
+   "file_time": "",
+   "book": "279",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, etal, H. Dalton",
+   "grantor": "H. Dalton Wright, etal",
+   "kind": "R.V.E.",
+   "inst_date": "4 17 87",
+   "file_date": "4 22 87",
+   "file_time": "",
+   "book": "284",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wulff, etal, Frederick Bartlett",
+   "grantor": "Texaco Producing, Inc., etal",
+   "kind": "Rel. O&G ML",
+   "inst_date": "8 3 87",
+   "file_date": "8 5 87",
+   "file_time": "",
+   "book": "287",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wulff, etal, Emily Katherine",
+   "grantor": "Texaco Producing, Inc., etal",
+   "kind": "Rel. O&G ML",
+   "inst_date": "8 3 87",
+   "file_date": "8 5 87",
+   "file_time": "",
+   "book": "287",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wren, etal, Selma",
+   "grantor": "Henry Petroleum Corp., etal",
+   "kind": "Unit Agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et ux, Norman R.",
+   "grantor": "Wayne Dugan, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 29 87",
+   "file_date": "11 17 87",
+   "file_time": "",
+   "book": "290",
+   "page": "407",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 65 of Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name columns. Columns for Description of Land (all 'See Record') and acres are blank otherwise. No filing time column. Some entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1295,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

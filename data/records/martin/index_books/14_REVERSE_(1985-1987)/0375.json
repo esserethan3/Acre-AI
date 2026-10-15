@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 375,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Queen, Alva Lee",
+   "grantor": "Ennis A. Queen, Trustee",
+   "kind": "Deed of Distribution",
+   "inst_date": "3 12 85",
+   "file_date": "4 3 85",
+   "file_time": "",
+   "book": "254",
+   "page": "117",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 85 of the Reverse General Index to Deeds, Martin County, Texas. Only one line has an entry. The grantor reads 'Ennis A. Queen, Trustee', with a small superscript 'std' or 'Ind' above 'Trustee' that I could not read clearly. The description of land column reads 'See Record'. The acreage/lot column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 236,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015m98jDWPYH7Rc4EeZE1Cxt"
+ },
+ "read": "2026-10-15 14:01"
+}

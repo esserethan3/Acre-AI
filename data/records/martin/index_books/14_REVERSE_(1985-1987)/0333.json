@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 333,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Payne, et al, Oliver N., Est of, Dec'd",
+   "grantor": "Lola G. Payne, Exec, et al",
+   "kind": "assign O&G Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 8 87",
+   "file_time": "",
+   "book": "291",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Payne, et al, Lola G., Exec",
+   "grantor": "Lola G. Payne, Exec, et al",
+   "kind": "assign O&G Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 8 87",
+   "file_time": "",
+   "book": "291",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley 83-B Ltd, et al",
+   "kind": "assign O&G",
+   "inst_date": "9 8 87",
+   "file_date": "12 9 87",
+   "file_time": "",
+   "book": "291",
+   "page": "314",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "10 31 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker, et al, Howard W.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "10 31 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker, et al, Howard Winn, Jr.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "10 31 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker, et al, Richard S.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "10 31 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "10 31 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker, et al, Howard W.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "10 31 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker, et al, Howard Winn, Jr.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "10 31 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker, et al, Richard S.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "10 31 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "9 30 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G",
+   "inst_date": "9 30 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "320",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas; page number 69 at top right. The 'Description of Land' column holds 'See Record', which is put in remarks. Kind entries are hard to read in the handwriting.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1479,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015m98jDWPYH7Rc4EeZE1Cxt"
+ },
+ "read": "2026-10-15 14:01"
+}

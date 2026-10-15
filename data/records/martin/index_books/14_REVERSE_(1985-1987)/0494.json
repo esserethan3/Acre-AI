@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 494,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Woolley, etal, Fred W.",
+   "grantor": "Alhanco Energy Corp",
+   "kind": "assign OG&ML",
+   "inst_date": "11 21 86",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woodward, etal, Poe",
+   "grantor": "Sudco Producing, Inc., etal",
+   "kind": "Ltd. O&G ML",
+   "inst_date": "7 30 87",
+   "file_date": "8 5 87",
+   "file_time": "",
+   "book": "287",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood, etal, John D.",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood, etal, The Pen. Sue. Trust",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wolford, etal, Juanita",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wolff, Ilsa B., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceeding",
+   "inst_date": "9 24 87",
+   "file_date": "10 23 87",
+   "file_time": "",
+   "book": "289",
+   "page": "568",
+   "remarks": "See Record; 4C Probate"
+  },
+  {
+   "grantee": "Wood, Given F.",
+   "grantor": "Arthur L. Wood",
+   "kind": "Min. Deed",
+   "inst_date": "11 4 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood, Given F.",
+   "grantor": "Arthur L. Wood",
+   "kind": "Min. Deed",
+   "inst_date": "11 4 87",
+   "file_date": "12 31 89",
+   "file_time": "",
+   "book": "292",
+   "page": "313",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Description of land column holds 'See Record'. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 864,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

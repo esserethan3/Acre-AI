@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 475,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Union Texas Petroleum Corp, et al",
+   "grantor": "Marion Sieber Saxbolt, et al",
+   "kind": "Amend & Ratif",
+   "inst_date": "7 28 87",
+   "file_date": "8 28 87",
+   "file_time": "",
+   "book": "287",
+   "page": "703",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp",
+   "grantor": "Texas American Bank, Ft Worth, N.A. Trustee, et al",
+   "kind": "Amend t Lease",
+   "inst_date": "8 24 87",
+   "file_date": "9 3 87",
+   "file_time": "",
+   "book": "288",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United American Energy, et al",
+   "grantor": "Alamo Energy Corp",
+   "kind": "Assign O&GL",
+   "inst_date": "9 18 87",
+   "file_date": "9 21 87",
+   "file_time": "",
+   "book": "288",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp, et al",
+   "grantor": "Exchange Oil & Gas Corp, et al",
+   "kind": "O&GL",
+   "inst_date": "7 28 87",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp.",
+   "grantor": "Bonia Oil Inc, et al",
+   "kind": "Ratif of Lease",
+   "inst_date": "9 14 87",
+   "file_date": "10 12 87",
+   "file_time": "",
+   "book": "289",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp.",
+   "grantor": "The Citizens Bank of Clovis N.M.",
+   "kind": "Subord of D.T.",
+   "inst_date": "9 18 87",
+   "file_date": "10 12 87",
+   "file_time": "",
+   "book": "289",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp.",
+   "grantor": "Larry Waddell Strain, et al",
+   "kind": "Ratif of Lease",
+   "inst_date": "9 22 87",
+   "file_date": "10 12 87",
+   "file_time": "",
+   "book": "289",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp.",
+   "grantor": "Robert Dickson, A-I-F, et al",
+   "kind": "Partial assign O&GL",
+   "inst_date": "7 24 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "290",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "USENCO, Inc.",
+   "grantor": "R.E. Glasscock Oil & Gas Properties",
+   "kind": "Assign",
+   "inst_date": "7 2 85",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp, et al",
+   "grantor": "R.C. Kimball",
+   "kind": "Assign O&GML",
+   "inst_date": "12 11 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp",
+   "grantor": "Robert Dickson, A-I-F, et al",
+   "kind": "Corr assign O&GL",
+   "inst_date": "7 24 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "287",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'Description of Land' column contains 'See Record' for every row (put under remarks). No time columns. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1245,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

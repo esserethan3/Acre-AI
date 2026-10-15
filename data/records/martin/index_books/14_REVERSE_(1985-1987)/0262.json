@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 262,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lobdell, et al, Mary E.",
+   "grantor": "Discovery operating, (Inc.)",
+   "kind": "Lease",
+   "inst_date": "6 24 85",
+   "file_date": "7 18 85",
+   "file_time": "",
+   "book": "259",
+   "page": "700",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, et al, Michael E.",
+   "grantor": "Michael E. Locke, etal",
+   "kind": "Lease Cor.",
+   "inst_date": "2 1 85",
+   "file_date": "8 26 85",
+   "file_time": "",
+   "book": "261",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, etal, Michael E.",
+   "grantor": "Discovery operating, Inc.",
+   "kind": "assign",
+   "inst_date": "2 22 85",
+   "file_date": "9 25 85",
+   "file_time": "",
+   "book": "263",
+   "page": "221",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locke, etal, Michael E.",
+   "grantor": "Discovery operating Inc.",
+   "kind": "assign",
+   "inst_date": "9 23 85",
+   "file_date": "9 25 85",
+   "file_time": "",
+   "book": "263",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Logan, etal, Michael M.",
+   "grantor": "EM Nominee Partnership Co., etal",
+   "kind": "Revocation of atty",
+   "inst_date": "9 20 85",
+   "file_date": "10 7 85",
+   "file_time": "",
+   "book": "263",
+   "page": "520",
+   "remarks": "Notice of power; See Record"
+  },
+  {
+   "grantee": "Lockwood, etal, Blair L.",
+   "grantor": "EM Nominee Partnership Co., etal",
+   "kind": "Revocation of atty",
+   "inst_date": "9 20 85",
+   "file_date": "10 7 85",
+   "file_time": "",
+   "book": "263",
+   "page": "520",
+   "remarks": "Notice of power; See Record"
+  },
+  {
+   "grantee": "Locker, etal, George R.",
+   "grantor": "Henry Petroleum Corp., etal",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 11 of Reverse General Index to Deeds, Martin County, Texas. One line (Lockhaugh?, etal Elwin C. / Rosewood Resources Inc., assign, 12 3 85, book 266 page 111) is struck through and marked Error, so it is omitted. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 816,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

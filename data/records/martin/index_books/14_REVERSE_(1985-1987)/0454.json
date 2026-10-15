@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 454,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Unger, et ux Robert W.",
+   "grantor": "Citation Oil & Gas Corp",
+   "kind": "Assign of O/R Int",
+   "inst_date": "12 31 84",
+   "file_date": "1 9 85",
+   "file_time": "",
+   "book": "250",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unger, et ux Robert W.",
+   "grantor": "Citation Oil & Gas Corp.",
+   "kind": "Assign of O/R Int",
+   "inst_date": "1 4 85",
+   "file_date": "1 9 85",
+   "file_time": "",
+   "book": "250",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unger, etal Robert W.",
+   "grantor": "Citation Oil & Gas Corp",
+   "kind": "Assign of O/R Int",
+   "inst_date": "1 21 85",
+   "file_date": "2 7 85",
+   "file_time": "",
+   "book": "251",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unger, etal Robert W.",
+   "grantor": "Citation Oil & Gas Corp",
+   "kind": "Assign of O/R Int",
+   "inst_date": "1 31 85",
+   "file_date": "2 7 85",
+   "file_time": "",
+   "book": "251",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ulmer, Floyd Alvin",
+   "grantor": "Stella Ulmer Huffstutler etal",
+   "kind": "Power of Atty",
+   "inst_date": "9 10 84",
+   "file_date": "6 6 85",
+   "file_time": "",
+   "book": "259",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unger, et al, Robert W.",
+   "grantor": "Citation Oil & Gas Corp",
+   "kind": "Assign O/R Int",
+   "inst_date": "11 20 85",
+   "file_date": "12 18 85",
+   "file_time": "",
+   "book": "266",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unger, et al, Robert W.",
+   "grantor": "Citation Oil & Gas Corp",
+   "kind": "Assign O/R Int",
+   "inst_date": "11 20 85",
+   "file_date": "12 18 85",
+   "file_time": "",
+   "book": "266",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, etal Keith",
+   "grantor": "Lynn Henson etal",
+   "kind": "Ratif of O&GL",
+   "inst_date": "10 7 85",
+   "file_date": "4 15 86",
+   "file_time": "",
+   "book": "272",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, etal Roland",
+   "grantor": "Lynn Henson, etal",
+   "kind": "Ratif of O&GL",
+   "inst_date": "10 7 85",
+   "file_date": "4 15 86",
+   "file_time": "",
+   "book": "272",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unger, etal Robert W.",
+   "grantor": "Citation Oil & Gas Corp",
+   "kind": "Assign O/R Int",
+   "inst_date": "4 25 86",
+   "file_date": "5 9 86",
+   "file_time": "",
+   "book": "272",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, Keith",
+   "grantor": "DSD Inc",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "349",
+   "remarks": "Partial; See Record"
+  },
+  {
+   "grantee": "Unruh, Keith",
+   "grantor": "Braden Jechow",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "350",
+   "remarks": "Partial; See Record"
+  },
+  {
+   "grantee": "Unruh, Keith",
+   "grantor": "DSD Inc",
+   "kind": "Assign O/R Int",
+   "inst_date": "7 1 86",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urista, etal Robert",
+   "grantor": "Henry S. Lendenberger 1973, Ltd",
+   "kind": "Assign",
+   "inst_date": "1 1 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urista, etal, Robert",
+   "grantor": "Henry S. Lendenberger 1973, Ltd, etal",
+   "kind": "Corr. Assign",
+   "inst_date": "1 1 87",
+   "file_date": "7 6 87",
+   "file_time": "",
+   "book": "286",
+   "page": "293",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 41. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Rest of page blank. Some handwriting uncertain; one given-name cell on the Unruh Keith DSD line is blotted out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1596,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

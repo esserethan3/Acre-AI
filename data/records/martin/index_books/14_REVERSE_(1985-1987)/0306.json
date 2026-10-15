@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 306,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nail, James H, Trustee",
+   "grantor": "Mobil Producing Texas & New Mexico, Inc",
+   "kind": "Partial Rel 0862",
+   "inst_date": "8 19 85",
+   "file_date": "8 26 85",
+   "file_time": "",
+   "book": "261",
+   "page": "273",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Nail Rel Trust, et al",
+   "grantor": "Texas American Bank/Fort Worth, N.A. Trustee, et al",
+   "kind": "Re-appoint Sub-Trustee",
+   "inst_date": "1 1 86",
+   "file_date": "2 7 86",
+   "file_time": "",
+   "book": "269",
+   "page": "542",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Nall, Gene",
+   "grantor": "Irene L. Martin Exec. of the Est of Hubert Martin, Decd",
+   "kind": "Mineral Deed",
+   "inst_date": "2 19 87",
+   "file_date": "2 27 87",
+   "file_time": "",
+   "book": "282",
+   "page": "543",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Napper, et al, Melinda",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page 53 of Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Nail/Nall/Napper. Only four entries; rest blank. Handwriting is hard to read in places, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 552,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 23,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Barber, Nicolaas",
+   "grantor": "J. Dell Barber",
+   "kind": "Second correction Deed",
+   "inst_date": "8 15 84",
+   "file_date": "9 10 84",
+   "file_time": "",
+   "book": "245",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, Gene Allen, minor",
+   "grantor": "In Re:",
+   "kind": "Probate Proceeding",
+   "inst_date": "9 13 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, Shelly Michelle, minor",
+   "grantor": "In Re:",
+   "kind": "Probate Proceeding",
+   "inst_date": "9 13 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, James Dellis Jr., minor",
+   "grantor": "In Re:",
+   "kind": "Probate Proceeding",
+   "inst_date": "9 13 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, et al, J. Dell",
+   "grantor": "Dan L. Barber",
+   "kind": "Release",
+   "inst_date": "9 12 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, J. Dell",
+   "grantor": "Choate Co., Inc.",
+   "kind": "Assign of O/R Int",
+   "inst_date": "9 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, et al Nicolaas",
+   "grantor": "J. Dell Barber",
+   "kind": "Assign of O/R Int",
+   "inst_date": "10 10 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, et al Gene Allen",
+   "grantor": "J. Dell Barber",
+   "kind": "Assign of O/R Int",
+   "inst_date": "10 10 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, et al Shelly Michelle",
+   "grantor": "J. Dell Barber",
+   "kind": "Assign of O/R Int",
+   "inst_date": "10 10 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, et al James Dellis Jr.",
+   "grantor": "J. Dell Barber",
+   "kind": "Assign of O/R Int",
+   "inst_date": "10 10 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, et al Regina L. Luster",
+   "grantor": "J. Dell Barber",
+   "kind": "Assign of O/R Int",
+   "inst_date": "10 10 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "242",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, et al Kisley Lee",
+   "grantor": "J. Dell Barber",
+   "kind": "Assign of O/R Int",
+   "inst_date": "10 10 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barber, et al Cameron Bryan",
+   "grantor": "J. Dell Barber",
+   "kind": "Assign of O/R Int",
+   "inst_date": "10 10 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barger, et al N S",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Int in O+G L",
+   "inst_date": "11 21 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "356",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 13. Rest of page blank. Description column reads 'See Record' on every line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1420,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

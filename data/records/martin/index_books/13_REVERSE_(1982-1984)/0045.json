@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 45,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brown, Blanche Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "12 10 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "356",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Brown, et al W. L. Jr",
+   "grantor": "A. O. Lang Jr",
+   "kind": "Royalty Deed",
+   "inst_date": "3 18 57",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "318",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Brown, et al J. F.",
+   "grantor": "A. O. Lang Jr",
+   "kind": "Royalty Deed",
+   "inst_date": "3 18 57",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "318",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Brown, Edgar Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "12 19 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "671",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas, page number 33. Columns include Description of Land, and No. of Acres or Lot or Blk (blank). No filing time column on the page. Remaining lines are empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 499,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

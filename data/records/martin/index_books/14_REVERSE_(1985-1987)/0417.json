@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 417,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Smith, et al, Jack D.",
+   "grantor": "William M. Rankin, et al",
+   "kind": "Assign of Net Rights O/R Int (reads: 'creation assign of net rights O/R Int')",
+   "inst_date": "4 1 87",
+   "file_date": "4 28 87",
+   "file_time": "",
+   "book": "284",
+   "page": "535",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, et al, George L.",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign O&GL",
+   "inst_date": "12 30 86",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "81",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, Lester B.",
+   "grantor": "J. L. Kargl",
+   "kind": "W.D.",
+   "inst_date": "6 15 87",
+   "file_date": "6 30 87",
+   "file_time": "",
+   "book": "286",
+   "page": "221",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, et al, Earl W.",
+   "grantor": "Hanley Petroleum Inc.",
+   "kind": "Rel of OG&ML",
+   "inst_date": "8 1 87",
+   "file_date": "8 18 87",
+   "file_time": "",
+   "book": "287",
+   "page": "549",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, et al, Nora Lydia, Indiv & Exec, et al",
+   "grantor": "Nora Lydia Smith, Indiv. & Exec., et al",
+   "kind": "Tank Battery easement",
+   "inst_date": "8 12 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "155",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Snowdy, et al, S. Mark",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Snoddy, et al, Sam H.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, et al, Steven E. A-I-F",
+   "grantor": "Federal Deposit Insurance Corp",
+   "kind": "Limited P-O-A",
+   "inst_date": "8 10 87",
+   "file_date": "10 1 87",
+   "file_time": "",
+   "book": "289",
+   "page": "85",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, et al, Roger B.",
+   "grantor": "Marcum Drilling Co, et al",
+   "kind": "Assign & convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Smith, et al, Barbara B.",
+   "grantor": "Marcum Drilling Co, et al",
+   "kind": "Assign & convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 15 at top right. Columns include Description of Land, No. of Acres or Lot or Blk (blank). No file times. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1165,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01P73V6pxBEaFZJrethrHUBB"
+ },
+ "read": "2026-10-15 14:01"
+}

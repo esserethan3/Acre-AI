@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 449,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Thomson, Steve",
+   "grantor": "R.A. Jennings",
+   "kind": "assign O/R",
+   "inst_date": "9 1 86",
+   "file_date": "11 26 86",
+   "file_time": "",
+   "book": "279",
+   "page": "140",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, et vir Howard H.",
+   "grantor": "Gary D. Douglas, Trustee In Re: L.C. Slap",
+   "kind": "Trustee Ded.",
+   "inst_date": "12 8 86",
+   "file_date": "12 11 86",
+   "file_time": "",
+   "book": "279",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thornton, et al Dewey E.",
+   "grantor": "Trinity Production Co., et al",
+   "kind": "assign O&G ML",
+   "inst_date": "11 1 86",
+   "file_date": "1 2 87",
+   "file_time": "",
+   "book": "280",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thornton, Dewey E.",
+   "grantor": "C.B. Mercury, et al",
+   "kind": "assign O/R Int",
+   "inst_date": "11 1 86",
+   "file_date": "1 30 87",
+   "file_time": "",
+   "book": "281",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thorger, et al Francis W. Trustee",
+   "grantor": "Republic Bank Dallas, N.A.",
+   "kind": "Trustee Deed",
+   "inst_date": "3 12 87",
+   "file_date": "3 16 87",
+   "file_time": "",
+   "book": "283",
+   "page": "242",
+   "remarks": "See Record; ancillary trustee, et al written above"
+  },
+  {
+   "grantee": "Thompson, et al Donny D.",
+   "grantor": "Donny D. Thompson, et al",
+   "kind": "Contract of Sale Purchase Texas Veteran Land Program",
+   "inst_date": "5 4 87",
+   "file_date": "5 5 87",
+   "file_time": "",
+   "book": "284",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thompson, Donny D.",
+   "grantor": "James B. Lewis Land & Oil Co.",
+   "kind": "W.D.",
+   "inst_date": "5 21 87",
+   "file_date": "5 22 87",
+   "file_time": "",
+   "book": "285",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomson, et al Will",
+   "grantor": "Nora Lydia Smith, Indiv. & Exec, et al",
+   "kind": "Tank Battery easement",
+   "inst_date": "8 12 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, et al Betty Lou, Indiv & Trustee",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "unit Agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thimgan, et al Doris J. Trustee",
+   "grantor": "Doris J. Thimgan, Trustee, et al",
+   "kind": "assign O&G BL & Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thimgan, et al Doris J. Trust",
+   "grantor": "Doris J. Thimgan, Trustee, et al",
+   "kind": "assign O&G BL & Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, Betty Lou",
+   "grantor": "Dala Rene Hulsey",
+   "kind": "W.D.",
+   "inst_date": "11 18 87",
+   "file_date": "12 3 87",
+   "file_time": "",
+   "book": "291",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thull, et al Ralph E.",
+   "grantor": "MGF 74-D Ltd., et al",
+   "kind": "assign & transfer of Int",
+   "inst_date": "8 1 87",
+   "file_date": "12 16 87",
+   "file_time": "",
+   "book": "291",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thull, et al Ralph E.",
+   "grantor": "MGF 74-C Ltd., et al",
+   "kind": "assign & transfer of Int",
+   "inst_date": "8 1 87",
+   "file_date": "12 16 87",
+   "file_time": "",
+   "book": "291",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, et al Lauret E. Sub Trustee",
+   "grantor": "Briarcroft Savings Assn.",
+   "kind": "appmt of Sub. Trustee",
+   "inst_date": "12 2 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "167",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name split not used consistently; the Description of Land column holds 'See Record'. No time columns. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1688,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

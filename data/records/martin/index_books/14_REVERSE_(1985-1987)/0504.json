@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 504,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W.D.W. Operators Inc, et al",
+   "grantor": "Wayland Holladay, et al",
+   "kind": "Assign",
+   "inst_date": "5 6 87",
+   "file_date": "6 5 87",
+   "file_time": "",
+   "book": "285",
+   "page": "507",
+   "remarks": "See Record; Salt water Disposal; Conveyance"
+  },
+  {
+   "grantee": "Whiting Institutional Oil & Gas Production Partnership Ltd 1986, et al",
+   "grantor": "Hawk Petroleum, Inc",
+   "kind": "Assign",
+   "inst_date": "4 1 87",
+   "file_date": "6 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "543",
+   "remarks": "See Record; Conveyance Bill of Sale"
+  },
+  {
+   "grantee": "West Texas Oil Income Fund, et al",
+   "grantor": "West Tex Oil Income Fund, et al",
+   "kind": "Assign O&G",
+   "inst_date": "6 3 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "285",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West Texas Oil Income Fund, et al",
+   "grantor": "West Tex Oil Income Fund, et al",
+   "kind": "Assign O&G",
+   "inst_date": "6 3 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "285",
+   "page": "758",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson Energy 1982 Ltd, et al",
+   "grantor": "Deborah S. Wilson, et al",
+   "kind": "Convey Assign",
+   "inst_date": "1 1 87",
+   "file_date": "6 29 87",
+   "file_time": "",
+   "book": "286",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson & Sons, Energy Inc, Gen. Ptr., et al",
+   "grantor": "Deborah S. Wilson, et al",
+   "kind": "Convey Assign",
+   "inst_date": "1 1 87",
+   "file_date": "6 29 87",
+   "file_time": "",
+   "book": "286",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson Brothers Leasing Co, et al",
+   "grantor": "Deborah S. Wilson, et al",
+   "kind": "Convey Assign",
+   "inst_date": "1 1 87",
+   "file_date": "6 29 87",
+   "file_time": "",
+   "book": "286",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson & Sons Energy 1983 Ltd, et al",
+   "grantor": "Deborah S. Wilson, et al",
+   "kind": "Convey Assign",
+   "inst_date": "1 1 87",
+   "file_date": "6 29 87",
+   "file_time": "",
+   "book": "286",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson Systems Inc, et al",
+   "grantor": "Deborah S. Wilson, et al",
+   "kind": "Convey Assign",
+   "inst_date": "1 1 87",
+   "file_date": "6 29 87",
+   "file_time": "",
+   "book": "286",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wilson Corp, et al",
+   "grantor": "Deborah S. Wilson, et al",
+   "kind": "Convey Assign",
+   "inst_date": "1 1 87",
+   "file_date": "6 29 87",
+   "file_time": "",
+   "book": "286",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western Bank - Westheimer",
+   "grantor": "N. Burgess Wade, Sub. Trustee (in Re: Whitten Engineering, Co., Inc.)",
+   "kind": "Sub. Trustee's Deed",
+   "inst_date": "7 7 87",
+   "file_date": "7 9 87",
+   "file_time": "",
+   "book": "286",
+   "page": "464",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilton Limited Partnership No 1, et al",
+   "grantor": "Wilton Oil Co.",
+   "kind": "Convey Assign",
+   "inst_date": "7 1 87",
+   "file_date": "7 17 87",
+   "file_time": "",
+   "book": "286",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilton Oil Co. Gen. Partner, et al",
+   "grantor": "Wilton Oil Co.",
+   "kind": "Convey Assign",
+   "inst_date": "7 1 87",
+   "file_date": "7 17 87",
+   "file_time": "",
+   "book": "286",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West Texas Working Interest Program I",
+   "grantor": "Parker & Parsley Petroleum Co",
+   "kind": "Partial Assign O&G unit",
+   "inst_date": "5 21 87",
+   "file_date": "8 20 87",
+   "file_time": "",
+   "book": "287",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "WHD Inc, et al",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Assign",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walker Oil Inc.",
+   "grantor": "Valero Producing Co.",
+   "kind": "Assign, Bill of Sale & Convey",
+   "inst_date": "8 1 87",
+   "file_date": "10 19 87",
+   "file_time": "",
+   "book": "289",
+   "page": "425",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whiting Institutional Oil & Gas Partnership Ltd 1985",
+   "grantor": "SOG, 1984A Ltd, et al",
+   "kind": "Convey, Assign & Bill of Sale",
+   "inst_date": "7 1 87",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western Ag Sales Co, Ltd, et al",
+   "grantor": "Texaco Producing Inc, et al",
+   "kind": "O&G ML",
+   "inst_date": "10 30 87",
+   "file_date": "11 1 87",
+   "file_time": "",
+   "book": "290",
+   "page": "234",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood & Locker Inc, et al",
+   "grantor": "George Jeffrey Hyatt, et al",
+   "kind": "Agree",
+   "inst_date": "10 29 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "705",
+   "remarks": "See Record; Salt Water Disposal"
+  },
+  {
+   "grantee": "Wood & Locker Inc, et al",
+   "grantor": "John Robert Hyatt, et al",
+   "kind": "Agree",
+   "inst_date": "10 29 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "713",
+   "remarks": "See Record; Salt Water Disposal"
+  },
+  {
+   "grantee": "Wood & Locker Inc, et al",
+   "grantor": "Robert H. Hyatt, et al",
+   "kind": "Agree",
+   "inst_date": "10 29 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "721",
+   "remarks": "See Record; Salt Water Disposal"
+  },
+  {
+   "grantee": "Wyatt Ventures, Ltd, et al",
+   "grantor": "Wyatt Ventures, Ltd, et al",
+   "kind": "Assign O&G & Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "99",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85 handwritten top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee is in a single column (no separate given-name entries). Remaining lines blank. Readings of some handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2480,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

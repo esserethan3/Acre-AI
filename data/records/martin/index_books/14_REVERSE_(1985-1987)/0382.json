@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 382,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ritter, et al, Mitchell R.",
+   "grantor": "O'Brien Gain Simpson Exploration Co., et al",
+   "kind": "assign O&G Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "783",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 93 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only one entry on the page; the rest of the ruled lines are blank. The grantee surname reads approximately 'Ritter' and the kind of instrument is uncertain ('assign O&G Int' is a best reading). The No. of Acres column is blank and the filing time is not recorded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 259,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015m98jDWPYH7Rc4EeZE1Cxt"
+ },
+ "read": "2026-10-15 14:01"
+}

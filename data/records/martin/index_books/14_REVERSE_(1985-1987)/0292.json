@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 292,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Moore, etal Mary Elizabeth",
+   "grantor": "Amoco Production Co., etal",
+   "kind": "Release",
+   "inst_date": "11 4 86",
+   "file_date": "1 14 87",
+   "file_time": "",
+   "book": "280",
+   "page": "696",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Molinar, Will",
+   "grantor": "Discovery Operating, Inc",
+   "kind": "Assign",
+   "inst_date": "10 1 86",
+   "file_date": "4 27 87",
+   "file_time": "",
+   "book": "284",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Modesott, etal Marcia Heyne",
+   "grantor": "Fred J Heyne, III Indep Exec, etal",
+   "kind": "Quit Inst",
+   "inst_date": "6 1 82",
+   "file_date": "6 11 87",
+   "file_time": "",
+   "book": "285",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Modesotte, etal Marcia Heyne",
+   "grantor": "Fred J Heyne III, etal",
+   "kind": "Convey Inst",
+   "inst_date": "6 1 86",
+   "file_date": "6 11 87",
+   "file_time": "",
+   "book": "285",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, etal Ruby G.",
+   "grantor": "Ruby G Moore, Indep Exec, etal",
+   "kind": "W.D.",
+   "inst_date": "7 24 87",
+   "file_date": "7 24 87",
+   "file_time": "",
+   "book": "286",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Montross, Steven P.",
+   "grantor": "Federal Deposit Ins. Corp.",
+   "kind": "Limited Power of Atty",
+   "inst_date": "11 6 87",
+   "file_date": "11 9 87",
+   "file_time": "",
+   "book": "290",
+   "page": "145",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45 at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Handwritten entries; no Hour/Min columns on the page. Grantee surnames in the M section (Mo-). Some spellings uncertain (Modesott/Modesotte, Molinar, Montross).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 718,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

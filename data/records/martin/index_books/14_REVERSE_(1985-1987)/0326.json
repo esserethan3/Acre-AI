@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 326,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pace, etal Billie Tisdale",
+   "grantor": "Martha Nobles Black Indep. Exec., etal",
+   "kind": "S/C Conney",
+   "inst_date": "11 5 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "79",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 67 at top left. Only one entry on the page; the rest of the ruled lines are blank. The grantee is written in the Surname column and the Given Name column is blank; the handwriting is hard to read, so the grantee, the grantor and the kind of instrument (possibly 'S/C Conney' or 'S/C Convey') are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 266,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015m98jDWPYH7Rc4EeZE1Cxt"
+ },
+ "read": "2026-10-15 14:01"
+}

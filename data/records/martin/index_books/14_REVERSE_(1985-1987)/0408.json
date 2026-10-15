@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 408,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Shiley, B J",
+   "grantor": "Houston Domestic Oil Co, etal",
+   "kind": "assign of OGML & Bill of Sale",
+   "inst_date": "8 1 87",
+   "file_date": "9 3 87",
+   "file_time": "",
+   "book": "288",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shackelford, Frank",
+   "grantor": "Henry Holding Corp, etal",
+   "kind": "amend OJGL",
+   "inst_date": "5 29 87",
+   "file_date": "9 14 87",
+   "file_time": "",
+   "book": "288",
+   "page": "396",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schank, etal Mary A.",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shackelford, etal Frank",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sheppard, etal R A, A-I-F",
+   "grantor": "Henry Petroleum Corp, etal",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shackelford, Frank",
+   "grantor": "Henry Holding Corp, etal",
+   "kind": "amend OJGL",
+   "inst_date": "8 4 87",
+   "file_date": "9 28 87",
+   "file_time": "",
+   "book": "288",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shupa, etal Frances Magruder",
+   "grantor": "Barbara June Camden Magruder, etal",
+   "kind": "management trust agree",
+   "inst_date": "10 1 87",
+   "file_date": "10 5 87",
+   "file_time": "",
+   "book": "289",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shupa, etal Frances Magruder",
+   "grantor": "First Republic Bank Midland, N.A. etal",
+   "kind": "Partial assign of extn Realty OJGL",
+   "inst_date": "8 20 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "294",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sheffield, etal Scott D",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "assign OJGL",
+   "inst_date": "11 12 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schubauer, etal Chris",
+   "grantor": "Marcum Drilling Co, etal",
+   "kind": "assign & conveys",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schubauer, etal Connie J.",
+   "grantor": "Marcum Drilling Co, etal",
+   "kind": "assign & conveys",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shafer, etal John J.",
+   "grantor": "Marcum Drilling Co, etal",
+   "kind": "assign & conveys",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shafer, etal Kathryn D.",
+   "grantor": "Marcum Drilling Co, etal",
+   "kind": "assign & conveys",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Page number 7 at top left. Columns include Description of Land (all 'See Record') and No. of Acres or Lot or Blk; no filing time column. Handwritten; some names uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1408,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01P73V6pxBEaFZJrethrHUBB"
+ },
+ "read": "2026-10-15 14:01"
+}

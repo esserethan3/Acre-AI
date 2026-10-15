@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 423,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stevens, et al, Kay Magruder",
+   "grantor": "Barbara June Cowden Magruder, et al",
+   "kind": "Management Trust Agree",
+   "inst_date": "10 1 87",
+   "file_date": "10 5 87",
+   "file_time": "",
+   "book": "289",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stevens, et al, Linda Carol",
+   "grantor": "Clarene Hellger, et al",
+   "kind": "Partition Deed",
+   "inst_date": "7 15 87",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Steblay, Lois Stevens",
+   "grantor": "Kristina Steblay Oberster, et al",
+   "kind": "Assign OG&L",
+   "inst_date": "9 18 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart, et al, Richard F., Trustee",
+   "grantor": "Lawrence H. Armen Jr., Trust Dated March 4, 1981 F/B/O Lawrence H. Armen Jr., et al",
+   "kind": "Partial Assign OG&ML",
+   "inst_date": "9 1 87",
+   "file_date": "11 20 87",
+   "file_time": "",
+   "book": "290",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stewart, et al, Richard F., Trustee",
+   "grantor": "Lawrence H. Armen Jr., Trust Dated March 4, 1981 F/B/O Lawrence H. Armen Jr., et al",
+   "kind": "Partial Assign OG&ML",
+   "inst_date": "9 1 87",
+   "file_date": "11 20 87",
+   "file_time": "",
+   "book": "290",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stanley, et al, D.A.",
+   "grantor": "D.A. Stanley, et al",
+   "kind": "Contract Purchase & Sale Real Property",
+   "inst_date": "11 30 87",
+   "file_date": "12 1 87",
+   "file_time": "",
+   "book": "290",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stark, et al, Doris Black",
+   "grantor": "Martha Nobler Black Indep. Exec., et al",
+   "kind": "C/C Conveyance",
+   "inst_date": "11 5 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "79",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 21 at top right. Description of Land column reads 'See Record' for each row (put in remarks). Kind of instrument entries are partly overlapping and hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 907,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01P73V6pxBEaFZJrethrHUBB"
+ },
+ "read": "2026-10-15 14:01"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "13 REVERSE (1982-1984)",
+ "page": 35,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Boone, et al, J. E.",
+   "grantor": "MGF 76-A, Ltd, et al",
+   "kind": "Rel of O.G&M L",
+   "inst_date": "11 20 81",
+   "file_date": "1 4 82",
+   "file_time": "",
+   "book": "213",
+   "page": "217",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Boone, et al, J. E. B. Trustee",
+   "grantor": "MGF 76-A Ltd, et al",
+   "kind": "Rel of O.G&M L",
+   "inst_date": "11 20 81",
+   "file_date": "1 4 82",
+   "file_time": "",
+   "book": "213",
+   "page": "217",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Boone, et al, Dorthy W.",
+   "grantor": "MGF 76-A Ltd, et al",
+   "kind": "Rel of O.G&M L",
+   "inst_date": "11 20 81",
+   "file_date": "1 4 82",
+   "file_time": "",
+   "book": "213",
+   "page": "217",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Boone, et al, Don E.",
+   "grantor": "MGF 76-A Ltd, et al",
+   "kind": "Rel of O.G&M L",
+   "inst_date": "11 20 81",
+   "file_date": "1 4 82",
+   "file_time": "",
+   "book": "213",
+   "page": "217",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Booth, Don",
+   "grantor": "Cullus B. Westbrook, Trust",
+   "kind": "W.D.",
+   "inst_date": "5 13 82",
+   "file_date": "5 13 82",
+   "file_time": "",
+   "book": "216",
+   "page": "705",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Boog, et al, Charlie",
+   "grantor": "Tahoe Oil & Cattle Co.",
+   "kind": "Assign",
+   "inst_date": "8 26 82",
+   "file_date": "8 27 82",
+   "file_time": "",
+   "book": "219",
+   "page": "584",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Boog, et al, Charlie",
+   "grantor": "Tahoe Oil & Cattle Co",
+   "kind": "Assign",
+   "inst_date": "8 26 82",
+   "file_date": "9 15 82",
+   "file_time": "",
+   "book": "220",
+   "page": "203",
+   "remarks": "Description: See Record; RE: noted by filing date"
+  },
+  {
+   "grantee": "Boog, et al, Charlie",
+   "grantor": "Tahoe Oil & Cattle Co",
+   "kind": "Assign",
+   "inst_date": "10 18 82",
+   "file_date": "12 2 82",
+   "file_time": "",
+   "book": "222",
+   "page": "348",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Boog, et al, Charlie",
+   "grantor": "Tahoe Oil + Cattle Co.",
+   "kind": "Assign",
+   "inst_date": "4 20 83",
+   "file_date": "5 16 83",
+   "file_time": "",
+   "book": "228",
+   "page": "54",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Boney, et al, B. H.",
+   "grantor": "B. H. Boney, et al",
+   "kind": "Releasing O/R + conv working int",
+   "inst_date": "2 18 83",
+   "file_date": "5 26 83",
+   "file_time": "",
+   "book": "228",
+   "page": "203",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Bonner, et al, Bobby",
+   "grantor": "Axel Johnson Explor + Prod Corp et al",
+   "kind": "Declar + Stip agmt",
+   "inst_date": "2 14 83",
+   "file_date": "6 2 83",
+   "file_time": "",
+   "book": "228",
+   "page": "421",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Bonner, et al, Bobby",
+   "grantor": "Amoco Prod Co et al",
+   "kind": "Declar + Stip agmt",
+   "inst_date": "5 1 83",
+   "file_date": "6 6 83",
+   "file_time": "",
+   "book": "223",
+   "page": "611",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Barrego, et al, Joni",
+   "grantor": "High Plain Explor Inc",
+   "kind": "Assign of O/R",
+   "inst_date": "11 7 83",
+   "file_date": "11 9 83",
+   "file_time": "",
+   "book": "233",
+   "page": "758",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Boistmayer, et al, Ralph E.",
+   "grantor": "Goldking Properties Co, et al",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "774",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Boistmayer, et al, Ralph E.",
+   "grantor": "Goldking Properties Co, et al",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "352",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Booth, et al, W. Ray",
+   "grantor": "Exxon Corp et al",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "7 23 84",
+   "file_date": "11 1 84",
+   "file_time": "",
+   "book": "247",
+   "page": "309",
+   "remarks": "Description: See Record; grantee also reads 'Antitlen Manager'"
+  },
+  {
+   "grantee": "Booth, Johnny Don",
+   "grantor": "Charles A. Clapton, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 6 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "21",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Booth, R. E.",
+   "grantor": "Johnny Don Booth",
+   "kind": "W.D.",
+   "inst_date": "11 14 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "25",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 25, Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given columns; no time column. Handwriting partly uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1989,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Rh6txzS6JN6FgFv1QVL7kJ"
+ },
+ "read": "2026-10-15 14:01"
+}

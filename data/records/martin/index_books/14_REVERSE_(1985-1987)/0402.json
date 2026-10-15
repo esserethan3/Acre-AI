@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 402,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Samuel, et al, Ruth",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign of OGL",
+   "inst_date": "3 1 85",
+   "file_date": "3 2 85",
+   "file_time": "",
+   "book": "252",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sackitt, James B.",
+   "grantor": "G.C. Broughton",
+   "kind": "Correction mineral Deed",
+   "inst_date": "3 5 85",
+   "file_date": "3 7 85",
+   "file_time": "",
+   "book": "252",
+   "page": "464",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, etal, James R.",
+   "grantor": "Atkins Petroleum Corp",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "4 3 85",
+   "file_date": "4 8 85",
+   "file_time": "",
+   "book": "254",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saleh, John,",
+   "grantor": "Julie Ann Phipps Mitchell",
+   "kind": "Revocation of Gen Power of atty",
+   "inst_date": "4 22 85",
+   "file_date": "4 24 85",
+   "file_time": "",
+   "book": "255",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sackett, etal, James B.",
+   "grantor": "G.C. Broughton, Jr., etal",
+   "kind": "mineral Deed",
+   "inst_date": "3 29 85",
+   "file_date": "4 30 85",
+   "file_time": "",
+   "book": "255",
+   "page": "542",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, Lula Mae",
+   "grantor": "James E. Wheeler, etal",
+   "kind": "W.D.",
+   "inst_date": "4 10 85",
+   "file_date": "5 2 85",
+   "file_time": "",
+   "book": "255",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saleh, John",
+   "grantor": "George Jeffrey Hyatt",
+   "kind": "Revocation of Gen Power of atty",
+   "inst_date": "5 30 85",
+   "file_date": "6 28 85",
+   "file_time": "",
+   "book": "259",
+   "page": "2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Samek, etal Jose",
+   "grantor": "BTA Oil Producers, a Partnership, etal",
+   "kind": "assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Samek, etal Edward",
+   "grantor": "BTA Oil Producers, a Partnership, etal",
+   "kind": "assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sackett, etal J. B.",
+   "grantor": "Broughton & Sackett Farm, Inc. etal",
+   "kind": "Correction Mineral Deed",
+   "inst_date": "9 2 80",
+   "file_date": "1 15 86",
+   "file_time": "",
+   "book": "268",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sackett, etal Wren",
+   "grantor": "Broughton & Sackett Farm Inc, etal",
+   "kind": "Correction Mineral Deed",
+   "inst_date": "9 2 80",
+   "file_date": "1 15 86",
+   "file_time": "",
+   "book": "268",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sale, Lula Mae",
+   "grantor": "Lula Mae Sale, Indiv & Indep Exec, etal",
+   "kind": "Partial amend Deed",
+   "inst_date": "2 18 86",
+   "file_date": "2 25 86",
+   "file_time": "",
+   "book": "270",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salgado, etal Frank N.",
+   "grantor": "Frank N. Salgado, etal",
+   "kind": "Builders & Mechanics Lien contract",
+   "inst_date": "5 30 86",
+   "file_date": "6 2 86",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salgado, Frank N.",
+   "grantor": "Fed Diversified Service, Inc",
+   "kind": "Rel of Mechanics Lien",
+   "inst_date": "6 28 82",
+   "file_date": "6 2 86",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sackett, James B.",
+   "grantor": "Coster Resources, Inc. et al",
+   "kind": "Partial Rel of OG&ML",
+   "inst_date": "6 27 86",
+   "file_date": "6 30 86",
+   "file_time": "",
+   "book": "274",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sailer, etal Dorthy B.",
+   "grantor": "Dorthy B. Sailer",
+   "kind": "assign OG&ML",
+   "inst_date": "1 1 87",
+   "file_date": "3 23 87",
+   "file_time": "",
+   "book": "283",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sailer, etal John Ellor",
+   "grantor": "Dorthy B. Sailer",
+   "kind": "assign OG&ML",
+   "inst_date": "1 1 87",
+   "file_date": "3 23 87",
+   "file_time": "",
+   "book": "283",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salter, etal Donald, Trustee",
+   "grantor": "Kitty Goldschmidt, exec, Trustee, etal",
+   "kind": "Indenture",
+   "inst_date": "6 29 87",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sackett, J. B.",
+   "grantor": "Broughton & Sackett Farm, Inc",
+   "kind": "Mineral Deed",
+   "inst_date": "10 22 87",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "594",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salazar, etal Jamie H.",
+   "grantor": "Kent D. Bailey, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 30 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Salazar, etal Jamie M., Jr.",
+   "grantor": "Kent D. Bailey, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 30 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "St Clair, etal, Robert W., Sub-Tr",
+   "grantor": "Bancraft Savings Assoc",
+   "kind": "appoint Sub. Trustee",
+   "inst_date": "12 2 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "127",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page 1. Handwritten. Description column reads 'See Record' on every line. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2338,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01P73V6pxBEaFZJrethrHUBB"
+ },
+ "read": "2026-10-15 14:01"
+}

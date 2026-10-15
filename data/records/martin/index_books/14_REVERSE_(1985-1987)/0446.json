@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 446,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Timms, Tracy Lee, 1984 Trust, The",
+   "grantor": "Eileen Lowery Timms, Guardian, et al",
+   "kind": "Guardian's Mineral Deed",
+   "inst_date": "4 26 85",
+   "file_date": "5 2 85",
+   "file_time": "",
+   "book": "255",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tillett, Martha Alice Chiles",
+   "grantor": "W. C. Tillett",
+   "kind": "Judge.",
+   "inst_date": "10 22 85",
+   "file_date": "12 19 85",
+   "file_time": "",
+   "book": "266",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tiety, Ital Frederic, A-I-F",
+   "grantor": "Conquest Exploration Co., et al",
+   "kind": "Rel of O&G L",
+   "inst_date": "12 30 85",
+   "file_date": "4 14 86",
+   "file_time": "",
+   "book": "272",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Teel, et al James C. Trustee",
+   "grantor": "Texas Scottish Rite Hospital for Crippled Children et al",
+   "kind": "Settlement & Partition Agree",
+   "inst_date": "7 6 71",
+   "file_date": "9 2 86",
+   "file_time": "",
+   "book": "276",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidmore, Lisa Lee Allbright",
+   "grantor": "Nancy Allen Hemphill, Ind Exec, et al",
+   "kind": "Executrix Deed",
+   "inst_date": "3 13 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidmore, Lisa Lee Allbright",
+   "grantor": "Nancy Allen Hemphill, Ind Exec, et al",
+   "kind": "Executrix Deed",
+   "inst_date": "3 13 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tilley, et al C. M.",
+   "grantor": "C. M. Tilley, et al",
+   "kind": "Casinghead Gas contract",
+   "inst_date": "11 1 87",
+   "file_date": "10 12 87",
+   "file_time": "",
+   "book": "289",
+   "page": "262",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29 at top right. Heading: Reverse General Index to Deeds - Martin County, Texas. Handwritten, hard to read in places; description of land column says 'See Record' on all rows. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 854,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01P73V6pxBEaFZJrethrHUBB"
+ },
+ "read": "2026-10-15 14:01"
+}

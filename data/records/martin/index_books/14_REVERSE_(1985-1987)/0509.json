@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 509,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Yater, Chalmer",
+   "grantor": "Richard C Haley, Sr.",
+   "kind": "W.D.",
+   "inst_date": "8 15 83",
+   "file_date": "6 15 87",
+   "file_time": "",
+   "book": "285",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, et ux Marshall A.",
+   "grantor": "Daniel Dillard, etal",
+   "kind": "W.D.",
+   "inst_date": "9 29 87",
+   "file_date": "10 1 87",
+   "file_time": "",
+   "book": "289",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, etal Marshall A.",
+   "grantor": "Marshall A. Yater, etal",
+   "kind": "Mechanics Lien contract",
+   "inst_date": "10 23 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, etal Wilhelm F.",
+   "grantor": "Marcum Drilling Co, etal",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yater, etal Karol Kay",
+   "grantor": "Marcum Drilling Co, etal",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames (Yater) are hand-written with a flourish; first letter may be read as Y. Description of land column reads 'See Record' on every row. No time of filing column on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 611,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012AgvqonZXgCRM2kniSYun2"
+ },
+ "read": "2026-10-15 14:01"
+}

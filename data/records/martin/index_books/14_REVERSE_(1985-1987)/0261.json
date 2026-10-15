@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 261,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stanton Nat'l Bank",
+   "grantor": "Lemin, Charles B.",
+   "kind": "Partial Rel of Lien",
+   "inst_date": "10 15 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Little, etal, Gary P.",
+   "kind": "Partial Assign O+G L",
+   "inst_date": "11 16 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Little, etal, Gary P.",
+   "kind": "Partial Assign O+G L",
+   "inst_date": "10 31 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Little, etal, Gary P.",
+   "kind": "Partial Assign O+G L",
+   "inst_date": "10 31 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "129",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds - Martin County, Texas', page number 9. The printed columns are Grantor (Surname, Given Name), Grantee, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. The Grantor column is the first one, so this is a direct index, not a reverse one. The Description of Land column reads 'See Record' on every line, and I put that in remarks. The Given Name column is empty, and the given names (Charles B., Gary P.) are written in the Surname column. Kind of instrument is hard to read. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 642,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

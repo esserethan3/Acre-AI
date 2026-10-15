@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 272,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Madison, etux, Dick Glen",
+   "grantor": "Ray Glen Madison, etux",
+   "kind": "W.D.",
+   "inst_date": "4 1 87",
+   "file_date": "4 2 87",
+   "file_time": "",
+   "book": "283",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, etux, Roy Glen",
+   "grantor": "Dick R. Madison, etux",
+   "kind": "W.D.",
+   "inst_date": "4 1 87",
+   "file_date": "4 2 87",
+   "file_time": "",
+   "book": "283",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maisch, etal, Patricia",
+   "grantor": "Security Pacific Nat'l Bank N.A. Successor Trustee, etal",
+   "kind": "assign O&GL",
+   "inst_date": "5 18 87",
+   "file_date": "5 26 87",
+   "file_time": "",
+   "book": "285",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maguire, etal, John L.",
+   "grantor": "Alhanco Energy Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "3 3 87",
+   "file_date": "7 15 87",
+   "file_time": "",
+   "book": "286",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maguire, etal, Cary M.",
+   "grantor": "Cary M. Maguire, etal",
+   "kind": "assign O&GL",
+   "inst_date": "1 1 83",
+   "file_date": "Re- 8 6 87",
+   "file_time": "",
+   "book": "287",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maguire, etal, Cary M.",
+   "grantor": "Cary M. Maguire, etal",
+   "kind": "assign O&GL",
+   "inst_date": "1 1 83",
+   "file_date": "Re- 8 6 87",
+   "file_time": "",
+   "book": "287",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maguire, etal, John L.",
+   "grantor": "Alhanco Energy Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "9 18 87",
+   "file_date": "9 21 87",
+   "file_time": "",
+   "book": "288",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Magruder, etal, Edwin H., Jr., Trustee",
+   "grantor": "Barbara June Camden Magruder, etal",
+   "kind": "Management Trust Agree.",
+   "inst_date": "10 1 87",
+   "file_date": "10 5 87",
+   "file_time": "",
+   "book": "289",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Magruder, etal, Barbara June Camden",
+   "grantor": "Barbara June Camden Magruder, etal",
+   "kind": "management trust agree.",
+   "inst_date": "10 1 87",
+   "file_date": "10 5 87",
+   "file_time": "",
+   "book": "289",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Magruder, etal, Edwin H., Jr., Trustee",
+   "grantor": "First Republic Bank Midland, NA et al",
+   "kind": "assign, Int. Rcdg",
+   "inst_date": "8 20 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "294",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mailliard, etal, Bonnie L.",
+   "grantor": "Heritage Resources Inc.",
+   "kind": "assign ORR",
+   "inst_date": "6 26 86",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "17",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 17. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantees Madison\u2013Mailliard. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1212,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011Cv7wZHfBkEz5ipFrQEc5A"
+ },
+ "read": "2026-10-15 14:01"
+}

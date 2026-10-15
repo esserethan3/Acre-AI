@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 79,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a deed index page with grantor/grantee entries. It is a Cott Universal Index sheet headed 'Frequently Occurring Corporations, Firms, Etc.', a key table that lists page references. The columns are Column 2, PAGE, Enter Names First in Column 1, PAGE, and a first-letter key (E p.99, F p.101, G p.103, H p.105, I-J p.107, K p.109). The handwritten entries are name-to-page references, not deed records: Evergreen Amitary Assn 100; Federal Land Bank - Houston 102; First Natl Bank 111; Farmers Home Admn 101; General Land Office 103; Humble Oil & Refining Co. 106; Hunt Oil Co. 105. The I-J and K blocks are blank. The bottom of the page carries printed instructions from Geo. D. Barnard Stationery Co., Dallas, Texas. No deed rows are transcribed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 329,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

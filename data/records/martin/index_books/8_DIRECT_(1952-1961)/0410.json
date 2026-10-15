@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 410,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A. J. Adams",
+   "grantor": "Ticer, etux, C. K.",
+   "kind": "Q C D.",
+   "inst_date": "3 25 52",
+   "file_date": "5 1 52",
+   "file_time": "",
+   "book": "66",
+   "page": "163",
+   "remarks": "Labor 7, League 262, Borden Co. School land"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Teague, N. B.",
+   "kind": "R W D.",
+   "inst_date": "8 21 52",
+   "file_date": "8 21 52",
+   "file_time": "",
+   "book": "67",
+   "page": "166",
+   "remarks": "Labor 1, League 260, Borden Co. School Land"
+  },
+  {
+   "grantee": "Gay Wade",
+   "grantor": "Teague, etux, G. W.",
+   "kind": "N. D.",
+   "inst_date": "2 1 55",
+   "file_date": "4 4 55",
+   "file_time": "",
+   "book": "72",
+   "page": "353",
+   "remarks": "Labor 24, League 259, Borden Co. Sch. land"
+  },
+  {
+   "grantee": "Dorie Seideman",
+   "grantor": "Illmax, etal, Willie L.",
+   "kind": "Q C D",
+   "inst_date": "4 18 55",
+   "file_date": "8 9 55",
+   "file_time": "",
+   "book": "73",
+   "page": "61",
+   "remarks": "B-6, First addn."
+  },
+  {
+   "grantee": "Frank B. Jones",
+   "grantor": "Teague, etux, G. W.",
+   "kind": "Oil & M L",
+   "inst_date": "6 8 56",
+   "file_date": "6 29 56",
+   "file_time": "",
+   "book": "27",
+   "page": "405",
+   "remarks": "Labors 6,7,13 & 14, League 260, Borden Co. 715.36 acres"
+  },
+  {
+   "grantee": "Frank B. Jones",
+   "grantor": "Teague, etux, G. W.",
+   "kind": "Oil & M L",
+   "inst_date": "6 8 56",
+   "file_date": "6 29 56",
+   "file_time": "",
+   "book": "27",
+   "page": "406",
+   "remarks": "Labor 3,4,5, League 260, Borden Co. Sch. land 638.24 acres"
+  },
+  {
+   "grantee": "Irvin Snell",
+   "grantor": "Teague, etux, N. B.",
+   "kind": "N. D.",
+   "inst_date": "6 6 56",
+   "file_date": "7 26 56",
+   "file_time": "",
+   "book": "74",
+   "page": "265",
+   "remarks": "Labor 22, League 260, Borden Co. Sch. land 177.12 acres"
+  },
+  {
+   "grantee": "Glynn L. Snell",
+   "grantor": "Teague, etux, N. B.",
+   "kind": "N. D.",
+   "inst_date": "6 6 56",
+   "file_date": "7 25 56",
+   "file_time": "",
+   "book": "74",
+   "page": "270",
+   "remarks": "Labor 10, League 260, Borden Co. Sch. land 190.4 acres"
+  },
+  {
+   "grantee": "Glynn L. Snell",
+   "grantor": "Teague, etux, N. B.",
+   "kind": "N. D.",
+   "inst_date": "6 6 56",
+   "file_date": "7 25 56",
+   "file_time": "",
+   "book": "74",
+   "page": "271",
+   "remarks": "Labor 1, League 260, Borden Co. Sch. land 190.4 acres"
+  },
+  {
+   "grantee": "Irvin Sinell",
+   "grantor": "Teague, etux, G. W.",
+   "kind": "N. D.",
+   "inst_date": "6 8 56",
+   "file_date": "7 25 56",
+   "file_time": "",
+   "book": "74",
+   "page": "273",
+   "remarks": "Labor 19, League 260, Borden Co. Sch. land 177.12 acres"
+  },
+  {
+   "grantee": "Gay Wade",
+   "grantor": "Teague, etux, G. W.",
+   "kind": "N. D.",
+   "inst_date": "2 1 57",
+   "file_date": "2 28 57",
+   "file_time": "",
+   "book": "75",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. L. Richards",
+   "grantor": "Teague, etux, S. N.",
+   "kind": "N. D.",
+   "inst_date": "3 1 56",
+   "file_date": "5 22 57",
+   "file_time": "",
+   "book": "75",
+   "page": "393",
+   "remarks": "Re-filed"
+  },
+  {
+   "grantee": "Herbert A. Bailey, Sr.",
+   "grantor": "Temple, etal, Nonnie",
+   "kind": "Deed",
+   "inst_date": "9 1 56",
+   "file_date": "11 14 57",
+   "file_time": "",
+   "book": "76",
+   "page": "205",
+   "remarks": "Labors 8,19, League 259, Borden Co. Sch. land"
+  },
+  {
+   "grantee": "James I. Riddle",
+   "grantor": "Teas, L. P.",
+   "kind": "Roy. D.",
+   "inst_date": "1 10 51",
+   "file_date": "5 16 59",
+   "file_time": "",
+   "book": "80",
+   "page": "37",
+   "remarks": "See Record 3851.9 acres"
+  },
+  {
+   "grantee": "Webb Walker, Jr.",
+   "grantor": "Teague, G. W.",
+   "kind": "Subord.",
+   "inst_date": "6 9 59",
+   "file_date": "6 19 59",
+   "file_time": "",
+   "book": "30",
+   "page": "584",
+   "remarks": "Labor 24, League 260, Borden Co. Sch. land"
+  },
+  {
+   "grantee": "Gay Wade",
+   "grantor": "Teague, G. W.",
+   "kind": "Rel. V.L.",
+   "inst_date": "7 14 59",
+   "file_date": "7 17 59",
+   "file_time": "",
+   "book": "80",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Teague, etux, G. W.",
+   "kind": "Subord.",
+   "inst_date": "6 30 59",
+   "file_date": "8 4 59",
+   "file_time": "",
+   "book": "31",
+   "page": "85",
+   "remarks": "Labors 8,15,17,18, Leg. 260 Borden Co."
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Teague, etux, G. W.",
+   "kind": "Subord.",
+   "inst_date": "6 30 59",
+   "file_date": "9 17 59",
+   "file_time": "",
+   "book": "31",
+   "page": "141",
+   "remarks": "Labor 19, League 260, Borden Co. Sch. land"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Tidwell, Lee Roy",
+   "kind": "Affid.",
+   "inst_date": "8 20 59",
+   "file_date": "9 25 59",
+   "file_time": "",
+   "book": "80",
+   "page": "481",
+   "remarks": "NW 1/4 Sec. 17, B-36, T-3N"
+  },
+  {
+   "grantee": "Mae E. Combs",
+   "grantor": "Teague, etal, G. W.",
+   "kind": "Oil & M L",
+   "inst_date": "10 26 59",
+   "file_date": "1 6 60",
+   "file_time": "",
+   "book": "31",
+   "page": "324",
+   "remarks": "Labor 24, League 259 Borden Co. Sch. land 177.12 acres"
+  },
+  {
+   "grantee": "L. A. Hooker, et al",
+   "grantor": "Teague, etux, G. W.",
+   "kind": "Roy. D.",
+   "inst_date": "2 1 60",
+   "file_date": "3 2 60",
+   "file_time": "",
+   "book": "81",
+   "page": "423",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column is surname and given name. No struck-through lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2323,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

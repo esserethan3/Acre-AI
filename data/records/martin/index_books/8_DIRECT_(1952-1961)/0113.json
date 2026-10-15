@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 113,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank Cott Universal Index sheet, not a filled-in ledger page. It has the heading 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW' and a 'KEY TABLE FOR MIXED NAMES' that lists alphabet divisions E through K with page numbers. The ruled lines are empty, with columns headed Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. The footer reads 'TO THE INDEXER: Assign the first \"set out\" name of this unit to page 111'. There are a few handwritten marks, such as '37' beside the G entries and a pen line pointing to G. No grantor, grantee or instrument entries are present, so there are no rows to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5398,
+  "output_tokens": 280,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

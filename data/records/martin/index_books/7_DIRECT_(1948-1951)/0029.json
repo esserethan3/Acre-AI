@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 29,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lenorah Farmers Gin",
+   "grantor": "Boyces, S.E.",
+   "kind": "W.D.",
+   "inst_date": "7 25 49",
+   "file_date": "7 29 49",
+   "file_time": "",
+   "book": "56",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co",
+   "grantor": "Botzer, et ux, Robt D.",
+   "kind": "R/W E",
+   "inst_date": "4 13 50",
+   "file_date": "5 3 50",
+   "file_time": "",
+   "book": "58",
+   "page": "132",
+   "remarks": "SE/4, SW/4 Sec 56, B-'A', B+C"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "Bowden, R. C.",
+   "kind": "Assign",
+   "inst_date": "3 17 50",
+   "file_date": "5 9 50",
+   "file_time": "",
+   "book": "18",
+   "page": "241",
+   "remarks": "Labor 19, Leag 264 Kent Co School Land"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "Bowden, R. C.",
+   "kind": "Assign",
+   "inst_date": "3 17 50",
+   "file_date": "5 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "250",
+   "remarks": "Labor 5, Leag 263 Kent Co Sch Ld"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "Bowden, R. C.",
+   "kind": "Assign",
+   "inst_date": "3 17 50",
+   "file_date": "5 11 50",
+   "file_time": "",
+   "book": "18",
+   "page": "262",
+   "remarks": "Labor 1, Leag 264 Kent Co Sch Land"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "Bowden, R. C.",
+   "kind": "Assign",
+   "inst_date": "5 19 50",
+   "file_date": "6 3 50",
+   "file_time": "",
+   "book": "18",
+   "page": "359",
+   "remarks": "Labor 10, Leag 264 Kent Co Sch Land"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "Bowden, R. C.",
+   "kind": "Assign",
+   "inst_date": "5 19 50",
+   "file_date": "6 3 50",
+   "file_time": "",
+   "book": "18",
+   "page": "360",
+   "remarks": "Labor 6, Leag 263 Kent Co Sch Land"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "Bowden, R. C.",
+   "kind": "Assign",
+   "inst_date": "5 31 50",
+   "file_date": "6 3 50",
+   "file_time": "",
+   "book": "18",
+   "page": "361",
+   "remarks": "Labor 20, Leag 264 Kent Co Sch Land"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bowlin, M. Y.",
+   "kind": "Affid of Identity",
+   "inst_date": "5 20 50",
+   "file_date": "6 9 50",
+   "file_time": "",
+   "book": "58",
+   "page": "278",
+   "remarks": ""
+  },
+  {
+   "grantee": "Leslie Walker",
+   "grantor": "Boswell, E. R.",
+   "kind": "Q-C/D",
+   "inst_date": "5 24 41",
+   "file_date": "8 23 50",
+   "file_time": "",
+   "book": "58",
+   "page": "594",
+   "remarks": "Lots 7+8 in Bl. 81"
+  },
+  {
+   "grantee": "C. F. Sears, et ux",
+   "grantor": "Bomer, Trustee, C. F.",
+   "kind": "Release & Disclaimer",
+   "inst_date": "10 4 50",
+   "file_date": "10 16 50",
+   "file_time": "",
+   "book": "59",
+   "page": "378",
+   "remarks": "Several tracts (18) See Record"
+  },
+  {
+   "grantee": "Grover C Hannel",
+   "grantor": "Bowen, C. F.",
+   "kind": "Roy D.",
+   "inst_date": "1 10 51",
+   "file_date": "1 16 51",
+   "file_time": "",
+   "book": "60",
+   "page": "352",
+   "remarks": "Several tracts East Powell Land"
+  },
+  {
+   "grantee": "L. H. J. Harper",
+   "grantor": "Bozeman, J. R.",
+   "kind": "Assign",
+   "inst_date": "2 26 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "22",
+   "page": "9",
+   "remarks": "S/2, Sec 41, B-36, T-4N"
+  },
+  {
+   "grantee": "L. H. J. Harper",
+   "grantor": "Bozeman, J. R.",
+   "kind": "Assign",
+   "inst_date": "2 26 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "22",
+   "page": "16",
+   "remarks": "SW/4, Sec 6, B-36, T-3N"
+  },
+  {
+   "grantee": "L. H. J. Harper",
+   "grantor": "Bozeman, J. R.",
+   "kind": "Assign",
+   "inst_date": "2 26 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "21",
+   "page": "192",
+   "remarks": "S/2 N/2, Sec 43, B-36, T-4N"
+  },
+  {
+   "grantee": "L. H. J. Harper",
+   "grantor": "Bozeman, J. R.",
+   "kind": "Assign",
+   "inst_date": "2 26 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "21",
+   "page": "198",
+   "remarks": "W/2, Sec 44, B-36, T-4N"
+  },
+  {
+   "grantee": "L. H. J. Harper",
+   "grantor": "Bozeman, J. R.",
+   "kind": "Assign",
+   "inst_date": "2 26 51",
+   "file_date": "3 12 51",
+   "file_time": "",
+   "book": "22",
+   "page": "22",
+   "remarks": "E/2, Sec 44, B-36, T-4N"
+  },
+  {
+   "grantee": "Paul L. Davis",
+   "grantor": "Boynton, Marrow H.",
+   "kind": "Ratif",
+   "inst_date": "4 2 51",
+   "file_date": "4 21 51",
+   "file_time": "",
+   "book": "21",
+   "page": "504",
+   "remarks": "Sec 14, B-35, T-1S"
+  },
+  {
+   "grantee": "C. E. McCaughey",
+   "grantor": "Bowman, et vir, Mrs Dora",
+   "kind": "Roy D.",
+   "inst_date": "2 20 51",
+   "file_date": "4 26 51",
+   "file_time": "",
+   "book": "62",
+   "page": "207",
+   "remarks": "Sec 23, 29 + 30, B-38, T-1N"
+  },
+  {
+   "grantee": "L. H. J. Harper",
+   "grantor": "Bozeman, J. R.",
+   "kind": "Assign",
+   "inst_date": "3 10 51",
+   "file_date": "5 21 51",
+   "file_time": "",
+   "book": "22",
+   "page": "239",
+   "remarks": "S/2, Sec 44, B-35, T-4N"
+  },
+  {
+   "grantee": "L. H. J. Harper",
+   "grantor": "Bozeman, J. R.",
+   "kind": "Assign",
+   "inst_date": "2 26 51",
+   "file_date": "7 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "114",
+   "remarks": "N/2, Sec 41, B-36, T-4N"
+  }
+ ],
+ "notes": "Page 27, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Surnames Boyce to Bozeman. Lower half of page blank. Handwriting is hard to read in places; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2319,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

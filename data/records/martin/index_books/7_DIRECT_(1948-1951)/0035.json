@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 35,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "George Carr, et al",
+   "grantor": "Brown, et ux, Robert B.",
+   "kind": "O,G+M L",
+   "inst_date": "1 26 51",
+   "file_date": "2 13 51",
+   "file_time": "",
+   "book": "20",
+   "page": "493",
+   "remarks": "W/2, Sec 15 & S/2+NW/4, Sec 23, B-36, T-2N"
+  },
+  {
+   "grantee": "Alton Brown, et al",
+   "grantor": "Brown, et al, O. L.",
+   "kind": "Agmt of Div of Roy",
+   "inst_date": "2 10 51",
+   "file_date": "2 21 51",
+   "file_time": "",
+   "book": "61",
+   "page": "252",
+   "remarks": "E/2, Sec 25, B-36, T-1N"
+  },
+  {
+   "grantee": "S. C. Carlton",
+   "grantor": "Brown, et vir, Mary Prudie",
+   "kind": "O,G+M L",
+   "inst_date": "10 20 50",
+   "file_date": "2 23 51",
+   "file_time": "",
+   "book": "20",
+   "page": "544",
+   "remarks": "SE/4, Sec 13, B-36, T-2N"
+  },
+  {
+   "grantee": "Lamesa Investment Co",
+   "grantor": "Brown, et ux, C. M.",
+   "kind": "Homestead Desig",
+   "inst_date": "2 28 51",
+   "file_date": "3 3 51",
+   "file_time": "",
+   "book": "61",
+   "page": "329",
+   "remarks": "SE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Broaddus, W. I.",
+   "kind": "Assign",
+   "inst_date": "2 20 51",
+   "file_date": "3 13 51",
+   "file_time": "",
+   "book": "21",
+   "page": "217",
+   "remarks": "NE/4 + SE/4, Sec 51, B-A, B+C & B+Q"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Brown, A. B.",
+   "kind": "R W E",
+   "inst_date": "3 14 51",
+   "file_date": "3 16 51",
+   "file_time": "",
+   "book": "60",
+   "page": "594",
+   "remarks": "NW/4, Sec 5, B-34, T-2N"
+  },
+  {
+   "grantee": "Truxton Shaw",
+   "grantor": "Brown, E. E.",
+   "kind": "Assign",
+   "inst_date": "3 14 51",
+   "file_date": "4 25 51",
+   "file_time": "",
+   "book": "22",
+   "page": "162",
+   "remarks": "SE/4, Sec 63, B-A, B+C"
+  },
+  {
+   "grantee": "Sam Mellinger",
+   "grantor": "Broaddus, W. I.",
+   "kind": "Min D",
+   "inst_date": "5 5 51",
+   "file_date": "5 10 51",
+   "file_time": "",
+   "book": "62",
+   "page": "266",
+   "remarks": "1/2 of SW/4, Sec 47, B-35, T-1N"
+  },
+  {
+   "grantee": "Laura A. Wills",
+   "grantor": "Brown, A. D.",
+   "kind": "Rel O G L",
+   "inst_date": "5 17 51",
+   "file_date": "5 29 51",
+   "file_time": "",
+   "book": "23",
+   "page": "1",
+   "remarks": "S/2, Sec 53, B-A, B+C"
+  },
+  {
+   "grantee": "Mrs Ira Haynes Batzer, et vir",
+   "grantor": "Brown, A. D.",
+   "kind": "Rel O G L",
+   "inst_date": "6 7 46",
+   "file_date": "6 7 51",
+   "file_time": "",
+   "book": "22",
+   "page": "310",
+   "remarks": "W/2, Sec 56, B-A, B+C"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Brooks, E. J.",
+   "kind": "affid",
+   "inst_date": "6 11 51",
+   "file_date": "6 14 51",
+   "file_time": "",
+   "book": "62",
+   "page": "461",
+   "remarks": "Sec 8, B-34, T-3N"
+  },
+  {
+   "grantee": "John G. Feely, et ux",
+   "grantor": "Brown, Yadia L.",
+   "kind": "W. D.",
+   "inst_date": "7 5 51",
+   "file_date": "7 16 51",
+   "file_time": "",
+   "book": "63",
+   "page": "533",
+   "remarks": "S.W. pt. of a 2.6 ac tract out of SW/4, Sec 13, Bl 36, T-1-S"
+  },
+  {
+   "grantee": "J. A. Crouch, Jr",
+   "grantor": "Brown, C. M.",
+   "kind": "Roy D.",
+   "inst_date": "7 12 51",
+   "file_date": "7 31 51",
+   "file_time": "",
+   "book": "62",
+   "page": "591",
+   "remarks": "SE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "George Carr, et al",
+   "grantor": "Brown, et ux, Robt B.",
+   "kind": "Amend O G L",
+   "inst_date": "6 26 51",
+   "file_date": "8 3 51",
+   "file_time": "",
+   "book": "22",
+   "page": "511",
+   "remarks": "S/2+NW/4, Sec 22 & W/2, Sec 15, B-36, T-2N & B+Q"
+  },
+  {
+   "grantee": "Jake Foster",
+   "grantor": "Brown, A. D.",
+   "kind": "W.D.",
+   "inst_date": "7 6 51",
+   "file_date": "8 22 51",
+   "file_time": "",
+   "book": "64",
+   "page": "26",
+   "remarks": "Sec 10, B-34, T-3N"
+  },
+  {
+   "grantee": "Castle Berry Campbell",
+   "grantor": "Brown, A. D.",
+   "kind": "Rel O G L",
+   "inst_date": "4 2 51",
+   "file_date": "8 25 51",
+   "file_time": "",
+   "book": "23",
+   "page": "204",
+   "remarks": "W/80 ac of E/4, Sec 57, B-A, B+C"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Brown, et al, A. D.",
+   "kind": "affid",
+   "inst_date": "12 14 51",
+   "file_date": "12 19 51",
+   "file_time": "",
+   "book": "64",
+   "page": "392",
+   "remarks": "(Shipp)"
+  }
+ ],
+ "notes": "Printed heading: Direct General Index to Deeds, Martin County, Texas. Filing date has no time columns. Remainder of page blank. Handwriting is hard to read; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1970,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

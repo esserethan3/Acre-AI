@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 250,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Noble H. Price",
+   "grantor": "Key, Marion J.",
+   "kind": "Roy A.",
+   "inst_date": "5 17 61",
+   "file_date": "5 23 61",
+   "file_time": "",
+   "book": "85",
+   "page": "88",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Wyant, et al",
+   "grantor": "Kennedy, et al, Hall",
+   "kind": "Ratification O&G L",
+   "inst_date": "1 18 61",
+   "file_date": "5 22 61",
+   "file_time": "",
+   "book": "33",
+   "page": "538",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. A. Wyant, et al",
+   "grantor": "Kennedy, et al, J. E.",
+   "kind": "Ratification O&G L",
+   "inst_date": "1 18 61",
+   "file_date": "5 22 61",
+   "file_time": "",
+   "book": "33",
+   "page": "538",
+   "remarks": ""
+  },
+  {
+   "grantee": "Florence Thompson",
+   "grantor": "King, J. A.",
+   "kind": "Release V.L.",
+   "inst_date": "9 29 30",
+   "file_date": "5 31 61",
+   "file_time": "",
+   "book": "85",
+   "page": "167",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "King, et ux, Claud",
+   "kind": "O&G M L",
+   "inst_date": "6 6 61",
+   "file_date": "8 16 61",
+   "file_time": "",
+   "book": "34",
+   "page": "427",
+   "remarks": "part Sec 42, B \"A\", B&C; 326 2/3 acres"
+  },
+  {
+   "grantee": "Veterans' Land Board of Texas",
+   "grantor": "King, et ux, Charles F.",
+   "kind": "W.D.",
+   "inst_date": "9 20 61",
+   "file_date": "9 26 61",
+   "file_time": "",
+   "book": "86",
+   "page": "255",
+   "remarks": "W 1/2 of NW 1/4 Sec. 71, B-\"B\", B C Sur."
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Kiser, et al, Ruth, et vir",
+   "kind": "O&G M L",
+   "inst_date": "6 16 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "366",
+   "remarks": "N/2 Sec 6, B-34, T-2N; 333 acres"
+  },
+  {
+   "grantee": "Phillips Pet. Co.",
+   "grantor": "Kennedy, et ux, Hall",
+   "kind": "ROW",
+   "inst_date": "11 3 61",
+   "file_date": "11 15 61",
+   "file_time": "",
+   "book": "86",
+   "page": "507",
+   "remarks": "S/2 of NE/4 Sec 17, B-36, T-1S"
+  }
+ ],
+ "notes": "Page number 89 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor column split into surname and given name. No crossed-out lines. The line under the first entry is a ruled underline, not a strike-through.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 932,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

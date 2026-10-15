@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 437,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Ed E",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 25 59",
+   "file_date": "8 15 59",
+   "file_time": "",
+   "book": "31",
+   "page": "108",
+   "remarks": "E1/2 of SW1/4 Sec. 39 B-37 T-2N"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Ed E",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 31 59",
+   "file_date": "9 16 59",
+   "file_time": "",
+   "book": "31",
+   "page": "130",
+   "remarks": "E1/2 Sec. 39 B-37 T-2N; 320 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Ed E",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 31 59",
+   "file_date": "9 16 59",
+   "file_time": "",
+   "book": "31",
+   "page": "136",
+   "remarks": "SW1/4 Sec. 39 B-37 T-2N; 160 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Ed E",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 31 59",
+   "file_date": "9 16 59",
+   "file_time": "",
+   "book": "31",
+   "page": "138",
+   "remarks": "SW1/4 Sec. 39 B-37 T-2N; 160 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Ed E",
+   "kind": "Assign. O&G L",
+   "inst_date": "7 31 59",
+   "file_date": "11 6 59",
+   "file_time": "",
+   "book": "31",
+   "page": "199",
+   "remarks": "E1/2 Sec. 39 B-37 T-2N; 320 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Alex J",
+   "kind": "Assign. O&G L",
+   "inst_date": "2 9 60",
+   "file_date": "3 3 60",
+   "file_time": "",
+   "book": "31",
+   "page": "440",
+   "remarks": "NW1/4 Sec. 12 B-37 T-2N; 170 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Alex J",
+   "kind": "Assign. O&G L",
+   "inst_date": "2 1 60",
+   "file_date": "3 3 60",
+   "file_time": "",
+   "book": "31",
+   "page": "442",
+   "remarks": "N1/2 Sec. 9 B-37 T-2N; 320 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Alex J",
+   "kind": "Assign. O&G L",
+   "inst_date": "2 9 60",
+   "file_date": "3 4 60",
+   "file_time": "",
+   "book": "31",
+   "page": "448",
+   "remarks": "S1/2 Sec. 9 B-37 T-2N; 320 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Alex J",
+   "kind": "Assign. O&G L",
+   "inst_date": "2 1 60",
+   "file_date": "3 4 60",
+   "file_time": "",
+   "book": "31",
+   "page": "452",
+   "remarks": "SW1/4 Sec. 7 B-37 T-2N; 160 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Alex J",
+   "kind": "Assign. O&G L",
+   "inst_date": "2 15 60",
+   "file_date": "3 4 60",
+   "file_time": "",
+   "book": "31",
+   "page": "455",
+   "remarks": "SW1/4 Sec. 7 B-37 T-2N; 160 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Alex J",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 28 60",
+   "file_date": "4 9 60",
+   "file_time": "",
+   "book": "32",
+   "page": "78",
+   "remarks": "N1/2 Sec. 9 B-37 T-2N; 320 acres"
+  },
+  {
+   "grantee": "Skelly Oil Co.",
+   "grantor": "Watts, Alex J",
+   "kind": "Assign. O&G L",
+   "inst_date": "3 14 60",
+   "file_date": "5 5 60",
+   "file_time": "",
+   "book": "32",
+   "page": "97",
+   "remarks": "E1/2 Sec. 10 B-37 T-2N; 361 acres"
+  },
+  {
+   "grantee": "Sunray Mid-Continent Oil Co.",
+   "grantor": "Watts, Alex J",
+   "kind": "Assign. O&G L",
+   "inst_date": "5 16 60",
+   "file_date": "5 21 60",
+   "file_time": "",
+   "book": "32",
+   "page": "173",
+   "remarks": "N1/2 Sec. 9 B-37 T-2N; 320 acres"
+  },
+  {
+   "grantee": "Skelly Oil Co.",
+   "grantor": "Watts, Ed E",
+   "kind": "Assign.",
+   "inst_date": "12 12 60",
+   "file_date": "1 20 61",
+   "file_time": "",
+   "book": "33",
+   "page": "239",
+   "remarks": "W1/2 Sec. 31, Blk 37, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Skelly Oil Co.",
+   "grantor": "Watts, Ed E",
+   "kind": "Assign. O&G L",
+   "inst_date": "12 14 60",
+   "file_date": "2 17 61",
+   "file_time": "",
+   "book": "33",
+   "page": "316",
+   "remarks": "E-1/2 Sec. 38, B-37 T-2N; 333.75 acres"
+  },
+  {
+   "grantee": "Velma Haynie",
+   "grantor": "Watson, et al, F.D. + Marvin S., tus",
+   "kind": "W.D.",
+   "inst_date": "9 1 60",
+   "file_date": "5 20 61",
+   "file_time": "",
+   "book": "85",
+   "page": "96",
+   "remarks": "Lot 10 + S1/2 Lot 9, B-C, North addn"
+  },
+  {
+   "grantee": "Velma Haynie",
+   "grantor": "Watson, et al, Rayford D. (Doyle), et ux",
+   "kind": "W.D.",
+   "inst_date": "9 1 60",
+   "file_date": "5 20 61",
+   "file_time": "",
+   "book": "85",
+   "page": "96",
+   "remarks": "Lot 10 + S1/2 Lot 9, B-C, North addn"
+  }
+ ],
+ "notes": "Page 53, Direct General Index to Deeds, Martin County, Texas. Three struck-through lines omitted: Haynes, I.A. to Leland Davis et al (assign., 1560 acres, book 33 p 225); a second Haynes line to John L. Cox (assign., 77.5 acres, 33/475); Haynes, et al, I.A. to Phillips Petroleum Co. (Gas Contract, 84/496).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2250,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

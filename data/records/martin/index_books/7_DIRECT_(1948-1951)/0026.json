@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 26,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry Pinkerton, et ux",
+   "grantor": "Blair, R. J.",
+   "kind": "W.D.",
+   "inst_date": "7 30 51",
+   "file_date": "8 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "409",
+   "remarks": "Lot 11, B-65, Stanton"
+  },
+  {
+   "grantee": "Frank H. Lanham, Jr.",
+   "grantor": "Blocker, et ux, N. S.",
+   "kind": "W.D.",
+   "inst_date": "9 6 51",
+   "file_date": "9 7 51",
+   "file_time": "",
+   "book": "63",
+   "page": "426",
+   "remarks": "Lot 6, B-5, Ridglea Addn"
+  },
+  {
+   "grantee": "T. O. Madison",
+   "grantor": "Blocker, et ux, N. S.",
+   "kind": "W.D.",
+   "inst_date": "6 15 51",
+   "file_date": "9 7 51",
+   "file_time": "",
+   "book": "64",
+   "page": "76",
+   "remarks": "Lots 9,10,11,12,13&14, B-5, Ridglea Addn"
+  },
+  {
+   "grantee": "Elvie Henson",
+   "grantor": "Blocker, et ux, N. S.",
+   "kind": "W.D.",
+   "inst_date": "9 12 51",
+   "file_date": "9 13 51",
+   "file_time": "",
+   "book": "64",
+   "page": "100",
+   "remarks": "Lot 10, B-4, Ridglea Addn"
+  },
+  {
+   "grantee": "L. B. Holder",
+   "grantor": "Blocker, et ux, N. S.",
+   "kind": "W.D.",
+   "inst_date": "9 7 51",
+   "file_date": "9 20 51",
+   "file_time": "",
+   "book": "64",
+   "page": "120",
+   "remarks": "Lot 1&2, B-4, Ridglea Addn"
+  },
+  {
+   "grantee": "O. L. Snodgrass, et ux",
+   "grantor": "Blocker, et ux, N. S.",
+   "kind": "W.D.",
+   "inst_date": "4 15 51",
+   "file_date": "11 8 51",
+   "file_time": "",
+   "book": "63",
+   "page": "584",
+   "remarks": "N/60 ft in Lot 1, B-5, Ridglea Addn"
+  }
+ ],
+ "notes": "Page 21 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantor surname and given name are in separate columns. Acres/lot column is blank. Remaining lines empty. Book on row 2 appears overwritten (63).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 777,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 219,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Forest oil Corp, etal",
+   "grantor": "Hunt, Harry",
+   "kind": "Assign. C.C.",
+   "inst_date": "1 4 52",
+   "file_date": "9 4 52",
+   "file_time": "",
+   "book": "24",
+   "page": "67",
+   "remarks": "S/2 of SW/4, Sec 18, B-35, T-1N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hunt, et al, Beulah",
+   "kind": "Affid.",
+   "inst_date": "12 15 56",
+   "file_date": "12 16 56",
+   "file_time": "",
+   "book": "71",
+   "page": "550",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hunt, et al, R.C.",
+   "kind": "Affid.",
+   "inst_date": "12 17 56",
+   "file_date": "12 18 56",
+   "file_time": "",
+   "book": "71",
+   "page": "557",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hunt, R.C.",
+   "kind": "Affid.",
+   "inst_date": "1 13 55",
+   "file_date": "1 14 55",
+   "file_time": "",
+   "book": "72",
+   "page": "107",
+   "remarks": ""
+  },
+  {
+   "grantee": "Wilma McDonnell, et al",
+   "grantor": "Hunt, R.C. trustee for Loyd Gaultney",
+   "kind": "N.D.",
+   "inst_date": "1 13 55",
+   "file_date": "1 17 55",
+   "file_time": "",
+   "book": "72",
+   "page": "112",
+   "remarks": "SW1/4 Sec. 26, B-35, T-3N"
+  },
+  {
+   "grantee": "Equitable Life Assur. Society",
+   "grantor": "Hunt, R.C. trustee for Loyd Gaultney",
+   "kind": "Trans. Lien",
+   "inst_date": "1 13 55",
+   "file_date": "1 17 55",
+   "file_time": "",
+   "book": "72",
+   "page": "114",
+   "remarks": "SW 1/4 Sec. 26, B-35, T-3N"
+  },
+  {
+   "grantee": "Marvie Shortes",
+   "grantor": "Hunt, et al, R.C.",
+   "kind": "N.D.",
+   "inst_date": "12 27 54",
+   "file_date": "1 19 55",
+   "file_time": "",
+   "book": "72",
+   "page": "121",
+   "remarks": "S1/2 Sec. 33, B-35, T-3N"
+  },
+  {
+   "grantee": "Marvie Shortes",
+   "grantor": "Hunt, et al, R.C.",
+   "kind": "Ratification of Division of Interest",
+   "inst_date": "2 15 55",
+   "file_date": "4 13 55",
+   "file_time": "",
+   "book": "26",
+   "page": "145",
+   "remarks": "S1/2 Sec. 33, B-35, T-3N"
+  },
+  {
+   "grantee": "J.P. Wilkinson",
+   "grantor": "Hunt, et al, Hazel Kydd",
+   "kind": "Ratification of Lease",
+   "inst_date": "8 26 55",
+   "file_date": "10 19 55",
+   "file_time": "",
+   "book": "27",
+   "page": "103",
+   "remarks": "N1/2 Sec. 13, B-35, T-1N"
+  },
+  {
+   "grantee": "Standard oil Co. of Texas",
+   "grantor": "Hunt, et ux, Harry H.",
+   "kind": "O,G+M L",
+   "inst_date": "8 27 56",
+   "file_date": "9 12 56",
+   "file_time": "",
+   "book": "27",
+   "page": "517",
+   "remarks": "SW 1/4 Sec. 35, B-34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "C. S. Beckham",
+   "grantor": "Hutcheson, et vir, Pearl",
+   "kind": "Ratification",
+   "inst_date": "10 17 58",
+   "file_date": "12 12 58",
+   "file_time": "",
+   "book": "79",
+   "page": "118",
+   "remarks": "NW 1/4 Sec. 7, B-36, T-3N"
+  },
+  {
+   "grantee": "Robert Hunt",
+   "grantor": "Hunt, et al, R.C.",
+   "kind": "M&ML",
+   "inst_date": "2 12 59",
+   "file_date": "2 13 59",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "112",
+   "remarks": "NE 1/4 Sec. 32, B-35, T-3N"
+  },
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "Hunt, Robert",
+   "kind": "Trans. & assign.",
+   "inst_date": "5 5 59",
+   "file_date": "5 6 59",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "139",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hunt, et al, H. H.",
+   "kind": "Affidavit",
+   "inst_date": "9 29 60",
+   "file_date": "10 1 60",
+   "file_time": "",
+   "book": "83",
+   "page": "123",
+   "remarks": "NE 1/4 Sec 29, Blk 37, T-2N"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Hunt, Robert R.",
+   "kind": "Road",
+   "inst_date": "1 5 61",
+   "file_date": "1 11 61",
+   "file_time": "",
+   "book": "83",
+   "page": "438",
+   "remarks": "So 30' of SE 1/4, Sec 32, Blk 35, T-3N"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Hunt, et al, R.C. Indiv. & Trustee for Loyd Gaultney Est.",
+   "kind": "O,G&M L",
+   "inst_date": "6 14 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "124",
+   "remarks": "S/2 Sec 33, B-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Hunt, et al, R.C. Trustee for Loyd Gaultney Est.",
+   "kind": "O,G&M L",
+   "inst_date": "6 14 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "129",
+   "remarks": "SE/4 Sec 25, B-35, T-3N; 160 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Hunt, et al, Beulah",
+   "kind": "O,G&M L",
+   "inst_date": "6 14 61",
+   "file_date": "9 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "124",
+   "remarks": "S/2 Sec 25, Blk 35, T-3N; 320 acres"
+  }
+ ],
+ "notes": "Page number 71. Cotto Universal Index form, Martin County, Texas. Grantor Hunt entries. No file times column present. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2092,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

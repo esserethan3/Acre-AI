@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 107,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pan American Production Co",
+   "grantor": "Great American Life Underwriters, ",
+   "kind": "Subord",
+   "inst_date": "- - -",
+   "file_date": "3 24 50",
+   "file_time": "",
+   "book": "17",
+   "page": "637",
+   "remarks": "S/2 of SE/4 Sec. 3, Blk. 35, T-3N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "General Land Office, Comis of",
+   "kind": "Affid",
+   "inst_date": "8 28 50",
+   "file_date": "8 31 50",
+   "file_time": "",
+   "book": "59",
+   "page": "150",
+   "remarks": "Sec 28, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 103 of Direct General Index to Deeds, Martin County, Texas (Cott index). Only two entries; the rest is blank. The grantor on line 1 reads 'Great American Life Underwriters' with the given-name column blank or running over. On line 2 the grantor reads 'General Land Office' and the given-name column reads 'Comis of' (possibly 'Comr. of'). The handwriting is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 363,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

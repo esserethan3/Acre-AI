@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 15,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jim Tom, et ux",
+   "grantor": "American Republics Corp",
+   "kind": "Rel O&G",
+   "inst_date": "7 31 51",
+   "file_date": "8 16 51",
+   "file_time": "",
+   "book": "22",
+   "page": "189",
+   "remarks": "SE/4, Sec 8, B-36, T-2N"
+  },
+  {
+   "grantee": "F. Springer, et ux",
+   "grantor": "American Republics Corp",
+   "kind": "Rel O&G",
+   "inst_date": "8 14 51",
+   "file_date": "8 17 51",
+   "file_time": "",
+   "book": "23",
+   "page": "190",
+   "remarks": "NE/4, Sec 27, B-37, T-2N"
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds, Martin County, Texas. Only two lines are filled in. The grantor on line 2 is a ditto mark. The grantor surname and given name cells are not split, so the whole name 'American Republics Corp' sits in the surname column. The kind of instrument is hard to read; it is probably 'Rel O&G L' (release of oil and gas lease). No filing time column is printed. The book number on line 2 looks like 23 but may be 22.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 386,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 77,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Cook, Murray",
+   "kind": "affid",
+   "inst_date": "10 12 61",
+   "file_date": "10 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "398",
+   "remarks": ""
+  },
+  {
+   "grantee": "R.K. Patterson, et al",
+   "grantor": "Cook, Murray, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "6 15 61",
+   "file_date": "10 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "426",
+   "remarks": "S/2 sec 21, B-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "R.K. Patterson",
+   "grantor": "Conkling, Charles J.",
+   "kind": "O,G+M L",
+   "inst_date": "6 9 61",
+   "file_date": "11 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "479",
+   "remarks": "SE part surv. 42, B-34, T-3N; 100 acres"
+  },
+  {
+   "grantee": "R.K. Patterson, et al",
+   "grantor": "Conkling, Pauline, Ind. + Exec., Estate of Russell C.",
+   "kind": "O,G+M L",
+   "inst_date": "6 9 61",
+   "file_date": "11 8 61",
+   "file_time": "",
+   "book": "35",
+   "page": "481",
+   "remarks": "SE part surv. 42, B-34, T-3N; 100 acres"
+  },
+  {
+   "grantee": "R.K. Patterson, et al",
+   "grantor": "Cook, et al, Birtie",
+   "kind": "O,G+M L",
+   "inst_date": "6 15 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "483",
+   "remarks": "sec 22, B-35, T-3N; 646.87 acres"
+  },
+  {
+   "grantee": "R.K. Patterson, et al",
+   "grantor": "Cook, et al, Murray, Trustee",
+   "kind": "O,G+M L",
+   "inst_date": "6 15 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "483",
+   "remarks": "sec 22, B-35, T-3N; 646.87 acres"
+  }
+ ],
+ "notes": "Page number 57 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Kind of instrument is an abbreviation for oil, gas and mineral lease. The 'et ux' line's given name is a ditto for Murray.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 767,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

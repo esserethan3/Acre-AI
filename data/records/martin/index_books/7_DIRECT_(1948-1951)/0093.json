@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 93,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First N. Bank - Stanton",
+   "grantor": "Farrington, et ux, D. E.",
+   "kind": "MTML",
+   "inst_date": "2 16 50",
+   "file_date": "2 20 50",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "39",
+   "remarks": "SE/4 of Sec. 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Lucille M. Hittson, et vir",
+   "grantor": "Fambrough, Betty Cecile",
+   "kind": "WD.",
+   "inst_date": "3 20 51",
+   "file_date": "4 3 51",
+   "file_time": "",
+   "book": "61",
+   "page": "484",
+   "remarks": "N/2, Sec 39, B-34, T-1N; marginal note at left: \"Reverse\" (?)"
+  },
+  {
+   "grantee": "Geo. A. Peterbin",
+   "grantor": "Farrot, Lawrence A.",
+   "kind": "Assign. Roy",
+   "inst_date": "7 24 51",
+   "file_date": "8 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "615",
+   "remarks": "Several tracts See Record"
+  }
+ ],
+ "notes": "Page 15 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Only three entries; the rest of the page is blank. Handwriting is difficult, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 438,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

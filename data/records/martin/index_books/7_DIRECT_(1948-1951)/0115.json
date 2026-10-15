@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 115,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Probate Proceedings",
+   "grantor": "Goldman, M. Clarence",
+   "kind": "Probate",
+   "inst_date": "1 12 48",
+   "file_date": "3 24 48",
+   "file_time": "",
+   "book": "54",
+   "page": "380",
+   "remarks": "-"
+  },
+  {
+   "grantee": "Lenorah B. Epley",
+   "grantor": "Goldman, Marion H.",
+   "kind": "W. D.",
+   "inst_date": "4 30 48",
+   "file_date": "6 17 48",
+   "file_time": "",
+   "book": "54",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. H. Vaughn",
+   "grantor": "Goff, Gene",
+   "kind": "Assign",
+   "inst_date": "5 18 49",
+   "file_date": "8 8 49",
+   "file_time": "",
+   "book": "16",
+   "page": "535",
+   "remarks": "N/2 of Sec. 20, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Leslie Walker",
+   "grantor": "Gober, J. C.",
+   "kind": "q-c/D",
+   "inst_date": "5 24 41",
+   "file_date": "8 23 50",
+   "file_time": "",
+   "book": "58",
+   "page": "591",
+   "remarks": "Lot 8, Bl. 109"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Goff, Gene",
+   "kind": "Assign O&G",
+   "inst_date": "8 10 50",
+   "file_date": "9 5 50",
+   "file_time": "",
+   "book": "19",
+   "page": "211",
+   "remarks": "Labor 21, Leagu 260 Borden Co. See Land"
+  },
+  {
+   "grantee": "Lawton Oil Corp",
+   "grantor": "Goff, Gene",
+   "kind": "Assign",
+   "inst_date": "10 25 50",
+   "file_date": "11 28 50",
+   "file_time": "",
+   "book": "20",
+   "page": "105",
+   "remarks": "N/2, Sec 20, B-35, T-2N"
+  },
+  {
+   "grantee": "Lawton Oil Corp",
+   "grantor": "Goff, Gene",
+   "kind": "Assign",
+   "inst_date": "10 25 50",
+   "file_date": "12 2 50",
+   "file_time": "",
+   "book": "20",
+   "page": "153",
+   "remarks": "S/2, Sec 21, B-35, T-2N"
+  },
+  {
+   "grantee": "Lawton oil corp",
+   "grantor": "Goff, Gene",
+   "kind": "Assign",
+   "inst_date": "10 25 50",
+   "file_date": "12 29 50",
+   "file_time": "",
+   "book": "21",
+   "page": "50",
+   "remarks": "SW/4, Sec 38, B-36, T-4N"
+  },
+  {
+   "grantee": "Jake L. Hamon",
+   "grantor": "Goddard, J. W.",
+   "kind": "Assign",
+   "inst_date": "1 23 51",
+   "file_date": "3 8 51",
+   "file_time": "",
+   "book": "22",
+   "page": "3",
+   "remarks": "S/2 of SW/4, Sec 33, B-36, T-1S"
+  },
+  {
+   "grantee": "Glen D. Butler",
+   "grantor": "Goff, Gene",
+   "kind": "Assign",
+   "inst_date": "3 5 51",
+   "file_date": "3 27 51",
+   "file_time": "",
+   "book": "22",
+   "page": "77",
+   "remarks": "S/2, Sec 21, B-35, T-2N"
+  },
+  {
+   "grantee": "H. B. Dickinson",
+   "grantor": "Goddard, J. W.",
+   "kind": "Assign",
+   "inst_date": "3 19 51",
+   "file_date": "3 29 51",
+   "file_time": "",
+   "book": "22",
+   "page": "94",
+   "remarks": "S/2 SW/4, Sec 33, B-36, T-1S"
+  },
+  {
+   "grantee": "Alice Ruth Faber",
+   "grantor": "Faber, J. F.",
+   "kind": "Ray. D.",
+   "inst_date": "8 23 51",
+   "file_date": "8 28 51",
+   "file_time": "",
+   "book": "64",
+   "page": "36",
+   "remarks": "SE/4, Leag 245, Kent Co. See Land"
+  },
+  {
+   "grantee": "Alice Ruth Faber",
+   "grantor": "Faber, J. F.",
+   "kind": "Cor Ray. D.",
+   "inst_date": "8 23 51",
+   "file_date": "9 12 51",
+   "file_time": "",
+   "book": "63",
+   "page": "432",
+   "remarks": "SE/4, Leag 245 Dickens Co. See Land"
+  },
+  {
+   "grantee": "Ruth S. Castleman",
+   "grantor": "Faber, J. F.",
+   "kind": "Min. D.",
+   "inst_date": "9 10 51",
+   "file_date": "11 27 51",
+   "file_time": "",
+   "book": "64",
+   "page": "325",
+   "remarks": "W/2, Sec 5, B-36, T-2N"
+  }
+ ],
+ "notes": "Page 41, Direct General Index to Deeds, Martin County, Texas (Cottco). Grantor surnames handwritten Goldman, Goff, Gober, Goddard, Faber. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1542,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

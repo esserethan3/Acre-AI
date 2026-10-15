@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 398,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A. A. Chandler",
+   "grantor": "Sutphen, et al, Mary Anne",
+   "kind": "W.D.",
+   "inst_date": "5 31 52",
+   "file_date": "6 18 52",
+   "file_time": "",
+   "book": "66",
+   "page": "351",
+   "remarks": "S/2 of NE/4, Sec 38, B-35, T-1N"
+  },
+  {
+   "grantee": "Gertrude Warren Moffett",
+   "grantor": "Sukow, Mittie M.",
+   "kind": "QCD",
+   "inst_date": "3 5 55",
+   "file_date": "3 7 55",
+   "file_time": "",
+   "book": "72",
+   "page": "269",
+   "remarks": "Lots 1,2,3,6+11, B-10, Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Sukow, Mittie M.",
+   "kind": "Affid.",
+   "inst_date": "3 5 55",
+   "file_date": "3 7 55",
+   "file_time": "",
+   "book": "72",
+   "page": "270",
+   "remarks": "Lots 1,2,3,6+11, B-10, Stanton"
+  },
+  {
+   "grantee": "Eva Joyner",
+   "grantor": "Sukow, Mittie M.",
+   "kind": "QCD",
+   "inst_date": "3 5 55",
+   "file_date": "3 17 55",
+   "file_time": "",
+   "book": "72",
+   "page": "298",
+   "remarks": "Lots 9+10, B-30, Stanton"
+  },
+  {
+   "grantee": "J. C. Epley, et ux",
+   "grantor": "Supulver, et ux, S. E.",
+   "kind": "W.D.",
+   "inst_date": "7 2 55",
+   "file_date": "7 5 55",
+   "file_time": "",
+   "book": "72",
+   "page": "568",
+   "remarks": "Lots 1+2, Block 3, Park Place Addn."
+  },
+  {
+   "grantee": "Jim Dom",
+   "grantor": "Supulver, S. E.",
+   "kind": "Transfer V.L.",
+   "inst_date": "8 19 55",
+   "file_date": "9 9 55",
+   "file_time": "",
+   "book": "73",
+   "page": "105",
+   "remarks": "Lots 1+2, Blk. 3, Park Place add."
+  },
+  {
+   "grantee": "First Nat'l Bank of Stanton",
+   "grantor": "Supulver, et ux, S. E.",
+   "kind": "Trans. V.L.",
+   "inst_date": "12 14 56",
+   "file_date": "12 29 56",
+   "file_time": "",
+   "book": "75",
+   "page": "85",
+   "remarks": "Lots 1+2, Park Place addn."
+  },
+  {
+   "grantee": "Leon Geddie Byerley, Jr.",
+   "grantor": "Swanson, et ux, Ralph, Sr.",
+   "kind": "c/c W.D.",
+   "inst_date": "4 21 59",
+   "file_date": "9 24 59",
+   "file_time": "",
+   "book": "80",
+   "page": "428",
+   "remarks": "As Record"
+  },
+  {
+   "grantee": "R. N. Patterson, et al",
+   "grantor": "Sullivan, et al, Pearl",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 29 61",
+   "file_date": "8 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "527",
+   "remarks": "Sec 24, B-35, T-2N; 652.9 acres"
+  },
+  {
+   "grantee": "R. N. Patterson, et al",
+   "grantor": "Sullivan, et al, Pearl, Veda, ind. + Indep. Exc. Estate of Charlie, Decd",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 29 61",
+   "file_date": "8 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "527",
+   "remarks": "652.9 acres"
+  }
+ ],
+ "notes": "Page number 25. Handwritten entries; some words are uncertain. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1179,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

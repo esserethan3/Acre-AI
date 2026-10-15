@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 213,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Larry Shaw",
+   "grantor": "Holloway, Pat S.",
+   "kind": "Deed",
+   "inst_date": "11 15 61",
+   "file_date": "11 21 61",
+   "file_time": "",
+   "book": "86",
+   "page": "552",
+   "remarks": "E/240 of 312 Sec 8, B-35, T-3N; 240 acres"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds - Martin County, Texas', with a handwritten number 65 at top left. Only one line is filled in; the rest of the page is blank. The grantor surname is hard to read and may be Holloway or Holloway-like. The grantee surname may be Shaw. The page has no Hour/Min columns for filing time.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 244,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

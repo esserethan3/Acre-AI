@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 241,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martin County",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "R.W. E",
+   "inst_date": "3 12 60",
+   "file_date": "4 1 60",
+   "file_time": "",
+   "book": "81",
+   "page": "564",
+   "remarks": "pt SE-14 Sec. 27, B-36, T-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "Affid.",
+   "inst_date": "5 2 60",
+   "file_date": "5 2 60",
+   "file_time": "",
+   "book": "82",
+   "page": "123",
+   "remarks": "Sec. 22, B-36, T-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "Affid.",
+   "inst_date": "4 25 60",
+   "file_date": "5 12 60",
+   "file_time": "",
+   "book": "82",
+   "page": "247",
+   "remarks": "SE-1/4 of SE 1/4 Sec. 19, N3/4 of NW 1/4 Sec. 29, B-36, T-1S etc"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kaderli, et al, W. A.",
+   "kind": "Affid.",
+   "inst_date": "5 20 60",
+   "file_date": "5 25 60",
+   "file_time": "",
+   "book": "82",
+   "page": "286",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "E. E. Lawson, et ux",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "W.D.",
+   "inst_date": "10 22 60",
+   "file_date": "10 28 60",
+   "file_time": "",
+   "book": "83",
+   "page": "175",
+   "remarks": "Lots 6+7, Blk A, North Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kaderli, W. A.",
+   "kind": "Affidavit",
+   "inst_date": "2 20 51",
+   "file_date": "10 12 60",
+   "file_time": "",
+   "book": "83",
+   "page": "176",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kaderli, et al, W. A.",
+   "kind": "Affidavit",
+   "inst_date": "9 6 60",
+   "file_date": "11 2 60",
+   "file_time": "",
+   "book": "83",
+   "page": "188",
+   "remarks": "NE/4 Sec 13, Blk 36, T-1S, T+P Ry Co"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "O,G+M L",
+   "inst_date": "1 25 61",
+   "file_date": "2 9 61",
+   "file_time": "",
+   "book": "33",
+   "page": "298",
+   "remarks": "Part of N/2 of NE/4 Sec 22, Blk 36, T-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kaderli, W. A.",
+   "kind": "Affidavit",
+   "inst_date": "1 25 61",
+   "file_date": "3 25 61",
+   "file_time": "",
+   "book": "84",
+   "page": "353",
+   "remarks": ""
+  },
+  {
+   "grantee": "City of Stanton",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "W.D.",
+   "inst_date": "11 12 60",
+   "file_date": "4 7 61",
+   "file_time": "",
+   "book": "84",
+   "page": "443",
+   "remarks": "Lots 9, 10, Blk 73, town of Stanton"
+  },
+  {
+   "grantee": "Murphy H. Baxter",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "O,G+M L",
+   "inst_date": "4 7 61",
+   "file_date": "4 18 61",
+   "file_time": "",
+   "book": "33",
+   "page": "444",
+   "remarks": "3/50 acres SE/4 Sec 27, Blk 36, T-1S; 130 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "Affidavit",
+   "inst_date": "3 6 61",
+   "file_date": "8 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "394",
+   "remarks": ""
+  },
+  {
+   "grantee": "The TXL Oil Corp.",
+   "grantor": "Kaspar, Alexander G.",
+   "kind": "O&G L assign.",
+   "inst_date": "6 5 61",
+   "file_date": "7 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "187",
+   "remarks": "Sec. 40, B-35, T-1S"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Kaderli, James Nicholas, Dec'd",
+   "kind": "C/C probate Proceeding",
+   "inst_date": "8 1 61",
+   "file_date": "8 18 61",
+   "file_time": "",
+   "book": "86",
+   "page": "22",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "O+G L",
+   "inst_date": "8 17 61",
+   "file_date": "10 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "288",
+   "remarks": "NE/4 Sec 27, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Sinclair Oil + Gas Co.",
+   "grantor": "Kaderli, etux, W. A.",
+   "kind": "Depositary Stipulation",
+   "inst_date": "10 31 61",
+   "file_date": "11 10 61",
+   "file_time": "",
+   "book": "35",
+   "page": "527",
+   "remarks": "N/2 Sec 7, B-36, T-1S; 320 acres"
+  }
+ ],
+ "notes": "Page number 85. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; no times of filing column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1779,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

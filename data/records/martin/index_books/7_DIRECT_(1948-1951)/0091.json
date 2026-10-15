@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 91,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mary Shoultz",
+   "grantor": "Emerson Brantingham Implement Co.",
+   "kind": "Ratification O&G+ML",
+   "inst_date": "10 29 48",
+   "file_date": "11 23 48",
+   "file_time": "",
+   "book": "15",
+   "page": "271",
+   "remarks": "SW/4 Sec 25, Blk 36, T2N"
+  },
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "Equitable Life Assurance Soc. of U.S.",
+   "kind": "Par. Rel. of Lien",
+   "inst_date": "4 20 49",
+   "file_date": "4 28 49",
+   "file_time": "",
+   "book": "D/T 24",
+   "page": "209",
+   "remarks": "marginal note 'D/T' at left"
+  },
+  {
+   "grantee": "Matthew Hulsey, et al",
+   "grantor": "Equitable Life Assurance Soc. of U.S.",
+   "kind": "Par. Rel. min. Int.",
+   "inst_date": "7 6 50",
+   "file_date": "7 14 50",
+   "file_time": "",
+   "book": "58",
+   "page": "414",
+   "remarks": "SW/4, Sec 15, B-36, T-3N"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co",
+   "grantor": "Equitable Life Assurance Soc. of U.S.",
+   "kind": "Waiver",
+   "inst_date": "7 20 50",
+   "file_date": "8 2 50",
+   "file_time": "",
+   "book": "58",
+   "page": "497",
+   "remarks": "S/2 of Sec 27, T-2N, B-36"
+  },
+  {
+   "grantee": "The Texas Co",
+   "grantor": "Equitable Life Assurance Soc. of U.S.",
+   "kind": "Subord",
+   "inst_date": "1 13 50",
+   "file_date": "9 16 50",
+   "file_time": "",
+   "book": "19",
+   "page": "281",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lucas Whitehead, et al",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Par. Rel. of Min Int",
+   "inst_date": "9 28 50",
+   "file_date": "10 14 50",
+   "file_time": "",
+   "book": "60",
+   "page": "22",
+   "remarks": "Sec. 30, Blk. 36, T-3N; Sec. 4, Blk. 36, T-2N; 1357 acres"
+  },
+  {
+   "grantee": "Lucas Whitehead, et al",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Par. Rel. Min Int",
+   "inst_date": "9 23 50",
+   "file_date": "10 14 50",
+   "file_time": "",
+   "book": "60",
+   "page": "25",
+   "remarks": "NE/4 Sec. 27, Blk. 36, T-3N; 160 acres"
+  },
+  {
+   "grantee": "J. Tillman Epley, et al",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Rel Roy Int",
+   "inst_date": "8 21 50",
+   "file_date": "10 23 50",
+   "file_time": "",
+   "book": "59",
+   "page": "435",
+   "remarks": "Sec 5, Blk-36, T-1N"
+  },
+  {
+   "grantee": "I. Weiner",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Subord O&L",
+   "inst_date": "10 4 50",
+   "file_date": "10 27 50",
+   "file_time": "",
+   "book": "19",
+   "page": "528",
+   "remarks": ""
+  },
+  {
+   "grantee": "T. I. Madison, et al",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Par Rel min Int",
+   "inst_date": "11 1 50",
+   "file_date": "12 4 50",
+   "file_time": "",
+   "book": "60",
+   "page": "129",
+   "remarks": "NW/4 & N/2 of SE/4 & SW/4, Sec 27, B-36, T-2N"
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Subord",
+   "inst_date": "12 14 50",
+   "file_date": "2 7 50",
+   "file_time": "",
+   "book": "21",
+   "page": "96",
+   "remarks": ""
+  },
+  {
+   "grantee": "L. C. Colton, et al",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Subord",
+   "inst_date": "1 20 51",
+   "file_date": "2 27 51",
+   "file_time": "",
+   "book": "20",
+   "page": "573",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ashland Oil & Ref Co",
+   "grantor": "El Capitan Oil Co",
+   "kind": "Assign",
+   "inst_date": "3 22 51",
+   "file_date": "3 26 51",
+   "file_time": "",
+   "book": "21",
+   "page": "354",
+   "remarks": "B-2,3,4 & 5, Grisham Addn"
+  },
+  {
+   "grantee": "Intex Oil Co.",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Subord.",
+   "inst_date": "",
+   "file_date": "4 11 51",
+   "file_time": "",
+   "book": "21",
+   "page": "436",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. P. Wilkinson",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Subord",
+   "inst_date": "9 25 50",
+   "file_date": "6 7 51",
+   "file_time": "",
+   "book": "22",
+   "page": "310",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. J. Bawell, et ux",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Par Rel min. Int.",
+   "inst_date": "6 4 51",
+   "file_date": "6 26 51",
+   "file_time": "",
+   "book": "63",
+   "page": "176",
+   "remarks": "N/2, Sec 12, B-37, T-1S"
+  },
+  {
+   "grantee": "Ted Kruger & W. A. Yates, et ux",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Par Rel min Int.",
+   "inst_date": "6 2 51",
+   "file_date": "6 30 51",
+   "file_time": "",
+   "book": "63",
+   "page": "185",
+   "remarks": "NE/4, Sec 24, B-37, T-1S"
+  },
+  {
+   "grantee": "E. W. Anguish",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Subord",
+   "inst_date": "2 28 51",
+   "file_date": "8 25 51",
+   "file_time": "",
+   "book": "23",
+   "page": "208",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. M. Zimmerman, et al",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Par Rel min Int.",
+   "inst_date": "7 6 51",
+   "file_date": "9 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "433",
+   "remarks": "S/2 & E/200 ac of S/2, Sec 3, B-36, T-1N"
+  },
+  {
+   "grantee": "Lucas Whitehead, et al",
+   "grantor": "Equitable Life Assur. Soc. of U.S.",
+   "kind": "Par Rel min Int",
+   "inst_date": "9 26 51",
+   "file_date": "10 2 51",
+   "file_time": "",
+   "book": "D.T. 27",
+   "page": "225",
+   "remarks": "See Record Several sections"
+  }
+ ],
+ "notes": "Page 99, Direct General Index to Deeds, Martin County, Texas. Ditto marks in the grantor column expanded to Equitable Life Assur. Soc. of U.S. Handwritten and hard to read in places; some years (e.g. 2 7 50) are as written.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2412,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

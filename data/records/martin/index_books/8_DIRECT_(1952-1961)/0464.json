@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 464,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tennessee Production Co",
+   "grantor": "York and Harper, Inc",
+   "kind": "Blanket Deed",
+   "inst_date": "2 26 52",
+   "file_date": "2 28 52",
+   "file_time": "",
+   "book": "65",
+   "page": "335",
+   "remarks": "all property"
+  },
+  {
+   "grantee": "First Natl Bank, Stanton",
+   "grantor": "Young, E. A.",
+   "kind": "Rel M&ML",
+   "inst_date": "6 16 52",
+   "file_date": "6 24 52",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "269",
+   "remarks": "Lot 1 and N 14 ft of Lot 2, B-40, Stanton"
+  },
+  {
+   "grantee": "First Natl Bank, Stanton",
+   "grantor": "Young, E A",
+   "kind": "Agreement",
+   "inst_date": "6 16 52",
+   "file_date": "8 20 52",
+   "file_time": "",
+   "book": "67",
+   "page": "158",
+   "remarks": ""
+  },
+  {
+   "grantee": "Deceased",
+   "grantor": "Young, Emma P. Sutor",
+   "kind": "CC Probate",
+   "inst_date": "8 4 53",
+   "file_date": "12 31 53",
+   "file_time": "",
+   "book": "70",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "",
+   "grantor": "Young, Emma Sutor",
+   "kind": "CC Death List",
+   "inst_date": "8 4 53",
+   "file_date": "12 31 53",
+   "file_time": "",
+   "book": "70",
+   "page": "197",
+   "remarks": ""
+  },
+  {
+   "grantee": "James Truman Rose",
+   "grantor": "Young, et al, Elsie Estelle",
+   "kind": "Conv. of Roy. Int.",
+   "inst_date": "7 17 55",
+   "file_date": "8 9 55",
+   "file_time": "",
+   "book": "73",
+   "page": "43",
+   "remarks": "N1/2 of SE1/4 Sec 1, B-36, T-15"
+  },
+  {
+   "grantee": "Harry S. Murray, Jr. et al",
+   "grantor": "Young, John",
+   "kind": "Roy. D.",
+   "inst_date": "6 16 58",
+   "file_date": "6 27 58",
+   "file_time": "",
+   "book": "77",
+   "page": "275",
+   "remarks": "NW1/4 Sec 11, B-36, T-15; 160 acres"
+  },
+  {
+   "grantee": "Harry S. Murray, Jr. et al",
+   "grantor": "Young, John",
+   "kind": "Roy. D.",
+   "inst_date": "6 16 58",
+   "file_date": "6 27 58",
+   "file_time": "",
+   "book": "77",
+   "page": "277",
+   "remarks": "N3/4 of NE1/4 Sec 27, B-36, T-15"
+  },
+  {
+   "grantee": "City of Stanton",
+   "grantor": "Young, Erma",
+   "kind": "W. D.",
+   "inst_date": "6 6 61",
+   "file_date": "6 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "212",
+   "remarks": "Lt 10, B-13, Stanton"
+  }
+ ],
+ "notes": "Page 73, Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Surname Y section. Rest of page blank. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 994,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_019yKNxGisw9WaXiW8TexiKF"
+ },
+ "read": "2026-10-15 06:12"
+}

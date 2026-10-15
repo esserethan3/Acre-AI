@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 102,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Forest Oil Corp",
+   "grantor": "Gage, F. Wallace",
+   "kind": "Assign",
+   "inst_date": "1 24 50",
+   "file_date": "8 2 50",
+   "file_time": "",
+   "book": "18",
+   "page": "564",
+   "remarks": "Tract 14, Leag 262 Borden Co School Ld."
+  },
+  {
+   "grantee": "Forest Oil Corp",
+   "grantor": "Gage, F. Wallace",
+   "kind": "Assign",
+   "inst_date": "1 24 50",
+   "file_date": "8 2 50",
+   "file_time": "",
+   "book": "18",
+   "page": "565",
+   "remarks": "Tract 17, Leag 262 Borden Co Sch Land"
+  },
+  {
+   "grantee": "Glen D. Peeler",
+   "grantor": "Galloway, et vir, Mary Helen T.",
+   "kind": "O,G+M L",
+   "inst_date": "10 11 50",
+   "file_date": "11 22 50",
+   "file_time": "",
+   "book": "20",
+   "page": "74",
+   "remarks": "43, Sec 30, B-35, T-2N"
+  },
+  {
+   "grantee": "Campbell H. Elkins",
+   "grantor": "Gallagher, Jr, C. R.",
+   "kind": "Roy D.",
+   "inst_date": "3 26 51",
+   "file_date": "4 9 51",
+   "file_time": "",
+   "book": "62",
+   "page": "91",
+   "remarks": "Sec 47, B-34, T-3N"
+  }
+ ],
+ "notes": "Page 31 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). Only four entries; the rest of the page is blank. The acreage column is blank for all rows.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 519,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

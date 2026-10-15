@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 114,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in deed index. It is a printed Cott Universal Index sheet headed 'Frequently Occurring Corporations, Firms, Etc.', with Column 2, Page, Enter Names First in Column 1, and Page columns, plus a mixed-group key table (E p.99, F p.101, G p.103, H p.105, I-J p.107, K p.109). It has none of the deed-index columns (grantor, grantee, kind, dates, book, page). Four handwritten index entries appear in the name column with page references: 'Evergreen Cemetery Association' 99; 'First Natl Bank' 111; 'Federal Land Bank' 113; 'Humble Oil & Refining Co' 115. I left them out of rows because they are name-to-page references, not deed entries. The bottom of the page has printed instructions from The Geo. D. Barnard Company, Dallas, Texas.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 312,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

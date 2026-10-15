@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 77,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Birtha Ebbersol",
+   "grantor": "Ebbersol, Chas.",
+   "kind": "W. D.",
+   "inst_date": "11 6 43",
+   "file_date": "4 29 48",
+   "file_time": "",
+   "book": "55",
+   "page": "78",
+   "remarks": "Lots 1-2-3 Blk 15"
+  },
+  {
+   "grantee": "J. A. Matthews",
+   "grantor": "Edwards, et ux, Claud",
+   "kind": "O&G+ML",
+   "inst_date": "6 22 48",
+   "file_date": "8 6 48",
+   "file_time": "",
+   "book": "14",
+   "page": "491",
+   "remarks": "SW/4 Sec 10, Blk 36, T1N; 161.7 acres"
+  },
+  {
+   "grantee": "Jas. M. Fitz-Gerald",
+   "grantor": "Echols, et ux, Ira E.",
+   "kind": "Min. D.",
+   "inst_date": "12 28 48",
+   "file_date": "1 28 49",
+   "file_time": "",
+   "book": "56",
+   "page": "22",
+   "remarks": "SW/4 Sec. 9, B-37, T-1?"
+  },
+  {
+   "grantee": "Mrs. Ila Wren",
+   "grantor": "Ebbersol, et ux, Chas",
+   "kind": "W. D.",
+   "inst_date": "7 3 49",
+   "file_date": "8 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "436",
+   "remarks": "Pt of Lots 1, 2 & 3 in Blk 27, Stanton"
+  },
+  {
+   "grantee": "J. O. Harlin",
+   "grantor": "Edwards, et ux, Claud",
+   "kind": "W. D.",
+   "inst_date": "11 30 49",
+   "file_date": "12 3 49",
+   "file_time": "",
+   "book": "57",
+   "page": "21",
+   "remarks": "SW/4 Sec. 10, B-36, T-1N; 161.7 acres"
+  },
+  {
+   "grantee": "R. C. Bowden",
+   "grantor": "Echols, et ux, Carson",
+   "kind": "O&G&ML",
+   "inst_date": "1 7 50",
+   "file_date": "3 22 50",
+   "file_time": "",
+   "book": "17",
+   "page": "609",
+   "remarks": "Labor 20, League 264 Kent Co School Ld; 177.12 acres"
+  },
+  {
+   "grantee": "R. C. Bowden",
+   "grantor": "Echols, et ux, Carson",
+   "kind": "O&G&ML",
+   "inst_date": "1 7 50",
+   "file_date": "3 22 50",
+   "file_time": "",
+   "book": "17",
+   "page": "602",
+   "remarks": "Labor 6, League 263 Kent Co Sch Ld; 177.12 acres"
+  },
+  {
+   "grantee": "R. C. Bowden",
+   "grantor": "Echols, et ux, Carson",
+   "kind": "O&G&ML",
+   "inst_date": "1 7 50",
+   "file_date": "3 22 50",
+   "file_time": "",
+   "book": "17",
+   "page": "605",
+   "remarks": "Labor 10, League 264 Kent Co Sch Land; 177.12 acres"
+  },
+  {
+   "grantee": "R. C. Bowden",
+   "grantor": "Echols, et ux, Carson",
+   "kind": "O&G&ML",
+   "inst_date": "1 7 50",
+   "file_date": "5 9 50",
+   "file_time": "",
+   "book": "18",
+   "page": "237",
+   "remarks": "Labor 13, League 264 Kent Co Sch Ld; 177.12 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ebbersol, N. R.",
+   "kind": "Affid",
+   "inst_date": "3 17 50",
+   "file_date": "5 10 50",
+   "file_time": "",
+   "book": "58",
+   "page": "147",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. C. Bowden",
+   "grantor": "Echols, et ux, Carson",
+   "kind": "O&G&ML",
+   "inst_date": "1 7 50",
+   "file_date": "5 10 50",
+   "file_time": "",
+   "book": "18",
+   "page": "247",
+   "remarks": "Labor 5, League 263 Kent Co School Ld"
+  },
+  {
+   "grantee": "R. C. Bowden",
+   "grantor": "Echols, et ux, Carson",
+   "kind": "O&G&ML",
+   "inst_date": "1 7 50",
+   "file_date": "5 11 50",
+   "file_time": "",
+   "book": "18",
+   "page": "259",
+   "remarks": "Labor 1, League 264 Kent Co Sch Land"
+  },
+  {
+   "grantee": "Veterans Land Board",
+   "grantor": "Edwards, et ux, Claude",
+   "kind": "W. D.",
+   "inst_date": "7 6 50",
+   "file_date": "7 10 50",
+   "file_time": "",
+   "book": "58",
+   "page": "401",
+   "remarks": "SE/4, Sec 10, B-36, T-1N"
+  },
+  {
+   "grantee": "Veterans Land Board",
+   "grantor": "Edwards, Jr, Claude M",
+   "kind": "Contract of Sale & Purchase",
+   "inst_date": "6 15 50",
+   "file_date": "7 10 50",
+   "file_time": "",
+   "book": "58",
+   "page": "402",
+   "remarks": "SE/4, Sec 10, B-36, T-1N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Eden, Eilert",
+   "kind": "Affid",
+   "inst_date": "2 10 49",
+   "file_date": "4 25 51",
+   "file_time": "",
+   "book": "61",
+   "page": "581",
+   "remarks": "Pt of Sec 31, B-30, T-2N"
+  },
+  {
+   "grantee": "Humble Oil & Ref Co.",
+   "grantor": "Edwards, et ux, Claud",
+   "kind": "W. D.",
+   "inst_date": "7 27 51",
+   "file_date": "8 1 51",
+   "file_time": "",
+   "book": "62",
+   "page": "604",
+   "remarks": "Sec 15, B-36, T-1S; 8.12 acres"
+  },
+  {
+   "grantee": "Humble Oil & Ref Co",
+   "grantor": "Edwards, et ux, Claud",
+   "kind": "O&G&ML",
+   "inst_date": "8 28 51",
+   "file_date": "10 12 51",
+   "file_time": "",
+   "book": "23",
+   "page": "283",
+   "remarks": "Sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Charles L. Eckert",
+   "grantor": "Eckert, W. C.",
+   "kind": "Rel V.L.",
+   "inst_date": "1 8 44",
+   "file_date": "11 26 51",
+   "file_time": "",
+   "book": "64",
+   "page": "319",
+   "remarks": "Sec 45, B-37, T-1N"
+  },
+  {
+   "grantee": "Humble Oil & Refining Co.",
+   "grantor": "Edwards, et ux, Claud",
+   "kind": "R/W",
+   "inst_date": "11 20 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "63",
+   "page": "635",
+   "remarks": "SE cor, Sec 15, B-36, T-1-S; .89 acres"
+  }
+ ],
+ "notes": "Page 1 of Direct General Index to Deeds, Martin County, Texas. Handwritten; grantor surnames Eb-/Ec-/Ed-/Ek-. Some readings uncertain. No file time column filled. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2243,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 425,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First Nat'l Bank, Stanton",
+   "grantor": "Usary, et ux, H. B.",
+   "kind": "MtgML",
+   "inst_date": "11 22 54",
+   "file_date": "12 2 54",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "490",
+   "remarks": "SE1/4 Sec 7, B-36, T-3N"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton",
+   "grantor": "Usary, et ux, H. B.",
+   "kind": "MtgML",
+   "inst_date": "5 23 55",
+   "file_date": "5 25 55",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "539",
+   "remarks": "SE1/4 Sec 7, B-36, T-3N"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Upchurch, A. A.",
+   "kind": "Affid.",
+   "inst_date": "6 18 51",
+   "file_date": "6 24 58",
+   "file_time": "",
+   "book": "77",
+   "page": "268",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sinclair Oil & Gas Co.",
+   "grantor": "United States of America (F H A)",
+   "kind": "Sub. of D.T.",
+   "inst_date": "5 29 58",
+   "file_date": "7 5 58",
+   "file_time": "",
+   "book": "29",
+   "page": "387-389",
+   "remarks": "SW/4 of Sec. 43, Blk 36, T-1-N, T+P Ry. Co. Svy; 160 acres"
+  },
+  {
+   "grantee": "Cities Service Oil Co.",
+   "grantor": "Usary, et ux, H. B.",
+   "kind": "O&G ML",
+   "inst_date": "7 2 58",
+   "file_date": "9 22 58",
+   "file_time": "",
+   "book": "29",
+   "page": "601",
+   "remarks": "SE1/4 Sec. 7, B-36, T-3N, part; 160 acres"
+  },
+  {
+   "grantee": "Maggie Brooks, et vir",
+   "grantor": "Upchurch, A. A.",
+   "kind": "W.D.",
+   "inst_date": "6 8 61",
+   "file_date": "6 22 61",
+   "file_time": "",
+   "book": "85",
+   "page": "331",
+   "remarks": "Sec 23, B-37, T-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ulmer, M. H.",
+   "kind": "Proof of Death & Heirship",
+   "inst_date": "",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "86",
+   "page": "138",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Ulmer, M. H.",
+   "kind": "OG&M L",
+   "inst_date": "8 9 61",
+   "file_date": "9 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "42",
+   "remarks": "SW/4 Sec 9, B-35, T-1N; 160 acres"
+  }
+ ],
+ "notes": "Page 41, Direct General Index to Deeds, Martin County, Texas. Remaining lines are blank. Handwriting is difficult; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 958,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

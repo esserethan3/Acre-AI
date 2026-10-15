@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 116,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "T. F. Thomasson",
+   "grantor": "Good, J. H.",
+   "kind": "W.D.",
+   "inst_date": "6 11 12",
+   "file_date": "4 1 49",
+   "file_time": "",
+   "book": "56",
+   "page": "174",
+   "remarks": "1 cemetery lot - See Record"
+  },
+  {
+   "grantee": "I. Weiner",
+   "grantor": "Goolsby, et ux, S. F.",
+   "kind": "O,G+M L",
+   "inst_date": "4 3 50",
+   "file_date": "4 28 50",
+   "file_time": "",
+   "book": "18",
+   "page": "167",
+   "remarks": "W/2, Sec 60, B-A, B&C Sur; 320 acres"
+  },
+  {
+   "grantee": "Fidelity Oil + Royalty Co",
+   "grantor": "Gordon, Louis A. J.",
+   "kind": "Assign O&L",
+   "inst_date": "7 12 50",
+   "file_date": "7 18 50",
+   "file_time": "",
+   "book": "18",
+   "page": "515",
+   "remarks": "Pt of Sec 62, B-A, B&C Sur, 3 tracts"
+  },
+  {
+   "grantee": "J. Hiram Moore",
+   "grantor": "Good, et vir, Mrs Winnie",
+   "kind": "O&G M L",
+   "inst_date": "12 15 50",
+   "file_date": "1 23 51",
+   "file_time": "",
+   "book": "20",
+   "page": "371",
+   "remarks": "SE/4, Sec 24, B-37, T-1-S"
+  },
+  {
+   "grantee": "J. Hiram Moore",
+   "grantor": "Good, et ux, C. H.",
+   "kind": "Ratify",
+   "inst_date": "1 17 51",
+   "file_date": "1 23 51",
+   "file_time": "",
+   "book": "20",
+   "page": "376",
+   "remarks": "SW/4, Sec 24, B-37, T-1-S; Ext in C/A Probate"
+  },
+  {
+   "grantee": "Virgil Weldon Billings, et al",
+   "grantor": "Goulding, Mr, Altha Lee",
+   "kind": "Provisal",
+   "inst_date": "1 26 51",
+   "file_date": "2 6 51",
+   "file_time": "",
+   "book": "61",
+   "page": "188",
+   "remarks": "S/2, Sec 33, B-35, T-2N"
+  },
+  {
+   "grantee": "C. B. Lawrence",
+   "grantor": "Goulding, Mr, Altha Lee",
+   "kind": "O&G L",
+   "inst_date": "12 18 50",
+   "file_date": "2 6 51",
+   "file_time": "",
+   "book": "20",
+   "page": "471",
+   "remarks": "S/2, Sec 33, B-35, T-2N"
+  },
+  {
+   "grantee": "Fidelity Oil + Royalty Co, et al",
+   "grantor": "Gordon, Louis A. J.",
+   "kind": "Assign",
+   "inst_date": "1 12 51",
+   "file_date": "2 9 51",
+   "file_time": "",
+   "book": "20",
+   "page": "488",
+   "remarks": "E/2, Sec 61, Blk A, Bane + Cockrell Survey"
+  },
+  {
+   "grantee": "Western Cottonoil Co",
+   "grantor": "Good, et vir, Mrs Winnie",
+   "kind": "W.D.",
+   "inst_date": "3 22 51",
+   "file_date": "3 26 51",
+   "file_time": "",
+   "book": "61",
+   "page": "441",
+   "remarks": "Pt of Sec 24, B-37, T-1-S; Same acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Goulding, Mrs Altha Lee",
+   "kind": "Affidavit",
+   "inst_date": "4 5 51",
+   "file_date": "4 9 51",
+   "file_time": "",
+   "book": "61",
+   "page": "499",
+   "remarks": "SE/4 of"
+  },
+  {
+   "grantee": "Patrick A. Doheny",
+   "grantor": "Gordon, Tulane",
+   "kind": "Assign",
+   "inst_date": "11 28 50",
+   "file_date": "4 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "160",
+   "remarks": "W/2, Sec 39, B-36, T-4N"
+  },
+  {
+   "grantee": "Patrick A. Doheny",
+   "grantor": "Gordon, Tulane",
+   "kind": "Assign",
+   "inst_date": "11 28 50",
+   "file_date": "6 22 51",
+   "file_time": "",
+   "book": "23",
+   "page": "77",
+   "remarks": "SW/4 + W/2 of E/2, Sec 47, B-36, T-4N"
+  },
+  {
+   "grantee": "Adrian L. Latham",
+   "grantor": "Goodman, Bert",
+   "kind": "Assign of Agree",
+   "inst_date": "5 10 51",
+   "file_date": "7 3 51",
+   "file_time": "",
+   "book": "M&ML 3",
+   "page": "136",
+   "remarks": "Gulf Alley on Shipp Lot"
+  },
+  {
+   "grantee": "Patrick Doheny, et al",
+   "grantor": "Gordon, Tulane",
+   "kind": "Assign",
+   "inst_date": "11 28 50",
+   "file_date": "7 20 51",
+   "file_time": "",
+   "book": "22",
+   "page": "465",
+   "remarks": "NW/4 of NE/4 of Sec no 1, B-35, T-2N"
+  },
+  {
+   "grantee": "Julian C. Anderson, Atty",
+   "grantor": "Goolsby, et ux, F. H.",
+   "kind": "W.D.",
+   "inst_date": "8 14 51",
+   "file_date": "8 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "407",
+   "remarks": "Lot 14 + S/2 15, B-30, Stanton"
+  }
+ ],
+ "notes": "Page 43 of Direct General Index to Deeds, Martin County, Texas. Handwritten; grantor split into surname/given name columns; descriptions, acres columns included in remarks. Readings of some cursive entries are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1791,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

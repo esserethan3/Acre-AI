@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 199,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Veteran's Land Board of Texas",
+   "grantor": "Harris, Odie L.",
+   "kind": "Agreement",
+   "inst_date": "7 24 61",
+   "file_date": "12 16 61",
+   "file_time": "",
+   "book": "36",
+   "page": "165",
+   "remarks": "S/2 Sec 8 B-36, T-3N; 80.158 acres"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Harrison, H. L.",
+   "kind": "Production Payment",
+   "inst_date": "12 11 61",
+   "file_date": "12 19 61",
+   "file_time": "",
+   "book": "87",
+   "page": "99",
+   "remarks": "W/2 SE/4 & SW/4 & NW/4 Sec 21, B-36, T-1S; E/2"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Harrison, H. L.",
+   "kind": "Assign O&G L",
+   "inst_date": "10 23 61",
+   "file_date": "12 26 61",
+   "file_time": "",
+   "book": "36",
+   "page": "231",
+   "remarks": "Sec 39 B-36, T-3N"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas. Page number 55 at top right. Cotto Universal Index No. 1-4. Only three entries; the rest of the page is blank. The acreage 80.158 sits in the acres column on the first line, and handwriting in the description column is partly unclear.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 468,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

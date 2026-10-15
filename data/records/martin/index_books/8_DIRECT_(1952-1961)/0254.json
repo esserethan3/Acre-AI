@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 254,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John Adam Konz",
+   "grantor": "Konz, Anna M.",
+   "kind": "Power of Attorney",
+   "inst_date": "8 1 1888",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "86",
+   "page": "93",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. K. Patterson et al",
+   "grantor": "Konz, Paul R.",
+   "kind": "Subpoch",
+   "inst_date": "9 11 61",
+   "file_date": "9 28 61",
+   "file_time": "",
+   "book": "35",
+   "page": "221",
+   "remarks": "S1/2 Sec. 28 B-35, T-2-N"
+  },
+  {
+   "grantee": "The Housing authority of the city of Stanton, Tex.",
+   "grantor": "Konz, Leo W. + Paul R.",
+   "kind": "Deed",
+   "inst_date": "8 29 61",
+   "file_date": "9 28 61",
+   "file_time": "",
+   "book": "86",
+   "page": "283",
+   "remarks": "B-67, Lots 1,2,3,4,5+6, B-1, Orig. town"
+  },
+  {
+   "grantee": "J. E. Chartier",
+   "grantor": "Koger, M. R.",
+   "kind": "Assign O+G L",
+   "inst_date": "9 25 61",
+   "file_date": "10 7 61",
+   "file_time": "",
+   "book": "35",
+   "page": "304",
+   "remarks": "SW/4 sec 39, B-34, T-3N, N/2 of SE/4"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Koonse, etux, M. L.",
+   "kind": "Easement + ROW",
+   "inst_date": "10 13 61",
+   "file_date": "11 16 61",
+   "file_time": "",
+   "book": "86",
+   "page": "515",
+   "remarks": "sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Koger, C. C., Dec'd",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "12 4 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "1",
+   "remarks": ""
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Koger, Ethel, Dec'd",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "12 4 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "5",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ex Parte:",
+   "grantor": "Koger, etal, Robert C. Trustee",
+   "kind": "C/C Final Judgment",
+   "inst_date": "12 2 61",
+   "file_date": "12 6 61",
+   "file_time": "",
+   "book": "87",
+   "page": "8",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. Paul Risher",
+   "grantor": "Koger, etal, Robert C. Trustee and Indiv, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "11 6 61",
+   "file_date": "12 13 61",
+   "file_time": "",
+   "book": "36",
+   "page": "137",
+   "remarks": "sec 2, B-35, T-3N; 643.7 acres"
+  },
+  {
+   "grantee": "John Davis",
+   "grantor": "Konz, Paul",
+   "kind": "Subpoch",
+   "inst_date": "10 30 61",
+   "file_date": "12 13 61",
+   "file_time": "",
+   "book": "36",
+   "page": "142",
+   "remarks": ""
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Kolb, Luna",
+   "kind": "Change of Depository",
+   "inst_date": "10 10 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "154",
+   "remarks": ""
+  },
+  {
+   "grantee": "Floyd D. Martin, etux",
+   "grantor": "Kolb, Luna",
+   "kind": "Agreement",
+   "inst_date": "11 9 61",
+   "file_date": "12 14 61",
+   "file_time": "",
+   "book": "36",
+   "page": "158",
+   "remarks": "SE/4 sec 8, NE/4 sec 17, B-36, T-2-N"
+  },
+  {
+   "grantee": "R. Paul Risher",
+   "grantor": "Koger, et al, Robert C.",
+   "kind": "O,G+M L",
+   "inst_date": "11 6 61",
+   "file_date": "12 20 61",
+   "file_time": "",
+   "book": "36",
+   "page": "167",
+   "remarks": "Sec 10, Blk 35 T-3N, T+P Sur; 645 acres"
+  },
+  {
+   "grantee": "R. Paul Risher",
+   "grantor": "Koger, et ux, Robert C. Ind + as Trustee",
+   "kind": "O,G+M L",
+   "inst_date": "11 6 61",
+   "file_date": "12 20 61",
+   "file_time": "",
+   "book": "36",
+   "page": "167",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 93 at top right. Heading: Direct General Index to Deeds - Martin County, Texas. Handwritten, 1961 entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1526,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

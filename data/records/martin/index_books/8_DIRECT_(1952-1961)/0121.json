@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 121,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Estate of",
+   "grantor": "Emmons, George A.",
+   "kind": "CC Probate",
+   "inst_date": "6 5 53",
+   "file_date": "7 29 54",
+   "file_time": "",
+   "book": "71",
+   "page": "214",
+   "remarks": "See Record; see page 7"
+  },
+  {
+   "grantee": "Estate of",
+   "grantor": "Emmons, Allan N.",
+   "kind": "CC Probate",
+   "inst_date": "6 5 53",
+   "file_date": "7 29 54",
+   "file_time": "",
+   "book": "71",
+   "page": "226",
+   "remarks": "See Record; see page 7"
+  },
+  {
+   "grantee": "Harold B. Shull",
+   "grantor": "Elder, Dave",
+   "kind": "Roy. D.",
+   "inst_date": "8 20 58",
+   "file_date": "8 21 58",
+   "file_time": "",
+   "book": "77",
+   "page": "537",
+   "remarks": "N1/2 + SW1/4 Sec 12, B-35, T-1N; 40 acres"
+  },
+  {
+   "grantee": "Southland Royalty Co.",
+   "grantor": "Elrod, et ux, J. W.",
+   "kind": "OG+M L",
+   "inst_date": "6 24 60",
+   "file_date": "7 29 60",
+   "file_time": "",
+   "book": "32",
+   "page": "347",
+   "remarks": "SE/4, sec 5, BLK 35, T-1-N; 160"
+  },
+  {
+   "grantee": "Southland Royalty Co",
+   "grantor": "Elrod, et vir, J. Winnie H.",
+   "kind": "OG+M L",
+   "inst_date": "6 24 60",
+   "file_date": "7 29 60",
+   "file_time": "",
+   "book": "32",
+   "page": "349",
+   "remarks": "NE/4, sec 4, BLK 35, T-1-N; 160"
+  },
+  {
+   "grantee": "Southland Royalty Co.",
+   "grantor": "Elrod, et ux, J. W.",
+   "kind": "OG+M L",
+   "inst_date": "6 24 60",
+   "file_date": "7 29 60",
+   "file_time": "",
+   "book": "32",
+   "page": "351",
+   "remarks": "S/2, sec 4, BLK 35, T-1-N; 320"
+  },
+  {
+   "grantee": "Herman A. Kraus",
+   "grantor": "Elder, Dave",
+   "kind": "Roy Deed",
+   "inst_date": "8 22 58",
+   "file_date": "7 27 61",
+   "file_time": "",
+   "book": "85",
+   "page": "519",
+   "remarks": "N/2 + SW/4 sec 12, B-35, T-1N; 491"
+  },
+  {
+   "grantee": "John G. McMillan, Jr",
+   "grantor": "Elder, Dave",
+   "kind": "Roy Deed",
+   "inst_date": "8 22 58",
+   "file_date": "8 9 61",
+   "file_time": "",
+   "book": "85",
+   "page": "609",
+   "remarks": "N/2 + SW/4 sec 12, B-35, T-1N; 491"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Ellsberry, etal, Salome P. et vir",
+   "kind": "OG+M L",
+   "inst_date": "6 20 61",
+   "file_date": "8 18 61",
+   "file_time": "",
+   "book": "34",
+   "page": "442",
+   "remarks": "S/2 of S/2 Sec 10, B-34, T-2N; 160"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Ellsberry, etal, et vir, Salome P.",
+   "kind": "OG+M L",
+   "inst_date": "6 20 61",
+   "file_date": "8 18 61",
+   "file_time": "",
+   "book": "34",
+   "page": "445",
+   "remarks": "NE/4 Sec 10, B-34, T-2N; also NE/4 sec 64, BLK B+C; 320"
+  }
+ ],
+ "notes": "Page number 5. Heading: Direct General Index to Deeds, Martin County, Texas. Entries sorted under Em/El/Ell surnames. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1214,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

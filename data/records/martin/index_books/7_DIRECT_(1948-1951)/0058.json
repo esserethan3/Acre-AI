@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 58,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Maurice A Machris",
+   "grantor": "Crocker, Oren T.",
+   "kind": "Roy D",
+   "inst_date": "4 12 51",
+   "file_date": "4 19 51",
+   "file_time": "",
+   "book": "62",
+   "page": "168",
+   "remarks": "NE/4, Sec 3, B-35, T-1S"
+  },
+  {
+   "grantee": "Maurice A. Machris",
+   "grantor": "Crocker, Oren T.",
+   "kind": "Roy D.",
+   "inst_date": "4 12 51",
+   "file_date": "4 19 51",
+   "file_time": "",
+   "book": "62",
+   "page": "170",
+   "remarks": "SE/4, Sec 47, B-35, T-1N"
+  },
+  {
+   "grantee": "J. W. Thomas, Jr.",
+   "grantor": "Crocker, Oren T.",
+   "kind": "Roy D",
+   "inst_date": "4 4 51",
+   "file_date": "7 3 51",
+   "file_time": "",
+   "book": "62",
+   "page": "227",
+   "remarks": "NE/4, Sec 3, B-35, T-1S"
+  },
+  {
+   "grantee": "J. W. Thomas, Jr.",
+   "grantor": "Crocker, Oren T.",
+   "kind": "Roy D.",
+   "inst_date": "4 4 51",
+   "file_date": "7 3 51",
+   "file_time": "",
+   "book": "62",
+   "page": "228",
+   "remarks": "S/2 of SW/4, Sec 47, B-35, T-1N; Grants 12 & 13, Lug 264; acres: 1N"
+  },
+  {
+   "grantee": "F. M. McLendon",
+   "grantor": "Crumley, Ivy, B. A.",
+   "kind": "O&GL",
+   "inst_date": "6 27 51",
+   "file_date": "8 7 51",
+   "file_time": "",
+   "book": "23",
+   "page": "161",
+   "remarks": "Kent Co. Sch. Land"
+  },
+  {
+   "grantee": "Barbara Lu Currie",
+   "grantor": "Crouch, Jr., J. H.",
+   "kind": "Roy D",
+   "inst_date": "7 26 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "397",
+   "remarks": "NE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Jerry Currie",
+   "grantor": "Crouch, Jr., J. H.",
+   "kind": "Roy D",
+   "inst_date": "7 12 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "398",
+   "remarks": "SE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Barbara Lu Currie",
+   "grantor": "Crouch, Jr., J. H.",
+   "kind": "Roy D",
+   "inst_date": "7 12 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "400",
+   "remarks": "SE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "W. J. Currie",
+   "grantor": "Crouch, Jr., J. H.",
+   "kind": "Roy D",
+   "inst_date": "7 12 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "401",
+   "remarks": "SE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Jerry Currie",
+   "grantor": "Crouch, Jr., J. H.",
+   "kind": "Roy D.",
+   "inst_date": "7 26 51",
+   "file_date": "8 23 51",
+   "file_time": "",
+   "book": "63",
+   "page": "403",
+   "remarks": "NE/4, Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Jay Varner",
+   "grantor": "Crumley, Ivy, B. A.",
+   "kind": "Agree",
+   "inst_date": "8 20 51",
+   "file_date": "9 11 51",
+   "file_time": "",
+   "book": "22",
+   "page": "560",
+   "remarks": "Kent Co. Sch Land; Lators 12 & 13, Lug 264"
+  },
+  {
+   "grantee": "Stanolind Oil Company",
+   "grantor": "Crouch, Jr., J. H.",
+   "kind": "Assign O&GL",
+   "inst_date": "10 22 51",
+   "file_date": "10 23 51",
+   "file_time": "",
+   "book": "22",
+   "page": "635",
+   "remarks": "E/2 of NE/4, Sec 15, B-34, T3N"
+  },
+  {
+   "grantee": "Case-Pomeroy Oil Corp",
+   "grantor": "Crocker, Oren",
+   "kind": "Min D",
+   "inst_date": "11 26 51",
+   "file_date": "12 5 51",
+   "file_time": "",
+   "book": "63",
+   "page": "634",
+   "remarks": "Labor 4, League 259"
+  }
+ ],
+ "notes": "Page number 57 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Remainder of page blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1518,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

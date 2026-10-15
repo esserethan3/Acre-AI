@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 1,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed Cotto Universal Index form (No. 1-4), headed 'First Search Frequently Occurring Names Below'. It has no entries. The ruled blocks are empty, and the columns are labeled Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. The right side holds a 'Key Table for Mixed Names' covering alphabet divisions A, Ba, Be, Bi, Bl, Bo, Br, Bu, By, Ca, Ce-Ch, Ci, Cl, Co, Cr, Cu-Cy, Da, De, Di, Do, Dr, Du, Dw and Dy, with page numbers. A tab on the right edge reads 'A to D, Corporations, Firms and Special'. The footer reads 'To the Indexer: Assign the first set out name of this unit to page 85'. The page is not a grantor/grantee ledger with the requested columns, and it has no struck-through lines. There are ink blots near the top and punch-hole marks on the left edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 369,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

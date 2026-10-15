@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 74,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hunt Oil Company",
+   "grantor": "Coffield, et al, Annette",
+   "kind": "Admont. O&G M L",
+   "inst_date": "4 11 61",
+   "file_date": "8 11 61",
+   "file_time": "",
+   "book": "34",
+   "page": "390",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Hunt Oil Company",
+   "grantor": "Coffield, et al, Mary",
+   "kind": "Admin. O&G M L",
+   "inst_date": "4 11 61",
+   "file_date": "8 11 61",
+   "file_time": "",
+   "book": "34",
+   "page": "392",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Coffee, et al, John A.",
+   "kind": "O&G M L",
+   "inst_date": "6 29 61",
+   "file_date": "8 29 61",
+   "file_time": "",
+   "book": "34",
+   "page": "527",
+   "remarks": "Sec 26, B-35, T-2N; 652.9 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Colwell, H. R.",
+   "kind": "Affid.",
+   "inst_date": "10 4 47",
+   "file_date": "10 6 61",
+   "file_time": "",
+   "book": "86",
+   "page": "317",
+   "remarks": ""
+  },
+  {
+   "grantee": "R D + J. M. Burleson",
+   "grantor": "Collier, Mrs. J. B.",
+   "kind": "W.D.",
+   "inst_date": "11 27 61",
+   "file_date": "11 29 61",
+   "file_time": "",
+   "book": "86",
+   "page": "579",
+   "remarks": "Lots 7+8, Blk 9, Town of Stanton"
+  },
+  {
+   "grantee": "Continental Oil Co",
+   "grantor": "Coleman, Tom",
+   "kind": "Assign. O+G L",
+   "inst_date": "7 17 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "36",
+   "page": "174",
+   "remarks": "NE/4 of sec. 15, Blk 34, T3N"
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Coleman, Tom",
+   "kind": "Assign. O+G L",
+   "inst_date": "7 31 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "36",
+   "page": "175",
+   "remarks": "NW/4 of sec. 15, Blk 34, T3N"
+  },
+  {
+   "grantee": "Continental Oil Co.",
+   "grantor": "Coleman, Tom",
+   "kind": "Assign. O+G L",
+   "inst_date": "7 31 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "36",
+   "page": "176",
+   "remarks": "N/2 of sec 23, Blk 35, T3N, T+P Sur."
+  }
+ ],
+ "notes": "Page number 49, Direct General Index to Deeds, Martin County, Texas. Filing time not given. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 894,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

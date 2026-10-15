@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 87,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. Paul Recker",
+   "grantor": "Currie, et al, Margaret W. Ind & Exe",
+   "kind": "OG&MX",
+   "inst_date": "7 15 61",
+   "file_date": "8 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "422",
+   "remarks": "N1/2 Sec 44, B-34, T-3N; 200 acres"
+  },
+  {
+   "grantee": "R. Paul Recker",
+   "grantor": "Currie, et al, Temple, Jr. & Agnes",
+   "kind": "OG&MX",
+   "inst_date": "7 15 61",
+   "file_date": "8 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "422",
+   "remarks": "N1/2 Sec 44, B-34, T-3N; 200 acres"
+  },
+  {
+   "grantee": "R. Paul Recker",
+   "grantor": "Currie, et al, Robert W.",
+   "kind": "OG&MX",
+   "inst_date": "7 15 61",
+   "file_date": "8 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "422",
+   "remarks": "N1/2 Sec 44, B-34, T-3N; 200 acres"
+  },
+  {
+   "grantee": "R. Paul Recker",
+   "grantor": "Currie, et al, Estate of T. S., Dec'd",
+   "kind": "OG&MX",
+   "inst_date": "7 15 61",
+   "file_date": "8 15 61",
+   "file_time": "",
+   "book": "34",
+   "page": "422",
+   "remarks": "N1/2 Sec 44, B-34, T-3N; 200 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co, Inc",
+   "grantor": "Currie, et al, Robert W.",
+   "kind": "OG&MX",
+   "inst_date": "6 9 61",
+   "file_date": "8 19 61",
+   "file_time": "",
+   "book": "34",
+   "page": "461",
+   "remarks": "N1/2 and SW/4 Sec 32, B-34, T-3N; 491.4 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co, Inc",
+   "grantor": "Currie, et al, Agnes",
+   "kind": "OG&MX",
+   "inst_date": "6 9 61",
+   "file_date": "8 19 61",
+   "file_time": "",
+   "book": "34",
+   "page": "461",
+   "remarks": "N1/2 and SW/4 Sec 32, B-34, T-3N; 491.4 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co, Inc",
+   "grantor": "Currie, et al, Temp S. Jr.",
+   "kind": "OG&MX",
+   "inst_date": "6 9 61",
+   "file_date": "8 19 61",
+   "file_time": "",
+   "book": "34",
+   "page": "461",
+   "remarks": "N1/2 and SW/4 Sec 32, B-34, T-3N; 491.4 acres"
+  },
+  {
+   "grantee": "Texas Inc.",
+   "grantor": "Currie, et al, Robert W.",
+   "kind": "Unitized agreement",
+   "inst_date": "7 10 61",
+   "file_date": "8 23 61",
+   "file_time": "",
+   "book": "34",
+   "page": "475",
+   "remarks": "SW/4 Sec 7, B-34, T-3N"
+  },
+  {
+   "grantee": "Jennie Lou Quimby",
+   "grantor": "Curry, et al, Alice N., et vir",
+   "kind": "Q.C. Deed",
+   "inst_date": "7 21 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "126",
+   "remarks": "NE/4 Sec 29, B-35, T-2N"
+  },
+  {
+   "grantee": "Jennie Lou Quimby",
+   "grantor": "Curry, et al, Betty Lou, et vir",
+   "kind": "Q.C. Deed",
+   "inst_date": "7 21 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "126",
+   "remarks": "NE/4 Sec 29, B-35, T-2N"
+  },
+  {
+   "grantee": "Jennie Lou Quimby",
+   "grantor": "Curry, et al, Allie B., et vir",
+   "kind": "Q.C. Deed",
+   "inst_date": "7 21 61",
+   "file_date": "9 5 61",
+   "file_time": "",
+   "book": "86",
+   "page": "126",
+   "remarks": "NE/4 Sec 29, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 59, Direct General Index to Deeds, Martin County, Texas. Columns include description of land and number of acres; these are placed in remarks. Some handwriting is uncertain (kind of instrument OG&M variants, surname spelled Currie/Curry as written).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1450,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

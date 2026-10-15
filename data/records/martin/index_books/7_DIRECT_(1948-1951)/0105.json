@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 105,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wm A. Wagner",
+   "grantor": "Guerin, et ux, H. E.",
+   "kind": "O&GL",
+   "inst_date": "11 10 48",
+   "file_date": "3 2 49",
+   "file_time": "",
+   "book": "15",
+   "page": "580",
+   "remarks": "E/2 of NW/4 & N/10 ac. of SW/4, Sec. 4, Blk 36, T-1S"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Gist, Mrs. Lizzie",
+   "kind": "R/W E.",
+   "inst_date": "6 28 49",
+   "file_date": "6 29 49",
+   "file_time": "",
+   "book": "56",
+   "page": "329",
+   "remarks": "Part SE/4 Sec 56, B&C Sur."
+  },
+  {
+   "grantee": "W. C. Greenhaw",
+   "grantor": "Gerald, et ux, G. L.",
+   "kind": "W. D.",
+   "inst_date": "1 23 50",
+   "file_date": "2 1 50",
+   "file_time": "",
+   "book": "57",
+   "page": "330",
+   "remarks": "Pt. of Sec. 33, Blk 34, T-2N"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co",
+   "grantor": "Gist, Lizzie R.",
+   "kind": "R/W E.",
+   "inst_date": "4 18 50",
+   "file_date": "5 3 50",
+   "file_time": "",
+   "book": "58",
+   "page": "134",
+   "remarks": "SE/4, Sec 56, B-A, B&C"
+  },
+  {
+   "grantee": "El Paso Natural Gas Co",
+   "grantor": "Gist, et al, Huron F.",
+   "kind": "R/W E.",
+   "inst_date": "6 19 50",
+   "file_date": "7 5 50",
+   "file_time": "",
+   "book": "58",
+   "page": "372",
+   "remarks": "SE/4, Sec 56, B-A, B&C"
+  },
+  {
+   "grantee": "Pae Woodard",
+   "grantor": "Guerin, et ux, Perry",
+   "kind": "O G&M L",
+   "inst_date": "4 28 50",
+   "file_date": "7 14 50",
+   "file_time": "",
+   "book": "18",
+   "page": "497",
+   "remarks": "NW/4, Sec 15, B-35, T-1N"
+  },
+  {
+   "grantee": "Ish McKnight",
+   "grantor": "Gist, et al, Lizzie R.",
+   "kind": "O G&M L",
+   "inst_date": "9 9 50",
+   "file_date": "10 24 50",
+   "file_time": "",
+   "book": "19",
+   "page": "516",
+   "remarks": "SE/4, Sec 56, B-A, B&C"
+  },
+  {
+   "grantee": "Glen D Peeler",
+   "grantor": "Tittman, et ux, Milton A.",
+   "kind": "O G&M L",
+   "inst_date": "10 11 50",
+   "file_date": "11 22 50",
+   "file_time": "",
+   "book": "20",
+   "page": "69",
+   "remarks": "S/2, Sec 30, B-35, T-2N"
+  },
+  {
+   "grantee": "Glen D Peeler",
+   "grantor": "Tittman, et ux, John E.",
+   "kind": "O G&M L",
+   "inst_date": "10 11 50",
+   "file_date": "11 22 50",
+   "file_time": "",
+   "book": "20",
+   "page": "89",
+   "remarks": "S/2, Sec 30, B-35, T-2N"
+  },
+  {
+   "grantee": "I. Wemier",
+   "grantor": "Tittman, et ux, Richard",
+   "kind": "O G&M L",
+   "inst_date": "10 27 50",
+   "file_date": "1 18 51",
+   "file_time": "",
+   "book": "21",
+   "page": "75",
+   "remarks": "NW/4, Sec 30, B-35, T-2N"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Gist, Lizzie A.",
+   "kind": "R W E.",
+   "inst_date": "3 14 51",
+   "file_date": "3 16 51",
+   "file_time": "",
+   "book": "60",
+   "page": "592",
+   "remarks": "SE/4, Sec 56, B-A, B&C"
+  }
+ ],
+ "notes": "Page 37 of Direct General Index to Deeds, Martin County, Texas (Cottco Universal Index). No filing time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1292,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

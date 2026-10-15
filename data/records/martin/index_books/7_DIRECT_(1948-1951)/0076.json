@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 76,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Devonian Co.",
+   "grantor": "Devonian Oil Co",
+   "kind": "Conveyance of Assets",
+   "inst_date": "7 16 48",
+   "file_date": "7 23 48",
+   "file_time": "",
+   "book": "14",
+   "page": "451",
+   "remarks": ""
+  },
+  {
+   "grantee": "Hancock Oil Co. of Calif.",
+   "grantor": "Deep Rock Oil Corp.",
+   "kind": "Assign O+G L",
+   "inst_date": "7 14 49",
+   "file_date": "9 2 49",
+   "file_time": "",
+   "book": "16",
+   "page": "560",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hancock Oil Co. of Calif.",
+   "grantor": "Deep Rock Oil Corp.",
+   "kind": "Assign O+G L",
+   "inst_date": "9 1 49",
+   "file_date": "11 2 49",
+   "file_time": "",
+   "book": "17",
+   "page": "89",
+   "remarks": "Sec 129 Blk A - R.E. Montgomery Surv; 588.1 acres"
+  },
+  {
+   "grantee": "Scharbauer Cattle Co.",
+   "grantor": "Delaney, M. J. Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "2 28 50",
+   "file_date": "3 4 50",
+   "file_time": "",
+   "book": "17",
+   "page": "450",
+   "remarks": "NW/4 Sec 26; W/2 Sec 27; SW/4 Sec 28; NE/4 Sec 33; Sec 39, T-1-N"
+  },
+  {
+   "grantee": "Fred Oaks",
+   "grantor": "Deep Rock Oil Corp",
+   "kind": "Rel O+G L",
+   "inst_date": "4 7 50",
+   "file_date": "4 19 50",
+   "file_time": "",
+   "book": "18",
+   "page": "115",
+   "remarks": "S/2 SW/4, Sec 3, B-35, T-3-N"
+  },
+  {
+   "grantee": "Morris J. Stimson, Jr. et al",
+   "grantor": "Delaney, M. J. Co.",
+   "kind": "Rel O+G L",
+   "inst_date": "7 21 50",
+   "file_date": "8 18 50",
+   "file_time": "",
+   "book": "18",
+   "page": "636",
+   "remarks": "SW/4, Sec 5, B-38, T-1-S"
+  },
+  {
+   "grantee": "City of Stanton",
+   "grantor": "DuPont De Nemours Co, E. I.",
+   "kind": "Easement",
+   "inst_date": "8 8 50",
+   "file_date": "1 17 50",
+   "file_time": "",
+   "book": "60",
+   "page": "386",
+   "remarks": "NE/cor of Blk-1, Zinsaddi, Stanton"
+  },
+  {
+   "grantee": "The Ohio Oil Company",
+   "grantor": "Deep Rock Oil Corp.",
+   "kind": "Partial Assn. O,G+M Lse",
+   "inst_date": "11 14 51",
+   "file_date": "12 1 51",
+   "file_time": "",
+   "book": "23",
+   "page": "334",
+   "remarks": "Several tracts, See Record"
+  },
+  {
+   "grantee": "E. E. Hatchett, et al",
+   "grantor": "Deep Rock Oil Corp",
+   "kind": "Rel O&G L",
+   "inst_date": "11 16 51",
+   "file_date": "12 3 51",
+   "file_time": "",
+   "book": "23",
+   "page": "336",
+   "remarks": "Several tracts, See Record"
+  }
+ ],
+ "notes": "Page 83, Direct General Index to Deeds, Martin County, Texas. Handwritten; the instrument-kind abbreviations and land descriptions are hard to read, so some are approximate. Grantor is not split into surname/given columns except for Delaney, Co. M. J. (written as 'Delaney, Co.' with 'M. J.' in the given name column).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1176,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

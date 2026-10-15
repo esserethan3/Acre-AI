@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 1,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a standard deed index page. It is a Cott Universal Index 'First Search Frequently Occurring Names Below' sheet with a Key Table for Mixed Names (alphabet divisions A to D, with page numbers). The columns are Column 4, Column 3, Column 2, and 'Enter Names First in Column 1', each with a PAGE column. There are no grantor/grantee/instrument/date/book entries. Only two handwritten index entries appear, both in the Column 1 area: \"Com'r Gen Land Of.\" with page 51 (Co section) and \"Davis\" with page 62 (Da section). These are name-to-page index entries, not deed lines, so they are left out of rows. A small stray mark sits near the bottom of Column 4. The page also carries the printed instruction 'To the indexer: Assign the first set out name of this unit to page 85'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 303,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 85,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "M. B. Arick",
+   "grantor": "Erwin, Viola Powell",
+   "kind": "O,G+M Lse.",
+   "inst_date": "12 29 47",
+   "file_date": "3 3 48",
+   "file_time": "",
+   "book": "13",
+   "page": "459",
+   "remarks": "Sec 33, Blk 36, T-1-S-Sec; 40 acres, T-1-S Blk 32"
+  },
+  {
+   "grantee": "Daniel Laabs",
+   "grantor": "Equinones, et al, Mike",
+   "kind": "W.D.",
+   "inst_date": "3 6 48",
+   "file_date": "3 31 48",
+   "file_time": "",
+   "book": "54",
+   "page": "415",
+   "remarks": "Lots 7 + 8 in Blk 96, Stanton"
+  },
+  {
+   "grantee": "Joe Barber",
+   "grantor": "Equinones, et al, Mike",
+   "kind": "W.D.",
+   "inst_date": "4 6 44",
+   "file_date": "6 17 48",
+   "file_time": "",
+   "book": "54",
+   "page": "546",
+   "remarks": "Lot 12, Blk 57, Stanton"
+  },
+  {
+   "grantee": "Dan Laabs",
+   "grantor": "Equinones, et al, Mike",
+   "kind": "W.D.",
+   "inst_date": "5 12 49",
+   "file_date": "6 3 49",
+   "file_time": "",
+   "book": "56",
+   "page": "297",
+   "remarks": "Lot 9, B-96, Stanton"
+  },
+  {
+   "grantee": "Curtis Erwinger",
+   "grantor": "Erwin, Viola",
+   "kind": "W.D.",
+   "inst_date": "1 5 50",
+   "file_date": "6 1 50",
+   "file_time": "",
+   "book": "59",
+   "page": "50",
+   "remarks": "Several tracts, See Record; 3878.5 acres"
+  },
+  {
+   "grantee": "Demecio Padillo, Atty",
+   "grantor": "Equinones, et Vir, Tomasa M.",
+   "kind": "W.D.",
+   "inst_date": "1 30 47",
+   "file_date": "1 25 51",
+   "file_time": "",
+   "book": "60",
+   "page": "446",
+   "remarks": "Lot 5 B-79, Stanton; Sec 40, 41"
+  },
+  {
+   "grantee": "William F. Stone",
+   "grantor": "Erwin, et al, Viola Powell",
+   "kind": "Ray D.",
+   "inst_date": "2 9 51",
+   "file_date": "2 28 51",
+   "file_time": "",
+   "book": "60",
+   "page": "547",
+   "remarks": "Sec 32, B-36, T-1S"
+  },
+  {
+   "grantee": "William F. Stone",
+   "grantor": "Erwin, et al, Viola Powell",
+   "kind": "Ray D.",
+   "inst_date": "2 27 51",
+   "file_date": "3 13 51",
+   "file_time": "",
+   "book": "61",
+   "page": "367",
+   "remarks": "Several tracts, See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 9. Columns include Description of Land and No. of Acres, recorded under remarks. No file time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 953,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

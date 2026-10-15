@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 209,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jack Cook",
+   "grantor": "Herrington, et ux F. H.",
+   "kind": "W.D.",
+   "inst_date": "11 9 60",
+   "file_date": "12 16 60",
+   "file_time": "",
+   "book": "83",
+   "page": "322",
+   "remarks": "Tracts 4,5+6, Stokes Addit."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Herrington, Frank H.",
+   "kind": "Affidavit",
+   "inst_date": "12 13 60",
+   "file_date": "12 16 60",
+   "file_time": "",
+   "book": "83",
+   "page": "323",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Exeter Corp.",
+   "grantor": "Herzog, et ux Robert E.",
+   "kind": "W.D.",
+   "inst_date": "2 1 61",
+   "file_date": "2 2 61",
+   "file_time": "",
+   "book": "83",
+   "page": "564",
+   "remarks": "Lot 12, north 33.3 ft of Lot 11, Blk 7, O.T. Stanton"
+  },
+  {
+   "grantee": "Faye Bullard",
+   "grantor": "Hernandez, et ux, Senaido",
+   "kind": "W.D.",
+   "inst_date": "2 15 61",
+   "file_date": "2 17 61",
+   "file_time": "",
+   "book": "84",
+   "page": "175",
+   "remarks": "Part SW/4, Sec 39, Blk 36, T-2N"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Hix, etal, Indep. exec. John W. Hix, Dec, Annie Parthena, Indiv. &",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 30 60",
+   "file_date": "3 2 61",
+   "file_time": "",
+   "book": "33",
+   "page": "341",
+   "remarks": "N/2 and SW/4 Sec 4, Blk 35, T-2N; $84.55"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Hix, etal, Est of John W. Dec",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 30 60",
+   "file_date": "3 2 61",
+   "file_time": "",
+   "book": "33",
+   "page": "341",
+   "remarks": "\" \" \""
+  },
+  {
+   "grantee": "C. H. Fink",
+   "grantor": "Hernandez, et ux, Senaido",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 13 61",
+   "file_date": "4 1 61",
+   "file_time": "",
+   "book": "33",
+   "page": "405",
+   "remarks": "part of Sec 23, Blk 36, T-1S; 1 3/8"
+  },
+  {
+   "grantee": "C. H. Fink",
+   "grantor": "Hernandez, et ux, Senaido",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 13 61",
+   "file_date": "4 1 61",
+   "file_time": "",
+   "book": "33",
+   "page": "406",
+   "remarks": "1.7"
+  },
+  {
+   "grantee": "J. A. Wyant, et al",
+   "grantor": "Hitchcock, et al, Emma D.",
+   "kind": "Ratification O&G Lse.",
+   "inst_date": "1 18 61",
+   "file_date": "5 22 61",
+   "file_time": "",
+   "book": "33",
+   "page": "533",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hestand, etal, Della Gish",
+   "kind": "Cic of Affidavit",
+   "inst_date": "7 20 61",
+   "file_date": "7 28 61",
+   "file_time": "",
+   "book": "85",
+   "page": "523",
+   "remarks": ""
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Herren, etal, Alice",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 12 61",
+   "file_date": "8 4 61",
+   "file_time": "",
+   "book": "34",
+   "page": "339",
+   "remarks": "S/2 + NE/4 Sec 5, Sec 8, B-34, T-2N; 558"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Herren, etal, Alfred",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 12 61",
+   "file_date": "8 4 61",
+   "file_time": "",
+   "book": "34",
+   "page": "339",
+   "remarks": "558"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Herren, etal, Ila Mae",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 12 61",
+   "file_date": "8 4 61",
+   "file_time": "",
+   "book": "34",
+   "page": "339",
+   "remarks": "558"
+  },
+  {
+   "grantee": "Institute for Essential Housing",
+   "grantor": "Heredia, et ux, Juan",
+   "kind": "M+M L",
+   "inst_date": "8 7 61",
+   "file_date": "8 12 61",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "315",
+   "remarks": "S/2 NW/4 Sec 46, B-34, T-2N; 5"
+  },
+  {
+   "grantee": "William V. Laird, et ux",
+   "grantor": "Herndon, Estate of Lawrence O. Dec'd, Annie Parthena, ind. + exec. Est.",
+   "kind": "W.D.",
+   "inst_date": "8 16 61",
+   "file_date": "8 18 61",
+   "file_time": "",
+   "book": "86",
+   "page": "16",
+   "remarks": "Lots 3,4, Blk 5, Belmore addit"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Hix, etal, John W. Hix dec'd",
+   "kind": "Ratification etc.",
+   "inst_date": "1 13 61",
+   "file_date": "11 25 61",
+   "file_time": "",
+   "book": "36",
+   "page": "34",
+   "remarks": "N/2 and SW/4 sec 4, B-35, T-2N"
+  },
+  {
+   "grantee": "P. R. Cater",
+   "grantor": "Herm, Edgar & Oma",
+   "kind": "M. Lien Contract",
+   "inst_date": "11 27 61",
+   "file_date": "12 21 61",
+   "file_time": "",
+   "book": "MM 4",
+   "page": "348",
+   "remarks": "Lot 1,2,3, B-16 First Addit, Ackerly"
+  }
+ ],
+ "notes": "Page 63, Direct General Index to Deeds, Martin County, Texas. Printed Cotton Universal Index No. 1-4. No filing time column. Entries are 1960-61. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2005,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

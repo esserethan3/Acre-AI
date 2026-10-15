@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 390,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Ohio Oil Co",
+   "grantor": "Southard, et vir Ann Woodward",
+   "kind": "Blanket Bal O&L",
+   "inst_date": "9 25 52",
+   "file_date": "11 1 52",
+   "file_time": "",
+   "book": "24",
+   "page": "98",
+   "remarks": "S/2, Sec 6, B-36, T-2N"
+  },
+  {
+   "grantee": "A. C. Woodward",
+   "grantor": "Southard, Anna Lee Woodward",
+   "kind": "Lease Agreement",
+   "inst_date": "12 21 52",
+   "file_date": "2 2 53",
+   "file_time": "",
+   "book": "68",
+   "page": "94",
+   "remarks": "Several tracts see record"
+  },
+  {
+   "grantee": "Joe Villa",
+   "grantor": "Sotelo, et ux Maues",
+   "kind": "W.D.",
+   "inst_date": "8 2 54",
+   "file_date": "8 3 54",
+   "file_time": "",
+   "book": "71",
+   "page": "241",
+   "remarks": "Lot 4, B-81, Stanton"
+  },
+  {
+   "grantee": "Donald Combs",
+   "grantor": "Southard, Anna Lee Woodward, Ext.",
+   "kind": "O&G+M L",
+   "inst_date": "2 22 56",
+   "file_date": "6 7 56",
+   "file_time": "",
+   "book": "27",
+   "page": "367",
+   "remarks": "W1/2 Sec. 24, B-36, T-3N; 323 acres"
+  },
+  {
+   "grantee": "A. C. Woodward, Trustee",
+   "grantor": "Southard, et ux Jack",
+   "kind": "W.D.",
+   "inst_date": "2 8 50",
+   "file_date": "4 13 57",
+   "file_time": "",
+   "book": "75",
+   "page": "325",
+   "remarks": "E1/2 Sec. 6, B-36, T-2N; 120 acres"
+  },
+  {
+   "grantee": "Poe Woodard",
+   "grantor": "Southwell, et vir Aletha Vinson",
+   "kind": "O&G+M L",
+   "inst_date": "2 11 58",
+   "file_date": "3 3 58",
+   "file_time": "",
+   "book": "29",
+   "page": "27",
+   "remarks": "Sec. 23, B-37, T-1S; 25 acres"
+  },
+  {
+   "grantee": "Mervin E Kemp, et ux",
+   "grantor": "Sorrels, et ux N. A.",
+   "kind": "W.D.",
+   "inst_date": "9 1 58",
+   "file_date": "4 1 60",
+   "file_time": "",
+   "book": "81",
+   "page": "567",
+   "remarks": "pt. E1/2 of SE-1/4 Sec. 15, B-36, T-1S, Part"
+  },
+  {
+   "grantee": "E. F. Palian, et ux",
+   "grantor": "Sorrels, N. J.",
+   "kind": "W.D.",
+   "inst_date": "2 15 61",
+   "file_date": "7 20 61",
+   "file_time": "",
+   "book": "85",
+   "page": "458",
+   "remarks": "Sec 15, B-36, T-1S; 1/2"
+  },
+  {
+   "grantee": "J. T. Berry & Son",
+   "grantor": "Sorley, et ux Floyd Herbert",
+   "kind": "M+M Lien Contract",
+   "inst_date": "7 28 61",
+   "file_date": "7 31 61",
+   "file_time": "",
+   "book": "MMX 4",
+   "page": "307",
+   "remarks": "Sec 14, (SE/4 Lot 28, Blk 36, T-1S) Link addn"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 17(?). Cotto Universal Index No. 1-4. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1121,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

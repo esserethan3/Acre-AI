@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 61,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "George J. Bryne",
+   "grantor": "Carwile, C. S.",
+   "kind": "O&G+M L",
+   "inst_date": "3 27 59",
+   "file_date": "5 27 59",
+   "file_time": "",
+   "book": "30",
+   "page": "511",
+   "remarks": "NE 1/4 Sec. 26, B-37, T-2N; E/2 Sec. 19 B-37 T-2N; 463 acres"
+  },
+  {
+   "grantee": "R. H. Lauder, et ux",
+   "grantor": "Carr, William Pleasant",
+   "kind": "W. D.",
+   "inst_date": "6 4 59",
+   "file_date": "6 5 59",
+   "file_time": "",
+   "book": "80",
+   "page": "100",
+   "remarks": "Lot 1, B-1, Blue addn"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Carnrike, Beulah",
+   "kind": "Affid.",
+   "inst_date": "6 9 59",
+   "file_date": "6 11 59",
+   "file_time": "",
+   "book": "80",
+   "page": "113",
+   "remarks": ""
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Carroll, et ux, M. J.",
+   "kind": "Affid.",
+   "inst_date": "9 26 59",
+   "file_date": "10 26 59",
+   "file_time": "",
+   "book": "80",
+   "page": "514",
+   "remarks": "Lots 15 & 16, B-31, Stanton"
+  },
+  {
+   "grantee": "R. Hatfield",
+   "grantor": "Canon, R. D.",
+   "kind": "Ry. D.",
+   "inst_date": "11 16 50",
+   "file_date": "11 25 59",
+   "file_time": "",
+   "book": "81",
+   "page": "107",
+   "remarks": "N 1/2 Sec. 11, B-38, T-1N"
+  },
+  {
+   "grantee": "Estate of:",
+   "grantor": "Carter, John Wilbur, Dec'd",
+   "kind": "Probate",
+   "inst_date": "11 27 59",
+   "file_date": "3 1 60",
+   "file_time": "",
+   "book": "81",
+   "page": "402",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George J. Byrne",
+   "grantor": "Cerwile, C. S.",
+   "kind": "Agreement",
+   "inst_date": "5 25 59",
+   "file_date": "9 9 60",
+   "file_time": "",
+   "book": "83",
+   "page": "37",
+   "remarks": "NE-14 Sec. 26, B-37 T-2N"
+  },
+  {
+   "grantee": "Jones & Lyons",
+   "grantor": "Carlton, et al, Nannie Duke",
+   "kind": "O&G+M L",
+   "inst_date": "7 1 60",
+   "file_date": "9 17 60",
+   "file_time": "",
+   "book": "32",
+   "page": "498",
+   "remarks": "SW/4 Sec. 39 B-36, T-4N; 160 acres"
+  },
+  {
+   "grantee": "Richard A. Combs",
+   "grantor": "Carpenter, Lou O.",
+   "kind": "O&G+M L",
+   "inst_date": "10 10 60",
+   "file_date": "11 2 60",
+   "file_time": "",
+   "book": "33",
+   "page": "29",
+   "remarks": "W 1/2 sec 8, Blk 35, T-1N, T&P; 320 acres"
+  },
+  {
+   "grantee": "Hallie Barlow Scott, et al",
+   "grantor": "Cartwright, et al, Reagan",
+   "kind": "Acquisition of Interest",
+   "inst_date": "1 20 61",
+   "file_date": "2 11 61",
+   "file_time": "",
+   "book": "86",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. C. Hubbard",
+   "grantor": "Carnrike, et vir, Beulah Wheldon",
+   "kind": "O&G+M L",
+   "inst_date": "4 12 61",
+   "file_date": "5 16 61",
+   "file_time": "",
+   "book": "33",
+   "page": "511",
+   "remarks": "E/2 sec 16, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co. Inc.",
+   "grantor": "Carmichael, et al, Mable Mae, Nell, et vir",
+   "kind": "O&G+M L",
+   "inst_date": "6 5 61",
+   "file_date": "8 1 61",
+   "file_time": "",
+   "book": "34",
+   "page": "276",
+   "remarks": "S/2 sec 9, B-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Socony Mobil Oil Co. Inc.",
+   "grantor": "Carmichael, et al, Mable Mae, Nell, et vir",
+   "kind": "Ratification (Lease)",
+   "inst_date": "7 12 61",
+   "file_date": "10 4 61",
+   "file_time": "",
+   "book": "35",
+   "page": "282",
+   "remarks": "S/2 sec 9, B-35, T-3N"
+  },
+  {
+   "grantee": "Husky Oil Co.",
+   "grantor": "Carlton, et ux, Alsie H.",
+   "kind": "O&G+M L",
+   "inst_date": "11 28 61",
+   "file_date": "12 4 61",
+   "file_time": "",
+   "book": "36",
+   "page": "100",
+   "remarks": "S/2 sec 3, B-35, T-2N; 320 acres"
+  }
+ ],
+ "notes": "Page number 41. Heading: Direct General Index to Deeds, Martin County, Texas. No filing times column entries. Several handwritten readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1650,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

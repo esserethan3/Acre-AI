@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 237,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Partial Assign",
+   "inst_date": "12 19 60",
+   "file_date": "1 5 61",
+   "file_time": "",
+   "book": "33",
+   "page": "201",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. H. Toombs",
+   "grantor": "Justice, et al, Hollis",
+   "kind": "Deed",
+   "inst_date": "11 3 54",
+   "file_date": "1 31 61",
+   "file_time": "",
+   "book": "83",
+   "page": "526",
+   "remarks": "All property"
+  },
+  {
+   "grantee": "H. H. Toombs",
+   "grantor": "Justice, et al, Cecil",
+   "kind": "Deed",
+   "inst_date": "11 3 54",
+   "file_date": "1 31 61",
+   "file_time": "",
+   "book": "83",
+   "page": "526",
+   "remarks": "All property"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "2 23 61",
+   "file_date": "3 6 61",
+   "file_time": "",
+   "book": "33",
+   "page": "344",
+   "remarks": "See Lease"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, Martin + Williams",
+   "kind": "Partial Assign",
+   "inst_date": "3 27 61",
+   "file_date": "4 10 61",
+   "file_time": "",
+   "book": "24",
+   "page": "447",
+   "remarks": ""
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, Martin + Williams",
+   "kind": "Partial Assign",
+   "inst_date": "4 24 61",
+   "file_date": "5 4 61",
+   "file_time": "",
+   "book": "33",
+   "page": "481",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin + Williams, et al",
+   "grantor": "Judson, Martin + Williams",
+   "kind": "Partial Assign Obtain",
+   "inst_date": "7 10 61",
+   "file_date": "7 27 61",
+   "file_time": "",
+   "book": "85",
+   "page": "517",
+   "remarks": "NE/4, D/S SW/4 + N 6.20 SE/4 sec 4, B-36, T-1S; 300 acres"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, Martin + Williams",
+   "kind": "Partial Assign",
+   "inst_date": "7 31 61",
+   "file_date": "8 16 61",
+   "file_time": "",
+   "book": "34",
+   "page": "433",
+   "remarks": "SW/4 sec 44, B-36, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, Martin + Williams",
+   "kind": "Partial Assign",
+   "inst_date": "8 2 61",
+   "file_date": "8 16 61",
+   "file_time": "",
+   "book": "34",
+   "page": "434",
+   "remarks": "N/2 sec 11, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, Martin + Williams",
+   "kind": "Partial Assign",
+   "inst_date": "8 11 61",
+   "file_date": "8 17 61",
+   "file_time": "",
+   "book": "34",
+   "page": "435",
+   "remarks": "E/2 sec 26, B-36, T-1N; 322.75 acres"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, Martin + Williams",
+   "kind": "Partial Assign",
+   "inst_date": "8 11 61",
+   "file_date": "8 17 61",
+   "file_time": "",
+   "book": "34",
+   "page": "437",
+   "remarks": "NE/4 sec 10, B-36, T-1N; 160 acres. Also a line 'W/2 sec 26, B-36, T-1N 322.75' precedes, with same dates, book 34 page 435"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, Martin + Williams",
+   "kind": "Assign O&G L",
+   "inst_date": "8 17 61",
+   "file_date": "8 26 61",
+   "file_time": "",
+   "book": "34",
+   "page": "506",
+   "remarks": "S/2 sec 9, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Joseph S. Gruss",
+   "grantor": "Judson, Martin + Williams",
+   "kind": "Partial Assign",
+   "inst_date": "8 25 61",
+   "file_date": "9 2 61",
+   "file_time": "",
+   "book": "35",
+   "page": "1",
+   "remarks": "E/2 sec 1, B-37, T-1S; 320 acres"
+  },
+  {
+   "grantee": "Martin + Williams, et al",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "11 1 61",
+   "file_date": "11 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "445",
+   "remarks": "NW/4 sec 8, B-36, T-1S; 160 acres"
+  },
+  {
+   "grantee": "J. B. Stewart, Jr., et ux",
+   "grantor": "Judson, et al, Edward H.",
+   "kind": "Assign O&G L",
+   "inst_date": "8 25 61",
+   "file_date": "11 30 61",
+   "file_time": "",
+   "book": "36",
+   "page": "64",
+   "remarks": "NE/4 sec 1, B-37, T-1S"
+  }
+ ],
+ "notes": "Page number 83, Martin County, Texas. The first line (Judson, et al, Edward H. to J. D. McMurry, et al) is struck through and marked 'Error', so it is omitted. Remarks for the Martin + Williams rows are approximate readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1772,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

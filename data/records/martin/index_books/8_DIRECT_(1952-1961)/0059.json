@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 59,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Callaway, et al, J. M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "1 17 61",
+   "file_date": "4 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "431",
+   "remarks": "NEM sec 32, SEM sec 29, SW/4 sec 29, SE/4 sec 32, Blk 36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, Roy E.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "1 17 61",
+   "file_date": "4 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "431",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Callaway, et al, F. H.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "1 17 61",
+   "file_date": "4 6 61",
+   "file_time": "",
+   "book": "84",
+   "page": "431",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, Roy E.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "3 17 61",
+   "file_date": "6 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "206",
+   "remarks": "NW/4 Sec. 29, B-36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Callaway, et al, F. H.",
+   "kind": "Gas Contract",
+   "inst_date": "3 17 61",
+   "file_date": "6 8 61",
+   "file_time": "",
+   "book": "85",
+   "page": "205",
+   "remarks": "NW/4 Sec. 29, B-36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, Roy E.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 28 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Callaway, et al, F. H.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 28 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, Willie M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 28 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Callaway, et al, J. M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "6 28 61",
+   "file_date": "7 21 61",
+   "file_time": "",
+   "book": "85",
+   "page": "485",
+   "remarks": ""
+  },
+  {
+   "grantee": "Robinson Bros. Oil Producers",
+   "grantor": "Caffey, et ux, H. R.",
+   "kind": "O&M Lse",
+   "inst_date": "7 17 61",
+   "file_date": "7 27 61",
+   "file_time": "",
+   "book": "34",
+   "page": "262",
+   "remarks": "sec 32, B-35, T-1N; 640 acres"
+  },
+  {
+   "grantee": "John Campbell",
+   "grantor": "Campbell, et ux, K. F.",
+   "kind": "Deed",
+   "inst_date": "7 27 61",
+   "file_date": "7 27 61",
+   "file_time": "",
+   "book": "85",
+   "page": "520",
+   "remarks": "League 247 Hartley Co. School Land; 1,515.2 acres"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, Willie M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "7 5 61",
+   "file_date": "8 22 61",
+   "file_time": "",
+   "book": "86",
+   "page": "43",
+   "remarks": "NE/4 + SE/4 Sec. 29, B-36, T-1S; 242 of SE/4"
+  },
+  {
+   "grantee": "M. McKaple",
+   "grantor": "Campbell, et al, Richard B.",
+   "kind": "Min. Deed",
+   "inst_date": "9 2 61",
+   "file_date": "9 22 61",
+   "file_time": "",
+   "book": "86",
+   "page": "223",
+   "remarks": "sec 2, B-35, T-1N"
+  },
+  {
+   "grantee": "H. L. Harrison",
+   "grantor": "Caffey, et ux, H. R.",
+   "kind": "Change of Depository",
+   "inst_date": "8 28 61",
+   "file_date": "10 17 61",
+   "file_time": "",
+   "book": "35",
+   "page": "377",
+   "remarks": ""
+  },
+  {
+   "grantee": "Humble Oil + Ref. Co.",
+   "grantor": "Campbell, et ux, Dr. K. F.",
+   "kind": "Road + Pipe Line R/W",
+   "inst_date": "11 8 61",
+   "file_date": "11 18 61",
+   "file_time": "",
+   "book": "86",
+   "page": "550",
+   "remarks": "sec. 133+134, R.E. Montgomery Survey, Blk A"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Campbell, et al, Roy E.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "10 30 61",
+   "file_date": "11 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "559",
+   "remarks": "NW/4 sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Callaway, et al, F. H.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "10 30 61",
+   "file_date": "11 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "559",
+   "remarks": "sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Callaway, et al, J. M.",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "10 30 61",
+   "file_date": "11 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "559",
+   "remarks": "sec 17, B-36, T-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Campbell, et al, R. C.",
+   "kind": "Affidavit Heirship",
+   "inst_date": "11 15 61",
+   "file_date": "12 7 61",
+   "file_time": "",
+   "book": "87",
+   "page": "26",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 39. Heading: Direct General Index to Deeds, Martin County, Texas. Kind of instrument entries are partly hard to read; the last one is uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2203,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 7,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lomax Bros Production Co",
+   "grantor": "Allison Prod Co, Fred M",
+   "kind": "Assign",
+   "inst_date": "5 8 51",
+   "file_date": "6 5 51",
+   "file_time": "",
+   "book": "22",
+   "page": "298",
+   "remarks": "W/2 of NE/4, Sec 32, B-36, T-1-S; S/2 of NW/4, Sec 29, B-36, T-1-S; NW/4, Sec 32, B-36, T-1-S"
+  },
+  {
+   "grantee": "Lomax Bros Production Co.",
+   "grantor": "Allison Prod co et al, Fred M",
+   "kind": "Canc of Lse and Op Agreement",
+   "inst_date": "5 8 51",
+   "file_date": "6 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lomax Bros Production Co.",
+   "grantor": "Allison Prod co et al, Fred M",
+   "kind": "Canc of Lse and Op Agreement",
+   "inst_date": "5 8 51",
+   "file_date": "6 11 51",
+   "file_time": "",
+   "book": "22",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred M Allison, Jr",
+   "grantor": "Allison Prod co et al, Fred M",
+   "kind": "Assign",
+   "inst_date": "5 8 51",
+   "file_date": "6 11 51",
+   "file_time": "",
+   "book": "23",
+   "page": "65",
+   "remarks": "Pts of Secs 32 & 29, B.36, T-1-S"
+  },
+  {
+   "grantee": "Marvin M. Miller",
+   "grantor": "Alexander, et al, Sydney",
+   "kind": "O&G L",
+   "inst_date": "6 4 51",
+   "file_date": "6 14 51",
+   "file_time": "",
+   "book": "22",
+   "page": "337",
+   "remarks": "SE/4, Sec 8, B.34, T-3N"
+  },
+  {
+   "grantee": "Colorado River Mun. Water Dist",
+   "grantor": "Allmand, et ux, L. E.",
+   "kind": "R W E",
+   "inst_date": "4 26 51",
+   "file_date": "7 2 51",
+   "file_time": "",
+   "book": "62",
+   "page": "492",
+   "remarks": "N/2, Sec 33, B-35, T-1N"
+  },
+  {
+   "grantee": "Texas Electric Serv. Co.",
+   "grantor": "Alvis, Carrie",
+   "kind": "Easement R of W",
+   "inst_date": "1 22 51",
+   "file_date": "7 14 51",
+   "file_time": "",
+   "book": "63",
+   "page": "255",
+   "remarks": "Pt. Sec 2, B-30, T-1-S"
+  },
+  {
+   "grantee": "Permian Basin Pet. Co",
+   "grantor": "Alaup, et ux, T. W.",
+   "kind": "W. D.",
+   "inst_date": "7 27 51",
+   "file_date": "7 31 51",
+   "file_time": "",
+   "book": "62",
+   "page": "590",
+   "remarks": "Lot 5, B-27, Stanton; Blks 9 & 10"
+  },
+  {
+   "grantee": "George S Anderson",
+   "grantor": "Alexander, et ux, Fred E.",
+   "kind": "O&G Lse",
+   "inst_date": "7 21 51",
+   "file_date": "7 31 51",
+   "file_time": "",
+   "book": "22",
+   "page": "499",
+   "remarks": "Stanton Hts Addn"
+  },
+  {
+   "grantee": "S. W. Wheeler, et ux",
+   "grantor": "Alexander, Miss Maude",
+   "kind": "W. D.",
+   "inst_date": "10 16 51",
+   "file_date": "10 26 51",
+   "file_time": "",
+   "book": "63",
+   "page": "562",
+   "remarks": "N/40 ft. Lots 4, 5, 6, Blk 39 - Stanton"
+  }
+ ],
+ "notes": "Page 3 of Direct General Index to Deeds, Martin County, Texas. Alexander/Alexander entries under A. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1242,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

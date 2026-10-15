@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 2,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a deed index ledger page. It is a printed Cott Universal Index sheet titled 'Frequently Occurring Corporations, Firms, Etc.' with Column 2 / Page / Enter Names First in Column 1 / Page, plus mixed-group key blocks A (Page 77), B (Page 79), C (Page 81) and D (Page 83). The deed index columns (grantor, grantee, kind, dates, book, page) do not exist here. The only handwritten entry is 'Commissioner of The General Land Office' with page 81, in Column 1 of block C. It has no grantor, grantee, instrument, date or book data, so it is not transcribed as a deed row. The lower part of the sheet is printed instructions from The Geo. D. Barnard Company, Dallas, Texas. No lines are crossed out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 288,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

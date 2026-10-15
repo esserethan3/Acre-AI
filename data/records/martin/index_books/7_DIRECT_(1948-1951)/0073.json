@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 73,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jim Franklin",
+   "grantor": "Donelson, et ux, J. D.",
+   "kind": "W.D.",
+   "inst_date": "1 7 48",
+   "file_date": "7 14 48",
+   "file_time": "",
+   "book": "54",
+   "page": "610",
+   "remarks": "N/2, Sec 11, Blk 35, T2N."
+  },
+  {
+   "grantee": "J. M. White",
+   "grantor": "Donham, et ux, C. H.",
+   "kind": "O&G M L.",
+   "inst_date": "4 25 49",
+   "file_date": "5 31 49",
+   "file_time": "",
+   "book": "16",
+   "page": "303",
+   "remarks": "N/2 of Sec 33, B-35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "M. G. Riggan",
+   "grantor": "Dobson, et ux, Joe G.",
+   "kind": "W D",
+   "inst_date": "4 10 50",
+   "file_date": "4 27 50",
+   "file_time": "",
+   "book": "58",
+   "page": "74",
+   "remarks": "NW/4, Sec 9, B-36, T-1S"
+  },
+  {
+   "grantee": "E. L. Key",
+   "grantor": "Dodge, J. G.",
+   "kind": "Rel VL.",
+   "inst_date": "1 8 51",
+   "file_date": "1 12 51",
+   "file_time": "",
+   "book": "61",
+   "page": "90",
+   "remarks": "N/2, Sec 9, B-37, T-2N"
+  },
+  {
+   "grantee": "J. W. Purser",
+   "grantor": "Donnelly, W. J.",
+   "kind": "O&G ML",
+   "inst_date": "3 24 51",
+   "file_date": "4 4 51",
+   "file_time": "",
+   "book": "22",
+   "page": "118",
+   "remarks": "N/2, Sec 33, B-35, T-1N"
+  },
+  {
+   "grantee": "The Texas Co",
+   "grantor": "Donnelly, W. J.",
+   "kind": "O&G ML",
+   "inst_date": "4 25 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "21",
+   "page": "628",
+   "remarks": "NE/4, Sec 22, B-35, T-2N"
+  },
+  {
+   "grantee": "The Texas Co",
+   "grantor": "Donnelly, W. J.",
+   "kind": "O&G ML",
+   "inst_date": "4 25 51",
+   "file_date": "5 22 51",
+   "file_time": "",
+   "book": "21",
+   "page": "628",
+   "remarks": "NW/4, Sec 25, B-35, T-2N"
+  }
+ ],
+ "notes": "Page 69 of Direct General Index to Deeds, Martin County, Texas. Grantor entries in the D's (Donelson to Donnelly). Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 820,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

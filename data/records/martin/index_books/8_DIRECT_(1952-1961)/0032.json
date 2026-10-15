@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 32,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Federal Land Bank of Houston",
+   "grantor": "Berry, P.A. d/b/a T. J. Berry & Son",
+   "kind": "Transfer and Assignment",
+   "inst_date": "8 1 60",
+   "file_date": "8 1 60",
+   "file_time": "",
+   "book": "4",
+   "page": "203",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Gayle Leona Phillips",
+   "grantor": "Bentley, et ux, J. J.",
+   "kind": "W.D.",
+   "inst_date": "8 10 60",
+   "file_date": "8 10 60",
+   "file_time": "",
+   "book": "82",
+   "page": "571",
+   "remarks": "Lots 8, 9 & 10, BEBH North Stanton"
+  },
+  {
+   "grantee": "J. A. Jones",
+   "grantor": "Bittle, et al, Zetta Laurie",
+   "kind": "Q.C.D.",
+   "inst_date": "6 27 58",
+   "file_date": "7 5 58",
+   "file_time": "",
+   "book": "77",
+   "page": "298",
+   "remarks": "Sec. 13, B-38, T-1S; 500 acres"
+  },
+  {
+   "grantee": "L. L. Langley",
+   "grantor": "Bentley, et ux, J. J.",
+   "kind": "W.D.",
+   "inst_date": "4 26 61",
+   "file_date": "4 28 61",
+   "file_time": "",
+   "book": "84",
+   "page": "555",
+   "remarks": "S/2 sec 40, Blk 36, T-1N; 50 acres"
+  },
+  {
+   "grantee": "C. O. Puckett",
+   "grantor": "Byers, Constance E.",
+   "kind": "O&G X",
+   "inst_date": "6 13 61",
+   "file_date": "11 25 61",
+   "file_time": "",
+   "book": "36",
+   "page": "29",
+   "remarks": "sec 3, B-35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "Wendell A. Thomason",
+   "grantor": "Best, et al, Wesley W.",
+   "kind": "O&G M&",
+   "inst_date": "7 1 61",
+   "file_date": "12 15 61",
+   "file_time": "",
+   "book": "36",
+   "page": "161",
+   "remarks": "S/2 of NE/4 sec 12, B-36, T-1S; 80 acres"
+  },
+  {
+   "grantee": "Wendell A. Thomason",
+   "grantor": "Best, et al, John L.",
+   "kind": "O&G M&",
+   "inst_date": "7 1 61",
+   "file_date": "12 15 61",
+   "file_time": "",
+   "book": "36",
+   "page": "161",
+   "remarks": "80 acres"
+  },
+  {
+   "grantee": "Wendell A. Thomason",
+   "grantor": "Best, et al, Raymond L.",
+   "kind": "O&G M&",
+   "inst_date": "7 1 61",
+   "file_date": "12 15 61",
+   "file_time": "",
+   "book": "36",
+   "page": "161",
+   "remarks": "80 acres"
+  },
+  {
+   "grantee": "Wendell A. Thomason",
+   "grantor": "Best, et al, Georgia",
+   "kind": "O&G M&",
+   "inst_date": "7 1 61",
+   "file_date": "12 15 61",
+   "file_time": "",
+   "book": "36",
+   "page": "161",
+   "remarks": "80 acres"
+  },
+  {
+   "grantee": "Wendell A. Thomason",
+   "grantor": "Best, et al, Velcus E.",
+   "kind": "O&G M&",
+   "inst_date": "7 1 61",
+   "file_date": "12 15 61",
+   "file_time": "",
+   "book": "36",
+   "page": "161",
+   "remarks": "80 acres"
+  },
+  {
+   "grantee": "Wendell A. Thomason",
+   "grantor": "Best, et al, Carol",
+   "kind": "O&G M&",
+   "inst_date": "7 1 61",
+   "file_date": "12 15 61",
+   "file_time": "",
+   "book": "36",
+   "page": "161",
+   "remarks": "80 acres"
+  },
+  {
+   "grantee": "Wendell A. Thomason",
+   "grantor": "Best, et al, Harold Jones",
+   "kind": "O&G M&",
+   "inst_date": "7 1 61",
+   "file_date": "12 15 61",
+   "file_time": "",
+   "book": "36",
+   "page": "161",
+   "remarks": "80 acres"
+  }
+ ],
+ "notes": "Page number 19. Heading: Direct General Index to Deeds - Martin County, Texas. Columns include Description of Land and No. of Acres; remarks hold these. Rest of page blank. Entries not in strict alphabetical order.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1342,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

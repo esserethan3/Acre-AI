@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 36,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Bruns, D.C.",
+   "kind": "Affidavit",
+   "inst_date": "7 27 48",
+   "file_date": "8 4 48",
+   "file_time": "",
+   "book": "55",
+   "page": "103",
+   "remarks": "Re: Frerichs' land"
+  },
+  {
+   "grantee": "D. E. Richards",
+   "grantor": "Brummer, John H.",
+   "kind": "Q.C.D.",
+   "inst_date": "11 26 48",
+   "file_date": "12 1 48",
+   "file_time": "",
+   "book": "55",
+   "page": "391",
+   "remarks": "E/2 Sec. 47, B-36, T-4N"
+  },
+  {
+   "grantee": "J. W. Dennison",
+   "grantor": "Brunson, Stanton",
+   "kind": "Assigd",
+   "inst_date": "12 8 49",
+   "file_date": "12 20 49",
+   "file_time": "",
+   "book": "17",
+   "page": "204",
+   "remarks": "5/100 acres of labor, Inquisition, Borden Co. School Land, Labor 23, League 260"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Bruce, M.C.",
+   "kind": "R/W D.",
+   "inst_date": "8 26 50",
+   "file_date": "9 1 50",
+   "file_time": "",
+   "book": "59",
+   "page": "156",
+   "remarks": "Borden Co. School Land, Labor 23, League 260"
+  },
+  {
+   "grantee": "J. W. Greene",
+   "grantor": "Bruce, M.C.",
+   "kind": "O G M L",
+   "inst_date": "3 15 51",
+   "file_date": "4 10 51",
+   "file_time": "",
+   "book": "22",
+   "page": "137",
+   "remarks": "Borden Co. Sch. Ld."
+  }
+ ],
+ "notes": "Page 35 of Direct General Index to Deeds, Martin County, Texas (Cott index). Grantor surname and given name in separate columns. No file time column on this page. Some remarks are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 602,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

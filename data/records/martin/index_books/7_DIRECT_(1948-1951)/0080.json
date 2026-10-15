@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 80,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chas. Ebbersol",
+   "grantor": "Ebbersol, et al, Charles Elkin",
+   "kind": "W.D.",
+   "inst_date": "1 1 48",
+   "file_date": "2 2 48",
+   "file_time": "",
+   "book": "54",
+   "page": "313",
+   "remarks": "Part of Lots 1,2+3, Blk 27"
+  },
+  {
+   "grantee": "Cleo Bland",
+   "grantor": "Ebbersol, N. R.",
+   "kind": "Rel V.L.",
+   "inst_date": "7 8 48",
+   "file_date": "7 8 48",
+   "file_time": "",
+   "book": "54",
+   "page": "598",
+   "remarks": "Lot No. 12 in Blk 85"
+  },
+  {
+   "grantee": "P. G. Smithson",
+   "grantor": "Ebbersol, N. R.",
+   "kind": "Rel V.L.",
+   "inst_date": "7 28 48",
+   "file_date": "7 29 48",
+   "file_time": "",
+   "book": "54",
+   "page": "634",
+   "remarks": "W/2 lots 14,15,+16, Blk 5"
+  },
+  {
+   "grantee": "A. W. Heckler, et ux",
+   "grantor": "Ebbersol, N. R.",
+   "kind": "Rel V.L.",
+   "inst_date": "9 15 48",
+   "file_date": "9 20 48",
+   "file_time": "",
+   "book": "55",
+   "page": "172",
+   "remarks": "Part of Sec 14, Blk 36, T1S - See Record"
+  },
+  {
+   "grantee": "John Atchison",
+   "grantor": "Ebbersol, Chas.",
+   "kind": "Tr/note",
+   "inst_date": "10 15 48",
+   "file_date": "10 16 48",
+   "file_time": "",
+   "book": "55",
+   "page": "228",
+   "remarks": "Lots 9+10, Blk. \"G\", North Stanton Addn."
+  },
+  {
+   "grantee": "Annie Herzog",
+   "grantor": "Ebbersol, Norman Roy",
+   "kind": "W.D.",
+   "inst_date": "7 20 48",
+   "file_date": "12 15 48",
+   "file_time": "",
+   "book": "55",
+   "page": "452",
+   "remarks": "Lots 16 + N/2 of 15, in Block 30, Stanton"
+  },
+  {
+   "grantee": "Cleo Bland",
+   "grantor": "Ebbersol, N. R.",
+   "kind": "Rel V.L.",
+   "inst_date": "1 13 49",
+   "file_date": "1 14 49",
+   "file_time": "",
+   "book": "55",
+   "page": "618",
+   "remarks": "Lot 14 Blk 85 - Stanton"
+  },
+  {
+   "grantee": "A. W. Heckler, et ux",
+   "grantor": "Ebbersol, N. R.",
+   "kind": "Rel V.L.",
+   "inst_date": "8 2 49",
+   "file_date": "8 24 49",
+   "file_time": "",
+   "book": "56",
+   "page": "474",
+   "remarks": "Part of Sec 14, Blk 36, T-1-S."
+  },
+  {
+   "grantee": "E. A. Wilson",
+   "grantor": "Ebbersol, Chas.",
+   "kind": "Rel V.L.",
+   "inst_date": "9 20 49",
+   "file_date": "9 21 49",
+   "file_time": "",
+   "book": "56",
+   "page": "517",
+   "remarks": "Lots 1+2, Blk \"D\" N-Stanton"
+  },
+  {
+   "grantee": "W. A. Graves",
+   "grantor": "Ebbersol, N. R.",
+   "kind": "Rel of L",
+   "inst_date": "11 21 49",
+   "file_date": "11 25 49",
+   "file_time": "",
+   "book": "56",
+   "page": "638",
+   "remarks": "Blk A. Bell Add."
+  },
+  {
+   "grantee": "Bertha Ebbersol",
+   "grantor": "Ebbersol, Chas. E.",
+   "kind": "Power of attorney",
+   "inst_date": "11 1 49",
+   "file_date": "11 26 49",
+   "file_time": "",
+   "book": "57",
+   "page": "1",
+   "remarks": "S/2, Sec 3, B-113, Pub. Sch. Land; SW/4, Sec 19, B-58 Reeves County; SW/4, SW/4, Sec 24, B-34, T-1S Martin Co."
+  },
+  {
+   "grantee": "Re: Estate of Chas Ebbersol",
+   "grantor": "Ebbersol, et al, Bertha",
+   "kind": "Decl of Int.",
+   "inst_date": "4 20 51",
+   "file_date": "5 16 51",
+   "file_time": "",
+   "book": "62",
+   "page": "328",
+   "remarks": ""
+  },
+  {
+   "grantee": "F. H. Miller",
+   "grantor": "Ebbersol, et al, Bertha",
+   "kind": "O&L",
+   "inst_date": "4 10 51",
+   "file_date": "5 31 51",
+   "file_time": "",
+   "book": "22",
+   "page": "290",
+   "remarks": "SW/4, SW/4, Sec 24, B-34, T-1-N"
+  },
+  {
+   "grantee": "J. H. Goolsby, et ux",
+   "grantor": "Ebbersol, N. R.",
+   "kind": "Rel VL",
+   "inst_date": "8 13 51",
+   "file_date": "8 24 51",
+   "file_time": "",
+   "book": "63",
+   "page": "408",
+   "remarks": "Lot 14+S/2 15, B-30, Stanton"
+  },
+  {
+   "grantee": "W. B. Ratliff",
+   "grantor": "Ebbersol, et al, Bertha",
+   "kind": "Rel VL",
+   "inst_date": "10 1 51",
+   "file_date": "10 2 51",
+   "file_time": "",
+   "book": "63",
+   "page": "471",
+   "remarks": "Lots 12+13, B-30, Stanton"
+  }
+ ],
+ "notes": "Page heading: Direct General Index to Deeds - Martin County, Texas, page 2. All grantors are Ebbersol. Handwritten; several readings uncertain, e.g. Book 22 on the O&L line may be 62.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1801,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0121pjBaCSVgp7PDDLutBiEL"
+ },
+ "read": "2026-10-15 06:12"
+}

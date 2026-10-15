@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "7 DIRECT (1948-1951)",
+ "page": 32,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Martin County",
+   "grantor": "Bristow II, P.M.",
+   "kind": "R.W.E.",
+   "inst_date": "2 12 51",
+   "file_date": "2 12 51",
+   "file_time": "",
+   "book": "60",
+   "page": "505",
+   "remarks": "Ptn Sec 35, B-35, T-1N"
+  },
+  {
+   "grantee": "J. Hiram Moore",
+   "grantor": "Bristow, et al, Ida",
+   "kind": "O&G Lse",
+   "inst_date": "2 22 51",
+   "file_date": "4 2 51",
+   "file_time": "",
+   "book": "22",
+   "page": "355",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jim Tom",
+   "grantor": "Bristow, II, et al, P.M.",
+   "kind": "W.D.",
+   "inst_date": "8 28 51",
+   "file_date": "8 29 51",
+   "file_time": "",
+   "book": "63",
+   "page": "412",
+   "remarks": "Ptn SW/4, Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Bristow, et al, Mrs. Ida",
+   "kind": "R.W.E.",
+   "inst_date": "9 19 51",
+   "file_date": "10 4 51",
+   "file_time": "",
+   "book": "64",
+   "page": "174",
+   "remarks": "Ptn Sec 21, B-36, T-1S"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bristow, et al, Mrs. Mary Kathryn",
+   "kind": "Affid",
+   "inst_date": "10 9 51",
+   "file_date": "10 10 51",
+   "file_time": "",
+   "book": "64",
+   "page": "205",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jim Tom",
+   "grantor": "Bristow II, et ux, P.M.",
+   "kind": "W.D.",
+   "inst_date": "11 9 51",
+   "file_date": "11 13 51",
+   "file_time": "",
+   "book": "63",
+   "page": "591",
+   "remarks": "Part of SW/4, Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "Lynn White",
+   "grantor": "Bridges, G.A.",
+   "kind": "M.M.L.",
+   "inst_date": "12 6 51",
+   "file_date": "12 6 51",
+   "file_time": "",
+   "book": "M.M.L. 3",
+   "page": "170",
+   "remarks": "Lots 4, 5, 6, B-35, Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Britton, et al, Hoyt",
+   "kind": "Affid",
+   "inst_date": "11 9 51",
+   "file_date": "12 14 51",
+   "file_time": "",
+   "book": "64",
+   "page": "371",
+   "remarks": "S/2, Sec 23, B-35, T-2N"
+  }
+ ],
+ "notes": "Page number 31. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land and No. of Acres, which are not in the key set, so the description is in remarks. No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 930,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8jw1o43sLtyzzX9aZMzcX"
+ },
+ "read": "2026-10-15 06:12"
+}

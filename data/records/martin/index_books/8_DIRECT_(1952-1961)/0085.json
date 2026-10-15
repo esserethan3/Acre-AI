@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 85,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "William H. Martin, et al",
+   "grantor": "Cross, etux, S. E.",
+   "kind": "O&G M L",
+   "inst_date": "10 4 60",
+   "file_date": "11 30 60",
+   "file_time": "",
+   "book": "33",
+   "page": "113",
+   "remarks": "SW/4 sec 1, Blk 37 T-1S; 160 acres"
+  },
+  {
+   "grantee": "Sun Oil Co.",
+   "grantor": "Crownover, et al, Ben Eckson",
+   "kind": "O&G M L",
+   "inst_date": "9 8 61",
+   "file_date": "10 11 61",
+   "file_time": "",
+   "book": "35",
+   "page": "338",
+   "remarks": "N1/2 Sec 21, B-36, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Paul K. Jones",
+   "grantor": "Crouch, J. H. Jr.",
+   "kind": "Assign Royalty",
+   "inst_date": "11 2 61",
+   "file_date": "11 4 61",
+   "file_time": "",
+   "book": "86",
+   "page": "446",
+   "remarks": "NW/4 Sec 13, NW/4 Sec 13, N1/2 NE/4 Sec 13, B-36, T-1S"
+  },
+  {
+   "grantee": "Frankfort Oil Co.",
+   "grantor": "Crouch, J. H. Jr.",
+   "kind": "Assign",
+   "inst_date": "11 8 61",
+   "file_date": "11 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "538",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "B. F. White, etux",
+   "grantor": "Cross, etux, Henry T.",
+   "kind": "W.D.",
+   "inst_date": "12 6 61",
+   "file_date": "12 12 61",
+   "file_time": "",
+   "book": "87",
+   "page": "73",
+   "remarks": "see record"
+  }
+ ],
+ "notes": "Page number 57. Heading: Direct General Index to Deeds, Martin County, Texas. Printed columns include description of land, and number of acres. Remainder of page blank. Handwriting is difficult, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 650,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_015iaFoEdQCgAvMT41ZhB9By"
+ },
+ "read": "2026-10-15 06:12"
+}

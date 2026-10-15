@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 43,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. A. Abercrombie Services, Inc., et al",
+   "grantor": "Breckenridge, F. E.",
+   "kind": "O&G Lse.",
+   "inst_date": "3 2 61",
+   "file_date": "8 25 61",
+   "file_time": "",
+   "book": "34",
+   "page": "495",
+   "remarks": "NW/4 Sec. 21, B-37, T-2N; 16 acres"
+  },
+  {
+   "grantee": "Pullin",
+   "grantor": "Brewer, Charlie & Barney",
+   "kind": "Offer of Purchase",
+   "inst_date": "9 9 61",
+   "file_date": "10 7 61",
+   "file_time": "",
+   "book": "86",
+   "page": "323",
+   "remarks": ""
+  },
+  {
+   "grantee": "Estate",
+   "grantor": "Brewer, W. J. & Etta, Dec'd",
+   "kind": "Offer of Purchase",
+   "inst_date": "9 9 61",
+   "file_date": "10 7 61",
+   "file_time": "",
+   "book": "86",
+   "page": "323",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lavada Barnhill",
+   "grantor": "Brewer, et al alvia, Vinton & Lloyd",
+   "kind": "W.D.",
+   "inst_date": "9 24 61",
+   "file_date": "10 7 61",
+   "file_time": "",
+   "book": "86",
+   "page": "326",
+   "remarks": "Pt. Sec. 14, B-36, T-1S; 1 acre"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Bryant, et al, M. D.",
+   "kind": "O&G Lse.",
+   "inst_date": "8 7 61",
+   "file_date": "10 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "371",
+   "remarks": "NW/4 Sec 34, B-35, T-1N; 162.5 acres"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Bryant, et al, M. D.",
+   "kind": "Rental Division Order",
+   "inst_date": "9 11 61",
+   "file_date": "10 16 61",
+   "file_time": "",
+   "book": "35",
+   "page": "373",
+   "remarks": ""
+  },
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Bredlove, et ux, J. D.",
+   "kind": "Surface Lease",
+   "inst_date": "9 25 61",
+   "file_date": "10 23 61",
+   "file_time": "",
+   "book": "86",
+   "page": "391",
+   "remarks": "see record; 5 acres"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Bryant, et al, Mildred, et vir",
+   "kind": "O&G&M Lse.",
+   "inst_date": "8 15 61",
+   "file_date": "10 30 61",
+   "file_time": "",
+   "book": "35",
+   "page": "433",
+   "remarks": "SW/4 Sec 27, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Bristow, et ux, F. M. II",
+   "kind": "O&G&M Lse.",
+   "inst_date": "10 5 61",
+   "file_date": "11 3 61",
+   "file_time": "",
+   "book": "35",
+   "page": "456",
+   "remarks": "S/2 Sec. 35, B-35, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Fred M. Cassidy",
+   "grantor": "Brennan, Dorothy L.",
+   "kind": "Min. D.",
+   "inst_date": "11 8 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "86",
+   "page": "467",
+   "remarks": "E/2 of N/2 NE/4 Sec. 2, B-36, T-1S; 80 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Brinkley, et al, Harriet E. et vir",
+   "kind": "O&G&M Lse.",
+   "inst_date": "6 21 61",
+   "file_date": "11 9 61",
+   "file_time": "",
+   "book": "35",
+   "page": "524",
+   "remarks": "NW/4 Sec 30, B-35, T-2N; 163.49 acres"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Bryant, et al, W. D.",
+   "kind": "Declaration of Interest",
+   "inst_date": "9 29 61",
+   "file_date": "11 10 61",
+   "file_time": "",
+   "book": "35",
+   "page": "531",
+   "remarks": "E/2 of SE/4 Sec 33, B-35, T-1N"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Brent, et al, Kelly",
+   "kind": "Gas Contract",
+   "inst_date": "10 30 61",
+   "file_date": "11 24 61",
+   "file_time": "",
+   "book": "86",
+   "page": "559",
+   "remarks": "NW/4 Sec 17, B-36, T-1S; Cosinspeat"
+  },
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Bryant, et ux, W. D.",
+   "kind": "O&G&M Lse.",
+   "inst_date": "6 27 61",
+   "file_date": "11 25 61",
+   "file_time": "",
+   "book": "36",
+   "page": "12",
+   "remarks": "SE/4 Sec 33, B-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Transfort Oil Co.",
+   "grantor": "Brennan, et al, Dorothy L.",
+   "kind": "O&G&M Lse.",
+   "inst_date": "10 23 61",
+   "file_date": "12 9 61",
+   "file_time": "",
+   "book": "36",
+   "page": "131",
+   "remarks": "E/2 of NW/4 Sec 2, B-36, T-1S; 80 acres"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 31. Filing time column absent. Handwriting is difficult; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1831,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Fo8u4D3uuLq7nFCdmzzN7F"
+ },
+ "read": "2026-10-15 06:12"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 229,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Manuela B. Jaso",
+   "grantor": "Jaso, Juan B.",
+   "kind": "W.D.",
+   "inst_date": "4 20 53",
+   "file_date": "4 21 53",
+   "file_time": "",
+   "book": "68",
+   "page": "359",
+   "remarks": "Lot 1, Blk-78, Stanton"
+  },
+  {
+   "grantee": "Sherman Aguilar, et ux",
+   "grantor": "Jaso, Rachel B.",
+   "kind": "P.C.D.",
+   "inst_date": "10 6 52",
+   "file_date": "10 13 53",
+   "file_time": "",
+   "book": "69",
+   "page": "415",
+   "remarks": "Lts 10,11&12, B-76, orig. town"
+  },
+  {
+   "grantee": "H. D. Stewart, Jr.",
+   "grantor": "Jackson, et ux, J. P.",
+   "kind": "M+M L.",
+   "inst_date": "3 5 54",
+   "file_date": "3 15 54",
+   "file_time": "",
+   "book": "MML 3",
+   "page": "449",
+   "remarks": "SE/4 Sec. 25, B-35, T-3N"
+  },
+  {
+   "grantee": "Mark T. Wilson, Jr.",
+   "grantor": "Jalonick, Lottie J.",
+   "kind": "D+G L.",
+   "inst_date": "9 10 54",
+   "file_date": "9 21 54",
+   "file_time": "",
+   "book": "25",
+   "page": "399",
+   "remarks": "N/2 sec 21, Blk 37 T.1S.T&P, 320 acres"
+  },
+  {
+   "grantee": "Kerr-McGee Oil Industries, Inc.",
+   "grantor": "Jackson, J. S.",
+   "kind": "Change of Depository",
+   "inst_date": "2 10 55",
+   "file_date": "2 16 55",
+   "file_time": "",
+   "book": "26",
+   "page": "57",
+   "remarks": "S/2 Sec. 8, B-37, T-2N"
+  },
+  {
+   "grantee": "Loyd Hasting, et ux",
+   "grantor": "James, Paul J.",
+   "kind": "W.D.",
+   "inst_date": "11 28 55",
+   "file_date": "11 28 55",
+   "file_time": "",
+   "book": "73",
+   "page": "300",
+   "remarks": "Pt. Sec. 14, B-36, T-1S"
+  },
+  {
+   "grantee": "Veterans' Land Board of Texas",
+   "grantor": "Jackson, et ux, J. A.",
+   "kind": "W.D.",
+   "inst_date": "7 10 56",
+   "file_date": "8 2 56",
+   "file_time": "",
+   "book": "74",
+   "page": "289",
+   "remarks": "W 1/2 Sec. 8, B-37, T-2N, 67.896 acres"
+  },
+  {
+   "grantee": "Poe Woodard",
+   "grantor": "Jackson, et ux, W. A.",
+   "kind": "OG&ML",
+   "inst_date": "1 27 56",
+   "file_date": "3 15 58",
+   "file_time": "",
+   "book": "29",
+   "page": "86",
+   "remarks": "S 1/2 Sec. 7, B-36, T-1S, 320 acres"
+  },
+  {
+   "grantee": "E. D. Hall",
+   "grantor": "Jackson, et ux, J. A.",
+   "kind": "OG&ML",
+   "inst_date": "6 10 58",
+   "file_date": "6 28 58",
+   "file_time": "",
+   "book": "29",
+   "page": "369",
+   "remarks": "NW/4 Sec. 8, B-37, T-2N, 162.7 acres"
+  },
+  {
+   "grantee": "Jim Walter Cary",
+   "grantor": "Jackson, Laura",
+   "kind": "M+ML",
+   "inst_date": "7 27 60",
+   "file_date": "8 18 60",
+   "file_time": "",
+   "book": "MML 4",
+   "page": "207",
+   "remarks": "Lot 12, B-75, Stanton"
+  },
+  {
+   "grantee": "Kerr-McGee Oil Ind. Inc.",
+   "grantor": "Jackson, et ux, J. S.",
+   "kind": "OG&ML",
+   "inst_date": "10 26 60",
+   "file_date": "11 17 60",
+   "file_time": "",
+   "book": "33",
+   "page": "52",
+   "remarks": "SW/4 Sec 8, Blk 37, T-2N, 95 acres"
+  },
+  {
+   "grantee": "Kerr-McGee Oil Ind. Inc.",
+   "grantor": "Jackson, et ux, Billy H.",
+   "kind": "OG&L",
+   "inst_date": "10 26 60",
+   "file_date": "11 23 60",
+   "file_time": "",
+   "book": "33",
+   "page": "84",
+   "remarks": "SW/4 Sec 8, Blk 37, T-2N, 68 acres"
+  },
+  {
+   "grantee": "D. G. Roberts",
+   "grantor": "Jackson, et ux, H. A.",
+   "kind": "OG&ML",
+   "inst_date": "6 5 61",
+   "file_date": "6 22 61",
+   "file_time": "",
+   "book": "34",
+   "page": "107",
+   "remarks": "W/2 sec 50, B\"A\", B+C, NW/4, 320 acres"
+  },
+  {
+   "grantee": "B. N. Clements",
+   "grantor": "Jackson, et al, Norman, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 1 44",
+   "file_date": "8 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "10",
+   "remarks": "Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "B. N. Clements",
+   "grantor": "Jackson, et al, Lloyd, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 1 44",
+   "file_date": "8 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "10",
+   "remarks": "Sec 11, B-36, T-1S"
+  },
+  {
+   "grantee": "B. N. Clements",
+   "grantor": "Jackson, et al, Alvin, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 1 44",
+   "file_date": "8 17 61",
+   "file_time": "",
+   "book": "86",
+   "page": "10",
+   "remarks": "Sec 11, B-36, T-1S"
+  }
+ ],
+ "notes": "Page 77, Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index). Surnames Jaso/Jackson/James. File time column absent. Handwritten.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1924,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KZmRzEMKd712gS4swoAFrd"
+ },
+ "read": "2026-10-15 06:12"
+}

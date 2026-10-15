@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "8 DIRECT (1952-1961)",
+ "page": 430,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. L. Clements, ux",
+   "grantor": "Vutech, et ux, Robert W.",
+   "kind": "W.D.",
+   "inst_date": "12 23 52",
+   "file_date": "12 23 52",
+   "file_time": "",
+   "book": "64",
+   "page": "527",
+   "remarks": "NE/4, Sec 10, B-36, T-1N"
+  },
+  {
+   "grantee": "Jones & Lyons",
+   "grantor": "Vogler, et al, Lawrence",
+   "kind": "Subord.",
+   "inst_date": "7 22 60",
+   "file_date": "9 14 60",
+   "file_time": "",
+   "book": "32",
+   "page": "455",
+   "remarks": "SE/4 Sec 32, B-36, T-4N; 160 acres"
+  },
+  {
+   "grantee": "Jones & Lyons",
+   "grantor": "Vogler, et ux, Lawrence",
+   "kind": "Ob?",
+   "inst_date": "7 11 60",
+   "file_date": "9 14 60",
+   "file_time": "",
+   "book": "32",
+   "page": "457",
+   "remarks": "SE/4 Sec 32, B-36, T-4N; 160 acres"
+  }
+ ],
+ "notes": "Page 47 of Direct General Index to Deeds, Martin County, Texas (Cotco Universal Index No. 1-4). Only three lines are filled in; the rest of the page is blank. Columns include description of land and number of acres. The kind of instrument on lines 2 and 3 is hard to read, and no filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 465,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01RqNqPftfx4hZ7eBSmeiYpr"
+ },
+ "read": "2026-10-15 06:12"
+}

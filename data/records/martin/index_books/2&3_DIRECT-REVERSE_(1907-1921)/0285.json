@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 285,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Public",
+   "grantor": "J. A. Kaderli",
+   "kind": "affid",
+   "inst_date": "Oct 12 1920",
+   "file_date": "Nov 29 1920",
+   "file_time": "9 am",
+   "book": "19",
+   "page": "62-63",
+   "remarks": "Lots 9 + 10 Blk 85"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "G. A. Hutchins",
+   "kind": "affid",
+   "inst_date": "Nov 1 1920",
+   "file_date": "Nov 29 1920",
+   "file_time": "9:01 am",
+   "book": "19",
+   "page": "63-64",
+   "remarks": "Lots 9 + 10 Blk 85"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "M. E. Campbell",
+   "kind": "affid",
+   "inst_date": "Oct 9 1920",
+   "file_date": "Nov 29 1920",
+   "file_time": "9:02 am",
+   "book": "19",
+   "page": "64",
+   "remarks": "Lots 9 + 10 Blk 85"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "C. L. Root",
+   "kind": "affid",
+   "inst_date": "Nov 1 1920",
+   "file_date": "Nov 29 1920",
+   "file_time": "9:04 am",
+   "book": "19",
+   "page": "65",
+   "remarks": "Lots 9 + 10 Blk 85"
+  },
+  {
+   "grantee": "Park, Jno W.",
+   "grantor": "Herman P. Faris",
+   "kind": "Exct-Court",
+   "inst_date": "Aug 13 1920",
+   "file_date": "Nov 10 1920",
+   "file_time": "8 am",
+   "book": "19",
+   "page": "56-57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palmer, Mrs C",
+   "grantor": "J. L. White",
+   "kind": "W.D.",
+   "inst_date": "Nov 30 1920",
+   "file_date": "Dec 3 1920",
+   "file_time": "9 am",
+   "book": "15",
+   "page": "589",
+   "remarks": "Blocks 3,4,5+10 Grisham Add Stanton"
+  },
+  {
+   "grantee": "Puterbaugh, F. P.",
+   "grantor": "Cox Realization Co",
+   "kind": "Assignment",
+   "inst_date": "July 1 1920",
+   "file_date": "Dec 3 1920",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "69-70",
+   "remarks": "Lot 574 League 251 Ward Co. School land"
+  },
+  {
+   "grantee": "Page, N. B.",
+   "grantor": "Cox Realization Co",
+   "kind": "Assignment",
+   "inst_date": "July 1 1920",
+   "file_date": "Dec 29 1920",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "110-111",
+   "remarks": "Lots 641-620 League 251 Ward Co"
+  },
+  {
+   "grantee": "Phelps, D. W.",
+   "grantor": "J. J. McCullough et ux",
+   "kind": "W.D.",
+   "inst_date": "Jan 22 1921",
+   "file_date": "Jan 25 1921",
+   "file_time": "8:30 AM",
+   "book": "15",
+   "page": "596",
+   "remarks": "Pt Sec 22 Blk 36-1-S"
+  },
+  {
+   "grantee": "Price, H. M.",
+   "grantor": "Eckstein Norton Est",
+   "kind": "W.D.",
+   "inst_date": "Dec 10 1920",
+   "file_date": "Jan 19 1921",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "134-137",
+   "remarks": "Sec 11, Blk 37-T-2 N."
+  },
+  {
+   "grantee": "Pool, A. E.",
+   "grantor": "J. J. McGregor et ux",
+   "kind": "Deed",
+   "inst_date": "Dec 24 1920",
+   "file_date": "Feb 16 1921",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "150-151",
+   "remarks": "NW 1/4 of SE 1/4 of Sec 51 Blk A"
+  },
+  {
+   "grantee": "Peterson, P. W.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1:07 PM",
+   "book": "1",
+   "page": "8",
+   "remarks": "See assign Record"
+  },
+  {
+   "grantee": "Ploeger, H. F.",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 13 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1:49 PM",
+   "book": "1",
+   "page": "45",
+   "remarks": "Leagues 253 to 258"
+  },
+  {
+   "grantee": "Public",
+   "grantor": "Birge-Forbes Land Co",
+   "kind": "Plat",
+   "inst_date": "",
+   "file_date": "Oct 20 1920",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "Inc Briscoe's Land"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS--REVERSE (grantee column first). Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1578,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

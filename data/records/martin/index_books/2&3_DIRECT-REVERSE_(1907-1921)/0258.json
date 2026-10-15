@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 258,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. C. Boff",
+   "grantor": "Nelson, N. F. et ux",
+   "kind": "W.D.",
+   "inst_date": "Dec 7 1920",
+   "file_date": "Mch 14 1921",
+   "file_time": "5 PM",
+   "book": "19",
+   "page": "175",
+   "remarks": "All of Block 1 in Stanton Heights Add."
+  },
+  {
+   "grantee": "Lillian Miller",
+   "grantor": "Nunn, H.",
+   "kind": "Transfer V.L.",
+   "inst_date": "Sept 15 1915",
+   "file_date": "Aug 6 1921",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "332-3",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "Mrs Mollie Robertson",
+   "grantor": "Norton, Geo. W. Est",
+   "kind": "Deed",
+   "inst_date": "Aug 9 1906",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 01",
+   "book": "19",
+   "page": "351-2",
+   "remarks": "W\u00bd of Sur. no. 29 Blk 36 Tsp 1 N"
+  },
+  {
+   "grantee": "Mrs Mollie Robertson",
+   "grantor": "Norton Eckstein, Est",
+   "kind": "Deed",
+   "inst_date": "Aug 9 1906",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 02",
+   "book": "19",
+   "page": "352-3",
+   "remarks": "S\u00bd Sur no 27 Blk 36 Tsp 1 N"
+  },
+  {
+   "grantee": "Mrs Mollie Robertson",
+   "grantor": "Norton Eckstein Est",
+   "kind": "Rel V.L.N.",
+   "inst_date": "July 2 1914",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 04",
+   "book": "19",
+   "page": "355-6",
+   "remarks": "S\u00bd Sur no 27 Blk no 36 Tsp 1 N"
+  },
+  {
+   "grantee": "Mrs Mollie Robertson",
+   "grantor": "Norton Geo. W. Est",
+   "kind": "Rel V.L.N.",
+   "inst_date": "July 2 1914",
+   "file_date": "Sept 1 1921",
+   "file_time": "5 05",
+   "book": "19",
+   "page": "356-7",
+   "remarks": "W\u00bd of Sur no 29 Blk 36 Tsp 1 North"
+  },
+  {
+   "grantee": "E. B. Dickenson",
+   "grantor": "Norton Eckstein Est",
+   "kind": "Rel V.L.N.",
+   "inst_date": "Oct 1 1921",
+   "file_date": "Oct 8 1921",
+   "file_time": "3",
+   "book": "19",
+   "page": "385",
+   "remarks": "E\u00bd of Sur no 13 Blk 37 Tsp 1 N"
+  },
+  {
+   "grantee": "E. B. Dickenson",
+   "grantor": "Norton Eckstein Est",
+   "kind": "Rel V.L.N.",
+   "inst_date": "Oct 1 1921",
+   "file_date": "Oct 8 1921",
+   "file_time": "3 05",
+   "book": "19",
+   "page": "386-7",
+   "remarks": "W\u00bd of Sec no 25, E\u00bd Sec no 9 Blk 37 1 N"
+  },
+  {
+   "grantee": "E. B. Dickenson",
+   "grantor": "Norton Geo. W. Est",
+   "kind": "Rel V.L.N.",
+   "inst_date": "Oct 1 1921",
+   "file_date": "Oct 8 1921",
+   "file_time": "3 10",
+   "book": "19",
+   "page": "385-6",
+   "remarks": "See Deed Record"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Remainder of page is blank. Some page numbers and descriptions are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1174,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 302,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Rosch, M. W. et al",
+   "grantee": "A. A. Hyatt",
+   "kind": "W. D.",
+   "inst_date": "Oct 4 1920",
+   "file_date": "Oct 27 1920",
+   "file_time": "3 PM",
+   "book": "15",
+   "page": "588",
+   "remarks": "SE\u00bc Sec 22 Blk 35 Tsp 2 North"
+  },
+  {
+   "grantor": "Root, C. L.",
+   "grantee": "Public",
+   "kind": "affid",
+   "inst_date": "Nov 1 1920",
+   "file_date": "Nov 29 1920",
+   "file_time": "9 04 am",
+   "book": "19",
+   "page": "65",
+   "remarks": "Lots 9 + 10 Blk 85"
+  },
+  {
+   "grantor": "Ross, E. M. et ux",
+   "grantee": "The Midland National Bank",
+   "kind": "W. D.",
+   "inst_date": "May 18 1922",
+   "file_date": "May 25 1922",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "SW\u00bc Sec 47 Blk 36 Tsp 2 North"
+  }
+ ],
+ "notes": "Heading 'GENERAL INDEX OF DEEDS---DIRECT'. The first line (Smith, W. D. to Mattie C. Bell, W.D., Aug 23 1920, filed Sept 11 1920, book 19 page 71-3) is struck through and omitted. The margin note beside the Ross line reads 'Error Supplied of Index' or similar. The Ross line has no book or page filled in, and the Ross line's book/page are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 506,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

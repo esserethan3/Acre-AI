@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 290,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Quinn, Mrs J T.",
+   "grantor": "J H Good et al",
+   "kind": "W. D.",
+   "inst_date": "Dec 18 1907",
+   "file_date": "Oct 15 1912",
+   "file_time": "2 PM",
+   "book": "13",
+   "page": "585",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Quick, Earnest",
+   "grantor": "Eliza Robinson",
+   "kind": "W. D.",
+   "inst_date": "Apr 29 1916",
+   "file_date": "June 24 1916",
+   "file_time": "4:45 AM",
+   "book": "15",
+   "page": "330",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Quinn, Mary L.",
+   "grantor": "W. A. Dunn",
+   "kind": "Power of Atty",
+   "inst_date": "July 22 1918",
+   "file_date": "Aug 23 1918",
+   "file_time": "9 AM",
+   "book": "18",
+   "page": "116",
+   "remarks": ""
+  },
+  {
+   "grantee": "Quinn, James",
+   "grantor": "Cox Realization Co.",
+   "kind": "assignment",
+   "inst_date": "July 1 1920",
+   "file_date": "Dec 6 1920",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "72-73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinn, James",
+   "grantor": "S. E. J. Cox Co",
+   "kind": "assignment",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "1:42 PM",
+   "book": "1",
+   "page": "39",
+   "remarks": "See assign Record"
+  }
+ ],
+ "notes": "Heading reads 'General Index of Deeds\u2014Reverse' (grantee-ordered index; the grantee column is first on this page). Only five entries, rest of the page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 565,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

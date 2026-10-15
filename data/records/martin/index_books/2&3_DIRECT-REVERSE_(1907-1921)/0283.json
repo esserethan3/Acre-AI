@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 283,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Parlin & Orendorff Imp. Co.",
+   "grantee": "A. B. Morton",
+   "kind": "Rel. Judgment",
+   "inst_date": "Dec 14 1917",
+   "file_date": "Dec 24 1917",
+   "file_time": "8 am",
+   "book": "17",
+   "page": "633",
+   "remarks": "S.W. 1/4 Sec. 20 Blk. 36 Twp. 1 S."
+  },
+  {
+   "grantor": "Peterman G. B.",
+   "grantee": "W. C. Nelson",
+   "kind": "Assignment of Oil lease",
+   "inst_date": "June 12 1918",
+   "file_date": "June 25 1918",
+   "file_time": "2 Pm",
+   "book": "18",
+   "page": "98",
+   "remarks": "S 1/2 Sec 2 Blk 36 Twp 1 N."
+  },
+  {
+   "grantor": "Pflueger J. M. et w.",
+   "grantee": "G. B. Peterman",
+   "kind": "Oil lease",
+   "inst_date": "Mch 30 1918",
+   "file_date": "June 25 1918",
+   "file_time": "2 Pm",
+   "book": "18",
+   "page": "96",
+   "remarks": "S 1/2 Sec 2 Blk 36 Twp 1 N."
+  },
+  {
+   "grantor": "Penix S. A.",
+   "grantee": "J. S. Cordill",
+   "kind": "Affidavit",
+   "inst_date": "Aug 29 1918",
+   "file_date": "Aug 30 1918",
+   "file_time": "11 am",
+   "book": "18",
+   "page": "118",
+   "remarks": "E 1/4 Sec 28-34-3W"
+  },
+  {
+   "grantor": "Pearson John",
+   "grantee": "N. Kaderli",
+   "kind": "Sheriffs Deed",
+   "inst_date": "Feb 4 1919",
+   "file_date": "Feb 4 1919",
+   "file_time": "11 am",
+   "book": "16",
+   "page": "635 to 37",
+   "remarks": "1 Acre off E side W. 1/2 Sec. 25 Blk No. 36"
+  },
+  {
+   "grantor": "Price E.",
+   "grantee": "H. W. Haynie",
+   "kind": "Assignment Oil & Gas Lease",
+   "inst_date": "June 4 1919",
+   "file_date": "June 6 1919",
+   "file_time": "10 am",
+   "book": "18",
+   "page": "265",
+   "remarks": "Sec 14 Blk 37 Twp 1 S. T&P Ry. Co."
+  },
+  {
+   "grantor": "Powell L. P.",
+   "grantee": "J. W. Wooldridge",
+   "kind": "R.V.L.",
+   "inst_date": "May 3 1919",
+   "file_date": "July 18 1919",
+   "file_time": "6 PM",
+   "book": "18",
+   "page": "295-296",
+   "remarks": "Sec No. 12 Blk 38 Twp 1-N."
+  },
+  {
+   "grantor": "Pool Frank",
+   "grantee": "To the Public",
+   "kind": "Homestead Designation",
+   "inst_date": "July 28 1919",
+   "file_date": "Aug 23 1919",
+   "file_time": "9.15 AM",
+   "book": "18",
+   "page": "312-313",
+   "remarks": "See Deed"
+  },
+  {
+   "grantor": "Plowman M. M.",
+   "grantee": "Jim Tom",
+   "kind": "Rel. D of T",
+   "inst_date": "Oct 31 1919",
+   "file_date": "Nov 6 1919",
+   "file_time": "8 am",
+   "book": "18",
+   "page": "354-355",
+   "remarks": "E 1/2 Sur no 16 Blk 36 Twp 2 N"
+  },
+  {
+   "grantor": "Pool A. E. et ux",
+   "grantee": "B. A. Donelson",
+   "kind": "W. D.",
+   "inst_date": "Oct 11 1919",
+   "file_date": "Nov 15 1919",
+   "file_time": "3 pm",
+   "book": "18",
+   "page": "361-362",
+   "remarks": "See no 14 Blk no 35 Twp 3 N"
+  },
+  {
+   "grantor": "Posey L. E.",
+   "grantee": "R. F. Golden et al",
+   "kind": "W. D.",
+   "inst_date": "Oct 18 1919",
+   "file_date": "Nov 19 1919",
+   "file_time": "2 pm",
+   "book": "15",
+   "page": "515",
+   "remarks": "Lots nos 1 to 12 in Blk no A19 east add"
+  },
+  {
+   "grantor": "Price E.",
+   "grantee": "J. H. O'Brien",
+   "kind": "Assign. Oil & Gas",
+   "inst_date": "Jan 13 1920",
+   "file_date": "Jan 15 1920",
+   "file_time": "4 pm",
+   "book": "18",
+   "page": "412",
+   "remarks": "E 1/2 Sec No 135 Block A"
+  },
+  {
+   "grantor": "Page Wilson R.",
+   "grantee": "Indiahoma Refining Co",
+   "kind": "Oil & Gas assign",
+   "inst_date": "Dec 26 1919",
+   "file_date": "Jan 26 1920",
+   "file_time": "8 am",
+   "book": "18",
+   "page": "427",
+   "remarks": "S 1/2 Sec no 2 Blk 36 Sec no 6"
+  },
+  {
+   "grantor": "Pope John B. Jr",
+   "grantee": "H. L. Tate",
+   "kind": "Extension",
+   "inst_date": "Jan 23 1920",
+   "file_date": "Feb 9 1920",
+   "file_time": "3 pm",
+   "book": "18",
+   "page": "447-448",
+   "remarks": "Blk no 36 Twp 1 South"
+  },
+  {
+   "grantor": "Palmer Mrs. E.",
+   "grantee": "Lena Palmer et al",
+   "kind": "A. D. Rel",
+   "inst_date": "March 4 1920",
+   "file_date": "March 5 1920",
+   "file_time": "2 pm",
+   "book": "15",
+   "page": "543",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Phillipp Ed et ux",
+   "grantee": "A. M. Runyan",
+   "kind": "V.L.N.",
+   "inst_date": "Feb \u2014 1917",
+   "file_date": "Mar 15 1920",
+   "file_time": "3.05 pm",
+   "book": "18",
+   "page": "501-502",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Palmer Mrs C.",
+   "grantee": "J. M. Bland",
+   "kind": "W. D.",
+   "inst_date": "July 23 1920",
+   "file_date": "July 26 1920",
+   "file_time": "8 am",
+   "book": "15",
+   "page": "566",
+   "remarks": "SW 1/4 Sec 8 Blk 36 T-1-S"
+  },
+  {
+   "grantor": "Priddy T. R.",
+   "grantee": "Mrs. M. L. Kerby",
+   "kind": "Deed",
+   "inst_date": "Nov 3 1915",
+   "file_date": "Aug 5 1920",
+   "file_time": "1.25 PM",
+   "book": "18",
+   "page": "627",
+   "remarks": "W. 300 acres of N 1/2 Sec 2 Block 36 1-N."
+  },
+  {
+   "grantor": "Pratt B. W. et ux",
+   "grantee": "S. C. Houston",
+   "kind": "W. D.",
+   "inst_date": "July 1 1920",
+   "file_date": "Aug 25 1920",
+   "file_time": "2 pm",
+   "book": "15",
+   "page": "569",
+   "remarks": "Lots 1,2,11,12 in Blk 71 Stanton"
+  },
+  {
+   "grantor": "Peters B. D.",
+   "grantee": "B. A. Henson",
+   "kind": "W. D.",
+   "inst_date": "Sept 20 1920",
+   "file_date": "Sept 25 1920",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "26-27",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Palmer Mrs C.",
+   "grantee": "J. M. Bland",
+   "kind": "R.V.L.",
+   "inst_date": "Dec 2 1920",
+   "file_date": "Dec 3 1920",
+   "file_time": "9 AM",
+   "book": "19",
+   "page": "67",
+   "remarks": "SW 1/4 Sec 8 Blk 36 Twp 1-S"
+  },
+  {
+   "grantor": "Pool A. E.",
+   "grantee": "B. A. Donelson",
+   "kind": "R.V.L.",
+   "inst_date": "Feb 5 1921",
+   "file_date": "Feb 11 1921",
+   "file_time": "1.05 PM",
+   "book": "19",
+   "page": "143",
+   "remarks": "Sec 14 35-3-North"
+  }
+ ],
+ "notes": "Heading 'General Index of Deeds--Direct'. Grantors all begin with P. Filing day in first row appears overwritten (Dec 24 1917 best reading).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2667,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 274,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Overman, Frank T.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "2 02 PM",
+   "book": "1",
+   "page": "58",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Olsen, Christian H.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 13 1921",
+   "file_date": "Jan 19 1921",
+   "file_time": "2 15 PM",
+   "book": "1",
+   "page": "71",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Overocker, N.H.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Feb 3 1921",
+   "file_date": "Feb 15 1921",
+   "file_time": "1 PM",
+   "book": "1",
+   "page": "187",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Orr, D.K.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 14 1921",
+   "file_date": "Feb 7 1921",
+   "file_time": "11 19 AM",
+   "book": "1",
+   "page": "327",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Olivier, Harry",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 17 1921",
+   "file_date": "Feb 7 1921",
+   "file_time": "10 51 AM",
+   "book": "1",
+   "page": "411",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Otterstrom, Otto",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 17 1921",
+   "file_date": "Feb 21 1921",
+   "file_time": "9 21 AM",
+   "book": "1",
+   "page": "530",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "O'Neill, Wm. A.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Feb 11 1921",
+   "file_date": "Feb 21 1921",
+   "file_time": "9 39 AM",
+   "book": "1",
+   "page": "544",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Osborn, J.F.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 26 1921",
+   "file_date": "Apr 2 1921",
+   "file_time": "1 05 PM",
+   "book": "1",
+   "page": "576",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Ormsby, Frank G.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Mar 9 1921",
+   "file_date": "Apr 2 1921",
+   "file_time": "1 48 PM",
+   "book": "1",
+   "page": "427",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Ott, Frank",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "July 1 1921",
+   "file_date": "May 8 1921",
+   "file_time": "8 AM",
+   "book": "19",
+   "page": "189",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Oshio, Keikichi",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "June 11 1921",
+   "file_date": "July 8 1921",
+   "file_time": "10 AM",
+   "book": "19",
+   "page": "288-9",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Okudo, Kuro",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "June 11 1921",
+   "file_date": "July 8 1921",
+   "file_time": "10 01 AM",
+   "book": "19",
+   "page": "289-90",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Onstead, P.K.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "July 1 1920",
+   "file_date": "July 22 1921",
+   "file_time": "3 02 PM",
+   "book": "19",
+   "page": "318-319",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Onstead, P.K.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 12 1921",
+   "file_date": "July 22 1921",
+   "file_time": "3 01 PM",
+   "book": "19",
+   "page": "317-318",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Oswald, Wm. B.",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 14 1921",
+   "file_date": "July 29 1921",
+   "file_time": "10 02 AM",
+   "book": "19",
+   "page": "330-1",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Oswald, Wm B",
+   "grantor": "S.E.J. Cox Co",
+   "kind": "assign",
+   "inst_date": "Jan 26 1921",
+   "file_date": "July 29 1921",
+   "file_time": "10 01 AM",
+   "book": "19",
+   "page": "329-30",
+   "remarks": "see Assign Record"
+  },
+  {
+   "grantee": "Odom, A.G. Co Judge",
+   "grantor": "D.E. Cross et-ux",
+   "kind": "W.D.",
+   "inst_date": "Aug 2 1921",
+   "file_date": "Aug 3 1921",
+   "file_time": "8 AM",
+   "book": "15",
+   "page": "574",
+   "remarks": ""
+  },
+  {
+   "grantee": "Opp, John",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "June 13 1921",
+   "file_date": "July 30 1921",
+   "file_time": "2 09 PM",
+   "book": "2",
+   "page": "378",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ottway, Wm John",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "June 13 1921",
+   "file_date": "July 30 1921",
+   "file_time": "2 12 PM",
+   "book": "2",
+   "page": "381",
+   "remarks": ""
+  },
+  {
+   "grantee": "Olson, Robert C.",
+   "grantor": "S.E.J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "June 28 1921",
+   "file_date": "July 30 1921",
+   "file_time": "2 35 PM",
+   "book": "2",
+   "page": "402",
+   "remarks": ""
+  },
+  {
+   "grantee": "Odell, W.C.",
+   "grantor": "C.L. Brandon et ux",
+   "kind": "Deed",
+   "inst_date": "Oct 26 1921",
+   "file_date": "Nov 12 1921",
+   "file_time": "2 PM",
+   "book": "15",
+   "page": "617",
+   "remarks": "S.W. 1/4 sec. no. 3, blk no 36, Twp 1-N"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Columns on page are Grantee then Grantor. Ink blot over some filing dates (Okudo Kuro filing day obscured). Some years inferred from ditto marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 2302,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 286,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. D. Perkins",
+   "grantor": "Perkins, J. Waters",
+   "kind": "W. D.",
+   "inst_date": "Mar 7 1921",
+   "file_date": "Apr 8 1921",
+   "file_time": "2 PM",
+   "book": "19",
+   "page": "181",
+   "remarks": "See Deed Record"
+  },
+  {
+   "grantee": "S. M. Merrick",
+   "grantor": "Pool, A. E.",
+   "kind": "W. D.",
+   "inst_date": "Mar 18 1921",
+   "file_date": "May 14 1921",
+   "file_time": "1 PM",
+   "book": "19",
+   "page": "219-20",
+   "remarks": "NW1/4 & SE1/4 Sec 21, Block \"A\" B.&C."
+  },
+  {
+   "grantee": "First National Bank Big Spring",
+   "grantor": "Pool, A. E.",
+   "kind": "Tr. D. L.",
+   "inst_date": "May 12 1921",
+   "file_date": "May 30 1921",
+   "file_time": "1:01 PM",
+   "book": "19",
+   "page": "216-7",
+   "remarks": "NW1/4 & SE1/4 of Sec 21 Blk \"A\" B.&C."
+  },
+  {
+   "grantee": "C. C. Baze",
+   "grantor": "Phelps, D. W.",
+   "kind": "W. D.",
+   "inst_date": "June 3 1921",
+   "file_date": "June 4 1921",
+   "file_time": "9 AM",
+   "book": "19",
+   "page": "234",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. P. Soash",
+   "grantor": "Pessix, S. A.",
+   "kind": "Release of Judgment",
+   "inst_date": "Sept 1 1921",
+   "file_date": "Oct 10 1921",
+   "file_time": "10 AM",
+   "book": "19",
+   "page": "384",
+   "remarks": "Sec 36, Blk 35, Twp 3 North"
+  },
+  {
+   "grantee": "W. A. Howard",
+   "grantor": "Parmelly, Grady, dec",
+   "kind": "W. D.",
+   "inst_date": "Feb 28 19",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": "Sec 25, Blk 37, 2 North; marginal note at left, partly illegible (\"Last Sunday of\"?)"
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Last row is incomplete, with no filing data, book or page. Ink blot at the middle of the page. Several words are uncertain, and the grantor surnames of rows 5 and 6 are best guesses.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 803,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 266,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "James Nichols",
+   "grantor": "Nichols, William L.",
+   "kind": "Power of attorney",
+   "inst_date": "Dec 18 1918",
+   "file_date": "Mar 5 1919",
+   "file_time": "10 am",
+   "book": "18",
+   "page": "165-66",
+   "remarks": ""
+  },
+  {
+   "grantee": "S. C. Marshall",
+   "grantor": "Nichols, James L. et al",
+   "kind": "W. D.",
+   "inst_date": "Feb 25 1919",
+   "file_date": "Mar 8 1919",
+   "file_time": "6 P.M.",
+   "book": "18",
+   "page": "166-68",
+   "remarks": "Part of Sec No 22 Blk 36 Twp 1 N."
+  },
+  {
+   "grantee": "E. Dick Slaughter",
+   "grantor": "Newman Marcus Co",
+   "kind": "Trans of Judg",
+   "inst_date": "Jan 29 1920",
+   "file_date": "Jan 31 1920",
+   "file_time": "8 am",
+   "book": "18",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. P. Jones",
+   "grantor": "Norton, G. W. Exe",
+   "kind": "Release V.L.N.",
+   "inst_date": "Feb 21 1920",
+   "file_date": "Mar 8 1920",
+   "file_time": "2 Pm",
+   "book": "18",
+   "page": "488-89",
+   "remarks": "E\u00bd Sur no 41 Blk 36 Twp 2 N"
+  },
+  {
+   "grantee": "K. J. Davis",
+   "grantor": "Nations, Clyde et ux",
+   "kind": "W. D.",
+   "inst_date": "June 16 1920",
+   "file_date": "June 19 1920",
+   "file_time": "10 am",
+   "book": "15",
+   "page": "556",
+   "remarks": "Lots Nos 1-3 Blk no-36 Stanton"
+  },
+  {
+   "grantee": "E. B. Dickenson",
+   "grantor": "Norton, Eckstein Est",
+   "kind": "W. D.",
+   "inst_date": "July 1 1920",
+   "file_date": "July 27 1920",
+   "file_time": "5 P.M.",
+   "book": "18",
+   "page": "621-623",
+   "remarks": "E\u00bd of Sur -13 Blk no-37 Twp 1-N"
+  },
+  {
+   "grantee": "E. B. Dickenson",
+   "grantor": "Norton, G. W. Est",
+   "kind": "W. D.",
+   "inst_date": "July 1 1920",
+   "file_date": "July 27 1920",
+   "file_time": "5 10 P.M.",
+   "book": "18",
+   "page": "624-625",
+   "remarks": "N\u00bd of Sec no 11 & E\u00bd of Sec No 15 & W\u00bd Sec 23, all Twp 1-N Blk 37"
+  },
+  {
+   "grantee": "Earl Bryant",
+   "grantor": "Nichols, J. B. et ux",
+   "kind": "W. D.",
+   "inst_date": "Apr 15 1920",
+   "file_date": "Apr 27 1920",
+   "file_time": "2",
+   "book": "18",
+   "page": "620-621",
+   "remarks": "S W\u00bc of Sec no 51 Blk A-B & C sur"
+  },
+  {
+   "grantee": "E. B. Dickenson",
+   "grantor": "Norton, Eckstein Est",
+   "kind": "W. D.",
+   "inst_date": "July 13 1920",
+   "file_date": "Sept 3 1920",
+   "file_time": "4",
+   "book": "19",
+   "page": "2-3-4",
+   "remarks": "E\u00bd Sec 9, Blk 37 Twp 1-N; N\u00bd Sec 25, Blk 37 Twp 1-N"
+  },
+  {
+   "grantee": "H. M. Price",
+   "grantor": "Norton, Eckstein Est",
+   "kind": "W. D.",
+   "inst_date": "Dec 10 1920",
+   "file_date": "Jan 19 1921",
+   "file_time": "1",
+   "book": "19",
+   "page": "134",
+   "remarks": "Sec 11, Blk 37 Twp 2-North"
+  },
+  {
+   "grantee": "W. V. Brothers",
+   "grantor": "Nations, Clyde et ux",
+   "kind": "W. D.",
+   "inst_date": "Feb 22 1921",
+   "file_date": "Feb 23 1921",
+   "file_time": "8 am",
+   "book": "15",
+   "page": "602",
+   "remarks": "Lots 7-8-9-10 Blk-49 Stanton"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds---Direct. Remainder of page blank. Several readings of descriptions and times are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1383,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

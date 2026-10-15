@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 306,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rainey, T. A.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assign",
+   "inst_date": "Jan 18 192?",
+   "file_date": "Sept 8 192?",
+   "file_time": "8:28 AM",
+   "book": "3",
+   "page": "18",
+   "remarks": "See Assign Record"
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS\u2014Reverse'. The printed columns run Grantee then Grantor, which is the reverse of the order given in the prompt. Only one line is filled in and the rest of the page is blank. The year digits in the instrument date (192?) and the filing date (192?) are partly cut off or unclear; the last digit may be 1 for the instrument date and 8 for the filing date.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 261,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WrRtXddzYRPv8iiMaWU5TE"
+ },
+ "read": "2026-10-15 11:04"
+}

@@ -112,7 +112,7 @@ first page in the same volume; the log carries no page count.
   dividers come back as pages with no rows, as in the hand-read books.
 
   Not read: the eleven REVERSE books (1935-1992, by grantee: the same instruments, a cross-check, not
-  new ones; about 1,400 pages).
+  new ones; about 4,600 pages by their size, near $95 at the batch price).
 - **Probate and court indexes.** `platform/etl/lgs_courtindex.py` reads the clerk's probate index (the
   newest "PROBATE INDEX THRU" workbook: 1,945 causes, guardianships left out) and the district civil
   index (five workbooks: 4,527 land causes, by plaintiff-defendant pair) into `cad_local/Martin.probate.json`

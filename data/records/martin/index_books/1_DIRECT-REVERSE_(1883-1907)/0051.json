@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 51,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Miss Bettie Eidson",
+   "grantor": "Glascock & Walker",
+   "kind": "W. D.",
+   "inst_date": "June 24 1907",
+   "file_date": "Aug 12 1907",
+   "file_time": "1 P.m",
+   "book": "7",
+   "page": "546",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mrs Ruby Ennis",
+   "grantor": "Grisham, M.A.",
+   "kind": "Release",
+   "inst_date": "Aug 9 1907",
+   "file_date": "Aug 16 1907",
+   "file_time": "10 a.m",
+   "book": "8",
+   "page": "301",
+   "remarks": ""
+  },
+  {
+   "grantee": "John Greenwood",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "565",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. D. Chesser",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "566",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. B. Tolleson",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "567",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. Richardson",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "568",
+   "remarks": ""
+  },
+  {
+   "grantee": "E. Brewer",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "569",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. R. Arnett",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "570",
+   "remarks": ""
+  },
+  {
+   "grantee": "E. O. Suggiger",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "571",
+   "remarks": ""
+  },
+  {
+   "grantee": "A. J. Graham",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "572",
+   "remarks": ""
+  },
+  {
+   "grantee": "M. A. Grisham",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "573",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. D. Kyle",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "574",
+   "remarks": ""
+  },
+  {
+   "grantee": "Chas Ebbersol",
+   "grantor": "Grisham, R.M.",
+   "kind": "W. D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 a.m",
+   "book": "7",
+   "page": "575",
+   "remarks": ""
+  },
+  {
+   "grantee": "Richard Grigg",
+   "grantor": "Grigg, R. E. et wf",
+   "kind": "S L D",
+   "inst_date": "Aug 22 1907",
+   "file_date": "Aug 23 1907",
+   "file_time": "11 a.m",
+   "book": "8",
+   "page": "306",
+   "remarks": ""
+  },
+  {
+   "grantee": "M. L. Burkhead",
+   "grantor": "Green, Jas. H.",
+   "kind": "W. D.",
+   "inst_date": "July 20 1907",
+   "file_date": "July 30 1907",
+   "file_time": "4:30 pm",
+   "book": "7",
+   "page": "589",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. M. Grisham",
+   "grantor": "Grisham, T. A.",
+   "kind": "W. D.",
+   "inst_date": "Sep 23 1907",
+   "file_date": "Sept 23 1907",
+   "file_time": "5:30 pm",
+   "book": "7",
+   "page": "633",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. C. Moott",
+   "grantor": "Green, A. L. et ux",
+   "kind": "W. D.",
+   "inst_date": "Sept 29 1907",
+   "file_date": "Sept 28 1907",
+   "file_time": "10:30 am",
+   "book": "7",
+   "page": "648",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kellie Stalling",
+   "grantor": "Grisham, R. M.",
+   "kind": "W. D.",
+   "inst_date": "Sept 29 1907",
+   "file_date": "Sept 17 1907",
+   "file_time": "4:30 pm",
+   "book": "7",
+   "page": "620",
+   "remarks": ""
+  },
+  {
+   "grantee": "Jacob Kmedison",
+   "grantor": "Grisham, T. A.",
+   "kind": "W. D.",
+   "inst_date": "Sept 23 1907",
+   "file_date": "Sept 23 1907",
+   "file_time": "5 pm",
+   "book": "7",
+   "page": "634",
+   "remarks": ""
+  },
+  {
+   "grantee": "E. O. Suggiger",
+   "grantor": "Grisham, R. M.",
+   "kind": "Release",
+   "inst_date": "Aug 31 1907",
+   "file_date": "Oct 1 1907",
+   "file_time": "9 am",
+   "book": "8",
+   "page": "410",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. W. Glascock",
+   "grantor": "Green, Jas. H.",
+   "kind": "W. D.",
+   "inst_date": "Oct 1 1907",
+   "file_date": "Oct 2 1907",
+   "file_time": "10 am",
+   "book": "8",
+   "page": "420",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. One line (grantor J. C. ?, grantee Paul Fox, C.M., Sep 7 1907) is struck through and omitted. Several handwritten values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 2100,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017YmBchHUAPdQYHHaXhqywc"
+ },
+ "read": "2026-10-15 11:45"
+}

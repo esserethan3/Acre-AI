@@ -25,7 +25,7 @@ def nname(s: str) -> str:
     (the ledgers and the readings put surname, given name and "et al" in either order)."""
     s = (s or "").lower().replace("&", "+").replace("?", "")
     s = re.sub(r"[^a-z0-9+ ]+", " ", s)
-    s = re.sub(r"\bet (al|ux|vir)\b", " ", s)
+    s = re.sub(r"\bet ?(al|ux|vir)\b", " ", s)
     return " ".join(sorted(s.split()))
 
 

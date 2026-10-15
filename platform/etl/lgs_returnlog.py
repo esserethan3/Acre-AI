@@ -111,7 +111,20 @@ def parse_legal(text: str) -> dict:
         out["Sec"] = out["League"]        # a county school land survey is laid out in leagues; the survey layer carries the league as the section
     if "Survey" not in out and re.search(r" T\d[NS]?$", out.get("Block", "")) and "Sec" in out:
         out["Survey"] = "T&P RR CO"       # a section, block and township with no survey named is the T&P grid
+    secs = _sections(t, r",|&|AND")
+    if len(secs) > 1:
+        out["Secs"] = " ".join(secs)
     return out
+
+
+def _sections(t: str, seps: str) -> list[str]:
+    """Every section a description names ("SEC 25, 26 BLK 36", "SEC 7 & SEC 18"), where it names a
+    single block: with sections in two blocks the pairing is the record's to read, not a guess."""
+    if len(set(re.findall(r"\bBLK\.? ?([A-Z0-9]+)\b", t))) > 1:
+        return []
+    first = re.findall(r"\bSEC(?:TION)?\.? ?(\d+[A-Z]?)\b", t)
+    listed = [n for lst in re.findall(rf"\bSEC(?:TION)?\.? ?(\d+(?:\s*(?:{seps})\s*\d+)+)\b", t) for n in re.findall(r"\d+", lst)]
+    return list(dict.fromkeys(first + listed))
 
 
 # The hand-written index books describe land in the ledger's shorthand: "Sec 26-35-3-N" or "33-36-1N"
@@ -146,8 +159,7 @@ def ledger_legal(text: str) -> tuple[dict, str]:
     t = re.sub(r"\b([A-Z]+)\s+(?:CO(?:UNTY)?\.?\s*SCH(?:OOL)?\.?\s*LANDS?|C\.\s*S\.\s*L\.?)", r" \1 CSL ", t)
     t = re.sub(r"\s+", " ", t).strip()
     out = parse_legal(t)
-    secs = list(dict.fromkeys(re.findall(r"\bSEC (\d+[A-Z]?)\b", t) + [n for lst in re.findall(r"\bSEC (\d+(?:\s*(?:-|,|&|AND)\s*\d+)+)\b", t)
-                                                                     for n in re.findall(r"\d+", lst)]))
+    secs = _sections(t, r"-|,|&|AND")         # the ledgers also list sections with dashes: "Sec 40-42-44 Blk 35"
     if len(secs) > 1:
         out["Secs"] = " ".join(secs)
     if out.get("League") and "Survey" not in out:

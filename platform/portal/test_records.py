@@ -135,6 +135,9 @@ check("ledger: a labor in a league of county school land", lg.get("Survey") == "
 check("ledger: 'See Rec.', a ditto mark and acreage alone name no land",
       all(ledger_legal(t) == ({}, "SEE RECORD") for t in ("See Rec.", '"', "120 acres", "See Vol. 54, Page 12")))
 check("ledger: a town addition names land, though not a survey", ledger_legal("Brownlee Lots") == ({}, "Brownlee Lots"))
+from lgs_returnlog import parse_legal  # noqa: E402
+check("index: several sections in one block", parse_legal("SEC 25, 26 BLK 36 T-1-N").get("Secs") == "25 26", parse_legal("SEC 25, 26 BLK 36 T-1-N"))
+check("index: sections in two blocks are not paired by guess", "Secs" not in parse_legal("E/2 SEC 46, SW/4 SEC 25 BLK 35 T-1-N, SEC 47 BLK 34 T-3-N"))
 
 # ---- the sample set is a sample, everywhere it appears
 check("every sample party reads as fictitious", all(any(w in n for w in ("SAMPLE", "EXAMPLE", "DEMO", "SPECIMEN", "PLACEHOLDER"))

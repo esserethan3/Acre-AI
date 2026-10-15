@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 61,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Cappadonna?, Jerry Nick",
+   "surname": "Cappadonna?",
+   "given": "Jerry Nick",
+   "grantee": "Mary Ann Cappadonna?",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "10 1 87",
+   "file_date": "11 5 87",
+   "book": "290",
+   "page": "83"
+  },
+  {
+   "grantor": "Carter, Ora Mae, et vir (In Re:)",
+   "surname": "Carter, et vir (In Re:)",
+   "given": "Ora Mae",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Heirship",
+   "inst_date": "11 18 87",
+   "file_date": "11 24 87",
+   "book": "290",
+   "page": "593"
+  }
+ ],
+ "notes": "C tab (Ca- names), second page (back of page 60); two entries, rest of the page blank"
+}

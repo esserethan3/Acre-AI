@@ -30,8 +30,14 @@ main() {
   while true; do
     local LEFT DONE
     LEFT=$(python3 -c "import sys; sys.path.insert(0, 'platform/etl'); import lgs_ocr as O; print(len(O.queue('$COUNTY')))")
-    DONE=$(python3 -c "import json; t=json.load(open('data/records/$LC/pages/_status.json'))['total']; print(sum(v for k, v in t.items() if k.startswith('pages ') and k not in ('pages awaiting', 'pages in progress')))" 2>/dev/null || echo 0)
-    echo "$(date -u +%FT%TZ) round starts: $LEFT files queued, $DONE pages read"
+    # pages read: those of finished files, and those waiting in the partial files of files being read (a round may
+    # end with every reader part way through a long file, and that is progress)
+    DONE=$(python3 -c "
+import glob, json
+t = json.load(open('data/records/$LC/pages/_status.json'))['total']
+done = sum(v for k, v in t.items() if k.startswith('pages ') and k not in ('pages awaiting', 'pages in progress'))
+print(done + sum(sum(1 for _ in open(f)) for f in glob.glob('cad_local/ocr_work/*.partial.jsonl')))" 2>/dev/null || echo 0)
+    echo "$(date -u +%FT%TZ) round starts: $LEFT files queued, $DONE pages read (finished files and files part way)"
     [ "$LEFT" = "0" ] && break
     [ "$ROUNDS" -gt 0 ] && [ "$ROUND" -ge "$ROUNDS" ] && { echo "$ROUNDS rounds done"; return 0; }
     ROUND=$((ROUND + 1))

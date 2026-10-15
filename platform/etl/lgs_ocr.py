@@ -180,16 +180,60 @@ def printed_label(lines: list, height: int) -> dict | None:
     return None
 
 
+_HASHDB = None
+
+
+def _known(h: str) -> str | None:
+    """The page already read with this scan, from the hash store the parent keeps (read-only here)."""
+    global _HASHDB
+    db = os.path.join(work_dir(), "hashes.sqlite")
+    if not os.path.exists(db):
+        return None
+    if _HASHDB is None:
+        import sqlite3
+        _HASHDB = sqlite3.connect(f"file:{db}?mode=ro", uri=True, check_same_thread=False)
+    try:
+        r = _HASHDB.execute("SELECT page_id FROM h WHERE hash = ?", (h,)).fetchone()
+    except Exception:                                                            # noqa: BLE001 - a store being written: read the page
+        return None
+    return r[0] if r else None
+
+
+class HashStore:
+    """img_hash -> page_id for every page read (not itself a duplicate), in cad_local/ocr_work/hashes.sqlite:
+    the workers look a scan up before reading it; the parent adds each page as it is read."""
+    def __init__(self, county: str):
+        import sqlite3
+        os.makedirs(work_dir(), exist_ok=True)
+        self.db = sqlite3.connect(os.path.join(work_dir(), "hashes.sqlite"))
+        self.db.execute("CREATE TABLE IF NOT EXISTS h (hash TEXT PRIMARY KEY, page_id TEXT)")
+        if not self.db.execute("SELECT 1 FROM h LIMIT 1").fetchone():
+            for hsh, pid in known_hashes(county).items():
+                self.db.execute("INSERT OR IGNORE INTO h VALUES (?, ?)", (hsh, pid))
+        self.db.commit()
+
+    def get(self, h: str) -> str | None:
+        r = self.db.execute("SELECT page_id FROM h WHERE hash = ?", (h,)).fetchone()
+        return r[0] if r else None
+
+    def add(self, h: str, page_id: str) -> None:
+        self.db.execute("INSERT OR IGNORE INTO h VALUES (?, ?)", (h, page_id)); self.db.commit()
+
+    def __len__(self) -> int:
+        return self.db.execute("SELECT COUNT(*) FROM h").fetchone()[0]
+
+
 def process_page(args: tuple) -> dict:
-    path, fmt, pos, imgs, page_id, known = args
+    path, fmt, pos, imgs, page_id = args[:5]
     t0 = time.time()
     rec = {"page_id": page_id, "pos": pos, "pipeline": PIPELINE, "processed": time.strftime("%Y-%m-%dT%H:%M:%S")}
     tmp = tempfile.mkdtemp(prefix="pg", dir=work_dir())
     try:
         im, dpi, how = native_image(path, fmt, pos, tmp, imgs)
         rec.update({"img_hash": image_hash(im), "w": im.width, "h": im.height, "dpi": dpi, "mode": im.mode, "image_from": how})
-        if rec["img_hash"] in known:
-            rec.update({"status": "duplicate", "duplicate_of": known[rec["img_hash"]], "ms": int((time.time() - t0) * 1000)})
+        seen = _known(rec["img_hash"])
+        if seen and seen != page_id:
+            rec.update({"status": "duplicate", "duplicate_of": seen, "ms": int((time.time() - t0) * 1000)})
             return rec
         g = to_ocr(im, dpi); del im
         rec["ink"] = ink(g)
@@ -254,7 +298,8 @@ def free_gb(path: str) -> float:
     return st.f_bavail * st.f_frsize / 1e9
 
 
-def process_file(county: str, rec: dict, drive, workers: int, known: dict, keep: bool, deadline: float) -> str:
+def process_file(county: str, rec: dict, drive, workers: int, known, keep: bool, deadline: float) -> str:
+    """known is the HashStore (or a dict, in tests)."""
     os.makedirs(work_dir(), exist_ok=True)
     dest = result_path(county, rec)
     if rec.get("dup_of"):
@@ -282,14 +327,22 @@ def process_file(county: str, rec: dict, drive, workers: int, known: dict, keep:
     imgs = pdf_image_list(local) if fmt == "pdf" else {}
     todo = [n for n in range(1, rec["pages"] + 1) if n not in done or done[n].get("status") == "failed" and done[n].get("tries", 1) < 3]
     with open(partial, "a") as fh, ProcessPoolExecutor(max_workers=workers) as ex:
-        args = [(local, fmt, n, imgs.get(n), f"{rec['source_id']}#p{n}", known) for n in todo]
+        args = [(local, fmt, n, imgs.get(n), f"{rec['source_id']}#p{n}") for n in todo]
         for r in ex.map(process_page, args, chunksize=1):
             if r["status"] == "failed":
                 r["tries"] = done.get(r["pos"], {}).get("tries", 0) + 1
+            h = r.get("img_hash")
+            if h and r["status"] not in ("duplicate", "failed"):
+                prior = known.get(h)
+                if prior and prior != r["page_id"]:                       # the same scan read twice in one run (in parallel): keep the first reading
+                    r = {k: r[k] for k in ("page_id", "pos", "pipeline", "processed", "img_hash", "w", "h", "dpi", "mode", "image_from", "ms") if k in r}
+                    r.update({"status": "duplicate", "duplicate_of": prior})
+                elif hasattr(known, "add"):
+                    known.add(h, r["page_id"])
+                else:
+                    known[h] = r["page_id"]
             done[r["pos"]] = r
             fh.write(json.dumps(r) + "\n"); fh.flush()
-            if r.get("img_hash") and r["status"] not in ("duplicate", "failed"):
-                known.setdefault(r["img_hash"], r["page_id"])
             if time.time() > deadline:
                 break
     if len(done) < rec["pages"] or any(done[n]["status"] == "failed" and done[n].get("tries", 1) < 3 for n in done):
@@ -357,7 +410,7 @@ def main() -> None:
     if a.max_files:
         q = q[:a.max_files]
     deadline = time.time() + a.hours * 3600
-    known = known_hashes(a.county)
+    known = HashStore(a.county)
     log_path = os.path.join(out_dir(a.county), "_runs.jsonl"); os.makedirs(out_dir(a.county), exist_ok=True)
     print(f"{len(q):,} files queued; {len(known):,} page images already read; engine {engine()}", flush=True)
     for rec in q:

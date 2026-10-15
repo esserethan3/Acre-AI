@@ -129,10 +129,13 @@ def segment(pages: list[dict]) -> list[dict]:
     for pg in pages:
         st = pg.get("status")
         if st not in READABLE:
-            if cur and cur.get("kind") == "instrument":
-                cur.setdefault("interrupted_by", []).append({"page_id": pg["page_id"], "status": st})
             if st == "duplicate":
                 continue                                                   # the reading lives with the page it repeats
+            if cur and cur.get("kind") == "instrument" and not cur.get("ended"):
+                # a page the reader could not read inside an instrument not yet closed by its stamp (a signature page,
+                # a drawn exhibit) stays with it, marked unread, rather than cutting it in two
+                cur["pages"].append(pg["page_id"]); cur.setdefault("unread_pages", []).append({"page_id": pg["page_id"], "status": st})
+                continue
             if cur and cur.get("kind") == "unread" and cur["status"] == st:
                 cur["pages"].append(pg["page_id"]); continue
             close()
@@ -223,8 +226,12 @@ def extract(seg: dict) -> dict:
             if any(k in lg for k in ("Sec", "Survey", "Abst", "Labor", "League", "Lot")):
                 add("land", s[:400], a, b, "land description", parsed=lg)
         for kind, rx in CLAUSES:
-            if rx.search(s):
+            km = rx.search(s)
+            if km:
                 c = {"type": kind, "text": s[:900], **_span(lines, a, b), "rule": kind, "review": "machine, not reviewed"}
+                raw_at = text.find(km.group(0), a)                       # the page the clause's own words are on: that is what a citation opens
+                if raw_at >= 0:
+                    c["page_id"] = _span(lines, raw_at, raw_at + len(km.group(0))).get("page_id", c.get("page_id"))
                 if kind in ("royalty", "reservation", "exception"):
                     fr = FRACTION.findall(s)
                     if fr:

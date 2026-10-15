@@ -48,7 +48,7 @@ def vol_of(path: str) -> tuple[str | None, str | None, int | None]:
     return code, vol, pos
 
 
-def load_pages(county: str) -> dict:
+def load_pages(county: str) -> tuple[dict, dict]:
     """(series, volume) -> {position: page record}, for every volume read so far."""
     man = {json.loads(l)["source_id"]: json.loads(l) for l in open(os.path.join(ROOT, "data", "records", county.lower(), "manifest", "files.jsonl"))}
     vols: dict = collections.defaultdict(dict)
@@ -82,22 +82,27 @@ def delivered_volumes(man: dict) -> set:
 
 
 def label_map(pages: dict) -> dict:
-    """printed page -> [(position, how)]: read labels first, then positions whose neighbours agree on an offset."""
+    """printed page -> [(position, how)]. A printed number is read off most pages but misread on some
+    (a 1 read as a 4), so a page's number is the offset most of its readable neighbours agree on: within
+    ten positions either side, at least two votes and three in five of them. A page whose own reading
+    disagrees with that is noted, and the neighbours' number is used."""
     read = {pos: int(p["label"]) for pos, p in pages.items() if p.get("label") and p["label"].isdigit()}
-    out: dict = collections.defaultdict(list)
-    for pos, lab in read.items():
-        out[lab].append((pos, "printed number read"))
-    poss = sorted(pages)
     rp = sorted(read)
     import bisect
-    for pos in poss:
+    out: dict = collections.defaultdict(list)
+    for pos in sorted(pages):
+        lo, hi = bisect.bisect_left(rp, pos - 10), bisect.bisect_right(rp, pos + 10)
+        votes = collections.Counter(read[n] - n for n in rp[lo:hi] if n != pos)
+        if votes:
+            off, k = votes.most_common(1)[0]
+            if k >= 2 and k / sum(votes.values()) >= 0.6:
+                own = read.get(pos)
+                how = ("printed number read, agreeing with its neighbours" if own == pos + off else
+                       f"neighbours' offset (this page's own reading, {own}, disagrees)" if own is not None else "offset from neighbouring printed numbers")
+                out[pos + off].append((pos, how))
+                continue
         if pos in read:
-            continue
-        i = bisect.bisect_left(rp, pos)
-        nb = [rp[j] for j in (i - 1, i) if 0 <= j < len(rp)]
-        offs = {read[n] - n for n in nb}
-        if len(offs) == 1 and nb:
-            out[pos + offs.pop()].append((pos, "offset from neighbouring printed numbers"))
+            out[read[pos]].append((pos, "printed number read (neighbours do not settle it)"))
     return out
 
 

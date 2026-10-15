@@ -1,0 +1,77 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 127,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-15",
+ "rows": [
+  {
+   "grantor": "Folkner?, Charles O.",
+   "surname": "Folkner?",
+   "given": "Charles O.",
+   "grantee": "Velva Folkner?",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Royalty Deed",
+   "inst_date": "1 22 85",
+   "file_date": "2 6 85",
+   "book": "251",
+   "page": "335"
+  },
+  {
+   "grantor": "Folkner?, Velva",
+   "surname": "Folkner?",
+   "given": "Velva",
+   "grantee": "Charles O. Folkner?",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Revocation P.O.A.?",
+   "inst_date": "9 16 85",
+   "file_date": "10 3 85",
+   "book": "263",
+   "page": "400"
+  },
+  {
+   "grantor": "Folsom?, C. Craig",
+   "surname": "Folsom?",
+   "given": "C. Craig",
+   "grantee": "Petrus Oil Co., Joint Venture",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. of O+G L.?",
+   "inst_date": "9 1 85",
+   "file_date": "11 26 85",
+   "book": "265",
+   "page": "357"
+  },
+  {
+   "grantor": "Foley, Patricia, A-I-F, et al",
+   "surname": "Foley, et al",
+   "given": "Patricia, A-I-F",
+   "grantee": "Apache Corp., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. of Int.",
+   "inst_date": "8 14 86",
+   "file_date": "10 24 86",
+   "book": "278",
+   "page": "356"
+  },
+  {
+   "grantor": "Foley, Patricia, A-I-F, et al",
+   "surname": "Foley, et al",
+   "given": "Patricia, A-I-F",
+   "grantee": "Apache Corp., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. of Int.",
+   "inst_date": "3? 5 87",
+   "file_date": "10 2 87",
+   "book": "289",
+   "page": "59"
+  }
+ ],
+ "notes": "F tab (Fo- names), first page; first two rows written Falkner/Folkner, read as Folkner; lower rows blank"
+}

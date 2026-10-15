@@ -110,6 +110,43 @@ view, a tract's documents with scans, the review queue, coverage by volume, the 
 Machine accuracy is measured against hand-checked reference pages, kept apart from automated checks;
 agreement between two machine readings is not counted as verification.
 
+## Pilot measurements (2026-10-15, the first four volumes read whole)
+
+Measured on this machine (4 cores, 16 GB; 4 tesseract workers, about 4 GB in use), from the per-page timings
+kept with each reading:
+
+| Volume | Pages | Pages an hour | Median seconds a page (one worker) | States |
+|---|---|---|---|---|
+| OPR VOL 1000 (2024, typed, clean) | 810 | 3,800 | 2.6 | 760 transcribed, 42 partial, 7 handwriting, 1 blank |
+| OPR Vol 1 (1991, typewriter) | 860 | 3,160 | 2.6 | 778 transcribed, 64 partial, 18 handwriting |
+| OGL Vol 14 (1948, typewriter, ruled book) | 640 | 2,370 | 5.9 | 584 transcribed, 54 partial, 2 handwriting |
+| DR VOL 1 (1880s, pen) | 639 | 1,300 | 10.6 | 607 handwriting, 31 drawings, 1 blank |
+
+Storage: 1.3 KB a page for the readings (lines with boxes and confidence), 0.4 KB a page for the instruments.
+Over an estimated 1.2 to 1.4 million unique pages (the manifest's count is not finished; OPR alone is about
+1,100 volumes of about 800 pages), that is on the order of 400 to 500 hours of this machine, and about 2 GB of
+results.
+
+**Accuracy against a reference reading** (`data/records/martin/verification/`, `lgs_verify.py`). The five
+reference pages so far were read from the page image by the assistant in the session: a model reading, so the
+comparison measures the local reader against another machine, not verified accuracy. No page has been
+checked by a person yet; the portal's review records (below) are where that goes.
+
+| Page | Machine state | Reference words found in order | WER | CER | Expected values extracted |
+|---|---|---|---|---|---|
+| OPR VOL 1000 p360, typed 2020s | transcribed | 100% | 0.00 | 0.00 | 2 of 2 (volume-page citations) |
+| OPR Vol 1 p351, typed 1990 | transcribed | 99% | 0.36* | 0.36* | 1 of 1 (date) |
+| OGL Vol 14 p332, typed 1948 | transcribed | 97% | 0.06 | 0.02 | 2 of 2 (filed date, lease date) |
+| OPR VOL 1000 p147, a table printed sideways | partial | 37% | 0.63 | 0.58 | — |
+| DR VOL 1 p341, 1885 cursive | handwriting | 3% | 0.98 | 0.71 | — |
+
+\* the reference leaves out the handwritten marks and the clerk's check box, which the machine text includes;
+they count as insertions. What the pilot showed and what changed because of it: margin marks on the ruled
+1940s books clip first letters ("PILED" for FILED, now accepted as a filing stamp); a date's kind was taken
+from the first cue in fixed order, so a filing date after a notary's block was called an acknowledgment
+(now the nearest cue decides); ruled tables printed sideways read poorly with the page-layout mode (the
+page is kept `partial` and in the viewer); cursive is not read at all.
+
 ## Known limits and what would change them
 
 - **Handwriting.** The local reader does not read cursive (tesseract's mean confidence on the 1880s

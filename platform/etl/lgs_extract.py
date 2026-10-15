@@ -38,7 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lgs_returnlog import ledger_legal  # noqa: E402  (reads prose too: "Section 21, Block 35, Township 3 North" as the index's SEC 21 BLK 35 T3N)
 
-EXTRACT = "extract-4"
+EXTRACT = "extract-5"
 READABLE = {"transcribed", "partial"}
 
 TITLE_WORDS = (r"DEED|LEASE|ASSIGNMENT|RELEASE|AFFIDAVIT|TRUST|LIEN|AGREEMENT|RATIFICATION|EASEMENT|RIGHT[- ]OF[- ]WAY|POWER OF ATTORNEY|"
@@ -49,7 +49,7 @@ TITLE = re.compile(rf"^[^a-z]{{0,6}}(?:[A-Z][A-Z,.&'/-]*\s+){{0,7}}(?:{TITLE_WOR
 KNOW_ALL = re.compile(r"KNOW\s+ALL\s+(?:MEN|PERSONS)\s+BY\s+THESE\s+PRESENTS", re.I)
 # the clerk's filing or recording stamp. Not "recorded in Volume 982, Page 99" or "Official Public Records of":
 # those are how one instrument cites another, and they turn up mid-text
-END = re.compile(r"FILED\s+FOR\s+RECORD|^\s*FILED\s*[:;&]|^\s*RECORDED\s*[:;]|DULY\s+RECORDED|instrument\s+was\s+FILED|"
+END = re.compile(r"FILED\s+FOR\s+RECORD|^\W{0,3}[FP]ILED\s*[:;&]|^\s*RECORDED\s*[:;]|DULY\s+RECORDED|instrument\s+was\s+FILED|"
                  r"County\s+Clerk,?\s+Martin\s+County", re.I)
 
 NOTICE = re.compile(r"NOTICE\s+OF\.?\s+CONFIDENTIALITY|CONFIDENTIALITY\s+RIGHTS", re.I)
@@ -72,8 +72,8 @@ def stamp_lines(lines: list | None) -> set:
 
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec"
 DATE = re.compile(rf"(?:(\d{{1,2}})(?:st|nd|rd|th)?\s+day\s+of\s+({MONTHS})\.?,?\s*(?:A\.?\s*D\.?,?\s*)?(\d{{4}})|({MONTHS})\.?\s+(\d{{1,2}}),?\s+(\d{{4}})|\b(\d{{1,2}})/(\d{{1,2}})/(\d{{2,4}})\b)", re.I)
-DATE_KIND = [("acknowledged", re.compile(r"acknowledg|before\s+me|notary|personally\s+appeared", re.I)),
-             ("filed", re.compile(r"\bfiled\b", re.I)), ("recorded", re.compile(r"\brecorded\b", re.I)),
+DATE_KIND = [("acknowledged", re.compile(r"acknowledg|before\s+me|notary|personally\s+appeared|given\s+under\s+my\s+hand\s+and\s+seal", re.I)),
+             ("filed", re.compile(r"\bfiled\b|\bPILED\b", re.I)), ("recorded", re.compile(r"\brecorded\b", re.I)),
              ("effective", re.compile(r"effective", re.I)),
              ("executed", re.compile(r"executed|witness\s+(?:my|our)\s+hand|dated|signed|this\s+instrument|made\s+(?:and\s+entered\s+)?(?:into\s+)?(?:on|this)", re.I))]
 MONEY = re.compile(r"\$\s?([\d,]+(?:\.\d{2})?)")
@@ -360,7 +360,8 @@ def extract(seg: dict) -> dict:
         fields.append(f)
     for m in DATE.finditer(text):
         ctx = text[max(0, m.start() - 160):m.start()]
-        kind = next((k for k, rx in DATE_KIND if rx.search(ctx)), "date (kind not stated near it)")
+        cues = [(max(x.end() for x in rx.finditer(ctx)), k) for k, rx in DATE_KIND if rx.search(ctx)]
+        kind = max(cues)[1] if cues else "date (kind not stated near it)"           # the cue nearest the date says what it is
         add("date", m.group(0), m.start(), m.end(), "date", kind=kind, value_iso=_iso(m))
     for m in CONSIDERATION.finditer(text):
         add("consideration_stated", re.sub(r"\s+", " ", m.group(1)).strip(), m.start(), m.end(), "consideration",

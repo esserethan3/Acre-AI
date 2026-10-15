@@ -1,5 +1,5 @@
 {
- "built": "2026-10-15 20:28",
+ "built": "2026-10-15 20:38",
  "index_entries": 347085,
  "by_status": {
   "pending": 341156,
@@ -27,7 +27,7 @@
  "volumes_read": 4,
  "volumes_delivered": 1777,
  "scanned_without_index_entry": {
-  "possible instrument start inside the range of an indexed one": 11
+  "possible instrument start inside the range of an indexed one": 34
  },
  "note": "entries stay pending until a candidate volume is read; an instrument without an index entry is counted among volumes read only"
 }

@@ -147,6 +147,16 @@ def _property_files(county: str) -> list[str]:
     return [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith(".json")] if os.path.isdir(d) else []
 
 
+def _placeable(u: dict) -> bool:
+    """A description that could place land by itself: an abstract, a survey, or a section with block and township."""
+    return bool(u["abstract"] or u["survey"] or (u["sections"] and re.search(r"\bT\d", u["block"] or "")))
+
+
+def _consistent(u: dict, keys: list) -> bool:
+    """The description names one of the tract's sections, in its block where it names one."""
+    return any(sec and sec in u["sections"] and (not u["block"] or not blk or u["block"].split()[0] == blk.split()[0]) for _, _, sec, blk, _ in keys)
+
+
 def tract_links(county: str, all_docs: list[dict], by_index: dict, review: list) -> tuple[list, list]:
     """Each instrument's tracts: from its index entry (the property file's match) and from the land its own text names."""
     import instruments as I
@@ -182,6 +192,7 @@ def tract_links(county: str, all_docs: list[dict], by_index: dict, review: list)
                     cur = text_hits.get(apn)
                     if cur is None or (level == "section" and cur["level"] == "survey"):
                         text_hits[apn] = {"page_id": f.get("page_id"), "lines": f.get("lines"), "as_written": f["value"][:200], "why": m["why"], "level": level}
+        placeable = [f for f in lands if _placeable(I._unit(f["parsed"]))]
         idx_hits: dict = {}
         for iid in d.get("index_ids") or []:
             for apn, label, why in by_inst.get(iid, []):
@@ -192,12 +203,17 @@ def tract_links(county: str, all_docs: list[dict], by_index: dict, review: list)
                 status = "names_only"
             elif ix and ix[0] in ("EXACT", "ABSTRACT") and tx:
                 status = "corroborated"
-            elif ix and ix[0] in ("EXACT", "ABSTRACT") and lands:
-                status = "conflict"
+            elif ix and ix[0] in ("EXACT", "ABSTRACT") and placeable and not any(_consistent(I._unit(f["parsed"]), keys.get(apn, [])) for f in lands):
+                status = "conflict"                                         # its text names land that can be placed, and none of it is this tract
             elif not ix and tx and tx["level"] == "survey":
                 status = "same_survey_only"                                 # its text names the survey, not which part: not a tract link
             else:
                 status = "candidate"
+            if status == "candidate" and ix and not tx and lands:
+                cons = next((f for f in lands if _consistent(I._unit(f["parsed"]), keys.get(apn, []))), None)
+                if cons:
+                    tx = {"page_id": cons.get("page_id"), "lines": cons.get("lines"), "as_written": cons["value"][:200],
+                          "why": "its text names the tract's section and block, without the survey or township that would place it", "level": "consistent"}
             e = {"doc_id": d["doc_id"], "apn": apn, "status": status,
                  "index": {"index_id": ix[2], "match": ix[0], "why": ix[1]} if ix else None,
                  "text": tx, "text_lands": len(lands)}

@@ -123,6 +123,11 @@ try:
     check("a filing date is a filing date", dates.get("filed") == "1950-03-03", dates)
     t = E.extract({"lines": [("X#p1", 0, 90, "recorded in Volume 42, Page 119 of the Deed Records of Martin County, 160 acres, more or less")],
                    "kind": "instrument", "pages": ["X#p1"], "start": ["X#p1", 0]})
+    t2 = E.extract({"lines": [("X#p1", 0, 90, "Given under my hand and seal of office this 4th day of May 1948. Jim Tom Notary Public, Martin County, Texas."),
+                              ("X#p1", 1, 90, "PILED: June 25, 1948 at 9:25 A.M.")], "kind": "instrument", "pages": ["X#p1"], "start": ["X#p1", 0]})
+    kinds = {f["value_iso"]: f["kind"] for f in t2["fields"] if f["key"] == "date"}
+    check("a date's kind is the cue nearest it (a filing stamp after a notary's block), the reader's P for F included",
+          kinds.get("1948-06-25") == "filed" and kinds.get("1948-05-04") == "acknowledged", kinds)
     ref = [f for f in t["fields"] if f["key"] == "reference"]
     check("a reference to another record, with its series", ref and ref[0]["volume"] == "42" and ref[0]["page"] == "119" and "Deed" in (ref[0]["record_series"] or ""), ref)
     check("stated acreage is labelled as stated", any(f["key"] == "acres_stated" and f["basis"] == "stated in the instrument" for f in t["fields"]))

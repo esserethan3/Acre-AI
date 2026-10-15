@@ -1,0 +1,129 @@
+{
+ "built": "2026-10-15 20:38",
+ "pages": [
+  {
+   "page_id": "Sa65297ef75a3#p360",
+   "page_kind": "typed, modern (2020s), clean",
+   "review_kind": "model",
+   "read_by": "the assistant reading the page image in the session (a model reading: not a human check, and not independent of other model readings)",
+   "machine_status": "transcribed",
+   "machine_conf": 95.4,
+   "reference_words": 109,
+   "word_recall": 1.0,
+   "wer": 0.0,
+   "cer": 0.0,
+   "fields": [
+    {
+     "key": "reference",
+     "volume": "181",
+     "page": "203",
+     "found": true
+    },
+    {
+     "key": "reference",
+     "volume": "181",
+     "page": "215",
+     "found": true
+    }
+   ]
+  },
+  {
+   "page_id": "S206b2ce8a987#p351",
+   "page_kind": "typed, 1990 (typewriter), signatures and stamps",
+   "review_kind": "model",
+   "read_by": "the assistant reading the page image in the session (a model reading: not a human check, and not independent of other model readings)",
+   "machine_status": "transcribed",
+   "machine_conf": 92.4,
+   "reference_words": 102,
+   "word_recall": 0.99,
+   "wer": 0.363,
+   "cer": 0.361,
+   "fields": [
+    {
+     "key": "date",
+     "value_iso": "1990-12-05",
+     "found": true
+    }
+   ]
+  },
+  {
+   "page_id": "Sd7632d4e4cff#p332",
+   "page_kind": "typed, 1948 (typewriter), ruled book page with margin marks",
+   "review_kind": "model",
+   "read_by": "the assistant reading the page image in the session (a model reading: not a human check, and not independent of other model readings)",
+   "machine_status": "transcribed",
+   "machine_conf": 89.3,
+   "reference_words": 219,
+   "word_recall": 0.968,
+   "wer": 0.059,
+   "cer": 0.02,
+   "fields": [
+    {
+     "key": "date",
+     "value_iso": "1948-06-25",
+     "kind": "filed",
+     "found": true
+    },
+    {
+     "key": "date",
+     "value_iso": "1948-04-26",
+     "found": true
+    }
+   ]
+  },
+  {
+   "page_id": "Sb7d9c2cd7989#p341",
+   "page_kind": "cursive, 1885 (pen), a land patent recorded",
+   "review_kind": "model",
+   "read_by": "the assistant reading the page image in the session (a model reading: not a human check, and not independent of other model readings)",
+   "machine_status": "handwriting_unreadable",
+   "machine_conf": 33.5,
+   "reference_words": 159,
+   "word_recall": 0.025,
+   "wer": 0.975,
+   "cer": 0.708,
+   "fields": []
+  },
+  {
+   "page_id": "Sa65297ef75a3#p147",
+   "page_kind": "typed table, printed sideways (rotated 90 degrees)",
+   "review_kind": "model",
+   "read_by": "the assistant reading the page image in the session (a model reading: not a human check, and not independent of other model readings)",
+   "machine_status": "partial",
+   "machine_conf": 52.3,
+   "reference_words": 78,
+   "word_recall": 0.372,
+   "wer": 0.628,
+   "cer": 0.581,
+   "fields": []
+  }
+ ],
+ "summary": {
+  "model reference, pages the machine called handwriting_unreadable": {
+   "pages": 1,
+   "word_recall": 0.025,
+   "wer": 0.975,
+   "cer": 0.708,
+   "fields_found": "0 of 0"
+  },
+  "model reference, pages the machine called partial": {
+   "pages": 1,
+   "word_recall": 0.372,
+   "wer": 0.628,
+   "cer": 0.581,
+   "fields_found": "0 of 0"
+  },
+  "model reference, pages the machine called transcribed": {
+   "pages": 3,
+   "word_recall": 0.986,
+   "wer": 0.141,
+   "cer": 0.127,
+   "fields_found": "5 of 5"
+  }
+ },
+ "human_reviews": {
+  "count": 0,
+  "verdicts": {}
+ },
+ "basis": "Model references measure the local reader against another machine's reading of the same image; they show where the reader fails (cursive, tables, margins), not verified accuracy. Human references and human reviews are reported apart and are the only verification; none of the extracted values is called verified without one."
+}

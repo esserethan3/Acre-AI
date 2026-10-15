@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Fortune, Gordon, In Re: #1 + #2 Wells",
@@ -268,9 +268,9 @@
    "page": "508"
   },
   {
-   "grantor": "Fortson, Ben J. (In Re: William Wade Mecker? Testamentary Trust)",
+   "grantor": "Fortson, Ben J. (In Re: William Wade Meeker Testamentary Trust)",
    "surname": "Fortson",
-   "given": "Ben J. (In Re: William Wade Mecker? Testamentary Trust)",
+   "given": "Ben J. (In Re: William Wade Meeker Testamentary Trust)",
    "grantee": "The Public",
    "legal": "See Record",
    "acres": "",

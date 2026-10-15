@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Jones, B. F., aka Frank, et al",
@@ -291,7 +291,7 @@
    "inst_date": "1 16 90",
    "file_date": "3 22 90",
    "book": "318",
-   "page": "419?"
+   "page": "409"
   },
   {
    "grantor": "Johnson, J. J.? + Michelle Ann, et al",
@@ -450,5 +450,5 @@
    "page": "385"
   }
  ],
- "notes": "J tab (Jo-), third page; one row (Johnson, Wanda Lynn / K. C. Langham, Deed of Partial Distrib. 322/231) struck 'Error' here and entered under Langham on page 202; the Perkins appointment reads 318/419 here and 318/409 on page 136; the Patricia Jones/Hall mineral deed grantee reads Jerry E. Hall here and Jerry E. Jones on page 146; the Johnston O+GL instrument date reads 11 11 90 against a 10 3 90 filing (as on page 128); lower rows blank"
+ "notes": "J tab (Jo-), third page; one row (Johnson, Wanda Lynn / K. C. Langham, Deed of Partial Distrib. 322/231) struck 'Error' here and entered under Langham on page 202; the Perkins appointment page reads 419 here, taken as 409 (pages 136 and 236); the Patricia Jones/Hall mineral deed grantee reads Jerry E. Hall here and Jerry E. Jones on page 146; the Johnston O+GL instrument date reads 11 11 90 against a 10 3 90 filing (as on page 128); lower rows blank"
 }

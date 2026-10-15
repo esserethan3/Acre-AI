@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Colonial Royalties Co.",
@@ -200,7 +200,7 @@
    "inst_date": "11 14 88",
    "file_date": "2 21 89",
    "book": "306",
-   "page": "203?"
+   "page": "203"
   },
   {
    "grantor": "Cole Oil + Gas Properties, et al",
@@ -458,7 +458,7 @@
    "acres": "",
    "kind": "Assign. + B.O.S.",
    "inst_date": "2 1 89",
-   "file_date": "6? 1 89",
+   "file_date": "5 30 89",
    "book": "309",
    "page": "189"
   },

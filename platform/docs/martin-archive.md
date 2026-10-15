@@ -173,6 +173,29 @@ machine stops keeps its pages in `cad_local/ocr_work/<source_id>.partial.jsonl` 
 new machine it is read again from its first page. The duplicate-scan store and the portal's archive database
 are rebuilt from the committed results.
 
+### On a machine with more processors
+
+The pages are independent of one another, so the run scales with processors. `lgs_bigrun.sh` runs several
+readers, each taking its share of the queue (`lgs_ocr.py --shard k/n`, by a hash of the file's id, so no file is
+read twice) and downloading its next file while it reads one (`--prefetch`); every round (an hour by default)
+it assembles, reconciles, links and scores, then commits and pushes. It stops when the queue is empty, or after
+two rounds that read nothing.
+
+    ACRE_LGS_LINK='<the share link>' platform/etl/lgs_bigrun.sh Martin 1 2 4      # 8 processors: 2 readers x 4 workers
+    ACRE_LGS_LINK='<the share link>' platform/etl/lgs_bigrun.sh Martin 1 4 15     # 64 processors: 4 readers x 15 workers
+
+A fresh machine first builds `cad_local/Martin.instruments.json` (the index the anchors need) from the
+delivery's `OPR Index` and `Updated OPR Indexes` folders and the index-book readings in the repository. The
+tract links need the property files (`cad_local/property_files`, built from the county's parcel file, not in
+the repository); a machine without them keeps the tract links already committed and rebuilds the rest.
+
+`gcp_startup.sh` does all of this on a Google Cloud VM (Ubuntu 24.04, the same tesseract 5.3.4). The share link
+and a GitHub token are given as instance metadata (`acre-lgs-link`, `github-token`), never kept in the
+repository; `readers` and `workers` size the run; the VM powers off when the run ends. A free-trial account
+allows 8 vCPUs at a time (`n2d-highcpu-8`, readers=2, workers=4: about twice this session's rate, around the
+clock); a paid account can use 64 (`n2d-highcpu-64`, readers=4, workers=15). Only one machine should read at a
+time: two would read the same files.
+
 ## Known limits and what would change them
 
 - **Handwriting.** The local reader does not read cursive (tesseract's mean confidence on the 1880s

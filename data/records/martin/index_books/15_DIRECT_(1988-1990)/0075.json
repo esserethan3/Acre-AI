@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Dickenson, Earl D., et al",
@@ -242,9 +242,9 @@
    "page": "385"
   },
   {
-   "grantor": "Deavenport, Bob (In Re: Betty Jo Ringhoffer?, Dec'd), et al",
+   "grantor": "Deavenport, Bob (In Re: Betty Jo Ringhoffer, Dec'd), et al",
    "surname": "Deavenport, et al",
-   "given": "Bob (In Re: Betty Jo Ringhoffer?, Dec'd)",
+   "given": "Bob (In Re: Betty Jo Ringhoffer, Dec'd)",
    "grantee": "The Public",
    "legal": "See Record",
    "acres": "",

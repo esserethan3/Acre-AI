@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 61,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dove, et al, Gregory L.",
+   "grantor": "James C. Henry",
+   "kind": "Assign of BOS",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dashier, Hartense",
+   "grantor": "Lupe Moreno, et ux",
+   "kind": "DT",
+   "inst_date": "6 26 91",
+   "file_date": "7 2 91",
+   "file_time": "",
+   "book": "7",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doyle, et ux, Curtis",
+   "grantor": "Wayne D. Stroud, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 16 91",
+   "file_date": "7 18 91",
+   "file_time": "",
+   "book": "8",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dashier, Hartense",
+   "grantor": "Kannon Mayberry",
+   "kind": "D.T.",
+   "inst_date": "7 15 91",
+   "file_date": "7 19 91",
+   "file_time": "",
+   "book": "8",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Darr, et al, Harold E.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial Assignment",
+   "inst_date": "12 1 90",
+   "file_date": "9 3 91",
+   "file_time": "",
+   "book": "9",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Darr, et al, Melvin G.",
+   "grantor": "Tom Brown Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "12 1 90",
+   "file_date": "9 3 91",
+   "file_time": "",
+   "book": "9",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dorlandc, Deceased, Arnett",
+   "grantor": "In Re: Estate of",
+   "kind": "Ck Probate Proceedings",
+   "inst_date": "9 23 91",
+   "file_date": "9 24 91",
+   "file_time": "",
+   "book": "10",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dashier, Hartense",
+   "grantor": "Isabel d. Barboza",
+   "kind": "D.T.",
+   "inst_date": "10 18 91",
+   "file_date": "10 18 91",
+   "file_time": "",
+   "book": "11",
+   "page": "140",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Darr, et al, Harold E., Deceased",
+   "grantor": "In The Matter of The Estate of",
+   "kind": "Ck Probate Proceedings",
+   "inst_date": "1 7 92",
+   "file_date": "1 13 92",
+   "file_time": "",
+   "book": "13",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dossett, Deceased, Charles Henry",
+   "grantor": "In Re: Estate of",
+   "kind": "Ck Probate Proceedings",
+   "inst_date": "7 21 92",
+   "file_date": "7 30 92",
+   "file_time": "",
+   "book": "20",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dowden, etux, Derek",
+   "grantor": "Max Alvis Fisher, A-I-F, et al",
+   "kind": "W.D.",
+   "inst_date": "9 15 92",
+   "file_date": "9 18 92",
+   "file_time": "",
+   "book": "22",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dashier, Hartense",
+   "grantor": "James L. McGilvray, Substitute Trustee",
+   "kind": "Trustee's Deed",
+   "inst_date": "10 6 92",
+   "file_date": "10 6 92",
+   "file_time": "",
+   "book": "22",
+   "page": "580",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dashier, Hartense",
+   "grantor": "Judy Ann Thompson",
+   "kind": "W.D.",
+   "inst_date": "10 5 92",
+   "file_date": "10 9 92",
+   "file_time": "",
+   "book": "22",
+   "page": "742",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dashier, Hartense",
+   "grantor": "Mary Lou Rodriguez, et al",
+   "kind": "D.T.",
+   "inst_date": "10 6 92",
+   "file_date": "10 12 92",
+   "file_time": "",
+   "book": "22",
+   "page": "762",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dossett, Verna Inez Sellers",
+   "grantor": "Verna Inez Sellers Dossett, aka Inez Sellers Dossett, Ind. Exec. et al",
+   "kind": "W.D.",
+   "inst_date": "10 28 92",
+   "file_date": "10 30 92",
+   "file_time": "",
+   "book": "23",
+   "page": "359",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Official Public Records, Martin County, Texas; page number 71. Entries are in the D section. Land description column says 'See Record' on every line. Acreage column blank. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1576,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 167,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mc Merries, et ux, Billy Ray",
+   "grantor": "Atlantic Richfield Co, et al",
+   "kind": "Release of Lease",
+   "inst_date": "1 11 91",
+   "file_date": "2 15 91",
+   "file_time": "",
+   "book": "2",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMurry, etal, Fred",
+   "grantor": "Texas Commerce Bank-Beaumont, N.A. Ind Exec, etal",
+   "kind": "Exec. M.D.",
+   "inst_date": "2 28 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "3",
+   "page": "858",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McManemin, et al, Wm. Casey, Ag+A-I-F",
+   "grantor": "Forest Oil & Gas Co a Delaware Corp, etal",
+   "kind": "Corr. Assign. BOS & Conv.",
+   "inst_date": "7 18 90",
+   "file_date": "5 2 91",
+   "file_time": "",
+   "book": "5",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McNeil, etal, Robert J. A-T-F",
+   "grantor": "BH Petroleum Co. Inc, et al",
+   "kind": "Corr. Assign. & Conv.",
+   "inst_date": "4 6 90",
+   "file_date": "8 29 91",
+   "file_time": "",
+   "book": "9",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mc Mahan, et al, Joanna E., A-I-F & Trustee",
+   "grantor": "James C. Epley",
+   "kind": "Gen. Durable P/A",
+   "inst_date": "8 30 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mc Mahan, et al, Joanna E., Trustee",
+   "grantor": "J. C. Epley",
+   "kind": "B.O.S.",
+   "inst_date": "8 30 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mc Mahan, etal, Joanna E., Trustee",
+   "grantor": "James C. Epley",
+   "kind": "W.D.",
+   "inst_date": "8 30 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMillan, et al, Harry L., dba Mc Millan Printing & Office Supply",
+   "grantor": "Resolution Trust Corp, as Receiver For First Bankers Trust & Savings Assn FA, etal",
+   "kind": "Special W.D.",
+   "inst_date": "9 27 91",
+   "file_date": "10 3 91",
+   "file_time": "",
+   "book": "10",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMillan, et al, Alta Valene, dba Mc Millan Printing & Ofc. Supply",
+   "grantor": "Resolution Trust Corp, as Receiver for First Bankers Trust & Savings Assn FA, etal",
+   "kind": "Special W.D.",
+   "inst_date": "9 27 91",
+   "file_date": "10 3 91",
+   "file_time": "",
+   "book": "10",
+   "page": "604",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McMorrin, Don",
+   "grantor": "B.R. McMorrin",
+   "kind": "W.D.",
+   "inst_date": "4 10 91",
+   "file_date": "10 21 91",
+   "file_time": "",
+   "book": "11",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mc Mahan, etal, Joanna E., Co-Trustee",
+   "grantor": "James C. Epley, etal",
+   "kind": "Revocable Trust Agr.",
+   "inst_date": "9 6 91",
+   "file_date": "2 26 92",
+   "file_time": "",
+   "book": "15",
+   "page": "219",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 37, Reverse General Index to Official Public Records, Martin County, Texas (grantee index, Mc names). Columns include Description of Land (See Record in all rows, put in remarks), No. of Acres blank. No hour/min columns. Handwriting is hard to read, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1384,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

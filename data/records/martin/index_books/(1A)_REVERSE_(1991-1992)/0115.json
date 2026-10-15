@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 115,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Herzog, et al, Frances L.",
+   "grantor": "Frances L. Herzog, et al",
+   "kind": "DT",
+   "inst_date": "2 13 89",
+   "file_date": "4 24 91",
+   "file_time": "",
+   "book": "5",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herndon, Harold D.",
+   "grantor": "Harold D Herndon and Co.",
+   "kind": "Assign",
+   "inst_date": "10 31 90",
+   "file_date": "5 7 91",
+   "file_time": "",
+   "book": "5",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hise, et al, Iola",
+   "grantor": "W.D.W. Operators, Inc, et al",
+   "kind": "Row Agree.",
+   "inst_date": "",
+   "file_date": "5 23 91",
+   "file_time": "",
+   "book": "6",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hise, et al, Iola",
+   "grantor": "Max Richards, et al",
+   "kind": "Surface Use Agree.",
+   "inst_date": "",
+   "file_date": "5 23 91",
+   "file_time": "",
+   "book": "6",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hirsch, et al, L.",
+   "grantor": "Amoco Production Co.",
+   "kind": "PIA",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herndon, et al, Eldon F.",
+   "grantor": "Nations Bank of Texas N.A., et al",
+   "kind": "Release of Lien",
+   "inst_date": "1 9 92",
+   "file_date": "1 28 92",
+   "file_time": "",
+   "book": "14",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herndon, et al, Mary F.",
+   "grantor": "Nations Bank of Texas N.A., et al",
+   "kind": "Release of Lien",
+   "inst_date": "1 9 92",
+   "file_date": "1 28 92",
+   "file_time": "",
+   "book": "14",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herren, et al, Ila Mae",
+   "grantor": "Amerada Hess Corp, et al",
+   "kind": "Release O&GL",
+   "inst_date": "9 15 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herren, et al, Alfred",
+   "grantor": "Amerada Hess Corp, et al",
+   "kind": "Release O&GL",
+   "inst_date": "9 15 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hesey, Genevieve S.",
+   "grantor": "Susan E. Hyatt",
+   "kind": "Assign O/R",
+   "inst_date": "10 1 92",
+   "file_date": "11 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "645",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 63 of Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Remaining lines are blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1060,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

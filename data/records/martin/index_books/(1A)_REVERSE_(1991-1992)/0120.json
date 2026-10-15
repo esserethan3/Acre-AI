@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 120,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial Assignment",
+   "inst_date": "10 1 90",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 1 90",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 1 90",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 1 90",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 1 90",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt, Deceased, Richard Lee",
+   "grantor": "Estate of",
+   "kind": "Exemplified Copy of Prob. Pro.",
+   "inst_date": "4 9 91",
+   "file_date": "4 15 91",
+   "file_time": "",
+   "book": "5",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "11 1 90",
+   "file_date": "5 6 91",
+   "file_time": "",
+   "book": "5",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunt Trust, et al, Jeanne Edna",
+   "grantor": "NCNB Texas Natl Bank, Trustee, et al",
+   "kind": "O&GL",
+   "inst_date": "4 23 91",
+   "file_date": "6 5 91",
+   "file_time": "",
+   "book": "6",
+   "page": "622",
+   "remarks": "See Record; Dated May 20, 1991"
+  },
+  {
+   "grantee": "Hulbut, Lela & William Trust",
+   "grantor": "Lela B. William Hulbut",
+   "kind": "Mineral Deed",
+   "inst_date": "6 7 91",
+   "file_date": "6 14 91",
+   "file_time": "",
+   "book": "6",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Part. Assign.",
+   "inst_date": "12 1 90",
+   "file_date": "9 3 91",
+   "file_time": "",
+   "book": "9",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc., et al",
+   "kind": "Correction Partial Assign.",
+   "inst_date": "11 30 90",
+   "file_date": "10 21 91",
+   "file_time": "",
+   "book": "11",
+   "page": "164",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc., et al",
+   "kind": "Correction Partial Assign.",
+   "inst_date": "10 1 90",
+   "file_date": "10 21 91",
+   "file_time": "",
+   "book": "11",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hurt, et al, Clint",
+   "grantor": "Clint Hurt and Associates, Inc.",
+   "kind": "Assignment",
+   "inst_date": "5 1 92",
+   "file_date": "5 20 92",
+   "file_time": "",
+   "book": "18",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hurt, et al, Clint",
+   "grantor": "Clint Hurt & Associates, Inc.",
+   "kind": "Assignment",
+   "inst_date": "5 1 92",
+   "file_date": "5 28 92",
+   "file_time": "",
+   "book": "18",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hurt, et al, Clint",
+   "grantor": "Clint Hurt & Associates, Inc.",
+   "kind": "Correct. Assign.",
+   "inst_date": "5 1 92",
+   "file_date": "6 4 92",
+   "file_time": "",
+   "book": "18",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hurst, et al, Judy Brashers",
+   "grantor": "Gene L. Duke, Ind. Exec. et al",
+   "kind": "Mineral Deed",
+   "inst_date": "8 3 92",
+   "file_date": "8 11 92",
+   "file_time": "",
+   "book": "20",
+   "page": "600",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hurt, et al, Clint",
+   "grantor": "Clint Hurt & Associates, Inc.",
+   "kind": "Assign",
+   "inst_date": "9 1 92",
+   "file_date": "9 8 92",
+   "file_time": "",
+   "book": "21",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hurt, et al, Clint",
+   "grantor": "Clint Hurt & Associates, Inc.",
+   "kind": "Assign",
+   "inst_date": "10 1 92",
+   "file_date": "10 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "44",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71 of Reverse General Index to Official Public Records, Martin County, Texas. Columns include description of land and acres (mostly 'See Record'/blank). No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1937,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

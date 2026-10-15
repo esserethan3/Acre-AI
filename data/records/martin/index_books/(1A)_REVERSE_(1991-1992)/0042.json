@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 42,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cowden, etal, J. Coley, Trustee",
+   "grantor": "Olive V. Cowden, Ind. Co-Exec, etal",
+   "kind": "Distris. Deed",
+   "inst_date": "10 1 92",
+   "file_date": "12 17 92",
+   "file_time": "",
+   "book": "24",
+   "page": "432",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53 at top left. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Only the first ruled line has an entry; the rest are blank. The grantee surname is 'Cowden, etal' and the given name column reads 'J. Coley, Trustee' (reading uncertain). The description column reads 'See Record'. Tab markers appear at the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 259,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

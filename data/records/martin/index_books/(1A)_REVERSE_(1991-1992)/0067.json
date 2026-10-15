@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 67,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dodge Jones Foundation, et al",
+   "grantor": "Baytech, Inc.",
+   "kind": "Assign BOS & Convey.",
+   "inst_date": "12 1 91",
+   "file_date": "2 6 92",
+   "file_time": "",
+   "book": "14",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "American Exploration Prod. Co., et al",
+   "kind": "Assign, BOS & Convey.",
+   "inst_date": "1 1 92",
+   "file_date": "2 27 92",
+   "file_time": "",
+   "book": "15",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D.M.V. Inc, et al",
+   "grantor": "O'Neill Properties, Ltd., et al",
+   "kind": "Corr. Assign O&GL",
+   "inst_date": "2 24 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dela Minerals, Inc.",
+   "grantor": "Jerry Covington, Trustee",
+   "kind": "Roy Deed",
+   "inst_date": "3 11 92",
+   "file_date": "3 17 92",
+   "file_time": "",
+   "book": "16",
+   "page": "12",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "Smith Assoc., et al",
+   "kind": "Assign.",
+   "inst_date": "1 1 92",
+   "file_date": "3 23 92",
+   "file_time": "",
+   "book": "16",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "New Operating Co.",
+   "kind": "Assign, BOS & Convey.",
+   "inst_date": "2 1 92",
+   "file_date": "3 23 92",
+   "file_time": "",
+   "book": "16",
+   "page": "298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "Charles V. Ashley",
+   "kind": "Assign.",
+   "inst_date": "3 1 92",
+   "file_date": "4 15 92",
+   "file_time": "",
+   "book": "17",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dinero Operating Company, et al (fka Venicat Resources, Inc.) et al",
+   "grantor": "Bill Mathis, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "5 8 92",
+   "file_date": "5 28 92",
+   "file_time": "",
+   "book": "18",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Diverse Energy Investment, Inc.",
+   "grantor": "Nations Bank of Texas N.A.",
+   "kind": "Release of Mtg.",
+   "inst_date": "5 1 92",
+   "file_date": "6 8 92",
+   "file_time": "",
+   "book": "19",
+   "page": "30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Diverse Energy Investment, a/k/a GP",
+   "grantor": "Diverse Energy Invest. Inc.",
+   "kind": "Assign BOS & Convey.",
+   "inst_date": "1 1 92",
+   "file_date": "6 8 92",
+   "file_time": "",
+   "book": "19",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DMF, Inc., et al",
+   "grantor": "Collet Oil Ventures, Inc., et al",
+   "kind": "Stip. of Int. & Prob. Convey.",
+   "inst_date": "10 1 88",
+   "file_date": "6 17 92",
+   "file_time": "",
+   "book": "19",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devon Energy Corp, et al",
+   "grantor": "Hondo Oil & Gas Co., et al",
+   "kind": "Assign & Convey.",
+   "inst_date": "12 31 91",
+   "file_date": "7 6 92",
+   "file_time": "",
+   "book": "20",
+   "page": "1",
+   "remarks": "Indiv & as G.P."
+  },
+  {
+   "grantee": "Devon Energy Partners, Ltd. Prtnrs, et al",
+   "grantor": "Hondo Oil & Gas Co., et al",
+   "kind": "Assign & Convey.",
+   "inst_date": "12 31 91",
+   "file_date": "7 6 92",
+   "file_time": "",
+   "book": "20",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devon Energy Corp, et al",
+   "grantor": "Hondo Oil & Gas Co., et al",
+   "kind": "Assign & Convey.",
+   "inst_date": "12 31 91",
+   "file_date": "7 6 92",
+   "file_time": "",
+   "book": "20",
+   "page": "12",
+   "remarks": "Indiv. & as G.P."
+  },
+  {
+   "grantee": "Devon Energy Partners, Ltd. Prtnrs, et al",
+   "grantor": "Hondo Oil & Gas Co., et al",
+   "kind": "Assign & Assign",
+   "inst_date": "12 31 91",
+   "file_date": "7 6 92",
+   "file_time": "",
+   "book": "20",
+   "page": "12",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dail C. West Ltd. Prtshp, et al",
+   "grantor": "LaWayne E. Jones, et al",
+   "kind": "Mem. Prtshp Agree & SA",
+   "inst_date": "5 8 92",
+   "file_date": "7 29 92",
+   "file_time": "",
+   "book": "20",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devon Energy Corp",
+   "grantor": "Parker & Parsley Development Co., et al",
+   "kind": "Part. Assign O&GL",
+   "inst_date": "11 1 91",
+   "file_date": "9 4 92",
+   "file_time": "",
+   "book": "21",
+   "page": "424",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dinero Energy Corp.",
+   "grantor": "W. H. Thams, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "9 1 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dinero Energy Corp.",
+   "grantor": "W. B. Collins, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "9 1 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "540",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodge Jones Foundation, et al",
+   "grantor": "Collins & Ware, Inc.",
+   "kind": "Assign, BOS & Convey.",
+   "inst_date": "9 1 92",
+   "file_date": "10 7 92",
+   "file_time": "",
+   "book": "22",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodge Jones Foundation, et al",
+   "grantor": "Baytech, Inc.",
+   "kind": "Assign, BOS & Convey.",
+   "inst_date": "9 1 92",
+   "file_date": "10 7 92",
+   "file_time": "",
+   "book": "22",
+   "page": "686",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Devon Energy Corp. (Nevada)",
+   "grantor": "EOG (Texas) Inc., et al",
+   "kind": "Assign, Convey & BOS",
+   "inst_date": "10 1 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "158",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 83 of Reverse General Index to Official Public Records, Martin County, Texas (grantee index, D entries). Description column reads 'See Record' on every line; recorded in remarks. No filing time column. Lower half of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 2437,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

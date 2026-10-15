@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 6,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ashley, et ux, Jimmy Neal",
+   "grantor": "Edna P. Haynes",
+   "kind": "Warranty Deed",
+   "inst_date": "3 28 91",
+   "file_date": "5 6 91",
+   "file_time": "",
+   "book": "5",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arguello, Cruz",
+   "grantor": "Dan Saunders Sheriff-Martin Co.Tx",
+   "kind": "Sheriff's Deed",
+   "inst_date": "7 20 76",
+   "file_date": "7 12 91",
+   "file_time": "",
+   "book": "7",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arrington, David H.",
+   "grantor": "NCNB Texas Nat'l Bank, Trustee, et al",
+   "kind": "Amend. O&GL",
+   "inst_date": "9 11 90",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arrington, David H.",
+   "grantor": "Nancy Breedlove Singleton, et al",
+   "kind": "Amend O&GL",
+   "inst_date": "9 11 90",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "554",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arrington, David H.",
+   "grantor": "Virginia Breedlove, et al",
+   "kind": "Amend O&GL",
+   "inst_date": "9 11 90",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arrington, David H.",
+   "grantor": "Evelyn V. Breedlove, et al",
+   "kind": "Amend O&GL",
+   "inst_date": "9 11 90",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "556",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arrington, David H.",
+   "grantor": "Mary Ann Breedlove Holdrege, et al",
+   "kind": "Amend O&GL",
+   "inst_date": "9 11 90",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arrington, David H.",
+   "grantor": "F.D. Breedlove, Jr., et al",
+   "kind": "Amend O&GL",
+   "inst_date": "9 11 90",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "558",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashley, Lawrence Allen",
+   "grantor": "Zilla Ashley",
+   "kind": "W.D.",
+   "inst_date": "1 15 91",
+   "file_date": "10 8 91",
+   "file_time": "",
+   "book": "10",
+   "page": "691",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashley, Lawrence Allen",
+   "grantor": "Zilla Ashley",
+   "kind": "Mineral Deed",
+   "inst_date": "1 15 91",
+   "file_date": "10 8 91",
+   "file_time": "",
+   "book": "10",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashley, Albert Ray",
+   "grantor": "Zilla Ashley",
+   "kind": "W.D.",
+   "inst_date": "1 15 91",
+   "file_date": "10 8 91",
+   "file_time": "",
+   "book": "10",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashley, Albert Ray",
+   "grantor": "Zilla Ashley",
+   "kind": "Mineral Deed",
+   "inst_date": "1 15 91",
+   "file_date": "10 8 91",
+   "file_time": "",
+   "book": "10",
+   "page": "694",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashley, et ux, Jimmy Neal",
+   "grantor": "Edna P. Haynes",
+   "kind": "Release of Vendor's Lien",
+   "inst_date": "1 9 92",
+   "file_date": "1 16 92",
+   "file_time": "",
+   "book": "13",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arizmendi, et ux, Marco A., Jr.",
+   "grantor": "Roy Glen Madison, et ux",
+   "kind": "Deed w/ VL",
+   "inst_date": "3 1 92",
+   "file_date": "3 2 92",
+   "file_time": "",
+   "book": "15",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armendarez, Josie A.",
+   "grantor": "Cruz Arguello",
+   "kind": "Gift Deed",
+   "inst_date": "3 6 92",
+   "file_date": "3 6 92",
+   "file_time": "",
+   "book": "15",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arguello, Frank D.",
+   "grantor": "Cruz Arguello",
+   "kind": "Gift Deed",
+   "inst_date": "3 6 92",
+   "file_date": "3 6 92",
+   "file_time": "",
+   "book": "15",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Archer, Ruth Evelyn, Decd.",
+   "grantor": "In Re: Estate of",
+   "kind": "Cc Probate Proceeding",
+   "inst_date": "3 16 92",
+   "file_date": "8 7 92",
+   "file_time": "",
+   "book": "20",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, Allison Patricia",
+   "grantor": "Linda Suzanne Sprig, Ind Exec, et al",
+   "kind": "Assign O&R Int",
+   "inst_date": "8 25 92",
+   "file_date": "9 8 92",
+   "file_time": "",
+   "book": "21",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, Sally Elizabeth",
+   "grantor": "Linda Suzanne Sprig, Ind Exec, et al",
+   "kind": "Assign O&R Int",
+   "inst_date": "8 25 92",
+   "file_date": "9 8 92",
+   "file_time": "",
+   "book": "21",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arbow, etal, E. Donald, Estate of",
+   "grantor": "G. Patrick Arbow, Personal Rep, et al",
+   "kind": "Blanket Assign & Convey.",
+   "inst_date": "10 6 92",
+   "file_date": "12 8 92",
+   "file_time": "",
+   "book": "24",
+   "page": "140",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 7 of Reverse General Index to Official Public Records, Martin County, Texas. Grantee column split into surname and given name. Handwritten; some readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2130,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

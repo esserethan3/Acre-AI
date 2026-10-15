@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 158,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Manning, Carene",
+   "grantor": "Roy Saenz, Jr. et ux",
+   "kind": "D.T.",
+   "inst_date": "11 20 91",
+   "file_date": "11 21 91",
+   "file_time": "",
+   "book": "12",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mapp, Dec'd, W. E., Sr.",
+   "grantor": "Estate of",
+   "kind": "Ct Order Closing Est. & Term Trust",
+   "inst_date": "7 2 92",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "21",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mapp Revocable Trust, et al, Inago",
+   "grantor": "Inago Mapp",
+   "kind": "QC Min Deed",
+   "inst_date": "10 8 92",
+   "file_date": "10 20 92",
+   "file_time": "",
+   "book": "23",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mapels, Ronald M.",
+   "grantor": "Philip Lee Bryant",
+   "kind": "Receipt Deed",
+   "inst_date": "11 23 92",
+   "file_date": "11 30 92",
+   "file_time": "",
+   "book": "24",
+   "page": "29",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19 at top right. Heading: Reverse General Index to Official Public Records - Martin County, Texas. Grantee column is split into surname and given name but entries are written across both. Description of land column reads 'See Record' with ditto marks. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 501,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

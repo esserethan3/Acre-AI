@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 5,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Angelo, Jr, et al, Ernest",
+   "grantor": "Ernest Angelo, Jr. et al",
+   "kind": "DT & Assign",
+   "inst_date": "3 21 91",
+   "file_date": "4 1 91",
+   "file_time": "",
+   "book": "4",
+   "page": "638",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Angelo, Jr, et al, Ernest, Partner",
+   "grantor": "Discovery Exploration, et al",
+   "kind": "DT & Assign",
+   "inst_date": "3 21 91",
+   "file_date": "4 1 91",
+   "file_time": "",
+   "book": "4",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aronnett, et al, Nancy K.",
+   "grantor": "Billie Gene Dickenson, et al",
+   "kind": "? W.D.",
+   "inst_date": "3 13 91",
+   "file_date": "5 12 91",
+   "file_time": "",
+   "book": "5",
+   "page": "600",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, Jr, et al, Frank C.",
+   "grantor": "Esperanza Energy Corp.",
+   "kind": "Part. Assign O&GL",
+   "inst_date": "3 19 91",
+   "file_date": "5 15 91",
+   "file_time": "",
+   "book": "6",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, et al, W. Leland",
+   "grantor": "Esperanza Energy Corp.",
+   "kind": "Part. Assign O&GL",
+   "inst_date": "5 5 91",
+   "file_date": "6 3 91",
+   "file_time": "",
+   "book": "6",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Angel, et al, Tom Ed",
+   "grantor": "Leona Louder",
+   "kind": "D.T.",
+   "inst_date": "6 17 91",
+   "file_date": "6 20 91",
+   "file_time": "",
+   "book": "7",
+   "page": "26",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Angel, et al, Linda Bess",
+   "grantor": "Leona Louder",
+   "kind": "D.T.",
+   "inst_date": "6 17 91",
+   "file_date": "6 20 91",
+   "file_time": "",
+   "book": "7",
+   "page": "26",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Angel, et ux, Tom E.",
+   "grantor": "United States of America, et al",
+   "kind": "Release of D.T.",
+   "inst_date": "6 26 91",
+   "file_date": "6 27 91",
+   "file_time": "",
+   "book": "7",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, Dee and J.C. Tubb",
+   "grantor": "Vinson Exploration, Inc.",
+   "kind": "? ? AT ? ? Real Prop",
+   "inst_date": "9 4 91",
+   "file_date": "9 6 91",
+   "file_time": "",
+   "book": "9",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Angelo, Jr, Ernest",
+   "grantor": "Texas Commerce Bank-Midland, N.A.",
+   "kind": "Release of Lien",
+   "inst_date": "6 17 91",
+   "file_date": "9 19 91",
+   "file_time": "",
+   "book": "10",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, et al, Paul D.",
+   "grantor": "Decatur 1985-II, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "10 1 91",
+   "file_date": "12 13 91",
+   "file_time": "",
+   "book": "12",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, et al, John D.",
+   "grantor": "Decatur 1985-II, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "10 1 91",
+   "file_date": "12 13 91",
+   "file_time": "",
+   "book": "12",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anderson, et al, Richard S.",
+   "grantor": "Richard S. Anderson, et al",
+   "kind": "Reviver",
+   "inst_date": "11 12 75",
+   "file_date": "7 7 92",
+   "file_time": "",
+   "book": "20",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Apsharp, et al, Mimi Davis",
+   "grantor": "The First National Bank & Trust Co of Tulsa, Suc. Trustee, et al",
+   "kind": "Conv & Affid.",
+   "inst_date": "2 25 92",
+   "file_date": "9 14 92",
+   "file_time": "",
+   "book": "22",
+   "page": "34",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas; page number 5. Columns include Description of Land, No. of Acres (blank), and 'See Record' entries. Punch holes in margin.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1521,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

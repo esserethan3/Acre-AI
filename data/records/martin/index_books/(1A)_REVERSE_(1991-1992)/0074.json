@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 74,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "EPC Trusto, etal",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Assign.",
+   "inst_date": "11 1 90",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Erives, et al, Miguel",
+   "grantor": "Josephine Equinoue, sole heir, etal",
+   "kind": "Rel of Lien",
+   "inst_date": "10 4 90",
+   "file_date": "7 24 91",
+   "file_time": "",
+   "book": "8",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Erives, etal, Elvia",
+   "grantor": "Josephine Equinoue, sole heir, et al",
+   "kind": "Rel of Lien",
+   "inst_date": "10 4 90",
+   "file_date": "7 24 91",
+   "file_time": "",
+   "book": "8",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley Living Trust, et al, James C.",
+   "grantor": "J. C. Epley",
+   "kind": "BOS",
+   "inst_date": "8 30 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley Living Trust, etal, James C.",
+   "grantor": "James C. Epley",
+   "kind": "W.D.",
+   "inst_date": "8 30 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley Living Trust, etal, James C.",
+   "grantor": "James C. Epley",
+   "kind": "Dur. P/A",
+   "inst_date": "8 30 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley Living Trust, et al, James C.",
+   "grantor": "James C. Epley, et al",
+   "kind": "Revocable Trust Agreement",
+   "inst_date": "9 6 91",
+   "file_date": "2 26 92",
+   "file_time": "",
+   "book": "15",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, James F.",
+   "grantor": "Mobil Producing Texas & New Mexico Inc, et al",
+   "kind": "Release OG & ML",
+   "inst_date": "4 6 92",
+   "file_date": "4 16 92",
+   "file_time": "",
+   "book": "17",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, John E.",
+   "grantor": "Mobil Producing Texas & New Mexico Inc, et al",
+   "kind": "Release OG & ML",
+   "inst_date": "4 6 92",
+   "file_date": "4 16 92",
+   "file_time": "",
+   "book": "17",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley Family Trust of 1983",
+   "grantor": "Ernest M. Epley, Trustee, etal",
+   "kind": "Declaration of Trust",
+   "inst_date": "10 7 83",
+   "file_date": "5 22 92",
+   "file_time": "",
+   "book": "18",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley Family Trust of 1983",
+   "grantor": "Ernest M. Epley, Trustee, etal",
+   "kind": "1st Amend to Declar. of Trust",
+   "inst_date": "5 14 86",
+   "file_date": "5 22 92",
+   "file_time": "",
+   "book": "18",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley Family Trust of 1983",
+   "grantor": "Ernest M. Epley, Trustee, etal",
+   "kind": "2nd Amend. to Declar. of Trust",
+   "inst_date": "9 12 91",
+   "file_date": "5 22 92",
+   "file_time": "",
+   "book": "18",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Epley, et ux, James F.",
+   "grantor": "WAMCO I, Ltd, etal",
+   "kind": "Part. Rel of GL, etc.",
+   "inst_date": "12 22 92",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "647",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 9 of Reverse General Index to Official Public Records, Martin County, Texas. Columns include description of land (all 'See Record') and acres (blank). Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1404,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 113,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Head, etal, Debra Johnson",
+   "grantor": "Dorothy Holt Kinsey",
+   "kind": "Assign of O/R Int.",
+   "inst_date": "12 19 91",
+   "file_date": "7 20 92",
+   "file_time": "",
+   "book": "20",
+   "page": "281",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hicks, etal, Sharla J.",
+   "grantor": "Gene L. Duke, Ind Exec, etal",
+   "kind": "Mineral Deed",
+   "inst_date": "8 3 92",
+   "file_date": "8 11 92",
+   "file_time": "",
+   "book": "20",
+   "page": "600",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hefley, etal, Roy",
+   "grantor": "Marguerite Mullens Kelley aka Marguerite M. Kelley",
+   "kind": "Mineral Deed",
+   "inst_date": "2 17 92",
+   "file_date": "9 4 92",
+   "file_time": "",
+   "book": "21",
+   "page": "415",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hefley, etal, Barbara",
+   "grantor": "Marguerite Mullens Kelley aka Marguerite M. Kelley",
+   "kind": "Mineral Deed",
+   "inst_date": "2 17 92",
+   "file_date": "9 4 92",
+   "file_time": "",
+   "book": "21",
+   "page": "415",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hyatt, Susan E.",
+   "grantor": "Ira J. Anderson, Trustee",
+   "kind": "Assign O/R",
+   "inst_date": "10 1 92",
+   "file_date": "11 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "642",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hecht, et al, Joy",
+   "grantor": "Richard K. White, et ux",
+   "kind": "DT",
+   "inst_date": "5 26 92",
+   "file_date": "12 1 92",
+   "file_time": "",
+   "book": "24",
+   "page": "58",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hightower, Jr, etal, Harald Wayne",
+   "grantor": "Olive V. Cowden, Ind Co-Exec, etal",
+   "kind": "Distrib. Deed",
+   "inst_date": "10 1 92",
+   "file_date": "12 17 92",
+   "file_time": "",
+   "book": "24",
+   "page": "427",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hightower, etal, Emmadue Cowden",
+   "grantor": "Olive V. Cowden, Ind Co-Exec, etal",
+   "kind": "Distrib. Deed",
+   "inst_date": "10 1 92",
+   "file_date": "12 17 92",
+   "file_time": "",
+   "book": "24",
+   "page": "432",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hightower, Jr, etal, Harald Wayne",
+   "grantor": "Olive V. Cowden, Ind Co-Exec, etal",
+   "kind": "Distrib. Deed",
+   "inst_date": "10 1 92",
+   "file_date": "12 17 92",
+   "file_time": "",
+   "book": "24",
+   "page": "432",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 59. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land, No. of Acres; no hour/min columns. Rest of page blank. Ditto marks in description expanded to 'See Record' in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1107,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

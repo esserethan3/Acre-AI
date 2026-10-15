@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 143,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "KNAB Corp.",
+   "grantor": "Jones '80 Ltd.",
+   "kind": "Notice FF Termination",
+   "inst_date": "- - -",
+   "file_date": "3 30 92",
+   "file_time": "",
+   "book": "16",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KNAB Corp, et al",
+   "grantor": "Jones '80 Ltd.",
+   "kind": "Notice FF Total Assign",
+   "inst_date": "- - -",
+   "file_date": "3 30 92",
+   "file_time": "",
+   "book": "16",
+   "page": "410",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KNAB Corp, et al",
+   "grantor": "Jones '80 Ltd.",
+   "kind": "Notice FF Total Assign",
+   "inst_date": "- - -",
+   "file_date": "3 30 92",
+   "file_time": "",
+   "book": "16",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kerr-McGee Corporation",
+   "grantor": "William A. Chalfant",
+   "kind": "Assign O&GL",
+   "inst_date": "6 22 89",
+   "file_date": "4 7 92",
+   "file_time": "",
+   "book": "16",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kerr-McGee Corporation",
+   "grantor": "William A. Chalfant",
+   "kind": "Assign O&GL",
+   "inst_date": "6 28 89",
+   "file_date": "4 7 92",
+   "file_time": "",
+   "book": "16",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kenter Mineral Co.",
+   "grantor": "Sun Operating L.P., et al",
+   "kind": "Release O,G&ML",
+   "inst_date": "3 31 92",
+   "file_date": "4 20 92",
+   "file_time": "",
+   "book": "17",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KJS Land Co., Inc.",
+   "grantor": "Community Nat'l Bank",
+   "kind": "Partial Rel of Lien",
+   "inst_date": "4 21 92",
+   "file_date": "5 1 92",
+   "file_time": "",
+   "book": "17",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K & S Land Co., Inc., et al",
+   "grantor": "Travelers Insurance Co., et al",
+   "kind": "Correction Easement",
+   "inst_date": "6 8 92",
+   "file_date": "6 10 92",
+   "file_time": "",
+   "book": "19",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K & S Land Co., Inc.",
+   "grantor": "China Hill Inc.",
+   "kind": "Part. Rel. Lien",
+   "inst_date": "6 8 92",
+   "file_date": "6 10 92",
+   "file_time": "",
+   "book": "19",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kalkman Habeck Company, et al",
+   "grantor": "LaWayne E. Jones, et al",
+   "kind": "Mem. Pdshp Agree & PA",
+   "inst_date": "5 8 92",
+   "file_date": "7 29 92",
+   "file_time": "",
+   "book": "20",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KCM Company, et al",
+   "grantor": "J. Cleo Thompson and James C. Thompson, Jr. a Ptrshp, et al",
+   "kind": "Assign",
+   "inst_date": "6 1 92",
+   "file_date": "8 5 92",
+   "file_time": "",
+   "book": "20",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "KCM Company, et al",
+   "grantor": "J. Cleo Thompson and James C. Thompson, Jr. a Ptrshp, et al",
+   "kind": "Stipulation",
+   "inst_date": "6 1 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kaiser-Francis Oil Co., et al",
+   "grantor": "Fina Oil & Chemical Co., et al",
+   "kind": "O&GL",
+   "inst_date": "9 21 92",
+   "file_date": "12 10 92",
+   "file_time": "",
+   "book": "24",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kodak Retirement Income Plan Trst Agr. dated 1-1-75, et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int., et al",
+   "kind": "Corr. Mrtg DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kodak Retirement Income Plan Trst Agr. dated 1-1-75, et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int., et al",
+   "kind": "Corr. Mrtg DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "718",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 109. Heading: Reverse General Index to Official Public Records, Martin County, Texas. One line (Kenfuhm? Oil Co., et al; Charter Nat'l Bank Colonial; Partial Release; 12 15 92; filed 12 21 92; 24/474) is struck through and marked Error, so it was omitted. Rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1739,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

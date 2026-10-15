@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 138,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Klein, et ux, Robert E.",
+   "grantor": "F.O. Rhoden",
+   "kind": "Special W.D.",
+   "inst_date": "4 15 91",
+   "file_date": "4 17 91",
+   "file_time": "",
+   "book": "5",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klein, et al, Martina, Trustee",
+   "grantor": "River Oaks Trust Co. Admin, et al",
+   "kind": "Deed, Assign, BOS & Annu.",
+   "inst_date": "5 1 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knight, et al, Bobby D.",
+   "grantor": "W.D.W. Operators, Inc.",
+   "kind": "Assign & BOS",
+   "inst_date": "2 1 87",
+   "file_date": "5 23 91",
+   "file_time": "",
+   "book": "6",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klein, et ux, Robert E.",
+   "grantor": "Marilyn Joyce Carr",
+   "kind": "W.D.",
+   "inst_date": "7 2 91",
+   "file_date": "7 5 91",
+   "file_time": "",
+   "book": "7",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klein, et ux, Robert E.",
+   "grantor": "Lurline Marrison, et al",
+   "kind": "WD WD VL",
+   "inst_date": "3 11 92",
+   "file_date": "3 12 92",
+   "file_time": "",
+   "book": "15",
+   "page": "756",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Klein, et al, Robert E.",
+   "grantor": "United States of America, et al",
+   "kind": "Release D/T",
+   "inst_date": "7 7 92",
+   "file_date": "7 8 92",
+   "file_time": "",
+   "book": "20",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George W. Ind Exec.",
+   "grantor": "George W. Knox Ind Exec, et al",
+   "kind": "ROW Agree",
+   "inst_date": "6 24 92",
+   "file_date": "7 8 92",
+   "file_time": "",
+   "book": "20",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, Kitta Belle, Estate of",
+   "grantor": "George W. Knox, Ind. Exec., et al",
+   "kind": "ROW Agree",
+   "inst_date": "6 24 92",
+   "file_date": "7 8 92",
+   "file_time": "",
+   "book": "20",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George W.",
+   "grantor": "George W. Knox, et al",
+   "kind": "ROW Agree",
+   "inst_date": "6 24 92",
+   "file_date": "7 8 92",
+   "file_time": "",
+   "book": "20",
+   "page": "47",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records, Martin County, Texas; page number 91. The columns are Description of Land, No. of Acres, Kind of Instrument, dates and Book/Page; the Description column reads 'See Record' on every row and is placed in remarks. No time columns. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1032,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

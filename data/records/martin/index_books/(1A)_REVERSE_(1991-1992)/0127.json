@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 127,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jackson, et al, Dr. Bruce B.",
+   "grantor": "Kaneb Exploration, Inc.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "1 25 91",
+   "file_time": "",
+   "book": "1",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, et al, Dr. Bruce B.",
+   "grantor": "Kaneb Exploration, Inc.",
+   "kind": "Correction Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "2 27 91",
+   "file_time": "",
+   "book": "2",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobson, et al, Douglas J. A-1-F",
+   "grantor": "Douglas J. Jacobson, et al A-1-F",
+   "kind": "Assign & BOS",
+   "inst_date": "6 1 91",
+   "file_date": "5 24 91",
+   "file_time": "",
+   "book": "6",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, et al, K.L.",
+   "grantor": "Amoco Production Co.",
+   "kind": "PIA",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, et al, Eugene M., Trustee",
+   "grantor": "Irene J. Jarvis",
+   "kind": "Deed",
+   "inst_date": "7 26 91",
+   "file_date": "8 15 91",
+   "file_time": "",
+   "book": "8",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, et al, Irene J., Trustee",
+   "grantor": "Irene J. Jarvis",
+   "kind": "Deed",
+   "inst_date": "7 26 91",
+   "file_date": "8 15 91",
+   "file_time": "",
+   "book": "8",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, et al, Eugene M., Trustee",
+   "grantor": "Irene Jarvis",
+   "kind": "Deed",
+   "inst_date": "8 7 91",
+   "file_date": "9 20 91",
+   "file_time": "",
+   "book": "10",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, et al, Irene J., Trustee",
+   "grantor": "Irene Jarvis",
+   "kind": "Deed",
+   "inst_date": "8 7 91",
+   "file_date": "9 20 91",
+   "file_time": "",
+   "book": "10",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jarvis, Eugene M. and Irene J. Jarvis, 1991 Trust, et al",
+   "grantor": "Irene Jarvis",
+   "kind": "Deed",
+   "inst_date": "8 7 91",
+   "file_date": "9 20 91",
+   "file_time": "",
+   "book": "10",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, Daniel D.",
+   "grantor": "Petroleum Financial Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "9 30 91",
+   "file_date": "10 7 91",
+   "file_time": "",
+   "book": "10",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, et al, Bruce B., M.D.",
+   "grantor": "Western States Limited Partnership, 1970, et al",
+   "kind": "Gen Assign & Deed",
+   "inst_date": "1 1 84",
+   "file_date": "12 10 91",
+   "file_time": "",
+   "book": "12",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jastrow, et ux, K.M.",
+   "grantor": "NCNB Texas National Bank",
+   "kind": "Rel & Lien",
+   "inst_date": "11 6 91",
+   "file_date": "5 26 92",
+   "file_time": "",
+   "book": "18",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jastrow, et ux, K.M.",
+   "grantor": "NCNB Texas National Bank",
+   "kind": "Rel & Lien",
+   "inst_date": "11 6 91",
+   "file_date": "5 26 92",
+   "file_time": "",
+   "book": "18",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jastrow, et ux, K.M.",
+   "grantor": "NCNB Texas National Bank",
+   "kind": "Rel & Lien",
+   "inst_date": "11 6 91",
+   "file_date": "5 26 92",
+   "file_time": "",
+   "book": "18",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jameyson, et al, Wkgr. Howard E.",
+   "grantor": "Collet Oil Ventures, Inc., et al",
+   "kind": "Assign of Lse + Cross Conv",
+   "inst_date": "10 1 88",
+   "file_date": "6 17 92",
+   "file_time": "",
+   "book": "19",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jameyson, et ux, Wkgr. Lenore G.",
+   "grantor": "Collet Oil Ventures, Inc., et al",
+   "kind": "Assign of Lse + Cross Conv",
+   "inst_date": "10 1 88",
+   "file_date": "6 17 92",
+   "file_time": "",
+   "book": "19",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Trust, et al, The Virginia",
+   "grantor": "Virginia James, et vir",
+   "kind": "W.D.",
+   "inst_date": "8 31 92",
+   "file_date": "11 25 92",
+   "file_time": "",
+   "book": "24",
+   "page": "27",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records, Martin County, Texas, page 77. Grantee index with surname/given name columns. Handwritten; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1852,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

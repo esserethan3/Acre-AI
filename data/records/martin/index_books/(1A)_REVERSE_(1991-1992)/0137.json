@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 137,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Key, Deceased, William Cecil",
+   "grantor": "Estate of",
+   "kind": "Clc Prob. Proceedings",
+   "inst_date": "4 9 90",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "21",
+   "page": "98",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Key, et al, William D.",
+   "grantor": "Luther S. Key",
+   "kind": "Convey.",
+   "inst_date": "7 23 92",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "21",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Key, et al, Robert M.",
+   "grantor": "Luther S. Key",
+   "kind": "Convey.",
+   "inst_date": "7 23 92",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "21",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kirk, et al, Sandra Davis",
+   "grantor": "The First National Bank & Trust Co. of Tulsa, Suc. Trustee, et al",
+   "kind": "Convey & Affid.",
+   "inst_date": "2 25 92",
+   "file_date": "9 14 92",
+   "file_time": "",
+   "book": "22",
+   "page": "34",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 89 at top left. Heading: Reverse General Index to Official Public Records, Martin County, Texas (Cott Universal Index). The description of land column holds 'See Record' with ditto marks below it; I put it in remarks. The page has no hour/minute column, so file_time is blank. The rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 518,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

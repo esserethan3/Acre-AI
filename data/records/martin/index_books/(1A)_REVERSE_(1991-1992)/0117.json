@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 117,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Holdrege, et al, Steven",
+   "grantor": "Nationsbank of Texas, N.A. Trustee, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "11 25 92",
+   "file_date": "12 8 92",
+   "file_time": "",
+   "book": "24",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holcomb, et ux, C.M.",
+   "grantor": "United States of America, et al",
+   "kind": "Release of DT",
+   "inst_date": "7 13 92",
+   "file_date": "12 28 92",
+   "file_time": "",
+   "book": "24",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holcomb, et ux, C.M.",
+   "grantor": "United States of America, et al",
+   "kind": "Release of DT",
+   "inst_date": "6 24 92",
+   "file_date": "12 28 92",
+   "file_time": "",
+   "book": "24",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Holcomb, et ux, E.D.",
+   "grantor": "United States of America, et al",
+   "kind": "Release of DT",
+   "inst_date": "7 13 92",
+   "file_date": "12 28 92",
+   "file_time": "",
+   "book": "24",
+   "page": "571",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65 at top left. Heading: Reverse General Index to Official Public Records - Martin County, Texas. Grantee index with Surname and Given Name columns. Description of land column holds 'See Record' with ditto marks on later lines. Acres column blank. No filing time column. Remainder of page blank. Edge tab markers on the right side.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 519,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

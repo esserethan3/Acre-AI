@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 22,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Boyd, Frank",
+   "grantor": "Jesse A. Faught, Jr. et al",
+   "kind": "O.G.& M.L.",
+   "inst_date": "1 4 91",
+   "file_date": "2 14 91",
+   "file_time": "",
+   "book": "2",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd, Frank",
+   "grantor": "Walter R. Davis, et ux",
+   "kind": "O.G.& M.L.",
+   "inst_date": "1 4 91",
+   "file_date": "2 14 91",
+   "file_time": "",
+   "book": "2",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyce, Oliver P.",
+   "grantor": "Bobby Joe Pedree, et al",
+   "kind": "W.D.",
+   "inst_date": "4 1 91",
+   "file_date": "4 15 91",
+   "file_time": "",
+   "book": "5",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowdent, et al, Jay L.",
+   "grantor": "James C. Henry",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyce, et al, Royce Edward",
+   "grantor": "Evelyn M. Patke",
+   "kind": "Gen. Power of Atty.",
+   "inst_date": "11 20 91",
+   "file_date": "11 26 91",
+   "file_time": "",
+   "book": "12",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler, et al, John E.",
+   "grantor": "NCNB Nat'l Bank of Florida, Trustee, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "7 16 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler, et al, Peter",
+   "grantor": "NCNB Nat'l Bank of Florida, Trustee, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "7 16 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler, et al, John S.",
+   "grantor": "NCNB Nat'l Bank of Florida, Trustee, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "7 16 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler, et al, Mark",
+   "grantor": "NCNB Nat'l Bank of Florida, Trustee, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "7 16 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler, et al, John S., Trustee",
+   "grantor": "Peter E. Bowler",
+   "kind": "Deed",
+   "inst_date": "9 30 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler Trust Agreement dated 3-13-91, John S. and John E., et al",
+   "grantor": "Peter E. Bowler",
+   "kind": "Deed",
+   "inst_date": "9 30 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler, et al, John S., Trustee",
+   "grantor": "Mark Bowler",
+   "kind": "Deed",
+   "inst_date": "7 23 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler Trust Agreement dated 3-13-91, John S. and John E., et al",
+   "grantor": "Mark Bowler",
+   "kind": "Deed",
+   "inst_date": "7 23 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler, et al, John S., Trustee",
+   "grantor": "John S. Bowler",
+   "kind": "Deed",
+   "inst_date": "8 1 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler Trust Agreement dated 3-13-91, John S. and John E., et al",
+   "grantor": "John S. Bowler",
+   "kind": "Deed",
+   "inst_date": "8 1 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler, et al, John S., Trustee",
+   "grantor": "John E. Bowler",
+   "kind": "Deed",
+   "inst_date": "7 23 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowler Trust Agreement dated 3-13-91, John S. and John E., et al",
+   "grantor": "John E. Bowler",
+   "kind": "Deed",
+   "inst_date": "7 23 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowden, Martha M.",
+   "grantor": "Kay E. (Pingle) Bowden",
+   "kind": "C/C P/A",
+   "inst_date": "2 18 92",
+   "file_date": "2 21 92",
+   "file_time": "",
+   "book": "15",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowlin, et ux, Delmas M.",
+   "grantor": "First Millennium Bank FSB, et al",
+   "kind": "Release & Lien",
+   "inst_date": "3 4 92",
+   "file_date": "4 30 92",
+   "file_time": "",
+   "book": "17",
+   "page": "568",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bowles, Dec'd, Anna A.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "5 14 92",
+   "file_date": "7 20 92",
+   "file_time": "",
+   "book": "20",
+   "page": "271",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 27. Printed heading: Reverse General Index to Official Public Records, Martin County, Texas. Grantee index, with 'Description of Land' column (See Record) and 'No. of Acres' column (blank). Remainder of page blank. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2174,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

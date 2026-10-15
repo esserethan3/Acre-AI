@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 96,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Garcia, Gabino L.",
+   "grantor": "Jose G. Padilla, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 7 91",
+   "file_date": "1 9 91",
+   "file_time": "",
+   "book": "1",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaynor, et al, Arnold M.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Assign.",
+   "inst_date": "11 1 90",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garwood, et al, Ellen Clayton",
+   "grantor": "Esperanza Energy Corporation",
+   "kind": "Part. Assign. O&GL",
+   "inst_date": "8 5 90",
+   "file_date": "4 18 91",
+   "file_time": "",
+   "book": "5",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garwood, et al, Ellen Clayton",
+   "grantor": "John H. Hill",
+   "kind": "Part Assign O&GL",
+   "inst_date": "5 8 91",
+   "file_date": "5 15 91",
+   "file_time": "",
+   "book": "6",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garrett, et al, FBO Jennifer R.",
+   "grantor": "W.C.C. (Courtney) Barner, Trustee, etal",
+   "kind": "Renewal & Modifcn",
+   "inst_date": "6 10 91",
+   "file_date": "7 8 91",
+   "file_time": "",
+   "book": "7",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaynor, et al, Arnold M.",
+   "grantor": "Beach Exploration Inc.",
+   "kind": "Memo. of Op. Agree.",
+   "inst_date": "10 4 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaskin, Deceased, Michael A.",
+   "grantor": "Estate of",
+   "kind": "C/C Last Will & Test.",
+   "inst_date": "12 6 91",
+   "file_date": "12 11 91",
+   "file_time": "",
+   "book": "12",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaskin, Trustee, Michael A.",
+   "grantor": "Michael A. Gaskin, Settlor",
+   "kind": "Amend # 1 Rev. Trust Agree.",
+   "inst_date": "11 6 85",
+   "file_date": "12 11 91",
+   "file_time": "",
+   "book": "12",
+   "page": "626",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garza, et ux, Salvador",
+   "grantor": "Howard C. Roundtree, et ux",
+   "kind": "General W.D. Poss. V.L.",
+   "inst_date": "1 17 92",
+   "file_date": "1 28 92",
+   "file_time": "",
+   "book": "14",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garrett, Deceased, Ernest",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Prob. Proceed.",
+   "inst_date": "3 24 92",
+   "file_date": "3 31 92",
+   "file_time": "",
+   "book": "16",
+   "page": "426",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garza, et ux, Adolph",
+   "grantor": "Leslie C. Acker, Sub. Trustee, (In Re: Robert DeLaRosa, et ux)",
+   "kind": "Sub. Trustee Deed",
+   "inst_date": "4 7 92",
+   "file_date": "4 7 92",
+   "file_time": "",
+   "book": "16",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garcia, et al, Pasquala R.",
+   "grantor": "Patricia Kingsfield Allensworth",
+   "kind": "(w/VL) W.D.",
+   "inst_date": "5 14 92",
+   "file_date": "5 14 92",
+   "file_time": "",
+   "book": "18",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gardiner, Jr, et al, John F.",
+   "grantor": "G. Cleo Thompson and James C. Thompson, Jr., a Pdrshp, et al",
+   "kind": "Assign",
+   "inst_date": "6 1 92",
+   "file_date": "8 5 92",
+   "file_time": "",
+   "book": "20",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garza, et al, Frank Salas",
+   "grantor": "Paladio Garza",
+   "kind": "Gift Deed",
+   "inst_date": "9 18 92",
+   "file_date": "9 18 92",
+   "file_time": "",
+   "book": "22",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garza, et al, Albert Salas",
+   "grantor": "Paladio Garza",
+   "kind": "Gift Deed",
+   "inst_date": "9 18 92",
+   "file_date": "9 18 92",
+   "file_time": "",
+   "book": "22",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garza, Albert Salas aka Albert Garza",
+   "grantor": "Paladio Garza",
+   "kind": "Gift Deed",
+   "inst_date": "9 18 92",
+   "file_date": "9 18 92",
+   "file_time": "",
+   "book": "22",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gardiner, Jr, et al, John F.",
+   "grantor": "G. Cleo Thompson and James C. Thompson Jr, a Pdrshp, et al",
+   "kind": "Stipulation",
+   "inst_date": "6 1 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garanzuay, Enedina",
+   "grantor": "E. I. Jones, et al",
+   "kind": "W.D.",
+   "inst_date": "8 21 92",
+   "file_date": "10 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garrett, Deceased, R. L.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Declaration to Service & accept. etc.",
+   "inst_date": "11 10 92",
+   "file_date": "11 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gaspar Trust, Violet Delu",
+   "grantor": "Violet Delu Gaspar",
+   "kind": "Assign.",
+   "inst_date": "10 1 92",
+   "file_date": "11 16 92",
+   "file_time": "",
+   "book": "23",
+   "page": "660",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 33 of Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No file time column. Handwriting is hard to read; some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 2233,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

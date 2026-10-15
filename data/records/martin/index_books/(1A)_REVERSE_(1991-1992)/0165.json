@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 165,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McBarr, Deceased, G.M.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Agreed Order App. Succ. Trustee",
+   "inst_date": "12 14 90",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBarr, Deceased, Maree R.",
+   "grantor": "Estate of",
+   "kind": "C/C Last Will & Test.",
+   "inst_date": "2 8 91",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBarr, Deceased, Maree R.",
+   "grantor": "Estate of",
+   "kind": "C/C Order Admitting etc.",
+   "inst_date": "2 8 91",
+   "file_date": "3 18 91",
+   "file_time": "",
+   "book": "4",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McBarr, etal, UWO Maree R.",
+   "grantor": "William L. Palermo Ind Exec, etal",
+   "kind": "Distribution Deed",
+   "inst_date": "3 9 91",
+   "file_date": "3 9 91",
+   "file_time": "",
+   "book": "4",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, M. J.",
+   "grantor": "Laurie Mullins",
+   "kind": "D.T.",
+   "inst_date": "4 29 91",
+   "file_date": "4 29 91",
+   "file_time": "",
+   "book": "5",
+   "page": "454",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGaughy, Jr, etal, Thurman E., Trustee and Individually",
+   "grantor": "Thurman E. McGaughy, Jr, et ux",
+   "kind": "Deed",
+   "inst_date": "5 1 91",
+   "file_date": "5 8 91",
+   "file_time": "",
+   "book": "5",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGaughy, etal, Iris E. (Succ. Trustee)",
+   "grantor": "Thurman E. McGaughy, Jr, et ux",
+   "kind": "Deed",
+   "inst_date": "5 1 91",
+   "file_date": "5 8 91",
+   "file_time": "",
+   "book": "5",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, Mamie Jeane",
+   "grantor": "Juanita Vasquez Lopez",
+   "kind": "W.D.",
+   "inst_date": "9 30 91",
+   "file_date": "9 30 91",
+   "file_time": "",
+   "book": "10",
+   "page": "400",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGinley, etal, Jacquenette C. Oelheimer",
+   "grantor": "Oelheimer-Talamune Joint Venture, etal",
+   "kind": "Assign & Sup. Ind.",
+   "inst_date": "8 1 78",
+   "file_date": "10 15 91",
+   "file_time": "",
+   "book": "11",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGilvray, Mamie Jeane",
+   "grantor": "Kenneth R. Graves, et ux",
+   "kind": "D.T.",
+   "inst_date": "1 1 92",
+   "file_date": "1 28 92",
+   "file_time": "",
+   "book": "14",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGrath, R. Searle",
+   "grantor": "Federal Deposit Insurance Corp. as Liquidator, etal",
+   "kind": "Release of Lien",
+   "inst_date": "3 27 92",
+   "file_date": "4 8 92",
+   "file_time": "",
+   "book": "16",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGrath, R. Searle",
+   "grantor": "Federal Deposit Insurance Corp. as Liquidator, etal",
+   "kind": "Release of Lien",
+   "inst_date": "3 27 92",
+   "file_date": "4 8 92",
+   "file_time": "",
+   "book": "16",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGregor, Decd, Anne M.",
+   "grantor": "The Estate of",
+   "kind": "C/C Order Admitting Will, etc.",
+   "inst_date": "8 31 92",
+   "file_date": "9 22 92",
+   "file_time": "",
+   "book": "22",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGee, Joan Turner",
+   "grantor": "Christine Britton",
+   "kind": "General Durable POA",
+   "inst_date": "12 21 92",
+   "file_date": "12 22 92",
+   "file_time": "",
+   "book": "24",
+   "page": "478",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33 at top right. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Grantee section Mc (McB-McG). Description of land column says 'See Record' on each line; acres column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1554,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

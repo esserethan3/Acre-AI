@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 126,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Innerarity, etal, Paige K., Custodian",
+   "grantor": "L. Edward Innerarity, Jr.",
+   "kind": "Assign.",
+   "inst_date": "2 1 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "4",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, etal, Sarah K.",
+   "grantor": "L. Edward Innerarity, Jr.",
+   "kind": "Assign.",
+   "inst_date": "2 1 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "4",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, etal, Laura L.",
+   "grantor": "L. Edward Innerarity, Jr.",
+   "kind": "Assign.",
+   "inst_date": "2 1 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "4",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Innerarity, etal, Rebecca K.",
+   "grantor": "L. Edward Innerarity, Jr.",
+   "kind": "Assign.",
+   "inst_date": "2 1 91",
+   "file_date": "3 11 91",
+   "file_time": "",
+   "book": "4",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Iverson, et al, Marjorie W., Trustee",
+   "grantor": "Marjorie W. Iverson",
+   "kind": "Assign.",
+   "inst_date": "4 1 91",
+   "file_date": "3 20 91",
+   "file_time": "",
+   "book": "4",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Iverson 1990 Management Trust, etal, she Marjorie W.",
+   "grantor": "Marjorie W. Iverson",
+   "kind": "Assign.",
+   "inst_date": "4 1 91",
+   "file_date": "3 20 91",
+   "file_time": "",
+   "book": "4",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irvin, Deceased, A. E.",
+   "grantor": "In Re: Estate of",
+   "kind": "Ex. Copy Prob. Proc.",
+   "inst_date": "4 13 92",
+   "file_date": "4 20 92",
+   "file_time": "",
+   "book": "17",
+   "page": "303",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irvin, Deceased, Vena M.",
+   "grantor": "In Re: Estate of",
+   "kind": "Ex. Copy Prob. Proc.",
+   "inst_date": "4 13 92",
+   "file_date": "4 20 92",
+   "file_time": "",
+   "book": "17",
+   "page": "325",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 75, Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land or Addition and No. of Acres or Lot or Blk (blank); 'See Record' is in the description column. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 926,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 39,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Coleman, Robert B.",
+   "grantor": "Robert J. Grammer, Indiv & Indep etal",
+   "kind": "O.G&ML",
+   "inst_date": "11 26 91",
+   "file_date": "1 13 92",
+   "file_time": "",
+   "book": "13",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coleman, Joan Elizabeth; aka Jan P. Coleman; aka Joan Pierce Coleman; aka Jan Coleman; aka Joa?",
+   "grantor": "E. Coleman, Dec'd, In the Matter of The Estate",
+   "kind": "Exemp Copy Probate Proc",
+   "inst_date": "1 21 91",
+   "file_date": "2 10 92",
+   "file_time": "",
+   "book": "14",
+   "page": "558",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Collins, Carless Alvin",
+   "grantor": "Caprock Oil & Gas, Inc. et al",
+   "kind": "DT, SA, Assign Prod & F.S.",
+   "inst_date": "3 31 92",
+   "file_date": "4 10 92",
+   "file_time": "",
+   "book": "17",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Collins, et al, W.B.",
+   "grantor": "Bill Mattis, et al.",
+   "kind": "Assign O&GL",
+   "inst_date": "5 8 92",
+   "file_date": "5 28 92",
+   "file_time": "",
+   "book": "18",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Colby, et al, Carolyn",
+   "grantor": "Carolyn Colby, et al",
+   "kind": "Nat Seismic Opt Agr.",
+   "inst_date": "5 20 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "578",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coleman, Robert B.",
+   "grantor": "Edward C. Wallace",
+   "kind": "Assign O&GL",
+   "inst_date": "7 24 92",
+   "file_date": "8 17 92",
+   "file_time": "",
+   "book": "21",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cole, et al, Donald E. (Trustee)",
+   "grantor": "J. Patrick Arbour, Personal Rep, etal",
+   "kind": "Blanket Assign & Convey.",
+   "inst_date": "10 6 92",
+   "file_date": "12 8 92",
+   "file_time": "",
+   "book": "24",
+   "page": "140",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No hour/min columns. Rest of page blank. Scan has noisy edges.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 896,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

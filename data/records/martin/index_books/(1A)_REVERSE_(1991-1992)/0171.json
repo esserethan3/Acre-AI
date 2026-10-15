@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 171,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Moberley, Deceased, George A.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Will",
+   "inst_date": "10 23 91",
+   "file_date": "11 15 91",
+   "file_time": "",
+   "book": "11",
+   "page": "770",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Moore, et al, Mary Louise",
+   "grantor": "Elizabeth Ann Steele, et al",
+   "kind": "Agree. Between Heirs, etc.",
+   "inst_date": "12 10 90",
+   "file_date": "12 20 91",
+   "file_time": "",
+   "book": "13",
+   "page": "56",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Moore, Deceased, Cecil W.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate (Will)",
+   "inst_date": "10 18 91",
+   "file_date": "2 21 92",
+   "file_time": "",
+   "book": "15",
+   "page": "69",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Moore, Deceased, Cecil W.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate (Order Prob.)",
+   "inst_date": "10 18 91",
+   "file_date": "2 21 92",
+   "file_time": "",
+   "book": "15",
+   "page": "91",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Morrey, et al, Mary",
+   "grantor": "Kristi Turner Huffman, et vir",
+   "kind": "W.D.",
+   "inst_date": "5 27 92",
+   "file_date": "5 28 92",
+   "file_time": "",
+   "book": "18",
+   "page": "447",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Monaghan, et al, Virginia P., Trustee, dated 7-17-92",
+   "grantor": "Robert L. Monaghan, et al",
+   "kind": "Convey.",
+   "inst_date": "8 1 92",
+   "file_date": "9 4 92",
+   "file_time": "",
+   "book": "21",
+   "page": "417",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Monaghan Living Trust, et al",
+   "grantor": "Robert L. Monaghan, et al",
+   "kind": "Convey.",
+   "inst_date": "8 1 92",
+   "file_date": "9 4 92",
+   "file_time": "",
+   "book": "21",
+   "page": "417",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Official Public Records, Martin County, Texas; page number 45. Columns are Grantee (Surname, Given Name), Grantor, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. No filing time column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 870,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

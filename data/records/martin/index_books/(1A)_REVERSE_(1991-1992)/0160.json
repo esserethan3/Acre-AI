@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 160,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Matthews, Deceased, Cecil Cicero",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "4 10 91",
+   "file_date": "4 22 91",
+   "file_time": "",
+   "book": "5",
+   "page": "347",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mason, Vickie",
+   "grantor": "The Plains Petroleum Operating Co., a Del. Corp. (In Re: Morgan Resources, Inc.) a California",
+   "kind": "Appt of Sub Trustee",
+   "inst_date": "6 17 91",
+   "file_date": "6 20 91",
+   "file_time": "",
+   "book": "7",
+   "page": "35",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mathis, et al, Bill",
+   "grantor": "Bravo Resources, Inc., et al",
+   "kind": "Assign O/R (Drillsite)",
+   "inst_date": "11 26 90",
+   "file_date": "11 11 91",
+   "file_time": "",
+   "book": "11",
+   "page": "743",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mathis, et al, Bill",
+   "grantor": "Bravo Resources, Inc., et al",
+   "kind": "Assign O/R (Outside Drillsite)",
+   "inst_date": "11 26 90",
+   "file_date": "11 11 91",
+   "file_time": "",
+   "book": "11",
+   "page": "745",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mathis, et al, Bill",
+   "grantor": "Bravo Resources, Inc., et al",
+   "kind": "Assign O/R (Drillsite)",
+   "inst_date": "3 17 91",
+   "file_date": "11 11 91",
+   "file_time": "",
+   "book": "11",
+   "page": "757",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mathis, et al, Bill",
+   "grantor": "Bettis Brothers, Inc.",
+   "kind": "Assign O&G L",
+   "inst_date": "11 5 91",
+   "file_date": "11 26 91",
+   "file_time": "",
+   "book": "12",
+   "page": "296",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mathis, et al, Don",
+   "grantor": "O'Neill Properties, Ltd., et al",
+   "kind": "Assign O&GL",
+   "inst_date": "1 16 92",
+   "file_date": "1 20 92",
+   "file_time": "",
+   "book": "13",
+   "page": "731",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Matthews, et al, John A. Jr., Indiv.",
+   "grantor": "Baytech, Inc.",
+   "kind": "Assign, BOS & Conv.",
+   "inst_date": "12 1 91",
+   "file_date": "2 6 92",
+   "file_time": "",
+   "book": "14",
+   "page": "525",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mathis, et al, Don",
+   "grantor": "O'Neill Properties, Ltd., et al",
+   "kind": "Corr Assign O&GL",
+   "inst_date": "2 24 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "275",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mathis, et al, Mr. Bill",
+   "grantor": "Laylon A. Humphrey, Jr., et al",
+   "kind": "Stipulation & Quitclaim",
+   "inst_date": "2 24 92",
+   "file_date": "4 10 92",
+   "file_time": "",
+   "book": "16",
+   "page": "741",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mashburn, et al, James B.",
+   "grantor": "Michael Scott Hull, et al",
+   "kind": "M&ML & Assign Lien",
+   "inst_date": "8 14 92",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "352",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Mashburn, Judy Caroline",
+   "grantor": "James Donald Mashburn",
+   "kind": "Gift Deed",
+   "inst_date": "8 24 92",
+   "file_date": "8 26 92",
+   "file_time": "",
+   "book": "21",
+   "page": "266",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Matthews, et al, Julia Jones",
+   "grantor": "Collins & Ware, Inc.",
+   "kind": "Assign, BOS & Conv.",
+   "inst_date": "9 1 92",
+   "file_date": "10 7 92",
+   "file_time": "",
+   "book": "22",
+   "page": "683",
+   "remarks": "description: See Record"
+  },
+  {
+   "grantee": "Matthews, et al, Julia Jones",
+   "grantor": "Baytech, Inc.",
+   "kind": "Assign, BOS & Conv.",
+   "inst_date": "9 1 92",
+   "file_date": "10 7 92",
+   "file_time": "",
+   "book": "22",
+   "page": "686",
+   "remarks": "description: See Record"
+  }
+ ],
+ "notes": "Page 23 of Reverse General Index to Official Public Records, Martin County, Texas (Grantee index). Columns include Description of Land (all 'See Record') and No. of Acres (blank). No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1614,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 44,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Crosthwait, et al, Lorena B., Trustee",
+   "grantor": "Rodger D. Burch, Trustee, et al",
+   "kind": "Amend Desig. of Trustee",
+   "inst_date": "9 12 91",
+   "file_date": "9 13 91",
+   "file_time": "",
+   "book": "9",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crockett, et al, Donna Nell",
+   "grantor": "Sun Operating, L.P., et al",
+   "kind": "Joint Rel O&GL",
+   "inst_date": "12 2 91",
+   "file_date": "12 9 91",
+   "file_time": "",
+   "book": "12",
+   "page": "562",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crockett, et al, Dona Nell",
+   "grantor": "Sun Operating L.P., et al",
+   "kind": "Joint Rel. O&GL",
+   "inst_date": "12 2 91",
+   "file_date": "12 26 91",
+   "file_time": "",
+   "book": "13",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crockett, et al, Dona Nell",
+   "grantor": "Sun Operating L.P. et al",
+   "kind": "Joint Rel. O&GL",
+   "inst_date": "12 2 91",
+   "file_date": "1 10 92",
+   "file_time": "",
+   "book": "13",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, et al, J. H., Jr.",
+   "grantor": "O'Neill Properties Ltd. et al",
+   "kind": "Assign O&GL",
+   "inst_date": "1 16 92",
+   "file_date": "1 20 92",
+   "file_time": "",
+   "book": "13",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cross, et al, Keda P.",
+   "grantor": "Frank W. Cannon, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 4 92",
+   "file_date": "2 11 92",
+   "file_time": "",
+   "book": "14",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cross, et al, David P.",
+   "grantor": "Frank W. Cannon, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 4 92",
+   "file_date": "2 11 92",
+   "file_time": "",
+   "book": "14",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, et al, J. H. Jr.",
+   "grantor": "O'Neill Properties, Ltd. et al",
+   "kind": "Corr. Assign O&GL",
+   "inst_date": "2 24 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crocker, et al, Betty Sue",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Partition & Convey.",
+   "inst_date": "4 14 92",
+   "file_date": "4 14 92",
+   "file_time": "",
+   "book": "17",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crocker, et al, Betty Sue",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Partition & Convey.",
+   "inst_date": "4 14 92",
+   "file_date": "Re- 4 16 92",
+   "file_time": "",
+   "book": "17",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crockett, et al, Dona Nell",
+   "grantor": "Dona Nell Crockett, et al",
+   "kind": "Not Seismic Opt Agree",
+   "inst_date": "4 30 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "558",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crocker, et al, Betty Sue",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part. & Convey.",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crocker, et al, Betty Sue",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed & Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 57, Reverse General Index to Official Public Records, Martin County, Texas. Handwritten; no hour/min columns. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1421,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 106,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "GPM Gas Corp.",
+   "grantor": "Jerry Vogler",
+   "kind": "ROW Grant",
+   "inst_date": "10 15 92",
+   "file_date": "11 4 92",
+   "file_time": "",
+   "book": "23",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GPM Gas Corp.",
+   "grantor": "Prime Operating Co.",
+   "kind": "Mem. of Gas Purch. Contr.",
+   "inst_date": "8 3 92",
+   "file_date": "11 11 92",
+   "file_time": "",
+   "book": "23",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GT Partners",
+   "grantor": "RK Petroleum Corp., et al",
+   "kind": "Assign, BOS, and Convey.",
+   "inst_date": "10 1 92",
+   "file_date": "12 10 92",
+   "file_time": "",
+   "book": "24",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GPM Gas Corp.",
+   "grantor": "Lee Graves, et ux",
+   "kind": "ROW Grant",
+   "inst_date": "10 30 92",
+   "file_date": "12 14 92",
+   "file_time": "",
+   "book": "24",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GPM Gas Corp.",
+   "grantor": "William P. Hatchett, et al",
+   "kind": "ROW Grant",
+   "inst_date": "11 6 92",
+   "file_date": "12 14 92",
+   "file_time": "",
+   "book": "24",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GPM Gas Corp.",
+   "grantor": "Susan E. Hyatt, Indiv & Ind Exec, et al",
+   "kind": "ROW Grant",
+   "inst_date": "11 5 92",
+   "file_date": "12 14 92",
+   "file_time": "",
+   "book": "24",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GPM Gas Corp.",
+   "grantor": "Julie Ann Mitchell",
+   "kind": "ROW Contract",
+   "inst_date": "11 12 92",
+   "file_date": "12 14 92",
+   "file_time": "",
+   "book": "24",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GPM Gas Corp.",
+   "grantor": "Henry Vogler",
+   "kind": "ROW Grant",
+   "inst_date": "10 27 92",
+   "file_date": "12 14 92",
+   "file_time": "",
+   "book": "24",
+   "page": "354",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Greensville Partners, et al",
+   "grantor": "Jon J. Edmonson, Indiv. & DBA, et al",
+   "kind": "Assign O/R",
+   "inst_date": "12 1 92",
+   "file_date": "12 16 92",
+   "file_time": "",
+   "book": "24",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Greensville Partners, et al",
+   "grantor": "Jon J. Edmonson, Indiv & DBA, et al",
+   "kind": "Assign O/R",
+   "inst_date": "12 1 92",
+   "file_date": "12 16 92",
+   "file_time": "",
+   "book": "24",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Greensville Partners, et al",
+   "grantor": "Jon J. Edmonson",
+   "kind": "Royalty Deed",
+   "inst_date": "12 1 92",
+   "file_date": "12 16 92",
+   "file_time": "",
+   "book": "24",
+   "page": "388",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GPM Gas Corp.",
+   "grantor": "Socorro Exploration, Inc.",
+   "kind": "Mem. Gas Pur. Contr.",
+   "inst_date": "11 16 92",
+   "file_date": "12 18 92",
+   "file_time": "",
+   "book": "24",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GPM Gas Corp, Successor, et al",
+   "grantor": "Barbara Fasken",
+   "kind": "Mem. Gas Purchase Contr. Amend.",
+   "inst_date": "9 25 92",
+   "file_date": "12 18 92",
+   "file_time": "",
+   "book": "24",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GTE Service Corp, Trust Agr., et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int. et al",
+   "kind": "Corr. Mrtg DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "705",
+   "remarks": "(dated 3-1-81)"
+  },
+  {
+   "grantee": "GTE Service Corp, Trust Agr., et al",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Int., et al",
+   "kind": "Corr. Mrtg DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "712",
+   "remarks": "(dated 3-1-81)"
+  }
+ ],
+ "notes": "Page number 103. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Grantee surname/given columns: given name blank throughout. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1651,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

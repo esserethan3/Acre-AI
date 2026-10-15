@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 111,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hazlewood, et al, Ruth Dell",
+   "grantor": "Ruth Dell Hazlewood, et al",
+   "kind": "Ext. of O,G&ML",
+   "inst_date": "12 28 90",
+   "file_date": "1 28 91",
+   "file_time": "",
+   "book": "2",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haynes, III, et al, Charles A.",
+   "grantor": "Hallwood Energy Partners, L.P., et al",
+   "kind": "Assign., Conv. & BOS",
+   "inst_date": "12 1 90",
+   "file_date": "1 31 91",
+   "file_time": "",
+   "book": "2",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, Jr., et al, Leonard Clifton",
+   "grantor": "James L. D'Spain, et al",
+   "kind": "Release of O&GL",
+   "inst_date": "7 27 90",
+   "file_date": "2 14 91",
+   "file_time": "",
+   "book": "2",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houser, et al, Martin F., Trustee",
+   "grantor": "Martin F. Houser",
+   "kind": "Assign and BOS",
+   "inst_date": "2 1 91",
+   "file_date": "2 22 91",
+   "file_time": "",
+   "book": "3",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haynes, Edna P.",
+   "grantor": "Jimmy Neal Ashley, et ux",
+   "kind": "D.T.",
+   "inst_date": "3 28 91",
+   "file_date": "5 6 91",
+   "file_time": "",
+   "book": "5",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, et ux, L.C.",
+   "grantor": "Adobe Resources Corp., et al",
+   "kind": "Release of O&GL",
+   "inst_date": "2 6 91",
+   "file_date": "5 8 91",
+   "file_time": "",
+   "book": "5",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haydel, M.D., R.M.",
+   "grantor": "Carter-Giffard Oil Company, 1970 Program, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "9 1 91",
+   "file_date": "9 3 91",
+   "file_time": "",
+   "book": "9",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, et ux, Bob",
+   "grantor": "James E. Wheeler, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 19 91",
+   "file_date": "9 19 91",
+   "file_time": "",
+   "book": "10",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hawkins, II, Dallas Euel",
+   "grantor": "Seattle-First National Bank",
+   "kind": "Assign Min & Roy Int",
+   "inst_date": "12 20 91",
+   "file_date": "12 26 91",
+   "file_time": "",
+   "book": "13",
+   "page": "168",
+   "remarks": "See Record; (under Revocable Trust Agree dated 8-13-75)"
+  },
+  {
+   "grantee": "Houser, et al, Martin, Co-Trst.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Corr. Assign O&GL",
+   "inst_date": "6 1 80",
+   "file_date": "1 22 92",
+   "file_time": "",
+   "book": "14",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, et ux, Roscoe",
+   "grantor": "Adobe Resources Corp.",
+   "kind": "Part. Rel. O,G&ML",
+   "inst_date": "2 25 92",
+   "file_date": "3 2 92",
+   "file_time": "",
+   "book": "15",
+   "page": "376",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hawkins, et al, Nikki",
+   "grantor": "Robert E. Klein, et ux",
+   "kind": "WD&VL",
+   "inst_date": "7 1 92",
+   "file_date": "7 2 92",
+   "file_time": "",
+   "book": "19",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Haynes, et al, Kerry L., Co-Trst.",
+   "grantor": "Robert Scott Craig, Ind Exec, et al",
+   "kind": "Assign O&G Int",
+   "inst_date": "7 1 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hazelwood, et ux, Wally",
+   "grantor": "D. A. Stanley, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 14 92",
+   "file_date": "10 14 92",
+   "file_time": "",
+   "book": "22",
+   "page": "784",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 57 of Reverse General Index to Official Public Records, Martin County, Texas. Dates are two-digit years; no hour/min column. Rest of page blank. Description of land column reads 'See Record' on all rows.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5382,
+  "output_tokens": 1601,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 59,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dennis, et ux, Michael S.",
+   "grantor": "John B. Furman, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 4 91",
+   "file_date": "2 21 91",
+   "file_time": "",
+   "book": "3",
+   "page": "496",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dew, et al, Kenneth R. Agent",
+   "grantor": "Terry Lynn McAdams, et al",
+   "kind": "Mem. Not. Exist. Lease Opt & Lease",
+   "inst_date": "6 15 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dew, et al, Kenneth R. Agent",
+   "grantor": "Billie Leon Cox, et al",
+   "kind": "Mem. Not. Exist. Lease Opt & Lease",
+   "inst_date": "5 29 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dew, et al, Kenneth R. Agent",
+   "grantor": "Billie Leon Cox, et al",
+   "kind": "Mem. Not. Exist. Lease Opt & Lease",
+   "inst_date": "5 29 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Denton, Decd, Lillie L.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "7 29 92",
+   "file_date": "8 18 92",
+   "file_time": "",
+   "book": "21",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis, Glenda O.",
+   "grantor": "Archie L. Dennis, et al",
+   "kind": "Gift Deed",
+   "inst_date": "8 11 92",
+   "file_date": "8 18 92",
+   "file_time": "",
+   "book": "21",
+   "page": "38",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Denton, et al, Steven Branch",
+   "grantor": "Claude Denton, Jr.",
+   "kind": "W.D.",
+   "inst_date": "8 12 92",
+   "file_date": "10 19 92",
+   "file_time": "",
+   "book": "23",
+   "page": "105",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Heading: Reverse General Index to Official Public Records - Martin County, Texas. The remaining lines are blank. The 'See Record' text is in the Description of Land column, so it is recorded under remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 830,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

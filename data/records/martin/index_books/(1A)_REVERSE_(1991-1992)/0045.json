@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 45,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Curry, IV, et al, Alfred Fay",
+   "grantor": "Mary Ann Blase Taylor, Indep Exec, etal",
+   "kind": "Distribution Deed",
+   "inst_date": "6 15 91",
+   "file_date": "6 21 91",
+   "file_time": "",
+   "book": "7",
+   "page": "115",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Cummings, Martha Lynn",
+   "grantor": "Myrtle E. Fuquay",
+   "kind": "Universal Power of Atty",
+   "inst_date": "1 6 92",
+   "file_date": "1 6 92",
+   "file_time": "",
+   "book": "13",
+   "page": "450",
+   "remarks": "Description: See Record (ditto)"
+  },
+  {
+   "grantee": "Cuccia, et al, L. Jay",
+   "grantor": "C. J. Carden",
+   "kind": "Assign Roy. Int.",
+   "inst_date": "11 8 92",
+   "file_date": "5 26 92",
+   "file_time": "",
+   "book": "18",
+   "page": "321",
+   "remarks": "Description: See Record (ditto)"
+  },
+  {
+   "grantee": "Cuccia, et al, L. Jay",
+   "grantor": "C. J. Carden",
+   "kind": "Corr. assign Roy. Int.",
+   "inst_date": "11 8 91",
+   "file_date": "10 15 92",
+   "file_time": "",
+   "book": "23",
+   "page": "6",
+   "remarks": "Description: See Record (ditto)"
+  }
+ ],
+ "notes": "Page number 59. Heading: Reverse General Index to Official Public Records - Martin County, Texas. Only four entries; the rest of the page is blank. The instrument date on row 3 reads 92 although the filing is 5 26 92, which may be a clerk's error. Filing time columns are not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 556,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 104,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gutting, et al, Deborah Dyer",
+   "grantor": "Richard B. Lare Independent Exec. etal",
+   "kind": "Distribution Deed",
+   "inst_date": "5 1 91",
+   "file_date": "4 11 91",
+   "file_time": "",
+   "book": "5",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulley, etal, Mark J.",
+   "grantor": "James C. Henry",
+   "kind": "Assign & BOS",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie, etal, A. K. Indiv. & Trustee",
+   "grantor": "Robert Dickson, etal, A-1-F",
+   "kind": "Release O,G&ML",
+   "inst_date": "8 14 91",
+   "file_date": "9 5 91",
+   "file_time": "",
+   "book": "9",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulley, et al, Mark J.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "12 18 91",
+   "file_date": "1 17 92",
+   "file_time": "",
+   "book": "13",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinn, et al, U/A Nancy F.",
+   "grantor": "Robert P. Quinn, Exec. etal",
+   "kind": "Assign and BOS",
+   "inst_date": "12 1 91",
+   "file_date": "2 3 92",
+   "file_time": "",
+   "book": "14",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quinn, Deceased, Nancy F.",
+   "grantor": "In Re: Estate of",
+   "kind": "Exemp. Copy Prob. Proc.",
+   "inst_date": "5 7 92",
+   "file_date": "5 14 92",
+   "file_time": "",
+   "book": "18",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie Trust, etal Doris Pike for Brise Howard Percy",
+   "grantor": "Doris Pike Guthrie, etal",
+   "kind": "Deed of Trust & Acceptance",
+   "inst_date": "8 1 91",
+   "file_date": "8 6 92",
+   "file_time": "",
+   "book": "20",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie Trust, etal Doris Pike for Will Mason Guthrie",
+   "grantor": "Doris Pike Guthrie, etal",
+   "kind": "Deed of Trust & Acceptance",
+   "inst_date": "8 1 91",
+   "file_date": "8 6 92",
+   "file_time": "",
+   "book": "20",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Guthrie Trust, etal Doris Pike for Mary Kate Guthrie",
+   "grantor": "Doris Pike Guthrie, etal",
+   "kind": "Deed of Trust & Acceptance",
+   "inst_date": "8 1 91",
+   "file_date": "8 6 92",
+   "file_time": "",
+   "book": "20",
+   "page": "525",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 49 of Reverse General Index to Official Public Records, Martin County, Texas. Grantee has Surname and Given Name columns. Remaining lines blank. Kind-of-instrument entries for the last three rows are hard to read; some surnames (Quinn/Gwinn) are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1115,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

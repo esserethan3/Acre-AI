@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 82,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Feaster, et al, Rayce Rudell",
+   "grantor": "Lawrence Feader, Sole Mgr. Exec., et al",
+   "kind": "Executor's Deed",
+   "inst_date": "3 6 91",
+   "file_date": "3 19 91",
+   "file_time": "",
+   "book": "4",
+   "page": "432",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feavel, et al, David L.",
+   "grantor": "James C. Henry",
+   "kind": "Assign & BOS",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feldman, et al, Daril H., M.D.",
+   "grantor": "Western States Limited Partnership, 1970, et al",
+   "kind": "Gen assign & Deed",
+   "inst_date": "1 1 84",
+   "file_date": "12 10 91",
+   "file_time": "",
+   "book": "12",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fields, et al, Jerry",
+   "grantor": "Bill Mathis, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "5 8 92",
+   "file_date": "5 28 92",
+   "file_time": "",
+   "book": "18",
+   "page": "457",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page heading: Reverse General Index to Official Public Records, Martin County, Texas; page number 17. Columns are Grantee (surname, given name), Grantor, Description of Land or Addition, No. of Acres or Lot or Blk, Kind of Instrument, dates, Book, Page. There is no time column. Description of land reads 'See Record' on every entry, and I put it in remarks. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 567,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

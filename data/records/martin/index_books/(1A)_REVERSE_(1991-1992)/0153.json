@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 153,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lucas, etal, Joyce Norene",
+   "grantor": "Roy Howard Graham, Agent and Attorney-in-Fact, etal",
+   "kind": "Gift Deed",
+   "inst_date": "12 28 90",
+   "file_date": "1 2 91",
+   "file_time": "",
+   "book": "1",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lucas, et al, Joyce Norene",
+   "grantor": "Roy Howard Graham, Agent & A.I.F., et al",
+   "kind": "Gift Deed",
+   "inst_date": "1 8 91",
+   "file_date": "1 16 91",
+   "file_time": "",
+   "book": "1",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynch, etal, Justin B.",
+   "grantor": "Lindenmuth's ? Inc, etal",
+   "kind": "Bolg, B.O.S. & Conveyance",
+   "inst_date": "10 1 90",
+   "file_date": "11 26 91",
+   "file_time": "",
+   "book": "12",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lucy, etal, Amy Elizabeth",
+   "grantor": "Mitchell Energy Corp, etal",
+   "kind": "Release O,G & ML",
+   "inst_date": "4 3 92",
+   "file_date": "4 20 92",
+   "file_time": "",
+   "book": "17",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luckenbach, et ux, Roger",
+   "grantor": "Lomas Mortgage USA Inc",
+   "kind": "Transfer D/T Lien",
+   "inst_date": "4 21 92",
+   "file_date": "4 30 92",
+   "file_time": "",
+   "book": "17",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luckenbach, et ux, Roger",
+   "grantor": "Rodger D. Burch, et ux",
+   "kind": "D/T",
+   "inst_date": "3 26 92",
+   "file_date": "4 30 92",
+   "file_time": "",
+   "book": "17",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luna, et al, Betsy",
+   "grantor": "Carrinne Wilson Luna",
+   "kind": "PIA",
+   "inst_date": "5 5 92",
+   "file_date": "6 16 92",
+   "file_time": "",
+   "book": "19",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luna, et al, Amelia",
+   "grantor": "Carrinne Wilson Luna",
+   "kind": "PIA",
+   "inst_date": "5 5 92",
+   "file_date": "6 16 92",
+   "file_time": "",
+   "book": "19",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lipman, et al, Rachel",
+   "grantor": "J. Cleo Thompson & James C. Thompson Jr, A Partnership etal",
+   "kind": "Assign",
+   "inst_date": "6 1 92",
+   "file_date": "8 5 92",
+   "file_time": "",
+   "book": "20",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lipman, et al, Rachel",
+   "grantor": "J. Cleo Thompson & James C. Thompson Jr, a Partnership etal",
+   "kind": "Stipulation",
+   "inst_date": "6 1 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luna, et ux, Marcus Steven",
+   "grantor": "Charlie High",
+   "kind": "WD",
+   "inst_date": "10 26 92",
+   "file_date": "10 26 92",
+   "file_time": "",
+   "book": "23",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luna, Marcus Wayne",
+   "grantor": "Gulf Interstate Exploration Inc.",
+   "kind": "Assum, BOS & Convey",
+   "inst_date": "7 1 92",
+   "file_date": "11 19 92",
+   "file_time": "",
+   "book": "23",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lundy, etal, J. Edward",
+   "grantor": "Parker & Parsley Development Co etal",
+   "kind": "Part. Rel. O,G & GL",
+   "inst_date": "9 30 92",
+   "file_date": "12 11 92",
+   "file_time": "",
+   "book": "24",
+   "page": "316",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Official Public Records, Martin County, Texas; page number 15. Grantee surname/given name columns. Remarks column 'See Record' is in the Description of Land column. No acres column blank. Scan has punch-hole marks and noise.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1474,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

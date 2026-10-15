@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 62,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Drinks, et al, Phillip B.",
+   "grantor": "Adobe Resources Corp, et al",
+   "kind": "Part. Rel. OG&M L",
+   "inst_date": "11 15 90",
+   "file_date": "4 17 91",
+   "file_time": "",
+   "book": "5",
+   "page": "257",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Official Public Records, Martin County, Texas. Page number 73 at top right. Only the first ruled line carries an entry; the rest of the page is blank. The Description of Land column reads 'See Record', which I put in remarks. The grantee surname is hard to read and may be 'Drinks' or 'Dinks'. The kind of instrument is hard to read; it may be 'Part. Rel. OG&M L'. The page has no Hour/Min columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 282,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

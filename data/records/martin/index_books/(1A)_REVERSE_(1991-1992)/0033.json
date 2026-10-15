@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 33,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Campbell, et al, W. Scott, DBA",
+   "grantor": "A. D. Reed, et al",
+   "kind": "Nat. Seismic Opt. Agr.",
+   "inst_date": "5 21 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, W. Scott, DBA",
+   "grantor": "Eugene B. Hope, et al",
+   "kind": "Nat. Seismic Opt. Agr.",
+   "inst_date": "6 3 92",
+   "file_date": "8 21 92",
+   "file_time": "",
+   "book": "20",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, John W.",
+   "grantor": "Dee Anderson",
+   "kind": "General W.D.",
+   "inst_date": "7 29 92",
+   "file_date": "8 24 92",
+   "file_time": "",
+   "book": "21",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, Carl W.",
+   "grantor": "Dee Anderson",
+   "kind": "General W.D.",
+   "inst_date": "7 29 92",
+   "file_date": "8 24 92",
+   "file_time": "",
+   "book": "21",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, W. Scott, DBA",
+   "grantor": "M. A. Dyer",
+   "kind": "Paid-up OG&ML",
+   "inst_date": "7 13 92",
+   "file_date": "9 3 92",
+   "file_time": "",
+   "book": "21",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, W. Scott, DBA",
+   "grantor": "Marsha Dyer Gleason",
+   "kind": "Paid-up OG&ML",
+   "inst_date": "7 13 92",
+   "file_date": "9 3 92",
+   "file_time": "",
+   "book": "21",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, W. Scott, DBA",
+   "grantor": "M. E. Dyer, Jr., et al",
+   "kind": "Paid-up OG&ML",
+   "inst_date": "7 13 92",
+   "file_date": "9 3 92",
+   "file_time": "",
+   "book": "21",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cahoon, Frank Kell",
+   "grantor": "Frank Kell Cahoon, Co-Trst, et al",
+   "kind": "mineral Deed",
+   "inst_date": "9 14 92",
+   "file_date": "10 12 92",
+   "file_time": "",
+   "book": "22",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cahoon, Frank Kell",
+   "grantor": "Frank Kell Cahoon, Co-Trst, et al",
+   "kind": "mineral Deed",
+   "inst_date": "9 15 92",
+   "file_date": "10 12 92",
+   "file_time": "",
+   "book": "22",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cahoon, Frank Kell",
+   "grantor": "Frank Kell Cahoon, Co-Trustee, et al",
+   "kind": "mineral Deed",
+   "inst_date": "10 8 92",
+   "file_date": "10 21 92",
+   "file_time": "",
+   "book": "23",
+   "page": "136",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, W. Scott",
+   "grantor": "Julia Kathleen White, et al",
+   "kind": "Sp. W.D. and Assign",
+   "inst_date": "8 1 92",
+   "file_date": "11 10 92",
+   "file_time": "",
+   "book": "23",
+   "page": "556",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, Janice P.",
+   "grantor": "W. Scott Campbell",
+   "kind": "Sp WD and Assign",
+   "inst_date": "8 1 92",
+   "file_date": "11 10 92",
+   "file_time": "",
+   "book": "23",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, John F.",
+   "grantor": "Elsie Walcott Campbell",
+   "kind": "Gift Deed",
+   "inst_date": "12 30 92",
+   "file_date": "12 30 92",
+   "file_time": "",
+   "book": "24",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caffey, et al, Woodie R.",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift W.D.",
+   "inst_date": "1 3 90",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caffey, et al, Ralph",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift W.D.",
+   "inst_date": "1 3 90",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caffey, et al, Woodie R.",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift W.D.",
+   "inst_date": "1 3 90",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caffey, et al, Ralph",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift W.D.",
+   "inst_date": "1 3 90",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "733",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Columns: Grantee (surname/given), Grantor, Description of Land or Addition (first row 'See Record', rest ditto), No. of Acres or Lot or Blk (blank), Kind of Instrument, dates, Book, Page. No filing time column. Rest of page blank. Tab marks at right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1894,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

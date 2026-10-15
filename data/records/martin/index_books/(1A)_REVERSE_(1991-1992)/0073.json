@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 73,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Enns, et ux, Heinrich Z.",
+   "grantor": "Terry G. Nichols, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 9 91",
+   "file_date": "1 16 91",
+   "file_time": "",
+   "book": "1",
+   "page": "574",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eoff, et al, Ervin",
+   "grantor": "Ervin Eoff, et al",
+   "kind": "Amend. Rev. of Easements? (partly illegible)",
+   "inst_date": "4 14 91",
+   "file_date": "4 29 91",
+   "file_time": "",
+   "book": "5",
+   "page": "448",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 7 of the Reverse General Index to Official Public Records, Martin County, Texas. Only two lines are filled in. The grantee column holds a surname and given name that run together across both columns, so the names are read as 'Enns, et ux, Heinrich Z.' and 'Eoff, et al, Ervin'. The kind-of-instrument entry on line 2 is small and hard to read. The description on line 2 is ditto marks, expanded to 'See Record'. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 390,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

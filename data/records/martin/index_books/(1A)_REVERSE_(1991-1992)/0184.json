@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 184,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nurock, et al, Arnold B.",
+   "grantor": "Kanb Exploration, Inc.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "1 25 91",
+   "file_time": "",
+   "book": "1",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nurock, et al, Arnold B.",
+   "grantor": "Kanb Exploration, Inc.",
+   "kind": "Correction Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "2 27 91",
+   "file_time": "",
+   "book": "3",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, Julia Jane",
+   "grantor": "Esperanza Energy Corporation",
+   "kind": "Part Assign O&GL",
+   "inst_date": "8 5 90",
+   "file_date": "4 18 91",
+   "file_time": "",
+   "book": "5",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, George H. III",
+   "grantor": "Esperanza Energy Corporation",
+   "kind": "Part Assign O&GL",
+   "inst_date": "8 5 90",
+   "file_date": "4 18 91",
+   "file_time": "",
+   "book": "5",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, George H. III",
+   "grantor": "Esperanza Energy Corporation",
+   "kind": "Part Assign O&GL",
+   "inst_date": "1 15 91",
+   "file_date": "4 18 91",
+   "file_time": "",
+   "book": "5",
+   "page": "298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, Julia Jane",
+   "grantor": "Esperanza Energy Corporation",
+   "kind": "Part Assign O&GL",
+   "inst_date": "1 15 91",
+   "file_date": "4 18 91",
+   "file_time": "",
+   "book": "5",
+   "page": "298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, George H. III",
+   "grantor": "John H. Hill",
+   "kind": "Part Assign O&GL",
+   "inst_date": "5 8 91",
+   "file_date": "5 15 91",
+   "file_time": "",
+   "book": "6",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, Julia Jane",
+   "grantor": "John H. Hill",
+   "kind": "Part Assign O&GL",
+   "inst_date": "5 8 91",
+   "file_date": "5 15 91",
+   "file_time": "",
+   "book": "6",
+   "page": "14",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, George H. III",
+   "grantor": "Esperanza Energy Corporation",
+   "kind": "Part Assign O&GL",
+   "inst_date": "3 19 91",
+   "file_date": "5 15 91",
+   "file_time": "",
+   "book": "6",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, Julia Jane",
+   "grantor": "Esperanza Energy Corporation",
+   "kind": "Part Assign O&GL",
+   "inst_date": "3 19 91",
+   "file_date": "5 15 91",
+   "file_time": "",
+   "book": "6",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, George H. III",
+   "grantor": "Esperanza Energy Corp.",
+   "kind": "Part Assign O&GL",
+   "inst_date": "5 5 91",
+   "file_date": "6 3 91",
+   "file_time": "",
+   "book": "6",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murlock, et al, Julia Jane",
+   "grantor": "Esperanza Energy Corp.",
+   "kind": "Part Assign O&GL",
+   "inst_date": "5 5 91",
+   "file_date": "6 3 91",
+   "file_time": "",
+   "book": "6",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nutt, et al, Ronald D.",
+   "grantor": "United States of America, et al",
+   "kind": "Release DIT",
+   "inst_date": "7 7 92",
+   "file_date": "7 8 92",
+   "file_time": "",
+   "book": "20",
+   "page": "29",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 61 of Reverse General Index to Official Public Records, Martin County, Texas. Surnames (Nurock/Murlock) are handwritten and hard to read; the same surname likely applies throughout. Description of land column reads 'See Record'; acres column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1416,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 23,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brantley, et ux, Harold",
+   "grantor": "Federal Natl Mortgage Assn.",
+   "kind": "Special W.D.",
+   "inst_date": "2 11 88",
+   "file_date": "Re- 2 19 91",
+   "file_time": "",
+   "book": "2",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, et al, Marie, Indep. Exec.",
+   "grantor": "Marie Bradford, Trustee, et al",
+   "kind": "Amend Cost to Partition Dead Prop.",
+   "inst_date": "4 8 91",
+   "file_date": "5 10 91",
+   "file_time": "",
+   "book": "5",
+   "page": "762",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, Marie, Trustee",
+   "grantor": "Marie Bradford Indep. Exec. et al",
+   "kind": "W.D.",
+   "inst_date": "5 6 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, Marie, Trustee",
+   "grantor": "Marie Bradford Indep. Exec. et al",
+   "kind": "W.D.",
+   "inst_date": "5 6 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, Marie, Trustee",
+   "grantor": "Marie Bradford Indep. Exec. et al",
+   "kind": "Mineral Deed",
+   "inst_date": "5 6 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brantley, et ux, Harold",
+   "grantor": "Kevey Clay Allred, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 7 91",
+   "file_date": "6 20 91",
+   "file_time": "",
+   "book": "7",
+   "page": "30",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brashers, Deceased, Virgil R.",
+   "grantor": "In Re: Estate of",
+   "kind": "Probate Proceedings",
+   "inst_date": "8 8 91",
+   "file_date": "8 13 91",
+   "file_time": "",
+   "book": "8",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Braden, et al, William J.",
+   "grantor": "O'Neill Properties, Ltd, et al",
+   "kind": "Pooling Design.",
+   "inst_date": "9 30 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Braden, et al, William J.",
+   "grantor": "Charles David Tate, et al",
+   "kind": "Pooling Design.",
+   "inst_date": "9 30 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "640",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Braden, et al, William J.",
+   "grantor": "MGN Oil Company",
+   "kind": "Pooling Design.",
+   "inst_date": "9 30 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradford, et al, Charlotte Hazel",
+   "grantor": "Elizabeth Ann Steele, et al",
+   "kind": "Agreement Between Heirs, etc.",
+   "inst_date": "12 10 90",
+   "file_date": "12 20 91",
+   "file_time": "",
+   "book": "13",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brachman, Leon H.",
+   "grantor": "H. Anthony Lemar Corp.",
+   "kind": "D.T. Assignment Prod. F.S.",
+   "inst_date": "2 14 92",
+   "file_date": "3 5 92",
+   "file_time": "",
+   "book": "15",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Braden, et al, William J.",
+   "grantor": "O'Neill Properties Ltd, et al",
+   "kind": "Amend. assign.",
+   "inst_date": "5 15 91",
+   "file_date": "3 23 92",
+   "file_time": "",
+   "book": "16",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brashers, et al, Gregory J.",
+   "grantor": "Gene L. Duke Ind. Exec. et al",
+   "kind": "Mineral Deed",
+   "inst_date": "8 3 92",
+   "file_date": "8 11 92",
+   "file_time": "",
+   "book": "20",
+   "page": "600",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brashers, et al, Dana D.",
+   "grantor": "Gene L. Duke Ind. Exec. et al",
+   "kind": "Mineral Deed",
+   "inst_date": "8 3 92",
+   "file_date": "8 11 92",
+   "file_time": "",
+   "book": "20",
+   "page": "600",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Branum, M. W.",
+   "grantor": "B. A. Duke",
+   "kind": "Assign.",
+   "inst_date": "11 1 92",
+   "file_date": "11 30 92",
+   "file_time": "",
+   "book": "24",
+   "page": "40",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land (filled 'See Record') and No. of Acres (blank). No hour/min columns; file_time blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1735,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NZPrR7PEid9o96erppDBmv"
+ },
+ "read": "2026-10-15 13:30"
+}

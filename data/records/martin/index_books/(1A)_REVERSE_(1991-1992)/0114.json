@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 114,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry, et al, James C., Ind.",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Operating Agreement",
+   "inst_date": "6 1 84",
+   "file_date": "1 14 91",
+   "file_time": "",
+   "book": "1",
+   "page": "415",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hinson, et al, Robert N.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Assign.",
+   "inst_date": "11 1 90",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, et al, Lynn",
+   "grantor": "Leslie R. Wood, et al",
+   "kind": "2nd Mod of Real Ex Note Dc",
+   "inst_date": "4 21 91",
+   "file_date": "4 24 91",
+   "file_time": "",
+   "book": "5",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "W.P.W. Operators, Inc, et al",
+   "kind": "Assign and BOS",
+   "inst_date": "5 1 91",
+   "file_date": "5 23 91",
+   "file_time": "",
+   "book": "6",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hinojosa, et ux, Jesse Jose, Sr.",
+   "grantor": "Donald L. Sollison, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 24 91",
+   "file_date": "5 24 91",
+   "file_time": "",
+   "book": "6",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henderson Trust, et al, Dorothy Louise",
+   "grantor": "NCNB Texas Nat'l Bank, Trustee, et al",
+   "kind": "O&GL",
+   "inst_date": "4 23 91",
+   "file_date": "6 5 91",
+   "file_time": "",
+   "book": "6",
+   "page": "622",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, et al, Donald W., Trustee",
+   "grantor": "Clell W. Henson",
+   "kind": "Assign of O&GL",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "670",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson Revocable Trust under the date of 4/8/91, the Clell W. and Dorothy, et al",
+   "grantor": "Clell W. Henson",
+   "kind": "Assign of O&GL",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "670",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "James C. Henry, et ux",
+   "kind": "Dr. Mortgage Assign, SA, FS",
+   "inst_date": "6 13 91",
+   "file_date": "6 17 91",
+   "file_time": "",
+   "book": "6",
+   "page": "784",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hinson, et al, Robert N.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem. of Op Agree",
+   "inst_date": "10 4 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, et al, James C.",
+   "grantor": "First City, Texas-Midland, N.A.",
+   "kind": "Partial Rel. of Lien",
+   "inst_date": "11 1 91",
+   "file_date": "11 11 91",
+   "file_time": "",
+   "book": "11",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, Deceased, Ocie Gerald",
+   "grantor": "In Re: Estate of",
+   "kind": "Cl/c Probate Proceeding",
+   "inst_date": "2 27 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hinojosa, Sally A.",
+   "grantor": "Cruz Arguello",
+   "kind": "Wife Deed",
+   "inst_date": "3 6 92",
+   "file_date": "3 6 92",
+   "file_time": "",
+   "book": "15",
+   "page": "572",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry, James C.",
+   "grantor": "Scott A. Bryant",
+   "kind": "Assign and BOS",
+   "inst_date": "5 1 92",
+   "file_date": "6 8 92",
+   "file_time": "",
+   "book": "19",
+   "page": "16",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, et al, Ronald W., Trustee",
+   "grantor": "Virginia James, et vir",
+   "kind": "W.D.",
+   "inst_date": "8 31 92",
+   "file_date": "11 25 92",
+   "file_time": "",
+   "book": "24",
+   "page": "27",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 61, Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No filing times. Handwriting is hard to read, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1650,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01GiLTeyCfvKHnvfvR93v7gG"
+ },
+ "read": "2026-10-15 13:30"
+}

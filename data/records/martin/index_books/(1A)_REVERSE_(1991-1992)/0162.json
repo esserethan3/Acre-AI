@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 162,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McAshan, et al, Susan Clayton",
+   "grantor": "Esperanza Energy Corporation",
+   "kind": "Part Assign O&G L",
+   "inst_date": "8 5 90",
+   "file_date": "4 18 91",
+   "file_time": "",
+   "book": "5",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McAshan, et al, S.M., Jr.",
+   "grantor": "Esperanza Energy Corporation",
+   "kind": "Part Assign O&G L",
+   "inst_date": "8 5 90",
+   "file_date": "4 18 91",
+   "file_time": "",
+   "book": "5",
+   "page": "293",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 27 of the Reverse General Index to Official Public Records, Martin County, Texas (Cotton Universal Index form). Only two lines are filled in; the rest of the page is blank. The Date of Filing columns are Month, Day and Year only, with no hour or minute. The Description of Land column reads 'See Record' on the first line and a ditto on the second. The No. of Acres column is blank. The kind of instrument is handwritten as 'Part Assign O&G L'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 380,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01V1aGddaovzMAX1X7MGs7e9"
+ },
+ "read": "2026-10-15 13:30"
+}

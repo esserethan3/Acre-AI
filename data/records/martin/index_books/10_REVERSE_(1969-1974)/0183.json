@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 183,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jacobs, Ralph I.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "8 1 68",
+   "file_date": "1 6 69",
+   "file_time": "",
+   "book": "117",
+   "page": "530",
+   "remarks": "See Record; Re."
+  },
+  {
+   "grantee": "Jackson, Arthur",
+   "grantor": "Gladys Mae Jackson, or",
+   "kind": "C/C Divorce",
+   "inst_date": "3 18 70",
+   "file_date": "3 18 70",
+   "file_time": "",
+   "book": "124",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jastrow, etal, K.M.",
+   "grantor": "Sentinal Resources Corp.",
+   "kind": "Assign.",
+   "inst_date": "1 28 71",
+   "file_date": "2 1 71",
+   "file_time": "",
+   "book": "133",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobson, etal, Raymond C.",
+   "grantor": "RAM Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobs, et al, Rozzetta L.",
+   "grantor": "RAM Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, Donald R.",
+   "grantor": "RAM Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, Linda M.",
+   "grantor": "RAM Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jakubcik, etal, Antonia",
+   "grantor": "RAM Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jalonick, Lottie J., dec'd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "8 3 71",
+   "file_date": "8 9 71",
+   "file_time": "",
+   "book": "138",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etux, Alvis L.",
+   "grantor": "First Federal Savings & Loan Assn., Big Spring",
+   "kind": "W.D.",
+   "inst_date": "8 16 71",
+   "file_date": "8 16 71",
+   "file_time": "",
+   "book": "138",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jalonick, Margaret Wood, dec'd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "9 17 71",
+   "file_date": "9 27 71",
+   "file_time": "",
+   "book": "139",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jalonick, George W., Jr., dec'd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "9 7 71",
+   "file_date": "9 27 71",
+   "file_time": "",
+   "book": "139",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, etal, Billie",
+   "grantor": "Wayne E. Davis, etal",
+   "kind": "Roy. Deed",
+   "inst_date": "1 31 72",
+   "file_date": "2 9 72",
+   "file_time": "",
+   "book": "141",
+   "page": "919",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jastrow, etal, K.M.",
+   "grantor": "Nor-Am Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "3 1 72",
+   "file_date": "4 4 72",
+   "file_time": "",
+   "book": "142",
+   "page": "960",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, etal, Billie",
+   "grantor": "Wayne E. Davis, etal",
+   "kind": "Correction Roy. Deed",
+   "inst_date": "1 31 72",
+   "file_date": "4 10 72",
+   "file_time": "",
+   "book": "143",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jastrow, etal, K.M.",
+   "grantor": "Nor-Am Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "3 1 72",
+   "file_date": "4 27 72",
+   "file_time": "",
+   "book": "143",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jalonick, George W., IV",
+   "grantor": "Janet J. Webb, Indiv. Exec., etal",
+   "kind": "Min. Deed",
+   "inst_date": "6 22 72",
+   "file_date": "6 28 72",
+   "file_time": "",
+   "book": "144",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jastrow, etal, K.M.",
+   "grantor": "Nor-Am Petroleum Corp., etal",
+   "kind": "Correct. Assign.",
+   "inst_date": "3 1 72",
+   "file_date": "8 4 72",
+   "file_time": "",
+   "book": "144",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal, Jane Fuller",
+   "grantor": "Plains Empire Petroleum Co., Inc.",
+   "kind": "Royalty Deed",
+   "inst_date": "9 15 72",
+   "file_date": "1 24 73",
+   "file_time": "",
+   "book": "146",
+   "page": "542",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jahncke, Donald E., Trustee",
+   "grantor": "Donald E. Jahncke",
+   "kind": "Assign.",
+   "inst_date": "7 10 73",
+   "file_date": "12 11 73",
+   "file_time": "",
+   "book": "150",
+   "page": "713",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77, Reverse General Index to Deeds, Martin County, Texas. Grantee index, surnames beginning Ja. Description column reads 'See Record' on every line; the acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2081,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

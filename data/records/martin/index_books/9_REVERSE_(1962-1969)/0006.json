@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 6,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "F. D. Breedlove, et al",
+   "kind": "Partial Release",
+   "inst_date": "1 23 67",
+   "file_date": "2 3 67",
+   "file_time": "",
+   "book": "105",
+   "page": "88",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "F. D. Breedlove, et al",
+   "kind": "Release",
+   "inst_date": "2 3 67",
+   "file_date": "2 10 67",
+   "file_time": "",
+   "book": "105",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "F. D. Breedlove, et al",
+   "kind": "Partial Release",
+   "inst_date": "2 3 67",
+   "file_date": "3 1 67",
+   "file_time": "",
+   "book": "105",
+   "page": "246",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "Bobby J. Mooty, Trustee (Lora Green)",
+   "kind": "Trustee Deed",
+   "inst_date": "3 7 67",
+   "file_date": "3 7 67",
+   "file_time": "",
+   "book": "105",
+   "page": "472",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "F. D. Breedlove, et al",
+   "kind": "Partial Rl.",
+   "inst_date": "3 16 67",
+   "file_date": "3 30 67",
+   "file_time": "",
+   "book": "106",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "McPherson Properties, Inc, et al",
+   "kind": "W.D.",
+   "inst_date": "7 7 66",
+   "file_date": "4 15 67",
+   "file_time": "",
+   "book": "106",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alsobrook, et al, Meddie A.",
+   "grantor": "Cities Service Oil Company",
+   "kind": "Release O&G L",
+   "inst_date": "4 28 67",
+   "file_date": "6 15 67",
+   "file_time": "",
+   "book": "45",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "McPherson Properties, Inc, et al",
+   "kind": "W.D.",
+   "inst_date": "1 31 67",
+   "file_date": "6 30 67",
+   "file_time": "",
+   "book": "107",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "F. D. Breedlove, et al",
+   "kind": "Partial Release",
+   "inst_date": "2 3 67",
+   "file_date": "7 19 67",
+   "file_time": "",
+   "book": "107",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "James Master, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "James Master, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "James Master, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "James Master, et al",
+   "kind": "W.D.",
+   "inst_date": "6 19 67",
+   "file_date": "10 26 67",
+   "file_time": "",
+   "book": "109",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "Pat Robinson",
+   "kind": "W.D.",
+   "inst_date": "4 26 67",
+   "file_date": "12 14 67",
+   "file_time": "",
+   "book": "110",
+   "page": "219",
+   "remarks": "See Record; W/2 Lots 9 & 10, Blk. D."
+  },
+  {
+   "grantee": "Alaup, G.W.",
+   "grantor": "John I. Owen, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 3 67",
+   "file_date": "1 29 68",
+   "file_time": "",
+   "book": "111",
+   "page": "27",
+   "remarks": "North Stanton Addn."
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "F. D. Breedlove, et al",
+   "kind": "Partial Release",
+   "inst_date": "2 6 68",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "111",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albers, et al, Otto",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "4 23 68",
+   "file_date": "8 29 68",
+   "file_time": "",
+   "book": "115",
+   "page": "203",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 3 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee section A (Al-). Columns for Description of Land and No. of Acres/Lot/Blk printed; no filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1756,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

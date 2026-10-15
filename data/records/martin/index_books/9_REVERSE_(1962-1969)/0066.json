@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 66,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cook, et al, Joe Jack",
+   "grantor": "Mattie Zimmerman Tom, et vir",
+   "kind": "W.D.",
+   "inst_date": "3 21 68",
+   "file_date": "3 22 68",
+   "file_time": "",
+   "book": "112",
+   "page": "3",
+   "remarks": "Lts 12-13 Blk 3, Stokes Add. Stanton"
+  },
+  {
+   "grantee": "Conray, et al, William J.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "1 17 68",
+   "file_date": "4 3 68",
+   "file_time": "",
+   "book": "112",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally, J. E.",
+   "grantor": "Connally Oil Company, Inc.",
+   "kind": "Assign.",
+   "inst_date": "2 14 68",
+   "file_date": "5 21 68",
+   "file_time": "",
+   "book": "113",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conray, et al, William J.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "4 3 68",
+   "file_date": "5 24 68",
+   "file_time": "",
+   "book": "113",
+   "page": "478",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conroy, et al, W. J.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "5 23 68",
+   "file_date": "5 29 68",
+   "file_time": "",
+   "book": "114",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conray, et al, William J.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "5 6 68",
+   "file_date": "7 3 68",
+   "file_time": "",
+   "book": "114",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conray, et al, William J.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "4 25 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "332",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conray, et al, William J.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "7 11 68",
+   "file_date": "8 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conine, et al, Hugh, Trustee",
+   "grantor": "Julia J. Harmon, Trustee, et al",
+   "kind": "Conveyance",
+   "inst_date": "9 5 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally, J. E.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. of overriding Roy. Int.",
+   "inst_date": "10 1 68",
+   "file_date": "10 19 68",
+   "file_time": "",
+   "book": "116",
+   "page": "196",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conray, et al, William J.",
+   "grantor": "George Powell, et ux",
+   "kind": "Ratification of Lease",
+   "inst_date": "12 3 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conray, et al, William J.",
+   "grantor": "J. E. Graham",
+   "kind": "Ratification",
+   "inst_date": "12 18 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally, Virginia",
+   "grantor": "Connally Oil Company, Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "390",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 51 at top right. The land description column is filled in only on the first row. Remaining rows say 'See Record'; I put that under remarks. There is no time column, so file_time is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1387,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

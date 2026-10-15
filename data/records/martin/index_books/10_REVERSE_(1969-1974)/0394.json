@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 394,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tucker, Harriet",
+   "grantor": "Earline Tucker",
+   "kind": "Assign",
+   "inst_date": "4 25 69",
+   "file_date": "5 2 69",
+   "file_time": "",
+   "book": "119",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, et al, L. H.",
+   "grantor": "Lois C. Madison, et vir",
+   "kind": "O+G L",
+   "inst_date": "1 18 70",
+   "file_date": "1 18 70",
+   "file_time": "",
+   "book": "123",
+   "page": "390",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, et al, L. H.",
+   "grantor": "Pat N. Howard, et ux",
+   "kind": "O+G L",
+   "inst_date": "1 17 70",
+   "file_date": "1 19 70",
+   "file_time": "",
+   "book": "123",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, et al, L. H.",
+   "grantor": "Betsy Howard Wooten, Ind, et al",
+   "kind": "O+G L",
+   "inst_date": "1 14 70",
+   "file_date": "3 4 70",
+   "file_time": "",
+   "book": "124",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, et al, L. H.",
+   "grantor": "Lois Madison, et vir",
+   "kind": "Rental D.O.",
+   "inst_date": "1 14 70",
+   "file_date": "5 5 70",
+   "file_time": "",
+   "book": "126",
+   "page": "182",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, et al, L. H.",
+   "grantor": "Colleen Halloway, et vir",
+   "kind": "O+G L",
+   "inst_date": "5 28 70",
+   "file_date": "6 17 70",
+   "file_time": "",
+   "book": "127",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, Glena",
+   "grantor": "Mary Mae Welch",
+   "kind": "Min. Deed",
+   "inst_date": "6 18 70",
+   "file_date": "6 18 70",
+   "file_time": "",
+   "book": "127",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, Fred, Jr., Trust by Trustee",
+   "grantor": "J. Earl Wilson, et ux",
+   "kind": "Assign",
+   "inst_date": "7 16 70",
+   "file_date": "8 7 70",
+   "file_time": "",
+   "book": "128",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tebb, et al, Horace E.",
+   "grantor": "Alton C. Goodrich, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 18 70",
+   "file_date": "12 21 70",
+   "file_time": "",
+   "book": "131",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, et al, L. H.",
+   "grantor": "McKnight Petroleum Trust, et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "11 16 70",
+   "file_date": "1 26 71",
+   "file_time": "",
+   "book": "132",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, et al, L. H.",
+   "grantor": "John L. Cox, et al",
+   "kind": "Decl. of Pooling",
+   "inst_date": "2 19 71",
+   "file_date": "4 5 71",
+   "file_time": "",
+   "book": "135",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, J. S.",
+   "grantor": "W. J. Tunnell, et al",
+   "kind": "Power of Atty.",
+   "inst_date": "5 21 71",
+   "file_date": "6 1 71",
+   "file_time": "",
+   "book": "136",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, James Sterling",
+   "grantor": "William J. Tunnell, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 8 71",
+   "file_date": "9 9 71",
+   "file_time": "",
+   "book": "138",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Malcolm W.",
+   "grantor": "William J. Tunnell, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 8 71",
+   "file_date": "9 9 71",
+   "file_time": "",
+   "book": "138",
+   "page": "774",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, J. S.",
+   "grantor": "Alice E. Higgins, et al",
+   "kind": "W.D.",
+   "inst_date": "3 15 72",
+   "file_date": "3 30 72",
+   "file_time": "",
+   "book": "142",
+   "page": "877",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Malcolm",
+   "grantor": "Alice E. Higgins, et al",
+   "kind": "W.D.",
+   "inst_date": "3 15 72",
+   "file_date": "3 30 72",
+   "file_time": "",
+   "book": "142",
+   "page": "877",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Glynda Rose",
+   "grantor": "Eldon A. Welch, et al",
+   "kind": "Correction Deed",
+   "inst_date": "12 31 69",
+   "file_date": "10 23 72",
+   "file_time": "",
+   "book": "145",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Twining, et vir, Nancy Williams",
+   "grantor": "Susie A. McKenney, et vir",
+   "kind": "W.D.",
+   "inst_date": "12 29 72",
+   "file_date": "1 2 73",
+   "file_time": "",
+   "book": "146",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tucker, Allan",
+   "grantor": "Joseph E. Rice by power of Atty.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "10 12 73",
+   "file_date": "10 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, Jennie Dorine, Est. of Fred, Jr.",
+   "grantor": "H. B. Mills, Indiv+Exec, et al",
+   "kind": "Power of Atty.",
+   "inst_date": "12 13 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, et al, Fred, Jr.",
+   "grantor": "KCM Company, et al",
+   "kind": "Assign",
+   "inst_date": "1 22 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "767",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 39. Grantee section T (Tucker\u2013Turner). Description of Land column reads 'See Record' on every line; No. of Acres blank. No struck lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2193,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

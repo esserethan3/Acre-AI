@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 276,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nowlin, et ux, Claude",
+   "grantor": "Alvis Brewer, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 29 71",
+   "file_date": "4 5 71",
+   "file_time": "",
+   "book": "135",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norden, L.A., dec'd.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "9 3 71",
+   "file_date": "10 11 71",
+   "file_time": "",
+   "book": "139",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norden, et al, L.A.",
+   "grantor": "In Re: Will of",
+   "kind": "C/C Final Judgment",
+   "inst_date": "8 6 71",
+   "file_date": "10 11 71",
+   "file_time": "",
+   "book": "139",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norden, et al, Pearl Nugent",
+   "grantor": "In Re: Will of",
+   "kind": "C/C Final Judgment",
+   "inst_date": "8 6 71",
+   "file_date": "10 11 71",
+   "file_time": "",
+   "book": "139",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norman, et al, George D., Jr.",
+   "grantor": "Joseph G. Kluthe, et ux",
+   "kind": "Assign",
+   "inst_date": "12 23 71",
+   "file_date": "1 10 72",
+   "file_time": "",
+   "book": "141",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norman, et al, Bessie L.",
+   "grantor": "Joseph G. Kluthe, et ux",
+   "kind": "Assign",
+   "inst_date": "12 23 71",
+   "file_date": "1 10 72",
+   "file_time": "",
+   "book": "141",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norman, et al, George D., Jr.",
+   "grantor": "Joseph G. Kluthe, et ux",
+   "kind": "Assign",
+   "inst_date": "1 19 72",
+   "file_date": "1 26 72",
+   "file_time": "",
+   "book": "141",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norman, et al, Bessie L.",
+   "grantor": "Joseph G. Kluthe, et ux",
+   "kind": "Assign",
+   "inst_date": "1 19 72",
+   "file_date": "1 26 72",
+   "file_time": "",
+   "book": "141",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Noel, Paul",
+   "grantor": "John B. Billingsley, Jr.",
+   "kind": "W.D.",
+   "inst_date": "8 21 72",
+   "file_date": "8 25 72",
+   "file_time": "",
+   "book": "144",
+   "page": "873",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nowlin, et ux, Claude N.",
+   "grantor": "John Davis, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 11 72",
+   "file_date": "9 14 72",
+   "file_time": "",
+   "book": "145",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norman, et al, George D.",
+   "grantor": "Joseph G. Kluthe",
+   "kind": "Assign",
+   "inst_date": "11 10 72",
+   "file_date": "11 27 72",
+   "file_time": "",
+   "book": "145",
+   "page": "982",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norman, et al, Bessie L.",
+   "grantor": "Joseph G. Kluthe",
+   "kind": "Assign",
+   "inst_date": "11 10 72",
+   "file_date": "11 27 72",
+   "file_time": "",
+   "book": "145",
+   "page": "982",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nostrand, et al, Gerald H., Co-Trustee",
+   "grantor": "Eula Meyers",
+   "kind": "M.D.",
+   "inst_date": "6 18 73",
+   "file_date": "11 30 73",
+   "file_time": "",
+   "book": "150",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nostrand, et vir, Dolores M.",
+   "grantor": "Eula Meyers",
+   "kind": "M.D.",
+   "inst_date": "6 18 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "869",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 59, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames beginning No-. Description of land column reads 'See Record' on each line (placed in remarks). No filing time column. Some entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1449,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

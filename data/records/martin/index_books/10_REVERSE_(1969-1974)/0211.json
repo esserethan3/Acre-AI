@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 211,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gulf Oil Corp., et al",
+   "grantor": "Gulf Oil Corp., et al",
+   "kind": "Agree. + Assign.",
+   "inst_date": "7 28 72",
+   "file_date": "12 4 72",
+   "file_time": "",
+   "book": "146",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G.I.C. Oil Corporation",
+   "grantor": "Estate of Oscar A. Bong, et al",
+   "kind": "Assign.",
+   "inst_date": "6 5 72",
+   "file_date": "1 11 73",
+   "file_time": "",
+   "book": "146",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation, et al",
+   "grantor": "Gulf Oil Corp., et al",
+   "kind": "Oil + Gas Rights Assign.",
+   "inst_date": "11 21 72",
+   "file_date": "4 4 73",
+   "file_time": "",
+   "book": "147",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation, et al",
+   "grantor": "Gulf Oil Corp., et al",
+   "kind": "Amendment",
+   "inst_date": "1 10 73",
+   "file_date": "4 4 73",
+   "file_time": "",
+   "book": "147",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gifford Hill-Western, Inc.",
+   "grantor": "Odell Fuller, et al",
+   "kind": "Lien Cont. + D.T.",
+   "inst_date": "1 30 73",
+   "file_date": "4 11 73",
+   "file_time": "",
+   "book": "M.M. 7",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gifford + Mitchell, a partnership, et al",
+   "grantor": "Cal-Max Oil Co.",
+   "kind": "Assign. O.R.",
+   "inst_date": "7 9 73",
+   "file_date": "7 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "883",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gerald S. Pitts, Ltd. No. 1, et al",
+   "grantor": "Cal-Max Oil Co.",
+   "kind": "Assign. O.R.",
+   "inst_date": "7 9 73",
+   "file_date": "7 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "883",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corp., et al",
+   "grantor": "Gulf Oil Corp., et al",
+   "kind": "Assign.",
+   "inst_date": "4 11 73",
+   "file_date": "10 17 73",
+   "file_time": "",
+   "book": "150",
+   "page": "106",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Monta Glass Johnson, et al",
+   "kind": "O+G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Monta Glass Johnson, et al",
+   "kind": "O+G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Monta Glass Johnson, et al",
+   "kind": "O+G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "79",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Monta Glass Johnson, et al",
+   "kind": "O+G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "90",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Monta Glass Johnson, et al",
+   "kind": "O+G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Monta Glass Johnson, et al",
+   "kind": "O+G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "Monta Glass Johnson, et al",
+   "kind": "O+G L",
+   "inst_date": "11 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 16 74",
+   "file_time": "",
+   "book": "151",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 16 74",
+   "file_time": "",
+   "book": "151",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 16 74",
+   "file_time": "",
+   "book": "151",
+   "page": "515",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corporation",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "663",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 103 at top right. The third line (Hanover Planning Co., Inc. / First Natl Bank, Artesia, N.M. Trustee, Assign., 1 16 73, filed 2 5 73, book 146 page 103, with 'Error'/'Erroneous' written above) is struck through and omitted. Columns for acres and description were 'See Record'; no filing times given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2244,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

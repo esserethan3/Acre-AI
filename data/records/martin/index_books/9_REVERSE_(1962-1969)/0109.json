@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 109,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described deed-index layout. It is a blank Cotton Universal Index No. 1-4 sheet headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW', with columns 1-4, PAGE columns, and a key table for mixed names (sections E to K). The only handwritten mark is in the K section, in the 'Enter Names First in Column 1' column: 'Kjar' with page '89'. This is a name-to-page index reference, not a deed entry with grantor, kind, dates, book and page, so I left it out of rows. The footer reads 'To the indexer: Assign the first set out name of this unit to page 111'. All other ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 249,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 24,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bolender, et al, David",
+   "grantor": "Mary Wolert",
+   "kind": "Deed of Gift",
+   "inst_date": "5 21 69",
+   "file_date": "5 26 69",
+   "file_time": "",
+   "book": "120",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bohanan, et al, Marion, Jr.",
+   "grantor": "Sale Ranch, Ltd, No 3, et al",
+   "kind": "Desig. of Unit",
+   "inst_date": "3 25 71",
+   "file_date": "3 29 71",
+   "file_time": "",
+   "book": "134",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bodzy, et al, Marjorie E Weiner",
+   "grantor": "Charles E Weiner, Indep Exec, et al",
+   "kind": "Convey",
+   "inst_date": "8 20 50",
+   "file_date": "9 3 71",
+   "file_time": "",
+   "book": "138",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boling, et al, Ray L.",
+   "grantor": "Chaparral Drilling Co., et al",
+   "kind": "Assign.",
+   "inst_date": "1 19 72",
+   "file_date": "1 21 72",
+   "file_time": "",
+   "book": "141",
+   "page": "490",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boling, et al, R. L.",
+   "grantor": "Sentinel Resources Corp.",
+   "kind": "Assign.",
+   "inst_date": "12 1 71",
+   "file_date": "1 21 72",
+   "file_time": "",
+   "book": "141",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bole, et al, George H, Trustee",
+   "grantor": "George Bole",
+   "kind": "Assign.",
+   "inst_date": "1 1 72",
+   "file_date": "2 10 72",
+   "file_time": "",
+   "book": "141",
+   "page": "921",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bole, et al, Margaret H, Trustee",
+   "grantor": "George Bole",
+   "kind": "Assign.",
+   "inst_date": "1 1 72",
+   "file_date": "2 10 72",
+   "file_time": "",
+   "book": "141",
+   "page": "921",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bole, et al, George H, Trustee",
+   "grantor": "George Bole",
+   "kind": "Assign.",
+   "inst_date": "1 1 72",
+   "file_date": "2 15 72",
+   "file_time": "",
+   "book": "142",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bole, et al, Margaret H, Trustee",
+   "grantor": "George Bole",
+   "kind": "Assign.",
+   "inst_date": "1 1 72",
+   "file_date": "2 15 72",
+   "file_time": "",
+   "book": "142",
+   "page": "21",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ballinger, Louise",
+   "grantor": "Cordine Walder, et al",
+   "kind": "Power of Atty",
+   "inst_date": "4 13 71",
+   "file_date": "4 5 72",
+   "file_time": "",
+   "book": "142",
+   "page": "977",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23, Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank. 'See Record' appears in the Description of Land column; I put it in remarks. Handwriting is hard to read in places, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1061,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

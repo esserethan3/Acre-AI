@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 226,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kentex Mineral Co.",
+   "grantor": "Florence T. Hall, et al",
+   "kind": "Release O+G L",
+   "inst_date": "7 6 67",
+   "file_date": "7 22 67",
+   "file_time": "",
+   "book": "95",
+   "page": "81",
+   "remarks": "E/2 of the W/2 Sec. 9, Blk 35, T-1-S"
+  },
+  {
+   "grantee": "Kiowa Company, et al",
+   "grantor": "Sunray DX Oil Company, et al",
+   "kind": "Consent of Prod. Payment + Agree.",
+   "inst_date": "12 8 67",
+   "file_date": "1 19 68",
+   "file_time": "",
+   "book": "110",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kentex Mineral Co.",
+   "grantor": "P.M. Bristow II",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "1 25 68",
+   "file_date": "6 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "224",
+   "remarks": "N/2 Sec. 35, Blk 35, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Keamore Investment Co., Inc.",
+   "grantor": "H. G. Keaton, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 31 68",
+   "file_date": "12 31 68",
+   "file_time": "",
+   "book": "117",
+   "page": "497",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 109 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only four entries; rest of page blank. Grantee is not split into surname/given columns. Book of first entry could be 45 or 95 (handwriting ambiguous).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 555,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

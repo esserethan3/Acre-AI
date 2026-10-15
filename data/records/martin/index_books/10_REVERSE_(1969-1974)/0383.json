@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 383,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stipp, M.R.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "7 19 73",
+   "file_date": "7 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stipp, M.R.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "7 19 73",
+   "file_date": "7 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stipp, et al, M.R.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Partial Assign.",
+   "inst_date": "8 31 73",
+   "file_date": "9 14 73",
+   "file_time": "",
+   "book": "149",
+   "page": "644",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stipp, et al, M.R.",
+   "grantor": "S.O. Huddleston",
+   "kind": "Assign. O.R.",
+   "inst_date": "9 10 73",
+   "file_date": "9 14 73",
+   "file_time": "",
+   "book": "149",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stipp, et al, M.R.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Partial Assign",
+   "inst_date": "8 31 73",
+   "file_date": "9 14 73",
+   "file_time": "",
+   "book": "149",
+   "page": "648",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephens, et al, Eldora Mozell",
+   "grantor": "John L. Cox, et al",
+   "kind": "Release",
+   "inst_date": "9 3 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "714",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stallings, et al, Arthur James",
+   "grantor": "Guy Spinks",
+   "kind": "Release",
+   "inst_date": "11 16 73",
+   "file_date": "11 30 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stipp, et al, M.R.",
+   "grantor": "J.G. Moore",
+   "kind": "Assign",
+   "inst_date": "12 29 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stipp, M.R.",
+   "grantor": "J.H. Moore",
+   "kind": "Assign",
+   "inst_date": "12 24 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stipp, M.R.",
+   "grantor": "J.H. Moore",
+   "kind": "Assign",
+   "inst_date": "12 24 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Standefer, et ux, Marvin",
+   "grantor": "Louie V. Madison, et al",
+   "kind": "W.D.",
+   "inst_date": "1 5 74",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stagg, et ux, Jerry Wayne",
+   "grantor": "Joseph C. Lemon, Indiv. + Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "1 15 74",
+   "file_date": "1 15 74",
+   "file_time": "",
+   "book": "151",
+   "page": "498",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record'), blank No. of Acres. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1237,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018mL86DKBzSvAegG6Yyoj57"
+ },
+ "read": "2026-10-15 14:52"
+}

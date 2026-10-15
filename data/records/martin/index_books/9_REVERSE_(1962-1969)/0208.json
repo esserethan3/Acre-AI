@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 208,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Farmout Agrmt.",
+   "inst_date": "12 13 61",
+   "file_date": "1 3 62",
+   "file_time": "",
+   "book": "87",
+   "page": "181",
+   "remarks": "SE 1/4 Sec. 8, B-36, T-1S"
+  },
+  {
+   "grantee": "Juedeman, et al, R. F.",
+   "grantor": "M. F. Lawless",
+   "kind": "Partial Assgn.",
+   "inst_date": "1 13 62",
+   "file_date": "1 15 62",
+   "file_time": "",
+   "book": "87",
+   "page": "290",
+   "remarks": "N 1/2 Sec. 26, B-36, T-1N; Sec. 15, B-35, T-1N; 1/2"
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "Weldon L. Dawson",
+   "kind": "Partial Assgn. O&G L",
+   "inst_date": "6 7 62",
+   "file_date": "6 8 62",
+   "file_time": "",
+   "book": "89",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "Chairman, Veterans' Land Board, et al",
+   "kind": "Unitization Agreement",
+   "inst_date": "11 14 62",
+   "file_date": "11 30 62",
+   "file_time": "",
+   "book": "90",
+   "page": "563",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "Will Noack, et al",
+   "kind": "Unitization Agreement",
+   "inst_date": "11 14 62",
+   "file_date": "11 30 62",
+   "file_time": "",
+   "book": "90",
+   "page": "566",
+   "remarks": "\""
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "W. T. Wells, et ux",
+   "kind": "Min. Deed",
+   "inst_date": "1 24 66",
+   "file_date": "2 21 66",
+   "file_time": "",
+   "book": "101",
+   "page": "54",
+   "remarks": "W 1/2 of Sec. 46, B.35, T-1-N"
+  },
+  {
+   "grantee": "Juniga, et al, Juan Salinis",
+   "grantor": "Harry Billington, et ux",
+   "kind": "W. D.",
+   "inst_date": "5 8 58",
+   "file_date": "9 25 67",
+   "file_time": "",
+   "book": "108",
+   "page": "233",
+   "remarks": "Lot 3 Blk 2 Billington Add."
+  },
+  {
+   "grantee": "Judon, et al, Carrie Mae",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release O+G L",
+   "inst_date": "10 31 67",
+   "file_date": "11 9 67",
+   "file_time": "",
+   "book": "45",
+   "page": "279",
+   "remarks": "NW/4 Sec. 38, Blk. 36, T-2N"
+  },
+  {
+   "grantee": "Judson, et al, Edward H.",
+   "grantor": "W. T. Wells, et ux",
+   "kind": "Min. Deed",
+   "inst_date": "1 22 68",
+   "file_date": "2 16 68",
+   "file_time": "",
+   "book": "111",
+   "page": "136",
+   "remarks": "Sec. 39, Blk. 35, T-1N; 160 acres"
+  }
+ ],
+ "notes": "Page 83, Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Handwritten; the printed headings have an acres/lot/block column and a description column, with no filing hour/minute. Several readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1126,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

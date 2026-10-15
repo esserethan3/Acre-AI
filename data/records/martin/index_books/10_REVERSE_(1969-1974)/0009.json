@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 9,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ashley, et ux, Ray L.",
+   "grantor": "Jannie (?) Arnett Rogers, et vir",
+   "kind": "W.D.",
+   "inst_date": "2 22 69",
+   "file_date": "4 28 69",
+   "file_time": "",
+   "book": "119",
+   "page": "468",
+   "remarks": "Lot 4, Blk. 2, Sunset Add., Stat"
+  },
+  {
+   "grantee": "Armstrong, et al, John M.",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Power of Atty.",
+   "inst_date": "4 24 69",
+   "file_date": "5 23 69",
+   "file_time": "",
+   "book": "120",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arce, et ux, Manuel",
+   "grantor": "Myrtle Sikes",
+   "kind": "W.D.",
+   "inst_date": "10 19 70",
+   "file_date": "12 7 70",
+   "file_time": "",
+   "book": "131",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashley, et al, L.A.",
+   "grantor": "Spraberry 70, Ltd",
+   "kind": "Pooling Desig.",
+   "inst_date": "11 30 70",
+   "file_date": "12 14 70",
+   "file_time": "",
+   "book": "131",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashley, et al, John E.",
+   "grantor": "Adobe Refining Co.",
+   "kind": "Pooling Desig.",
+   "inst_date": "4 23 71",
+   "file_date": "4 26 71",
+   "file_time": "",
+   "book": "135",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashley, et al, L.A.",
+   "grantor": "Adobe Refining Co.",
+   "kind": "Pooling Desig.",
+   "inst_date": "4 23 71",
+   "file_date": "4 26 71",
+   "file_time": "",
+   "book": "135",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, et al, Forest",
+   "grantor": "Deward H. Reed, et ux",
+   "kind": "Min. Deed",
+   "inst_date": "1 10 72",
+   "file_date": "1 13 72",
+   "file_time": "",
+   "book": "141",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, et al, Gregory",
+   "grantor": "Deward H. Reed, et ux",
+   "kind": "Min. Deed",
+   "inst_date": "1 10 72",
+   "file_date": "1 13 72",
+   "file_time": "",
+   "book": "141",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arismendez, et ux, Paul",
+   "grantor": "Santana Alaniz, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 16 69",
+   "file_date": "3 1 72",
+   "file_time": "",
+   "book": "142",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Archer, et ux, Alvin Maurice",
+   "grantor": "John DePauw, et al",
+   "kind": "W.D.",
+   "inst_date": "1 26 72",
+   "file_date": "3 2 72",
+   "file_time": "",
+   "book": "142",
+   "page": "336",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Archer, et ux, Robert E.",
+   "grantor": "John DePauw, et al",
+   "kind": "W.D.",
+   "inst_date": "1 24 72",
+   "file_date": "3 7 72",
+   "file_time": "",
+   "book": "142",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, et al, John M",
+   "grantor": "Cities Service Oil Company",
+   "kind": "Power of Atty.",
+   "inst_date": "5 18 72",
+   "file_date": "5 30 72",
+   "file_time": "",
+   "book": "143",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Archer, George M.",
+   "grantor": "J. T. Davis, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 31 72",
+   "file_date": "11 6 72",
+   "file_time": "",
+   "book": "145",
+   "page": "742",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ashley, Mrs. W. H.",
+   "grantor": "Evergreen Cemetery Assn",
+   "kind": "W.D.",
+   "inst_date": "11 6 72",
+   "file_date": "11 29 72",
+   "file_time": "",
+   "book": "145",
+   "page": "995",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armour, et al, Laurance H., Jr.",
+   "grantor": "Martin Funds Limited, et al",
+   "kind": "Assign",
+   "inst_date": "4 1 73",
+   "file_date": "6 8 73",
+   "file_time": "",
+   "book": "148",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, et al, Forrest",
+   "grantor": "Dewey I. Reed, et ux",
+   "kind": "M.D.",
+   "inst_date": "6 11 73",
+   "file_date": "6 12 73",
+   "file_time": "",
+   "book": "148",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armstrong, et al, Gregory",
+   "grantor": "Dewey I. Reed, et ux",
+   "kind": "M.D.",
+   "inst_date": "6 11 73",
+   "file_date": "6 12 73",
+   "file_time": "",
+   "book": "148",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armendarez, et ux, Pete P.",
+   "grantor": "John M. Burleson",
+   "kind": "W.D.",
+   "inst_date": "6 27 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Armour, et al, Laurance H., Jr.",
+   "grantor": "Seventy Nine Funds, Ltd., et al",
+   "kind": "Assign",
+   "inst_date": "8 31 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Archer, Donald W.",
+   "grantor": "Charles Freeman, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 2 74",
+   "file_date": "1 18 74",
+   "file_time": "",
+   "book": "151",
+   "page": "578",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 7 of Reverse General Index to Deeds, Martin County, Texas. Two lines (Glen D. ... Anderson Oil & Gas Co., 4 5 71 / 6 4 71, book 137) are struck through and marked 'error', so they are omitted. No filing times are recorded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2082,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

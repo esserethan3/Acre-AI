@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 195,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Knox, Gordon S., DMK Aut.",
+   "grantor": "D-M-K. Oil Company, Inc.",
+   "kind": "Assign. O.R.",
+   "inst_date": "9 12 72",
+   "file_date": "9 13 72",
+   "file_time": "",
+   "book": "145",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluthe, Joseph G.",
+   "grantor": "John H. Wood, Jr., et al",
+   "kind": "Assign.",
+   "inst_date": "9 20 72",
+   "file_date": "10 20 72",
+   "file_time": "",
+   "book": "145",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, Kitta Belle",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Release",
+   "inst_date": "10 20 72",
+   "file_date": "10 24 72",
+   "file_time": "",
+   "book": "145",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George Walcott",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Release",
+   "inst_date": "10 20 72",
+   "file_date": "10 24 72",
+   "file_time": "",
+   "book": "145",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, Gordon S.",
+   "grantor": "Knox Industries, Inc.",
+   "kind": "Assign.",
+   "inst_date": "5 3 72",
+   "file_date": "2 9 73",
+   "file_time": "",
+   "book": "146",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kluge, et al, A. W.",
+   "grantor": "Robert R. Dennis, et al",
+   "kind": "M.M.",
+   "inst_date": "8 20 73",
+   "file_date": "8 23 73",
+   "file_time": "",
+   "book": "MM 71",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, Kitta Belle",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Release",
+   "inst_date": "11 15 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox, et al, George Walcott",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Release",
+   "inst_date": "11 15 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "553",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 91. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. The page's description column and acreage column are used for 'See Record' and blank respectively; I placed 'See Record' in remarks. Page of row 2 is overwritten/unclear (596 is a guess). Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 895,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

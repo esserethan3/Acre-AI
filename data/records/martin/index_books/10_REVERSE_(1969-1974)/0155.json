@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 155,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gruss, Joseph S.",
+   "grantor": "Martin, Wilkins Judson, et al",
+   "kind": "O+G L",
+   "inst_date": "1 14 69",
+   "file_date": "3 25 69",
+   "file_time": "",
+   "book": "119",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Joseph, Trustee",
+   "grantor": "Joseph Gruss, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "2 10 69",
+   "file_date": "4 19 69",
+   "file_time": "",
+   "book": "119",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Benjamin, Trustee",
+   "grantor": "Joseph Gruss, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "2 10 69",
+   "file_date": "4 19 69",
+   "file_time": "",
+   "book": "119",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Caroline, Trustee",
+   "grantor": "Joseph Gruss, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "2 10 69",
+   "file_date": "4 19 69",
+   "file_time": "",
+   "book": "119",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Martin D., Trust",
+   "grantor": "Joseph Gruss, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "2 10 69",
+   "file_date": "4 19 69",
+   "file_time": "",
+   "book": "119",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Caroline, Trustee",
+   "grantor": "Caroline Gruss, Trustee, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "3 3 69",
+   "file_date": "5 28 69",
+   "file_time": "",
+   "book": "120",
+   "page": "280",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Evelyn R., Trust",
+   "grantor": "Caroline Gruss, Trustee, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "3 3 69",
+   "file_date": "5 28 69",
+   "file_time": "",
+   "book": "120",
+   "page": "280",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Benjamin, Trustee",
+   "grantor": "Caroline Gruss, Trustee, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "3 3 69",
+   "file_date": "5 28 69",
+   "file_time": "",
+   "book": "120",
+   "page": "280",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Martin D., Trust",
+   "grantor": "Caroline Gruss, Trustee, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "3 3 69",
+   "file_date": "5 28 69",
+   "file_time": "",
+   "book": "120",
+   "page": "280",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Caroline, Trustee",
+   "grantor": "Caroline Gruss, Trustee, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "3 5 69",
+   "file_date": "5 28 69",
+   "file_time": "",
+   "book": "120",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Evelyn R., Trust",
+   "grantor": "Caroline Gruss, Trustee, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "3 5 69",
+   "file_date": "5 28 69",
+   "file_time": "",
+   "book": "120",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Benjamine, Trustee",
+   "grantor": "Caroline Gruss, Trustee, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "3 5 69",
+   "file_date": "5 28 69",
+   "file_time": "",
+   "book": "120",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gruss, et al, Martin D., Trust",
+   "grantor": "Caroline Gruss, Trustee, et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "3 5 69",
+   "file_date": "5 28 69",
+   "file_time": "",
+   "book": "120",
+   "page": "284",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux, A. F.",
+   "grantor": "Leona West",
+   "kind": "W.D.",
+   "inst_date": "5 29 69",
+   "file_date": "6 5 69",
+   "file_time": "",
+   "book": "120",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover, Arden R.",
+   "grantor": "W. C. Montgomery, et al",
+   "kind": "Assign. O+G L",
+   "inst_date": "6 22 70",
+   "file_date": "7 6 70",
+   "file_time": "",
+   "book": "127",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gross, et al, Erick S.",
+   "grantor": "RAM Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux, Adolph",
+   "grantor": "A. D. Brown",
+   "kind": "W.D.",
+   "inst_date": "2 2 72",
+   "file_date": "2 23 72",
+   "file_time": "",
+   "book": "142",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux, A. F.",
+   "grantor": "Leona West",
+   "kind": "Release",
+   "inst_date": "1 14 72",
+   "file_date": "12 4 72",
+   "file_time": "",
+   "book": "146",
+   "page": "30",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47 of Reverse General Index to Deeds, Martin County, Texas (Cott Universal Index). Handwritten; columns include Description of Land (all 'See Record') and No. of Acres (blank). Rest of page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1989,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 423,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zinn, et al, Houston J.",
+   "grantor": "Houston J. Zinn, et al",
+   "kind": "Royalty Commission Agree.",
+   "inst_date": "2 13 69",
+   "file_date": "2 19 69",
+   "file_time": "",
+   "book": "118",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zimmerman, Hardin M., Jr. et al",
+   "grantor": "Hardin M. Zimmerman, Jr., et al",
+   "kind": "Contract of Sale",
+   "inst_date": "11 3 67",
+   "file_date": "2 13 70",
+   "file_time": "",
+   "book": "124",
+   "page": "96",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zihlman, et al, E. L.",
+   "grantor": "Max H. Christensen, et ux",
+   "kind": "Assign",
+   "inst_date": "2 25 70",
+   "file_date": "3 3 70",
+   "file_time": "",
+   "book": "124",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zimmerman, et al, Johnnie",
+   "grantor": "Western States Producing Co.",
+   "kind": "Declaration of Trust",
+   "inst_date": "12 10 70",
+   "file_date": "12 15 70",
+   "file_time": "",
+   "book": "131",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zihlman, et al, E. L.",
+   "grantor": "Max H. Christensen, et ux",
+   "kind": "Assign",
+   "inst_date": "1 11 71",
+   "file_date": "1 13 71",
+   "file_time": "",
+   "book": "132",
+   "page": "314",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zihlman, E. L.",
+   "grantor": "James Robert Hill, et al",
+   "kind": "Assign O&G",
+   "inst_date": "8 13 71",
+   "file_date": "8 26 71",
+   "file_time": "",
+   "book": "138",
+   "page": "490",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zihlman, E. L.",
+   "grantor": "Emma E. Hill, et al",
+   "kind": "Assign Do. Roy.",
+   "inst_date": "1 31 72",
+   "file_date": "2 4 72",
+   "file_time": "",
+   "book": "141",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zihlman, E. L.",
+   "grantor": "Emma E. Hill, et al",
+   "kind": "Assign Do. Roy.",
+   "inst_date": "1 31 72",
+   "file_date": "2 4 72",
+   "file_time": "",
+   "book": "141",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zihlman, et al, E. L.",
+   "grantor": "Joseph G. Kluthe",
+   "kind": "Assign",
+   "inst_date": "11 10 72",
+   "file_date": "11 27 72",
+   "file_time": "",
+   "book": "145",
+   "page": "982",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77, Reverse General Index to Deeds, Martin County, Texas. The page has no hour/minute columns. The page number in the Zimmerman/Johnnie row (book 131 page 312) has a strike or overwrite and is uncertain. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1003,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

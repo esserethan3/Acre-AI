@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 443,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zant, et al, John, trustee",
+   "grantor": "Curtis Erwin, Jr. et ux",
+   "kind": "Deed",
+   "inst_date": "12 29 76",
+   "file_date": "1 6 77",
+   "file_time": "",
+   "book": "171",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Dale Gene",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Zona, Trustee",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Harry + Zona (Trust by Trustee)",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Dudley Dwain",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Joe Don",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Warren Nathan",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Max Harlan",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Veal Cates",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Rex Andrew",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, etal, Harry, Trustee",
+   "grantor": "Harry Zant, Trustee, etal",
+   "kind": "Termination Distribution of Trust",
+   "inst_date": "10 23 78",
+   "file_date": "10 25 78",
+   "file_time": "",
+   "book": "181",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zitzman, etal, Milton",
+   "grantor": "Sun Oil Co, etal",
+   "kind": "Assign",
+   "inst_date": "8 1 78",
+   "file_date": "11 3 78",
+   "file_time": "",
+   "book": "181",
+   "page": "625",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 75. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Handwritten; the kind of instrument for the Zant rows is a cramped multi-line entry (Termination/Distribution of Trust), read approximately. The first row's filing year reads 77 (unclear).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1388,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

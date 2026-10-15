@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 179,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Henry, et al, Lois",
+   "grantor": "Burge P. Hill, Indiv. & as Exec. Exec. of the Est. of Houston Hill, Dec'd.",
+   "kind": "Release",
+   "inst_date": "6 28 67",
+   "file_date": "9 8 67",
+   "file_time": "",
+   "book": "45",
+   "page": "179",
+   "remarks": "N/2 Sec. 65, Blk. A, B+C."
+  },
+  {
+   "grantee": "Henson, et al, Leman",
+   "grantor": "Leamon Henson, et al",
+   "kind": "M.M.R.",
+   "inst_date": "10 3 67",
+   "file_date": "10 10 67",
+   "file_time": "",
+   "book": "6",
+   "page": "461",
+   "remarks": "Lot 11 in Blk 3, Clardy Addn., Stanton, Tx."
+  },
+  {
+   "grantee": "Henry, et al, Robert V.",
+   "grantor": "Herbert J. Schmitz, et al",
+   "kind": "Assign.",
+   "inst_date": "3 1 67",
+   "file_date": "10 30 67",
+   "file_time": "",
+   "book": "109",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henson, et ux, Edward",
+   "grantor": "H. G. Counts + Co.",
+   "kind": "Release",
+   "inst_date": "1 25 67",
+   "file_date": "2 21 68",
+   "file_time": "",
+   "book": "6",
+   "page": "494",
+   "remarks": "Lot 11, Blk. 2, Clardy Addn., Stanton"
+  },
+  {
+   "grantee": "Hinojosa, Elida L.",
+   "grantor": "Jim Tom",
+   "kind": "Release Vendors Lien",
+   "inst_date": "3 5 68",
+   "file_date": "3 6 68",
+   "file_time": "",
+   "book": "111",
+   "page": "358",
+   "remarks": "Lot 7,8,9, Blk. 63, OT Stanton"
+  },
+  {
+   "grantee": "Henderson, et al, Bess",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Release",
+   "inst_date": "7 31 68",
+   "file_date": "9 6 68",
+   "file_time": "",
+   "book": "115",
+   "page": "233",
+   "remarks": "Sec. 10, Blk. 36, T-3N"
+  },
+  {
+   "grantee": "Henson, Lloyd",
+   "grantor": "Ruby Snow",
+   "kind": "W.D.",
+   "inst_date": "9 26 68",
+   "file_date": "10 30 68",
+   "file_time": "",
+   "book": "116",
+   "page": "281",
+   "remarks": "Lot 7, Blk. 5, Belmar Addn., Stanton"
+  },
+  {
+   "grantee": "Hinojosa, Guadalupe",
+   "grantor": "First Natl. Bank of Stanton",
+   "kind": "Release",
+   "inst_date": "11 22 68",
+   "file_date": "11 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "162",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61. Heading: Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index). Grantee surnames Hen-/Hin-. The kind in row 1 and row 2 is hard to read. Handwritten entries; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1009,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

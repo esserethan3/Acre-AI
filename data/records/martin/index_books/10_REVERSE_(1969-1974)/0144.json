@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 144,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gibson, et al, George R.",
+   "grantor": "John L. Cox",
+   "kind": "Amend. Assign.",
+   "inst_date": "6 1 71",
+   "file_date": "11 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "441",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Gibson, et al, Randall",
+   "grantor": "John L. Cox",
+   "kind": "Amend. Assign.",
+   "inst_date": "6 1 71",
+   "file_date": "11 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "441",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Gibson, et al, Richard C.",
+   "grantor": "John L. Cox",
+   "kind": "Amend. Assign.",
+   "inst_date": "6 1 71",
+   "file_date": "11 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "441",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Gibson, et al, George R.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "1 21 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "763",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "George, et al, Clem E.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "1 21 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "763",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Gibson, et al, Randall",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "1 21 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "763",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Gibson, et al, Richard C.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "1 21 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "763",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Page number 35 at top right. Columns include Description of Land and No. of Acres or Lot or Blk (acres blank). Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 763,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

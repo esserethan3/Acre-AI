@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 36,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Burns, et al, Marvin Wayne, Indiv + Trustee",
+   "grantor": "John Michael Higgins, etal",
+   "kind": "C/C Order of Dismissal",
+   "inst_date": "12 14 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burns, et al, J. B.",
+   "grantor": "John Michael Higgins, et al",
+   "kind": "C/C Order of Dismissal",
+   "inst_date": "12 14 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burns, et al, J. B.",
+   "grantor": "John Michael Higgins et al",
+   "kind": "C/C Release in Full",
+   "inst_date": "12 14 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burns, et al, George, Indiv + Trustee",
+   "grantor": "John Michael Higgins et al",
+   "kind": "C/C Release in Full",
+   "inst_date": "12 14 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burns, et al, Clyde, Indiv + Trustee",
+   "grantor": "John Michael Higgins, et al",
+   "kind": "C/C Release in Full",
+   "inst_date": "12 14 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burns, et al, Marvin Wayne, Indiv + Trustee",
+   "grantor": "John Michael Higgins, et al",
+   "kind": "C/C Release in Full",
+   "inst_date": "12 14 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burley, et al, James H.",
+   "grantor": "Dennie B. Stinson",
+   "kind": "Conveyance of Int.",
+   "inst_date": "10 1 73",
+   "file_date": "12 18 73",
+   "file_time": "",
+   "book": "150",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burley, et al, Jerome A.",
+   "grantor": "Dennie B. Stinson",
+   "kind": "Conveyance of Int.",
+   "inst_date": "10 1 73",
+   "file_date": "12 18 73",
+   "file_time": "",
+   "book": "150",
+   "page": "753",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 37 at top right. Grantee split into surname and given name columns; a Description of Land column holds 'See Record'. No file time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 927,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 304,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rubio, Trinidad, Jr.",
+   "grantor": "John M + R D Burleson",
+   "kind": "Release",
+   "inst_date": "1 3 69",
+   "file_date": "1 7 69",
+   "file_time": "",
+   "book": "118",
+   "page": "88",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rubio, et ux, Trinidad, Sr.",
+   "grantor": "Harold J. Mattison, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 28 69",
+   "file_date": "1 28 69",
+   "file_time": "",
+   "book": "118",
+   "page": "284",
+   "remarks": "Lot 11, Blk 5, Ridgelea Addn, Stanton"
+  },
+  {
+   "grantee": "Rudy, Ellis",
+   "grantor": "Ervin W. Johnson, Trustee, et al",
+   "kind": "Mineral Roy. Deed",
+   "inst_date": "4 18 69",
+   "file_date": "5 13 69",
+   "file_time": "",
+   "book": "120",
+   "page": "76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruskin, et al, Elliott E.",
+   "grantor": "J. Stanley Halperin, et ux",
+   "kind": "Convey.",
+   "inst_date": "8 26 69",
+   "file_date": "9 23 69",
+   "file_time": "",
+   "book": "121",
+   "page": "474",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rudy, Ellis",
+   "grantor": "The Mullen Foundation Corp., to",
+   "kind": "Assign.",
+   "inst_date": "7 11 69",
+   "file_date": "9 29 69",
+   "file_time": "",
+   "book": "122",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, et vir, Carolyn Smith",
+   "grantor": "James M. Skipper, Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "11 17 69",
+   "file_date": "12 22 69",
+   "file_time": "",
+   "book": "123",
+   "page": "188",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Russell, et al, C. L.",
+   "grantor": "W. E. Glendening, et al",
+   "kind": "Mutual Release",
+   "inst_date": "6 18 71",
+   "file_date": "7 26 71",
+   "file_time": "",
+   "book": "137",
+   "page": "945",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rubio, et ux, Frank T.",
+   "grantor": "First Federal Savings + Loan Association of Big Spring",
+   "kind": "W.D.",
+   "inst_date": "1 26 72",
+   "file_date": "1 27 72",
+   "file_time": "",
+   "book": "141",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rubio, Trinidad, Sr.",
+   "grantor": "M. D. Hamby",
+   "kind": "W.D.",
+   "inst_date": "4 13 72",
+   "file_date": "4 13 72",
+   "file_time": "",
+   "book": "143",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, Jack L.",
+   "grantor": "Mable Clair Walker",
+   "kind": "Ob+mL",
+   "inst_date": "2 28 72",
+   "file_date": "5 3 72",
+   "file_time": "",
+   "book": "143",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, Jack L.",
+   "grantor": "Dona Nell Crockett",
+   "kind": "Ob+mL",
+   "inst_date": "2 28 72",
+   "file_date": "5 3 72",
+   "file_time": "",
+   "book": "143",
+   "page": "308",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, Jack L.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "5 15 72",
+   "file_date": "5 31 72",
+   "file_time": "",
+   "book": "143",
+   "page": "849",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruiz, et ux, Audon",
+   "grantor": "Joel Dewitt Davis, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 12 72",
+   "file_date": "10 20 72",
+   "file_time": "",
+   "book": "145",
+   "page": "686",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ryburn, et al, Frank M., Jr., Trustee",
+   "grantor": "Florence M. Maas, Indiv. + Indep. Exec., et al",
+   "kind": "Assign.",
+   "inst_date": "1 1 73",
+   "file_date": "12 15 72",
+   "file_time": "",
+   "book": "146",
+   "page": "92",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ryburn, et al, Frank M., Jr., Trustee",
+   "grantor": "Florence M. Maas, Indiv. + Indep. Exec., et al",
+   "kind": "Assign.",
+   "inst_date": "1 1 73",
+   "file_date": "12 15 72",
+   "file_time": "",
+   "book": "146",
+   "page": "94",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rutter, A. W., Jr.",
+   "grantor": "Knox Industries, Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 15 72",
+   "file_date": "1 2 73",
+   "file_time": "",
+   "book": "146",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, et al, Donna Helen",
+   "grantor": "Ben Mieth",
+   "kind": "M.D.",
+   "inst_date": "12 30 72",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russell, et al, David R.",
+   "grantor": "Ben Mieth",
+   "kind": "M.D.",
+   "inst_date": "12 30 72",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Runge, Carl, Dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "3 16 73",
+   "file_date": "11 13 73",
+   "file_time": "",
+   "book": "150",
+   "page": "377",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 97 of Reverse General Index to Deeds, Martin County, Texas. Grantee surnames R (Rubio to Runge). Columns for acres/lot/block mostly blank. Rest of page empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2010,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

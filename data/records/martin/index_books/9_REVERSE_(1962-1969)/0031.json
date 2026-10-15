@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 31,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bachmke, et al, Anna",
+   "grantor": "Cities Service oil co.",
+   "kind": "Rel. O+G L",
+   "inst_date": "7 31 63",
+   "file_date": "9 23 63",
+   "file_time": "",
+   "book": "39",
+   "page": "401",
+   "remarks": "NE\u00bc of Sec. 34, B.35, T-1-N"
+  },
+  {
+   "grantee": "Bobbitt, Mary Helena",
+   "grantor": "E. Price",
+   "kind": "W D",
+   "inst_date": "10 30 64",
+   "file_date": "11 12 64",
+   "file_time": "",
+   "book": "97",
+   "page": "161",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Bahanon, et al, Luther",
+   "grantor": "Juana Henbe, et vir",
+   "kind": "Conveyance",
+   "inst_date": "10 25 60",
+   "file_date": "11 21 64",
+   "file_time": "",
+   "book": "97",
+   "page": "194",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Bahanon, et al, Luther",
+   "grantor": "cities Service oil co.",
+   "kind": "Rel. of O+G L",
+   "inst_date": "11 1 65",
+   "file_date": "12 8 65",
+   "file_time": "",
+   "book": "42",
+   "page": "47",
+   "remarks": "E\u00bd of Sec. 39, B.35, T-1-N"
+  },
+  {
+   "grantee": "Bohl, et al, Lauretta P.",
+   "grantor": "Murphy H. Baxter, et al",
+   "kind": "Rel. O+G L",
+   "inst_date": "12 1 65",
+   "file_date": "12 11 65",
+   "file_time": "",
+   "book": "42",
+   "page": "55",
+   "remarks": "N/2 S/2 Sec. 10, B.34, T-3-N"
+  },
+  {
+   "grantee": "Balen, Murray",
+   "grantor": "Connally oil co., Inc.",
+   "kind": "Assign. of O+G Lease",
+   "inst_date": "11 2 66",
+   "file_date": "11 3 66",
+   "file_time": "",
+   "book": "103",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ballenbach, et al, W. M., Jr.",
+   "grantor": "Land and Lease co.",
+   "kind": "Assign.",
+   "inst_date": "11 18 66",
+   "file_date": "11 22 66",
+   "file_time": "",
+   "book": "104",
+   "page": "41",
+   "remarks": "NE/4 of Sec. 38, B.35, T-3-N; 160 acres"
+  },
+  {
+   "grantee": "Boll, et al, Naomi L.",
+   "grantor": "Texaco, Inc.",
+   "kind": "Release",
+   "inst_date": "6 20 66",
+   "file_date": "12 17 66",
+   "file_time": "",
+   "book": "44",
+   "page": "148",
+   "remarks": "NE/4 Sec. 30, Blk. 35, T-2-N; 163.49 acres"
+  },
+  {
+   "grantee": "Bole, George",
+   "grantor": "Connally Oil Co.",
+   "kind": "Assign. O+G L",
+   "inst_date": "4 5 67",
+   "file_date": "4 10 67",
+   "file_time": "",
+   "book": "106",
+   "page": "215",
+   "remarks": "Part of Sec. 23 + 24, Blk. 37, T-1-S, H&G Sur"
+  }
+ ],
+ "notes": "Page number 23. Heading: Reverse General Index to Deeds, Martin County, Texas. Second line (Bonhasan Jr, et al, Marion; grantor E. P. White, et ux; W D; 1 1 64; filed 3 5 64; 95-189) is struck through and marked 'Error', so omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1119,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

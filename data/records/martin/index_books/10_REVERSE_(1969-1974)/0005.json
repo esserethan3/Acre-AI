@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 5,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Allbrittons, et al, Carol Covington",
+   "grantor": "First Nat'l Bank of Midland, Trustee, et al",
+   "kind": "Assignment",
+   "inst_date": "10 22 73",
+   "file_date": "11 15 73",
+   "file_time": "",
+   "book": "150",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albert, et al, Laurel",
+   "grantor": "John Michael Wiggins, et al",
+   "kind": "Cic Clase in Full",
+   "inst_date": "12 14 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albert, et al, Laurel",
+   "grantor": "John Michael Wiggins, et al",
+   "kind": "CC Order Quitclaim",
+   "inst_date": "12 14 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alexander, et al, Ben",
+   "grantor": "McPherson Properties, Inc., et al",
+   "kind": "Deed",
+   "inst_date": "9 25 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "49",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allday, Martin L.",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "828",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allday, Martin L.",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "831",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allday, Martin L.",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "835",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allday, Martin L.",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "839",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allday, Martin L.",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "842",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allday, Martin L.",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "845",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allday, Martin L.",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "848",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allday, Martin L.",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "851",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Allday, Martin L.",
+   "grantor": "State of Texas, et al",
+   "kind": "O&G L",
+   "inst_date": "12 12 73",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "854",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 3. Heading: Reverse General Index to Deeds - Martin County, Texas. The 'See Record' text sits in the Description of Land column. No filing times are given. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1290,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

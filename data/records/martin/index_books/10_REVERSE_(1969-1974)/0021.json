@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 21,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Berry, et al, Gloria Ann",
+   "grantor": "J. Winnie Elrod",
+   "kind": "Roy. Deed",
+   "inst_date": "5 5 69",
+   "file_date": "5 7 69",
+   "file_time": "",
+   "book": "120",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bizzell, Bennie",
+   "grantor": "First Natl. Bank in Big Spring",
+   "kind": "Release",
+   "inst_date": "12 10 65",
+   "file_date": "2 16 70",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bitterton, Martha",
+   "grantor": "J. M. Yates, et al",
+   "kind": "W.D.",
+   "inst_date": "2 16 70",
+   "file_date": "3 13 70",
+   "file_time": "",
+   "book": "124",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Berg, Isaac E.",
+   "grantor": "Lillian E. Berg",
+   "kind": "W.D.",
+   "inst_date": "11 17 70",
+   "file_date": "11 18 70",
+   "file_time": "",
+   "book": "130",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernard, Herschel B., Trustee",
+   "grantor": "Western States Producing Co.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 8 71",
+   "file_date": "11 19 71",
+   "file_time": "",
+   "book": "140",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernard, Herschel B., Trustee",
+   "grantor": "Western States Producing Co.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 8 71",
+   "file_date": "11 19 71",
+   "file_time": "",
+   "book": "140",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernard, Herschel B., Trustee",
+   "grantor": "Western States Producing Co.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 8 71",
+   "file_date": "11 19 71",
+   "file_time": "",
+   "book": "140",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernard, Herschel B., Trustee",
+   "grantor": "Western States Producing Co.",
+   "kind": "Partial Assign.",
+   "inst_date": "10 8 71",
+   "file_date": "11 19 71",
+   "file_time": "",
+   "book": "140",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byron, et al, Val Neil",
+   "grantor": "Veterans' Land Board of the State of Texas, et al",
+   "kind": "Contract of Sale & Purchase",
+   "inst_date": "11 26 71",
+   "file_date": "11 30 71",
+   "file_time": "",
+   "book": "140",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byron, Neil",
+   "grantor": "Raymond C. Reed, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 1 71",
+   "file_date": "12 13 71",
+   "file_time": "",
+   "book": "140",
+   "page": "792",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Benton, et al, Gary J.",
+   "grantor": "Jimmy L. Conner, et al",
+   "kind": "L+M. Contract",
+   "inst_date": "3 9 72",
+   "file_date": "3 16 72",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Byers, Ronald J.",
+   "grantor": "Constance E. Byers",
+   "kind": "Min. Deed",
+   "inst_date": "11 17 72",
+   "file_date": "12 1 72",
+   "file_time": "",
+   "book": "145",
+   "page": "1017",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bennett, et al, Don",
+   "grantor": "Arlen L. Edgar",
+   "kind": "Assign.",
+   "inst_date": "11 1 72",
+   "file_date": "12 4 72",
+   "file_time": "",
+   "book": "146",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bethea, Anne J.",
+   "grantor": "William N. Jenkins",
+   "kind": "Deed",
+   "inst_date": "1 18 73",
+   "file_date": "1 22 73",
+   "file_time": "",
+   "book": "146",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Benton, et al, Corinne Garrison",
+   "grantor": "W. Ridley Wheeler Est., et al",
+   "kind": "M.D.",
+   "inst_date": "7 1 73",
+   "file_date": "8 22 73",
+   "file_time": "",
+   "book": "149",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Benton, et al, L. B., Jr.",
+   "grantor": "W. Ridley Wheeler, Est., et al",
+   "kind": "M.D.",
+   "inst_date": "7 1 73",
+   "file_date": "8 22 73",
+   "file_time": "",
+   "book": "149",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Benton, et al, William Burr",
+   "grantor": "W. Ridley Wheeler, Est., et al",
+   "kind": "M.D.",
+   "inst_date": "7 1 73",
+   "file_date": "8 22 73",
+   "file_time": "",
+   "book": "149",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Benton, et al, Edward Garrison",
+   "grantor": "W. Ridley Wheeler, Est., et al",
+   "kind": "M.D.",
+   "inst_date": "7 1 73",
+   "file_date": "8 22 73",
+   "file_time": "",
+   "book": "149",
+   "page": "279",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas, page 19. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1870,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

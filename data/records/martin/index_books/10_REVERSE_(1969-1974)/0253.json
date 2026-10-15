@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 253,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McGinnis, Sr., J.B.",
+   "grantor": "George R. Brown",
+   "kind": "Release O+G L",
+   "inst_date": "2 4 70",
+   "file_date": "2 12 70",
+   "file_time": "",
+   "book": "124",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGregor, etal, Anne",
+   "grantor": "Florence Thelma Hall Indiv + Trustee, etal",
+   "kind": "Quitclaim Deed",
+   "inst_date": "9 24 68",
+   "file_date": "3 8 71",
+   "file_time": "",
+   "book": "134",
+   "page": "160",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGill, etal, Glen A.",
+   "grantor": "LAM Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGill, etal, Erma",
+   "grantor": "LAM Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McGinnis, I.B., decd.",
+   "grantor": "Estate of",
+   "kind": "Ct Probate",
+   "inst_date": "8 21 73",
+   "file_date": "8 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "322",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Remaining lines are blank. The grantor on row 2 is written across two lines. The filing day in row 3 is overwritten and the book and page numbers are partly unclear.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 587,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

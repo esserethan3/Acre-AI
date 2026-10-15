@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 400,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Walling, Sue Dennis",
+   "grantor": "City of Stanton, Texas",
+   "kind": "W.D.",
+   "inst_date": "11 16 73",
+   "file_date": "11 16 73",
+   "file_time": "",
+   "book": "150",
+   "page": "457",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. The page has only one entry; all other ruled lines are blank. The Description of Land column reads 'See Record', and the No. of Acres or Lot or Blk column is blank. There is no hour or minute column for the filing date.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 214,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

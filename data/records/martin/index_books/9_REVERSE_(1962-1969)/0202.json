@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 202,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jenkins, et ux, Howard",
+   "grantor": "Security State Bank, McCamey",
+   "kind": "Rd Lien",
+   "inst_date": "11 21 61",
+   "file_date": "2 8 62",
+   "file_time": "",
+   "book": "4",
+   "page": "361",
+   "remarks": "Lots 8+9, B-77, orig. town; book prefix MML"
+  },
+  {
+   "grantee": "Jester, Lillian M. and Exec. of Est. of Frank B. Jester, et al",
+   "grantor": "Cities Service Pet. Co.",
+   "kind": "Declaration for Unitized Operations",
+   "inst_date": "4 19 62",
+   "file_date": "5 7 62",
+   "file_time": "",
+   "book": "37",
+   "page": "436",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jester, Mrs. Lillian Morgan",
+   "grantor": "Mrs. Lillian M. Jester, Ind. & Exec. of Est. of A. M. Morgan, Dec'd",
+   "kind": "Mineral Deed Redevelopment",
+   "inst_date": "9 28 62",
+   "file_date": "10 10 62",
+   "file_time": "",
+   "book": "90",
+   "page": "389",
+   "remarks": "NW1/4, N1/2, SW1/4, Sec. 35, B36, T-1-S"
+  },
+  {
+   "grantee": "Jenkins, et al, Howard",
+   "grantor": "Howard Jenkins, et al",
+   "kind": "Contract",
+   "inst_date": "8 11 66",
+   "file_date": "8 11 66",
+   "file_time": "",
+   "book": "182",
+   "page": "579",
+   "remarks": "Lots 8+9, B.77, orig. Town, Stanton"
+  },
+  {
+   "grantee": "Jeffcoat, et al, Cleo",
+   "grantor": "Cities Service oil co.",
+   "kind": "Rel. of O+G Leases",
+   "inst_date": "6 30 66",
+   "file_date": "8 10 66",
+   "file_time": "",
+   "book": "43",
+   "page": "282",
+   "remarks": "SW1/4 Sec. 26, B.35, T-2-N"
+  },
+  {
+   "grantee": "Jenkins, et al, Anne Tait",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Release O+G L",
+   "inst_date": "5 31 67",
+   "file_date": "7 31 67",
+   "file_time": "",
+   "book": "45",
+   "page": "85",
+   "remarks": "Part of E/2 League 252, Ward School Land; 133 acres"
+  },
+  {
+   "grantee": "Jenkins, et al, Jay",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign O+G2",
+   "inst_date": "9 6 67",
+   "file_date": "9 21 67",
+   "file_time": "",
+   "book": "108",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jenkins, et al, Jay",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign O+G2",
+   "inst_date": "6 10 68",
+   "file_date": "6 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "198",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jenson, et al, William M., Jr.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "6 10 68",
+   "file_date": "6 27 68",
+   "file_time": "",
+   "book": "114",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jenkins, et ux, Dusey R.",
+   "grantor": "Secretary of Housing + Urban Development, et al",
+   "kind": "W.D.",
+   "inst_date": "9 24 68",
+   "file_date": "9 30 68",
+   "file_time": "",
+   "book": "115",
+   "page": "409",
+   "remarks": "Lot 9, Blk 3, Park Place Addn, Stanton"
+  },
+  {
+   "grantee": "Jensen, George Darrell",
+   "grantor": "Odie L. Harris, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 2 68",
+   "file_date": "11 6 68",
+   "file_time": "",
+   "book": "116",
+   "page": "375",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantee columns are Surname/Given Name. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1381,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

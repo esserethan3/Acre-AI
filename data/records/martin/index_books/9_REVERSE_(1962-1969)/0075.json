@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 75,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Corley, E. L.",
+   "grantor": "S. E. Cross, et ux",
+   "kind": "OG&ML",
+   "inst_date": "9 10 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "311",
+   "remarks": "SW/4 Sec-36, Blk 37, T-1N; 167.8 acres"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "C. W. Guthrie",
+   "kind": "OG&ML",
+   "inst_date": "12 13 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "American-Amicable Life Ins. Co.",
+   "kind": "Subord. Agree.",
+   "inst_date": "1 15 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cowles, et al, Osborne B.",
+   "grantor": "J. E. Graham",
+   "kind": "Ratification",
+   "inst_date": "12 18 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, et al, John L.",
+   "grantor": "J. E. Graham",
+   "kind": "Ratification",
+   "inst_date": "12 18 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "J. A. Murphy",
+   "kind": "OG&ML",
+   "inst_date": "12 23 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "Ruth Currie McMahan, et al",
+   "kind": "OG&ML",
+   "inst_date": "12 12 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "C. J. Wohlford",
+   "kind": "OG&ML",
+   "inst_date": "12 23 68",
+   "file_date": "12 30 68",
+   "file_time": "",
+   "book": "117",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cox, John L.",
+   "grantor": "W. J. Donnelly",
+   "kind": "OG&ML",
+   "inst_date": "12 24 68",
+   "file_date": "12 30 68",
+   "file_time": "",
+   "book": "117",
+   "page": "490",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 53. Columns include Description of Land and No. of Acres; no time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 922,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

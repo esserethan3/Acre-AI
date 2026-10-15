@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 129,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Florance, et al, Ronald M., Trustee",
+   "grantor": "First Natl. Bank, Artesia, N.M., Trustee",
+   "kind": "Assign",
+   "inst_date": "1 25 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florance, et al, Ronald Morgan, Jr., by Trustee",
+   "grantor": "First Natl. Bank, Artesia, N.M., Trustee",
+   "kind": "Assign",
+   "inst_date": "1 25 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florance, et al, Dana Ann, by Trustee",
+   "grantor": "First Natl. Bank, Artesia, N.M., Trustee",
+   "kind": "Assign.",
+   "inst_date": "1 25 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florance, et al, Stephen Edward, by Trustee",
+   "grantor": "First Natl. Bank, Artesia, N.M., Trustee",
+   "kind": "Assign.",
+   "inst_date": "1 25 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florance, et al, Ronald M., Trustee",
+   "grantor": "First National Bank at Artesia, N.M., Trustee",
+   "kind": "Assign",
+   "inst_date": "2 24 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florance, et al, Ronald Morgan, Jr., by Trustee",
+   "grantor": "First Natl. Bank at Artesia, N.M., Trustee",
+   "kind": "Assign",
+   "inst_date": "2 24 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florance, et al, Dana Ann, by Trustee",
+   "grantor": "First Natl. Bank at Artesia, N.M., Trustee",
+   "kind": "Assign",
+   "inst_date": "2 24 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florance, et al, Stephen Edward, by Trustee",
+   "grantor": "First Natl. Bank at Artesia, N.M., Trustee",
+   "kind": "Assign.",
+   "inst_date": "2 24 73",
+   "file_date": "3 26 73",
+   "file_time": "",
+   "book": "147",
+   "page": "344",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fleckenstein, et ux, Roger H.",
+   "grantor": "John A. Hopper, Jr. et ux",
+   "kind": "W.D.",
+   "inst_date": "6 8 73",
+   "file_date": "6 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "534",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, J. E.",
+   "grantor": "Ethel Muckey Stuckert",
+   "kind": "O,G+M L",
+   "inst_date": "12 22 73",
+   "file_date": "1 18 74",
+   "file_time": "",
+   "book": "151",
+   "page": "560",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, J. E.",
+   "grantor": "George F Muckey, et ux",
+   "kind": "O,G+M L",
+   "inst_date": "12 22 73",
+   "file_date": "1 18 74",
+   "file_time": "",
+   "book": "151",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, J. E.",
+   "grantor": "Frances Muckey Keys, et vir",
+   "kind": "O,G+M L",
+   "inst_date": "12 28 73",
+   "file_date": "1 18 74",
+   "file_time": "",
+   "book": "151",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd, J. E.",
+   "grantor": "Wayne May, et al",
+   "kind": "O,G+M L",
+   "inst_date": "12 27 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "860",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee section F (Florance, Fleckenstein, Floyd). Description of land column says 'See Record' on every line; acreage column blank. No filing times column present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1488,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

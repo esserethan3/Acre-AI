@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 40,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Castles, Norris J., dec'd",
+   "grantor": "Estate of",
+   "kind": "O/C Probate",
+   "inst_date": "3 26 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "125",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Castles, Norris J., dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Cert. of Inheritance Tax Lien",
+   "inst_date": "4 5 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "147",
+   "page": "130",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 43 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Only two entries; the rest of the page is blank. The kind-of-instrument cells are small and cramped, so their readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5399,
+  "output_tokens": 297,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

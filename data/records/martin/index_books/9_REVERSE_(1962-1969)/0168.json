@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 168,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hamlin, et al, Gertrude",
+   "grantor": "O.E. Hamlin, et al",
+   "kind": "Declaration of Int.",
+   "inst_date": "10 27 66",
+   "file_date": "11 2 66",
+   "file_time": "",
+   "book": "103",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamlin, et al, O.E.",
+   "grantor": "O.E. Hamlin, et al",
+   "kind": "Declaration of Int.",
+   "inst_date": "10 27 66",
+   "file_date": "11 2 66",
+   "file_time": "",
+   "book": "103",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, Allen R.",
+   "grantor": "N.B. Turner",
+   "kind": "Assign. over-Riding Roy. Int.",
+   "inst_date": "1 6 67",
+   "file_date": "1 9 67",
+   "file_time": "",
+   "book": "104",
+   "page": "430",
+   "remarks": "N/2 Sec. 65, Blk. A, B+C Sur.; SE/4 Sec. 11"
+  },
+  {
+   "grantee": "Hamlin, Joyce Phillips",
+   "grantor": "Cecil Phillips, et ux",
+   "kind": "Mi Deed",
+   "inst_date": "11 30 65",
+   "file_date": "8 8 67",
+   "file_time": "",
+   "book": "107",
+   "page": "367",
+   "remarks": "Blk. 35, T-1-N"
+  },
+  {
+   "grantee": "Hanline, Charles E.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assignment",
+   "inst_date": "8 7 67",
+   "file_date": "8 24 67",
+   "file_time": "",
+   "book": "107",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hancock, C.N.",
+   "grantor": "White Motor Co.",
+   "kind": "W.D.",
+   "inst_date": "10 19 67",
+   "file_date": "10 24 67",
+   "file_time": "",
+   "book": "109",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamilton, et al, Allen R.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release O+G L",
+   "inst_date": "10 31 67",
+   "file_date": "11 9 67",
+   "file_time": "",
+   "book": "45",
+   "page": "279",
+   "remarks": "Sec. 38, Blk. 36, T-2N"
+  },
+  {
+   "grantee": "Hanline, Charles E.",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 21 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hambrick, Billy R.",
+   "grantor": "William A. Childress",
+   "kind": "W.D.",
+   "inst_date": "12 21 67",
+   "file_date": "1 17 68",
+   "file_time": "",
+   "book": "110",
+   "page": "471",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hansen, John E.",
+   "grantor": "Robert C. Hoyer, et al",
+   "kind": "OG+M L",
+   "inst_date": "1 26 68",
+   "file_date": "2 20 68",
+   "file_time": "",
+   "book": "45",
+   "page": "397",
+   "remarks": "N/2 Sec. 6, Blk. 35, T-3N; 324.0 acres"
+  },
+  {
+   "grantee": "Hamlin, O.E.",
+   "grantor": "vs. Gertrude Hamlin",
+   "kind": "Divorce Decree",
+   "inst_date": "3 18 68",
+   "file_date": "3 19 68",
+   "file_time": "",
+   "book": "111",
+   "page": "477",
+   "remarks": "See Record; c/c"
+  },
+  {
+   "grantee": "Hamlett, et al, Frances M.",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Release",
+   "inst_date": "7 31 68",
+   "file_date": "9 6 68",
+   "file_time": "",
+   "book": "115",
+   "page": "233",
+   "remarks": "Sec. 10, Blk. 36, T-3N"
+  },
+  {
+   "grantee": "Hangs, et al, George L., Trustee",
+   "grantor": "Julia J. Harmon, Trustee, et al",
+   "kind": "Conveyance",
+   "inst_date": "9 5 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hannah, Margaret P.",
+   "grantor": "Mildred M. Patton, et vir",
+   "kind": "Deed of Gift",
+   "inst_date": "10 11 68",
+   "file_date": "10 30 68",
+   "file_time": "",
+   "book": "116",
+   "page": "280",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hansen, et al, John Walter",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "384",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hansen, et al, Eleanor Ann",
+   "grantor": "Connally Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "384",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53. Heading: Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Columns also include Description of Land, No. of Acres. The rest of the page is blank. Handwriting is partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 1771,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 438,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wyche, et al, by Atty in Fact, Joyce",
+   "grantor": "Knight & Miller Oil Corp.",
+   "kind": "Rel. O. & G. L.",
+   "inst_date": "4 7 75",
+   "file_date": "4 9 75",
+   "file_time": "",
+   "book": "160",
+   "page": "775",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyckoff, et ux, John S.",
+   "grantor": "Garvin Owen Sims, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 1 76",
+   "file_date": "12 3 76",
+   "file_time": "",
+   "book": "190",
+   "page": "854",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 67. Heading: Reverse General Index to Deeds, Martin County, Texas. The page has Description of Land and No. of Acres columns, and no filing hour/minute columns. The rest of the page is blank. The 'by Atty in Fact' text is written above the surname line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 322,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

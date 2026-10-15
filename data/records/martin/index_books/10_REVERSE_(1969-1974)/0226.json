@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 226,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kirby Petroleum Company",
+   "grantor": "Dowdle Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "9 24 73",
+   "file_date": "10 30 73",
+   "file_time": "",
+   "book": "150",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knight + Miller Oil Corp., et al",
+   "grantor": "Knight + Miller Oil Corp., et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "11 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Knox Industries, Inc.",
+   "grantor": "Knox Industries, Inc.",
+   "kind": "Assign. D. R.",
+   "inst_date": "11 9 73",
+   "file_date": "11 13 73",
+   "file_time": "",
+   "book": "150",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kirby Petroleum Company",
+   "grantor": "John S. Bullard",
+   "kind": "Assign.",
+   "inst_date": "11 19 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "564",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 109 handwritten at top right. Only four lines are filled in; the rest of the page is blank. The Description of Land column reads 'See Record' on each line, and I put that in remarks. The Acres/Lot column is blank. There are no filing times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 509,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

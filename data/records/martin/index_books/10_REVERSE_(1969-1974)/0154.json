@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 154,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Graves, et ux, Bobby",
+   "grantor": "Eddie L. Odom, et ux",
+   "kind": "W. D.",
+   "inst_date": "12 10 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Greenhaw, et ux, J. C.",
+   "grantor": "Calvin B. Jones",
+   "kind": "Release of Liens",
+   "inst_date": "1 3 74",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "15",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graham, Harry L.",
+   "grantor": "Apco Oil Corp., et al",
+   "kind": "Assign",
+   "inst_date": "12 19 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graham, et al, Ralph",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "1 9 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graham, et al, Irene",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Assign",
+   "inst_date": "1 9 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "705",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 45 at top right. The Description of Land column holds 'See Record' on every line; it is placed in remarks. No. of Acres column is blank. No Hour/Min columns on the page. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 585,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

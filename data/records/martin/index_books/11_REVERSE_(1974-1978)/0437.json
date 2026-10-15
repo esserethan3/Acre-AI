@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 437,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wright, et al, Gilbert, III, Indv+Trustee",
+   "grantor": "John L. Cox",
+   "kind": "Lease",
+   "inst_date": "7 12 77",
+   "file_date": "6 7 78",
+   "file_time": "",
+   "book": "129",
+   "page": "643",
+   "remarks": "Description of land: Sulecord (uncertain reading)"
+  }
+ ],
+ "notes": "Page number 65 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Only the first ruled line has an entry; all other lines are blank. 'Indv+Trustee' is written above the given name. The description of land and the handwritten word are hard to read. The page is scanned with dark edges and binder tabs on the right.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 243,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

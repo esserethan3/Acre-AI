@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 416,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "University of Texas System, Board of Regents, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Lse",
+   "inst_date": "4 1 77",
+   "file_date": "10 31 77",
+   "file_time": "",
+   "book": "176",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Universal Resources Corp, et al",
+   "grantor": "Universal Resource Corp, et al",
+   "kind": "Release",
+   "inst_date": "9 30 77",
+   "file_date": "11 4 77",
+   "file_time": "",
+   "book": "176",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "U.V. Industries, Inc.",
+   "grantor": "RK Petroleum Corp",
+   "kind": "O+G L",
+   "inst_date": "1 23 78",
+   "file_date": "2 3 78",
+   "file_time": "",
+   "book": "177",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "U.V. Industries, Inc.",
+   "grantor": "State of Texas, et al",
+   "kind": "O+G L",
+   "inst_date": "12 7 77",
+   "file_date": "3 3 78",
+   "file_time": "",
+   "book": "178",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Texas System by the Board of Regents, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Easement",
+   "inst_date": "11 29 77",
+   "file_date": "2 28 78",
+   "file_time": "",
+   "book": "178",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Texas System by the Board of Regents, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Assign",
+   "inst_date": "12 9 77",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "342",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Oil of California",
+   "grantor": "Robert N. Watson",
+   "kind": "O+G L",
+   "inst_date": "2 3 78",
+   "file_date": "3 17 78",
+   "file_time": "",
+   "book": "178",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Texas System by the Board of Regents, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Ease",
+   "inst_date": "1 1 78",
+   "file_date": "3 31 78",
+   "file_time": "",
+   "book": "178",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Texas System by the Board of Regents, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Easement",
+   "inst_date": "1 31 78",
+   "file_date": "6 18 78",
+   "file_time": "",
+   "book": "179",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Texas Sys. by the Board of Regents, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Easement",
+   "inst_date": "3 8 78",
+   "file_date": "7 25 78",
+   "file_time": "",
+   "book": "180",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "United States of America, et al",
+   "kind": "Lease",
+   "inst_date": "7 31 78",
+   "file_date": "8 2 78",
+   "file_time": "",
+   "book": "180",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United States of America, et al",
+   "grantor": "United States of America, et al",
+   "kind": "Deed without Warranty",
+   "inst_date": "7 31 78",
+   "file_date": "8 15 78",
+   "file_time": "",
+   "book": "180",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "V+S Supply, et al",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Assign",
+   "inst_date": "3 24 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "V+S Supply, et al",
+   "grantor": "Henry Petroleum Corp",
+   "kind": "Assign",
+   "inst_date": "4 19 78",
+   "file_date": "8 31 78",
+   "file_time": "",
+   "book": "180",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "United Savings Assoc. of Texas, et al",
+   "grantor": "Joe C. Lamar, et ux",
+   "kind": "Assign Rents & Lease",
+   "inst_date": "8 5 78",
+   "file_date": "10 6 78",
+   "file_time": "",
+   "book": "MM 8",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Texas System Board of Regents, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Easement Pipe Lines",
+   "inst_date": "8 1 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Valley View Acres, Inc.",
+   "grantor": "Walker Bailey, et ux",
+   "kind": "Deed",
+   "inst_date": "12 8 78",
+   "file_date": "12 28 78",
+   "file_time": "",
+   "book": "183",
+   "page": "53",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. No hour/min column on page. Some small handwritten kind annotations are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1751,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

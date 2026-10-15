@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 23,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Blackwell, et al, Wayne",
+   "grantor": "Lee Woodard",
+   "kind": "W.D.",
+   "inst_date": "5 9 73",
+   "file_date": "5 11 73",
+   "file_time": "",
+   "book": "148",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blackwell, Don",
+   "grantor": "Wayne Blackwell",
+   "kind": "Quit Claim Deed",
+   "inst_date": "8 29 73",
+   "file_date": "9 21 73",
+   "file_time": "",
+   "book": "149",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blacker, et al, H. S.",
+   "grantor": "H. S. Blacker, et al",
+   "kind": "Options to Purchase",
+   "inst_date": "1 23 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "784",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 21 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The page has no hour/min columns; the 'Description of Land or Addition' column holds 'See Record' and is put in remarks. The acres/lot column is blank. Only three lines are filled; the rest are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 403,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

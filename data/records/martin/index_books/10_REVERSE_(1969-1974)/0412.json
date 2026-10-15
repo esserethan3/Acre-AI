@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 412,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "White, G.R.",
+   "grantor": "In Re: Estate of",
+   "kind": "Ck Inheritance Tax Rct.",
+   "inst_date": "2 23 73",
+   "file_date": "3 7 73",
+   "file_time": "",
+   "book": "147",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Whitehead, et ux, Lucas",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Release",
+   "inst_date": "2 21 73",
+   "file_date": "3 14 73",
+   "file_time": "",
+   "book": "147",
+   "page": "222",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wheeler, et ux, James E.",
+   "grantor": "Dona Belle Wheeler",
+   "kind": "W.D.",
+   "inst_date": "3 6 73",
+   "file_date": "3 19 73",
+   "file_time": "",
+   "book": "147",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, Joy Walker",
+   "grantor": "Joy Lina White Ubins",
+   "kind": "Ratification",
+   "inst_date": "6 18 73",
+   "file_date": "6 29 73",
+   "file_time": "",
+   "book": "148",
+   "page": "676",
+   "remarks": "See Record; Ratification entered in No. of Acres column"
+  },
+  {
+   "grantee": "White, et al, Clyde",
+   "grantor": "Lillian Sue Graham, et al",
+   "kind": "W.D.",
+   "inst_date": "12 18 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et al, Ivan",
+   "grantor": "Lillian Sue Graham, et al",
+   "kind": "W.D.",
+   "inst_date": "12 18 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et ux, B.J.",
+   "grantor": "Mildred Reynolds, Guardian, et al",
+   "kind": "Release of Liens",
+   "inst_date": "1 10 74",
+   "file_date": "1 10 74",
+   "file_time": "",
+   "book": "151",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "White, et ux, B.J.",
+   "grantor": "Mildred Reynolds",
+   "kind": "Partial Release",
+   "inst_date": "1 10 74",
+   "file_date": "1 10 74",
+   "file_time": "",
+   "book": "151",
+   "page": "309",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantee surnames starting with Wh. Remainder of page blank. The Description of Land column reads 'See Record' on every line; I put it in remarks. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 879,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

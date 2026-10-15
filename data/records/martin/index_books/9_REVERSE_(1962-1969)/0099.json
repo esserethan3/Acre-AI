@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 99,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Deathrage, R. J.",
+   "grantor": "Slater H. Johnson, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 4 67",
+   "file_date": "5 31 67",
+   "file_time": "",
+   "book": "107",
+   "page": "34",
+   "remarks": "S/2 Sec. 79, Blk. B, B+C surv., 240 acres"
+  },
+  {
+   "grantee": "Deathrage, R. J.",
+   "grantor": "William E. Chandler",
+   "kind": "Release L.T.",
+   "inst_date": "5 16 67",
+   "file_date": "6 12 67",
+   "file_time": "",
+   "book": "107",
+   "page": "119",
+   "remarks": "E/2 of Sec. 85, Blk. B, Bowen+Cockrell Surv., 264 acres"
+  },
+  {
+   "grantee": "Dean, et al, Robert A.",
+   "grantor": "M. F. Lawless, et al",
+   "kind": "Assign. O&G M L",
+   "inst_date": "6 19 67",
+   "file_date": "6 21 67",
+   "file_time": "",
+   "book": "107",
+   "page": "146",
+   "remarks": "S/2 of Sec. 18, Blk. 35-T-1-N"
+  },
+  {
+   "grantee": "Davenport, et al, Tom",
+   "grantor": "Mary Ella Cox",
+   "kind": "Min. Deed",
+   "inst_date": "12 22 62",
+   "file_date": "7 22 67",
+   "file_time": "",
+   "book": "107",
+   "page": "285",
+   "remarks": "Sec. 11, Blk. 36, T-3-N, 640 acres"
+  },
+  {
+   "grantee": "Davenport, et al, Tom",
+   "grantor": "Mary Ella Cox",
+   "kind": "Min. Deed",
+   "inst_date": "12 22 62",
+   "file_date": "7 22 67",
+   "file_time": "",
+   "book": "107",
+   "page": "286",
+   "remarks": "SE/4 of Sec. 15, Blk. 36, T-3-N, 160 acres"
+  },
+  {
+   "grantee": "Dickerson, et al, Mary S.",
+   "grantor": "General Crude Oil Co.",
+   "kind": "Release O+G L",
+   "inst_date": "6 28 67",
+   "file_date": "9 8 67",
+   "file_time": "",
+   "book": "45",
+   "page": "176",
+   "remarks": "N/2 Sec. 65, Blk. A, B+C"
+  },
+  {
+   "grantee": "Dickerson, et al, Mary S.",
+   "grantor": "Union Oil Company of Calif.",
+   "kind": "Release O+G L",
+   "inst_date": "6 28 67",
+   "file_date": "9 8 67",
+   "file_time": "",
+   "book": "45",
+   "page": "177",
+   "remarks": "N/2 Sec. 65, Blk. A, B+C"
+  },
+  {
+   "grantee": "Dickerson, et al, Mary S.",
+   "grantor": "Burg P. Hill, Indiv. + as Indep. Exec. of the Est. of Houston Hill, Dec'd.",
+   "kind": "Release O+G L",
+   "inst_date": "6 28 67",
+   "file_date": "9 8 67",
+   "file_time": "",
+   "book": "45",
+   "page": "179",
+   "remarks": "N/2 Sec. 65, Blk. A, B+C"
+  },
+  {
+   "grantee": "Dillaway, et al, R. B.",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assignment O+G L",
+   "inst_date": "9 6 67",
+   "file_date": "9 14 67",
+   "file_time": "",
+   "book": "108",
+   "page": "168",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dean, et al, John Henry III Trust",
+   "grantor": "W. B. Handley, et al",
+   "kind": "C/C Reig. + Acceptance",
+   "inst_date": "12 27 67",
+   "file_date": "10 30 67",
+   "file_time": "",
+   "book": "109",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dean, et al, Estate of Carrie Slaughter, Dec'd.",
+   "grantor": "W. B. Handley, et al",
+   "kind": "C/C Reig. + Acceptance",
+   "inst_date": "12 27 67",
+   "file_date": "10 30 67",
+   "file_time": "",
+   "book": "109",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dean, et al, J. H.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release O+G L",
+   "inst_date": "10 31 67",
+   "file_date": "11 9 67",
+   "file_time": "",
+   "book": "45",
+   "page": "279",
+   "remarks": "Sec. 381, Blk. 36, T-2N"
+  },
+  {
+   "grantee": "Deathrage, Ronnie W.",
+   "grantor": "Otto Bearden, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 14 67",
+   "file_date": "1 25 68",
+   "file_time": "",
+   "book": "110",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dicks, et al, John",
+   "grantor": "Southwestern Natural Gas, Inc., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "2 22 68",
+   "file_time": "",
+   "book": "111",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickenson, Est. E. B., Decd. by Indep. Exec.",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "5 6 68",
+   "file_date": "6 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "204",
+   "remarks": "E/2 Sec. 5, Blk. 37, T-1S, 320 acres"
+  },
+  {
+   "grantee": "Dickenson, Est. E. B., decd. by Indep. Exec.",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "5 6 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "352",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickenson, D. O.",
+   "grantor": "G. L. Stewart",
+   "kind": "Min. Deed",
+   "inst_date": "9 19 68",
+   "file_date": "9 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "320",
+   "remarks": "SE/4 of the SE/4, Sec. 18, Blk. 37, T-1S"
+  }
+ ],
+ "notes": "Page number 65. Heading: Reverse General Index to Deeds, Martin County, Texas. Remaining ruled lines are blank. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2056,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

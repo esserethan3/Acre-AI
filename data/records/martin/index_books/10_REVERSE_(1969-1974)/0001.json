@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 1,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a grantee/grantor deed index page. It is a printed 'First Search Frequently Occurring Names Below' sheet with a 'Key Table for Mixed Names' (Cottco Universal Index No. 1-4, The Cott Index Company, Columbus, Ohio). Printed column headings: Column 4, Page, Column 3, Page, Column 2, Page, 'Enter Names First in Column 1', Page. The right-hand key table maps surname letter groups (Aa-Af through Dy-Dz) to page numbers. There are no deed entries with grantor, kind, dates, book or page. The only handwritten items are surname references in the 'Enter Names First in Column 1' column, each with an index page number: 'D' Amato' p. 61; 'De La Rosa' p. 65; 'De Lange' p. 65; 'Di Giambattista, C.B.' p. 65. These are name-to-page references, not deed entries, so rows is empty. The edge tab reads 'A to D, Corporations, Firms and Special'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 360,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

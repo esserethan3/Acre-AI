@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 248,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mays, Eugene",
+   "grantor": "H. B. Stick, et ux",
+   "kind": "W. D.",
+   "inst_date": "6 16 69",
+   "file_date": "12 16 69",
+   "file_time": "",
+   "book": "123",
+   "page": "100",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maulden, et al, Bea Truston",
+   "grantor": "James M. Shaffer, Trustee, et al",
+   "kind": "W. D.",
+   "inst_date": "11 17 69",
+   "file_date": "12 22 69",
+   "file_time": "",
+   "book": "123",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mayberry, et ux, Fred D.",
+   "grantor": "C. E. Christopher, et ux",
+   "kind": "W. D.",
+   "inst_date": "9 20 71",
+   "file_date": "9 27 71",
+   "file_time": "",
+   "book": "139",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "May, et al, Wayne",
+   "grantor": "First Worth Natl. Bank, Trustee, et al",
+   "kind": "W. D.",
+   "inst_date": "2 27 73",
+   "file_date": "3 7 73",
+   "file_time": "",
+   "book": "147",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "May, et al, Wayne",
+   "grantor": "Phillip V. Haynes, et ux",
+   "kind": "W. D.",
+   "inst_date": "7 31 73",
+   "file_date": "8 3 73",
+   "file_time": "",
+   "book": "149",
+   "page": "119",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas, page number 25. The Description of Land column holds 'See Record' on every row (put in remarks). No. of Acres column is blank. Filing time not recorded. Handwriting is hard to read in places, so some names (e.g. 'Bea Truston', 'First Worth Natl. Bank') are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 628,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

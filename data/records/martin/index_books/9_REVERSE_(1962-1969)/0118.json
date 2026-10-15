@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 118,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Everts, et al, T. D.",
+   "grantor": "T. D. Everts, Adm, et al",
+   "kind": "Administrator Deed",
+   "inst_date": "12 2 68",
+   "file_date": "12 12 68",
+   "file_time": "",
+   "book": "117",
+   "page": "285",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Everts, J. H.",
+   "grantor": "T. D. Everts, Adm, et al",
+   "kind": "Admin. Deed",
+   "inst_date": "12 2 68",
+   "file_date": "12 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "293",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Everts, et al, T. D. Individually",
+   "grantor": "T. D. Everts, Adm., Estate of Mary Jane Everts, Deceased",
+   "kind": "Admin. Deed",
+   "inst_date": "12 2 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "366",
+   "remarks": "Description of land: See Record. Page number appears overwritten, possibly 336 or 366."
+  }
+ ],
+ "notes": "Page number 11 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas (Cottco Universal Index No. 1-4). Page has columns for description of land and number of acres, which are blank apart from 'See Record'. There is no Hour/Min filing column. Only three entries; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 476,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

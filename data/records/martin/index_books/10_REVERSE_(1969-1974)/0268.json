@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 268,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Monaghan, et al, Robert L.",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Partial Assign.",
+   "inst_date": "4 13 72",
+   "file_date": "10 16 72",
+   "file_time": "",
+   "book": "145",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monaghan, et al, Robert L.",
+   "grantor": "Cal-Mon Oil Co.",
+   "kind": "Assign. O.R.",
+   "inst_date": "7 9 73",
+   "file_date": "7 20 73",
+   "file_time": "",
+   "book": "148",
+   "page": "883",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, Mrs Alice (B.L.)",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "1 26 73",
+   "file_date": "10 4 73",
+   "file_time": "",
+   "book": "149",
+   "page": "839",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, J. H.",
+   "grantor": "Gerald S. Pitts, LPD #1, et al",
+   "kind": "Assign.",
+   "inst_date": "12 3 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, J. H.",
+   "grantor": "D. O. Huddleston",
+   "kind": "Assign.",
+   "inst_date": "12 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Moore, J. H.",
+   "grantor": "D. O. Huddleston",
+   "kind": "Assign.",
+   "inst_date": "12 18 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "195",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 45 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land, No. of Acres; no filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 668,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

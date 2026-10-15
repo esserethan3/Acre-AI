@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 378,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Springer, et al, Grover",
+   "grantor": "Lenorah Gin Co.",
+   "kind": "Amend. Desig. Ratif. & Stip.",
+   "inst_date": "7 26 72",
+   "file_date": "10 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Springer, et al, Denver",
+   "grantor": "Lenorah Gin Co.",
+   "kind": "Amend. Desig. Ratif. & Stip.",
+   "inst_date": "7 26 72",
+   "file_date": "10 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Springer, et al, Grover",
+   "grantor": "W. C. Montgomery, et al",
+   "kind": "Amend. Desig. Ratif. & Stip.",
+   "inst_date": "7 26 72",
+   "file_date": "10 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Springer, et al, Denver",
+   "grantor": "W. C. Montgomery, et al",
+   "kind": "Amend. Desig. Ratif. & Stip.",
+   "inst_date": "7 26 72",
+   "file_date": "10 9 72",
+   "file_time": "",
+   "book": "145",
+   "page": "374",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sprakerry, et al, R. S., Jr.",
+   "grantor": "Mavince Kidd, et al",
+   "kind": "Quitclaim Deed",
+   "inst_date": "4 30 73",
+   "file_date": "5 22 73",
+   "file_time": "",
+   "book": "148",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Springer, Lara Lou",
+   "grantor": "Ed M. Hall, et ux",
+   "kind": "W. D.",
+   "inst_date": "4 10 73",
+   "file_date": "5 23 73",
+   "file_time": "",
+   "book": "148",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, Guy H.",
+   "grantor": "Sol G. Gifford Jr., et al",
+   "kind": "M&ML",
+   "inst_date": "7 2 73",
+   "file_date": "7 2 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, Guy",
+   "grantor": "Arthur James Stallings, Jr., et al",
+   "kind": "M&ML",
+   "inst_date": "9 18 73",
+   "file_date": "9 20 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, Guy",
+   "grantor": "Maxine Howard",
+   "kind": "M&ML",
+   "inst_date": "9 20 73",
+   "file_date": "9 26 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinuzzi, et al, John A., Trustee",
+   "grantor": "Spinuzzi & Hulbig, Trustee, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "9 26 73",
+   "file_date": "9 28 73",
+   "file_time": "",
+   "book": "149",
+   "page": "794",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinuzzi, et al, John A., Trustee",
+   "grantor": "Spinuzzi & Hulbig, Trustee, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "9 26 73",
+   "file_date": "9 28 73",
+   "file_time": "",
+   "book": "149",
+   "page": "796",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinuzzi, et al, John A., Trustee",
+   "grantor": "Spinuzzi & Hulbig, Trustee, et al",
+   "kind": "Partial Assign.",
+   "inst_date": "9 26 73",
+   "file_date": "9 28 73",
+   "file_time": "",
+   "book": "149",
+   "page": "798",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spurlock, Bert L.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "8 31 73",
+   "file_date": "12 10 73",
+   "file_time": "",
+   "book": "150",
+   "page": "711",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'Description of Land' column holds 'See Record' on every line, recorded in remarks. The No. of Acres column is blank. Rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1460,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018mL86DKBzSvAegG6Yyoj57"
+ },
+ "read": "2026-10-15 14:52"
+}

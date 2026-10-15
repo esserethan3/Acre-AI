@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 318,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Meris Petroleum, Ltd., et al",
+   "grantor": "Murphy Minerals Corp.",
+   "kind": "Assign. of Int.",
+   "inst_date": "9 1 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minerals Ltd., et al",
+   "grantor": "Murphy Minerals Corp.",
+   "kind": "Correction of Assign.",
+   "inst_date": "10 15 73",
+   "file_date": "10 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midland Savings Association",
+   "grantor": "Granville Graves",
+   "kind": "Assign. of M+ML",
+   "inst_date": "10 22 73",
+   "file_date": "10 22 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murphy Mineral Corp., et al",
+   "grantor": "J. H. Massagh",
+   "kind": "Assign.",
+   "inst_date": "10 17 73",
+   "file_date": "11 2 73",
+   "file_time": "",
+   "book": "150",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Majestic Petroleum Corp.",
+   "grantor": "Petrofunds Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 26 73",
+   "file_date": "11 7 73",
+   "file_time": "",
+   "book": "150",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Magnatex Corporation, et al",
+   "grantor": "Knight + Miller Corp., et al",
+   "kind": "Assign.",
+   "inst_date": "9 1 73",
+   "file_date": "11 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midland Savings Assn.",
+   "grantor": "Morris Connell",
+   "kind": "Assign. M+ML",
+   "inst_date": "11 16 73",
+   "file_date": "11 26 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murphy Minerals Corp., et al",
+   "grantor": "Minerals Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "6 14 72",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mabee Petroleum Corp.",
+   "grantor": "The J.E.+L.E. Mabee Foundation, Inc.",
+   "kind": "O&G+ML",
+   "inst_date": "11 7 73",
+   "file_date": "12 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "833",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murphy Minerals Corp., et al",
+   "grantor": "Hanover Cleaning Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 18 73",
+   "file_date": "12 26 73",
+   "file_time": "",
+   "book": "151",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marathon Oil Company",
+   "grantor": "Max H. Christensen",
+   "kind": "Assign.",
+   "inst_date": "1 14 74",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Minerals, Ltd., et al",
+   "grantor": "Henry + Landenburger, Inc.",
+   "kind": "Assign.",
+   "inst_date": "12 1 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "877",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 101, Reverse General Index to Deeds, Martin County, Texas. Last line (Meridian Oil Corp. / National Bank of Commerce, San Antonio, Release of Lien, 1 13 75, filed 2 17 75) is marked 'Error' and struck through, so omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1289,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

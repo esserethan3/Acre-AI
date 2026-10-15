@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 25,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Buckham, et al, Ruby Lanita, Guardian",
+   "grantor": "In Re: Estate of Linda Fay Flippo, Minors, et al",
+   "kind": "Probate Proceedings",
+   "inst_date": "11 1 68",
+   "file_date": "11 1 68",
+   "file_time": "",
+   "book": "116",
+   "page": "330",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Buckham, et al, C.B.",
+   "grantor": "C. B. Buckham, et al",
+   "kind": "Contract of Sale of Land",
+   "inst_date": "9 4 68",
+   "file_date": "11 12 68",
+   "file_time": "",
+   "book": "116",
+   "page": "453",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Buckham, et al, C. J.",
+   "grantor": "Sinclair Oil Corp.",
+   "kind": "Release",
+   "inst_date": "11 6 68",
+   "file_date": "11 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "96",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page heading: Reverse General Index to Deeds, Martin County, Texas; page number 17 at top right. Only three lines are filled in; the rest of the page is blank. The kind of instrument for row 1 is written as '4/2 Probate Proceedings' (the prefix is unclear). The given name in row 1 is read as 'Ruby Lanita, Guardian'; the given name in row 3 is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 484,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

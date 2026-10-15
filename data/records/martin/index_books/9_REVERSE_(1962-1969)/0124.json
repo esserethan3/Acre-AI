@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 124,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fier, et al, Elihu, trustee",
+   "grantor": "Irvin Abelove, et ux",
+   "kind": "Assign.",
+   "inst_date": "6 16 61",
+   "file_date": "5 14 62",
+   "file_time": "",
+   "book": "89",
+   "page": "63",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fells, Harold S., decd",
+   "grantor": "Est. of",
+   "kind": "E. Probate Proceedings",
+   "inst_date": "9 24 63",
+   "file_date": "3 5 64",
+   "file_time": "",
+   "book": "95",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fee, et al, S. T.",
+   "grantor": "Russell Maguire, et al",
+   "kind": "Assign of Overriding Royalty",
+   "inst_date": "10 28 65",
+   "file_date": "11 27 65",
+   "file_time": "",
+   "book": "100",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fee, S. T.",
+   "grantor": "Russell Maguire, et al",
+   "kind": "Assign of Overriding Royalty",
+   "inst_date": "6 27 66",
+   "file_date": "7 27 66",
+   "file_time": "",
+   "book": "102",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fields, et ux, Edwin L.",
+   "grantor": "Connally Oil Co.",
+   "kind": "Assign. O+G L",
+   "inst_date": "4 5 67",
+   "file_date": "4 20 67",
+   "file_time": "",
+   "book": "106",
+   "page": "200",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feder, et ux, Robert J.",
+   "grantor": "Connally Oil Co.",
+   "kind": "Assign. O+G L",
+   "inst_date": "4 5 67",
+   "file_date": "4 20 67",
+   "file_time": "",
+   "book": "106",
+   "page": "206",
+   "remarks": "Part of Sec. 23+24 Blk. 37, T-1-S, T+P Ry. Sur."
+  },
+  {
+   "grantee": "Feaster, et al, Josephine Hale",
+   "grantor": "J. E. Hale, et ux",
+   "kind": "Royalty Deed",
+   "inst_date": "9 22 67",
+   "file_date": "9 26 67",
+   "file_time": "",
+   "book": "108",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feaster, Josephine Hale",
+   "grantor": "John M. Hale, et ux",
+   "kind": "Royalty Deed",
+   "inst_date": "9 22 67",
+   "file_date": "9 26 67",
+   "file_time": "",
+   "book": "108",
+   "page": "252",
+   "remarks": "NE/4 of NE/4 Sec. 36, Blk 35, T-3-N"
+  },
+  {
+   "grantee": "Feaster, et al, Josephine Hale",
+   "grantor": "J. E. Hale, et ux",
+   "kind": "Royalty Deed",
+   "inst_date": "9 22 67",
+   "file_date": "9 26 67",
+   "file_time": "",
+   "book": "108",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feaster, et al, Velma",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release O+G L",
+   "inst_date": "10 31 67",
+   "file_date": "11 9 67",
+   "file_time": "",
+   "book": "45",
+   "page": "279",
+   "remarks": "Sec. 38, Blk. 36, T-2-N"
+  },
+  {
+   "grantee": "Fell, Georgie S., deceased",
+   "grantor": "Estate of",
+   "kind": "Probate Proceeding",
+   "inst_date": "10 9 67",
+   "file_date": "12 5 68",
+   "file_time": "",
+   "book": "117",
+   "page": "189",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 17. Handwritten; some readings uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1217,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

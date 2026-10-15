@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 181,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Herzog, et al, Billie Evelyn Lindsay, Trustee",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "9 17 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herzog, et al, Karl Lee, by Trustee",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "9 17 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herzog, et al, Karolyn, by Trustee",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "9 17 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "286",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herzog, et al, George",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "9 17 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herzog, et al, George",
+   "grantor": "The State of Texas",
+   "kind": "C/C Judgment",
+   "inst_date": "9 17 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herzog, et al, Frances Linney",
+   "grantor": "Richard Leroy Linney, et al",
+   "kind": "Partition Deed",
+   "inst_date": "10 9 68",
+   "file_date": "11 5 68",
+   "file_time": "",
+   "book": "116",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herron, W. G.",
+   "grantor": "The State of Texas",
+   "kind": "Patent",
+   "inst_date": "12 3 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "313",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns: Grantee (surname, given name), Grantor, Description of Land or Addition, No. of Acres or Lot or Blk, Kind of Instrument, Dates of Instrument, Date of Filing (no time column), Book, Page. The description column reads 'See Record' on each line, and I put it in remarks. Acres/Lot column is blank. Rest of page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 850,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 442,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young, etal, William K.",
+   "grantor": "J. R. French",
+   "kind": "Assgn. O&G L",
+   "inst_date": "10 15 74",
+   "file_date": "10 17 74",
+   "file_time": "",
+   "book": "158",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, etal, George M.",
+   "grantor": "J. R. French",
+   "kind": "Assgn. O&G L",
+   "inst_date": "10 15 74",
+   "file_date": "10 17 74",
+   "file_time": "",
+   "book": "158",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, etal, Frank G.",
+   "grantor": "J. R. French",
+   "kind": "Assgn. O&G L",
+   "inst_date": "10 15 74",
+   "file_date": "10 17 74",
+   "file_time": "",
+   "book": "158",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et ux, Bill E.",
+   "grantor": "Stanton Builders, etal",
+   "kind": "W.D.",
+   "inst_date": "10 6 75",
+   "file_date": "10 17 75",
+   "file_time": "",
+   "book": "164",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, etal, Bobby Duane",
+   "grantor": "Bobby Duane Young, etal",
+   "kind": "Deed of Exchange of Lands",
+   "inst_date": "7 12 77",
+   "file_date": "8 26 77",
+   "file_time": "",
+   "book": "175",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et ux, Bobby",
+   "grantor": "Texas Commerce Bank, Trustee, etal",
+   "kind": "DC Deed Release",
+   "inst_date": "7 13 77",
+   "file_date": "8 26 77",
+   "file_time": "",
+   "book": "175",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et ux, Bobby",
+   "grantor": "Texas Commerce Bank, Indep. Exec., Trustee, etal",
+   "kind": "Release of Lien",
+   "inst_date": "7 1 77",
+   "file_date": "8 26 77",
+   "file_time": "",
+   "book": "175",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, etal, John W.",
+   "grantor": "Cities Service Co.",
+   "kind": "P.O.A",
+   "inst_date": "8 30 77",
+   "file_date": "9 21 78",
+   "file_time": "",
+   "book": "181",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et ux, Joseph",
+   "grantor": "Salvador Garza, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 21 78",
+   "file_date": "10 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "303",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 73. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name columns. Description of land column reads 'See Record' for all lines and is placed in remarks. No filing time column. Some readings of handwriting are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 979,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

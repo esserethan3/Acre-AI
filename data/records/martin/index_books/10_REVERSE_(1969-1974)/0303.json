@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 303,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Roquemore, Frank",
+   "grantor": "Lela Bassham",
+   "kind": "W.D.",
+   "inst_date": "9 6 72",
+   "file_date": "9 11 72",
+   "file_time": "",
+   "book": "145",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roberts, Dosa, dec'd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "11 13 72",
+   "file_date": "11 16 72",
+   "file_time": "",
+   "book": "145",
+   "page": "857",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roman, et al, Fred",
+   "grantor": "Adobe-Drilling Program-1972 Ltd, et al",
+   "kind": "Release",
+   "inst_date": "12 29 72",
+   "file_date": "1 24 73",
+   "file_time": "",
+   "book": "146",
+   "page": "586",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodriguez, et al, Tomas R.",
+   "grantor": "Tomas R. Rodriguez, et al",
+   "kind": "M&ML",
+   "inst_date": "2 22 73",
+   "file_date": "3 1 73",
+   "file_time": "",
+   "book": "MM 17",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rowell, Wilma, dec'd",
+   "grantor": "Estate of",
+   "kind": "C/O Probate",
+   "inst_date": "3 21 73",
+   "file_date": "4 5 73",
+   "file_time": "",
+   "book": "147",
+   "page": "590",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rowan, et al, J. R.",
+   "grantor": "The Eastland Oil Co.",
+   "kind": "O.R. Convey.",
+   "inst_date": "8 16 72",
+   "file_date": "4 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rowan, et al, J. R.",
+   "grantor": "The Eastland Oil Co.",
+   "kind": "O.R. Convey.",
+   "inst_date": "5 3 72",
+   "file_date": "4 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rhode, O. E.",
+   "grantor": "Nita Rhode",
+   "kind": "C/C Judgment",
+   "inst_date": "4 15 73",
+   "file_date": "4 19 73",
+   "file_time": "",
+   "book": "147",
+   "page": "813",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rodriguez, et ux, Pedro D.",
+   "grantor": "Joe V. Ortiz, et ux",
+   "kind": "W.D.",
+   "inst_date": "6 29 73",
+   "file_date": "6 29 73",
+   "file_time": "",
+   "book": "148",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rose, Helen A.",
+   "grantor": "Cullen E. Wilson",
+   "kind": "W.D.",
+   "inst_date": "8 1 73",
+   "file_date": "8 16 73",
+   "file_time": "",
+   "book": "149",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ross, John Marvin",
+   "grantor": "Naomi Ross, et vir",
+   "kind": "M.D.",
+   "inst_date": "8 1 73",
+   "file_date": "8 20 73",
+   "file_time": "",
+   "book": "149",
+   "page": "262",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rollow, Lucy I., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "8 29 73",
+   "file_date": "9 6 73",
+   "file_time": "",
+   "book": "149",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rhodes, Fay",
+   "grantor": "Adobe Oil Company",
+   "kind": "Release",
+   "inst_date": "9 17 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "783",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robinson, et al, Mary Ellen",
+   "grantor": "Jack M. Crudup",
+   "kind": "Convey. Agree.",
+   "inst_date": "9 25 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "780",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rhodes, et al, Darla Jean, a minor by Guardian",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Release",
+   "inst_date": "9 19 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rhodes, et al, Steve Ray, a minor by Guardian",
+   "grantor": "Adobe Oil Co.",
+   "kind": "Release",
+   "inst_date": "9 17 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "149",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roberts, et al, T. L.",
+   "grantor": "Getty Oil Co.",
+   "kind": "Cert. of Deed of Appt",
+   "inst_date": "9 10 73",
+   "file_date": "10 16 73",
+   "file_time": "",
+   "book": "150",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Royal, et al, Darrell",
+   "grantor": "Seventy Nine Funds, Ltd, et al",
+   "kind": "Assign.",
+   "inst_date": "8 31 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosenbloom, et al, Carroll",
+   "grantor": "Shoemaker, L2D, et al",
+   "kind": "Assign.",
+   "inst_date": "12 31 73",
+   "file_date": "12 31 73",
+   "file_time": "",
+   "book": "151",
+   "page": "51",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 95 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames beginning with R. The description of land column reads 'See Record' on all lines. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1968,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

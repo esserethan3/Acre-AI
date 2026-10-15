@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 414,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Urbina, et ux, Hilario R.",
+   "grantor": "Trinidad Rubio, et al",
+   "kind": "Warranty Deed",
+   "inst_date": "10 5 73",
+   "file_date": "2 12 74",
+   "file_time": "",
+   "book": "152",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Upham, et ux, J. B.",
+   "grantor": "James B. Robbins, et ux",
+   "kind": "W D",
+   "inst_date": "4 9 74",
+   "file_date": "4 11 74",
+   "file_time": "",
+   "book": "153",
+   "page": "803",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urie, et al, Harold",
+   "grantor": "B 2 A Oil Producers, et al",
+   "kind": "Assign.",
+   "inst_date": "4 1 74",
+   "file_date": "5 22 74",
+   "file_time": "",
+   "book": "154",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, Keith",
+   "grantor": "Rittenhouse Oil & Gas Co.",
+   "kind": "Assign.",
+   "inst_date": "2 14 75",
+   "file_date": "4 25 75",
+   "file_time": "",
+   "book": "161",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, et al, Roland",
+   "grantor": "Rittenhouse Oil & Gas Co.",
+   "kind": "Assign. O&G Ext.",
+   "inst_date": "3 5 75",
+   "file_date": "4 25 75",
+   "file_time": "",
+   "book": "161",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, Keith",
+   "grantor": "D S D Inc.",
+   "kind": "Assign.",
+   "inst_date": "2 15 75",
+   "file_date": "4 25 75",
+   "file_time": "",
+   "book": "161",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, et al, Keith",
+   "grantor": "Rittenhouse Oil & Gas Co., et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 25 75",
+   "file_date": "8 18 75",
+   "file_time": "",
+   "book": "163",
+   "page": "110",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, et al, Keith",
+   "grantor": "Rittenhouse Oil & Gas Co., et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 25 75",
+   "file_date": "8 18 75",
+   "file_time": "",
+   "book": "163",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, et al, Keith",
+   "grantor": "Rittenhouse Oil & Gas Co., et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 25 75",
+   "file_date": "8 18 75",
+   "file_time": "",
+   "book": "163",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, et al, Keith",
+   "grantor": "Rittenhouse Oil & Gas Co., et al",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "6 24 75",
+   "file_date": "8 18 75",
+   "file_time": "",
+   "book": "163",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unruh, et al, Keith",
+   "grantor": "Rittenhouse Oil & Gas Co.",
+   "kind": "Assign.",
+   "inst_date": "11 12 75",
+   "file_date": "11 18 75",
+   "file_time": "",
+   "book": "164",
+   "page": "?",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, Hiram Bertle, Indep. Exec.",
+   "grantor": "In Re: Est of Mary Malinda Usry, decd",
+   "kind": "Final Affidavit of Indep. Exec.",
+   "inst_date": "12 18 69",
+   "file_date": "12 2 76",
+   "file_time": "",
+   "book": "170",
+   "page": "806",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, Mary Malinda, decd",
+   "grantor": "In Re: Est of",
+   "kind": "Final Affidavit of Indep. Exec.",
+   "inst_date": "12 18 69",
+   "file_date": "12 2 76",
+   "file_time": "",
+   "book": "170",
+   "page": "806",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, Mary Malinda, decd",
+   "grantor": "In Re: Est of",
+   "kind": "Co Probate Proceedings",
+   "inst_date": "10 19 70",
+   "file_date": "12 2 76",
+   "file_time": "",
+   "book": "170",
+   "page": "809",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Uebina, et ux, Hilario",
+   "grantor": "Trinidad Rubio, Jr., et ux",
+   "kind": "WD",
+   "inst_date": "12 7 76",
+   "file_date": "12 8 76",
+   "file_time": "",
+   "book": "171",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Usry, et al, H. B.",
+   "grantor": "Universal Resources Corp., et al",
+   "kind": "Rel. of O+G L",
+   "inst_date": "1 28 77",
+   "file_date": "2 18 77",
+   "file_time": "",
+   "book": "172",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ulmer, et ux, Jerry G.",
+   "grantor": "S. M. Wilkinson, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 25 77",
+   "file_date": "5 3 77",
+   "file_time": "",
+   "book": "173",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ulmer, et al, M. H.",
+   "grantor": "Amrco Production Co.",
+   "kind": "Release of O.G.&M.",
+   "inst_date": "8 23 77",
+   "file_date": "8 31 77",
+   "file_time": "",
+   "book": "175",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "University of Texas System, Board of Regents, et al",
+   "grantor": "Board of Regents of the University of Texas System, et al",
+   "kind": "Easement",
+   "inst_date": "1 12 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "761",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas, page number 41. Grantee surnames Ur- to Us-, Ul-. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2036,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

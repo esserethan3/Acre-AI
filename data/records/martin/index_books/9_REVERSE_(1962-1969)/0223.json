@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 223,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kruse, et al, Cathrine",
+   "grantor": "Shell Pipe Line Corp.",
+   "kind": "Rel.",
+   "inst_date": "2 14 62",
+   "file_date": "2 21 62",
+   "file_time": "",
+   "book": "87",
+   "page": "533",
+   "remarks": "See Vol. 44 Page 577"
+  },
+  {
+   "grantee": "Krug, Walter W.",
+   "grantor": "Sunray DX oil co.",
+   "kind": "Partial assign. O+G L",
+   "inst_date": "1 17 63",
+   "file_date": "2 14 63",
+   "file_time": "",
+   "book": "91",
+   "page": "442",
+   "remarks": "W\u00bd Sec 14, B35, T-1-N"
+  },
+  {
+   "grantee": "Kreps, et al, H. E.",
+   "grantor": "M. R. Koger",
+   "kind": "Mineral Deed",
+   "inst_date": "4 20 64",
+   "file_date": "4 25 64",
+   "file_time": "",
+   "book": "95",
+   "page": "359",
+   "remarks": "Tuber 16, League 259 Borden C S Land"
+  },
+  {
+   "grantee": "Kreps, et al, H. E.",
+   "grantor": "M. R. Koger",
+   "kind": "Mineral Deed",
+   "inst_date": "4 20 64",
+   "file_date": "4 25 64",
+   "file_time": "",
+   "book": "95",
+   "page": "360",
+   "remarks": "Tuber 21, League 259 Borden C S Land"
+  },
+  {
+   "grantee": "Krause, et ux, Johnny C.",
+   "grantor": "Joe D. Grube",
+   "kind": "W.D.",
+   "inst_date": "1 4 66",
+   "file_date": "1 5 66",
+   "file_time": "",
+   "book": "100",
+   "page": "462",
+   "remarks": "Lot 2, B.4, Clardy addn. to Town of Stanton, Martin Co., Tex."
+  },
+  {
+   "grantee": "Krausse, et al, Dan M.",
+   "grantor": "Walter C. Hubbard",
+   "kind": "assign.",
+   "inst_date": "7 26 66",
+   "file_date": "7 27 66",
+   "file_time": "",
+   "book": "102",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krausse, et al, Dan M. Trustee",
+   "grantor": "Walter C. Hubbard",
+   "kind": "assign.",
+   "inst_date": "7 26 66",
+   "file_date": "7 27 66",
+   "file_time": "",
+   "book": "102",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krafve, et ux, Richard E.",
+   "grantor": "Connally oil co., Inc",
+   "kind": "assign. of O+G Lease",
+   "inst_date": "11 2 66",
+   "file_date": "11 3 66",
+   "file_time": "",
+   "book": "103",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krafve, et al, Richard E.",
+   "grantor": "Connally Oil Company",
+   "kind": "Assign O+G+M L",
+   "inst_date": "1 5 67",
+   "file_date": "1 6 67",
+   "file_time": "",
+   "book": "104",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krafve, et al, Virginia",
+   "grantor": "Connally Oil Company",
+   "kind": "Assign O+G+M L",
+   "inst_date": "1 5 67",
+   "file_date": "1 6 67",
+   "file_time": "",
+   "book": "104",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krausse, et al, Dan m.",
+   "grantor": "Walter C. Hubbard",
+   "kind": "assign. O+G+M L",
+   "inst_date": "2 27 67",
+   "file_date": "4 11 67",
+   "file_time": "",
+   "book": "44",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krausse, et al, Dan m. Trustee",
+   "grantor": "Walter C. Hubbard",
+   "kind": "assign. O+G+M L",
+   "inst_date": "2 27 67",
+   "file_date": "4 11 67",
+   "file_time": "",
+   "book": "44",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kretz, Richard, M. D.",
+   "grantor": "Southwestern Natural Gas, Inc.",
+   "kind": "Partial Assignment O+G L",
+   "inst_date": "9 6 67",
+   "file_date": "9 15 67",
+   "file_time": "",
+   "book": "108",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krejci, et al, James F.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign. Overriding Royalty Int.",
+   "inst_date": "7 5 67",
+   "file_date": "7 1 68",
+   "file_time": "",
+   "book": "114",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krejci, et al, James F.",
+   "grantor": "Charles R. King, et al",
+   "kind": "Assign. Overriding Royalty Int.",
+   "inst_date": "7 5 67",
+   "file_date": "9 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "267",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 95. Grantee surnames Kr-. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1640,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

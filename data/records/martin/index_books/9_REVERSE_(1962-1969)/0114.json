@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 114,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Elrod, et al, Karen by David Elrod, Trustee",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W. D.",
+   "inst_date": "11 8 67",
+   "file_date": "11 13 67",
+   "file_time": "",
+   "book": "109",
+   "page": "387",
+   "remarks": "3/11 int. in SE/4; Sec 16, Blk 35, T-1N"
+  },
+  {
+   "grantee": "Elrod, J. W., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "12 5 67",
+   "file_date": "12 5 67",
+   "file_time": "",
+   "book": "110",
+   "page": "140",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, J. W., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "Letters Testamentary",
+   "inst_date": "12 5 67",
+   "file_date": "12 5 67",
+   "file_time": "",
+   "book": "110",
+   "page": "168",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, J. W., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "Letters Testamentary",
+   "inst_date": "12 5 67",
+   "file_date": "12 5 67",
+   "file_time": "",
+   "book": "110",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, J. W., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "Letters Testamentary",
+   "inst_date": "12 5 67",
+   "file_date": "12 5 67",
+   "file_time": "",
+   "book": "110",
+   "page": "170",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, J. W., Trustee",
+   "grantor": "J. Winnie Elrod, et al",
+   "kind": "Trust Agreement",
+   "inst_date": "12 5 67",
+   "file_date": "12 16 67",
+   "file_time": "",
+   "book": "110",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, J. Winnie",
+   "grantor": "J. Winnie Elrod, et al",
+   "kind": "Trust Agreement",
+   "inst_date": "12 5 67",
+   "file_date": "12 16 67",
+   "file_time": "",
+   "book": "110",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, et al, Janice by J. W. Trustee",
+   "grantor": "J. Winnie Elrod, et al",
+   "kind": "Trust Agreement",
+   "inst_date": "12 5 67",
+   "file_date": "12 16 67",
+   "file_time": "",
+   "book": "110",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis, et al, George Jr. Jr. d/b/a BACA Enders (a Partnership)",
+   "grantor": "George J. Ellis, Jr., et al d/b/a BACA Enders (a Partnership) et al",
+   "kind": "Lease",
+   "inst_date": "9 25 67",
+   "file_date": "1 20 68",
+   "file_time": "",
+   "book": "110",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, J. Winnie",
+   "grantor": "George R. Gibson",
+   "kind": "Assign. Prod. Payment",
+   "inst_date": "11 13 67",
+   "file_date": "2 20 68",
+   "file_time": "",
+   "book": "111",
+   "page": "166",
+   "remarks": "SE/4 Sec. 15, Blk 35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Elrod, et al, J. W.",
+   "grantor": "J. Winnie Elrod, et al",
+   "kind": "Conveyance Ratification",
+   "inst_date": "3 14 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "131",
+   "remarks": "SE/4 Sec. 15, Blk 35, T-1N; 160"
+  },
+  {
+   "grantee": "Elrod, et al, J. Winnie",
+   "grantor": "J. Winnie Elrod, et al",
+   "kind": "Conveyance Ratification",
+   "inst_date": "3 14 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "131",
+   "remarks": "SE/4 Sec. 15, Blk 35, T-1N; 160"
+  },
+  {
+   "grantee": "Elrod, et al, David",
+   "grantor": "J. Winnie Elrod, et al",
+   "kind": "Conveyance Ratification",
+   "inst_date": "3 14 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "131",
+   "remarks": "SE/4 Sec. 15, Blk 35, T-1N; 160"
+  },
+  {
+   "grantee": "Elrod, et al, Joseph",
+   "grantor": "J. Winnie Elrod, et al",
+   "kind": "Conveyance Ratification",
+   "inst_date": "3 14 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "131",
+   "remarks": "SE/4 Sec. 15, Blk 35, T-1N; 160"
+  },
+  {
+   "grantee": "Elrod, et al, J. W., Trustee",
+   "grantor": "J. Winnie Elrod, et al",
+   "kind": "Conveyance Ratification",
+   "inst_date": "3 14 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "131",
+   "remarks": "SE/4 Sec. 15, Blk 35, T-1N; 160"
+  },
+  {
+   "grantee": "Elrod, et al, Janice, by Trustee",
+   "grantor": "J. Winnie Elrod, et al",
+   "kind": "Conveyance Ratification",
+   "inst_date": "3 14 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "131",
+   "remarks": "SE/4 Sec. 15, Blk 35, T-1N; 160"
+  },
+  {
+   "grantee": "Elrod, J. W., Trustee",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W. D.",
+   "inst_date": "9 12 68",
+   "file_date": "9 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, Janice, by Trustee",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W. D.",
+   "inst_date": "9 12 68",
+   "file_date": "9 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, David, Trustee",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W. D.",
+   "inst_date": "9 12 68",
+   "file_date": "9 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, Dee, by Trustee",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W. D.",
+   "inst_date": "9 12 68",
+   "file_date": "9 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elrod, David, Trustee for Karen Elrod Lee",
+   "grantor": "J. Winnie Elrod",
+   "kind": "W. D.",
+   "inst_date": "9 12 68",
+   "file_date": "9 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "265",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 5 of Reverse General Index to Deeds (Grantee), Martin County, Texas (Cottco Universal Index). Columns: Grantee surname/given name, Grantor, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. No filing time column. Remainder of page blank. Handwriting is partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2471,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

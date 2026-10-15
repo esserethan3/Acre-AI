@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 189,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hursley, et ux, Frank",
+   "grantor": "Connelly Oil Co., Inc.",
+   "kind": "Release Prod. Payment",
+   "inst_date": "10 17 68",
+   "file_date": "10 19 68",
+   "file_time": "",
+   "book": "116",
+   "page": "175",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Hursley, et ux, Frank",
+   "grantor": "Connelly Oil Co., Inc.",
+   "kind": "Release Prod. Payment",
+   "inst_date": "10 17 68",
+   "file_date": "10 19 68",
+   "file_time": "",
+   "book": "116",
+   "page": "176",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Hursley, et ux, Frank",
+   "grantor": "Connelly Oil Co., Inc.",
+   "kind": "Release of Prod. Payment",
+   "inst_date": "10 17 68",
+   "file_date": "10 19 68",
+   "file_time": "",
+   "book": "116",
+   "page": "178",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 71 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Printed columns include description of land and number of acres/lot or block (acres blank). Only three entries; the rest of the page is blank. No filing time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 426,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 386,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Albritton Exploration Co.",
+   "kind": "Assign. O R Roy. Int.",
+   "inst_date": "1 10 72",
+   "file_date": "1 12 72",
+   "file_time": "",
+   "book": "141",
+   "page": "306",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Gay Wade, et ux",
+   "kind": "OG&M L",
+   "inst_date": "10 18 71",
+   "file_date": "1 12 72",
+   "file_time": "",
+   "book": "141",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Gay Wade, et ux",
+   "kind": "OG&M L",
+   "inst_date": "10 18 71",
+   "file_date": "1 12 72",
+   "file_time": "",
+   "book": "141",
+   "page": "328",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Gay Wade, et ux",
+   "kind": "OG&M L",
+   "inst_date": "10 18 71",
+   "file_date": "1 12 72",
+   "file_time": "",
+   "book": "141",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Gay Wade, et ux",
+   "kind": "OG&M L",
+   "inst_date": "10 18 71",
+   "file_date": "1 12 72",
+   "file_time": "",
+   "book": "141",
+   "page": "334",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, et al, Alice",
+   "grantor": "Adobe Oil Co., et al",
+   "kind": "Pooling Agree. & Desig. of Unit",
+   "inst_date": "12 7 71",
+   "file_date": "1 26 72",
+   "file_time": "",
+   "book": "141",
+   "page": "542",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Gay Wade, et ux",
+   "kind": "OG&M L",
+   "inst_date": "3 14 72",
+   "file_date": "4 18 72",
+   "file_time": "",
+   "book": "143",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Gay Wade, et ux",
+   "kind": "OG&M L",
+   "inst_date": "3 14 72",
+   "file_date": "4 18 72",
+   "file_time": "",
+   "book": "143",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Albritton Exploration Co.",
+   "kind": "Assign. O.R. Int.",
+   "inst_date": "4 17 72",
+   "file_date": "4 28 72",
+   "file_time": "",
+   "book": "143",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stokes, et al, Conrad F.",
+   "grantor": "Conrad F. Stokes, et al",
+   "kind": "OG&M L",
+   "inst_date": "3 15 72",
+   "file_date": "5 16 72",
+   "file_time": "",
+   "book": "143",
+   "page": "584",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Fed. Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "12 13 71",
+   "file_date": "9 15 72",
+   "file_time": "",
+   "book": "145",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Fed. Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "12 13 71",
+   "file_date": "9 15 72",
+   "file_time": "",
+   "book": "145",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stripling, Robert E.",
+   "grantor": "Fed. Land Bank of Houston",
+   "kind": "Subord",
+   "inst_date": "12 13 71",
+   "file_date": "9 15 72",
+   "file_time": "",
+   "book": "145",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et ux, J. P.",
+   "grantor": "James V. Jouret Oil Corp.",
+   "kind": "Release",
+   "inst_date": "9 28 72",
+   "file_date": "10 3 72",
+   "file_time": "",
+   "book": "145",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, et ux, Benny L.",
+   "grantor": "J. D. Crawford",
+   "kind": "W.D.",
+   "inst_date": "10 26 72",
+   "file_date": "10 26 72",
+   "file_time": "",
+   "book": "145",
+   "page": "664",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, et al, Gordon, Trustee",
+   "grantor": "Nettie Millfoston Educational Trust Estate, et al",
+   "kind": "Amend. Desig. of Trustee",
+   "inst_date": "12 26 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, et al, Gordon, Trustee",
+   "grantor": "R. O. Anderson, Trustee, et al",
+   "kind": "Amend. Desig. of Trustee",
+   "inst_date": "4 3 73",
+   "file_date": "4 6 73",
+   "file_time": "",
+   "book": "147",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stone, et al, Gordon",
+   "grantor": "H. S. Blocker",
+   "kind": "W.D.",
+   "inst_date": "4 6 73",
+   "file_date": "4 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Strout, et ux, Raymond Lee",
+   "grantor": "State National Bank of Big Spring",
+   "kind": "Release of Liens",
+   "inst_date": "7 31 73",
+   "file_date": "8 1 73",
+   "file_time": "",
+   "book": "149",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et ux, Wayne D.",
+   "grantor": "Garner McAdams",
+   "kind": "Release of Liens",
+   "inst_date": "1 2 74",
+   "file_date": "1 2 74",
+   "file_time": "",
+   "book": "151",
+   "page": "218",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et ux, Wayne D.",
+   "grantor": "First Fed. Savings of Big Spring Association",
+   "kind": "Release D.T.+V.L.",
+   "inst_date": "4 19 73",
+   "file_date": "1 14 74",
+   "file_time": "",
+   "book": "151",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stroud, et ux, Wayne D.",
+   "grantor": "J. P. Stroud",
+   "kind": "Release V.L.",
+   "inst_date": "1 14 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "753",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 23. Columns for description of land (all 'See Record') and acreage (blank). No filing times column filled. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2276,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 166,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hall, et al, G. J.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "2 29 68",
+   "file_date": "3 20 68",
+   "file_time": "",
+   "book": "45",
+   "page": "473",
+   "remarks": "Sec. 38, Blk. 36, T-2N"
+  },
+  {
+   "grantee": "Hall, et al, M. D.",
+   "grantor": "H. G. Counts + Co.",
+   "kind": "Release",
+   "inst_date": "5 20 68",
+   "file_date": "6 19 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "531",
+   "remarks": "Lot 6, Blk. 3, Clardy Add't., Stanton"
+  },
+  {
+   "grantee": "Hahn, Joyce G.",
+   "grantor": "C. H. Smith",
+   "kind": "Royalty Deed",
+   "inst_date": "7 31 69",
+   "file_date": "9 17 68",
+   "file_time": "",
+   "book": "115",
+   "page": "278",
+   "remarks": "S/2 Sec. 15, Blk. 36, T-1N"
+  }
+ ],
+ "notes": "Page number 51 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only three lines are filled; the rest of the page is blank. The Description of Land column is put in remarks. The instrument year 69 with filing year 68 on the third row is as written.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 451,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

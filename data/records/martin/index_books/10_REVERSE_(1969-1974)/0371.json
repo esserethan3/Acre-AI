@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 371,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Seegers, et al, Paul R.",
+   "grantor": "Robert B. Stallworth, Jr.",
+   "kind": "Partial Assign",
+   "inst_date": "12 1 72",
+   "file_date": "1 25 73",
+   "file_time": "",
+   "book": "146",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seegers, et al, Paul R.",
+   "grantor": "Robert B. Stallworth, Jr.",
+   "kind": "Partial Assign",
+   "inst_date": "12 1 72",
+   "file_date": "1 25 73",
+   "file_time": "",
+   "book": "146",
+   "page": "558",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sealy, et al, Jimmy D.",
+   "grantor": "Veterans Land Board, State of Texas",
+   "kind": "Contract of Sale/Purchase",
+   "inst_date": "1 19 73",
+   "file_date": "2 9 73",
+   "file_time": "",
+   "book": "146",
+   "page": "746",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Simmons, et al, Carroll D., Co-Trustee",
+   "grantor": "Warren S. Bellows, Jr., Exec., + Co-Trustees, et al",
+   "kind": "Deed",
+   "inst_date": "1 1 73",
+   "file_date": "4 27 73",
+   "file_time": "",
+   "book": "147",
+   "page": "861",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sillwood, et al, Mary",
+   "grantor": "John L. Coy",
+   "kind": "Assign",
+   "inst_date": "5 4 73",
+   "file_date": "5 7 73",
+   "file_time": "",
+   "book": "148",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sealey, et al, Tom, Trustee",
+   "grantor": "Sale Investment Co.",
+   "kind": "Release",
+   "inst_date": "5 30 73",
+   "file_date": "6 4 73",
+   "file_time": "",
+   "book": "148",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Simmons, et al, H. H., Testamentary Trust",
+   "grantor": "First National Bank of Odessa, Indp. Exec., et al",
+   "kind": "R.D.",
+   "inst_date": "5 8 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Simmons, et al, H. H., Testamentary Trust",
+   "grantor": "First National Bank of Odessa, Indp. Exec., et al",
+   "kind": "R.D.",
+   "inst_date": "5 8 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Simmons, et al, Flora Lee, 1971 Trust",
+   "grantor": "First National Bank of Odessa, Indp. Exec., et al",
+   "kind": "R.D.",
+   "inst_date": "5 3 71",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "579",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Simmons, et al, Flora Lee, 1971 Trust",
+   "grantor": "First National Bank of Odessa, Indp. Exec., et al",
+   "kind": "R.D.",
+   "inst_date": "5 3 71",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "581",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Simmons, H. H., Decd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "9 7 73",
+   "file_date": "9 10 73",
+   "file_time": "",
+   "book": "149",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sivalls, D. C.",
+   "grantor": "Amoco Production Co.",
+   "kind": "Release",
+   "inst_date": "9 6 73",
+   "file_date": "9 14 73",
+   "file_time": "",
+   "book": "149",
+   "page": "642",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Simonson, et al, Russell R.",
+   "grantor": "Knight + Miller Corp., et al",
+   "kind": "Assign",
+   "inst_date": "9 1 73",
+   "file_date": "11 12 73",
+   "file_time": "",
+   "book": "150",
+   "page": "359",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 11 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Names are in a handwritten cursive; some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1452,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018mL86DKBzSvAegG6Yyoj57"
+ },
+ "read": "2026-10-15 14:52"
+}

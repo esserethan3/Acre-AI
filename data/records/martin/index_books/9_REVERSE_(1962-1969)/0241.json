@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 241,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Land + Lease Co., et al",
+   "grantor": "Samuel S. Saiber, et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "5 3 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Land + Lease Co., et al",
+   "grantor": "Allan Wintraub",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "7 26 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Land + Lease Co., et al",
+   "grantor": "Frank A. Dwyer",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "5 24 67",
+   "file_date": "8 31 67",
+   "file_time": "",
+   "book": "108",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Land + Lease Co., et al",
+   "grantor": "Samuel H. West",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "4 4 67",
+   "file_date": "8 31 67",
+   "file_time": "",
+   "book": "108",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Natl. Bank of Lamesa, Tex., Trustee",
+   "grantor": "R. T. Kingsfield, et ux",
+   "kind": "Quit Claim Deed",
+   "inst_date": "10 5 67",
+   "file_date": "10 18 67",
+   "file_time": "",
+   "book": "109",
+   "page": "227",
+   "remarks": "SE/4 of League 245, Dickens Co. School Lands"
+  },
+  {
+   "grantee": "Lamesa Natl. Bank, Trustee for the John Woodward Inv. Trust",
+   "grantor": "Hardin M. Zimmerman, Jr., et al",
+   "kind": "Contract of Sale",
+   "inst_date": "11 3 67",
+   "file_date": "11 9 67",
+   "file_time": "",
+   "book": "109",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa Natl. Bank as Trustee of the John Woodward Trust",
+   "grantor": "Johnnie Zimmerman, Indiv. + as Indiv. Exec. of the Estate of H. M. Zimmerman, Decd, et al",
+   "kind": "W.D.",
+   "inst_date": "11 30 67",
+   "file_date": "12 2 67",
+   "file_time": "",
+   "book": "110",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lexington Oil Corporation, et al",
+   "grantor": "John C. Newington, et al",
+   "kind": "Convey. + Assign.",
+   "inst_date": "12 19 67",
+   "file_date": "12 27 67",
+   "file_time": "",
+   "book": "110",
+   "page": "238",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lenorah Gin Company, Inc.",
+   "grantor": "The First Methodist Church of Stanton, Tex., et al",
+   "kind": "Deed",
+   "inst_date": "8 25 59",
+   "file_date": "2 27 68",
+   "file_time": "",
+   "book": "111",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lamesa National Bank, Lamesa, Tex., Trustee, et al",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "12 11 67",
+   "file_date": "2 28 68",
+   "file_time": "",
+   "book": "95",
+   "page": "419",
+   "remarks": "NW/4 Sec. 9, Blk. 35, T-2N; 160 acres"
+  },
+  {
+   "grantee": "Lone Star Producing Company",
+   "grantor": "Arminda Jane Yates",
+   "kind": "O&G M L",
+   "inst_date": "4 18 67",
+   "file_date": "2 28 68",
+   "file_time": "",
+   "book": "45",
+   "page": "423",
+   "remarks": "SE/4 Sec. 38, Blk. 36, T-4N; 160 acres"
+  },
+  {
+   "grantee": "Lone Star Producing Company",
+   "grantor": "John E. Hanson",
+   "kind": "Assign. O+G L.",
+   "inst_date": "2 7 68",
+   "file_date": "3 15 68",
+   "file_time": "",
+   "book": "111",
+   "page": "467",
+   "remarks": "W/2 Sec. 6, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Lone Star Producing Company, et al",
+   "grantor": "Lone Star Producing Co., et al",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "3 11 68",
+   "file_date": "3 28 68",
+   "file_time": "",
+   "book": "112",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lenorah Gin Company, A Corp.",
+   "grantor": "H. G. Keaton, et al",
+   "kind": "Deed",
+   "inst_date": "4 15 68",
+   "file_date": "5 3 68",
+   "file_time": "",
+   "book": "112",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lenorah Gin Company, A Corp.",
+   "grantor": "Sweetwater Cotton Oil Company, a Corp.",
+   "kind": "Deed",
+   "inst_date": "4 18 68",
+   "file_date": "5 3 68",
+   "file_time": "",
+   "book": "112",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lang + Smith, a partnership, et al",
+   "grantor": "Southwestern Natural Gas, Inc.",
+   "kind": "Partial Assign.",
+   "inst_date": "2 5 68",
+   "file_date": "6 6 68",
+   "file_time": "",
+   "book": "114",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lone Star Producing Company, et al",
+   "grantor": "Lone Star Producing Co., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "9 16 68",
+   "file_date": "9 21 68",
+   "file_time": "",
+   "book": "115",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Legal Security Life Ins. Co. of Dallas, et al",
+   "grantor": "E. G. Anderson, et al",
+   "kind": "Cancellation of Sale Contract",
+   "inst_date": "5 16 68",
+   "file_date": "10 19 68",
+   "file_time": "",
+   "book": "116",
+   "page": "168",
+   "remarks": "Block J, Bell Addn., Stanton"
+  },
+  {
+   "grantee": "L-7 Subdivision",
+   "grantor": "Martin County, Texas by The Commissioners' Court, et al",
+   "kind": "Order of Authorization",
+   "inst_date": "12 9 68",
+   "file_date": "12 9 68",
+   "file_time": "",
+   "book": "119",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lexington Oil Corp., et al",
+   "grantor": "John C. Newington, et al",
+   "kind": "Convey. + Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "431",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 99, Reverse General Index to Deeds, Martin County, Texas. Grantee/grantor columns; no filing times. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2331,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

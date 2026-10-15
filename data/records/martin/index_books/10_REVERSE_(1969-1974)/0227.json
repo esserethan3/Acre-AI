@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 227,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed index form (Cott Universal Index No. 1-4). Its heading reads 'First Search Frequently Occurring Names Below', with columns labeled Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each paired with a PAGE column. The right side carries a 'Key Table for Mixed Names' for surnames L through R (Laa to Lai ... Ru-Ry, with page numbers 1-97) and a side tab 'L to R'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. No handwritten or typed entries appear, and none of the ruled lines carries an entry, so there are no rows to transcribe. The columns are not the grantee/grantor/kind/date/book/page layout described.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 280,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

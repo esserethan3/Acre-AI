@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 61,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cline, et al, Lloyd",
+   "grantor": "Melvin Harris, et al",
+   "kind": "M+M L",
+   "inst_date": "3 29 68",
+   "file_date": "4 3 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "507",
+   "remarks": "E 120 acres of the N/2 Sec 1, Blk 36, T-3N; 120 acres"
+  },
+  {
+   "grantee": "Clawson, Dwayne",
+   "grantor": "J. C. Bearden, et ux",
+   "kind": "M.L. Contract",
+   "inst_date": "5 15 68",
+   "file_date": "5 16 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "522",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clements, et ux, W. L.",
+   "grantor": "Joseph S. Gross, et al",
+   "kind": "Release",
+   "inst_date": "10 24 68",
+   "file_date": "11 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "438",
+   "remarks": "NE/4, Sec. 10, Blk. 36, T-1N"
+  },
+  {
+   "grantee": "Clements, et ux, W. L.",
+   "grantor": "Martin, Williams + Judson, et al",
+   "kind": "Release",
+   "inst_date": "11 19 68",
+   "file_date": "11 20 68",
+   "file_time": "",
+   "book": "117",
+   "page": "95",
+   "remarks": "NE/4 Sec. 10, Blk. 36, T-1N"
+  },
+  {
+   "grantee": "Clemens, Louise Corn",
+   "grantor": "Anne McAskan Baker, et al",
+   "kind": "Power of Atty",
+   "inst_date": "10 2 68",
+   "file_date": "12 17 68",
+   "file_time": "",
+   "book": "117",
+   "page": "321",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 47 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index No. 1-4). Section tab letter D at the right edge. Only five lines are filled in; the rest of the page is blank. Handwritten entries; some readings such as the surnames Cline, Clawson, and the grantor names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 694,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

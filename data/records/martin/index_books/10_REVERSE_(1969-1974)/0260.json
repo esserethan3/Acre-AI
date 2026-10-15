@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 260,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Melzer, et al, L.S.",
+   "grantor": "William G. Wright, Trus",
+   "kind": "Assign.",
+   "inst_date": "5 11 72",
+   "file_date": "6 9 72",
+   "file_time": "",
+   "book": "143",
+   "page": "960",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Middleton, et al, Anne, Trustee",
+   "grantor": "Louise Miller Holton",
+   "kind": "Gift Deed",
+   "inst_date": "5 15 72",
+   "file_date": "6 23 72",
+   "file_time": "",
+   "book": "144",
+   "page": "152",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Middleton, et al, John, Jr., Trustee",
+   "grantor": "Louise Miller Holton",
+   "kind": "Gift Deed",
+   "inst_date": "5 15 72",
+   "file_date": "6 23 72",
+   "file_time": "",
+   "book": "144",
+   "page": "152",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mills, et al, Harry C.",
+   "grantor": "Ted Weiner",
+   "kind": "Correct. Assign.",
+   "inst_date": "6 21 72",
+   "file_date": "6 26 72",
+   "file_time": "",
+   "book": "144",
+   "page": "198",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et ux, Cloud C.",
+   "grantor": "John E. Smith",
+   "kind": "Release",
+   "inst_date": "6 20 72",
+   "file_date": "7 21 72",
+   "file_time": "",
+   "book": "144",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Millhollon, Nettie Millhollon Educational Trust Estate",
+   "grantor": "Trust Estate, et al",
+   "kind": "Assignment of Desig. Trustee",
+   "inst_date": "12 26 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mieth, et al, Ben H., Jr.",
+   "grantor": "Ben Mieth",
+   "kind": "M. D.",
+   "inst_date": "12 30 72",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mieth, et al, Bertha Dell",
+   "grantor": "Ben Mieth",
+   "kind": "M. D.",
+   "inst_date": "12 30 72",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Meek, et ux, J. M.",
+   "grantor": "C. Meek, et al",
+   "kind": "Quitclaim Deed",
+   "inst_date": "2 6 73",
+   "file_date": "2 7 73",
+   "file_time": "",
+   "book": "146",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Meek, et ux, C.",
+   "grantor": "First Natl. Bank in Big Spring",
+   "kind": "Release",
+   "inst_date": "6 12 67",
+   "file_date": "2 26 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Meek, et ux, C.",
+   "grantor": "H. D. Counts + Co.",
+   "kind": "Release M.M.L.",
+   "inst_date": "8 31 67",
+   "file_date": "2 26 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Millhollon, Nettie Educational Trust Estate",
+   "grantor": "First Natl Bank, Stanton",
+   "kind": "Transfer V.L.",
+   "inst_date": "1 24 73",
+   "file_date": "2 26 73",
+   "file_time": "",
+   "book": "146",
+   "page": "929",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Meek, et ux, C.",
+   "grantor": "First Natl Bank of Big Spring",
+   "kind": "Release M.M.L.",
+   "inst_date": "3 5 73",
+   "file_date": "3 22 73",
+   "file_time": "",
+   "book": "MM 7",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Millhollon, et al, Nettie Educational Trust Estate",
+   "grantor": "R. D. Anderson, Trustee, et al",
+   "kind": "Amend. Desig. Trustee",
+   "inst_date": "4 3 73",
+   "file_date": "4 6 73",
+   "file_time": "",
+   "book": "147",
+   "page": "601",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mills, Francis, dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "8 6 73",
+   "file_date": "8 13 73",
+   "file_time": "",
+   "book": "149",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et ux, Jimmy L. H.",
+   "grantor": "Kathleen M. Lewis, et vir",
+   "kind": "W. D.",
+   "inst_date": "8 23 73",
+   "file_date": "8 24 73",
+   "file_time": "",
+   "book": "149",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Millhollon, Nettie Educational Trust Estate",
+   "grantor": "J. Woodford Sale, et al",
+   "kind": "Transfer V.L.",
+   "inst_date": "7 16 73",
+   "file_date": "8 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Milta, Michael H.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "5 3 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Milta, Michael H.",
+   "grantor": "Olympic Petroleum Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 9 73",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "734",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et al, Harry A., Jr.",
+   "grantor": "Sharp Drilling Co., Inc.",
+   "kind": "Assign. of OR",
+   "inst_date": "12 19 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "230",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top right. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Columns include Description of Land and No. of Acres (blank except 'See Record' in description, put in remarks). No filing time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2114,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

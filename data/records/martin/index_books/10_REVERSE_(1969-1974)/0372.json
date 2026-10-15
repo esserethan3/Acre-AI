@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 372,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Slaughter, et ux, Billy Preston",
+   "grantor": "J. M. Yates, et al",
+   "kind": "N.S.",
+   "inst_date": "10 17 69",
+   "file_date": "10 28 69",
+   "file_time": "",
+   "book": "122",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et al, Estate of Elmer Letcher",
+   "grantor": "Amelia Slaughter Lewis, et al",
+   "kind": "Confirmation of Grant",
+   "inst_date": "12 7 70",
+   "file_date": "12 14 70",
+   "file_time": "",
+   "book": "131",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sleightam, et al, Fredrick J.",
+   "grantor": "R&M Oil Corp.",
+   "kind": "Assign.",
+   "inst_date": "7 12 71",
+   "file_date": "7 22 71",
+   "file_time": "",
+   "book": "137",
+   "page": "896",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skalecky, et al, J. F.",
+   "grantor": "Amoco Production Co.",
+   "kind": "Release Oil & Gas",
+   "inst_date": "2 3 72",
+   "file_date": "2 8 72",
+   "file_time": "",
+   "book": "141",
+   "page": "882",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et ux, Billy Preston",
+   "grantor": "J. M. Yates, et al",
+   "kind": "Release",
+   "inst_date": "7 11 72",
+   "file_date": "7 19 72",
+   "file_time": "",
+   "book": "144",
+   "page": "450",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sledge, et al, Harold G.",
+   "grantor": "Paisano Petroleum Co., et al",
+   "kind": "Assign.",
+   "inst_date": "6 26 72",
+   "file_date": "8 14 72",
+   "file_time": "",
+   "book": "144",
+   "page": "728",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slaughter, et al, Estate of Dick, Dec'd.",
+   "grantor": "R. K. Petroleum Corp.",
+   "kind": "Release",
+   "inst_date": "6 1 73",
+   "file_date": "6 8 73",
+   "file_time": "",
+   "book": "148",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Slover, et al, A. D.",
+   "grantor": "KCM Company, et al",
+   "kind": "Assign.",
+   "inst_date": "1 22 74",
+   "file_date": "1 23 74",
+   "file_time": "",
+   "book": "151",
+   "page": "767",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 886,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018mL86DKBzSvAegG6Yyoj57"
+ },
+ "read": "2026-10-15 14:52"
+}

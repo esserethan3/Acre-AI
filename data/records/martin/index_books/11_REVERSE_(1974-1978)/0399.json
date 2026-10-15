@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 399,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "State of Texas, et al",
+   "grantor": "Dan Saunders",
+   "kind": "Sheriff's Deed",
+   "inst_date": "7 20 76",
+   "file_date": "11 20 78",
+   "file_time": "",
+   "book": "181",
+   "page": "690",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stanton Independent School Dist, et al",
+   "grantor": "Dan Saunders",
+   "kind": "Sheriff's Deed",
+   "inst_date": "7 20 76",
+   "file_date": "11 20 78",
+   "file_time": "",
+   "book": "181",
+   "page": "690",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc",
+   "grantor": "Gerald S. Pitts, Ltd. #1, et al",
+   "kind": "Partial assign. O&G L",
+   "inst_date": "10 20 78",
+   "file_date": "12 4 78",
+   "file_time": "",
+   "book": "182",
+   "page": "460",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State Nat'l Bank of Big Spring, Ex, et al",
+   "grantor": "Myra Barnes, et al",
+   "kind": "Ratif & Rental Stip.",
+   "inst_date": "11 - 78",
+   "file_date": "12 6 78",
+   "file_time": "",
+   "book": "182",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State Nat'l Bank of Big Spring, Ex, et al",
+   "grantor": "F. W. Beckmeyer, et ux",
+   "kind": "Assign. Deed",
+   "inst_date": "1 23 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "742",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc",
+   "grantor": "Dan P. & W. H. Black, et al, a Partnership",
+   "kind": "Partial assign. O&G L",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc",
+   "grantor": "Dan P. & W. H. Black, et al, a Partnership",
+   "kind": "Partial assign. O&G L",
+   "inst_date": "10 19 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc",
+   "grantor": "Dan P. & W. H. Black, et al, a Partnership",
+   "kind": "Partial assign. O&G L",
+   "inst_date": "10 20 78",
+   "file_date": "12 19 78",
+   "file_time": "",
+   "book": "182",
+   "page": "761",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Security Bank & Trust Co, Mt. Carmel, Ill",
+   "grantor": "Thomas M. Kuzmich, et ux",
+   "kind": "Security Agreement",
+   "inst_date": "11 30 78",
+   "file_date": "12 22 78",
+   "file_time": "",
+   "book": "182",
+   "page": "855",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries are hard to read; kinds of instrument and some names are approximate. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1055,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

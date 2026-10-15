@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 128,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Flippo, et al, Minnie Darlene, Minor",
+   "grantor": "In Re: Estate of",
+   "kind": "C/c Probate Proceedings",
+   "inst_date": "11 1 68",
+   "file_date": "11 2 68",
+   "file_time": "",
+   "book": "116",
+   "page": "330",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Flippo, et al, George Thomas IV, Minors",
+   "grantor": "In Re: Estate of",
+   "kind": "C/c Probate Proceedings",
+   "inst_date": "11 1 68",
+   "file_date": "11 2 68",
+   "file_time": "",
+   "book": "116",
+   "page": "330",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 21 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas (Cotton Universal Index). Only two entries; the rest of the page is blank. The grantor column reads 'In Re: Estate of' with no name given. The given-name readings (Minnie Darlene, George Thomas IV, Minors) are uncertain because the handwriting is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 368,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 63,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Craton, Patsy Clements",
+   "grantor": "Wylie Lewis Clements",
+   "kind": "W.D.",
+   "inst_date": "2 6 69",
+   "file_date": "2 12 69",
+   "file_time": "",
+   "book": "118",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crawford, Jimmy",
+   "grantor": "D. L. Morrison, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 14 69",
+   "file_date": "3 17 69",
+   "file_time": "",
+   "book": "119",
+   "page": "146",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crain, et al, W. L.",
+   "grantor": "Midwest Oil Corp.",
+   "kind": "Release",
+   "inst_date": "9 25 69",
+   "file_date": "9 30 69",
+   "file_time": "",
+   "book": "122",
+   "page": "28",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crawford, et ux, G. B.",
+   "grantor": "Martin E. Stanley, Trustee",
+   "kind": "Roy. Deed",
+   "inst_date": "12 2 63",
+   "file_date": "10 3 69",
+   "file_time": "",
+   "book": "122",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crawford, Sur, G. B.",
+   "grantor": "Martin E. Stanley, Trustee",
+   "kind": "Roy. Deed",
+   "inst_date": "12 2 63",
+   "file_date": "10 3 69",
+   "file_time": "",
+   "book": "122",
+   "page": "38",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crisman, Ervin",
+   "grantor": "J. M. Yater, et al",
+   "kind": "W.D.",
+   "inst_date": "2 16 70",
+   "file_date": "3 13 70",
+   "file_time": "",
+   "book": "124",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cravens, et al, C. R.",
+   "grantor": "Terry C. Franklin, et al",
+   "kind": "Contract Purchase",
+   "inst_date": "7 10 70",
+   "file_date": "8 7 70",
+   "file_time": "",
+   "book": "128",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crim, Roy",
+   "grantor": "Frances A. Crim",
+   "kind": "W.D.",
+   "inst_date": "6 8 71",
+   "file_date": "6 10 71",
+   "file_time": "",
+   "book": "137",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crawford, J. D.",
+   "grantor": "Karl Clayton, Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "3 27 72",
+   "file_date": "5 10 72",
+   "file_time": "",
+   "book": "143",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, et al, John R.",
+   "grantor": "G. P. Harrell, Sr., et al",
+   "kind": "M+MX",
+   "inst_date": "2 2 73",
+   "file_date": "2 14 73",
+   "file_time": "",
+   "book": "MR 9",
+   "page": "19",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 55 of Reverse General Index to Deeds, Martin County, Texas (Cobb Index Co.). Grantee names under Cra-/Cri-. Columns are Grantee surname/given, Grantor, Description of land (all 'See Record'), No. of acres (blank). No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1075,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 417,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Woodward, John",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Declaration of Trust",
+   "inst_date": "8 6 73",
+   "file_date": "9 6 73",
+   "file_time": "",
+   "book": "149",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wood, John W., Jr.",
+   "grantor": "J. H. Managh",
+   "kind": "Assign.",
+   "inst_date": "9 17 73",
+   "file_date": "10 1 73",
+   "file_time": "",
+   "book": "149",
+   "page": "82",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Woodward, et al, Poe",
+   "grantor": "Sharp Drilling Co., Inc.",
+   "kind": "Assign. of O.R.",
+   "inst_date": "12 19 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "230",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Reverse General Index to Deeds - Martin County, Texas', page number 63 at top right. Only three entries; the rest of the page is blank. The Description of Land column reads 'See Record' on each line, and I put that in remarks. Handwriting is hard to read in places: the grantor 'J. H. Managh' and the grantee 'Woodward, et al, Poe' are uncertain, and the book and page numbers may be misread.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 447,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

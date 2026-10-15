@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 44,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Burdine, W.A., Decd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "11 16 67",
+   "file_date": "11 18 67",
+   "file_time": "",
+   "book": "110",
+   "page": "48",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burdine, et al, David Alan, Minor",
+   "grantor": "In Re: Guardianship of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "11 16 67",
+   "file_date": "11 18 67",
+   "file_time": "",
+   "book": "110",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burdine, et al, Margaret Louise, Minor",
+   "grantor": "In Re: Guardianship of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "11 16 67",
+   "file_date": "11 18 67",
+   "file_time": "",
+   "book": "110",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burdine, et al, Cynthia Ann, Minor",
+   "grantor": "In Re: Guardianship of",
+   "kind": "C/C Probate Proceeding",
+   "inst_date": "11 16 67",
+   "file_date": "11 18 67",
+   "file_time": "",
+   "book": "110",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burleson, John M. + R.D.",
+   "grantor": "Dan McDonald, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 5 67",
+   "file_date": "12 7 67",
+   "file_time": "",
+   "book": "110",
+   "page": "192",
+   "remarks": "Lot 5, Blk 5, Ridglea Add'n, Stanton"
+  },
+  {
+   "grantee": "Burleson, John M. + R.D.",
+   "grantor": "Dan McDonald, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 5 67",
+   "file_date": "12 7 67",
+   "file_time": "",
+   "book": "110",
+   "page": "193",
+   "remarks": "Lot 3, Blk 1, Clardy Add'n, Stanton"
+  },
+  {
+   "grantee": "Burleson, John M + R.D.",
+   "grantor": "George Cornelius, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 5 68",
+   "file_date": "1 5 68",
+   "file_time": "",
+   "book": "110",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burrow, et al, J.H.",
+   "grantor": "Continental Oil Co.",
+   "kind": "Release",
+   "inst_date": "12 29 67",
+   "file_date": "1 11 68",
+   "file_time": "",
+   "book": "45",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burrow, et al, J.H.",
+   "grantor": "Continental Oil Co.",
+   "kind": "Release",
+   "inst_date": "12 29 67",
+   "file_date": "1 11 68",
+   "file_time": "",
+   "book": "45",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burrow, J.H.",
+   "grantor": "Thomas H. Horton, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 2 68",
+   "file_date": "1 11 68",
+   "file_time": "",
+   "book": "110",
+   "page": "421",
+   "remarks": "Lots 1,2,3, Blk 18, First Add'n, Ackerly, Tex."
+  },
+  {
+   "grantee": "Burrow, J.H.",
+   "grantor": "Thomas H. Horton, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 2 68",
+   "file_date": "1 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "36",
+   "remarks": "Re. Lots 1,2,3, Blk 18, First Add'n, Ackerly, Tex."
+  },
+  {
+   "grantee": "Burleson, John M. + R.D.",
+   "grantor": "Jesse Navarez, et ux",
+   "kind": "W.D.",
+   "inst_date": "3 11 68",
+   "file_date": "3 11 68",
+   "file_time": "",
+   "book": "111",
+   "page": "431",
+   "remarks": "Lots 5+6, Blk A-26, East Add'n, Stanton"
+  },
+  {
+   "grantee": "Burnett, M.E.",
+   "grantor": "The First Nat'l. Bank in Big Spring",
+   "kind": "Release",
+   "inst_date": "5 17 68",
+   "file_date": "5 24 68",
+   "file_time": "",
+   "book": "6",
+   "page": "525",
+   "remarks": "See Record; MM"
+  },
+  {
+   "grantee": "Burleson, John + Dee",
+   "grantor": "James Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 16 68",
+   "file_date": "7 17 68",
+   "file_time": "",
+   "book": "114",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burleson, John M.",
+   "grantor": "Worth Peeler",
+   "kind": "W.D.",
+   "inst_date": "8 1 68",
+   "file_date": "8 5 68",
+   "file_time": "",
+   "book": "114",
+   "page": "501",
+   "remarks": "Lot 3, Blk 21, O.T. Stanton"
+  },
+  {
+   "grantee": "Burrow, et ux, J.H.",
+   "grantor": "Arthur H. Franklin",
+   "kind": "Release",
+   "inst_date": "9 9 68",
+   "file_date": "9 12 68",
+   "file_time": "",
+   "book": "6",
+   "page": "549",
+   "remarks": "Lots 1,2+3, Blk 18, First Add'n, Ackerly; MM"
+  },
+  {
+   "grantee": "Burleson, J.M. + R.D.",
+   "grantor": "The City of Stanton, Tex.",
+   "kind": "W.D.",
+   "inst_date": "9 27 68",
+   "file_date": "10 1 68",
+   "file_time": "",
+   "book": "115",
+   "page": "413",
+   "remarks": "Lots 11+12, Blk 10, O.T. Stanton"
+  },
+  {
+   "grantee": "Burleson, John M + R.D.",
+   "grantor": "Juan Martinez, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 22 68",
+   "file_date": "11 25 68",
+   "file_time": "",
+   "book": "117",
+   "page": "141",
+   "remarks": "Lot 8, Blk A-26, East Add'n, Stanton"
+  },
+  {
+   "grantee": "Burleson, J.M. + R.D.",
+   "grantor": "Dan McDonald, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 4 68",
+   "file_date": "12 5 68",
+   "file_time": "",
+   "book": "117",
+   "page": "187",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name in separate columns. Handwritten; section tab D at right. Rows below the last entry are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2129,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

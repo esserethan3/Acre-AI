@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 238,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lynch, et al, Gerald J.",
+   "grantor": "B S a oil Producers",
+   "kind": "Assign.",
+   "inst_date": "10 23 61",
+   "file_date": "2 7 62",
+   "file_time": "",
+   "book": "87",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyman, et al, C.V.",
+   "grantor": "Gordon Knox & associates",
+   "kind": "Assign.",
+   "inst_date": "8 27 63",
+   "file_date": "8 28 63",
+   "file_time": "",
+   "book": "93",
+   "page": "283",
+   "remarks": "N1/2, Sec. 42, Bl. University Lands Surv, Martin Co., Tex."
+  },
+  {
+   "grantee": "Lyman, et al, Rachel H.",
+   "grantor": "Gordon Knox & associates",
+   "kind": "Assign.",
+   "inst_date": "8 27 63",
+   "file_date": "8 28 63",
+   "file_time": "",
+   "book": "93",
+   "page": "285",
+   "remarks": "N1/2, Sec. 42, Bl. University Lands Surv, Martin Co., Tex."
+  },
+  {
+   "grantee": "Lyons, et al, Richard I. Trustee",
+   "grantor": "Richard I. Lyons, et ux",
+   "kind": "Conveyance",
+   "inst_date": "8 23 63",
+   "file_date": "9 13 63",
+   "file_time": "",
+   "book": "93",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyons, et al, Sammie H.",
+   "grantor": "Richard I. Lyons, et ux",
+   "kind": "Conveyance",
+   "inst_date": "8 23 63",
+   "file_date": "9 13 63",
+   "file_time": "",
+   "book": "93",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyman, et al, C.V.",
+   "grantor": "Gordon Knox & associates",
+   "kind": "O&G L",
+   "inst_date": "10 4 63",
+   "file_date": "10 5 63",
+   "file_time": "",
+   "book": "39",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyman, et al, Rachel H.",
+   "grantor": "Gordon Knox & associates",
+   "kind": "O+G L",
+   "inst_date": "10 4 63",
+   "file_date": "10 5 63",
+   "file_time": "",
+   "book": "39",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyman, et al, C.V.",
+   "grantor": "Gen. Land office of Tex.",
+   "kind": "O+G L",
+   "inst_date": "9 25 63",
+   "file_date": "10 8 63",
+   "file_time": "",
+   "book": "39",
+   "page": "416",
+   "remarks": "Tract 31, N1/2, Sec. 28, Bl. 320.00 acs. Martin Co."
+  },
+  {
+   "grantee": "Lyman, et al, C.V.",
+   "grantor": "Gordon Knox & associates",
+   "kind": "Assign.",
+   "inst_date": "11 6 63",
+   "file_date": "11 11 63",
+   "file_time": "",
+   "book": "93",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyman, et al, Rachel H.",
+   "grantor": "Gordon Knox & associates",
+   "kind": "Assign.",
+   "inst_date": "11 6 63",
+   "file_date": "11 11 63",
+   "file_time": "",
+   "book": "93",
+   "page": "502",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyman, et al, C.V.",
+   "grantor": "Gordon Knox, et al",
+   "kind": "Partial assign.",
+   "inst_date": "12 27 63",
+   "file_date": "12 28 63",
+   "file_time": "",
+   "book": "94",
+   "page": "233",
+   "remarks": "NW1/4 of Sec. 43, Bl. University Lands Surv."
+  },
+  {
+   "grantee": "Lyman, et al, Rachel H.",
+   "grantor": "Gordon Knox, et al",
+   "kind": "Partial assign.",
+   "inst_date": "12 27 63",
+   "file_date": "12 28 63",
+   "file_time": "",
+   "book": "94",
+   "page": "233",
+   "remarks": "NW1/4 of Sec. 43, Bl. University Lands Surv."
+  },
+  {
+   "grantee": "Lynch, et al, Gerald J.",
+   "grantor": "Tri-Service Dreg. Co.",
+   "kind": "Assign. of oil payment",
+   "inst_date": "2 18 64",
+   "file_date": "2 22 64",
+   "file_time": "",
+   "book": "95",
+   "page": "78",
+   "remarks": "See Record; No. 82"
+  },
+  {
+   "grantee": "L'Ecluse, C.W.",
+   "grantor": "Connally oil Co., Inc",
+   "kind": "Assign of O+G L",
+   "inst_date": "9 26 66",
+   "file_date": "9 29 66",
+   "file_time": "",
+   "book": "43",
+   "page": "516",
+   "remarks": "SE 1/4 of Sec. 15, B.37, T-1-S"
+  },
+  {
+   "grantee": "Lynch, Jess",
+   "grantor": "John B. Thomas",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 8 52",
+   "file_date": "7 27 67",
+   "file_time": "",
+   "book": "107",
+   "page": "293",
+   "remarks": "See Record; 1560 acres"
+  },
+  {
+   "grantee": "Lynch, Jess",
+   "grantor": "John B. Thomas",
+   "kind": "Corrected Assign. O+G L",
+   "inst_date": "10 7 52",
+   "file_date": "7 27 67",
+   "file_time": "",
+   "book": "107",
+   "page": "295",
+   "remarks": "See Record; 1560 acres"
+  },
+  {
+   "grantee": "Lyman, et al, C.V.",
+   "grantor": "Gordon Knox Oil + Explor. Co.",
+   "kind": "Assign.",
+   "inst_date": "5 15 68",
+   "file_date": "5 29 68",
+   "file_time": "",
+   "book": "114",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lyman, et al, Rachel",
+   "grantor": "Gordon Knox Oil + Explor. Co.",
+   "kind": "Assign.",
+   "inst_date": "5 15 68",
+   "file_date": "5 29 68",
+   "file_time": "",
+   "book": "114",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynch, Emogene",
+   "grantor": "Jess Lynch",
+   "kind": "Assign.",
+   "inst_date": "1 15 68",
+   "file_date": "7 26 68",
+   "file_time": "",
+   "book": "114",
+   "page": "418",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 15, Reverse General Index to Deeds, Martin County, Texas. One struck-through line omitted (grantee appears as La Fosse/W. Watson, grantor Durel C. McKagen, 6 12 62, filed 6 13 62, book 38 page 7). The first row had an inserted correction 'Terror' above the struck line. Filing time column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2152,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018wvixfiUkjuzZgyfAqgSDb"
+ },
+ "read": "2026-10-15 14:52"
+}

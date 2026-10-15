@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 273,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nance, Grace",
+   "grantor": "L. D. Snell, et al",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "3 27 69",
+   "file_date": "4 26 69",
+   "file_time": "",
+   "book": "119",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nance, et ux, M. H.",
+   "grantor": "Guy H. Luce, et al",
+   "kind": "W. D.",
+   "inst_date": "8 25 69",
+   "file_date": "8 25 69",
+   "file_time": "",
+   "book": "121",
+   "page": "254",
+   "remarks": "E/2 Sec. 23, Blk. 37, T-2N"
+  },
+  {
+   "grantee": "Nail, et al, James H., Jr., Trustee",
+   "grantor": "James H. Nail, Jr., Trustee, et al",
+   "kind": "Option Agre.",
+   "inst_date": "12 4 69",
+   "file_date": "2 17 70",
+   "file_time": "",
+   "book": "124",
+   "page": "121",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Nance, Florence W., a person of unsound mind",
+   "grantor": "In Re: Est. of",
+   "kind": "c/c Probate",
+   "inst_date": "12 21 70",
+   "file_date": "1 6 71",
+   "file_time": "",
+   "book": "132",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Naschel, et al, Carolyn",
+   "grantor": "Martin D. Reid, et al",
+   "kind": "R.D.",
+   "inst_date": "1 7 71",
+   "file_date": "2 2 71",
+   "file_time": "",
+   "book": "133",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nance, et al, M. H.",
+   "grantor": "Phillips Petroleum Co., et al",
+   "kind": "Release",
+   "inst_date": "5 28 72",
+   "file_date": "8 7 72",
+   "file_time": "",
+   "book": "144",
+   "page": "694",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nance, et ux, M. H.",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Release",
+   "inst_date": "7 26 72",
+   "file_date": "8 21 72",
+   "file_time": "",
+   "book": "144",
+   "page": "819",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nail, et al, James H., Jr.",
+   "grantor": "Dennis B. Stinson",
+   "kind": "Conveyance of Int.",
+   "inst_date": "10 1 73",
+   "file_date": "12 18 73",
+   "file_time": "",
+   "book": "150",
+   "page": "753",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nail, et al, Chloe A., Trust",
+   "grantor": "Dennis B. Stinson",
+   "kind": "Conveyance of Int.",
+   "inst_date": "10 1 73",
+   "file_date": "12 18 73",
+   "file_time": "",
+   "book": "150",
+   "page": "753",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 53 of Reverse General Index to Deeds, Martin County, Texas. Description of land column is placed in remarks. No time of filing column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 978,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

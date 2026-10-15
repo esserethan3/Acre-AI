@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 16,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bates, et al, John Harold, Jr.",
+   "grantor": "Husky Oil Co. of Delaware",
+   "kind": "Assign.",
+   "inst_date": "1 2 69",
+   "file_date": "1 20 69",
+   "file_time": "",
+   "book": "118",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Batson, et al, Dale",
+   "grantor": "Dale Batson, et al",
+   "kind": "MML",
+   "inst_date": "2 14 70",
+   "file_date": "3 16 70",
+   "file_time": "",
+   "book": "MML",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baugh, et al, Eugene",
+   "grantor": "Eugene Baugh, et al",
+   "kind": "MML & Assign.",
+   "inst_date": "10 16 70",
+   "file_date": "10 30 70",
+   "file_time": "",
+   "book": "MML",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bates, John Windsor, Ind'l",
+   "grantor": "Est of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "10 1 70",
+   "file_date": "12 2 70",
+   "file_time": "",
+   "book": "131",
+   "page": "124",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bauer, et al, Anella Slaughter, Trustee",
+   "grantor": "Anella Slaughter ind/y Exe, etc",
+   "kind": "Confirmation of Trust",
+   "inst_date": "12 7 70",
+   "file_date": "12 14 70",
+   "file_time": "",
+   "book": "131",
+   "page": "304",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Batson, et al, Dale",
+   "grantor": "Dale Batson, et al",
+   "kind": "Lease",
+   "inst_date": "1 23 71",
+   "file_date": "1 27 71",
+   "file_time": "",
+   "book": "132",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bass, Perry R.",
+   "grantor": "Champlin Exploration, Inc.",
+   "kind": "Assign.",
+   "inst_date": "7 22 71",
+   "file_date": "7 26 71",
+   "file_time": "",
+   "book": "137",
+   "page": "927",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bauer, et al, Anella Slaughter, Indiv. & Agent Atty-in-fact",
+   "grantor": "Amoco Production Co.",
+   "kind": "Release",
+   "inst_date": "10 12 71",
+   "file_date": "10 18 71",
+   "file_time": "",
+   "book": "139",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baugh, Doylene",
+   "grantor": "Edna Davidson",
+   "kind": "Deed",
+   "inst_date": "4 3 72",
+   "file_date": "4 4 72",
+   "file_time": "",
+   "book": "142",
+   "page": "929",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baxter, et al, D.B.",
+   "grantor": "William A. Wright, et ux",
+   "kind": "Assign.",
+   "inst_date": "5 8 72",
+   "file_date": "5 15 72",
+   "file_time": "",
+   "book": "143",
+   "page": "534",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baxter, et al, D.B.",
+   "grantor": "William A. Wright, et ux",
+   "kind": "Assign.",
+   "inst_date": "5 11 72",
+   "file_date": "6 9 72",
+   "file_time": "",
+   "book": "143",
+   "page": "960",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bauer, et al, Richard Slaughter, Trust",
+   "grantor": "Richard Slaughter Bauer",
+   "kind": "Acceptance of Trustee",
+   "inst_date": "5 4 72",
+   "file_date": "6 14 72",
+   "file_time": "",
+   "book": "144",
+   "page": "44",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bates, Aleene M., Decd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "9 15 72",
+   "file_date": "9 20 72",
+   "file_time": "",
+   "book": "145",
+   "page": "148",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baskerville, et al, H. M.",
+   "grantor": "Bert H. Murphy, et ux",
+   "kind": "Partial Assign.",
+   "inst_date": "10 11 72",
+   "file_date": "10 18 72",
+   "file_time": "",
+   "book": "145",
+   "page": "564",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Baskerville, et al, H. M.",
+   "grantor": "Bob L. Johnson, et ux",
+   "kind": "Partial Assign.",
+   "inst_date": "11 22 72",
+   "file_date": "12 20 72",
+   "file_time": "",
+   "book": "146",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bates, Aleene M., Decd.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Order",
+   "inst_date": "11 20 73",
+   "file_date": "11 28 73",
+   "file_time": "",
+   "book": "150",
+   "page": "571",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas, page 15. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Grantee names are alphabetized under Ba.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1664,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018gaauufTMG74a8ReDgosfy"
+ },
+ "read": "2026-10-15 14:51"
+}

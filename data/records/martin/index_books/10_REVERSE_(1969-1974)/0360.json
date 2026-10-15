@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 360,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not the grantee/grantor ledger described. It is a printed Cotteco Universal Index No. 14 'First Search Frequently Occurring Names Below' sheet with a Key Table for Mixed Names (Sa to Z). None of the columns match the deed index columns (the headings are Column 4, Column 3, Column 2, and 'Enter Names First in Column 1', each with a PAGE column). The only handwriting is two names, 'St. Clair' and 'St. John', in the Column 1 area, with a page reference of '1' in the PAGE column beside them. These are index name entries, not deed entries with grantor, kind, dates, book or page, so no rows are transcribed. The side tab reads 'S to Z Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 300,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_018mL86DKBzSvAegG6Yyoj57"
+ },
+ "read": "2026-10-15 14:52"
+}

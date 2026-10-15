@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 456,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wood & Cockburn, Inc, et al",
+   "grantor": "J. M. McWhorter, et al",
+   "kind": "Option Agree.",
+   "inst_date": "1 30 73",
+   "file_date": "3 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "210",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western Production Credit Assn",
+   "grantor": "John R. Craig",
+   "kind": "Transfer Lien",
+   "inst_date": "4 5 73",
+   "file_date": "4 12 73",
+   "file_time": "AM 7",
+   "book": "",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. F. G. Spilling, L.D. Account #65222",
+   "grantor": "Murphy Minerals Corp.",
+   "kind": "Assign.",
+   "inst_date": "5 1 73",
+   "file_date": "5 25 73",
+   "file_time": "",
+   "book": "148",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Western Paper Co, Inc, et al",
+   "grantor": "Kimbell, Inc., et al",
+   "kind": "C/C Cit. Merger",
+   "inst_date": "3 31 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "457",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas. Page number 85 at top right. Grantee surname and given name columns are not split; the names are written across both. The page has only four entries, and the rest is blank. In row 2, the book number is unclear, and 'AM 7' appears in the book column area, which may be the filing time. Handwriting is hard to read, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 550,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017YSpuFJPC77U1UPb4Ybh1B"
+ },
+ "read": "2026-10-15 14:52"
+}

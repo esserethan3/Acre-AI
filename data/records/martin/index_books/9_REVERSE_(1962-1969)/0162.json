@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 162,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Griffin + Ross",
+   "grantor": "Getty Oil Co.",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "11 20 67",
+   "file_date": "12 5 67",
+   "file_time": "",
+   "book": "110",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gold Metals Consolidated Mining Co.",
+   "grantor": "Tom Brown Drilling Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "1 15 68",
+   "file_date": "1 17 68",
+   "file_time": "",
+   "book": "110",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon Knox Oil + Exploration Co., et al",
+   "grantor": "Humble Oil + Refining Co., et al",
+   "kind": "Assign.",
+   "inst_date": "5 10 68",
+   "file_date": "5 22 68",
+   "file_time": "",
+   "book": "113",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goleman-McCluskey Oil Properties, Ltd.",
+   "grantor": "Gordon Knox Oil + Explor. Co.",
+   "kind": "Assign.",
+   "inst_date": "5 15 68",
+   "file_date": "5 29 68",
+   "file_time": "",
+   "book": "114",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gordon Knox Oil + Exploration Co.",
+   "grantor": "Humble Oil + Refining Co., et al",
+   "kind": "Amendment",
+   "inst_date": "6 19 68",
+   "file_date": "8 14 68",
+   "file_time": "",
+   "book": "115",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Government National Mortgage Assoc.",
+   "grantor": "Roy Pickett, Sub. Trustee",
+   "kind": "Trustee's Deed",
+   "inst_date": "10 1 68",
+   "file_date": "Re- 10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibbs Unit, by John L. Cox",
+   "grantor": "John L. Cox",
+   "kind": "Declaration of Pooling",
+   "inst_date": "11 25 68",
+   "file_date": "11 26 68",
+   "file_time": "",
+   "book": "117",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G.A.C. Trans-World Acceptance Corp.",
+   "grantor": "Modern Homes Construction Co.",
+   "kind": "Special W.D.",
+   "inst_date": "11 27 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "316",
+   "remarks": "Lot 14, Blk. 2, Ridgelea Addn., Stanton"
+  },
+  {
+   "grantee": "G.A.C. Trans-World Acceptance Corp.",
+   "grantor": "Modern Homes Construction Co.",
+   "kind": "Special W.D.",
+   "inst_date": "11 27 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "318",
+   "remarks": "Lots 7+8, Blk. 94, OT Stanton"
+  }
+ ],
+ "notes": "Page number 103. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantee section G. The Date of Filing has no hour/min columns. Remainder of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1069,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

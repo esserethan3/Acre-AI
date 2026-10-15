@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 50,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cain, Herman Wayne",
+   "grantor": "H. S. Blocker",
+   "kind": "Rel. of Vendor's Lien",
+   "inst_date": "3 1 65",
+   "file_date": "3 3 65",
+   "file_time": "",
+   "book": "98",
+   "page": "95",
+   "remarks": "Sec. 23, B36, T-1-S"
+  },
+  {
+   "grantee": "Callaway, J. H.",
+   "grantor": "H. L. Harrison",
+   "kind": "Assign. of Overriding Roy.",
+   "inst_date": "4 7 65",
+   "file_date": "4 14 65",
+   "file_time": "",
+   "book": "98",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Callaway, James E.",
+   "grantor": "Ray Smith, et al",
+   "kind": "Assign. O&G Lease",
+   "inst_date": "3 9 66",
+   "file_date": "3 17 66",
+   "file_time": "",
+   "book": "101",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et ux, H. F.",
+   "grantor": "Humble Oil & Ref. Co.",
+   "kind": "Rel. of O,G & M L",
+   "inst_date": "3 28 66",
+   "file_date": "4 8 66",
+   "file_time": "",
+   "book": "42",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cain, et ux, Herman",
+   "grantor": "Herman Wayne Cain, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 30 66",
+   "file_date": "7 30 66",
+   "file_time": "",
+   "book": "102",
+   "page": "483",
+   "remarks": "Part of Sec. 22, B36, T-1-S"
+  },
+  {
+   "grantee": "Calvert, J. V. (Jack), dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proc.",
+   "inst_date": "1 2 67",
+   "file_date": "3 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "521",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Calvert, J. V. (Jack), dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Will",
+   "inst_date": "11 2 62",
+   "file_date": "3 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "526",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Calvert, J. V. (Jack), dec'd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proc.",
+   "inst_date": "10 9 63",
+   "file_date": "3 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "534",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Calvert, J. V. (Jack), dec'd",
+   "grantor": "Estate of",
+   "kind": "Clerks Cert. Letters Test.",
+   "inst_date": "10 10 63",
+   "file_date": "3 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "537",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Calwell, et ux, Melvin",
+   "grantor": "Robert C. Jones, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 18 67",
+   "file_date": "5 22 67",
+   "file_time": "",
+   "book": "106",
+   "page": "503",
+   "remarks": "Lot 1, Blk. 88, OT Stanton"
+  },
+  {
+   "grantee": "Callaway, et al, J. H.",
+   "grantor": "Mallard Petroleum, Inc.",
+   "kind": "Assign. OG+M L",
+   "inst_date": "5 27 67",
+   "file_date": "5 31 67",
+   "file_time": "",
+   "book": "107",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, Ray E.",
+   "grantor": "Mallard Petroleum, Inc.",
+   "kind": "Assign. OG+M L",
+   "inst_date": "5 27 67",
+   "file_date": "5 31 67",
+   "file_time": "",
+   "book": "107",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cain, et al, William R., Jr.",
+   "grantor": "Joyce Clardy Moore, et al",
+   "kind": "W.D.",
+   "inst_date": "7 6 67",
+   "file_date": "7 7 67",
+   "file_time": "",
+   "book": "107",
+   "page": "203",
+   "remarks": "Lots 11, 12, 13, 14, 15 & 16, Blk. 28, O.T. Stanton"
+  },
+  {
+   "grantee": "Callaway, et ux, J. H.",
+   "grantor": "Midland Foundation, Inc.",
+   "kind": "Release of Prod. Pay.",
+   "inst_date": "7 1 67",
+   "file_date": "8 17 67",
+   "file_time": "",
+   "book": "107",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cain, et ux, Herman",
+   "grantor": "Lula Jean Blaylock",
+   "kind": "W.D.",
+   "inst_date": "5 4 68",
+   "file_date": "5 9 68",
+   "file_time": "",
+   "book": "112",
+   "page": "404",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, Sanders",
+   "grantor": "Gordon Knox Oil & Explor. Co.",
+   "kind": "Assign.",
+   "inst_date": "5 15 68",
+   "file_date": "5 29 68",
+   "file_time": "",
+   "book": "114",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Calkins, Robert H.",
+   "grantor": "Ewel H. Stone",
+   "kind": "Corrective Min. Roy. Deed",
+   "inst_date": "11 16 61",
+   "file_date": "7 26 68",
+   "file_time": "",
+   "book": "114",
+   "page": "411",
+   "remarks": "320 acres; N/2 Sec. 35, Blk. 35, T-3N"
+  },
+  {
+   "grantee": "Caffey, et ux, H. R.",
+   "grantor": "Robinson Bros. Oil Producers",
+   "kind": "Release",
+   "inst_date": "8 29 68",
+   "file_date": "9 5 68",
+   "file_time": "",
+   "book": "115",
+   "page": "221",
+   "remarks": "NW/4 Sec. 32, Blk. 35, T-1N"
+  },
+  {
+   "grantee": "Cain, Harold",
+   "grantor": "Herman Cain, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 13 68",
+   "file_date": "12 13 68",
+   "file_time": "",
+   "book": "117",
+   "page": "289",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 39, Reverse General Index to Deeds, Martin County, Texas (Cotto Universal Index). Handwritten; no filing times. Lower part of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2097,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

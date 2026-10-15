@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 52,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Caraway, R. J.",
+   "grantor": "D. E. Richards, et ux",
+   "kind": "OG&ML",
+   "inst_date": "2 12 68",
+   "file_date": "3 6 68",
+   "file_time": "",
+   "book": "45",
+   "page": "445",
+   "remarks": "Sec. 47, Blk. 36, T-4N; N/2; 320 acres"
+  },
+  {
+   "grantee": "Carstens, et al, Dr. George",
+   "grantor": "Cities Service Oil Co.",
+   "kind": "Assign.",
+   "inst_date": "4 23 68",
+   "file_date": "8 29 68",
+   "file_time": "",
+   "book": "115",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlile, et ux, Lewis",
+   "grantor": "M. G. Grisham",
+   "kind": "Release",
+   "inst_date": "9 6 68",
+   "file_date": "9 20 68",
+   "file_time": "",
+   "book": "115",
+   "page": "321",
+   "remarks": "NW14 Sec. 351, Blk. 36, T-1N"
+  },
+  {
+   "grantee": "Caraway, Reagan J.",
+   "grantor": "E. B. Holcomb, et al",
+   "kind": "OG&ML",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "354",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caraway, Reagan J.",
+   "grantor": "E. B. Holcomb, et al",
+   "kind": "OG&ML",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caraway, Reagan J.",
+   "grantor": "E. B. Holcomb, et al",
+   "kind": "OG&ML",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caraway, Reagan J.",
+   "grantor": "E. B. Holcomb, et al",
+   "kind": "OG&ML",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caraway, Reagan J., decd.",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "11 7 68",
+   "file_date": "11 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "98",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caraway, Reagan J., decd.",
+   "grantor": "Estate of",
+   "kind": "Letters Testamentary",
+   "inst_date": "10 21 68",
+   "file_date": "11 21 68",
+   "file_time": "",
+   "book": "117",
+   "page": "132",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 41. Heading: Reverse General Index to Deeds, Martin County, Texas. In row 1 the page number 445 appears overwritten/struck. No filing time column used. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 983,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

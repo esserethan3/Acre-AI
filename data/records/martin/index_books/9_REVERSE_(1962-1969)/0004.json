@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 4,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Abrahamson, et al, Ira A., Jr.",
+   "grantor": "Adrian R. Coren, et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "- - 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abeles, et al, Arthur A.",
+   "grantor": "Adrian R. Coren, et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "- - 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abrahamson, et al, Ira A., Jr.",
+   "grantor": "Richard W. Taylor, et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "4 12 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abeles, et al, Arthur A.",
+   "grantor": "Richard W. Taylor, et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "4 12 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "35",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abrahamson, et al, Ira A., Jr.",
+   "grantor": "Alfred W. Bressler, et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "- - 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abeles, et al, Arthur A.",
+   "grantor": "Alfred W. Bressler, et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "- - 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abeles, et al, Arthur A.",
+   "grantor": "Ira A. Abrahamson, Jr. et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "4 24 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abrahamson, et al, Ira A., Jr.",
+   "grantor": "Ira A. Abrahamson, Jr. et al",
+   "kind": "Unitiz. + Exchange Agree.",
+   "inst_date": "4 24 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abrahamson, et al, Ira A., Jr.",
+   "grantor": "Samuel S. Saiber, et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "5 3 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abeles, et al, Arthur A.",
+   "grantor": "Samuel S. Saiber, et al",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "5 3 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abrahamson, et al, Ira A., Jr.",
+   "grantor": "Allan Weintraub",
+   "kind": "Unitiz. + Exchange Agree.",
+   "inst_date": "7 26 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abeles, et al, Arthur A.",
+   "grantor": "Allan Weintraub",
+   "kind": "Unitiz. + Exchange Agree.",
+   "inst_date": "7 26 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abrahamson, et al, Ira A., Jr.",
+   "grantor": "Frank A. Dwyer",
+   "kind": "Unitiz. + Exchange Agree.",
+   "inst_date": "5 24 67",
+   "file_date": "8 31 67",
+   "file_time": "",
+   "book": "108",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abeles, et al, Arthur A.",
+   "grantor": "Frank A. Dwyer",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "5 24 67",
+   "file_date": "8 31 67",
+   "file_time": "",
+   "book": "108",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abrahamson, et al, Ira A., Jr.",
+   "grantor": "Samuel W. West",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "4 4 67",
+   "file_date": "8 31 67",
+   "file_time": "",
+   "book": "108",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Abeles, et al, Arthur A.",
+   "grantor": "Samuel W. West",
+   "kind": "Unitiz. + Exchange Agreement",
+   "inst_date": "4 4 67",
+   "file_date": "8 31 67",
+   "file_time": "",
+   "book": "108",
+   "page": "73",
+   "remarks": "See Record; Lots 1, 2, 3 + 4"
+  },
+  {
+   "grantee": "Adkins, et ux, A. Richard",
+   "grantor": "Belton J. Hill, et al",
+   "kind": "W.D.",
+   "inst_date": "12 15 67",
+   "file_date": "12 15 67",
+   "file_time": "",
+   "book": "110",
+   "page": "225",
+   "remarks": "Blk. I, North Stanton Add'n."
+  }
+ ],
+ "notes": "Page numbered 1 at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Columns Grantee surname/given, Grantor, Description of Land, No. of Acres or Lot or Blk, Kind of Instrument. No filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2014,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013dSMJNSnWKC5mRHPHSwsbu"
+ },
+ "read": "2026-10-15 14:52"
+}

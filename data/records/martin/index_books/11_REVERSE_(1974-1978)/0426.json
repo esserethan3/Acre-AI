@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 426,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Webb, Martha E.",
+   "grantor": "James W. Irwin",
+   "kind": "Assign. of Lse.",
+   "inst_date": "4 28 77",
+   "file_date": "5 20 77",
+   "file_time": "",
+   "book": "173",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, et al, C. L.",
+   "grantor": "Parker & Parsley a partnership, et al",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "7 12 77",
+   "file_date": "7 18 77",
+   "file_time": "",
+   "book": "174",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiner, et al, Gwendolyn Weiner & Others",
+   "grantor": "Ted Weiner Oil Properties",
+   "kind": "Partial Assignment of M.L.",
+   "inst_date": "1 1 77",
+   "file_date": "7 21 77",
+   "file_time": "",
+   "book": "174",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiner, Ted Oil Properties Trust",
+   "grantor": "Texas Crude Oil Co., et al",
+   "kind": "Partial Assign.",
+   "inst_date": "7 13 77",
+   "file_date": "8 5 77",
+   "file_time": "",
+   "book": "175",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, Martha E.",
+   "grantor": "James W. Irwin",
+   "kind": "M.D.",
+   "inst_date": "10 20 77",
+   "file_date": "11 2 77",
+   "file_time": "",
+   "book": "176",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiner, et al, Lucile",
+   "grantor": "Ted Weiner, et al",
+   "kind": "Ratification & Amend.",
+   "inst_date": "11 15 77",
+   "file_date": "1 26 78",
+   "file_time": "",
+   "book": "177",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiner, et al, Ted",
+   "grantor": "Ted Weiner, et al",
+   "kind": "Ratification & Amend.",
+   "inst_date": "11 15 77",
+   "file_date": "1 26 78",
+   "file_time": "",
+   "book": "177",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiner, et al, B. W.",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "3 9 78",
+   "file_date": "3 10 78",
+   "file_time": "",
+   "book": "178",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weit, J. Dan",
+   "grantor": "Erline Sadler Sam, Indiv. and Exec. & Trustee, et al",
+   "kind": "O,G+M Lse.",
+   "inst_date": "2 8 78",
+   "file_date": "3 13 78",
+   "file_time": "",
+   "book": "178",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webster, William Henry, Dec'd",
+   "grantor": "Info: Est. of",
+   "kind": "Cert. of Cond. Producing Tax Lien",
+   "inst_date": "4 13 78",
+   "file_date": "4 14 78",
+   "file_time": "",
+   "book": "178",
+   "page": "620",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weber, et al, J. Palmer",
+   "grantor": "Adobe Oil & Gas Corp.",
+   "kind": "Assign.",
+   "inst_date": "3 14 78",
+   "file_date": "4 24 78",
+   "file_time": "",
+   "book": "179",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, James C. (Mrs.)",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "5 10 78",
+   "file_date": "5 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, James C. (Mrs.)",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "5 10 78",
+   "file_date": "5 25 78",
+   "file_time": "",
+   "book": "179",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, et al, Jerry, Trustee",
+   "grantor": "Robert B. Koger, et al",
+   "kind": "Deed",
+   "inst_date": "6 15 78",
+   "file_date": "6 21 78",
+   "file_time": "",
+   "book": "179",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wiggins, Ava",
+   "grantor": "Sharon A. Miller, atty-in-fact, et al",
+   "kind": "W.D.",
+   "inst_date": "8 6 78",
+   "file_date": "8 11 78",
+   "file_time": "",
+   "book": "180",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weiner, et al, B. W.",
+   "grantor": "Parker & Parsley, Inc.",
+   "kind": "Assign.",
+   "inst_date": "10 30 78",
+   "file_date": "11 2 78",
+   "file_time": "",
+   "book": "181",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Webb, et ux, John B.",
+   "grantor": "John A. Connell, et ux",
+   "kind": "Rel. V.L.",
+   "inst_date": "11 29 78",
+   "file_date": "12 6 78",
+   "file_time": "",
+   "book": "182",
+   "page": "591",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index W (Webb/Weiner etc.). Filing time columns absent. Description of land column holds 'See Record'; put in remarks. Many handwritten entries are hard to read; kinds are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1844,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

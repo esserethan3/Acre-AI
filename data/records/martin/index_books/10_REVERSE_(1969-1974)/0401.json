@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 401,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Warren, et al, Bobby",
+   "grantor": "John DePauw, et al",
+   "kind": "W.D.",
+   "inst_date": "12 12 69",
+   "file_date": "1 20 70",
+   "file_time": "",
+   "book": "123",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, et al, Charles",
+   "grantor": "John De Pauw, et al",
+   "kind": "W.D.",
+   "inst_date": "12 12 69",
+   "file_date": "1 20 70",
+   "file_time": "",
+   "book": "123",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, Charles",
+   "grantor": "Bobby Warren, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 29 70",
+   "file_date": "2 9 70",
+   "file_time": "",
+   "book": "124",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, Bobby",
+   "grantor": "Charles Warren, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 29 70",
+   "file_date": "2 9 70",
+   "file_time": "",
+   "book": "124",
+   "page": "38",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, Bobby",
+   "grantor": "John DePauw, et al",
+   "kind": "W.D.",
+   "inst_date": "1 23 70",
+   "file_date": "2 25 70",
+   "file_time": "",
+   "book": "124",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, Bobby",
+   "grantor": "John DePauw, et al",
+   "kind": "W.D.",
+   "inst_date": "3 12 70",
+   "file_date": "4 8 70",
+   "file_time": "",
+   "book": "125",
+   "page": "256",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, William K., Foundation",
+   "grantor": "Charles M. Linicker",
+   "kind": "Royal Deed",
+   "inst_date": "7 28 70",
+   "file_date": "7 31 70",
+   "file_time": "",
+   "book": "128",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warriner, et al, George M., Jr.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "12 1 70",
+   "file_date": "12 28 70",
+   "file_time": "",
+   "book": "131",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, et al, Lowell T.",
+   "grantor": "James J. Carroll, et al",
+   "kind": "Assign of Contract",
+   "inst_date": "12 3 70",
+   "file_date": "1 7 71",
+   "file_time": "",
+   "book": "132",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, Bobby",
+   "grantor": "John De Pauw, et al",
+   "kind": "W.D.",
+   "inst_date": "1 15 71",
+   "file_date": "2 19 71",
+   "file_time": "",
+   "book": "133",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warriner, et al, George M., Jr.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "4 2 71",
+   "file_date": "4 7 71",
+   "file_time": "",
+   "book": "135",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warriner, et al, George M., Jr.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "4 2 71",
+   "file_date": "4 13 71",
+   "file_time": "",
+   "book": "135",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warriner, et al, George M., Jr.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "4 12 71",
+   "file_date": "4 14 71",
+   "file_time": "",
+   "book": "135",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warriner, et al, George M., Jr.",
+   "grantor": "John L. Cox",
+   "kind": "Assign.",
+   "inst_date": "4 12 71",
+   "file_date": "4 14 71",
+   "file_time": "",
+   "book": "135",
+   "page": "294",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, Lowell T.",
+   "grantor": "Bobby Warren, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 8 71",
+   "file_date": "5 7 71",
+   "file_time": "",
+   "book": "136",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, Lowell T.",
+   "grantor": "John De Pauw, et al",
+   "kind": "W.D.",
+   "inst_date": "11 29 71",
+   "file_date": "2 16 72",
+   "file_time": "",
+   "book": "142",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, Lowell T.",
+   "grantor": "John De Pauw, et al",
+   "kind": "W.D.",
+   "inst_date": "12 20 71",
+   "file_date": "2 16 72",
+   "file_time": "",
+   "book": "142",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, Ena Mae Derrick",
+   "grantor": "dec'd. Estate of",
+   "kind": "Cert. of Probate",
+   "inst_date": "9 25 72",
+   "file_date": "9 27 72",
+   "file_time": "",
+   "book": "145",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warden, et al, Mrs. Carl P.",
+   "grantor": "J.E.B. Oil Co., Inc.",
+   "kind": "Assign.",
+   "inst_date": "1 17 73",
+   "file_date": "1 29 73",
+   "file_time": "",
+   "book": "146",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ware, Vickey Lynn",
+   "grantor": "Kathryn Grantham, Indiv. Exec. et al",
+   "kind": "Royalty Deed",
+   "inst_date": "6 2 72",
+   "file_date": "4 18 73",
+   "file_time": "",
+   "book": "147",
+   "page": "800",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 51. Columns include Description of Land (all 'See Record'), No. of Acres blank. No filing time column. Some handwriting uncertain (e.g., Linicker, day digits).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1996,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

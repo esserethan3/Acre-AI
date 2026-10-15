@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 280,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Painter, et al, L. J.",
+   "grantor": "L. J. Painter, et al",
+   "kind": "Royalty Contribution Agree.",
+   "inst_date": "2 13 69",
+   "file_date": "2 19 69",
+   "file_time": "",
+   "book": "118",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padron, et ux, Pablo",
+   "grantor": "John M. McWhorter",
+   "kind": "W. D.",
+   "inst_date": "9 4 69",
+   "file_date": "9 4 69",
+   "file_time": "",
+   "book": "121",
+   "page": "335",
+   "remarks": "Lot 12, Blk A15, East Addn, Stanton"
+  },
+  {
+   "grantee": "Pace, et al, Ray (d/b/a The Lumberman)",
+   "grantor": "Billey R. Avery, et al",
+   "kind": "M+ML",
+   "inst_date": "5 8 71",
+   "file_date": "5 13 71",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, Ray (d/b/a Lumberman)",
+   "grantor": "R. P. Odom, et ux",
+   "kind": "M+ML",
+   "inst_date": "5 28 71",
+   "file_date": "6 7 71",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, et al, Paul Blake",
+   "grantor": "Lynn D. Durham, Trustee, et al",
+   "kind": "Pool Agree. Designation",
+   "inst_date": "5 3 71",
+   "file_date": "6 10 71",
+   "file_time": "",
+   "book": "137",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, et al, Paul Blake",
+   "grantor": "Lynn D. Durham, Trustee, et al",
+   "kind": "Pool Agree. Designation",
+   "inst_date": "5 3 71",
+   "file_date": "6 10 71",
+   "file_time": "",
+   "book": "137",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pansill, F. H., Agent",
+   "grantor": "Dan Saunders, Sheriff Martin Co., Texas",
+   "kind": "Sheriff's Deed of Sale",
+   "inst_date": "3 14 72",
+   "file_date": "3 23 72",
+   "file_time": "",
+   "book": "142",
+   "page": "680",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, J. C., Jr.",
+   "grantor": "Knox Industries, Inc.",
+   "kind": "Assign.",
+   "inst_date": "1 1 73",
+   "file_date": "2 12 73",
+   "file_time": "",
+   "book": "146",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Painter, et ux, C. G.",
+   "grantor": "Mobil Oil Corp.",
+   "kind": "Release",
+   "inst_date": "6 25 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "667",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Painter, et ux, C. G.",
+   "grantor": "Mobil Oil Corp.",
+   "kind": "Release",
+   "inst_date": "6 25 73",
+   "file_date": "6 28 73",
+   "file_time": "",
+   "book": "148",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, J. C., Jr.",
+   "grantor": "Boyd Enterprises, Inc.",
+   "kind": "Assign.",
+   "inst_date": "8 28 73",
+   "file_date": "9 4 73",
+   "file_time": "",
+   "book": "149",
+   "page": "445",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas, page 67. Columns include Description of Land, and No. of Acres or Lot or Blk (blank). Remainder of page blank. Grantee surname/given columns combined.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1231,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01XKRkdMBRwknKXbXaTBrM6e"
+ },
+ "read": "2026-10-15 14:52"
+}

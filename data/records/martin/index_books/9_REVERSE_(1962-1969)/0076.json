@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 76,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cravatt, et al, Lota Carter, et vir",
+   "grantor": "Moggie Botes, et al",
+   "kind": "C/C Court Order",
+   "inst_date": "11 9 61",
+   "file_date": "2 17 62",
+   "file_time": "",
+   "book": "87",
+   "page": "515",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crim, Roy",
+   "grantor": "M. L. Koone, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 23 62",
+   "file_date": "4 25 62",
+   "file_time": "",
+   "book": "88",
+   "page": "432",
+   "remarks": "E 1/2 of SE 1/4 Sec. 15, B-36, T-1S; 2.98 acres"
+  },
+  {
+   "grantee": "Cravatt, et al, Lota Carter, et vir",
+   "grantor": "Humble Oil & Rf. Co.",
+   "kind": "Cl. O&L",
+   "inst_date": "5 31 62",
+   "file_date": "6 ? 62",
+   "file_time": "",
+   "book": "37",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cravens, et ux, Charlie",
+   "grantor": "Humble Oil & Rf. Co.",
+   "kind": "Rel. O&L",
+   "inst_date": "6 6 62",
+   "file_date": "6 30 62",
+   "file_time": "",
+   "book": "38",
+   "page": "69",
+   "remarks": "N1/2 + SW 1/4 Sec. 16, B-35, T-2N; 495 acres"
+  },
+  {
+   "grantee": "Cravens, et ux, Charlie",
+   "grantor": "H. K. Kizziar",
+   "kind": "W.D.",
+   "inst_date": "9 7 62",
+   "file_date": "9 17 62",
+   "file_time": "",
+   "book": "90",
+   "page": "242",
+   "remarks": "SE 1/4 Sec 15, B36, T-1-S"
+  },
+  {
+   "grantee": "Crim, Clifton B.",
+   "grantor": "S. M. Wilkinson, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 30 63",
+   "file_date": "9 19 63",
+   "file_time": "",
+   "book": "93",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cravens, et ux, Dee",
+   "grantor": "Charlie Cravens, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 22 64",
+   "file_date": "6 1 64",
+   "file_time": "",
+   "book": "96",
+   "page": "1",
+   "remarks": "0.217 ac. tract out of SE/4 Sec 15, B-36, T-1S; 0.217"
+  },
+  {
+   "grantee": "Crain, M. G.",
+   "grantor": "F. W. Henson, et ux",
+   "kind": "O&G+M L",
+   "inst_date": "7 11 66",
+   "file_date": "9 24 66",
+   "file_time": "",
+   "book": "43",
+   "page": "497",
+   "remarks": "SW 1/4 Sec 13, B-37, T-2-N; 160"
+  },
+  {
+   "grantee": "Cravens, et al, George Dee",
+   "grantor": "Cities Service Oil Company",
+   "kind": "Rel. O+G L",
+   "inst_date": "1 31 67",
+   "file_date": "3 15 67",
+   "file_time": "",
+   "book": "44",
+   "page": "393",
+   "remarks": "N 110 ac. of NW/4 Sec 17, Blk-35, T-2N"
+  },
+  {
+   "grantee": "Cravens, et al, C. R.",
+   "grantor": "Cities Service Oil Company",
+   "kind": "Rel. O+G L",
+   "inst_date": "1 31 67",
+   "file_date": "3 15 67",
+   "file_time": "",
+   "book": "44",
+   "page": "393",
+   "remarks": "SE/4 Sec 18, Blk-35, T-2N"
+  },
+  {
+   "grantee": "Crain, et al, M. G.",
+   "grantor": "Mallard Petroleum, Inc.",
+   "kind": "Assgn. of Overrid. Roy.",
+   "inst_date": "5 26 67",
+   "file_date": "5 31 67",
+   "file_time": "",
+   "book": "107",
+   "page": "36",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crim, Clifton R.",
+   "grantor": "Urban Renewal Agency of the City of Stanton, Texas, R. P. Addison, Trustee, et al",
+   "kind": "Special W.D.",
+   "inst_date": "10 13 67",
+   "file_date": "10 13 67",
+   "file_time": "",
+   "book": "109",
+   "page": "209",
+   "remarks": "Lots 4,5,6+7 in Blk 19, OT Stanton"
+  },
+  {
+   "grantee": "Crim, Clifton R.",
+   "grantor": "Nettie Millhollon Educational Trust Est.",
+   "kind": "Release of Liens",
+   "inst_date": "10 20 67",
+   "file_date": "10 30 67",
+   "file_time": "",
+   "book": "109",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, et al, C. R.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release O+G L",
+   "inst_date": "10 31 61",
+   "file_date": "11 9 67",
+   "file_time": "",
+   "book": "45",
+   "page": "279",
+   "remarks": "Sec. 38, Blk 36, T-2N"
+  },
+  {
+   "grantee": "Crabb, Genevieve",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "10 22 67",
+   "file_date": "12 20 67",
+   "file_time": "",
+   "book": "45",
+   "page": "335",
+   "remarks": "NE/4 Sec 12, Blk 35, T-2N; 160"
+  },
+  {
+   "grantee": "Crabb, Genevieve",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "10 22 67",
+   "file_date": "12 20 67",
+   "file_time": "",
+   "book": "45",
+   "page": "336",
+   "remarks": "NW/4 Sec 13, Blk 35, T-2N; 160"
+  },
+  {
+   "grantee": "Crabb, Genevieve",
+   "grantor": "Texaco Inc.",
+   "kind": "Release",
+   "inst_date": "10 22 67",
+   "file_date": "12 20 67",
+   "file_time": "",
+   "book": "45",
+   "page": "337",
+   "remarks": "SE/4 Sec 18, Blk 35, T-2N; 160"
+  }
+ ],
+ "notes": "Page 55, Reverse General Index to Deeds, Martin County, Texas. In the third row, 'See Record' is partly struck/underlined but the row is kept. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2031,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EubQNESPmTG5QBqBHQs6Jx"
+ },
+ "read": "2026-10-15 14:52"
+}

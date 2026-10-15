@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "11 REVERSE (1974-1978)",
+ "page": 404,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Soler, Neil J.",
+   "grantor": "Gwendolyn Weiner",
+   "kind": "Revocation of P.O.A.",
+   "inst_date": "6 20 78",
+   "file_date": "6 28 78",
+   "file_time": "",
+   "book": "180",
+   "page": "17",
+   "remarks": "Description of land: Suplecove"
+  },
+  {
+   "grantee": "Sarres, Andres",
+   "grantor": "Dan Saunders",
+   "kind": "W.D.",
+   "inst_date": "8 3 78",
+   "file_date": "8 3 78",
+   "file_time": "",
+   "book": "180",
+   "page": "336",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Townsend, et al, C C",
+   "grantor": "Howard W. Parker, et al",
+   "kind": "Partial assignment O&G L",
+   "inst_date": "10 31 78",
+   "file_date": "12 18 78",
+   "file_time": "",
+   "book": "182",
+   "page": "729",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 35. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries, all dated 1978. Only three lines are filled in; the rest of the page is blank. The handwriting is hard to read, so some names (e.g. Soler/Sarres, Suplecove, the kind of instrument on line 3) are uncertain. No filing time column is printed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 445,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FDuFPrQuGPMNbTos94MyBu"
+ },
+ "read": "2026-10-15 14:51"
+}

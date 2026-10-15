@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 398,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vogler, et al, Henry",
+   "grantor": "John De Pauw, et al",
+   "kind": "Cont. of Sale",
+   "inst_date": "11 21 69",
+   "file_date": "12 5 69",
+   "file_time": "",
+   "book": "122",
+   "page": "443",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, Henry",
+   "grantor": "John De Pauw, et al",
+   "kind": "W.D.",
+   "inst_date": "11 21 69",
+   "file_date": "1 20 70",
+   "file_time": "",
+   "book": "123",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, Henry",
+   "grantor": "John De Pauw, et al",
+   "kind": "W.D.",
+   "inst_date": "3 16 71",
+   "file_date": "5 4 71",
+   "file_time": "",
+   "book": "136",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al, Ed A.",
+   "grantor": "Gulf Oil Corp., et al",
+   "kind": "Assign. of Agree.",
+   "inst_date": "7 28 72",
+   "file_date": "12 4 72",
+   "file_time": "",
+   "book": "146",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, Ed A.",
+   "grantor": "The Midland Natl. Bank, Trustee, et al)",
+   "kind": "Agree. Releasing Prod. Pay.",
+   "inst_date": "10 17 72",
+   "file_date": "12 4 72",
+   "file_time": "",
+   "book": "146",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vioman, Harold R.",
+   "grantor": "H. S. Blocker",
+   "kind": "W.D.",
+   "inst_date": "4 6 73",
+   "file_date": "4 12 73",
+   "file_time": "",
+   "book": "147",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al, Ed A.",
+   "grantor": "Eddie Poage",
+   "kind": "Deed-out of Assign.",
+   "inst_date": "4 14 73",
+   "file_date": "4 23 73",
+   "file_time": "",
+   "book": "147",
+   "page": "837",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, Jerry",
+   "grantor": "Henry Vogler, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 26 73",
+   "file_date": "12 7 73",
+   "file_time": "",
+   "book": "150",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al, Ed A.",
+   "grantor": "Sharp Drilling Co., Inc.",
+   "kind": "Assign. of O.R.",
+   "inst_date": "12 19 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "236",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, Ed A.",
+   "grantor": "Harry A. Miller, Jr., et al",
+   "kind": "Assign",
+   "inst_date": "12 14 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, Ed A.",
+   "grantor": "F. N. Henson, et ux",
+   "kind": "O,G+M Lse.",
+   "inst_date": "11 26 73",
+   "file_date": "1 11 74",
+   "file_time": "",
+   "book": "151",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, Ed A.",
+   "grantor": "Sharp Drilling Co., Inc.",
+   "kind": "Assign",
+   "inst_date": "12 14 73",
+   "file_date": "1 11 74",
+   "file_time": "",
+   "book": "151",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al, Ed A.",
+   "grantor": "Cecil W. Branscum, et al",
+   "kind": "Assign. Div. Int.",
+   "inst_date": "12 19 73",
+   "file_date": "1 17 74",
+   "file_time": "",
+   "book": "151",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vogler, et al, Ed A.",
+   "grantor": "John L. Cox",
+   "kind": "Assign",
+   "inst_date": "1 11 74",
+   "file_date": "1 24 74",
+   "file_time": "",
+   "book": "151",
+   "page": "787",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47 of Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1440,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

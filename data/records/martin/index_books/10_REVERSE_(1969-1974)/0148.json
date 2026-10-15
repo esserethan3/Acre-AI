@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 148,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gomez, Lupe",
+   "grantor": "A. D. Brown",
+   "kind": "W.D.",
+   "inst_date": "2 15 66",
+   "file_date": "2 2 70",
+   "file_time": "",
+   "book": "123",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gomez, et ux, Lupe",
+   "grantor": "A. D. (Andy) Brown, et ux",
+   "kind": "W.D.",
+   "inst_date": "9 4 70",
+   "file_date": "9 28 70",
+   "file_time": "",
+   "book": "129",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Godfrey, Charles B.",
+   "grantor": "D. O. Huddleston, et al",
+   "kind": "Assign",
+   "inst_date": "5 4 71",
+   "file_date": "5 19 71",
+   "file_time": "",
+   "book": "136",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Godfrey, Charles B.",
+   "grantor": "H. B. Preston, Indiv. & Co-Exec., et al",
+   "kind": "M.D.",
+   "inst_date": "7 13 71",
+   "file_date": "8 2 71",
+   "file_time": "",
+   "book": "138",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, et ux, Zaragoza H.",
+   "grantor": "Joe V. Rodriguez, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 1 70",
+   "file_date": "8 24 71",
+   "file_time": "",
+   "book": "138",
+   "page": "410",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, et ux, Louis Martin, Jr.",
+   "grantor": "Roadrunner Construction, Inc.",
+   "kind": "W.D.",
+   "inst_date": "10 13 71",
+   "file_date": "11 5 71",
+   "file_time": "",
+   "book": "139",
+   "page": "939",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goff, Gene",
+   "grantor": "Robert E. Smyth, et ux",
+   "kind": "Min. Deed",
+   "inst_date": "3 30 72",
+   "file_date": "4 6 72",
+   "file_time": "",
+   "book": "142",
+   "page": "789",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Godfrey, et al, Charles B.",
+   "grantor": "William G. Wright, et ux",
+   "kind": "Assign",
+   "inst_date": "5 8 72",
+   "file_date": "5 15 72",
+   "file_time": "",
+   "book": "143",
+   "page": "534",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Godfrey, et al, Charles B.",
+   "grantor": "William G. Wright, et ux",
+   "kind": "Assign",
+   "inst_date": "5 1 72",
+   "file_date": "6 9 72",
+   "file_time": "",
+   "book": "143",
+   "page": "960",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goggin, et al, Lillian",
+   "grantor": "Lillian Goggin, et al",
+   "kind": "Trust Agree.",
+   "inst_date": "12 1 71",
+   "file_date": "7 26 72",
+   "file_time": "",
+   "book": "144",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goggin, et al, Lillian Johnson",
+   "grantor": "First Nat'l. Bank, Waco, Exec. et al",
+   "kind": "C/B Court Cause",
+   "inst_date": "7 20 72",
+   "file_date": "7 26 72",
+   "file_time": "",
+   "book": "144",
+   "page": "532",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, Martin, Jr.",
+   "grantor": "Eddie Dail Baker, Indiv. & Indep. Exe., et al (Estate of Minnie Pearl Shelburne, Decd)",
+   "kind": "W.D.",
+   "inst_date": "9 22 72",
+   "file_date": "10 23 72",
+   "file_time": "",
+   "book": "145",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gomez, Jose",
+   "grantor": "Maria Rojas, et al",
+   "kind": "W.D.",
+   "inst_date": "11 22 72",
+   "file_date": "12 8 72",
+   "file_time": "",
+   "book": "146",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, et ux, Leandro",
+   "grantor": "J. M. Burleson",
+   "kind": "Release",
+   "inst_date": "7 12 73",
+   "file_date": "9 27 73",
+   "file_time": "",
+   "book": "148",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goggin, et al, Lillian, decd",
+   "grantor": "First Natl. Bank of Waco, Trustee",
+   "kind": "Convey",
+   "inst_date": "10 16 73",
+   "file_date": "10 18 73",
+   "file_time": "",
+   "book": "150",
+   "page": "123",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41, Reverse General Index to Deeds, Martin County, Texas. One line struck through (Goodwin, et al, H. Russell; Joseph G. Kluthe, et ux; Assign; 12 23 71; filed 1 10 72; 141/377) and omitted. Columns for acreage and time are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1639,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01YDBCWeXRcSot26ud7n8CNi"
+ },
+ "read": "2026-10-15 14:51"
+}

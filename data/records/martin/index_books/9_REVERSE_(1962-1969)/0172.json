@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "9 REVERSE (1962-1969)",
+ "page": 172,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Harris, et al, Melvin",
+   "grantor": "Frank Harris, et al",
+   "kind": "Partition Deed",
+   "inst_date": "12 8 67",
+   "file_date": "12 8 67",
+   "file_time": "",
+   "book": "110",
+   "page": "208",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, et al, Frank",
+   "grantor": "Frank Harris, et al",
+   "kind": "Partition Deed",
+   "inst_date": "12 8 67",
+   "file_date": "12 8 67",
+   "file_time": "",
+   "book": "110",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harrell, et al, J. B., Jr. d/b/a BACA Faders (a partnership)",
+   "grantor": "George J. Ellis, Jr., et al d/b/a BACA Faders (a partnership), et al",
+   "kind": "Lease",
+   "inst_date": "9 25 67",
+   "file_date": "1 20 68",
+   "file_time": "",
+   "book": "110",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harrell, et al, J.M., d/b/a BACA Faders (a partnership), et al",
+   "grantor": "George J. Ellis, Jr., et al d/b/a BACA Faders (a partnership), et al",
+   "kind": "Lease",
+   "inst_date": "9 25 67",
+   "file_date": "1 20 68",
+   "file_time": "",
+   "book": "110",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, et al, Melvin",
+   "grantor": "Melvin Harris, et al",
+   "kind": "M+M L",
+   "inst_date": "3 29 68",
+   "file_date": "4 3 68",
+   "file_time": "",
+   "book": "MM 6",
+   "page": "507",
+   "remarks": "E 120 acres of the N 1/2 Sec. 1, Blk. 36, T-3N"
+  },
+  {
+   "grantee": "Hardin, et al, Iva Lorena",
+   "grantor": "The State of Texas",
+   "kind": "Judgment",
+   "inst_date": "4 24 68",
+   "file_date": "4 24 68",
+   "file_time": "",
+   "book": "112",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, Odie L.",
+   "grantor": "Frank Harris, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 11 68",
+   "file_date": "4 27 68",
+   "file_time": "",
+   "book": "112",
+   "page": "257",
+   "remarks": "NE/4 Sec. 5, Blk. 36, T-3N"
+  },
+  {
+   "grantee": "Harrell, G. P.",
+   "grantor": "Veterans Land Board of the State of Texas",
+   "kind": "Deed",
+   "inst_date": "4 30 68",
+   "file_date": "5 3 68",
+   "file_time": "",
+   "book": "112",
+   "page": "359",
+   "remarks": "NE/4 Sec. 15, Blk. 35, T-1N"
+  },
+  {
+   "grantee": "Harrell, et al, Emily L.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "347",
+   "remarks": "SW/4 Sec. 13, Blk. 36, T-1N"
+  },
+  {
+   "grantee": "Harrell, et al, Emily L., Indiv + Exec.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "350",
+   "remarks": "SW/4 Sec. 13, Blk. 36, T-1N; 160.0 acres"
+  },
+  {
+   "grantee": "Harrell, et al, James B., deceased by Executrix",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "350",
+   "remarks": "SW/4 Sec. 13, Blk. 36, T-1N; 160.0 acres"
+  },
+  {
+   "grantee": "Harrell, et al, J. B.",
+   "grantor": "Sinclair Oil + Gas Co.",
+   "kind": "Release",
+   "inst_date": "6 28 68",
+   "file_date": "7 19 68",
+   "file_time": "",
+   "book": "114",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hardin, J. O.",
+   "grantor": "John + Dee Burleson",
+   "kind": "W.D.",
+   "inst_date": "7 18 68",
+   "file_date": "7 23 68",
+   "file_time": "",
+   "book": "114",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harmon, et al, Julia J., Trustee",
+   "grantor": "Julia J. Harmon, Trustee, et al",
+   "kind": "Conveyance",
+   "inst_date": "9 5 68",
+   "file_date": "9 18 68",
+   "file_time": "",
+   "book": "115",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, Frank",
+   "grantor": "T. H. Calhoun",
+   "kind": "Partial Rel. V.L.",
+   "inst_date": "8 5 68",
+   "file_date": "11 6 68",
+   "file_time": "",
+   "book": "116",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, Frank",
+   "grantor": "O. G. Langston, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 15 68",
+   "file_date": "12 4 68",
+   "file_time": "",
+   "book": "117",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harris, Alvin",
+   "grantor": "Frank Harris, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 2 68",
+   "file_date": "12 4 68",
+   "file_time": "",
+   "book": "117",
+   "page": "179",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 55 handwritten top left. Grantee split into Surname and Given Name columns. Date of filing has no time columns. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1947,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Kh2KDUT7Q8z9GvbMQWjJaC"
+ },
+ "read": "2026-10-15 14:52"
+}

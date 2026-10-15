@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 437,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Spanizzi + Hulbig, Trustee, et al",
+   "grantor": "Spanizzi + Hulbig, Trustee, et al",
+   "kind": "Partial Assign",
+   "inst_date": "9 26 73",
+   "file_date": "9 28 73",
+   "file_time": "",
+   "book": "149",
+   "page": "796",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spanizzi + Hulbig, Trustee, et al",
+   "grantor": "Spanizzi + Hulbig, Trustee, et al",
+   "kind": "Partial Assign",
+   "inst_date": "9 26 73",
+   "file_date": "9 28 73",
+   "file_time": "",
+   "book": "149",
+   "page": "798",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seventy Nine Funds Ltd.",
+   "grantor": "John H. Hill",
+   "kind": "Assign",
+   "inst_date": "4 30 73",
+   "file_date": "10 4 73",
+   "file_time": "",
+   "book": "150",
+   "page": "2",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sabine Royalty Corp.",
+   "grantor": "Albritton Exploration Co",
+   "kind": "Release",
+   "inst_date": "8 31 73",
+   "file_date": "10 17 73",
+   "file_time": "",
+   "book": "150",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "T2 Ltd, et al",
+   "grantor": "Murphy Minerals Corp",
+   "kind": "Correction Assign",
+   "inst_date": "10 15 73",
+   "file_date": "10 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "San Francisco Oil Venture Ltd, et al",
+   "grantor": "Murphy Minerals Corp",
+   "kind": "Correction Assign",
+   "inst_date": "10 15 73",
+   "file_date": "10 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spectrum Leveraged Natural Gas II, et al",
+   "grantor": "Minerals Ltd, et al",
+   "kind": "Assign",
+   "inst_date": "6 14 72",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spectrum Financial Companies, et al",
+   "grantor": "Minerals Ltd, et al",
+   "kind": "Assign",
+   "inst_date": "6 14 72",
+   "file_date": "12 14 73",
+   "file_time": "",
+   "book": "150",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Georgia M. Harris",
+   "kind": "R/W",
+   "inst_date": "12 13 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "842",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "G. E. Cave",
+   "kind": "R/W",
+   "inst_date": "11 8 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "845",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Slater H. Johnson",
+   "kind": "R/W",
+   "inst_date": "10 22 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "847",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Loyd Higgins",
+   "kind": "R/W",
+   "inst_date": "10 23 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "849",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Melvin Harris",
+   "kind": "R/W",
+   "inst_date": "10 23 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "851",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "E. E. Richards",
+   "kind": "R/W",
+   "inst_date": "9 29 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "853",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "R. J. Deatherage",
+   "kind": "R/W",
+   "inst_date": "9 27 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "855",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Odie L. Harris",
+   "kind": "R/W",
+   "inst_date": "9 27 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "857",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Jimmy Heald",
+   "kind": "R/W",
+   "inst_date": "10 29 73",
+   "file_date": "12 20 73",
+   "file_time": "",
+   "book": "150",
+   "page": "859",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stanton View Manor, Inc.",
+   "grantor": "Christian Care, Inc",
+   "kind": "W.D.",
+   "inst_date": "1 18 74",
+   "file_date": "1 22 74",
+   "file_time": "",
+   "book": "151",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shenandoah Oil Corp, et al",
+   "grantor": "Henry + Landenberger, Inc",
+   "kind": "Assign",
+   "inst_date": "12 1 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "877",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spectrum Energy Co., et al",
+   "grantor": "Henry + Landenberger, Inc",
+   "kind": "Assign",
+   "inst_date": "12 1 73",
+   "file_date": "1 25 74",
+   "file_time": "",
+   "book": "151",
+   "page": "877",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79 handwritten at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Description of land column says 'See Record' on each line; acres column blank. No filing time column. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1982,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01DhYsN35aLyQR49AbZRT2WX"
+ },
+ "read": "2026-10-15 14:52"
+}

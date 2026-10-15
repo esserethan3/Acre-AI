@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "10 REVERSE (1969-1974)",
+ "page": 244,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Managh, J. W.",
+   "grantor": "Robert B. Coffee",
+   "kind": "Assign.",
+   "inst_date": "5 17 73",
+   "file_date": "6 8 73",
+   "file_time": "",
+   "book": "148",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, J. W.",
+   "grantor": "Alico Management Co.",
+   "kind": "OG&ML",
+   "inst_date": "5 18 73",
+   "file_date": "7 5 73",
+   "file_time": "",
+   "book": "148",
+   "page": "703",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, J. W.",
+   "grantor": "A. H. Tate, et ux",
+   "kind": "OG+ML",
+   "inst_date": "6 18 73",
+   "file_date": "7 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "80",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, J. W.",
+   "grantor": "Freda G. Greenfield",
+   "kind": "Ratification",
+   "inst_date": "7 3 73",
+   "file_date": "7 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, J. W.",
+   "grantor": "Ernestine Graham, et vir",
+   "kind": "Ratification",
+   "inst_date": "7 3 73",
+   "file_date": "7 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "87",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, J. W.",
+   "grantor": "Eleanor Garrett, et vir",
+   "kind": "Ratification",
+   "inst_date": "7 3 73",
+   "file_date": "7 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, J. W.",
+   "grantor": "Federal Land Bank of Houston",
+   "kind": "Subord.",
+   "inst_date": "7 16 73",
+   "file_date": "7 31 73",
+   "file_time": "",
+   "book": "149",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, J. W.",
+   "grantor": "W. R. Davis",
+   "kind": "Assign.",
+   "inst_date": "9 14 73",
+   "file_date": "10 4 73",
+   "file_time": "",
+   "book": "149",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, J. W.",
+   "grantor": "J. L. Glaze, et ux",
+   "kind": "OG+ML",
+   "inst_date": "11 24 73",
+   "file_date": "1 2 74",
+   "file_time": "",
+   "book": "151",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Managh, et al, J. W.",
+   "grantor": "Joe L. Smith, Inc",
+   "kind": "Assign.",
+   "inst_date": "1 14 74",
+   "file_date": "1 16 74",
+   "file_time": "",
+   "book": "151",
+   "page": "504",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19, Reverse General Index to Deeds, Martin County, Texas. Surname is handwritten and may be 'Manaugh'; I transcribed it as 'Managh' but it appears to read 'Manaugh'. Description column says 'See Record' on every line. The acres column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1024,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01PFNXmgxdsdc4VHs4FpHCbb"
+ },
+ "read": "2026-10-15 14:52"
+}

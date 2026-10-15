@@ -118,6 +118,9 @@ class Drive:
                         b = h.read(1 << 20)
                         if not b: break
                         fh.write(b)
+                got, want = os.path.getsize(fn + ".part"), node.get("size")
+                if want and got != want:                 # the stream closed early: a short file is not a download
+                    raise IOError(f"{rel}: {got:,} of {want:,} bytes")
                 os.replace(fn + ".part", fn)
                 return fn
             except Exception:

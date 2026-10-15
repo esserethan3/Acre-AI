@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 253,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Kelley, R.S.d.",
+   "grantee": "West Tex Gas Co.",
+   "kind": "Right of way",
+   "inst_date": "Oct 25 28",
+   "file_date": "Dec 1 28",
+   "file_time": "1 00 Pm",
+   "book": "31",
+   "page": "292",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Konz, Adam",
+   "grantee": "Public",
+   "kind": "off-",
+   "inst_date": "Nov 13 28",
+   "file_date": "Dec 3 28",
+   "file_time": "4 00 Pm",
+   "book": "31",
+   "page": "295",
+   "remarks": "\u2713"
+  },
+  {
+   "grantor": "Konz, Mrs. Florence",
+   "grantee": "J.S.d. Kelley",
+   "kind": "Rel. V. L.",
+   "inst_date": "Dec 3 28",
+   "file_date": "Dec 6 28",
+   "file_time": "3 30 Pm",
+   "book": "31",
+   "page": "296-297",
+   "remarks": "\u2713"
+  },
+  {
+   "grantor": "Konz, Paul R.",
+   "grantee": "John Atchison",
+   "kind": "Rel. V. L.",
+   "inst_date": "Nov 24 28",
+   "file_date": "Dec 6 28",
+   "file_time": "4 00 Pm",
+   "book": "31",
+   "page": "297-298",
+   "remarks": "\u2713"
+  },
+  {
+   "grantor": "Konz, Adam",
+   "grantee": "Public",
+   "kind": "off.",
+   "inst_date": "Dec 4 28",
+   "file_date": "Dec 10 28",
+   "file_time": "4 30 Pm",
+   "book": "31",
+   "page": "323-324",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Konz, Mrs. Florence",
+   "grantee": "J.R. Dale",
+   "kind": "Extension of Lien",
+   "inst_date": "Sept 7 28",
+   "file_date": "Dec 10 28",
+   "file_time": "2 00 Pm",
+   "book": "31",
+   "page": "330-331",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "King, F.A.",
+   "grantee": "Federal Land Bank",
+   "kind": "Transfer & assignment",
+   "inst_date": "Dec 10 28",
+   "file_date": "Dec 20 28",
+   "file_time": "3 00 Pm",
+   "book": "31",
+   "page": "351-352",
+   "remarks": "\u2713"
+  },
+  {
+   "grantor": "King, F.A.",
+   "grantee": "L.M. Payne",
+   "kind": "W.D.",
+   "inst_date": "Oct 8 28",
+   "file_date": "Dec 28 28",
+   "file_time": "8 00 Am",
+   "book": "31",
+   "page": "371-372",
+   "remarks": "\u2713"
+  },
+  {
+   "grantor": "King, F.A.",
+   "grantee": "Alma Sheffield",
+   "kind": "Rel. V.L.",
+   "inst_date": "Jan 1 29",
+   "file_date": "Jan 4 29",
+   "file_time": "1 00 Pm",
+   "book": "31",
+   "page": "383",
+   "remarks": "\u2713"
+  },
+  {
+   "grantor": "Keisling, Moffat",
+   "grantee": "D.F. Wiswell",
+   "kind": "W.D.",
+   "inst_date": "Dec 18 28",
+   "file_date": "Dec 29 28",
+   "file_time": "3 00 Pm",
+   "book": "21",
+   "page": "570",
+   "remarks": "\u2713"
+  },
+  {
+   "grantor": "Keisling, G.W. Et Ux.",
+   "grantee": "Mrs. L.B. Cross",
+   "kind": "W.D.",
+   "inst_date": "Dec 29 28",
+   "file_date": "Dec 29 28",
+   "file_time": "4 30 Pm",
+   "book": "21",
+   "page": "572",
+   "remarks": "\u2713"
+  },
+  {
+   "grantor": "King, F.A.",
+   "grantee": "American Tel. & Teleg. Co",
+   "kind": "Right of Way Deed",
+   "inst_date": "Jan 2 29",
+   "file_date": "Jan 2 29",
+   "file_time": "1 30 Pm",
+   "book": "31",
+   "page": "385-6",
+   "remarks": "Parts Sec 29 & 30 B35- Tap 18."
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. Some entries have faint pencil/erased notes in the description column (rows for Keisling) that are illegible. Some page numbers are cut off at the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1327,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014S72b4o2khzMLRBP26Yxtm"
+ },
+ "read": "2026-10-15 07:53"
+}

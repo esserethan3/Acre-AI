@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 205,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Haynes, S. A.",
+   "grantor": "M. L. Gibson",
+   "kind": "Deed",
+   "remarks": "See Record",
+   "inst_date": "Oct 23 28",
+   "file_date": "Oct 23 28",
+   "file_time": "3 00 P.M.",
+   "book": "31",
+   "page": "176-177"
+  },
+  {
+   "grantee": "Hopkins, Jim",
+   "grantor": "Paul L. Jones",
+   "kind": "W. D.",
+   "remarks": "Lot 8, Blk \"D\"",
+   "inst_date": "Oct 22 28",
+   "file_date": "Oct 23 28",
+   "file_time": "2 30 P.M.",
+   "book": "31",
+   "page": "179-180"
+  },
+  {
+   "grantee": "Horn, J. W.",
+   "grantor": "Stamp Mrs. M. E.",
+   "kind": "Release",
+   "remarks": "See Record",
+   "inst_date": "Nov 9 28",
+   "file_date": "Nov 10 28",
+   "file_time": "2 00 P.M.",
+   "book": "31",
+   "page": "212-213"
+  },
+  {
+   "grantee": "Humble Oil Refining Co.",
+   "grantor": "G. T. Hall",
+   "kind": "W. D.",
+   "remarks": "See Record",
+   "inst_date": "Oct 26 28",
+   "file_date": "Nov 16 28",
+   "file_time": "9 00 A.M.",
+   "book": "31",
+   "page": "216-217"
+  },
+  {
+   "grantee": "Humble Oil Refining Co.",
+   "grantor": "W. C. Stone",
+   "kind": "W. D.",
+   "remarks": "Lot 14, 15, 16 Blk 40 - Sec. 30 Blk 37 Twp. 2-N.",
+   "inst_date": "Oct 25 28",
+   "file_date": "Nov 16 28",
+   "file_time": "9 00 A.M.",
+   "book": "31",
+   "page": "217-218"
+  },
+  {
+   "grantee": "Humphrey, Naomi",
+   "grantor": "J. H. Epley",
+   "kind": "W. D.",
+   "remarks": "See Record",
+   "inst_date": "Oct 19 28",
+   "file_date": "Nov 19 28",
+   "file_time": "8 30 A.M.",
+   "book": "31",
+   "page": "239-240"
+  },
+  {
+   "grantee": "Humphreys, M. J.",
+   "grantor": "J. H. Epley",
+   "kind": "W. D.",
+   "remarks": "See Record",
+   "inst_date": "Oct 19 28",
+   "file_date": "Nov 19 28",
+   "file_time": "8 30 A.M.",
+   "book": "31",
+   "page": "240-241"
+  },
+  {
+   "grantee": "Hurst, D. G.",
+   "grantor": "First State Bank",
+   "kind": "Release",
+   "remarks": "See Record",
+   "inst_date": "Nov 27 28",
+   "file_date": "Nov 30 28",
+   "file_time": "3 00 P.M.",
+   "book": "31",
+   "page": "266"
+  },
+  {
+   "grantee": "Hall, J. C.",
+   "grantor": "Dewitt Cary",
+   "kind": "W. D.",
+   "remarks": "Blks. 2, 3, 4, 25",
+   "inst_date": "Nov 27 28",
+   "file_date": "Dec 1 28",
+   "file_time": "1 00 P.M.",
+   "book": "31",
+   "page": "276"
+  },
+  {
+   "grantee": "Henson, R. L.",
+   "grantor": "Chas. Ebbesol",
+   "kind": "Release",
+   "remarks": "Grisham Addition Stanton",
+   "inst_date": "Dec 4 28",
+   "file_date": "Dec 4 28",
+   "file_time": "10 00 A.M.",
+   "book": "31",
+   "page": "283"
+  },
+  {
+   "grantee": "Henderson, W. A.",
+   "grantor": "M. L. Burrus",
+   "kind": "W. D.",
+   "remarks": "Part Sec. 6, Blk. 36, Twp. 3-N.",
+   "inst_date": "Nov 24 28",
+   "file_date": "Dec 6 28",
+   "file_time": "10 30 A.M.",
+   "book": "31",
+   "page": "285"
+  },
+  {
+   "grantee": "Huddleston, L. L.",
+   "grantor": "R. E. Cole",
+   "kind": "W.D.",
+   "remarks": "SE 1/4 Sec. 11 Blk 36 Twp. 1-N.",
+   "inst_date": "Oct 20 28",
+   "file_date": "Dec 3 28",
+   "file_time": "4 00 P.M.",
+   "book": "31",
+   "page": "295-296"
+  },
+  {
+   "grantee": "Harris, Clyde, Etux",
+   "grantor": "W. C. McClone, Etux",
+   "kind": "WD",
+   "remarks": "See Record",
+   "inst_date": "Nov 30 27",
+   "file_date": "Dec 11 28",
+   "file_time": "9 00 A.M.",
+   "book": "31",
+   "page": "315-316"
+  },
+  {
+   "grantee": "Hall, G. L.",
+   "grantor": "J. D. McKinnon",
+   "kind": "WD",
+   "remarks": "",
+   "inst_date": "Nov 26 28",
+   "file_date": "Dec 18 28",
+   "file_time": "9 00 A.M.",
+   "book": "31",
+   "page": "340"
+  },
+  {
+   "grantee": "Henson, L. C.",
+   "grantor": "Edward F. Strowk",
+   "kind": "Rel-S-",
+   "remarks": "",
+   "inst_date": "Dec 14 28",
+   "file_date": "Dec 19 28",
+   "file_time": "3 00 P.M.",
+   "book": "31",
+   "page": "347-348"
+  },
+  {
+   "grantee": "Hayworth, J. W.",
+   "grantor": "G. E. Skodmon",
+   "kind": "WD",
+   "remarks": "",
+   "inst_date": "Dec 15 28",
+   "file_date": "Dec 21 28",
+   "file_time": "9 00 A.M.",
+   "book": "31",
+   "page": "359-360"
+  },
+  {
+   "grantee": "Hagler, C. ed.",
+   "grantor": "Mrs. A. G. Eiland",
+   "kind": "Rel V.L.",
+   "remarks": "Lots 9-10-11 Blk 13",
+   "inst_date": "Jan 2 29",
+   "file_date": "Jan 4 29",
+   "file_time": "5 PM",
+   "book": "31",
+   "page": "391-2"
+  }
+ ],
+ "notes": "Heading reads GENERAL INDEX OF DEEDS\u2014Reverse; columns on this page are Grantee then Grantor (reverse index), sorted under H. Handwritten; several readings uncertain (names, page numbers).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1977,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014S72b4o2khzMLRBP26Yxtm"
+ },
+ "read": "2026-10-15 07:53"
+}

@@ -5074,6 +5074,11 @@
    256
   ],
   "submitted": "2026-10-15 07:40",
-  "collected": null
+  "collected": "2026-10-15 07:53",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 2309,
+  "input_tokens": 343715,
+  "output_tokens": 261043
  }
 ]

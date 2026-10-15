@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 228,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "S. F. Haynes",
+   "grantor": "Isom, R. B. et al",
+   "kind": "W.D.",
+   "inst_date": "\u2014 \u2014 29",
+   "file_date": "July 20 29",
+   "file_time": "9 20 am",
+   "book": "32",
+   "page": "468",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Texas Electric Service Co",
+   "grantor": "International Electric Co",
+   "kind": "Deed",
+   "inst_date": "Dec 23 29",
+   "file_date": "Jan 2 30",
+   "file_time": "10 am",
+   "book": "33",
+   "page": "200-254",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. D. Hughes",
+   "grantor": "Ingram, G. W. + Wife",
+   "kind": "W. Deed",
+   "inst_date": "Sept 9 21",
+   "file_date": "Jan 29 30",
+   "file_time": "2 PM",
+   "book": "33",
+   "page": "349",
+   "remarks": "S\u00bd Lot 7 B14 Adeerly"
+  },
+  {
+   "grantee": "T. L. Ramsey",
+   "grantor": "Ingram, S. F. et-ux",
+   "kind": "W D",
+   "inst_date": "Aug 20 32",
+   "file_date": "Aug 23 32",
+   "file_time": "2 PM",
+   "book": "36",
+   "page": "72",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "F. W. Graike",
+   "grantor": "Ingram, G. W. et-ux",
+   "kind": "W D",
+   "inst_date": "May 9 33",
+   "file_date": "May 10 33",
+   "file_time": "10 01 am",
+   "book": "36",
+   "page": "445",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Land Bank Comr",
+   "grantor": "Inkman, W. W.",
+   "kind": "Tr & Assn",
+   "inst_date": "Jan 11 34",
+   "file_date": "Feb 7 34",
+   "file_time": "8 am",
+   "book": "37",
+   "page": "20",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Lottei Ingram",
+   "grantor": "Ingram, Owen et-ux",
+   "kind": "W D",
+   "inst_date": "Feb 13 24",
+   "file_date": "Feb 16 34",
+   "file_time": "8 am",
+   "book": "37",
+   "page": "226",
+   "remarks": "E\u00bd 36-36-2-N."
+  },
+  {
+   "grantee": "W. R. Yates et al",
+   "grantor": "Inkman, W. W.",
+   "kind": "Rel V.L.",
+   "inst_date": "Mar 26 34",
+   "file_date": "Mar 26 34",
+   "file_time": "4 30 PM",
+   "book": "37",
+   "page": "364",
+   "remarks": "W\u00bd SW\u00bc 13-35-17"
+  },
+  {
+   "grantee": "Marie Gethmann",
+   "grantor": "Iowa Investment Co",
+   "kind": "Rel.",
+   "inst_date": "Jan 11 35",
+   "file_date": "Apr 8 35",
+   "file_time": "9 am",
+   "book": "38",
+   "page": "434",
+   "remarks": "und \u00bd of N\u00bd 30-35-27"
+  },
+  {
+   "grantee": "W. J. Behrens",
+   "grantor": "Ingram, Owen",
+   "kind": "F.T.L.",
+   "inst_date": "June 22 35",
+   "file_date": "June 27 35",
+   "file_time": "10 30 am",
+   "book": "38",
+   "page": "527",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Some page numbers are cut off at the right edge. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1080,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014S72b4o2khzMLRBP26Yxtm"
+ },
+ "read": "2026-10-15 07:53"
+}

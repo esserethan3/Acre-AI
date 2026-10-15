@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 227,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ingram, S F",
+   "grantor": "John Glynn",
+   "kind": "Rel V L",
+   "inst_date": "Jan 24 1923",
+   "file_date": "Jan 24 1923",
+   "file_time": "5 PM",
+   "book": "22",
+   "page": "91-2",
+   "remarks": "S1/2 Sec 37 Blk 37 Tsp 1-N"
+  },
+  {
+   "grantee": "Ingram, Mary",
+   "grantor": "vs S F Ingram",
+   "kind": "Contract of Separation",
+   "inst_date": "July 20 1923",
+   "file_date": "July 25 1923",
+   "file_time": "8 01 am",
+   "book": "22",
+   "page": "271-7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, Mary",
+   "grantor": "B L Russell et al",
+   "kind": "Deed",
+   "inst_date": "July 20 1923",
+   "file_date": "July 25 1923",
+   "file_time": "8 03 am",
+   "book": "22",
+   "page": "276-9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, S F",
+   "grantor": "B L Russell et al",
+   "kind": "Deed",
+   "inst_date": "July 20 1923",
+   "file_date": "July 25 1923",
+   "file_time": "8 04 am",
+   "book": "22",
+   "page": "277-9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, Mrs Mary",
+   "grantor": "B. L. & B. F. Russell",
+   "kind": "O.C.D.",
+   "inst_date": "Nov 1 11",
+   "file_date": "Nov 5 11",
+   "file_time": "9 am",
+   "book": "22",
+   "page": "418",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, Owen",
+   "grantor": "J N Gooch",
+   "kind": "Deed",
+   "inst_date": "May 1 1925",
+   "file_date": "May 28 1925",
+   "file_time": "10 am",
+   "book": "25",
+   "page": "284-86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ingram, Owen",
+   "grantor": "W P Williams, et ux",
+   "kind": "W.D.",
+   "inst_date": "Jan 23 1926",
+   "file_date": "Jan 28 1926",
+   "file_time": "2 P.m.",
+   "book": "26",
+   "page": "224-5",
+   "remarks": "S1/2 Sec 23 Blk 35 Tsp 2 N."
+  },
+  {
+   "grantee": "Ingram, Owen",
+   "grantor": "W C McClave",
+   "kind": "Quit-Claim Deed",
+   "inst_date": "Dec 6 26",
+   "file_date": "Jan 11 27",
+   "file_time": "1:00 Pm",
+   "book": "27",
+   "page": "462-463",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Reverse (indexed by grantee first). Columns are Grantee then Grantor. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 904,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014S72b4o2khzMLRBP26Yxtm"
+ },
+ "read": "2026-10-15 07:53"
+}

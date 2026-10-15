@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 235,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jones, Eugene",
+   "grantor": "Adom Konz",
+   "kind": "W D",
+   "inst_date": "Dec 16 27",
+   "file_date": "May 20 27",
+   "file_time": "9 00 am",
+   "book": "29",
+   "page": "292-293",
+   "remarks": "all Lots 3-6-7 add Stanton"
+  },
+  {
+   "grantee": "Jesden, Walter",
+   "grantor": "L D Creek",
+   "kind": "Rel. V.L.",
+   "inst_date": "Sept 20 27",
+   "file_date": "Sept 21 27",
+   "file_time": "10 00 am",
+   "book": "28",
+   "page": "460-461",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Jobe, S W",
+   "grantor": "R L Clinton",
+   "kind": "Legacy Lien",
+   "inst_date": "Oct 16 27",
+   "file_date": "Sept 26 27",
+   "file_time": "8 00 am",
+   "book": "28",
+   "page": "486",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Joyner, Ida",
+   "grantor": "Sheriff",
+   "kind": "S. D.",
+   "inst_date": "Sept 10 27",
+   "file_date": "Oct 1 27",
+   "file_time": "10 00 am",
+   "book": "28",
+   "page": "580-81",
+   "remarks": "Lot 2, Blk 2 Kinkaid; \" 1 \" 7 Stoke"
+  },
+  {
+   "grantee": "Jones, Eugene",
+   "grantor": "Adam Konz",
+   "kind": "Rel. V L",
+   "inst_date": "Dec 1 27",
+   "file_date": "Dec 1 27",
+   "file_time": "3 00 pm",
+   "book": "30",
+   "page": "46",
+   "remarks": "Blk. 3-6-7"
+  },
+  {
+   "grantee": "Jones, E.",
+   "grantor": "Adom Konz",
+   "kind": "W D Quitclaim Deed",
+   "inst_date": "Jan 23 27",
+   "file_date": "Mch 14 28",
+   "file_time": "2 00 pm",
+   "book": "30",
+   "page": "366-367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones, Park K.",
+   "grantor": "K. J. Davis",
+   "kind": "Quitclaim Deed",
+   "inst_date": "May 28 28",
+   "file_date": "June 1 28",
+   "file_time": "3 00 pm",
+   "book": "30",
+   "page": "566-67",
+   "remarks": "Lots 6, 7, 8, Blk. D."
+  },
+  {
+   "grantee": "Jalonick, Geo. W.",
+   "grantor": "V. Y. Sadler-sheriff",
+   "kind": "Sheriff Deed",
+   "inst_date": "Aug 7 28",
+   "file_date": "Aug 17 28",
+   "file_time": "8 00 am",
+   "book": "31",
+   "page": "34-35",
+   "remarks": "Sec 17-21 Blk 37 T 5"
+  },
+  {
+   "grantee": "Joseph, D.",
+   "grantor": "C. Richard Et ux",
+   "kind": "W D",
+   "inst_date": "Sept 12 28",
+   "file_date": "Sept 15 28",
+   "file_time": "9 00 am",
+   "book": "31",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones, Leon",
+   "grantor": "Herman P. Faris",
+   "kind": "Extension Contract",
+   "inst_date": "Oct 1 28",
+   "file_date": "Oct 22 28",
+   "file_time": "8 00 am",
+   "book": "31",
+   "page": "177",
+   "remarks": ""
+  },
+  {
+   "grantee": "Johnston, A. R.",
+   "grantor": "J. T. Warren",
+   "kind": "Release",
+   "inst_date": "Oct 26 28",
+   "file_date": "Nov 10 28",
+   "file_time": "8 00 am",
+   "book": "31",
+   "page": "212",
+   "remarks": "W\u00bd Sec. of N.E\u00bc Sec. 10, Blk. 35"
+  },
+  {
+   "grantee": "Johnson, W. J.",
+   "grantor": "Z. T. Elkin",
+   "kind": "Rel. Lien",
+   "inst_date": "Nov 15 28",
+   "file_date": "Dec 20 28",
+   "file_time": "2 00 pm",
+   "book": "31",
+   "page": "350-35",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds - Reverse (grantee first). A faint, struck/illegible line between Joyner, Ida and Jones, Eugene (Patent, Oct 3 27, book 28/30 pages 607-642/1-9) was omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1391,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_014S72b4o2khzMLRBP26Yxtm"
+ },
+ "read": "2026-10-15 07:53"
+}

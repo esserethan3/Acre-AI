@@ -6183,7 +6183,12 @@
    193
   ],
   "submitted": "2026-10-15 12:17",
-  "collected": null
+  "collected": "2026-10-15 12:45",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 2005,
+  "input_tokens": 343390,
+  "output_tokens": 196870
  },
  {
   "id": "msgbatch_01B9Fwv2ArdFfEqcqtnT1mjD",

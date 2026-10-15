@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 164,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Texas & Pacific Ry Co",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "Oct 13 1884",
+   "file_date": "Aug 27 1893",
+   "file_time": "2 Pm",
+   "book": "3",
+   "page": "118",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith R W",
+   "grantor": "Harriett J Snyder",
+   "kind": "Deed",
+   "inst_date": "Oct 21 1895",
+   "file_date": "Oct 26 1895",
+   "file_time": "9 am",
+   "book": "3",
+   "page": "239",
+   "remarks": ""
+  },
+  {
+   "grantee": "Strickland, John J.",
+   "grantor": "Borden County",
+   "kind": "Deed",
+   "inst_date": "Dec 4 1895",
+   "file_date": "Mch 6 1896",
+   "file_time": "9 am",
+   "book": "3",
+   "page": "269",
+   "remarks": ""
+  },
+  {
+   "grantee": "Strickland, John J.",
+   "grantor": "Borden County",
+   "kind": "Deed",
+   "inst_date": "Dec 4 1895",
+   "file_date": "Mch 6 1896",
+   "file_time": "9 am",
+   "book": "3",
+   "page": "274",
+   "remarks": ""
+  },
+  {
+   "grantee": "Strickland, John J.",
+   "grantor": "Borden County",
+   "kind": "Deed",
+   "inst_date": "Dec 4 1895",
+   "file_date": "Mch 6 1896",
+   "file_time": "9 am",
+   "book": "3",
+   "page": "271",
+   "remarks": ""
+  },
+  {
+   "grantee": "Strickland, John J.",
+   "grantor": "Borden County",
+   "kind": "Deed",
+   "inst_date": "Dec 4 1895",
+   "file_date": "Mch 6 1896",
+   "file_time": "9 am",
+   "book": "3",
+   "page": "276",
+   "remarks": ""
+  },
+  {
+   "grantee": "Slaughter C C",
+   "grantor": "John J Strickland",
+   "kind": "Lease",
+   "inst_date": "Jan 6 1896",
+   "file_date": "Apr 11 1896",
+   "file_time": "9 am",
+   "book": "3",
+   "page": "280",
+   "remarks": ""
+  },
+  {
+   "grantee": "Strickland, Jno. J",
+   "grantor": "Briscoe County",
+   "kind": "Deed",
+   "inst_date": "Mch 20 1896",
+   "file_date": "Apr 11 1896",
+   "file_time": "9 am",
+   "book": "3",
+   "page": "281",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Printed column order on this page is GRANTEE then GRANTOR. The top of the page is blank. The filing date of row 2 has a struck-through day, with 26 written over it. The ditto rows and the last row have uncertain filing times and dates, which are filled in by ditto.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 849,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012bkTDk3hQUGvPubek6xt4N"
+ },
+ "read": "2026-10-15 12:45"
+}

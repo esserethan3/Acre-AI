@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 136,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "The page is blank. The printed heading reads \"GENERAL INDEX OF DEEDS.\u2014Reverse.\" The columns run Grantee, Grantor, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page, which differs from the order given in the prompt. No ruled line carries an entry. The left margin has handwritten page numbers (e.g. 15, 55, 89, 86, 26, 21, 36, 85, 92, 02, 29, 62, 08, 27, 47, 63, 76, 26, 32), apparently the index's page references. They are not entries in the columns, so I left them out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 223,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012bkTDk3hQUGvPubek6xt4N"
+ },
+ "read": "2026-10-15 12:45"
+}

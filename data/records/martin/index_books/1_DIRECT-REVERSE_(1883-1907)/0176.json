@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 176,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is blank. It has the printed heading 'GENERAL INDEX OF DEEDS.\u2014Reverse.' (printer: Lithographers and Stationers, St. Louis) and the column headings GRANTEE, GRANTOR, Kind of Instrument, Date of Instrument (Month Day Year), Date of Filing (Month Day Year Hour Min. A.M./P.M.), Book, Page. The printed order on this page is GRANTEE then GRANTOR, which differs from the order given in the prompt. No ruled line carries an entry; the only marks are scanning specks and stains.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 212,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012bkTDk3hQUGvPubek6xt4N"
+ },
+ "read": "2026-10-15 12:45"
+}

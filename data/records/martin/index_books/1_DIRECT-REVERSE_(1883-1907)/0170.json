@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 170,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Slaughter, C. C.",
+   "grantor": "R. E. Simpson",
+   "kind": "W.D.",
+   "inst_date": "Nov 4 1915",
+   "file_date": "July 5 1916",
+   "file_time": "9 A.M.",
+   "book": "5",
+   "page": "515",
+   "remarks": ""
+  },
+  {
+   "grantee": "Sawyer, J. D.",
+   "grantor": "Williams W. Et ux",
+   "kind": "W.D.",
+   "inst_date": "June 5 1906",
+   "file_date": "July 14 1916",
+   "file_time": "9 A.M.",
+   "book": "5",
+   "page": "522",
+   "remarks": ""
+  },
+  {
+   "grantee": "Shannon, E. C.",
+   "grantor": "J. J. Retters",
+   "kind": "Release",
+   "inst_date": "Mar 30 1917",
+   "file_date": "Apr 9 1917",
+   "file_time": "1 P.M.",
+   "book": "6",
+   "page": "562",
+   "remarks": ""
+  },
+  {
+   "grantee": "Standish, D. Frank",
+   "grantor": "Eckstein Morton Est.",
+   "kind": "Deed",
+   "inst_date": "Feby 20 1907",
+   "file_date": "Feby 22 1907",
+   "file_time": "8 A.M.",
+   "book": "6",
+   "page": "571",
+   "remarks": ""
+  },
+  {
+   "grantee": "Leggiett, E. O.",
+   "grantor": "Cox & Young",
+   "kind": "W.D.",
+   "inst_date": "June 18 1907",
+   "file_date": "June 18 1907",
+   "file_time": "11 A.M.",
+   "book": "7",
+   "page": "435",
+   "remarks": ""
+  },
+  {
+   "grantee": "Leggiett, E. O.",
+   "grantor": "Cox & Young",
+   "kind": "W.D.",
+   "inst_date": "June 17 1907",
+   "file_date": "June 17 1907",
+   "file_time": "1 P.M.",
+   "book": "7",
+   "page": "432",
+   "remarks": ""
+  },
+  {
+   "grantee": "Leggiett, E. O.",
+   "grantor": "C. Tom",
+   "kind": "Release",
+   "inst_date": "June 28 1907",
+   "file_date": "June 28 1907",
+   "file_time": "4 P.M.",
+   "book": "8",
+   "page": "247",
+   "remarks": ""
+  },
+  {
+   "grantee": "Smith, H. L.",
+   "grantor": "J. L. Candless",
+   "kind": "Release",
+   "inst_date": "June 17 1907",
+   "file_date": "June 28 1907",
+   "file_time": "4 P.M.",
+   "book": "8",
+   "page": "246",
+   "remarks": ""
+  },
+  {
+   "grantee": "Betterlee, C. E. and Geo. J. Gould",
+   "grantor": "Associate Justice U.S. (appointment of trustee)",
+   "kind": "",
+   "inst_date": "July ? 19??",
+   "file_date": "? ? 19??",
+   "file_time": "11 A.M.",
+   "book": "?",
+   "page": "413",
+   "remarks": "grantees joined by a bracket"
+  }
+ ],
+ "notes": "Heading reads GENERAL INDEX OF DEEDS\u2014Reverse; the grantee column is printed first, then grantor. Handwriting is faint and many dates are uncertain. The page is mostly blank below the entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5354,
+  "output_tokens": 956,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_012bkTDk3hQUGvPubek6xt4N"
+ },
+ "read": "2026-10-15 12:45"
+}

@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Mabee, Mary Helen, et al",
@@ -73,8 +73,8 @@
    "page": "305"
   },
   {
-   "grantor": "Mallams?, Christine B. (formerly Christine Ray), et al",
-   "surname": "Mallams?, et al",
+   "grantor": "Mallams, Christine B. (formerly Christine Ray), et al",
+   "surname": "Mallams, et al",
    "given": "Christine B. (formerly Christine Ray)",
    "grantee": "Mitchell Energy Corp.",
    "legal": "See Record",

@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Chalmers, Quinn R., et al",
@@ -141,7 +141,7 @@
    "grantor": "Christon, J. T., et al",
    "surname": "Christon, et al",
    "given": "J. T.",
-   "grantee": "William H. Rees?, et al",
+   "grantee": "William H. Rees, et al",
    "legal": "See Record",
    "acres": "",
    "kind": "Ext. of Note + Lien?",

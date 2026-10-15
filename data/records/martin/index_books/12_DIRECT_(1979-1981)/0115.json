@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 115,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Saxon Oil Co, et al",
+   "grantor": "Fitz-Gerald, et al Ed y Jerses, Jr.",
+   "kind": "Rental D/R",
+   "inst_date": "11 19 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Fitz-Gerald, Betty",
+   "kind": "Ratif of Lease",
+   "inst_date": "12 8 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "21",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. The page has no filing time column, and the rest of the page is blank. The handwriting is hard to read, so the first grantor's given name (probably 'Ed y Jerses, Jr.') is uncertain. The kind of instrument in row 1 is read as 'Rental D/R'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 350,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

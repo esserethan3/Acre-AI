@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 156,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sadow Oil Co. etal",
+   "grantor": "Hall, et al, Florence Thelma",
+   "kind": "Rental DD",
+   "inst_date": "4 28 81",
+   "file_date": "6 1 81",
+   "file_time": "",
+   "book": "207",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sadow Oil Co. et al",
+   "grantor": "Hall, et al, Florence Marie",
+   "kind": "Rental DD",
+   "inst_date": "4 28 81",
+   "file_date": "6 1 81",
+   "file_time": "",
+   "book": "207",
+   "page": "480",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marilyns Farms, Inc.",
+   "grantor": "Hale, Marilyn",
+   "kind": "W.D.",
+   "inst_date": "7 1 80",
+   "file_date": "6 17 81",
+   "file_time": "",
+   "book": "207",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Margarette L. Walker",
+   "grantor": "Hall, M.D.",
+   "kind": "N.D.",
+   "inst_date": "8 11 81",
+   "file_date": "8 11 81",
+   "file_time": "",
+   "book": "209",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dixwood Blagrave, etal",
+   "grantor": "Hall, et al Lydia Savell, Ind. Exec. & wife Glenn L.",
+   "kind": "Corr. N.D.",
+   "inst_date": "8 21 78",
+   "file_date": "8 19 81",
+   "file_time": "",
+   "book": "209",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hall, Robert D., Stitzell, Dec'd",
+   "kind": "Affid",
+   "inst_date": "6 16 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southland Royalty Co.",
+   "grantor": "Hallmark, et al, Frances Ann",
+   "kind": "OG&M",
+   "inst_date": "8 28 81",
+   "file_date": "10 26 81",
+   "file_time": "",
+   "book": "211",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Haley, et ux, Richard C., Sr.",
+   "kind": "O.G.E M.L.",
+   "inst_date": "10 28 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aubrey Edwards",
+   "grantor": "Haggard, et al, Robert F., Jr.",
+   "kind": "Appoint. Sub-Tr.",
+   "inst_date": "12 7 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aubrey Edwards, et al",
+   "grantor": "Haggard, et al, Kenneth R., Jr.",
+   "kind": "Appoint. Sub-Tr.",
+   "inst_date": "12 7 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aubrey Edwards, et al",
+   "grantor": "Haggard, et al, Robert S., Jr.",
+   "kind": "Appoint. Sub-Tr.",
+   "inst_date": "12 7 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "657",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Saunders",
+   "grantor": "Haley, Richard C.",
+   "kind": "W.D.",
+   "inst_date": "12 9 81",
+   "file_date": "12 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd + McWilliams",
+   "grantor": "Hall, Mildred Ashby",
+   "kind": "OG+M",
+   "inst_date": "10 29 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Boyd + McWilliams",
+   "grantor": "Hall, Mildred Ashby",
+   "kind": "Ratif + Rental O/L",
+   "inst_date": "11 6 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "123",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 51, Direct General Index to Deeds, Martin County, Texas. Handwritten entries, 1981 filings. Some readings uncertain. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1483,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

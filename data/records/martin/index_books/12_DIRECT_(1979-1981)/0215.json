@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 215,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Atlantic Richfield Co.",
+   "grantor": "Lambright, et ux, Billy Joe",
+   "kind": "Easement",
+   "inst_date": "9 6 79",
+   "file_date": "10 31 79",
+   "file_time": "",
+   "book": "188",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Lambright, Billy Joe",
+   "kind": "O&G Grant",
+   "inst_date": "2 26 80",
+   "file_date": "3 27 80",
+   "file_time": "",
+   "book": "194",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnnie Zimmerman, Indiv. & Ind. Exec, etc",
+   "grantor": "La Force, et al, W. W.",
+   "kind": "Cef. O&G M&L",
+   "inst_date": "6 7 79",
+   "file_date": "4 21 80",
+   "file_time": "",
+   "book": "195",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Co. Texas",
+   "grantor": "Lambright, Billy Joe",
+   "kind": "R/W Ease",
+   "inst_date": "4 6 79",
+   "file_date": "5 12 80",
+   "file_time": "",
+   "book": "196",
+   "page": "503",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Lybick, et vir, Mary M.",
+   "kind": "O&G M&L",
+   "inst_date": "6 4 80",
+   "file_date": "6 12 80",
+   "file_time": "",
+   "book": "197",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Lambright, Billy Joe",
+   "kind": "O&G Grant",
+   "inst_date": "6 10 80",
+   "file_date": "6 20 80",
+   "file_time": "",
+   "book": "198",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Lambright, et ux, Billy Joe",
+   "kind": "Grant of Easement",
+   "inst_date": "1 14 81",
+   "file_date": "1 23 81",
+   "file_time": "",
+   "book": "203",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Piper Petroleum Co. et al",
+   "grantor": "Lambert, et al, Harlan",
+   "kind": "Cor Assign O&G L",
+   "inst_date": "10 1 80",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis, et al",
+   "grantor": "La Force, et al, W. W. Jr.",
+   "kind": "Assign O&G M&L",
+   "inst_date": "4 16 81",
+   "file_date": "7 7 81",
+   "file_time": "",
+   "book": "208",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis, et al",
+   "grantor": "La Force, et al, W. W. Jr.",
+   "kind": "Assign O&G M&L",
+   "inst_date": "4 16 81",
+   "file_date": "7 7 81",
+   "file_time": "",
+   "book": "208",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. Edward Innerarity, Jr.",
+   "grantor": "La Force, W. W. Jr.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "7 28 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. Edward Innerarity, Jr.",
+   "grantor": "La Force, W. W. Jr.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "7 28 81",
+   "file_date": "8 20 81",
+   "file_time": "",
+   "book": "209",
+   "page": "732",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem & George",
+   "grantor": "La Force, W. W. Jr.",
+   "kind": "Assign O.R.I.",
+   "inst_date": "7 28 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clem & George",
+   "grantor": "La Force, W. W. Jr.",
+   "kind": "Assign O.R.I.",
+   "inst_date": "7 28 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "133",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "La Force, W. W. Jr.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "10 2 81",
+   "file_date": "12 30 81",
+   "file_time": "",
+   "book": "213",
+   "page": "169",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1, Direct General Index to Deeds, Martin County, Texas. Second line (Sandford, et al, Evelyn to I-West Inc. et al, Mm'l 1 21 80, filed 1 31 80, book 8 page 339) is struck through, annotated 'Wrong Page' and 'Error', so omitted. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5286,
+  "output_tokens": 1643,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

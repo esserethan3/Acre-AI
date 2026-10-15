@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 142,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nelles Petroleum Co.",
+   "grantor": "Daddis, Trust Paul J.",
+   "kind": "O&G Lse.",
+   "inst_date": "3 10 83",
+   "file_date": "5 4 83",
+   "file_time": "",
+   "book": "227",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elsie Wdcott Campbell, Indiv. & Ind. Exec., et al",
+   "grantor": "Gallivan, Robert, Jr.",
+   "kind": "Rel. O&G Mtg.",
+   "inst_date": "10 4 83",
+   "file_date": "11 18 83",
+   "file_time": "",
+   "book": "234",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elsie Wdcott Campbell, Indiv. & Ind. Exec., et al",
+   "grantor": "Gallivan, Robert J., Jr.",
+   "kind": "Rel. O&G Mtg.",
+   "inst_date": "10 4 83",
+   "file_date": "11 18 83",
+   "file_time": "",
+   "book": "234",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R & S Petroleum",
+   "grantor": "Galloway, et al, Mary Helen",
+   "kind": "Lease Extension",
+   "inst_date": "12 10 83",
+   "file_date": "1 30 84",
+   "file_time": "",
+   "book": "236",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Forest Oil Corp",
+   "grantor": "Daither, Janice Kay Ehrst",
+   "kind": "O&G Mtg Lse.",
+   "inst_date": "1 10 84",
+   "file_date": "2 22 84",
+   "file_time": "",
+   "book": "237",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Gaither, et al, Janice Ehrst",
+   "kind": "R/W Grant",
+   "inst_date": "4 5 84",
+   "file_date": "5 8 84",
+   "file_time": "",
+   "book": "240",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Gaither, et al, Tom",
+   "kind": "R/W Grant",
+   "inst_date": "4 5 84",
+   "file_date": "5 8 84",
+   "file_time": "",
+   "book": "240",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Buster Hoffard, et ux",
+   "grantor": "Galloway, Mary Helen",
+   "kind": "Rel. V.L. & D.O.",
+   "inst_date": "6 22 84",
+   "file_date": "7 19 84",
+   "file_time": "",
+   "book": "243",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert D. Knox, trustee, et al",
+   "grantor": "Gaddis, et al, Maurice L., Jr.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "7 1 84",
+   "file_date": "8 6 84",
+   "file_time": "",
+   "book": "243",
+   "page": "762",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark E. Payne",
+   "grantor": "Gaither, et al, Janice Ehrst",
+   "kind": "O&G Mtg.",
+   "inst_date": "8 9 83",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Gaddis, Jr., et al, Maurice L.",
+   "kind": "Assign. OR Lse.",
+   "inst_date": "8 27 84",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bradley S. Schlachter",
+   "grantor": "Galloway, et al, Mary H.",
+   "kind": "O&G Mtg.",
+   "inst_date": "9 25 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "523",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 31. Heading: Direct General Index to Deeds - Martin County, Texas. Handwritten; many readings uncertain (names, kinds). No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 1345,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

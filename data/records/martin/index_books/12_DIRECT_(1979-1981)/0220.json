@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 220,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Leonard, Frederick Norton, dec'd",
+   "kind": "Simplified Copy of Probate",
+   "inst_date": "4 14 81",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Lindsey, et al, Juanita S. Eden",
+   "kind": "O&G Lease",
+   "inst_date": "4 24 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop. Inc.",
+   "grantor": "Linney, Leroy",
+   "kind": "R/W Easement",
+   "inst_date": "1 21 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "768",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co, et al",
+   "grantor": "Lemon, et al, Hulen",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "6 15 81",
+   "file_date": "8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co, et al",
+   "grantor": "Lemon, et al, Hulen",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "6 15 81",
+   "file_date": "8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "270",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Lindsay, et al, Mrs. Jack",
+   "kind": "R.H.E.",
+   "inst_date": "8 13 81",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Lindsay Estate, et al",
+   "kind": "R.H.E.",
+   "inst_date": "8 13 81",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "614",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joy Elkins d/b/a Johns Country Home Building & Loan",
+   "grantor": "Lipps, et al, Ray",
+   "kind": "M&Mx",
+   "inst_date": "9 28 81",
+   "file_date": "8 28 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Autry C. Stephens",
+   "grantor": "Lemon, Hulen",
+   "kind": "Assign. O&G",
+   "inst_date": "2 1 81",
+   "file_date": "9 23 81",
+   "file_time": "",
+   "book": "210",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frances Linney Herzog, et al",
+   "grantor": "Linney, et al, Richard Leroy",
+   "kind": "Lofting Agreem.",
+   "inst_date": "5 18 81",
+   "file_date": "10 9 81",
+   "file_time": "",
+   "book": "211",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Lindsay, et al, Juanita Lee, Guardian",
+   "kind": "O.G.E. M.L.",
+   "inst_date": "10 1 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "147",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co., et al",
+   "grantor": "Lindsay, et al, Juanita Lee, Guardian",
+   "kind": "R.D.O.",
+   "inst_date": "10 30 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co, et al",
+   "grantor": "Lemon, et al, Hulen",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "10 23 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co, et al",
+   "grantor": "Lemon, et al, Hulen",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "10 23 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co",
+   "grantor": "Lillard, Mrs. N. G.",
+   "kind": "Pipeline Easement",
+   "inst_date": "9 30 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "631",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co, et al",
+   "grantor": "Lemon, et al, Hulen",
+   "kind": "Assign. O&G Mx",
+   "inst_date": "12 2 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co, et al",
+   "grantor": "Lemon, et al, Hulen",
+   "kind": "Assignment",
+   "inst_date": "12 2 81",
+   "file_date": "12 22 81",
+   "file_time": "",
+   "book": "213",
+   "page": "50",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 7. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor L names (Leonard to Lemon). No filing time column. Handwriting is hard to read in places; the kind of instrument is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1843,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

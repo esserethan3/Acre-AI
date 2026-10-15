@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 191,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "James, Cora Lee",
+   "kind": "Affid of Heirship",
+   "inst_date": "2 22 79",
+   "file_date": "2 26 79",
+   "file_time": "",
+   "book": "184",
+   "page": "24",
+   "remarks": "In Re: Oscar Albert Shorts, decd"
+  },
+  {
+   "grantee": "Larry Zane Shaw, et ux",
+   "grantor": "James, et vir, Cora Shorts",
+   "kind": "D.D.",
+   "inst_date": "2 22 79",
+   "file_date": "2 26 79",
+   "file_time": "",
+   "book": "184",
+   "page": "26",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred L. Patton",
+   "grantor": "Jastrow, K. M.",
+   "kind": "Assign OR",
+   "inst_date": "9 4 79",
+   "file_date": "10 15 79",
+   "file_time": "",
+   "book": "188",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert J. Cook",
+   "grantor": "Jackson, et ux, W. A.",
+   "kind": "O&G L",
+   "inst_date": "11 12 79",
+   "file_date": "12 21 79",
+   "file_time": "",
+   "book": "190",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. M. Wilkinson, et al",
+   "grantor": "Jasper, et al, S. P. Trustee",
+   "kind": "Rel. O&G L",
+   "inst_date": "11 23 79",
+   "file_date": "2 21 80",
+   "file_time": "",
+   "book": "193",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "James, Virginia",
+   "kind": "O,G&M L",
+   "inst_date": "2 22 80",
+   "file_date": "2 29 80",
+   "file_time": "",
+   "book": "193",
+   "page": "320",
+   "remarks": "aka Virginia Henson; See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Jamison, et ux, J. H.",
+   "kind": "O,G&M L",
+   "inst_date": "1 23 80",
+   "file_date": "3 6 80",
+   "file_time": "",
+   "book": "193",
+   "page": "506",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Real Oil Co.",
+   "grantor": "Jackson, et al, Gloria",
+   "kind": "O,G&M L",
+   "inst_date": "2 20 80",
+   "file_date": "3 21 80",
+   "file_time": "",
+   "book": "194",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Jackson, et ux, Arthur Jr.",
+   "kind": "O,G&M L",
+   "inst_date": "4 14 80",
+   "file_date": "5 9 80",
+   "file_time": "",
+   "book": "196",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Susie A. McKenney, et al",
+   "grantor": "Jackson, et al, Irene (Bohannon)",
+   "kind": "Ex Cert Judg",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Jacobs, Arnold M.",
+   "kind": "Assign O,G&M L",
+   "inst_date": "7 1 80",
+   "file_date": "8 12 80",
+   "file_time": "",
+   "book": "199",
+   "page": "618",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. S. Boney, et al",
+   "grantor": "Jacobs, et al, Arnold M.",
+   "kind": "Assign & Agree",
+   "inst_date": "3 1 80",
+   "file_date": "8 20 80",
+   "file_time": "",
+   "book": "200",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "James, et ux, Newlin C.",
+   "kind": "O,G&M L",
+   "inst_date": "7 31 80",
+   "file_date": "8 20 80",
+   "file_time": "",
+   "book": "200",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carroll M. Thomas, et al",
+   "grantor": "Jarratt, et al, J. B.",
+   "kind": "Corr Assign & Assignment",
+   "inst_date": "4 1 80",
+   "file_date": "8 21 80",
+   "file_time": "",
+   "book": "200",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Energy Producing Co.",
+   "grantor": "Jackson, C. E.",
+   "kind": "Assign O,G&M L",
+   "inst_date": "9 11 80",
+   "file_date": "9 19 80",
+   "file_time": "",
+   "book": "200",
+   "page": "647",
+   "remarks": "DBA C. J.'s Welding Shop; See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "James, Newlin Chuck",
+   "kind": "Agree & Ease.",
+   "inst_date": "8 18 80",
+   "file_date": "10 6 80",
+   "file_time": "",
+   "book": "201",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc.",
+   "grantor": "Jarboe, Freda King",
+   "kind": "O,G&M L",
+   "inst_date": "9 29 80",
+   "file_date": "12 1 80",
+   "file_time": "",
+   "book": "202",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Energy Producing Co.",
+   "grantor": "Jackson, C. E.",
+   "kind": "Assign O,G&M L",
+   "inst_date": "10 1 80",
+   "file_date": "12 12 80",
+   "file_time": "",
+   "book": "202",
+   "page": "574",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Energy Producing Co.",
+   "grantor": "Jackson, C. E.",
+   "kind": "Assign O,G&M L",
+   "inst_date": "10 1 80",
+   "file_date": "12 12 80",
+   "file_time": "",
+   "book": "202",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Crude, Inc., et al",
+   "grantor": "Jacob, Ronald J.",
+   "kind": "Assign",
+   "inst_date": "10 27 80",
+   "file_date": "1 14 81",
+   "file_time": "",
+   "book": "203",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lola Nolita Rice, et al",
+   "grantor": "James, Lola",
+   "kind": "Convey of Roy",
+   "inst_date": "7 30 81",
+   "file_date": "8 4 81",
+   "file_time": "",
+   "book": "209",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lola Nolita Rice, et al",
+   "grantor": "James, Lola",
+   "kind": "W.D.",
+   "inst_date": "7 30 81",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "618",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77 of Direct General Index to Deeds, Martin County, Texas; surnames J (Jackson, James, etc.). Columns include Description of Land and No. of Acres (blank). No hour/min column filled. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2303,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

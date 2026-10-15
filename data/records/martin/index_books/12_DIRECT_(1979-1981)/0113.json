@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 113,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Feltman, Rose P, decd, aka Rose Feltman",
+   "kind": "Cf Probate",
+   "inst_date": "12 27 78",
+   "file_date": "3 7 79",
+   "file_time": "",
+   "book": "184",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roy Stephen Feltman, Co-Ex, et al",
+   "grantor": "Feltman, Irving L",
+   "kind": "Convey",
+   "inst_date": "2 15 79",
+   "file_date": "4 27 79",
+   "file_time": "",
+   "book": "185",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et ux",
+   "grantor": "Feaster, Edna Josephine",
+   "kind": "WD",
+   "inst_date": "6 15 79",
+   "file_date": "6 22 79",
+   "file_time": "",
+   "book": "186",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M&F Corp",
+   "grantor": "Fierer, et al, Carolyn Wilkison",
+   "kind": "Assgmt",
+   "inst_date": "8 28 79",
+   "file_date": "9 21 79",
+   "file_time": "",
+   "book": "187",
+   "page": "624",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M&F Corp, et al",
+   "grantor": "Fierer, et al, Carolyn Wilkison",
+   "kind": "Ratif & Rental O&G",
+   "inst_date": "9 11 79",
+   "file_date": "9 21 79",
+   "file_time": "",
+   "book": "187",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co",
+   "grantor": "Feaster, et al, Josephine",
+   "kind": "O&G Lse",
+   "inst_date": "8 27 79",
+   "file_date": "10 25 79",
+   "file_time": "",
+   "book": "188",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dorothy Hale Davis",
+   "grantor": "Feaster, Josephine Hale",
+   "kind": "OG Deed",
+   "inst_date": "4 25 79",
+   "file_date": "11 16 79",
+   "file_time": "",
+   "book": "189",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. L. Lees",
+   "grantor": "Feaster, Edna Josephine",
+   "kind": "Appoint Substitute Trustee",
+   "inst_date": "2 6 80",
+   "file_date": "2 6 80",
+   "file_time": "",
+   "book": "192",
+   "page": "384",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derwood Blagrave, et ux",
+   "grantor": "Feaster, Edna Josephine",
+   "kind": "Release",
+   "inst_date": "2 14 80",
+   "file_date": "2 20 80",
+   "file_time": "",
+   "book": "192",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co",
+   "grantor": "Feather, et al, Virgil G.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "2 28 80",
+   "file_date": "3 28 80",
+   "file_time": "",
+   "book": "194",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co",
+   "grantor": "Fields, E. Kirven",
+   "kind": "O&G Lse",
+   "inst_date": "3 24 80",
+   "file_date": "4 17 80",
+   "file_time": "",
+   "book": "195",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc",
+   "grantor": "Feely, et ux, John G.",
+   "kind": "O&G Lse",
+   "inst_date": "6 17 80",
+   "file_date": "6 27 80",
+   "file_time": "",
+   "book": "198",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. N. Boney, et al",
+   "grantor": "Fields, et al, M. Dail",
+   "kind": "Assign & Agree",
+   "inst_date": "3 1 80",
+   "file_date": "8 20 80",
+   "file_time": "",
+   "book": "200",
+   "page": "18",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maguire Oil Co, et al",
+   "grantor": "Fee, et al, S. J.",
+   "kind": "Agr & Oil Lse",
+   "inst_date": "7 2 81",
+   "file_date": "8 6 81",
+   "file_time": "",
+   "book": "209",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Josephine Jones",
+   "grantor": "Feister, Rita Joyce",
+   "kind": "M.D.",
+   "inst_date": "7 1 81",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Fields, Mary Alice",
+   "kind": "Ratif & Rental O&G",
+   "inst_date": "2 14 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Fields, Mary Alice",
+   "kind": "Ratif & Rental O&G",
+   "inst_date": "2 14 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "243",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas, page 17. Handwritten; many readings uncertain. Description of land column holds 'See Record'; no acreage entries. No filing time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1754,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

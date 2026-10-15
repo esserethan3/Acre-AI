@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 147,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oliver Nichols, et al",
+   "grantor": "Gist, et al, Monty J.",
+   "kind": "Rel. O,G+M",
+   "inst_date": "11 20 81",
+   "file_date": "1 4 82",
+   "file_time": "",
+   "book": "213",
+   "page": "219",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 37. Only one line has an entry. Below the grantor surname there is faint, illegible scribbling (possibly 'Frances'), which looks like smudge or a partial entry and has no other data, so it is not counted as a row. Kind of instrument is hard to read; it may be 'Rel. O,G&M'. The Hour/Min columns do not appear in the printed headings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 268,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

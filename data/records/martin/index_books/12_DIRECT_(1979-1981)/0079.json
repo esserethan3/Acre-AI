@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 79,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dale Gene Zant, Trustee, et al",
+   "grantor": "Dannenbaum, et al, Lawanda",
+   "kind": "Deed",
+   "inst_date": "1 1 77",
+   "file_date": "1 11 79",
+   "file_time": "",
+   "book": "183",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp.",
+   "grantor": "Danielson, Vernon S.",
+   "kind": "Assign. Int.",
+   "inst_date": "12 26 78",
+   "file_date": "1 16 79",
+   "file_time": "",
+   "book": "183",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Dannenbaum, et al, Lawanda",
+   "kind": "Affid",
+   "inst_date": "11 28 77",
+   "file_date": "1 31 79",
+   "file_time": "",
+   "book": "183",
+   "page": "532",
+   "remarks": "In Re: Est. of Max Zant, deed; See Record"
+  },
+  {
+   "grantee": "Irene Boyle Farris",
+   "grantor": "Damuth, et al, Malcolm C., Jr.",
+   "kind": "Cor Deed",
+   "inst_date": "8 9 78",
+   "file_date": "2 7 79",
+   "file_time": "",
+   "book": "183",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dale Gene Zant Jr., et al",
+   "grantor": "Dannenbaum, et al, Lawanda",
+   "kind": "Deed",
+   "inst_date": "1 1 77",
+   "file_date": "3 19 79",
+   "file_time": "",
+   "book": "184",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. L. Bishop",
+   "grantor": "Daniels, et al, Virginia Breedlove",
+   "kind": "O&GL",
+   "inst_date": "3 29 79",
+   "file_date": "6 14 79",
+   "file_time": "",
+   "book": "186",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. L. Bishop",
+   "grantor": "Daniels, et al, Virginia Breedlove",
+   "kind": "O&GL",
+   "inst_date": "3 29 79",
+   "file_date": "6 14 79",
+   "file_time": "",
+   "book": "186",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Halt Cattle Corp, et al",
+   "grantor": "Daniels, Virginia Breedlove",
+   "kind": "Ratif & Rental D0",
+   "inst_date": "6 11 79",
+   "file_date": "10 11 79",
+   "file_time": "",
+   "book": "188",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil & Minerals Corp.",
+   "grantor": "Dailey, Paul, By Trustee",
+   "kind": "O&G&ML",
+   "inst_date": "10 15 79",
+   "file_date": "11 28 79",
+   "file_time": "",
+   "book": "189",
+   "page": "666",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth",
+   "grantor": "Daniel, et al, Lovie Delorea Trust",
+   "kind": "O&G&ML",
+   "inst_date": "12 4 79",
+   "file_date": "1 30 80",
+   "file_time": "",
+   "book": "192",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "D'Amato, et ux, Antonio",
+   "kind": "O&G&ML",
+   "inst_date": "5 14 80",
+   "file_date": "5 21 80",
+   "file_time": "",
+   "book": "196",
+   "page": "791",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp.",
+   "grantor": "Dailey, Paul",
+   "kind": "O&G&ML",
+   "inst_date": "10 21 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Daly, Mary Maxine",
+   "kind": "O&GL",
+   "inst_date": "2 23 81",
+   "file_date": "4 8 81",
+   "file_time": "",
+   "book": "205",
+   "page": "769",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edgar S. Keefe",
+   "grantor": "Dailey, Paul",
+   "kind": "O&G&ML",
+   "inst_date": "5 23 81",
+   "file_date": "7 6 81",
+   "file_time": "",
+   "book": "208",
+   "page": "468",
+   "remarks": "See Record; page number appears overwritten"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Daniel, Hazel, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "8 12 81",
+   "file_date": "8 21 81",
+   "file_time": "",
+   "book": "209",
+   "page": "751",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leah Portwood Cary, et al",
+   "grantor": "Daniel, et al, Early, Indiv & Exec.",
+   "kind": "Roy D.",
+   "inst_date": "8 19 81",
+   "file_date": "8 21 81",
+   "file_time": "",
+   "book": "209",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leah Portwood Cary, et al",
+   "grantor": "Daniel, et al, Est of Hazel",
+   "kind": "Roy D.",
+   "inst_date": "8 19 81",
+   "file_date": "8 21 81",
+   "file_time": "",
+   "book": "209",
+   "page": "763",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Dahl, et al, et vir, Adele P.",
+   "kind": "Ratif & Rental D0",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Dahl, et al, Adele P., Ind. & Trustee",
+   "kind": "Ratif & Rental D0",
+   "inst_date": "12 6 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "267",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas, page 61. Handwritten entries; no filing time column. Several readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2019,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 41,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Worth E. Whitworth",
+   "grantor": "Bruton, Virginia L.",
+   "kind": "O&G M&L",
+   "inst_date": "11 30 79",
+   "file_date": "1 10 80",
+   "file_time": "",
+   "book": "191",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Brumley, et ux, C. W.",
+   "kind": "O&G M&L",
+   "inst_date": "2 26 80",
+   "file_date": "3 6 80",
+   "file_time": "",
+   "book": "193",
+   "page": "564",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Bruce, E. S.",
+   "kind": "R/W Cont.",
+   "inst_date": "7 6 81",
+   "file_date": "7 31 81",
+   "file_time": "",
+   "book": "209",
+   "page": "257",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 35 of Direct General Index to Deeds, Martin County, Texas. The fourth line (grantor Brown, et al, R. A., Jr.; grantee illegible and struck through; kind Affid. of Pet.?; inst 10 15 81, filed 10 19 81; book 211, page 359) is struck through and annotated 'Wrong Page' in the margin, so it was omitted. The rest of the page is blank. Kind abbreviations are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 461,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 89,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Houston Oil & Minerals Corp",
+   "grantor": "Daily, Paul",
+   "kind": "O,G&M L",
+   "inst_date": "3 22 82",
+   "file_date": "4 21 82",
+   "file_time": "",
+   "book": "216",
+   "page": "126",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil & Minerals Corp, et al",
+   "grantor": "Daily, Paul",
+   "kind": "Rental D/O",
+   "inst_date": "3 25 82",
+   "file_date": "5 12 82",
+   "file_time": "",
+   "book": "216",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dale Gene Zant, Jr, et al",
+   "grantor": "Dannenbaum, et al, Lavanda",
+   "kind": "Family Revocable Trust",
+   "inst_date": "8 1 77",
+   "file_date": "3 8 83",
+   "file_time": "",
+   "book": "226",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Oil & Cattle Co.",
+   "grantor": "Daniel Trust, et al, Rosie Delores",
+   "kind": "O,G&M L",
+   "inst_date": "5 20 83",
+   "file_date": "6 1 83",
+   "file_time": "",
+   "book": "228",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.K. Petroleum Corp",
+   "grantor": "Daily, Paul",
+   "kind": "O,G&M L",
+   "inst_date": "6 29 83",
+   "file_date": "8 24 83",
+   "file_time": "",
+   "book": "231",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.K. Petroleum Corp",
+   "grantor": "Daily, Paul",
+   "kind": "Rental Division Order",
+   "inst_date": "7 19 83",
+   "file_date": "8 24 83",
+   "file_time": "",
+   "book": "231",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.K. Petroleum Corp",
+   "grantor": "Daily, Paul",
+   "kind": "O,G&M L Convey.",
+   "inst_date": "7 21 83",
+   "file_date": "9 1 83",
+   "file_time": "",
+   "book": "231",
+   "page": "726",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Income Fund Series 1983-1, et al",
+   "grantor": "Damoon Oil Corp",
+   "kind": "O&G Int",
+   "inst_date": "3 31 83",
+   "file_date": "9 13 83",
+   "file_time": "",
+   "book": "232",
+   "page": "152",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry G. Cross",
+   "grantor": "Dalley, et al, Wesley W.",
+   "kind": "Rel O&G L",
+   "inst_date": "9 28 83",
+   "file_date": "10 20 83",
+   "file_time": "",
+   "book": "233",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold R. Hart",
+   "grantor": "Daily, Paul",
+   "kind": "O,G&M L",
+   "inst_date": "4 23 84",
+   "file_date": "6 4 84",
+   "file_time": "",
+   "book": "241",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Harold L. Hart, et al",
+   "grantor": "Daily, Paul",
+   "kind": "Rental D/O C/C",
+   "inst_date": "4 25 84",
+   "file_date": "6 26 84",
+   "file_time": "",
+   "book": "242",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Hawley Schrauber?",
+   "grantor": "Dake, Ruth Marie",
+   "kind": "O&C Deed",
+   "inst_date": "5 7 84",
+   "file_date": "7 17 84",
+   "file_time": "",
+   "book": "242",
+   "page": "718",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis Moore, et al dba Moore & Moore Partnership",
+   "grantor": "Dalloy, Gina",
+   "kind": "Assgn O&R Int",
+   "inst_date": "7 24 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "752",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dennis Moore, et al dba Moore & Moore Partnership",
+   "grantor": "Dahlgren, John A.",
+   "kind": "Assgn O&R Int",
+   "inst_date": "7 27 84",
+   "file_date": "8 29 84",
+   "file_time": "",
+   "book": "244",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R.F. O'Neal, et al",
+   "grantor": "Daniel Trust, f/b/o Rosie Delores",
+   "kind": "Stip & Agmt",
+   "inst_date": "9 4 84",
+   "file_date": "9 19 84",
+   "file_time": "",
+   "book": "245",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Scott Campbell",
+   "grantor": "Daily, Paul L.",
+   "kind": "O,G&M L",
+   "inst_date": "9 5 84",
+   "file_date": "10 22 84",
+   "file_time": "",
+   "book": "246",
+   "page": "661",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Marfin County, Texas; page number 61. One line (Damoon Oil Corp, Damoon 1982-83 Oil & Gas) has an 'Error' annotation above it, but I included the entry as the line appears to be a valid entry with the annotation attached; the grantee text has an underlined line above it. Time of filing not given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1727,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

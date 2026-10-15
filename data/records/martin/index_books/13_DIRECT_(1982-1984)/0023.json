@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 23,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sylvans Vidareal, Inc.",
+   "grantor": "Baldwin, et ux, Geo",
+   "kind": "Rel. Lien",
+   "inst_date": "2 22 84",
+   "file_date": "5 15 84",
+   "file_time": "",
+   "book": "240",
+   "page": "564",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. S. Adkins, Jr.",
+   "grantor": "Baker, et al, J. R.",
+   "kind": "Assgn. of D.T. in O+G Lse.",
+   "inst_date": "7 19 84",
+   "file_date": "9 11 84",
+   "file_time": "",
+   "book": "245",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co, Inc.",
+   "grantor": "Padgett, Mary L.",
+   "kind": "O,G+M Lse & Affid",
+   "inst_date": "5 8 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parallel Petro. Corp",
+   "grantor": "Badgitt, Jr, John A, et al (Boris Stephens, receiver - Parallel Petro. Corp.)",
+   "kind": "O,G+M Lse",
+   "inst_date": "10 12 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midas Trust",
+   "grantor": "Baldwin, LaRessa",
+   "kind": "Deed",
+   "inst_date": "10 10 81",
+   "file_date": "10 24 84",
+   "file_time": "",
+   "book": "246",
+   "page": "747",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jean B. Watkins, trustee, et al",
+   "grantor": "Baker, et al, Zella D. (marital deduction trust)",
+   "kind": "Amend.",
+   "inst_date": "10 14 83",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jean B. Watkins, trustee, et al",
+   "grantor": "Baker, et al, Zella D., Co-trustee",
+   "kind": "Amend.",
+   "inst_date": "10 14 83",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Padgett Lease, et al, W. H.",
+   "kind": "Affid.",
+   "inst_date": "9 20 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amon G. Carter Foundation",
+   "grantor": "Backman, et al, Robert E., Managing Ptr.",
+   "kind": "Rel. O,G+M",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "691",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 11. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames are in the Baa\u2013Bar range. Handwritten, with some uncertain readings. Instrument kinds and the grantor 'Badgitt/Padgett' spellings are best guesses. No crossed-out lines. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1077,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

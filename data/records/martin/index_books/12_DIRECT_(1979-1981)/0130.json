@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 130,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gordon Stone, et ux",
+   "grantor": "Gaddy, et al, Richard S.",
+   "kind": "Rel. D.T.",
+   "inst_date": "1 2 79",
+   "file_date": "3 1 79",
+   "file_time": "",
+   "book": "184",
+   "page": "191",
+   "remarks": "In Re: Opal Holt Gaddy, dec'd"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gallagher, Dorothy",
+   "kind": "Affid",
+   "inst_date": "4 16 77",
+   "file_date": "5 24 79",
+   "file_time": "",
+   "book": "185",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elsie Walcott Campbell, Indiv. Exec, et al",
+   "grantor": "Gallivan, Robert J.",
+   "kind": "Release D.T.",
+   "inst_date": "10 29 79",
+   "file_date": "1 15 79",
+   "file_time": "",
+   "book": "191",
+   "page": "321",
+   "remarks": "mrs.; See Record"
+  },
+  {
+   "grantee": "Evans Financial Corp.",
+   "grantor": "Gagliano, Louis J.",
+   "kind": "Builders & M L",
+   "inst_date": "1 3 80",
+   "file_date": "1 22 80",
+   "file_time": "",
+   "book": "mm 8",
+   "page": "335",
+   "remarks": "Regional Controller; See Record"
+  },
+  {
+   "grantee": "L & S Petroleum",
+   "grantor": "Galloway, et al, Mary Helen",
+   "kind": "O G & M L",
+   "inst_date": "2 17 79",
+   "file_date": "1 22 80",
+   "file_time": "",
+   "book": "191",
+   "page": "562",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gallivan, Mary Pat",
+   "kind": "Affid of Identity",
+   "inst_date": "11 3 80",
+   "file_date": "1 14 81",
+   "file_time": "",
+   "book": "203",
+   "page": "173",
+   "remarks": "In Re:; See Record"
+  },
+  {
+   "grantee": "American Crude, Inc, et al",
+   "grantor": "Gallivan, et al, Mary Pat",
+   "kind": "Assign",
+   "inst_date": "10 27 80",
+   "file_date": "1 14 81",
+   "file_time": "",
+   "book": "203",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L & S Petroleum of Bakersfield, (Cal) et al",
+   "grantor": "Galloway, et al, Gordon",
+   "kind": "Rental DO",
+   "inst_date": "3 10 81",
+   "file_date": "4 27 81",
+   "file_time": "",
+   "book": "206",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L & S Petroleum of Bakersfield, (Cal) et al",
+   "grantor": "Galloway, et al, Mary Helen",
+   "kind": "Rental DO",
+   "inst_date": "3 10 81",
+   "file_date": "4 27 81",
+   "file_time": "",
+   "book": "206",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Gandy, et al Birth, Pauline aka Pauline Gandy",
+   "kind": "Ratty + Rental D&O",
+   "inst_date": "2 29 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "Gandy, et al Birth, Pauline aka Pauline Gandy",
+   "kind": "Ratty + Rental D&O",
+   "inst_date": "2 29 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gandy, In Re:, Pauline",
+   "kind": "Affid of Identity",
+   "inst_date": "3 11 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "239",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 31, Direct General Index to Deeds, Martin County, Texas. Handwritten; some readings uncertain. Columns for acres and description present; description reads 'See Record'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1331,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

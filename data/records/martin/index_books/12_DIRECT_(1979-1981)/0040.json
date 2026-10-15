@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 40,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Thomas L. Johnson, etal",
+   "grantor": "Brown, etal, Thomas C.",
+   "kind": "Rel. O&G L",
+   "inst_date": "11 2 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Brown, et ux, Jimmy E.",
+   "kind": "Pipeline Easement",
+   "inst_date": "9 27 81",
+   "file_date": "12 7 81",
+   "file_time": "",
+   "book": "212",
+   "page": "650",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 33 of Direct General Index to Deeds, Martin County, Texas. Only two entries; rest of page blank. The description column reads 'See Record' for both entries and is put in remarks. The handwriting is hard to read, so the kind of instrument for the first row and some grantor/grantee words are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 321,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

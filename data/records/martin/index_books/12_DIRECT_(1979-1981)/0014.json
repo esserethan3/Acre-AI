@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 14,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Aciteros, Ltd., et al",
+   "kind": "O&G L",
+   "inst_date": "1 20 81",
+   "file_date": "2 16 81",
+   "file_time": "",
+   "book": "204",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Aciteros, Ltd., et al",
+   "kind": "O&G L",
+   "inst_date": "1 20 81",
+   "file_date": "2 16 81",
+   "file_time": "",
+   "book": "204",
+   "page": "140",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Williams J. Lee",
+   "grantor": "Alico Management Co.",
+   "kind": "Assign. etc",
+   "inst_date": "2 16 81",
+   "file_date": "3 4 81",
+   "file_time": "",
+   "book": "204",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Alico Management Co.",
+   "kind": "O&G Lse",
+   "inst_date": "2 16 81",
+   "file_date": "3 10 81",
+   "file_time": "",
+   "book": "204",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "A & B Lands",
+   "kind": "Ease.",
+   "inst_date": "2 19 81",
+   "file_date": "3 16 81",
+   "file_time": "",
+   "book": "204",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Adobe Oil & Gas Corp.",
+   "kind": "Assign.",
+   "inst_date": "3 13 81",
+   "file_date": "3 17 81",
+   "file_time": "",
+   "book": "204",
+   "page": "791",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin, Williams & Judson, et al",
+   "grantor": "Atlantic Richfield Co., et al",
+   "kind": "Partial Assign. D&G L",
+   "inst_date": "2 1 81",
+   "file_date": "4 16 81",
+   "file_time": "",
+   "book": "206",
+   "page": "200",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arthur & Fuller Petroleum Holdings, Inc., et al",
+   "grantor": "Arthur & Fuller Petroleum Holdings, Inc., et al",
+   "kind": "Agree Assign. Trust Deed",
+   "inst_date": "4 22 81",
+   "file_date": "4 27 81",
+   "file_time": "",
+   "book": "206",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Adobe Drilling Program-1972, Ltd., et al",
+   "kind": "Ratif of Assign.",
+   "inst_date": "3 13 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard W. Parker, et al",
+   "grantor": "Adobe Oil & Gas Corp., et al",
+   "kind": "Ratif of Assign.",
+   "inst_date": "3 13 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "724",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. H. Wilkinson, et al",
+   "grantor": "Alpine Oil Co., et al",
+   "kind": "Lse. O&G L",
+   "inst_date": "2 10 81",
+   "file_date": "5 15 81",
+   "file_time": "",
+   "book": "207",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp., et al",
+   "grantor": "Allied Chemical Corp., et al",
+   "kind": "Conveyance",
+   "inst_date": "12 31 79",
+   "file_date": "7 27 81",
+   "file_time": "",
+   "book": "209",
+   "page": "70",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Allar Co., The",
+   "kind": "O&G L",
+   "inst_date": "7 16 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. E. Anthony",
+   "grantor": "Amon G. Carter Foundation",
+   "kind": "O&G Lse",
+   "inst_date": "8 6 81",
+   "file_date": "10 2 81",
+   "file_time": "",
+   "book": "210",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edgar E. Green",
+   "grantor": "American Crude, Inc.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "9 4 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Cattle Co.",
+   "grantor": "American Crude, Inc.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "9 4 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Finance America Corp. (Dallas, Sec)",
+   "grantor": "Aetna Business Credit, Inc., et al",
+   "kind": "Trans. Lien",
+   "inst_date": "7 13 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Finance America Corp. (Dallas, Sec)",
+   "grantor": "Aetna Business Credit, Inc., et al",
+   "kind": "Trans. Lien",
+   "inst_date": "7 13 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Finance America Corp. (Dallas, Sec)",
+   "grantor": "Aetna Business Credit, Inc., et al",
+   "kind": "Trans. Lien",
+   "inst_date": "7 13 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derrel Froman",
+   "grantor": "Aciteros, Ltd., et al",
+   "kind": "O&G L",
+   "inst_date": "10 23 81",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "721",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 77, Direct General Index to Deeds, Martin County, Texas; 1981 entries, grantors starting with A. Grantor surname/given columns are not split (all organizations). Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2122,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

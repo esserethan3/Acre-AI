@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 172,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Herzog, Robert",
+   "kind": "Pla Agmt",
+   "inst_date": "9 16 80",
+   "file_date": "9 26 80",
+   "file_time": "",
+   "book": "200",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Hernandez, et ux, Raul, Jr.",
+   "kind": "Chg. of Loc Designation",
+   "inst_date": "11 18 80",
+   "file_date": "12 3 80",
+   "file_time": "",
+   "book": "202",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Senaido Hernandez, Jr., et al",
+   "grantor": "Hernandez, Senaido, Sr.",
+   "kind": "Royalty Deed",
+   "inst_date": "6 29 79",
+   "file_date": "2 17 81",
+   "file_time": "",
+   "book": "204",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Senaido Hernandez, Jr., et al",
+   "grantor": "Hernandez, Senaido, Sr.",
+   "kind": "Royalty Deed",
+   "inst_date": "6 29 79",
+   "file_date": "3 6 81",
+   "file_time": "",
+   "book": "204",
+   "page": "573",
+   "remarks": "Re: See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Herndon, Wilma S.",
+   "kind": "O,G+M L",
+   "inst_date": "1 28 81",
+   "file_date": "3 16 81",
+   "file_time": "",
+   "book": "204",
+   "page": "757",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Herzog, Frances Linney",
+   "kind": "O,G+M L",
+   "inst_date": "3 17 81",
+   "file_date": "3 30 81",
+   "file_time": "",
+   "book": "205",
+   "page": "348",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frances Herzog",
+   "grantor": "Herzog, Robert E.",
+   "kind": "W D",
+   "inst_date": "3 13 81",
+   "file_date": "4 1 81",
+   "file_time": "",
+   "book": "205",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Herzog, Frances Linney",
+   "kind": "Pur Grant",
+   "inst_date": "4 3 81",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Hernandez, et al, Fred",
+   "kind": "O,G+M L",
+   "inst_date": "5 12 80",
+   "file_date": "5 27 81",
+   "file_time": "",
+   "book": "207",
+   "page": "123",
+   "remarks": "Re: See Record"
+  },
+  {
+   "grantee": "Ramona Esparza",
+   "grantor": "Hernandez, Senaido, Sr.",
+   "kind": "Gift Deed",
+   "inst_date": "5 21 81",
+   "file_date": "6 4 81",
+   "file_time": "",
+   "book": "207",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Hernandez, Guadalupe V.",
+   "kind": "O,G+M L",
+   "inst_date": "3 23 81",
+   "file_date": "6 20 81",
+   "file_time": "",
+   "book": "209",
+   "page": "745",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raymundo Lujan",
+   "grantor": "Hernandez, Senaido",
+   "kind": "W.D.",
+   "inst_date": "2 20 75",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "210",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frances Linney Herzog, et al",
+   "grantor": "Herzog, et al, Frances Linney",
+   "kind": "Pooling Agreem.",
+   "inst_date": "5 18 81",
+   "file_date": "10 9 81",
+   "file_time": "",
+   "book": "211",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Hirsch, et al, H. Thomas",
+   "kind": "O,G+M L",
+   "inst_date": "9 10 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Hix, et al, Jessie Milton",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "2 29 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Hix, et al, Jessie Milton",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "2 29 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Hix, et al, Irl R.",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "12 13 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Hix, et al, David J.",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "12 13 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Hix, et al, Irl R.",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "12 13 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Hix, et al, David J.",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "12 13 79",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Preston Center East Joint Venture, et al",
+   "grantor": "Hester, et al U/W/O Louis J. Davis",
+   "kind": "Convey.",
+   "inst_date": "11 5 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "573",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Entries cover surnames Herzog through Hester (Her-Hi). Description of land column reads 'See Record' on all lines; placed in remarks. Handwriting is difficult, so some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2234,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

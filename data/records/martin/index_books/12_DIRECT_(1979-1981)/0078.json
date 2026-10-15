@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 78,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. C. Grigg, et ux",
+   "grantor": "Conoco, Inc, et al",
+   "kind": "Partial Rel. O,G+M Lse.",
+   "inst_date": "11 10 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "184",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson Exploration, Inc",
+   "grantor": "Carious Investment Co.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 16 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "EPC Joint Venture",
+   "grantor": "CIMA Exploration, Inc",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "10 29 81",
+   "file_date": "11 16 81",
+   "file_time": "",
+   "book": "212",
+   "page": "222",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Crossink, Inc, et al",
+   "kind": "Amend. Agreem.",
+   "inst_date": "10 7 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. E. Castle, et ux",
+   "grantor": "Carter-Gifford Oil Co.",
+   "kind": "Rel. O,G+M Lse.",
+   "inst_date": "11 16 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "519",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles H. + Betty J. Brumley",
+   "grantor": "Central Nat'l Bank of Chicago",
+   "kind": "Rel. of Lien",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "MRL 8",
+   "page": "687",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miranda Energy Corp, et al",
+   "grantor": "CPC Exploration, Inc. as Managing Venture, et al",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miranda Energy Corp, et al",
+   "grantor": "CPC Exploration, Inc, et al",
+   "kind": "Assign. O,G+M Lse.",
+   "inst_date": "12 21 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. H. Tate, et ux",
+   "grantor": "Chaparral 1973-2, Ltd, Inc. by M.B. Foil Corp.",
+   "kind": "Rel. O,G+M Lse.",
+   "inst_date": "12 11 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Cotton Petroleum Corp, et al",
+   "kind": "Gas Contract",
+   "inst_date": "10 21 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "187",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor entries starting with C. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1146,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

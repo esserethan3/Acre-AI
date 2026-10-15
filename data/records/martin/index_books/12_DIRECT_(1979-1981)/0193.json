@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 193,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Jenkins, et al, James C. Jr. by Exec",
+   "kind": "Grant of Ease",
+   "inst_date": "3 12 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Jenkins, et al, Est. of Annie Tait",
+   "kind": "Grant of Ease",
+   "inst_date": "3 12 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "117",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Jenkins, et al, Mary Marshall by Exec",
+   "kind": "Addendum to Grant of Ease",
+   "inst_date": "3 12 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Jenkins, et al, Est. of Annie Tait",
+   "kind": "Addendum to Grant of Ease",
+   "inst_date": "3 12 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Jenkins, et al, James C. Jr. Exec",
+   "kind": "Addendum to Grant of Ease",
+   "inst_date": "3 12 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the Matter of the Est. of",
+   "grantor": "Jenkins, Annie Tait",
+   "kind": "Decree Auth. Exec. of Ease",
+   "inst_date": "3 9 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "123",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Jennings, R. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 25 81",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "224",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Jennings, R. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 25 81",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Jennings, R. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "3 25 81",
+   "file_date": "4 20 81",
+   "file_time": "",
+   "book": "206",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Jenkins, Annie Tate (Dec'd)",
+   "kind": "Auth Copy Probate",
+   "inst_date": "5 1 81",
+   "file_date": "5 11 81",
+   "file_time": "",
+   "book": "207",
+   "page": "6",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., et al",
+   "grantor": "Jennings, R. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "6 12 81",
+   "file_date": "6 26 81",
+   "file_time": "",
+   "book": "208",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Samuel G. Gonzales, et ux",
+   "grantor": "Jessen, et ux, Herman G.",
+   "kind": "WD",
+   "inst_date": "4 3 81",
+   "file_date": "6 30 81",
+   "file_time": "",
+   "book": "208",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum",
+   "grantor": "Jenkins, Mary V.",
+   "kind": "O&G Lse",
+   "inst_date": "5 19 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R+S Petroleum, et al",
+   "grantor": "Jenkins, Mary V.",
+   "kind": "Rental D/P",
+   "inst_date": "7 9 81",
+   "file_date": "7 20 81",
+   "file_time": "",
+   "book": "208",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herman Cleo Jeffcoat",
+   "grantor": "Jeffcoat, Addie Lee",
+   "kind": "Roy. D.",
+   "inst_date": "8 14 81",
+   "file_date": "8 20 81",
+   "file_time": "",
+   "book": "209",
+   "page": "730",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles D. Everts, et al",
+   "grantor": "Jenkins, et al, Mary S.",
+   "kind": "Lease Agreem.",
+   "inst_date": "9 25 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles D. Everts, et al",
+   "grantor": "Jenkins, et al, James C. Jr., Ind. + Exec.",
+   "kind": "Lease Agreem.",
+   "inst_date": "9 25 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charles D. Everts, et al",
+   "grantor": "Jenkins, et al, Annie Tait Dec'd",
+   "kind": "Lease Agreem.",
+   "inst_date": "9 25 81",
+   "file_date": "11 3 81",
+   "file_time": "",
+   "book": "211",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Jeffrey, Iris, Dec'd",
+   "kind": "Exm. + C/C Probate",
+   "inst_date": "10 13 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blair Energy, Inc., et al",
+   "grantor": "Jennings, R. A.",
+   "kind": "Assign O&G L",
+   "inst_date": "11 3 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Jensen, Est. of C. J. aka Charles Jens Jensen, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "12 17 81",
+   "file_date": "12 23 81",
+   "file_time": "",
+   "book": "213",
+   "page": "61",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor split into surname and given name columns. Tab marks at right edge. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2263,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

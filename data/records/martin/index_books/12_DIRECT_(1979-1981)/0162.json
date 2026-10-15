@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 162,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "G.P. Harrell, Jr., et al",
+   "grantor": "Harrell, et al, Deborah",
+   "kind": "Deed",
+   "inst_date": "9 2 81",
+   "file_date": "9 4 81",
+   "file_time": "",
+   "book": "210",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G.P. Harrell, Jr., et al",
+   "grantor": "Harrell, et al, G.P., Jr.",
+   "kind": "Deed",
+   "inst_date": "9 2 81",
+   "file_date": "9 4 81",
+   "file_time": "",
+   "book": "210",
+   "page": "241",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Harding, Ruth Bray, Dec'd",
+   "kind": "Auth. Cert.",
+   "inst_date": "8 6 81",
+   "file_date": "9 14 81",
+   "file_time": "",
+   "book": "210",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Hart, Judith Kay Pegues",
+   "kind": "O&G + M Lse.",
+   "inst_date": "9 14 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "210",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Operating Co. (del-Frost Unit)",
+   "grantor": "Harvey, et al, Catherine M.",
+   "kind": "Oil Unit Desig.",
+   "inst_date": "9 14 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Operating Co. (del-Newmont Unit)",
+   "grantor": "Harvey, et al, Catherine M.",
+   "kind": "Oil Unit Desig.",
+   "inst_date": "9 14 81",
+   "file_date": "10 19 81",
+   "file_time": "",
+   "book": "211",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Wigington, Jr., Dec",
+   "grantor": "Hargrove, Willie",
+   "kind": "Rat.",
+   "inst_date": "10 1 81",
+   "file_date": "10 22 81",
+   "file_time": "",
+   "book": "211",
+   "page": "420",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Operating Co., et al (Dorothy Unit)",
+   "grantor": "Harvey, et al, Catherine M.",
+   "kind": "Oil Unit Desig.",
+   "inst_date": "9 4 81",
+   "file_date": "11 30 81",
+   "file_time": "",
+   "book": "212",
+   "page": "500",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 55 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 929,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

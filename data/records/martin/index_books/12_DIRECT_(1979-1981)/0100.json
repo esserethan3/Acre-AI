@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 100,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Echols, Est. of Harry, Sr.",
+   "kind": "Affid. of Heirship",
+   "inst_date": "4 3 80",
+   "file_date": "6 3 80",
+   "file_time": "",
+   "book": "197",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis Oil Co.",
+   "grantor": "Echols, et al, Donnell",
+   "kind": "O&G L",
+   "inst_date": "5 9 80",
+   "file_date": "7 21 80",
+   "file_time": "",
+   "book": "199",
+   "page": "84",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis Oil Co.",
+   "grantor": "Echols, et al, Carson",
+   "kind": "O&G L",
+   "inst_date": "5 9 80",
+   "file_date": "7 21 80",
+   "file_time": "",
+   "book": "199",
+   "page": "84",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Echols, Donnell",
+   "kind": "Affid.",
+   "inst_date": "8 28 80",
+   "file_date": "9 18 80",
+   "file_time": "",
+   "book": "200",
+   "page": "590",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David I. Godfrey",
+   "grantor": "Edwards, Cora",
+   "kind": "O&G M L",
+   "inst_date": "10 31 80",
+   "file_date": "12 18 80",
+   "file_time": "",
+   "book": "202",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Earnest, et al, Marcell",
+   "kind": "O&G M L",
+   "inst_date": "5 9 80",
+   "file_date": "2 18 81",
+   "file_time": "",
+   "book": "204",
+   "page": "248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Echols, Carson",
+   "kind": "Affid.",
+   "inst_date": "2 5 81",
+   "file_date": "3 4 81",
+   "file_time": "",
+   "book": "204",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Echols, Donnell",
+   "kind": "Grant of Ease.",
+   "inst_date": "2 23 81",
+   "file_date": "3 4 81",
+   "file_time": "",
+   "book": "204",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Echols, Donnell",
+   "kind": "Grant of Ease.",
+   "inst_date": "2 23 81",
+   "file_date": "3 4 81",
+   "file_time": "",
+   "book": "204",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Echols, Donnell",
+   "kind": "Warrant",
+   "inst_date": "3 7 81",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Echols, Donnell",
+   "kind": "R/W Grant",
+   "inst_date": "10 30 80",
+   "file_date": "3 11 81",
+   "file_time": "",
+   "book": "204",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Syntegas Electric Co-op, Inc.",
+   "grantor": "Echols, Donnell",
+   "kind": "Ease. R/W",
+   "inst_date": "3 16 81",
+   "file_date": "3 20 81",
+   "file_time": "",
+   "book": "205",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Echols, Carson",
+   "kind": "R/W Grant",
+   "inst_date": "4 29 81",
+   "file_date": "5 19 81",
+   "file_time": "",
+   "book": "207",
+   "page": "255",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Echols, Donnell",
+   "kind": "R/W Grant",
+   "inst_date": "4 29 81",
+   "file_date": "5 19 81",
+   "file_time": "",
+   "book": "207",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Earhart, Dorothy Dale",
+   "kind": "O&G M L",
+   "inst_date": "8 21 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "210",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co., et al",
+   "grantor": "Edgar, et al, Arlen L.",
+   "kind": "Gas Contract",
+   "inst_date": "9 29 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "425",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Direct General Index to Deeds, Martin County, Texas. Two lines (Edison, et al, Dick L./Est. of ... to Edgar S. Kuefe, 5 23 81, filed 7 6 81, book 208 page 470) are struck through and omitted. Handwritten margin note beside them. Filing time column not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1628,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

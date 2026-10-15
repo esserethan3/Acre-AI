@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 192,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First Nat'l Bank, Stanton, Tx",
+   "grantor": "Howard, Bid J., sub. trustee",
+   "kind": "Sub. Trustee's Deed",
+   "inst_date": "9 4 84",
+   "file_date": "9 4 84",
+   "file_time": "",
+   "book": "245",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hopper, Jewell Muk",
+   "kind": "Affid.",
+   "inst_date": "10 17 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K. D. Taylor",
+   "grantor": "Hopper, D. J. A-I-F, etal",
+   "kind": "O&G M Lse",
+   "inst_date": "10 30 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K. D. Taylor",
+   "grantor": "Hopper, et al, Jewell Muk",
+   "kind": "O&G M Lse",
+   "inst_date": "10 30 84",
+   "file_date": "11 8 84",
+   "file_time": "",
+   "book": "247",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerry Neil Howard, etal",
+   "grantor": "Howard, Pat N.",
+   "kind": "Mineral Deed",
+   "inst_date": "11 7 84",
+   "file_date": "11 9 84",
+   "file_time": "",
+   "book": "247",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of:",
+   "grantor": "Hopper, Thomas Roy Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "11 28 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "404",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re:",
+   "grantor": "Hopper, Thomas Roy Dec'd",
+   "kind": "C/C Death Cert.",
+   "inst_date": "11 28 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Hopper, Carrie Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "11 28 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re:",
+   "grantor": "Hopper, Carrie Faye, Dec'd",
+   "kind": "C/C Death Cert.",
+   "inst_date": "11 27 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "477",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Emerich Exploration, Inc.",
+   "grantor": "Howard, Larry",
+   "kind": "O&G M Lse",
+   "inst_date": "11 13 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "513",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas. Page number 67 at top right. Grantor column split into surname and given name. The 'Description of Land' column contains 'See Record' for each row; no acreage entries. Several handwritten readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1089,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

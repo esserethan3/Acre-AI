@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 118,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Folkner, et al, A.T., decd",
+   "kind": "Affid",
+   "inst_date": "8 4 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Folkner, et al, Ada Sarah, decd",
+   "kind": "Affid",
+   "inst_date": "8 4 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herbert N. Folkner, et al",
+   "grantor": "Folkner, et al, Raymond D.",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herbert N. Folkner, et al",
+   "grantor": "Folkner, et al, Herbert N.",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herbert N. Folkner, et al",
+   "grantor": "Folkner, et al, Jimmy Allen",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herbert N. Folkner, et al",
+   "grantor": "Folkner, et al, Dale Edward",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herbert N. Folkner, et al",
+   "grantor": "Folkner, et al, Bobby Truman",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herbert N. Folkner, et al",
+   "grantor": "Folkner, et al, Michael Alvin",
+   "kind": "Partition Deed",
+   "inst_date": "8 2 78",
+   "file_date": "2 13 79",
+   "file_time": "",
+   "book": "183",
+   "page": "716",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herbert N. Folkner, et al",
+   "grantor": "Folkner, et ux, Charles L.",
+   "kind": "W.D.",
+   "inst_date": "3 12 81",
+   "file_date": "11 4 81",
+   "file_time": "",
+   "book": "211",
+   "page": "791",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds \u2014 Martin County, Texas; page number 23 at top right. The description-of-land column reads 'See Record' on every row, so I put it in remarks. The acreage column is blank. The page has no filing-time column. Below the last entry the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 997,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

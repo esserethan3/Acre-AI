@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 65,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sasow Oil Co.",
+   "grantor": "Corrigan, et al, Hugh, III Co-Exec",
+   "kind": "Ob&M&",
+   "inst_date": "6 2 81",
+   "file_date": "6 5 81",
+   "file_time": "",
+   "book": "207",
+   "page": "550",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sasow Oil Co.",
+   "grantor": "Corrigan, et al, Pat, Co-Exec. by Co-Exec.",
+   "kind": "Ob&M&",
+   "inst_date": "6 2 81",
+   "file_date": "6 5 81",
+   "file_time": "",
+   "book": "207",
+   "page": "550",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sasow Oil Co.",
+   "grantor": "Corrigan, et al, Est of Hugh,",
+   "kind": "Ob&M&",
+   "inst_date": "6 2 81",
+   "file_date": "6 5 81",
+   "file_time": "",
+   "book": "207",
+   "page": "550",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William D. Barnes, et al",
+   "grantor": "Cox, John L.",
+   "kind": "Assign O&GL",
+   "inst_date": "6 30 81",
+   "file_date": "7 7 81",
+   "file_time": "",
+   "book": "208",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Cowden, et al, Courtney Hall, Jr.",
+   "kind": "O&GL",
+   "inst_date": "12 1 80",
+   "file_date": "Re: 8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Cowden, et al, Ellis Price",
+   "kind": "O&GL",
+   "inst_date": "12 1 80",
+   "file_date": "Re: 8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Cowden Trust #388, et al, Elizabeth Susan",
+   "kind": "O&GL",
+   "inst_date": "12 1 80",
+   "file_date": "Re: 8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Cox, Bob",
+   "kind": "R.W.E.",
+   "inst_date": "6 6 81",
+   "file_date": "8 14 81",
+   "file_time": "",
+   "book": "209",
+   "page": "610",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack Alexander, et al",
+   "grantor": "Cox, Thelma",
+   "kind": "Ratify. & Rental O10",
+   "inst_date": "9 8 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy Ray McMorries, et ux",
+   "grantor": "Cox, et al, John L.",
+   "kind": "Rel. O&GL",
+   "inst_date": "10 28 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy Ray McMorries, et ux",
+   "grantor": "Cox, et al, James R.",
+   "kind": "Rel. O&GL",
+   "inst_date": "10 28 81",
+   "file_date": "11 2 81",
+   "file_time": "",
+   "book": "211",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George L. Gilson",
+   "grantor": "Cox, John L.",
+   "kind": "Assign. O&GL",
+   "inst_date": "11 5 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florence Marie Hall, et al",
+   "grantor": "Cox, John L.",
+   "kind": "Desig. of Pooled Unit",
+   "inst_date": "6 30 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jerry Glen Cox, et al",
+   "grantor": "Cox, et ux, Glen (In re: R.B. Cowden, Dec'd)",
+   "kind": "Gift Deed",
+   "inst_date": "11 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Cowden, Barbara Faye",
+   "kind": "Resig. of Trustee",
+   "inst_date": "1 1 75",
+   "file_date": "12 23 81",
+   "file_time": "",
+   "book": "213",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Cowden, Indiv, R.B., Dec'd",
+   "kind": "Resig. of Trustee",
+   "inst_date": "1 1 75",
+   "file_date": "12 23 81",
+   "file_time": "",
+   "book": "213",
+   "page": "59",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53 handwritten top left. Heading: Direct General Index to Deeds, Martin County, Texas. Last line (Cox, John L. to Northern Gas Products Co., Assign & Convey, 4 1 82, book 219 page 337) is struck through and marked 'error', so omitted. Filing time column is not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1738,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

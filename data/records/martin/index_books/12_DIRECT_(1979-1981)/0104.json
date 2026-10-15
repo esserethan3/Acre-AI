@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 104,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "Embrey, et al, Boley B.",
+   "kind": "Assign O&GL",
+   "inst_date": "11 8 79",
+   "file_date": "11 27 79",
+   "file_time": "",
+   "book": "189",
+   "page": "637",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil & Minerals Corp",
+   "grantor": "English, Ellen Catherine",
+   "kind": "Assgmt",
+   "inst_date": "11 13 79",
+   "file_date": "12 17 79",
+   "file_time": "",
+   "book": "190",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Embrey, et al, Boley B.",
+   "kind": "Lease Assign",
+   "inst_date": "12 27 79",
+   "file_date": "1 8 80",
+   "file_time": "",
+   "book": "191",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Embrey, et al, Boley B.",
+   "kind": "Assign. Lease Assign",
+   "inst_date": "2 21 80",
+   "file_date": "2 27 80",
+   "file_time": "",
+   "book": "198",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc",
+   "grantor": "Enriquez, Antonio",
+   "kind": "O&G&M L",
+   "inst_date": "3 7 80",
+   "file_date": "3 19 80",
+   "file_time": "",
+   "book": "194",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Eoff, Ervin",
+   "kind": "R/W Grant",
+   "inst_date": "2 29 80",
+   "file_date": "3 27 80",
+   "file_time": "",
+   "book": "194",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Co, Texas",
+   "grantor": "Eoff, Ervin E.",
+   "kind": "R/W Ease",
+   "inst_date": "4 3 79",
+   "file_date": "5 12 80",
+   "file_time": "",
+   "book": "196",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Martin Co, Texas",
+   "grantor": "Eoff, Ervin E.",
+   "kind": "R/W Ease",
+   "inst_date": "4 3 79",
+   "file_date": "5 12 80",
+   "file_time": "",
+   "book": "196",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil & Minerals Corp, et al",
+   "grantor": "English, et al, Ellen Catherine",
+   "kind": "Rental DO",
+   "inst_date": "5 1 80",
+   "file_date": "5 30 80",
+   "file_time": "",
+   "book": "197",
+   "page": "145",
+   "remarks": "See Record; In Re: Joyce Wells, et vir"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Enfield, Marion L.",
+   "kind": "Affid",
+   "inst_date": "6 12 80",
+   "file_date": "7 9 80",
+   "file_time": "",
+   "book": "198",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L & K Petroleum Corp",
+   "grantor": "Engwall, et vir, Ruth",
+   "kind": "O&G&M L",
+   "inst_date": "5 19 80",
+   "file_date": "7 11 80",
+   "file_time": "",
+   "book": "198",
+   "page": "639",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James H. Butler",
+   "grantor": "Enfield, et al, Marion L.",
+   "kind": "O&G&M L",
+   "inst_date": "4 4 80",
+   "file_date": "7 24 80",
+   "file_time": "",
+   "book": "199",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. H. Purvis",
+   "grantor": "Embrey, Boley B.",
+   "kind": "Assign O&GL",
+   "inst_date": "2 26 81",
+   "file_date": "2 27 81",
+   "file_time": "",
+   "book": "204",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Permian Corp",
+   "grantor": "Enfield, et al, Marion L.",
+   "kind": "Ease.",
+   "inst_date": "3 5 81",
+   "file_date": "4 14 81",
+   "file_time": "",
+   "book": "206",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co",
+   "grantor": "Enfield, et al, Marion L.",
+   "kind": "R/W Grant",
+   "inst_date": "4 16 81",
+   "file_date": "5 14 81",
+   "file_time": "",
+   "book": "207",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Embrey, et al, Jodie L.",
+   "kind": "Casinghead Gas Cont.",
+   "inst_date": "4 15 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "258",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Embrey, et al, Jodie L.",
+   "kind": "C/H Gas Cont.",
+   "inst_date": "4 15 81",
+   "file_date": "6 25 81",
+   "file_time": "",
+   "book": "208",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc",
+   "grantor": "English, Mrs. L. B.",
+   "kind": "R.N.E.",
+   "inst_date": "7 15 81",
+   "file_date": "10 20 81",
+   "file_time": "",
+   "book": "211",
+   "page": "382",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc",
+   "grantor": "English, Mattie R.",
+   "kind": "O&G&M L",
+   "inst_date": "11 12 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "665",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 7. Heading: Direct General Index to Deeds, Martin County, Texas. One line (Epley, et al, Jim to Staley Gas Co Inc, 2 21 80, filed 3 10 80, book 193 p 697) is marked 'Error' and struck through; omitted. Remainder of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1975,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

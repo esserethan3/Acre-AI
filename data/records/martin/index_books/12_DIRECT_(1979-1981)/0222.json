@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 222,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Lewis, et al Richard, Jr. + Pete",
+   "kind": "Mineral Deed",
+   "inst_date": "6 12 81",
+   "file_date": "7 31 81",
+   "file_time": "",
+   "book": "209",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "No. 1 W. S. Gibbs Oil Unit",
+   "grantor": "Levenson, et al, S. A.",
+   "kind": "Litig.",
+   "inst_date": "6 18 81",
+   "file_date": "8 12 81",
+   "file_time": "",
+   "book": "209",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Luther Stephens, et al",
+   "grantor": "Lesley, Kenneth",
+   "kind": "Rel. D&Z",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. B. Mary, et al",
+   "grantor": "Lesley, Kenneth",
+   "kind": "Rel. D&Z",
+   "inst_date": "7 28 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "124",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. W. Lewis",
+   "grantor": "Lewis, Louise McWilliams",
+   "kind": "OG&M Z",
+   "inst_date": "6 17 81",
+   "file_date": "9 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tex oil operating Co.",
+   "grantor": "Lewis, James B.",
+   "kind": "Assign. OG",
+   "inst_date": "9 1 81",
+   "file_date": "9 11 81",
+   "file_time": "",
+   "book": "210",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tex oil operating Co.",
+   "grantor": "Lewis, James B.",
+   "kind": "Assign. OG&M Z",
+   "inst_date": "9 1 81",
+   "file_date": "9 11 81",
+   "file_time": "",
+   "book": "210",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Lewis, Milton Nick",
+   "kind": "R.O.E.",
+   "inst_date": "7 15 81",
+   "file_date": "10 20 81",
+   "file_time": "",
+   "book": "211",
+   "page": "380",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames Le-; handwriting is hard to read, so some entries are uncertain. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 879,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

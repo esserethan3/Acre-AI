@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 151,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dee R. Turnbow",
+   "grantor": "Empire Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "9 29 81",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lester Smith",
+   "grantor": "General Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "9 29 81",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ryland E. Dempster",
+   "grantor": "General Petroleum Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "9 29 81",
+   "file_date": "11 20 81",
+   "file_time": "",
+   "book": "212",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atlantic Oil Corp.",
+   "grantor": "Gulf Energy Producing Co.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "11 9 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nova Petroleum Corp.",
+   "grantor": "Gulf Energy Producing Co.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "11 9 81",
+   "file_date": "12 2 81",
+   "file_time": "",
+   "book": "212",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Geomar Corp., & Nor Corp., etal",
+   "grantor": "Geomar Corp., & Nor Corp., etal",
+   "kind": "Assign.",
+   "inst_date": "8 1 81",
+   "file_date": "12 11 81",
+   "file_time": "",
+   "book": "212",
+   "page": "715",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 103 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Handwriting is hard to read; the kind of instrument is partly illegible. The grantor and grantee columns are not split into surname and given name. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 716,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

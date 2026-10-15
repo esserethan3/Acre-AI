@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 79,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Taylor Ross Cross, Jr., et al",
+   "grantor": "Cross, Lee Ola",
+   "kind": "Gift Deed",
+   "inst_date": "10 18 83",
+   "file_date": "10 25 83",
+   "file_time": "",
+   "book": "233",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alice Ruth Grahon",
+   "grantor": "Cross, Lee Ola",
+   "kind": "Corr. Deed",
+   "inst_date": "10 18 83",
+   "file_date": "11 2 83",
+   "file_time": "",
+   "book": "233",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor Ross Cross, Jr., et al",
+   "grantor": "Cross, Lee Ola",
+   "kind": "Corr. Deed",
+   "inst_date": "10 18 83",
+   "file_date": "11 2 83",
+   "file_time": "",
+   "book": "233",
+   "page": "573",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Greg Ryan Cross, et al",
+   "grantor": "Cross, Lee Ola",
+   "kind": "Corr. Deed",
+   "inst_date": "10 18 83",
+   "file_date": "11 2 83",
+   "file_time": "",
+   "book": "233",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jesus Elias Garza, et ux",
+   "grantor": "Cross, et vir, Neta L.",
+   "kind": "W.D.",
+   "inst_date": "12 1 83",
+   "file_date": "12 7 83",
+   "file_time": "",
+   "book": "234",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "OR Investment Corp.",
+   "grantor": "Crow, et vir, Brenda E. Allred",
+   "kind": "Corr. W.D.",
+   "inst_date": "9 8 83",
+   "file_date": "2 16 84",
+   "file_time": "",
+   "book": "237",
+   "page": "439",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Crumpacker, II, W. Harry L.",
+   "kind": "Partial Assgn. O&G M. Lse.",
+   "inst_date": "2 17 84",
+   "file_date": "2 23 84",
+   "file_time": "",
+   "book": "237",
+   "page": "574",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert Paul Crosthwait",
+   "grantor": "Crosthwait, Lorena Burton",
+   "kind": "W.D.",
+   "inst_date": "2 22 84",
+   "file_date": "3 1 84",
+   "file_time": "",
+   "book": "237",
+   "page": "738",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lorena Burton Crosthwait",
+   "grantor": "Crosthwait, Robert Paul",
+   "kind": "W.D.",
+   "inst_date": "2 27 84",
+   "file_date": "3 9 84",
+   "file_time": "",
+   "book": "238",
+   "page": "264",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kyle Averitt",
+   "grantor": "Crosthwait, Lorena Burton",
+   "kind": "W.D.",
+   "inst_date": "3 15 84",
+   "file_date": "3 16 84",
+   "file_time": "",
+   "book": "238",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James D. Mitchell",
+   "grantor": "Crum, et al, Mary Ella",
+   "kind": "O&G Lse.",
+   "inst_date": "2 2 84",
+   "file_date": "3 20 84",
+   "file_time": "",
+   "book": "238",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred Bowlin, Trustee, et al",
+   "grantor": "Crosthwait, et al, Paul, Trustee",
+   "kind": "Amended Designation of Trustee",
+   "inst_date": "4 10 84",
+   "file_date": "4 11 84",
+   "file_time": "",
+   "book": "239",
+   "page": "207",
+   "remarks": "See Record; I.R. Nottie Mitchell Etc. Tr. Est."
+  },
+  {
+   "grantee": "R X Petroleum Corp.",
+   "grantor": "Crumpacker, et al, Harry L., II, Trustee",
+   "kind": "Partial Assgn. O&G Lse.",
+   "inst_date": "11 13 83",
+   "file_date": "4 30 84",
+   "file_time": "",
+   "book": "240",
+   "page": "10",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John D. Swallow",
+   "grantor": "Crockett, et vir, Dona Nell",
+   "kind": "O,G&M Lse.",
+   "inst_date": "3 1 84",
+   "file_date": "5 4 84",
+   "file_time": "",
+   "book": "240",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lewis & Atkins Oil & Gas, Inc.",
+   "grantor": "Crum, et al, Mary Ella",
+   "kind": "O&G Lse.",
+   "inst_date": "4 1 84",
+   "file_date": "5 10 84",
+   "file_time": "",
+   "book": "240",
+   "page": "372",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp.",
+   "grantor": "Crouch, J. H., Jr.",
+   "kind": "Easement",
+   "inst_date": "7 26 84",
+   "file_date": "8 20 84",
+   "file_time": "",
+   "book": "244",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed Hendrix, Successor Tr., et al",
+   "grantor": "Crumpacker, II, Harry L.",
+   "kind": "Assign.",
+   "inst_date": "5 25 84",
+   "file_date": "10 19 84",
+   "file_time": "",
+   "book": "246",
+   "page": "648",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ed Hendrix, Successor Trustee, et al",
+   "grantor": "Crumpacker, Harry L., II",
+   "kind": "Assign.",
+   "inst_date": "10 24 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "130",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosewood Resources (POC), Inc., et al",
+   "grantor": "Crockett, Dona Nell",
+   "kind": "Rental D/O",
+   "inst_date": "5 21 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hunter Petroleum Corp., et al",
+   "grantor": "Crouch, et al, J. H., Jr.",
+   "kind": "Tank Storage Lease Agt.",
+   "inst_date": "3 1 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Corp., Inc.",
+   "grantor": "Crouch, J. H., Jr.",
+   "kind": "R.N.E.",
+   "inst_date": "8 22 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "175",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57. Heading: Direct General Index to Deeds - Martin County, Texas. Remaining ruled lines are blank. Handwriting is hard to read; some names and kinds are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2261,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

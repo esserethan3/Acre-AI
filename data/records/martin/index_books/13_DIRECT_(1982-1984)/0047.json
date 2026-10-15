@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 47,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. Louis Renaud",
+   "grantor": "Brown, Trustee, et al, Venus B.",
+   "kind": "Ratification & O&G Lse.",
+   "inst_date": "12 13 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. Louis Renaud",
+   "grantor": "Brown, Alton, Trustee under the will",
+   "kind": "Ratification & O&G Lse.",
+   "inst_date": "12 13 84",
+   "file_date": "12 26 84",
+   "file_time": "",
+   "book": "249",
+   "page": "511",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Brown, Edgar, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "12 19 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "671",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 33 at top right. Only three lines are filled in; the rest of the page is blank. The 'Kind of instrument' cells are cramped and hard to read; the first two read approximately 'Ratification & O&G Lse.' and the third 'C/C Probate'. The grantor on line 2 is partly illegible ('Trustee under the will' is a best guess). No Hour/Min columns on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 477,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

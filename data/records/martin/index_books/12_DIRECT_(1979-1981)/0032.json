@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 32,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Borea, aus J.C.",
+   "kind": "Homest. Desig.",
+   "inst_date": "10 5 81",
+   "file_date": "10 26 81",
+   "file_time": "",
+   "book": "211",
+   "page": "497",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page numbered 25 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Only the first ruled line carries an entry; all other lines are blank. The grantor surname is hard to read (possibly 'Borea' or 'Bowen'), and the given name looks like 'J.C.' The handwritten 'aus' may be part of the surname or an alias marker. The acres/lot column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 247,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

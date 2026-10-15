@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 44,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Loretta Speare",
+   "grantor": "Bullard, James W.",
+   "kind": "Min. D.",
+   "inst_date": "9 21 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Santiago G. Flores",
+   "grantor": "Burk, Leon, Sr.",
+   "kind": "W. D.",
+   "inst_date": "9 10 81",
+   "file_date": "9 22 81",
+   "file_time": "",
+   "book": "210",
+   "page": "575",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil + Minerals Corp.",
+   "grantor": "Butchee, et vir, Bonnie Mae",
+   "kind": "Rel.",
+   "inst_date": "9 23 81",
+   "file_date": "10 6 81",
+   "file_time": "",
+   "book": "211",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Earnest Noel Rodgers, et al",
+   "grantor": "Bussell, et al, Zona Margaret, Indiv. + Ind. Exec.",
+   "kind": "Settlement agr.",
+   "inst_date": "2 17 81",
+   "file_date": "10 14 81",
+   "file_time": "",
+   "book": "211",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zona Margaret Bussell, et al",
+   "grantor": "Bussell, et al, Zona Margaret, Ind. Exec.",
+   "kind": "Min + Roy D.",
+   "inst_date": "8 1 81",
+   "file_date": "10 14 81",
+   "file_time": "",
+   "book": "211",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Burkett, Percy E. (a/k/a Pauline Bandy)",
+   "kind": "Affd. of Heirship",
+   "inst_date": "3 11 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blair Energy Joint Venture",
+   "grantor": "Burton, Johnnie Mae",
+   "kind": "O G+M Lse.",
+   "inst_date": "9 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lode Odis Burnett, Jr.",
+   "grantor": "Burnett, Kathryn Lena (Burnett)",
+   "kind": "Spec. W. D.",
+   "inst_date": "11 11 81",
+   "file_date": "12 22 81",
+   "file_time": "",
+   "book": "213",
+   "page": "55",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 37 of Direct General Index to Deeds, Martin County, Texas. Grantor surnames B (Bu-). Land description column reads 'See Record' on every line; acres column blank. No crossed-out lines. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 933,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

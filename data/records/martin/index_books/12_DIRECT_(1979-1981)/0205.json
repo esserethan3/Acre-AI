@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 205,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ellis-Kennett Properties, et al",
+   "grantor": "Kennett, et al, Laurence P.",
+   "kind": "Deed of Min. + Royalty",
+   "inst_date": "10 1 80",
+   "file_date": "10 10 80",
+   "file_time": "",
+   "book": "201",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc.",
+   "grantor": "King, Orville C.",
+   "kind": "O,G+M L.",
+   "inst_date": "9 22 80",
+   "file_date": "12 1 80",
+   "file_time": "",
+   "book": "202",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc.",
+   "grantor": "King, Donald",
+   "kind": "O,G+M L.",
+   "inst_date": "9 29 80",
+   "file_date": "12 1 80",
+   "file_time": "",
+   "book": "202",
+   "page": "278",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kennedy, Dee, Dec'd (Est. of)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "12 18 80",
+   "file_date": "12 23 80",
+   "file_time": "",
+   "book": "202",
+   "page": "795",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "King, et vir, Gelene",
+   "kind": "Change of Depositary",
+   "inst_date": "1 5 81",
+   "file_date": "1 19 81",
+   "file_time": "",
+   "book": "203",
+   "page": "270",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "King, et vir, Gelene",
+   "kind": "Change of Depositary",
+   "inst_date": "1 5 81",
+   "file_date": "1 19 81",
+   "file_time": "",
+   "book": "203",
+   "page": "272",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc.",
+   "grantor": "King, Tommie (Tmie King)",
+   "kind": "O,G+M L.",
+   "inst_date": "9 29 80",
+   "file_date": "2 20 81",
+   "file_time": "",
+   "book": "204",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc.",
+   "grantor": "King, Allen",
+   "kind": "O,G+M L.",
+   "inst_date": "9 29 80",
+   "file_date": "2 20 81",
+   "file_time": "",
+   "book": "204",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Key, Mary E., Dec'd",
+   "kind": "Probate",
+   "inst_date": "7 1 81",
+   "file_date": "7 2 81",
+   "file_time": "",
+   "book": "208",
+   "page": "451",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Kinls, et al, Alexander N., Applt-s-7",
+   "kind": "O,G+M L.",
+   "inst_date": "3 30 81",
+   "file_date": "7 27 81",
+   "file_time": "",
+   "book": "209",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., et al",
+   "grantor": "Kinls, et al, Alexander N., Applt-s-7 (Lillie Cruse Beasley, dec'd)",
+   "kind": "Ratification + Rental O,G",
+   "inst_date": "4 13 81",
+   "file_date": "8 31 81",
+   "file_time": "",
+   "book": "210",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kirley, Edna Dale, Indc: Est of",
+   "kind": "Affid.",
+   "inst_date": "11 3 80",
+   "file_date": "9 1 81",
+   "file_time": "",
+   "book": "210",
+   "page": "170",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "(Inter American Bank, Dallas, Inc.)",
+   "grantor": "Kendzior, et al, Nancy Cook",
+   "kind": "Affidavit Succ. Tr. Appoint",
+   "inst_date": "4 30 81",
+   "file_date": "9 11 81",
+   "file_time": "",
+   "book": "210",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc.",
+   "grantor": "King, et al, Margie E. By Gdn.",
+   "kind": "O,G+M L.",
+   "inst_date": "9 21 81",
+   "file_date": "10 20 81",
+   "file_time": "",
+   "book": "211",
+   "page": "384",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. P. Morrison, et al",
+   "grantor": "Kennedy, et al, Hall",
+   "kind": "Corr. Deed",
+   "inst_date": "2 17 76",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. P. Morrison, et al",
+   "grantor": "Kennedy, et al, J. E.",
+   "kind": "Corr. Deed",
+   "inst_date": "2 17 76",
+   "file_date": "10 28 81",
+   "file_time": "",
+   "book": "211",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "King, Joe L., Jr.",
+   "kind": "O,G+M L.",
+   "inst_date": "9 28 81",
+   "file_date": "12 3 81",
+   "file_time": "",
+   "book": "212",
+   "page": "544",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "King, Edith M.",
+   "kind": "O,G+M L.",
+   "inst_date": "9 28 81",
+   "file_date": "12 8 81",
+   "file_time": "",
+   "book": "212",
+   "page": "661",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 89. Heading: Direct General Index to Deeds, Martin County, Texas. Grantors in K section (Kennett through King). Columns for acres/lot and filing time are blank; Description column reads 'See Record' and is placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1920,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 96,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Floyd C. Dodson, Jr., et al",
+   "grantor": "Dodson, Lera",
+   "kind": "Deed of Gift",
+   "inst_date": "5 28 82",
+   "file_date": "6 10 82",
+   "file_time": "",
+   "book": "217",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R K Petroleum Corp",
+   "grantor": "Donnelly, W. J.",
+   "kind": "O.G.&M.L.",
+   "inst_date": "8 2 82",
+   "file_date": "8 20 82",
+   "file_time": "",
+   "book": "219",
+   "page": "416",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Aaron Donelson",
+   "grantor": "Donelson, Addie Leda",
+   "kind": "Power of Attorney",
+   "inst_date": "9 29 82",
+   "file_date": "10 4 82",
+   "file_time": "",
+   "book": "221",
+   "page": "13",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carolyn Mae Dodson, et al",
+   "grantor": "Dodson, et al, Harvey L.",
+   "kind": "Partition Agreement",
+   "inst_date": "11 17 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carolyn Mae Dodson, et al",
+   "grantor": "Dodson, et al, Carolyn Mae",
+   "kind": "Partition Agreement",
+   "inst_date": "11 17 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carolyn Mae Martin Dodson",
+   "grantor": "Dodson, Harvey L.",
+   "kind": "Min. D.",
+   "inst_date": "11 17 82",
+   "file_date": "12 6 82",
+   "file_time": "",
+   "book": "222",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlton Evans Brod, Exec., et al",
+   "grantor": "Donnelon, et al, Est. of Helen Evans, Dec'd",
+   "kind": "Assign",
+   "inst_date": "5 1 83",
+   "file_date": "5 24 83",
+   "file_time": "",
+   "book": "228",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Boyd",
+   "grantor": "Donnelly, W. J.",
+   "kind": "O.G.&M.L.",
+   "inst_date": "12 3 83",
+   "file_date": "1 25 84",
+   "file_time": "",
+   "book": "236",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc",
+   "grantor": "Doggett, Richard",
+   "kind": "R.W.E.",
+   "inst_date": "12 5 83",
+   "file_date": "1 31 84",
+   "file_time": "",
+   "book": "236",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCA Exploration, Inc.",
+   "grantor": "Donnelly, W. J.",
+   "kind": "O.G.&M.L.",
+   "inst_date": "5 23 84",
+   "file_date": "6 7 84",
+   "file_time": "",
+   "book": "241",
+   "page": "409",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 69. Heading: Direct General Index to Deeds, Martin County, Texas. Remainder of page blank. Several kind-of-instrument entries are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1077,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

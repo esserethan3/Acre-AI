@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 182,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Homer Lee Hull, et ux",
+   "grantor": "Hull, et al, Leslie C.",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Homer Lee Hull, et ux",
+   "grantor": "Hull, et al, Patsy",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Homer Lee Hull, et ux",
+   "grantor": "Hull, et al, Willie",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Homer Lee Hull, et ux",
+   "grantor": "Hull, et al, Carl Neil",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Homer Lee Hull, et ux",
+   "grantor": "Hull, et al, Stephen David",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Homer Lee Hull, et ux",
+   "grantor": "Hull, et al, Michael Clay",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Willie Leonard Hull",
+   "grantor": "Hull, et al, Leslie C.",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Willie Leonard Hull",
+   "grantor": "Hull, et al, Patsy",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Willie Leonard Hull",
+   "grantor": "Hull, et al, Carl Neil",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Willie Leonard Hull",
+   "grantor": "Hull, et al, Stephen David",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Willie Leonard Hull",
+   "grantor": "Hull, et al, Michael Clay",
+   "kind": "W D",
+   "inst_date": "12 8 80",
+   "file_date": "12 10 80",
+   "file_time": "",
+   "book": "202",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "Hulsey, Doda",
+   "kind": "Grant of Ease.",
+   "inst_date": "1 7 81",
+   "file_date": "1 23 81",
+   "file_time": "",
+   "book": "203",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. A. Jennings",
+   "grantor": "Hubbard, et ux, Walter C.",
+   "kind": "Assign. of Lse.",
+   "inst_date": "1 6 81",
+   "file_date": "2 4 81",
+   "file_time": "",
+   "book": "203",
+   "page": "586",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Huckaby, et ux, Floyd Z.",
+   "kind": "Assm L",
+   "inst_date": "1 23 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MG & Oil Corp",
+   "grantor": "Hughes, Billie C.",
+   "kind": "Rental Do",
+   "inst_date": "9 21 79",
+   "file_date": "4 22 81",
+   "file_time": "",
+   "book": "206",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op. Inc.",
+   "grantor": "Hull, Steven David",
+   "kind": "RW Ease",
+   "inst_date": "1 21 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "769",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Hull, Steve",
+   "kind": "O&G Lease",
+   "inst_date": "5 18 81",
+   "file_date": "5 27 81",
+   "file_time": "",
+   "book": "207",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leslie L. Carman",
+   "grantor": "Huff, et ux, Bob",
+   "kind": "W Deed",
+   "inst_date": "6 5 81",
+   "file_date": "6 5 81",
+   "file_time": "",
+   "book": "207",
+   "page": "567",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 69 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Printed columns include Description of Land and No. of Acres (blank); no hour/minute columns. Handwritten entries; some kinds of instrument are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1829,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

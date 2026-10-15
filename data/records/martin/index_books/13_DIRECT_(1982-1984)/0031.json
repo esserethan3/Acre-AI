@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 31,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Warren F. Johnston, et al",
+   "grantor": "Beatty, et al, Robert E.",
+   "kind": "Declaration + Dep of Land",
+   "inst_date": "4 29 83",
+   "file_date": "4 19 84",
+   "file_time": "",
+   "book": "239",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murphy H. Baxter, et al",
+   "grantor": "Beasley, et al, Ret",
+   "kind": "Lease Amendment",
+   "inst_date": "11 27 83",
+   "file_date": "4 24 84",
+   "file_time": "",
+   "book": "239",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Murphy D. Baxter, et al",
+   "grantor": "Beasley, et al, Betty",
+   "kind": "Lease Amendment",
+   "inst_date": "11 27 83",
+   "file_date": "4 24 84",
+   "file_time": "",
+   "book": "239",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wilson Oil & Cattle Co., et al",
+   "grantor": "Bedwell, Linda Marie",
+   "kind": "Ratif + RBO",
+   "inst_date": "4 19 84",
+   "file_date": "4 26 84",
+   "file_time": "",
+   "book": "239",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "David Bedingfield, et al",
+   "grantor": "Bedingfield, et al, David",
+   "kind": "M+M Lien",
+   "inst_date": "4 25 84",
+   "file_date": "4 25 84",
+   "file_time": "",
+   "book": "MML 8",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Natl Bk, Stanton, TX",
+   "grantor": "Bedingfield, David",
+   "kind": "Transfer of Lien",
+   "inst_date": "4 25 84",
+   "file_date": "4 25 84",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caswel Mineral, Ltd, et al",
+   "grantor": "Beal, et al, Barry, Partner",
+   "kind": "Mineral Deed + Assign of Lease",
+   "inst_date": "3 1 84",
+   "file_date": "5 18 84",
+   "file_time": "",
+   "book": "240",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Est of Dec'd",
+   "grantor": "Beal, Virginia M.",
+   "kind": "Ex. Probate Executed",
+   "inst_date": "11 4 82",
+   "file_date": "6 6 84",
+   "file_time": "",
+   "book": "241",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Republic Bank First Natl, Midland, Trustee, et al",
+   "grantor": "Beal, Barry L.",
+   "kind": "Assign",
+   "inst_date": "5 1 84",
+   "file_date": "6 22 84",
+   "file_time": "",
+   "book": "242",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Republic Bank First Natl, Midland, Trustee, et al",
+   "grantor": "Beal, Carlton Jr.",
+   "kind": "Assign",
+   "inst_date": "5 1 84",
+   "file_date": "6 22 84",
+   "file_time": "",
+   "book": "242",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In re: Estate of",
+   "grantor": "Beach, John Hartwell, aka Jack Beach, Dec'd",
+   "kind": "Probate",
+   "inst_date": "6 6 84",
+   "file_date": "6 27 84",
+   "file_time": "",
+   "book": "242",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In re: Estate of",
+   "grantor": "Beal, Virginia May, Dec'd",
+   "kind": "Letters Testamentary",
+   "inst_date": "6 18 84",
+   "file_date": "7 2 84",
+   "file_time": "",
+   "book": "242",
+   "page": "288",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones + Lyons",
+   "grantor": "Beckstead, Ginger Knudson",
+   "kind": "Rental D/O",
+   "inst_date": "5 7 84",
+   "file_date": "7 24 84",
+   "file_time": "",
+   "book": "243",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyle C. Doss",
+   "grantor": "Bell, Kelly, Jr.",
+   "kind": "O G M L",
+   "inst_date": "4 24 84",
+   "file_date": "10 11 84",
+   "file_time": "",
+   "book": "246",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Biggs, Frances (In re: W. H. Biggs, Dec'd)",
+   "kind": "Affid",
+   "inst_date": "9 20 84",
+   "file_date": "10 31 84",
+   "file_time": "",
+   "book": "247",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K. D. Taylor",
+   "grantor": "Bevill, et al Betty, Gustine Bevill",
+   "kind": "D&L",
+   "inst_date": "7 16 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosewood Resources (PAC, Inc.)",
+   "grantor": "Beckstead, Ginger Knudson",
+   "kind": "Rental D/O",
+   "inst_date": "11 19 84",
+   "file_date": "12 7 84",
+   "file_time": "",
+   "book": "248",
+   "page": "689",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Charl L Wiggins",
+   "grantor": "Bearden, Brice, aka Brice Parker",
+   "kind": "Min. Deed",
+   "inst_date": "12 8 84",
+   "file_date": "12 13 84",
+   "file_time": "",
+   "book": "249",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Capitol Electric Coop, Inc.",
+   "grantor": "Billingsley, James L.",
+   "kind": "R.W.E",
+   "inst_date": "5 4 83",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dyson Funds - 1980 Program Series Ins, Ltd, et al",
+   "grantor": "Beals, Robert E.",
+   "kind": "Declaration Dep of Int",
+   "inst_date": "6 15 83",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Beckstead, et al, Ginger Knudson",
+   "kind": "Affid of Possession Non-Developed",
+   "inst_date": "8 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "487",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 17 of Direct General Index to Deeds, Martin County, Texas. Line 'Beasley, et al, Betty J.' marked 'Error' was left out. Handwritten and hard to read; some values are best guesses. Grantor surnames beginning Be-/Bi-.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2240,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

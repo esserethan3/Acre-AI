@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 1,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form with no handwritten or typed entries. It is the index's 'First Search Frequently Occurring Names Below' sheet (Cott Universal Index No. 1-4, made by The Cott Index Company, Columbus, Ohio). It has ruled blocks with columns headed Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each paired with a PAGE column. On the right is a 'Key Table for Mixed Names' that lists letter groups with page numbers: A (Aa-Af, p.1 through At-Az, p.9), Ba, Be, Bi, Bl, Bo, Br, Bu, By, Ca, Ce-Ch, Ci, Cl, Co, Cr, Cu-Cy, Da, De, Di, Do, Dr, Du, Dw, Dy, up to page 75. The right edge is marked 'A to D, Corporations, Firms and Special'. The footer reads 'Assign additional set out Names to succeeding ODD numbered pages'. The page does not have the grantor/grantee columns described, and no entries or crossed-out lines appear.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 392,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

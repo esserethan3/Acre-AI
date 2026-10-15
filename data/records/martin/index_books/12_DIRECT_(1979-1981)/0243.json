@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 243,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "McGregor, Anne",
+   "kind": "Oil & Gas Lse",
+   "inst_date": "10 17 78",
+   "file_date": "1 18 79",
+   "file_time": "",
+   "book": "183",
+   "page": "290",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "McGregor, Anne",
+   "kind": "Ratif. & Rev DD",
+   "inst_date": "12 4 78",
+   "file_date": "1 18 79",
+   "file_time": "",
+   "book": "185",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "McGregor, Anne, Mrs",
+   "kind": "Oil & Gas Lse",
+   "inst_date": "5 2 79",
+   "file_date": "8 27 79",
+   "file_time": "",
+   "book": "187",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Threshold Development Co, et al",
+   "grantor": "McGilvray, et al, Alexander C.",
+   "kind": "Stip. of Int.",
+   "inst_date": "5 1 79",
+   "file_date": "9 24 79",
+   "file_time": "",
+   "book": "187",
+   "page": "664",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "MGF Oil Corp",
+   "grantor": "McGregor, Anne, Mrs",
+   "kind": "Oil & Gas Lse",
+   "inst_date": "11 9 79",
+   "file_date": "12 5 79",
+   "file_time": "",
+   "book": "190",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co",
+   "grantor": "McGinsey, et al, Robert J.",
+   "kind": "Oil & Gas Lse",
+   "inst_date": "2 28 80",
+   "file_date": "3 28 80",
+   "file_time": "",
+   "book": "194",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co",
+   "grantor": "McGregor, Ruby Jo",
+   "kind": "O,G&M L",
+   "inst_date": "10 1 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co, et al",
+   "grantor": "McGregor, Ruby Jo",
+   "kind": "R.D.O.",
+   "inst_date": "10 1 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "155",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Several kind-of-instrument entries are hard to read (e.g. 'Oil & Gas Lse' guesses). No hour/min column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 879,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

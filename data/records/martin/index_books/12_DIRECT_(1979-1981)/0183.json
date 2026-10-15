@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 183,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chalfant, Mager & Clifton, Inc, et al",
+   "grantor": "Hunt, Billie Smith",
+   "kind": "Partial Lst DO",
+   "inst_date": "2 9 79",
+   "file_date": "2 26 79",
+   "file_time": "",
+   "book": "184",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Hunt, et al, Robert R.",
+   "kind": "Designs Ratifies",
+   "inst_date": "4 4 79",
+   "file_date": "4 16 79",
+   "file_time": "",
+   "book": "185",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Hunt, et al, Janie",
+   "kind": "Designs Ratifies DO",
+   "inst_date": "4 4 79",
+   "file_date": "4 16 79",
+   "file_time": "",
+   "book": "185",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Hunt, et al, Robert R.",
+   "kind": "Designs Ratifies DO",
+   "inst_date": "4 4 79",
+   "file_date": "4 16 79",
+   "file_time": "",
+   "book": "185",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Oil & Gas Corp, et al",
+   "grantor": "Hunt, et al, Janie",
+   "kind": "Designs Ratifies DO",
+   "inst_date": "4 4 79",
+   "file_date": "4 16 79",
+   "file_time": "",
+   "book": "185",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corp",
+   "grantor": "Huse, Reinhardt A.",
+   "kind": "O&G M L",
+   "inst_date": "3 13 79",
+   "file_date": "4 24 79",
+   "file_time": "",
+   "book": "185",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gulf Oil Corp, et al",
+   "grantor": "Huse, Reinhardt A.",
+   "kind": "Rental DO",
+   "inst_date": "3 14 79",
+   "file_date": "4 24 79",
+   "file_time": "",
+   "book": "185",
+   "page": "206",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Hunt, Robert R. (Inc. Robert R. Hunt Farms, Inc.)",
+   "kind": "Resolution",
+   "inst_date": "3 7 80",
+   "file_date": "3 10 80",
+   "file_time": "",
+   "book": "193",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leal Oil Co.",
+   "grantor": "Hunt, L. C.",
+   "kind": "O&G M L",
+   "inst_date": "2 26 80",
+   "file_date": "3 12 80",
+   "file_time": "",
+   "book": "193",
+   "page": "799",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co. Inc.",
+   "grantor": "Hunter, L. S.",
+   "kind": "O&G M L",
+   "inst_date": "3 12 80",
+   "file_date": "3 26 80",
+   "file_time": "",
+   "book": "194",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sadow Oil Co.",
+   "grantor": "Huntley, et al, Robert L",
+   "kind": "Assign O&G L",
+   "inst_date": "2 28 80",
+   "file_date": "3 28 80",
+   "file_time": "",
+   "book": "194",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Larry Martin, et ux",
+   "grantor": "Huse, Reinhardt A.",
+   "kind": "WD",
+   "inst_date": "4 7 80",
+   "file_date": "4 28 80",
+   "file_time": "",
+   "book": "196",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc.",
+   "grantor": "Hunt, L. C.",
+   "kind": "O&G M L",
+   "inst_date": "5 23 80",
+   "file_date": "7 14 80",
+   "file_time": "",
+   "book": "198",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Leal Oil Co.",
+   "grantor": "Hurt, et ux, H. H. Jr.",
+   "kind": "O&G M L",
+   "inst_date": "11 6 79",
+   "file_date": "5 28 81",
+   "file_time": "",
+   "book": "207",
+   "page": "449",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 71 of Direct General Index to Deeds, Martin County, Texas. Grantor split into surname/given columns. Kind-of-instrument entries are hard to read; some are partly overwritten. Description column reads 'See Record' on every line (put in remarks). No filing times given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1511,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

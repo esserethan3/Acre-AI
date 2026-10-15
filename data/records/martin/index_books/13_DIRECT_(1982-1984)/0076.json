@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 76,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John L. Cox, etal",
+   "grantor": "Cox, John L., et al.",
+   "kind": "Assign.",
+   "inst_date": "3 1 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alpine Oil Co.",
+   "grantor": "Cox, John L.",
+   "kind": "Assign. O&G L",
+   "inst_date": "9 20 84",
+   "file_date": "9 24 84",
+   "file_time": "",
+   "book": "245",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kentex Mineral Co.",
+   "grantor": "Cox, et al, John L.",
+   "kind": "Release O&G Lse",
+   "inst_date": "3 16 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kentex Mineral Co.",
+   "grantor": "Cox, et al., James R.",
+   "kind": "Release O&G Lse",
+   "inst_date": "3 16 84",
+   "file_date": "10 18 84",
+   "file_time": "",
+   "book": "246",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wyle C. Dose",
+   "grantor": "Cox, et al, L. N.",
+   "kind": "OG&M Lse",
+   "inst_date": "8 14 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "431",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Cox, Eula Susan",
+   "kind": "OG&M Lse",
+   "inst_date": "10 20 84",
+   "file_date": "1 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "342",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Elrod, et al",
+   "grantor": "Cox, et al, John L.",
+   "kind": "Partial Rel. O&G Lse",
+   "inst_date": "11 9 84",
+   "file_date": "12 5 84",
+   "file_time": "",
+   "book": "248",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joe Elrod, et al",
+   "grantor": "Cox, et al, James R.",
+   "kind": "Partial Rel. O&G Lse",
+   "inst_date": "11 9 84",
+   "file_date": "12 5 84",
+   "file_time": "",
+   "book": "248",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Seymour Oil Co., etal",
+   "grantor": "Corbry, et al, Marion, Co-trustee",
+   "kind": "Assign.",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Seymour Oil Co., etal",
+   "grantor": "Corbry, et al, Elvis, Co-trustee",
+   "kind": "Assign.",
+   "inst_date": "10 5 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "248",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Cox Trust, et al, Lloyd E., Jr.",
+   "kind": "OG&M Lse",
+   "inst_date": "10 23 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Cox Trust, et al, Harold Lee",
+   "kind": "OG&M Lse",
+   "inst_date": "10 23 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Cox, John W.",
+   "kind": "OG&M Lse",
+   "inst_date": "10 15 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "20",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Cox, Glen",
+   "kind": "R.O.E",
+   "inst_date": "7 7 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Cox, Bob",
+   "kind": "R.O.E",
+   "inst_date": "5 6 83",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern Gas Products Co.",
+   "grantor": "Cowden, Lynn Franklin",
+   "kind": "Pipeline Easement",
+   "inst_date": "11 28 84",
+   "file_date": "12 17 84",
+   "file_time": "",
+   "book": "249",
+   "page": "298",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, et al.",
+   "grantor": "Cowden, et al, Frank",
+   "kind": "Commingling agreement",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, et al.",
+   "grantor": "Cowden, et al, Courtney",
+   "kind": "Commingling agreement",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt, et al.",
+   "grantor": "Cowden, et al, Elizabeth Ann",
+   "kind": "Commingling agreement",
+   "inst_date": "4 25 62",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "461",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53 handwritten top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames Cox to Cowden. Description column 'See Record' used; acreage column blank. Handwriting is difficult, some readings uncertain. Lower part of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2001,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

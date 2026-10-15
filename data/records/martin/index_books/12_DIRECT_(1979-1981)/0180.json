@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 180,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Houston Oil & Minerals Corp",
+   "grantor": "House, Charles",
+   "kind": "Assign. O&G",
+   "inst_date": "4 22 81",
+   "file_date": "7 16 81",
+   "file_time": "",
+   "book": "208",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clyde R. Harris",
+   "grantor": "House, et al, B. L., a-i-f",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "6 8 81",
+   "file_date": "9 29 81",
+   "file_time": "",
+   "book": "209",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palomino Oil Co.",
+   "grantor": "Hopper, et al, Jewell Mack",
+   "kind": "OG&MX",
+   "inst_date": "5 20 81",
+   "file_date": "7 30 81",
+   "file_time": "",
+   "book": "209",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank J. Hourigan, et ux",
+   "grantor": "Hourigan, et al, Hazel, Exx.",
+   "kind": "Qc Deed",
+   "inst_date": "6 29 81",
+   "file_date": "8 4 81",
+   "file_time": "",
+   "book": "209",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank J. Hourigan, et ux",
+   "grantor": "Hourigan, et al, John, Dec'd",
+   "kind": "Qc Deed",
+   "inst_date": "6 29 81",
+   "file_date": "8 4 81",
+   "file_time": "",
+   "book": "209",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Hourigan, et ux, Frank J.",
+   "kind": "OG&MX",
+   "inst_date": "8 13 81",
+   "file_date": "8 20 81",
+   "file_time": "",
+   "book": "209",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Alex Haggard, et ux",
+   "grantor": "Howell, Willie Mae",
+   "kind": "W.D.",
+   "inst_date": "8 21 81",
+   "file_date": "8 25 81",
+   "file_time": "",
+   "book": "210",
+   "page": "39",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Brown, Jr.",
+   "grantor": "Howard, et al, Kathy",
+   "kind": "Ratif. & Rental O/G Lse",
+   "inst_date": "9 15 81",
+   "file_date": "9 17 81",
+   "file_time": "",
+   "book": "210",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irma Mae House, et al",
+   "grantor": "House, et al, Joy Dee",
+   "kind": "Agrmt",
+   "inst_date": "9 4 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Irma Mae House, et al",
+   "grantor": "House, et al, Irma Mae",
+   "kind": "Agrmt",
+   "inst_date": "9 4 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Houston, et ux, Bob",
+   "kind": "OG&MX",
+   "inst_date": "10 5 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "121",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Howe, Mrs. Stella Hix",
+   "kind": "Ratif. & Rental O/G Lse",
+   "inst_date": "1 30 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "North E. Whitworth, et al",
+   "grantor": "Howe, Mrs. Stella Hix",
+   "kind": "Ratif. & Rental O/G Lse",
+   "inst_date": "3 17 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn Holloway, et ux",
+   "grantor": "Houston, A. L.",
+   "kind": "W.D.",
+   "inst_date": "10 14 81",
+   "file_date": "10 23 81",
+   "file_time": "",
+   "book": "211",
+   "page": "473",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil & Gas Corp.",
+   "grantor": "House, et al, B. L., a-i-f",
+   "kind": "Assign. O/G Lse",
+   "inst_date": "8 6 81",
+   "file_date": "10 26 81",
+   "file_time": "",
+   "book": "211",
+   "page": "493",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Blake Oil & Gas Corp.",
+   "grantor": "House, et al, B. L., a-i-f",
+   "kind": "Assign. O/G Lse",
+   "inst_date": "8 6 81",
+   "file_date": "10 26 81",
+   "file_time": "",
+   "book": "211",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn D. Madison, et ux",
+   "grantor": "Howard, Homer D.",
+   "kind": "W.D.",
+   "inst_date": "12 15 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn D. Madison, et ux",
+   "grantor": "Howard, Homer Don - Bunsee Lu Walters, Pgfn. Master",
+   "kind": "W.D.",
+   "inst_date": "12 15 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn D. Madison, et ux",
+   "grantor": "Howard, et al, Homer D.",
+   "kind": "Consent to Sale",
+   "inst_date": "12 21 81",
+   "file_date": "12 21 81",
+   "file_time": "",
+   "book": "213",
+   "page": "45",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 67 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries, surnames Hou-How. Many readings uncertain. Description column says 'See Record' on every line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2033,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WXhzaZHx4VyEjXxvAondpZ"
+ },
+ "read": "2026-10-15 05:05"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 111,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. N. Woody, Jr.",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "WD",
+   "inst_date": "2 11 81",
+   "file_date": "2 24 81",
+   "file_time": "",
+   "book": "204",
+   "page": "327",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. O. Anderson",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "WD",
+   "inst_date": "3 4 81",
+   "file_date": "3 12 81",
+   "file_time": "",
+   "book": "204",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elma Nichols",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "WD",
+   "inst_date": "3 10 81",
+   "file_date": "3 12 81",
+   "file_time": "",
+   "book": "204",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Esperanza Southwest Partnership",
+   "grantor": "Esperanza Energy Corp.",
+   "kind": "Assign. O&G L",
+   "inst_date": "1 1 81",
+   "file_date": "4 14 81",
+   "file_time": "",
+   "book": "206",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "LK Petroleum Corp., et al",
+   "grantor": "Exchange Oil & Gas Corp., et al",
+   "kind": "O&G L",
+   "inst_date": "5 4 81",
+   "file_date": "6 18 81",
+   "file_time": "",
+   "book": "208",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Oil & Gas Co., et al",
+   "grantor": "Exxon Corp., et al",
+   "kind": "Assign.",
+   "inst_date": "4 30 81",
+   "file_date": "7 10 81",
+   "file_time": "",
+   "book": "208",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co., et al",
+   "grantor": "Enterprise West Texas Pipeline Co., et al",
+   "kind": "Power Atty.",
+   "inst_date": "5 19 81",
+   "file_date": "8 10 81",
+   "file_time": "",
+   "book": "209",
+   "page": "429",
+   "remarks": "Cop. See Record"
+  },
+  {
+   "grantee": "J. E. Hamel",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "Cert. N.D.",
+   "inst_date": "7 15 81",
+   "file_date": "8 13 81",
+   "file_time": "",
+   "book": "209",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Helen Lemon",
+   "grantor": "Equitable Life Assurance Society of the U.S.",
+   "kind": "Subord. Agreem.",
+   "inst_date": "4 29 81",
+   "file_date": "8 17 81",
+   "file_time": "",
+   "book": "209",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Helen Lemon",
+   "grantor": "Equitable Life Assurance Society of the U.S.",
+   "kind": "Subord. Agreem.",
+   "inst_date": "4 29 81",
+   "file_date": "8 17 81",
+   "file_time": "",
+   "book": "209",
+   "page": "628",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. L. Yates",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "N.D.",
+   "inst_date": "8 11 81",
+   "file_date": "8 17 81",
+   "file_time": "",
+   "book": "209",
+   "page": "636",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. A. Nichols, et ux",
+   "grantor": "Exxon Corp., et al",
+   "kind": "Rel. Lien",
+   "inst_date": "8 6 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp., et al",
+   "grantor": "Exxon Corp., et al",
+   "kind": "Ratif. of O&G+Mz",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp., et al",
+   "grantor": "Exxon Corp., et al",
+   "kind": "Ratif. of O&G+Mz",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp., et al",
+   "grantor": "Exxon Co., U.S.A., et al",
+   "kind": "Ratif. of O&G+Mz",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp., et al",
+   "grantor": "Exxon Co., U.S.A., et al",
+   "kind": "Ratif. of O&G+Mz",
+   "inst_date": "9 21 81",
+   "file_date": "10 12 81",
+   "file_time": "",
+   "book": "211",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Margaret Ann Lester",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "N.D.",
+   "inst_date": "10 19 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D. D. Clardy",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "N.D.",
+   "inst_date": "10 19 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dewayne Davis",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "N.D.",
+   "inst_date": "11 9 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. R. Coffy",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "N.D.",
+   "inst_date": "11 9 81",
+   "file_date": "11 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "337",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Melvin Caldwell",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "N.D.",
+   "inst_date": "11 9 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L.D.S. Properties, Inc.",
+   "grantor": "Edeess, Inc., et al",
+   "kind": "Min D.",
+   "inst_date": "8 31 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "101",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 99 at top right. Land description column reads 'See Record' on each line; acres column blank. No filing time column present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2269,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

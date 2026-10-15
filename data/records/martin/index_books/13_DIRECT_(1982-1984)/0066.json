@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 66,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John I. Christon, Sr.",
+   "grantor": "Christon, Jr., et ux, John I.",
+   "kind": "W.D.",
+   "inst_date": "6 5 84",
+   "file_date": "6 7 84",
+   "file_time": "",
+   "book": "241",
+   "page": "430",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heart O'Texas Savings Assn., et al",
+   "grantor": "Childress, et al, James L., Sub-Trustee",
+   "kind": "Sub-Trustee Deed & Appt.",
+   "inst_date": "7 3 84",
+   "file_date": "7 10 84",
+   "file_time": "",
+   "book": "243",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Christensen, Douglas H.",
+   "kind": "Assign. O&G L",
+   "inst_date": "6 29 84",
+   "file_date": "7 13 84",
+   "file_time": "",
+   "book": "242",
+   "page": "564",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jones & Lyons, et al",
+   "grantor": "Christensen, Harolyn Adams",
+   "kind": "Rental D&O",
+   "inst_date": "6 5 84",
+   "file_date": "7 24 84",
+   "file_time": "",
+   "book": "243",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Cheesman, Charles L., Jr., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "7 12 84",
+   "file_date": "8 1 84",
+   "file_time": "",
+   "book": "243",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William M. Brown",
+   "grantor": "Childress, J. Frank",
+   "kind": "Ratif. of O&G Lse",
+   "inst_date": "6 19 84",
+   "file_date": "8 9 84",
+   "file_time": "",
+   "book": "244",
+   "page": "126",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William M. Brown",
+   "grantor": "Childress, William Ross",
+   "kind": "Ratif. of O&G Lse",
+   "inst_date": "7 20 84",
+   "file_date": "8 9 84",
+   "file_time": "",
+   "book": "244",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "William M. Brown",
+   "grantor": "Childress, William R.",
+   "kind": "Ratif. O&G Lse",
+   "inst_date": "7 5 84",
+   "file_date": "8 9 84",
+   "file_time": "",
+   "book": "244",
+   "page": "134",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyle C. Doss",
+   "grantor": "Childers, Jane M.",
+   "kind": "O&G Lse",
+   "inst_date": "4 24 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "489",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brody Jenkins",
+   "grantor": "Chapman, Bernie",
+   "kind": "W.D.",
+   "inst_date": "10 4 84",
+   "file_date": "10 5 84",
+   "file_time": "",
+   "book": "246",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cheesman Family, Oil & Gas Venture",
+   "grantor": "Cheesman, et al, Margaret W., Trs. + Co-Trustee",
+   "kind": "Assign.",
+   "inst_date": "1 1 85",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cheesman Family, Oil & Gas Venture",
+   "grantor": "Cheesman, et al, Dale C., Est. Trust, Jr.",
+   "kind": "Assign.",
+   "inst_date": "1 1 85",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cheesman Family, Oil & Gas Venture",
+   "grantor": "Cheesman, et al, Dale C., Co-Trustee",
+   "kind": "Assign.",
+   "inst_date": "1 1 85",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cheesman Family, Oil & Gas Venture",
+   "grantor": "Cheesman, et al, Margaret W., Trs.",
+   "kind": "Assign.",
+   "inst_date": "1 1 85",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "508",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cheesman Family, Oil & Gas Venture",
+   "grantor": "Cheesman, et al, Dale C., Jr., Co-Trustee",
+   "kind": "Assign.",
+   "inst_date": "1 1 85",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "508",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cheesman Family, Oil & Gas Venture",
+   "grantor": "Cheesman, et al, Dale C. Estate Trust",
+   "kind": "Assign.",
+   "inst_date": "1 1 85",
+   "file_date": "10 15 84",
+   "file_time": "",
+   "book": "246",
+   "page": "508",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Childress, Mary Jess, Dec'd",
+   "kind": "Inheritance Tax Receipt",
+   "inst_date": "10 11 84",
+   "file_date": "10 23 84",
+   "file_time": "",
+   "book": "246",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Chandler, W. L.",
+   "kind": "Affid. of Non-Develop. & Non-Prod.",
+   "inst_date": "10 17 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcial Chapa, Jr., et ux",
+   "grantor": "Chapa, Marcial aka Marshall Chapa, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 10 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Christensen, et al, Harolyn Adams",
+   "kind": "Affid. of Possession & Non-Develop.",
+   "inst_date": "8 24 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "487",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 45 handwritten top right. Handwriting is hard to read; some names and kinds are approximate. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2181,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

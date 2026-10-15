@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 56,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Conrad Lloyd, etal",
+   "grantor": "Chastain, et ux, J. H., Jr.",
+   "kind": "W.D.",
+   "inst_date": "8 21 81",
+   "file_date": "8 26 81",
+   "file_time": "",
+   "book": "210",
+   "page": "43",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eddie C. Cook, et ux",
+   "grantor": "Christie, et ux, Warren S.",
+   "kind": "W.D.",
+   "inst_date": "9 1 81",
+   "file_date": "9 3 81",
+   "file_time": "",
+   "book": "210",
+   "page": "227",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Brown, Jr.",
+   "grantor": "Chandler, William E.",
+   "kind": "Ratif + Rental Dd",
+   "inst_date": "9 15 81",
+   "file_date": "9 17 81",
+   "file_time": "",
+   "book": "210",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Brown, Jr.",
+   "grantor": "Chandler, etal, Wayne, Jr.",
+   "kind": "Ratif + Rental Dd",
+   "inst_date": "9 15 81",
+   "file_date": "9 17 81",
+   "file_time": "",
+   "book": "210",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Brown, Jr.",
+   "grantor": "Chandler, E. H.",
+   "kind": "Ratif + Rental Dd",
+   "inst_date": "9 3 81",
+   "file_date": "9 17 81",
+   "file_time": "",
+   "book": "210",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Brown, Jr.",
+   "grantor": "Childress, William A.",
+   "kind": "Ratif + Rental Dd",
+   "inst_date": "6 22 81",
+   "file_date": "9 17 81",
+   "file_time": "",
+   "book": "210",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "the Est of Lucy Withers Armour (dec'd)",
+   "grantor": "Chambers, R. E.",
+   "kind": "Partial Assign. of Ptnx",
+   "inst_date": "8 30 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "211",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "the Est of Lucy Withers Armour, (dec'd)",
+   "grantor": "Chambers, R. E.",
+   "kind": "Partial Assign. of Ptnx",
+   "inst_date": "8 26 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "211",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Verna Jo Martin (nee Milam), etal",
+   "grantor": "Chilton, etal, Jim, Ind. & W. Exec",
+   "kind": "QCD",
+   "inst_date": "10 16 81",
+   "file_date": "10 21 81",
+   "file_time": "",
+   "book": "211",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Verna Jo Martin (nee Milam), etal",
+   "grantor": "Chilton, etal, Est. of Roy",
+   "kind": "QCD",
+   "inst_date": "10 16 81",
+   "file_date": "10 21 81",
+   "file_time": "",
+   "book": "211",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Verna Jo Martin (nee Milam), etal",
+   "grantor": "Chilton, etal, Est. of Jessie Lee",
+   "kind": "QCD",
+   "inst_date": "10 16 81",
+   "file_date": "10 21 81",
+   "file_time": "",
+   "book": "211",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Linda Snyder Hill",
+   "grantor": "Chesnutt, Mary Louise Snyder",
+   "kind": "County Ct of Mix Dr",
+   "inst_date": "7 1 81",
+   "file_date": "12 28 81",
+   "file_time": "",
+   "book": "213",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kenneth Holcombe, et ux",
+   "grantor": "Church, et ux, Douglas",
+   "kind": "W.D.",
+   "inst_date": "12 29 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "197",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas, page number 45 at top right. Entries are alphabetical under C. The kind-of-instrument entries on several lines are partly illegible, so those readings are uncertain. There is no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1452,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

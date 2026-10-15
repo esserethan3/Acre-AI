@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 33,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "John E. Hanson",
+   "grantor": "Bethea, et al, Anne J.",
+   "kind": "O&G Lse",
+   "inst_date": "6 14 84",
+   "file_date": "7 25 84",
+   "file_time": "",
+   "book": "243",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill",
+   "grantor": "Bennett, et al, Jean Elmer",
+   "kind": "O&G Lse",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. Wayne Gill, et al",
+   "grantor": "Bennett, et al, Jean Elmer",
+   "kind": "Ratif. & Ext. Lse",
+   "inst_date": "6 19 84",
+   "file_date": "9 6 84",
+   "file_time": "",
+   "book": "245",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Fort Worth National Bank, Successor Ind Exec, et al",
+   "grantor": "Berry, et al, Carolyn Cox",
+   "kind": "Partial Rel O&G Lse",
+   "inst_date": "9 5 84",
+   "file_date": "9 7 84",
+   "file_time": "",
+   "book": "245",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "3-M Energy Corp, et al",
+   "grantor": "Berry, et al, Orrin H., III, A-I-F",
+   "kind": "Assign",
+   "inst_date": "8 30 84",
+   "file_date": "9 21 84",
+   "file_time": "",
+   "book": "245",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas H. Christensen",
+   "grantor": "Bittle, et al, Jetta Louise",
+   "kind": "O&G Lse",
+   "inst_date": "10 1 84",
+   "file_date": "10 2 84",
+   "file_time": "",
+   "book": "246",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eagle Oil & Gas Co.",
+   "grantor": "Berg, et al, Harold C., Exec.",
+   "kind": "Mineral Deed, Oil & Gas Lease, Conveyance",
+   "inst_date": "7 24 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eagle Oil & Gas Co.",
+   "grantor": "Berg, et al, Est. of Gordon G., Dec'd",
+   "kind": "Mineral Deed, Oil & Gas Lease, Conveyance",
+   "inst_date": "7 24 84",
+   "file_date": "10 29 84",
+   "file_time": "",
+   "book": "247",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deborah Smith Bench, et al",
+   "grantor": "Bench, et al, Dick",
+   "kind": "Assign. Int.",
+   "inst_date": "11 15 79",
+   "file_date": "10 30 84",
+   "file_time": "",
+   "book": "247",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deborah Smith Bench, et al",
+   "grantor": "Bench, et al, Deborah Smith",
+   "kind": "Assign. Int.",
+   "inst_date": "11 15 79",
+   "file_date": "10 30 84",
+   "file_time": "",
+   "book": "247",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Bissell, et al, Irula Mae, A-I-F",
+   "kind": "O&G Lse",
+   "inst_date": "10 22 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Citation Oil & Gas Corp.",
+   "grantor": "Berry, Trust, et al, Zz Ray",
+   "kind": "O&G Lse",
+   "inst_date": "10 23 84",
+   "file_date": "12 10 84",
+   "file_time": "",
+   "book": "249",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Getty Oil Co.",
+   "grantor": "Bergman, Wm. R.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "11 19 84",
+   "file_date": "12 18 84",
+   "file_time": "",
+   "book": "249",
+   "page": "312",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Barbara A. Gussin",
+   "grantor": "Bissell, Irula Mae",
+   "kind": "Gas Lowgetts",
+   "inst_date": "10 6 77",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Bissell, et al, Irula Mae, A-I-F",
+   "kind": "Ratif. & Lse",
+   "inst_date": "12 13 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the matter of the Estate of",
+   "grantor": "Bernson, Franklin E., Dec'd",
+   "kind": "Letters Testamentary, Auth. Copy",
+   "inst_date": "12 27 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "633",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the matter of the Estate of",
+   "grantor": "Bernson, Franklin E., Dec'd",
+   "kind": "Auth. Copy Inventory Will etc.",
+   "inst_date": "12 27 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "642",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the matter of the Estate of",
+   "grantor": "Bernson, Franklin E., Dec'd",
+   "kind": "Auth. Copy Letters Testamentary",
+   "inst_date": "12 27 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the matter of the Estate of",
+   "grantor": "Bernson, Franklin E., Dec'd",
+   "kind": "Auth. Copy Order Prob. Will etc.",
+   "inst_date": "12 19 84",
+   "file_date": "12 31 84",
+   "file_time": "",
+   "book": "249",
+   "page": "649",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; many readings of kinds and names are uncertain. No filing time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 2125,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

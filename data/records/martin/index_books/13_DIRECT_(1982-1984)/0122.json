@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 122,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Northern Gas Products",
+   "grantor": "Eddon Corp",
+   "kind": "Memo. Existing Contract Agmt.?",
+   "inst_date": "7 24 84",
+   "file_date": "11 2 84",
+   "file_time": "",
+   "book": "247",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Costey Resources, Inc.",
+   "grantor": "Earl C. Bruno's Sons, et al.",
+   "kind": "Partial Assign. ? PD's to Lse?",
+   "inst_date": "10 24 84",
+   "file_date": "11 6 84",
+   "file_time": "",
+   "book": "247",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lumberton Production Co., Inc., et al",
+   "grantor": "Exchange Oil + Gas Corp., et al",
+   "kind": "O&G L",
+   "inst_date": "10 8 84",
+   "file_date": "11 13 84",
+   "file_time": "",
+   "book": "247",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joel Dewitt Davis, et al",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "11 16 84",
+   "file_date": "12 4 84",
+   "file_time": "",
+   "book": "248",
+   "page": "536",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evmac Oil Corp., et al",
+   "grantor": "Evmac Oil Corp., et al",
+   "kind": "Arts. of Merger ?",
+   "inst_date": "11 2 84",
+   "file_date": "12 3 84",
+   "file_time": "",
+   "book": "248",
+   "page": "526",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elter Royalty, Inc.",
+   "grantor": "Elter, Ltd., et al",
+   "kind": "Assign. ORR",
+   "inst_date": "12 1 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Elter Royalty, Inc.",
+   "grantor": "Elter Royalty, Inc.",
+   "kind": "Assign. ORR",
+   "inst_date": "12 1 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dick Cummings",
+   "grantor": "Evergreen Cemetery Assn.",
+   "kind": "W.D.",
+   "inst_date": "11 11 84",
+   "file_date": "12 21 84",
+   "file_time": "",
+   "book": "249",
+   "page": "503",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas; page number 99 at top right. Only 8 lines are filled; the rest of the page is blank. Kind-of-instrument entries on several lines are cramped and hard to read, so those readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 916,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

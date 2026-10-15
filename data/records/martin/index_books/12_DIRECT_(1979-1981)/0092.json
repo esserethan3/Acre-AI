@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 92,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Permian Corp.",
+   "grantor": "Driggers, J W.",
+   "kind": "Easement",
+   "inst_date": "3 3 79",
+   "file_date": "3 29 79",
+   "file_time": "",
+   "book": "184",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. S. Blocker, Exec. J.H. Blocker Est.",
+   "grantor": "Drake, Jack L.",
+   "kind": "Q.C.D.",
+   "inst_date": "2 19 80",
+   "file_date": "2 25 80",
+   "file_time": "",
+   "book": "193",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., etal",
+   "grantor": "Drum, etal, Gay Nell W.",
+   "kind": "Ratif. & Rest DO",
+   "inst_date": "3 13 81",
+   "file_date": "4 9 81",
+   "file_time": "",
+   "book": "205",
+   "page": "787",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co.",
+   "grantor": "Drum, etal, Gay Nell W.",
+   "kind": "O&M L",
+   "inst_date": "3 12 81",
+   "file_date": "4 9 81",
+   "file_time": "",
+   "book": "205",
+   "page": "791",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., etal",
+   "grantor": "Drum, etal, Gay Nell W.",
+   "kind": "Ratif. & Rest DO",
+   "inst_date": "3 13 81",
+   "file_date": "4 9 81",
+   "file_time": "",
+   "book": "205",
+   "page": "797",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., etal",
+   "grantor": "Drum, etal, Gay Nell W.",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 14 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., etal",
+   "grantor": "Drum, etal, Gay Nell W.",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 14 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., etal",
+   "grantor": "Drum, etal, Gay Nell W.",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 14 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., etal",
+   "grantor": "Drum, etal, Gay Nell W.",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 14 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Co., etal",
+   "grantor": "Drum, etal, Gay Nell W.",
+   "kind": "Ratif. & R.D.O.",
+   "inst_date": "9 14 81",
+   "file_date": "11 9 81",
+   "file_time": "",
+   "book": "212",
+   "page": "77",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gene Richard Ball, etux",
+   "grantor": "Driggers, etal, Shirley",
+   "kind": "W.D.",
+   "inst_date": "12 4 81",
+   "file_date": "12 29 81",
+   "file_time": "",
+   "book": "213",
+   "page": "127",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 73. Heading: Direct General Index to Deeds, Martin County, Texas. Rest of page blank. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1203,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

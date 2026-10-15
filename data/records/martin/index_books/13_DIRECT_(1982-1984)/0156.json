@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 156,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Estate of Robert Erwin Gross aka Robert E. Gross (Dec'd)",
+   "grantor": "Gross, Marjorie In Re: Est. of",
+   "kind": "Appt.",
+   "inst_date": "1 25 82",
+   "file_date": "3 22 82",
+   "file_time": "",
+   "book": "215",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Gross, et al Robert Erwin aka Robert E. In Re: Est. of Gross, Dec'd",
+   "kind": "Appt.",
+   "inst_date": "1 25 82",
+   "file_date": "3 22 82",
+   "file_time": "",
+   "book": "215",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tenneco Oil Co.",
+   "grantor": "Grossman, et al, Irwin, Trustee",
+   "kind": "O&G Lse.",
+   "inst_date": "3 30 82",
+   "file_date": "5 5 82",
+   "file_time": "",
+   "book": "216",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dr. Evelyn Gruss Lipper",
+   "grantor": "Gruss, et al, Caroline, Trustee",
+   "kind": "Partial Assign of O G&M L",
+   "inst_date": "1 1 82",
+   "file_date": "8 16 82",
+   "file_time": "",
+   "book": "219",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dr. Evelyn Gruss Lipper",
+   "grantor": "Gruss, etal, Evelyn Rose Calip, by trustee",
+   "kind": "Partial Assign O G&M L",
+   "inst_date": "1 1 82",
+   "file_date": "8 16 82",
+   "file_time": "",
+   "book": "219",
+   "page": "261",
+   "remarks": "See Record; Dr. Evelyn Gruss Lipper (Rec'd?); DTD 12/10/85 annotation"
+  },
+  {
+   "grantee": "Harlan R. Womack, et ux",
+   "grantor": "Grothe, et ux, A. F.",
+   "kind": "W.D.",
+   "inst_date": "11 29 82",
+   "file_date": "12 1 82",
+   "file_time": "",
+   "book": "222",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Maquire Oil Co., etal",
+   "grantor": "Grootemaat, Thomas B.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "1 1 83",
+   "file_date": "3 3 83",
+   "file_time": "",
+   "book": "225",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Gross, Betty Jean, Dec'd",
+   "kind": "C/C Probate Estate",
+   "inst_date": "10 11 83",
+   "file_date": "10 13 83",
+   "file_time": "",
+   "book": "233",
+   "page": "83",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Henry Holding Co.",
+   "grantor": "Gross, et al, Ronald N., et al",
+   "kind": "Assign O&G Lse",
+   "inst_date": "9 1 83",
+   "file_date": "11 7 83",
+   "file_time": "",
+   "book": "233",
+   "page": "701",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Gross, Dena",
+   "kind": "Assign O&G Lse",
+   "inst_date": "11 15 83",
+   "file_date": "1 16 84",
+   "file_time": "",
+   "book": "236",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gross, et al In Re: Est. of Robert E., Dec'd",
+   "kind": "Appt. of Surviving",
+   "inst_date": "4 2 84",
+   "file_date": "10 8 84",
+   "file_time": "",
+   "book": "246",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gross, et al, Marjorie",
+   "kind": "Appt.",
+   "inst_date": "4 2 84",
+   "file_date": "10 8 84",
+   "file_time": "",
+   "book": "246",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gross, et al In Re: Est. of Robert E., Dec'd",
+   "kind": "Appt.",
+   "inst_date": "4 2 84",
+   "file_date": "10 8 84",
+   "file_time": "",
+   "book": "246",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of",
+   "grantor": "Gross, Robert E., Dec'd",
+   "kind": "Inheritance Tax Receipt",
+   "inst_date": "9 19 84",
+   "file_date": "10 8 84",
+   "file_time": "",
+   "book": "246",
+   "page": "310",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 47 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. No time column. Handwriting is difficult; several entries are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1599,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 123,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cleveland W. Whitten, etux",
+   "grantor": "Frazier, Hazel",
+   "kind": "N.D.",
+   "inst_date": "8 13 81",
+   "file_date": "9 9 81",
+   "file_time": "",
+   "book": "210",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Froman, Derrell",
+   "kind": "Affid of Non-Dev",
+   "inst_date": "8 5 81",
+   "file_date": "10 15 81",
+   "file_time": "",
+   "book": "211",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gasco, Inc.",
+   "grantor": "Frazier, etux, Danny",
+   "kind": "D,G&M",
+   "inst_date": "10 23 81",
+   "file_date": "11 19 81",
+   "file_time": "",
+   "book": "212",
+   "page": "389",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derrell Froman",
+   "grantor": "Francis, etal, James K., Ind. Ex.",
+   "kind": "D+G L",
+   "inst_date": "10 23 81",
+   "file_date": "12 14 81",
+   "file_time": "",
+   "book": "212",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derrell Froman",
+   "grantor": "Francis, etal, James K., Co-Ind. Exer.",
+   "kind": "D+G L",
+   "inst_date": "10 23 81",
+   "file_date": "12 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Derrell Froman",
+   "grantor": "Francis, etal, John Z., Decd",
+   "kind": "D+G L",
+   "inst_date": "10 23 81",
+   "file_date": "12 17 81",
+   "file_time": "",
+   "book": "212",
+   "page": "725",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas; page number 27 at top left. Columns include Description of Land and No. of Acres (blank). The third line's grantor surname is partly illegible, possibly overwritten, but it is not struck out. Only six lines have entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 680,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013TrRywUdzQEiFEyDcEmYke"
+ },
+ "read": "2026-10-15 05:05"
+}

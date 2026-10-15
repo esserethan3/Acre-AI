@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 203,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hett Cattle Corp",
+   "grantor": "Kimsey, et al, Dorothy Hett",
+   "kind": "Assign.",
+   "inst_date": "5 26 80",
+   "file_date": "5 1 81",
+   "file_time": "",
+   "book": "206",
+   "page": "580",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Kelly, W. D.",
+   "kind": "R/W Grant",
+   "inst_date": "4 14 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op Inc.",
+   "grantor": "Kelly, Wallace",
+   "kind": "R/W Ease.",
+   "inst_date": "2 6 81",
+   "file_date": "5 8 81",
+   "file_time": "",
+   "book": "206",
+   "page": "762",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "Kiker, Lydia E.",
+   "kind": "C/C Probate",
+   "inst_date": "6 1 81",
+   "file_date": "6 4 81",
+   "file_time": "",
+   "book": "207",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myrtle Kilpatrick Norris, etal",
+   "grantor": "Kilpatrick, et, Vivia",
+   "kind": "Gift Deed",
+   "inst_date": "7 20 81",
+   "file_date": "8 18 81",
+   "file_time": "",
+   "book": "209",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fabco Oil Co., Inc.",
+   "grantor": "Kudler, William F.",
+   "kind": "Min. D.",
+   "inst_date": "9 1 81",
+   "file_date": "9 30 81",
+   "file_time": "",
+   "book": "210",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy Wootton Stone, etux",
+   "grantor": "Kelly, etux, John Wallace",
+   "kind": "N.A.",
+   "inst_date": "10 5 81",
+   "file_date": "10 5 81",
+   "file_time": "",
+   "book": "211",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "Kelso, etux, Larry D.",
+   "kind": "O.G.E M.L.",
+   "inst_date": "10 28 81",
+   "file_date": "11 10 81",
+   "file_time": "",
+   "book": "212",
+   "page": "125",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 87 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Rest of page blank. Handwriting is hard to read; some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 867,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 167,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cap Rock Electric Coop. Inc",
+   "grantor": "Haggerd, Robert",
+   "kind": "C.N.E.",
+   "inst_date": "6 11 84",
+   "file_date": "12 14 84",
+   "file_time": "",
+   "book": "249",
+   "page": "190",
+   "remarks": "Surface"
+  },
+  {
+   "grantee": "Enserch Exploration Inc",
+   "grantor": "Haggerd, et al, Robert F",
+   "kind": "O.G. Lse",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "425",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Enserch Exploration Inc",
+   "grantor": "Haggerd, et al, Esther",
+   "kind": "O.G. Lse",
+   "inst_date": "10 15 84",
+   "file_date": "12 20 84",
+   "file_time": "",
+   "book": "249",
+   "page": "425",
+   "remarks": "See record"
+  }
+ ],
+ "notes": "Page numbered 51 in top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only three lines are filled in; the rest of the page is blank. The surname of the first grantor is written 'Haggerd' or similar and is hard to read. The kind of instrument on the first line is read as C.N.E. The kind on lines 2 and 3 is read as O.G. Lse. There is no filing time column on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 450,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01N9E5m1gTWN1rutw21wfLZx"
+ },
+ "read": "2026-10-15 05:05"
+}

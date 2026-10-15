@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 245,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Donnell Echols, et ux",
+   "grantor": "McLarty, et al, Marvin G. Jr.",
+   "kind": "Rel of Lien",
+   "inst_date": "1 12 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy Joe Lambright, et ux",
+   "grantor": "McLarty, et al, Marvin G. Jr.",
+   "kind": "Rel of Lien",
+   "inst_date": "1 20 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Billy Joe Lambright, et ux",
+   "grantor": "McLarty, et al, Marvin G. Jr.",
+   "kind": "Rel of Lien",
+   "inst_date": "1 20 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donnell Echols, et ux",
+   "grantor": "McLarty, et al, Marvin G. Jr.",
+   "kind": "Rel of Lien",
+   "inst_date": "1 12 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donnell Echols, et ux",
+   "grantor": "McLarty, et al, Marvin G. Jr.",
+   "kind": "Rel of Lien",
+   "inst_date": "1 12 81",
+   "file_date": "2 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "McKaskle, Billie",
+   "kind": "Grant of Easement",
+   "inst_date": "1 23 81",
+   "file_date": "2 17 81",
+   "file_time": "",
+   "book": "204",
+   "page": "185",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "McKaskle, et al, Vergie",
+   "kind": "Grant of Easement",
+   "inst_date": "1 21 81",
+   "file_date": "2 17 81",
+   "file_time": "",
+   "book": "204",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co.",
+   "grantor": "McKaskle, et al, M. (his wife)",
+   "kind": "Grant of Easement",
+   "inst_date": "1 21 81",
+   "file_date": "2 17 81",
+   "file_time": "",
+   "book": "204",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. C. Durham",
+   "grantor": "McLarty, et al, Marvin G. Jr.",
+   "kind": "Rel. of Lien",
+   "inst_date": "1 20 81",
+   "file_date": "2 26 81",
+   "file_time": "",
+   "book": "204",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carrell D. Tanner, et ux",
+   "grantor": "McLarty, et al, Marvin G. Jr.",
+   "kind": "Rel of Lien",
+   "inst_date": "1 12 81",
+   "file_date": "3 9 81",
+   "file_time": "",
+   "book": "204",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McLarty, et al, John",
+   "kind": "Ease.",
+   "inst_date": "6 18 74",
+   "file_date": "4 6 81",
+   "file_time": "",
+   "book": "205",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McLarty, et al, Marvin Jr.",
+   "kind": "Ease.",
+   "inst_date": "6 18 74",
+   "file_date": "4 6 81",
+   "file_time": "",
+   "book": "205",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R & S Petroleum, et al",
+   "grantor": "McKaskle, et ux, Dudley",
+   "kind": "Change of Depositary",
+   "inst_date": "5 11 81",
+   "file_date": "5 21 81",
+   "file_time": "",
+   "book": "207",
+   "page": "346",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co., Inc.",
+   "grantor": "McKinney, et ux, Melvin Daniel",
+   "kind": "O,G & L",
+   "inst_date": "5 15 81",
+   "file_date": "6 5 81",
+   "file_time": "",
+   "book": "207",
+   "page": "565",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "McKenney, Terrell Lane, Dec'd",
+   "kind": "C/Probate",
+   "inst_date": "12 20 79",
+   "file_date": "6 23 81",
+   "file_time": "",
+   "book": "208",
+   "page": "166",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Est. of",
+   "grantor": "McKenney, Susie Little, Dec'd",
+   "kind": "C/Probate",
+   "inst_date": "9 17 80",
+   "file_date": "6 23 81",
+   "file_time": "",
+   "book": "208",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth",
+   "grantor": "McKinney, et al, Brownie S.",
+   "kind": "D&+MZ",
+   "inst_date": "2 21 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth",
+   "grantor": "McKinney, et al, Brownie S.",
+   "kind": "D&+MZ",
+   "inst_date": "2 21 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "McKinney, et al, Brownie S.",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "3 28 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Worth E. Whitworth, et al",
+   "grantor": "McKinney, et al, Brownie S.",
+   "kind": "Ratif + Rental D/O",
+   "inst_date": "3 28 80",
+   "file_date": "10 16 81",
+   "file_time": "",
+   "book": "211",
+   "page": "254",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. J. Winchester, et ux",
+   "grantor": "McMillan, et al, Velma",
+   "kind": "W.D.",
+   "inst_date": "8 6 81",
+   "file_date": "10 22 81",
+   "file_time": "",
+   "book": "211",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Walter E. Froman, et ux",
+   "grantor": "McIstook, et al, Jack W.",
+   "kind": "Rel. D&+L",
+   "inst_date": "9 14 81",
+   "file_date": "10 27 81",
+   "file_time": "",
+   "book": "211",
+   "page": "510",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames McL\u2013McM section. Remaining lines blank. Some handwriting uncertain (e.g., McIstook, kind abbreviations).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2342,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

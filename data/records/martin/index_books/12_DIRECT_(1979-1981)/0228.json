@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 228,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Seminole Pipeline Co, et al",
+   "grantor": "Lamesa Nat'l Bank, Tr, et al",
+   "kind": "Ease.",
+   "inst_date": "3 18 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co, et al",
+   "grantor": "Lamesa Nat'l Bank, Tr, et al",
+   "kind": "Ease.",
+   "inst_date": "3 18 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "132",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co, et al",
+   "grantor": "Lamesa Nat'l Bank, Tr, et al",
+   "kind": "Ease.",
+   "inst_date": "3 18 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "138",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co, et al",
+   "grantor": "Lamesa Nat'l Bank, Tr, et al",
+   "kind": "Ease.",
+   "inst_date": "3 18 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co, et al",
+   "grantor": "Lamesa Nat'l Bank, Tr, et al",
+   "kind": "Ease.",
+   "inst_date": "3 18 81",
+   "file_date": "4 15 81",
+   "file_time": "",
+   "book": "206",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co, et al",
+   "grantor": "Lamesa Nat'l Bank, Tr, et al",
+   "kind": "Ease.",
+   "inst_date": "3 18 81",
+   "file_date": "4 16 81",
+   "file_time": "",
+   "book": "206",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Admin, et al",
+   "grantor": "Lamesa Nat'l Bank",
+   "kind": "Prior Lien subordination agmt",
+   "inst_date": "4 17 81",
+   "file_date": "4 27 81",
+   "file_time": "",
+   "book": "206",
+   "page": "387",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Laguna Petroleum Corp.",
+   "kind": "Cert. of Cancel of Cert. Etc.",
+   "inst_date": "2 27 81",
+   "file_date": "6 8 81",
+   "file_time": "",
+   "book": "207",
+   "page": "609",
+   "remarks": "See Record; In Re: Laguna Petroleum Company"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Laguna Petroleum Company",
+   "kind": "Cert. of Cancel of Cert. Etc.",
+   "inst_date": "2 27 81",
+   "file_date": "6 8 81",
+   "file_time": "",
+   "book": "207",
+   "page": "609",
+   "remarks": "See Record; Laguna Petroleum Corp. Intl."
+  },
+  {
+   "grantee": "H. L. Brown, Jr.",
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "kind": "O&G Mx",
+   "inst_date": "4 27 81",
+   "file_date": "8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "282",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Brown, Jr., et al",
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "kind": "Ratif. + Rental D/O",
+   "inst_date": "6 26 81",
+   "file_date": "8 3 81",
+   "file_time": "",
+   "book": "209",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Brown, Jr., et al",
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "kind": "Ratif. + Rental D/O",
+   "inst_date": "7 31 81",
+   "file_date": "9 14 81",
+   "file_time": "",
+   "book": "210",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc.",
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "kind": "O&G Mx",
+   "inst_date": "9 16 81",
+   "file_date": "10 17 81",
+   "file_time": "",
+   "book": "211",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc, et al",
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "kind": "Rental D/O",
+   "inst_date": "9 22 81",
+   "file_date": "11 6 81",
+   "file_time": "",
+   "book": "212",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McCormick Properties, Inc, et al",
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "kind": "R.D.O.",
+   "inst_date": "9 22 81",
+   "file_date": "11 12 81",
+   "file_time": "",
+   "book": "212",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co, et al",
+   "grantor": "Landmark Oil + Gas, Inc, et al",
+   "kind": "Casinghead Gas contract",
+   "inst_date": "9 29 81",
+   "file_date": "11 23 81",
+   "file_time": "",
+   "book": "212",
+   "page": "425",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 99. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Remaining lines blank. Grantor not split into surname/given columns; written as full names.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1822,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

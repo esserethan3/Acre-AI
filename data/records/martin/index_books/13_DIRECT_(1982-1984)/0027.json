@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 27,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In Re: Minors",
+   "grantor": "Barber, Gene Allen",
+   "kind": "Ct Probate Proceeding",
+   "inst_date": "9 13 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Minors",
+   "grantor": "Barber, Shelly Michelle",
+   "kind": "Ct Probate Proceeding",
+   "inst_date": "9 13 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Minors",
+   "grantor": "Barber, James Dillis, Jr.",
+   "kind": "Ct Probate Proceeding",
+   "inst_date": "9 13 84",
+   "file_date": "9 14 84",
+   "file_time": "",
+   "book": "245",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Barber, et al, J. Dell, Ind. Exr.",
+   "kind": "Ratif. Agree.",
+   "inst_date": "9 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Barber, et al Est. of Gene Allen",
+   "kind": "Ratif. Agree.",
+   "inst_date": "9 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Barber, et al Est. of Shelly Michelle",
+   "kind": "Ratif. Agree.",
+   "inst_date": "9 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Choate Co., Inc.",
+   "grantor": "Barber, et al Est. of James Dillis, Jr.",
+   "kind": "Ratif. Agree.",
+   "inst_date": "9 13 84",
+   "file_date": "9 20 84",
+   "file_time": "",
+   "book": "245",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nicolasa Barber, et al.",
+   "grantor": "Barber, J. Dell",
+   "kind": "Assig. ORR Int.",
+   "inst_date": "10 10 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "559",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Regina L. Barber, Jr., et al",
+   "grantor": "Barber, J. Dell",
+   "kind": "Assig. ORR Int.",
+   "inst_date": "10 10 84",
+   "file_date": "10 17 84",
+   "file_time": "",
+   "book": "246",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Barnhill, Jimmy",
+   "kind": "Affid.",
+   "inst_date": "11 27 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hamarsch Petroleum Co. (Inc.)",
+   "grantor": "Barnhill, Jimmy",
+   "kind": "Granting Consent Agreem.",
+   "inst_date": "11 27 84",
+   "file_date": "11 29 84",
+   "file_time": "",
+   "book": "248",
+   "page": "337",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 13 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; some words are uncertain, especially in the kind column and the last grantee.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1199,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MvS4RkKdTdWwTacbt1HmTW"
+ },
+ "read": "2026-10-15 05:04"
+}

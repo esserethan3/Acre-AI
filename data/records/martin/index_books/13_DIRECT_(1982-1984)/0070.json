@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "13 DIRECT (1982-1984)",
+ "page": 70,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Charles L. Cobb, trustee, et al",
+   "grantor": "Cobb, et al, Charles L., trustee",
+   "kind": "Trust Indenture",
+   "inst_date": "7 27 84",
+   "file_date": "8 16 84",
+   "file_time": "",
+   "book": "244",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John E. Hesley",
+   "grantor": "Cole, Stephen C.",
+   "kind": "Roy. D.",
+   "inst_date": "8 23 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "498",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Teri Smith, Trustee, et al",
+   "grantor": "Coleman, et al, Suzanne, trustee",
+   "kind": "Notice of Change of Trustee",
+   "inst_date": "8 10 84",
+   "file_date": "8 27 84",
+   "file_time": "",
+   "book": "244",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pemberton Production Co., Inc.",
+   "grantor": "Cole Trust, et al, Ann Woodward",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 13 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pemberton Production Co., Inc.",
+   "grantor": "Cole Trust, et al, Ann Woodward",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 13 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pemberton Production Co., Inc.",
+   "grantor": "Cole Trust, et al, Ann Woodward",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 13 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pemberton Production Co., Inc.",
+   "grantor": "Cole Trust, et al, Ann Woodward",
+   "kind": "O,G+M Lse.",
+   "inst_date": "9 13 84",
+   "file_date": "10 1 84",
+   "file_time": "",
+   "book": "246",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R&K Petroleum Corp.",
+   "grantor": "Cole, Rodney V.",
+   "kind": "Assign. Int. O,G+M",
+   "inst_date": "9 1 84",
+   "file_date": "10 2 84",
+   "file_time": "",
+   "book": "246",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zeta Franklin Henson, et al",
+   "grantor": "Coggin, et al, Billy Eugene",
+   "kind": "W.D.",
+   "inst_date": "11 14 84",
+   "file_date": "11 14 84",
+   "file_time": "",
+   "book": "248",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "K. D. Taylor",
+   "grantor": "Collum, et al, Lillian Reganer",
+   "kind": "O&G L",
+   "inst_date": "7 16 84",
+   "file_date": "11 15 84",
+   "file_time": "",
+   "book": "248",
+   "page": "31",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 49 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames are Cobb/Cole/Coleman/Coggin/Collum. Description of land column says 'See Record' on every line. No acres/lot column blank. No filing times given. Remainder of page blank. Handwriting is hard to read, so some names are uncertain (e.g. Reganer, Hesley).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1197,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0147xZzyLwfrGDUJwvjSd92H"
+ },
+ "read": "2026-10-15 05:05"
+}

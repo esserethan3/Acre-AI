@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 30,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chalfant, Magee & Clifton, Inc.",
+   "grantor": "Ball, et al, Naomi",
+   "kind": "O&G M&L",
+   "inst_date": "5 16 79",
+   "file_date": "6 25 79",
+   "file_time": "",
+   "book": "186",
+   "page": "204",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. W. Astin, et ux",
+   "grantor": "Bolin, Bob G., Sr.",
+   "kind": "WD",
+   "inst_date": "7 25 79",
+   "file_date": "7 27 79",
+   "file_time": "",
+   "book": "186",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. W. Astin, et ux",
+   "grantor": "Bolin, Bob, Sr.",
+   "kind": "WD",
+   "inst_date": "8 8 79",
+   "file_date": "8 9 79",
+   "file_time": "",
+   "book": "187",
+   "page": "23",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Bollinger, Louise",
+   "kind": "R/W Easement",
+   "inst_date": "10 23 79",
+   "file_date": "1 30 80",
+   "file_time": "",
+   "book": "192",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Bobbitt, Mary Helena",
+   "kind": "O&G M&L",
+   "inst_date": "2 5 80",
+   "file_date": "3 10 80",
+   "file_time": "",
+   "book": "193",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Houston Oil & Minerals Corp.",
+   "grantor": "Bobbitt, Mary Helena",
+   "kind": "O&G OHL",
+   "inst_date": "1 16 80",
+   "file_date": "4 1 80",
+   "file_time": "",
+   "book": "194",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Bollinger, et al, Louise, A-I-F",
+   "kind": "R/W Esse",
+   "inst_date": "4 7 80",
+   "file_date": "5 12 80",
+   "file_time": "",
+   "book": "196",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Susie McKenney, et al",
+   "grantor": "Bohannon, et al, J. E.",
+   "kind": "Co Corr. Judg.",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Susie McKenney, et al",
+   "grantor": "Bohannon, et al, Ara",
+   "kind": "Co Corr. Judg.",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Susie McKenney, et al",
+   "grantor": "Bohannon, et al, Ethelyne",
+   "kind": "Co Corr. Judg.",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Susie McKenney, et al",
+   "grantor": "Bohannon, et al, J. K. Jr.",
+   "kind": "Co Corr. Judg.",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Susie McKenney, et al",
+   "grantor": "Bohannon, et al, G. D.",
+   "kind": "Co Corr. Judg.",
+   "inst_date": "5 27 80",
+   "file_date": "5 28 80",
+   "file_time": "",
+   "book": "197",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Bobbitt, Mary Helena",
+   "kind": "O&G M&L",
+   "inst_date": "5 28 80",
+   "file_date": "8 20 80",
+   "file_time": "",
+   "book": "200",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texaco, Inc.",
+   "grantor": "Bollinger, et al, Louise",
+   "kind": "Ease.",
+   "inst_date": "9 4 80",
+   "file_date": "10 20 80",
+   "file_time": "",
+   "book": "201",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Co-op, Inc.",
+   "grantor": "Bollinger, et al, Louise, A-I-F",
+   "kind": "R/W Esv.",
+   "inst_date": "3 3 79",
+   "file_date": "12 3 80",
+   "file_time": "",
+   "book": "202",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Staley Gas Co, Inc.",
+   "grantor": "Bolton, et al, Gwendolyn",
+   "kind": "O&G M&L",
+   "inst_date": "6 4 80",
+   "file_date": "3 30 81",
+   "file_time": "",
+   "book": "205",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfant, Magee & Clifton, Inc., et al",
+   "grantor": "Ball, et al, Naomi",
+   "kind": "Rental DO",
+   "inst_date": "3 4 81",
+   "file_date": "4 30 81",
+   "file_time": "",
+   "book": "206",
+   "page": "545",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 23, Direct General Index to Deeds, Martin County, Texas. One line (Brannon, W. H. H./Kemco, to Randolph W. Hyde, et al, Assign, 11 2 78, filed 9 21 80, Book 199 Page 23) is struck through and marked Error, so it was omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1849,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01F8wUBc2rbFQX7CkHsuPUJe"
+ },
+ "read": "2026-10-15 05:05"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "12 DIRECT (1979-1981)",
+ "page": 209,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gerald L. Dee Koonce, et al",
+   "grantor": "Koonce, et al, M. L. - Trust, By Trustee",
+   "kind": "Min. D.",
+   "inst_date": "9 8 81",
+   "file_date": "9 8 81",
+   "file_time": "",
+   "book": "210",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gerald L. Dee Koonce, et al",
+   "grantor": "Koonce, et al, Est. of M. L. By Ind. Exec.",
+   "kind": "Min. D.",
+   "inst_date": "9 8 81",
+   "file_date": "9 8 81",
+   "file_time": "",
+   "book": "210",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marion M. Miller, et ux",
+   "grantor": "Koonce, Roy Merrilla, Ind. Exec. et al",
+   "kind": "W.D.",
+   "inst_date": "9 18 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marion M. Miller, et ux",
+   "grantor": "Koonce, et al, Est. of M. L. Dec'd",
+   "kind": "W.D.",
+   "inst_date": "9 18 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marion M. Miller, et ux",
+   "grantor": "Koonce, et al, M. L. Trust, By Tr.",
+   "kind": "W.D.",
+   "inst_date": "9 18 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marion M. Miller, et ux",
+   "grantor": "Koonce, et al, Reva E. K.",
+   "kind": "W.D.",
+   "inst_date": "9 18 81",
+   "file_date": "9 21 81",
+   "file_time": "",
+   "book": "210",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Koonce, Roy M.",
+   "kind": "R/W Grant",
+   "inst_date": "9 18 81",
+   "file_date": "10 22 81",
+   "file_time": "",
+   "book": "211",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Adm., et al",
+   "grantor": "Koger, et ux, Robert B.",
+   "kind": "Assign. of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Adm., et al",
+   "grantor": "Koger, et ux, Robert B.",
+   "kind": "Assign. of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Adm., et al",
+   "grantor": "Koger, et ux, Robert B.",
+   "kind": "Assign. of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Adm., et al",
+   "grantor": "Koger, et ux, Robert B.",
+   "kind": "Assign. of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Adm., et al",
+   "grantor": "Koger, et ux, Robert B.",
+   "kind": "Assign. of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Adm., et al",
+   "grantor": "Koger, et ux, Robert B.",
+   "kind": "Assign. of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Adm., et al",
+   "grantor": "Koger, et ux, Robert B.",
+   "kind": "Assign. of Income",
+   "inst_date": "9 2 81",
+   "file_date": "12 31 81",
+   "file_time": "",
+   "book": "213",
+   "page": "215",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas; page number 93. Columns for filing time are absent. Handwriting is hard to read, so some names and page numbers are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1519,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01CJo9GrKiqUP5kTH4vV1oGP"
+ },
+ "read": "2026-10-15 05:05"
+}

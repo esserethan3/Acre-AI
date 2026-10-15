@@ -198,7 +198,7 @@ function recDocTable(rows, o = {}) {
     ${rows.map(r => `<tr data-id="${esc(r.id)}">${o.select ? `<td><input type="checkbox" class="rdSel" value="${esc(r.id)}" aria-label="select #${r.no}"></td>` : ''}<td class="n">${r.no}</td>
       <td><span class="dot k-${esc(r.class)}"></span>${esc(r.type)}${r.sample ? ' <span class="rec-src acre">sample</span>' : ''}</td><td>${parties(r)}</td><td class="mono small">${esc(r.filed || '')}</td><td class="mono small">${r.book && r.book !== 'OPR' && r.volume ? `${esc(r.book)} ` : ''}${esc(r.ref || '')}</td>
       ${o.compact ? '' : `<td class="n">${r.pages || '—'}</td>`}<td>${mlab(r.match)}</td>
-      ${o.compact ? '' : `<td class="n small">$${fmt((r.pages || 1) * 1, 2)}</td><td>${r.readable ? `<a class="rdOpen" href="#/records/doc/${encodeURIComponent(o.county_name || '')}/${encodeURIComponent(o.apn || '')}/${esc(r.id)}">Preview</a>` : '<span class="small mute">index only</span>'}</td>`}</tr>`).join('')}
+      ${o.compact ? '' : `<td class="n small">$${fmt((r.pages || 1) * 1, 2)}</td><td>${(o.scans || {})[r.inst] ? `<a class="ul" href="#/records/archive/${encodeURIComponent(o.county_name || '')}/doc/${encodeURIComponent(o.scans[r.inst])}">Scan →</a>` : r.readable ? `<a class="rdOpen" href="#/records/doc/${encodeURIComponent(o.county_name || '')}/${encodeURIComponent(o.apn || '')}/${esc(r.id)}">Preview</a>` : '<span class="small mute">index only</span>'}</td>`}</tr>`).join('')}
     </tbody></table></div>`;
 }
 
@@ -336,11 +336,12 @@ async function recDocuments(h, county, apn, body) {
   if (!d.instruments.length) { body.innerHTML = `<div class="card">${recNoDocs(h, county, apn)}</div>${recSideRecords(d)}`; recBindSample(county, apn); return; }
   const chips = ['All'].concat([...new Set(d.instruments.map(r => r.chip))]);
   const nName = d.instruments.filter(r => r.match === 'NAME ONLY').length;
+  let scans = {};                                                   // index entries already located in the delivered archive: their scans open here
   let on = 'All', match = nName > 200 && nName < d.instruments.length ? 'named' : 'all';   // a loaded county: thousands of name-only rows start folded
   const draw = () => {
     const rows = d.instruments.filter(r => (on === 'All' || r.chip === on) && (match === 'all' || r.match !== 'NAME ONLY'));
     const mb = $('#rdMatch'); if (mb) { mb.textContent = match === 'all' ? `Hide the ${nName} name-only rows` : `Show the ${nName} name-only rows too`; }
-    $('#rdTable').innerHTML = recDocTable(rows, {select: true, county_name: county, apn});
+    $('#rdTable').innerHTML = recDocTable(rows, {select: true, county_name: county, apn, scans});
     $('#rdTable').querySelectorAll('.rdSel').forEach(i => i.onchange = sel);
     $('#rdChips').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.k === on));
   };
@@ -356,11 +357,18 @@ async function recDocuments(h, county, apn, body) {
       <span>${mlab('EXACT')}</span><span>${esc(d.labels.EXACT)}</span><span>${mlab('ABSTRACT')}</span><span>${esc(d.labels.ABSTRACT)}</span><span>${mlab('NAME ONLY')}</span><span>${esc(d.labels['NAME ONLY'])}</span></div>
       <p class="small mute" style="margin-bottom:0">Copy: Texas clerks charge up to $1.00 a page for a non-certified copy. "Index only" rows have no copy in hand yet.</p>
       ${d.built ? `<p class="small mute" style="margin:8px 0 0">Property file built ${esc(d.built)}: every record above was gathered for this tract ahead of time.</p>` : ''}</div></div>
+    <div id="rdArch"></div>
     ${recSideRecords(d)}
     <div class="rec-bar"><span id="rdSelN"></span><button class="pri right" id="rdBuild" disabled>Build copy request</button></div>`;
   $('#rdChips').querySelectorAll('.chip').forEach(c => c.onclick = () => { on = c.dataset.k; draw(); sel(); });
   if (nName) { const b = document.createElement('button'); b.id = 'rdMatch'; b.className = 'sec'; b.style.marginLeft = 'auto'; b.onclick = () => { match = match === 'all' ? 'named' : 'all'; draw(); sel(); }; $('#rdChips').appendChild(b); }
   draw(); sel();
+  api(`/api/archive/${encodeURIComponent(county)}/by_index`, {body: {ids: d.instruments.map(r => r.inst).filter(Boolean)}, quiet: true}).then(m => {
+    if (m && typeof m === 'object' && !m.detail) { scans = m; draw(); sel(); }
+  }).catch(() => {});
+  api(`/api/archive/${encodeURIComponent(county)}/tract/${encodeURIComponent(apn)}`, {quiet: true}).then(t => {
+    if (t && t.docs && $('#rdArch')) $('#rdArch').innerHTML = archTractCard(county, t);
+  }).catch(() => {});
   $('#rdBuild').onclick = async () => {
     const ids = [...body.querySelectorAll('.rdSel:checked')].map(i => i.value);
     const r = await api(`${recPath(county, apn)}/copy-request`, {body: {ids, sample: recSample(county, apn), save: true}});
@@ -489,7 +497,7 @@ function archCoverageLine(c) {
   return `<div class="rec-sample" style="background:var(--panel2,#f4f6f8);color:inherit">Searched <b>${fmt(read)}</b> pages read so far of <b>${fmt(c.pages_counted)}</b> pages counted in the delivery` +
     (c.paged_files_unknown_count ? ` (plus ${fmt(c.paged_files_unknown_count)} files whose page count is not known yet)` : '') +
     `. Of the pages read: ${Object.entries(st).map(([k, n]) => `${fmt(n)} ${esc(ARCH_STATUS[k] || k)}`).join(' · ') || 'none yet'}. ` +
-    `${c.complete ? '' : '<b>Not the whole archive yet:</b> unread pages are not searched.'} <a class="ul" href="#/records/archive/Martin/coverage">Coverage →</a></div>`;
+    `${c.complete ? '' : '<b>Not the whole archive yet:</b> unread pages are not searched.'} <a class="ul" href="#/records/archive/Martin/coverage">Coverage →</a> <a class="ul" href="#/records/archive/Martin/review">Review queue →</a></div>`;
 }
 
 async function recArchive(county = 'Martin', mode, id) {
@@ -497,6 +505,7 @@ async function recArchive(county = 'Martin', mode, id) {
   if (mode === 'doc') return recArchiveDoc(county, decodeURIComponent(id));
   if (mode === 'page') return recArchivePage(county, decodeURIComponent(id));
   if (mode === 'coverage') return recArchiveCoverage(county);
+  if (mode === 'review') return recArchiveReview(county, id ? decodeURIComponent(id) : '');
   const v = $('#view');
   const L = store.get('arch.last', {});
   v.innerHTML = recHeader(`${esc(county)} County · delivered archive`, 'Every page the county delivered, read and searchable.',
@@ -556,7 +565,7 @@ async function recArchiveDoc(county, docId) {
     `<div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start">
       <div><div class="row" style="margin-bottom:6px;flex-wrap:wrap">${pages.map((p, n) => `<button class="sm arPg ${n === 0 ? 'pri' : ''}" data-n="${n}">p${esc(String(p.pos))}${p.label ? ' (' + esc(p.label) + ')' : ''}</button>`).join('')}</div>
         <div id="arImg"></div><p class="small mute" id="arCite"></p></div>
-      <div class="grid" style="gap:12px">
+      <div class="grid" style="gap:12px">${archDocLinks(county, d)}
         <div class="card"><div class="up">Fields (${(d.fields || []).length})</div>${(d.fields || []).map((f, i) => `<div class="rec-fieldrow arF" data-i="${i}" style="cursor:pointer"><span class="lab">${esc(f.key.replace(/_/g, ' '))}${f.detail && (f.detail.kind || f.detail.what) ? `<br><span class="small mute">${esc(f.detail.kind || f.detail.what)}</span>` : ''}</span><span class="v">${esc(f.value)}${f.value_iso ? ` <span class="small mute">(${esc(f.value_iso)})</span>` : ''}${f.detail && f.detail.parsed ? `<br><span class="small mute">${esc(Object.entries(f.detail.parsed).map(([k, x]) => k + ' ' + x).join(', '))}</span>` : ''}</span><span class="small mute n">${fmt(f.ocr_conf)}%</span></div>`).join('') || '<p class="small mute">none extracted</p>'}</div>
         <div class="card"><div class="up">Clauses (${(d.clauses || []).length})</div>${(d.clauses || []).map((c, i) => `<div class="rec-look arC" data-i="${i}" style="cursor:pointer"><b>${esc(c.type.replace(/_/g, ' '))}</b>${c.detail && c.detail.fractions_as_written ? ` <span class="small">fractions as written: ${esc(c.detail.fractions_as_written.join(', '))}</span>` : ''}<div class="small">“${esc(c.text)}”</div></div>`).join('') || '<p class="small mute">none found</p>'}</div>
         <details class="card"><summary class="up" style="cursor:pointer">Read text (${fmt((d.text || '').length)} characters)</summary><div class="rec-text" style="margin-top:8px;white-space:pre-wrap">${esc(d.text || '')}</div></details>
@@ -578,6 +587,51 @@ async function recArchiveDoc(county, docId) {
   show(0, []);
 }
 
+const ARCH_LINK = {corroborated: 'corroborated — the index entry and the instrument\'s own text both place it here', candidate: 'candidate — one source places it here, the other is silent',
+  conflict: 'conflict — the index places it here, the text names other land: to review', names_only: 'names only — not a match', same_survey_only: 'same survey, part not named — not a tract link'};
+const ARCH_XREF = {resolved: 'opens', page_not_found: 'page not found in the volume read', not_read_yet: 'volume not read yet', not_delivered: 'volume not in the delivery',
+  other_county: 'another county\'s records', not_located: 'not located'};
+
+function archDocLinks(county, d) {
+  const C = encodeURIComponent(county);
+  const idx = d.index || [];
+  const notes = [];
+  if ((d.unread_pages || []).length) notes.push(`${d.unread_pages.length} page${d.unread_pages.length === 1 ? '' : 's'} inside it could not be machine-read (${esc([...new Set(d.unread_pages.map(u => ARCH_STATUS[u.status] || u.status))].join(', '))}): see the scan`);
+  if ((d.duplicate_pages || []).length) notes.push(`${d.duplicate_pages.length} page${d.duplicate_pages.length === 1 ? ' is' : 's are'} the same scan as a page read elsewhere`);
+  if ((d.shares_text_with || []).length) notes.push(`shares its page with index entr${d.shares_text_with.length === 1 ? 'y' : 'ies'} ${esc(d.shares_text_with.join(', '))}; the division within the page was not found`);
+  if ((d.possible_unindexed_starts || []).length) notes.push(`possible instrument${d.possible_unindexed_starts.length === 1 ? '' : 's'} with no index entry inside its range: ${d.possible_unindexed_starts.map(x => `“${esc(x.text)}” (${esc(x.page_id.split('#')[1])})`).join('; ')}`);
+  if (d.index_basis) notes.push(esc(d.index_basis));
+  const tr = d.tracts || [];
+  const shown = tr.filter(t => !['names_only', 'same_survey_only'].includes(t.status));
+  const hidden = tr.length - shown.length;
+  return (idx.length ? `<div class="card"><div class="up">County index (${idx.length} entr${idx.length === 1 ? 'y' : 'ies'})</div>${idx.map(e => `<div class="rec-fieldrow"><span class="lab">${esc(e.type || '—')}${e.inst_no ? `<br><span class="small mute">Inst. ${esc(e.inst_no)}</span>` : ''}</span><span class="v">${esc((e.grantors || []).join('; '))} → ${esc((e.grantees || []).join('; '))}<br><span class="small mute">filed ${esc(e.filed || '—')} · ${esc(e.series || '')} Vol ${esc(e.volume || '')} Pg ${esc(e.page || '')} · ${esc(e.status === 'confirmed' ? 'a party named in the index is on the page' : 'page found by its number only')}</span></span><span class="small mute n">${esc(e.index_id.startsWith('IB-') ? 'index book' : 'return log')}</span></div>`).join('')}</div>`
+      : `<div class="card small"><div class="up">County index</div>No index entry located for this instrument${d.kind === 'instrument' ? ' — listed among the instruments scanned but not indexed' : ''}.</div>`) +
+    (notes.length ? `<div class="card small"><div class="up">Notes on the pages</div>${notes.map(n => `<div>· ${n}</div>`).join('')}</div>` : '') +
+    `<div class="card"><div class="up">Land</div>${shown.map(t => `<div class="rec-look"><a class="ul" href="#/records/tract/${C}/${encodeURIComponent(t.apn)}/documents">${esc(t.apn)}</a> <span class="small"><b>${esc((ARCH_LINK[t.status] || t.status).split(' — ')[0])}</b> — ${esc((ARCH_LINK[t.status] || '').split(' — ').slice(1).join(' — '))}</span>
+        ${t.detail.index ? `<div class="small mute">Index: ${esc(t.detail.index.match)} — ${esc(t.detail.index.why || '')}</div>` : ''}${t.detail.text ? `<div class="small mute">Text (${esc(t.detail.text.page_id.split('#')[1])}): “${esc(t.detail.text.as_written)}” — ${esc(t.detail.text.why)}</div>` : ''}</div>`).join('') ||
+      '<p class="small mute">No tract is placed by its index entry or its text.</p>'}${hidden ? `<p class="small mute">${hidden} more tie${hidden === 1 ? '' : 's'} by a party's name only, or by the survey without the part — not tract links.</p>` : ''}</div>` +
+    `<div class="card"><div class="up">Cites (${(d.cites || []).length}) · cited by (${(d.cited_by || []).length})</div>${(d.cites || []).map(x => `<div class="small">${esc(x.as_written)} — ${x.to_doc ? `<a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(x.to_doc)}">${esc(x.to_title || x.to_doc)}</a>` : esc(ARCH_XREF[x.status] || x.status)}${x.detail && x.detail.how && x.status === 'resolved' ? ` <span class="mute">(${esc(x.detail.how)})</span>` : ''}</div>`).join('')}
+      ${(d.cited_by || []).map(x => `<div class="small">← <a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(x.from_doc)}">${esc(x.from_title || x.from_doc)}</a> cites it as “${esc(x.as_written)}”</div>`).join('') || ((d.cites || []).length ? '' : '<p class="small mute">none</p>')}</div>`;
+}
+
+function archTractCard(county, t) {
+  const C = encodeURIComponent(county);
+  const docs = (t.docs || []).filter(r => !['names_only', 'same_survey_only'].includes(r.link));
+  if (!docs.length) return '';
+  return `<div class="card" style="margin-top:14px"><div class="up">In the delivered archive (${docs.length})</div>
+    <p class="small mute">Instruments read from the county's scanned volumes that the county index or the instrument's own text places on this tract, by the dates they state. ${esc(t.note)}</p>
+    <div class="tbl"><table><thead><tr><th>Dates stated</th><th>Instrument</th><th>Series</th><th>Link</th><th></th></tr></thead><tbody>${docs.map(r => `<tr><td class="mono small">${esc(r.date_first || '—')}${r.date_last && r.date_last !== r.date_first ? ' – ' + esc(r.date_last) : ''}</td><td>${esc(r.title || r.index_types || 'Untitled')}</td><td class="small">${esc(r.series || '')}</td><td class="small"><b>${esc((ARCH_LINK[r.link] || r.link).split(' — ')[0])}</b></td><td><a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(r.doc_id)}">Scan →</a></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+async function recArchiveReview(county, kind) {
+  const v = $('#view'); const C = encodeURIComponent(county);
+  const r = await api(`/api/archive/${C}/review?limit=200${kind ? '&kind=' + encodeURIComponent(kind) : ''}`);
+  v.innerHTML = recHeader(`${esc(county)} archive`, 'Review queue', 'What a person should look at: instruments whose boundary or land could not be settled by machine, citations that did not resolve in volumes already read, possible instruments the index does not list.',
+      `<a class="ul" href="#/records/archive/${C}">← Archive search</a>`) +
+    `<div class="row" style="margin-bottom:10px;flex-wrap:wrap"><a class="chip ${kind ? '' : 'on'}" href="#/records/archive/${C}/review">All ${fmt(Object.values(r.counts).reduce((a, n) => a + n, 0))}</a>${Object.entries(r.counts).map(([k, n]) => `<a class="chip ${k === kind ? 'on' : ''}" href="#/records/archive/${C}/review/${encodeURIComponent(k)}">${esc(k)} ${fmt(n)}</a>`).join('')}</div>` +
+    `<div class="card"><table class="tbl"><thead><tr><th>Kind</th><th>Instrument</th><th>Page</th><th>Detail</th></tr></thead><tbody>${r.items.map(x => `<tr><td class="small">${esc(x.kind)}</td><td>${x.doc_id ? `<a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(x.doc_id)}">${esc(x.title || x.doc_id)}</a>` : ''}${x.apn ? ` · tract <a class="ul" href="#/records/tract/${C}/${encodeURIComponent(x.apn)}/documents">${esc(x.apn)}</a>` : ''}</td><td class="mono small">${x.page_id ? `<a class="ul" href="#/records/archive/${C}/page/${encodeURIComponent(x.page_id)}">${esc(x.page_id.split('#')[1])}</a>` : ''}</td><td class="small">${esc(x.detail || '')}</td></tr>`).join('') || '<tr><td colspan="4" class="mute">Nothing queued.</td></tr>'}</tbody></table></div>`;
+}
+
 async function recArchivePage(county, pageId) {
   const v = $('#view');
   const pg = await api(archPage(county, pageId));
@@ -597,5 +651,10 @@ async function recArchiveCoverage(county) {
     archCoverageLine(c) +
     `<div class="card"><table class="tbl"><thead><tr><th>Series</th><th class="n">Files</th><th class="n">Pages counted</th><th class="n">Files, count unknown</th><th class="n">Pages read</th></tr></thead><tbody>` +
     (c.by_series || []).map(r => `<tr><td>${esc(r.series)}</td><td class="n">${fmt(r.files)}</td><td class="n">${fmt(r.pages_supplied)}</td><td class="n">${fmt(r.files_unknown_count)}</td><td class="n">${fmt(r.pages_read)}</td></tr>`).join('') +
-    `</tbody></table><p class="small mute">${esc(c.note)}. Built ${esc(c.built || '—')}.</p></div>`;
+    `</tbody></table><p class="small mute">${esc(c.note)}. Built ${esc(c.built || '—')}. <a class="ul" href="/api/archive/${encodeURIComponent(county)}/report.json">Machine-readable report (JSON) ↓</a></p></div><div id="arVols" style="margin-top:14px"><p class="mute">Loading volumes…</p></div>`;
+  const vv = await api(`/api/archive/${encodeURIComponent(county)}/volumes`);
+  const vols = vv.volumes || [];
+  const state = r => r.files_unknown_count && !r.pages_read ? 'count not known yet' : !r.pages_read ? 'not read yet' : r.pages_read < r.pages_counted ? 'reading' : 'read';
+  $('#arVols').innerHTML = `<div class="card"><div class="up">By volume (${fmt(vols.length)})</div><p class="small mute">One row a volume file, or a folder of page images. Pages in text: read as typed text by machine; not machine-readable: handwriting, drawings and images, kept for review and viewable as scans. Dates are those the instruments read so far state.</p>
+    <div class="tbl" style="max-height:640px;overflow:auto"><table class="tbl"><thead><tr><th>Series</th><th>Volume</th><th class="n">Pages counted</th><th class="n">Read</th><th class="n">In text</th><th class="n">Not machine-readable</th><th class="n">Instruments</th><th>Dates stated</th><th>State</th></tr></thead><tbody>${vols.map(r => `<tr><td class="small">${esc(r.series)}</td><td class="small">${esc(r.unit.split('/').filter(Boolean).pop())}${r.files > 1 ? ` <span class="mute">(${fmt(r.files)} files)</span>` : ''}</td><td class="n">${r.files_unknown_count ? (r.pages_counted ? fmt(r.pages_counted) + '+' : '?') : fmt(r.pages_counted)}</td><td class="n">${fmt(r.pages_read)}</td><td class="n">${fmt(r.pages_text)}</td><td class="n">${fmt(r.pages_not_machine_readable)}</td><td class="n">${fmt(r.instruments)}</td><td class="mono small">${esc(r.dates_stated_from || '')}${r.dates_stated_to ? ' – ' + esc(r.dates_stated_to) : ''}</td><td class="small">${state(r)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }

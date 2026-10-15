@@ -179,6 +179,28 @@ try:
     check("one instrument indexed under each of its parties is one instrument, not two", got[3] == (["IB-b", "IB-c"], ["p7"]), got)
     check("an anchored instrument carries the index's own entries", sa[0]["index"][0]["inst_no"] == "243401" and "index-anchored" in sa[0]["boundary_confidence"])
 
+    # ---- links to tracts: the index entry and the instrument's own text, each counted for what it shows
+    import lgs_links as K
+    pf_dir = os.path.join(tmp, "pf"); os.makedirs(pf_dir)
+    sv = [{"abstract": "A-594", "abstract_no": "594", "survey": "BRISCOE CSL", "block": "", "section": "255"}]
+    json.dump({"apn": "T1", "surveys": sv, "instruments": [{"inst": "100", "match": "EXACT", "match_why": "names No. 255"},
+                                                           {"inst": "200", "match": "NAME ONLY", "match_why": "a party in the chain"},
+                                                           {"inst": "300", "match": "EXACT", "match_why": "names No. 255"}]}, open(os.path.join(pf_dir, "T1.json"), "w"))
+    K._property_files = lambda county: [os.path.join(pf_dir, "T1.json")]
+    land = lambda txt: {"key": "land", "value": txt, "parsed": E.ledger_legal(txt)[0], "page_id": "X#p1", "lines": [["X#p1", 0]]}
+    tdocs = [{"doc_id": "A", "index_ids": ["100"], "fields": [land("Labor 5, League 255, Briscoe County School Land, Abstract 594")]},
+             {"doc_id": "B", "index_ids": ["200"], "fields": []},
+             {"doc_id": "C", "index_ids": ["300"], "fields": [land("Section 12, Block 36, Township 1 South, T&P RR Co Survey")]},
+             {"doc_id": "D", "index_ids": [], "fields": [land("League 255, Briscoe County School Land")]},
+             {"doc_id": "F", "index_ids": [], "fields": [land("Abstract 594")]}]
+    links, rq = K.tract_links("Test", tdocs, {}, [])
+    st = {t["doc_id"]: t["status"] for t in links}
+    check("index entry and the instrument's own text agree: corroborated", st.get("A") == "corroborated", st)
+    check("a party's name alone is recorded as names only, and not queued for review", st.get("B") == "names_only" and not any(r.get("doc_id") == "B" for r in rq), st)
+    check("the text naming other land than its index entry is a conflict, queued", st.get("C") == "conflict" and any(r.get("doc_id") == "C" for r in rq), st)
+    check("the text alone naming the tract's league is a candidate", st.get("D") == "candidate", st)
+    check("the text alone naming only the survey is not a tract link", st.get("F") == "same_survey_only", st)
+
     # ---- the archive: build from the results, search, coverage, a document with no tract
     import docarchive as A
     rec_dir = os.path.join(tmp, "archive_records", "test")

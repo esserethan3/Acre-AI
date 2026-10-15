@@ -34,6 +34,16 @@ CREATE TABLE IF NOT EXISTS clauses (doc_id TEXT, type TEXT, text TEXT, detail TE
 CREATE INDEX IF NOT EXISTS clauses_doc ON clauses(doc_id);
 CREATE VIRTUAL TABLE IF NOT EXISTS pages_fts USING fts5(text, content='pages', content_rowid='rowid', tokenize='porter unicode61');
 CREATE VIRTUAL TABLE IF NOT EXISTS docs_fts USING fts5(title, parties, text, content='docs', content_rowid='rowid', tokenize='porter unicode61');
+CREATE TABLE IF NOT EXISTS doc_index (index_id TEXT, doc_id TEXT);
+CREATE INDEX IF NOT EXISTS doc_index_id ON doc_index(index_id);
+CREATE INDEX IF NOT EXISTS doc_index_doc ON doc_index(doc_id);
+CREATE TABLE IF NOT EXISTS xrefs (from_doc TEXT, to_doc TEXT, to_page_id TEXT, status TEXT, kind TEXT, as_written TEXT, page_id TEXT, lines TEXT, detail TEXT);
+CREATE INDEX IF NOT EXISTS xrefs_from ON xrefs(from_doc);
+CREATE INDEX IF NOT EXISTS xrefs_to ON xrefs(to_doc);
+CREATE TABLE IF NOT EXISTS doc_tracts (doc_id TEXT, apn TEXT, status TEXT, detail TEXT);
+CREATE INDEX IF NOT EXISTS doc_tracts_doc ON doc_tracts(doc_id);
+CREATE INDEX IF NOT EXISTS doc_tracts_apn ON doc_tracts(apn);
+CREATE TABLE IF NOT EXISTS review (kind TEXT, doc_id TEXT, apn TEXT, page_id TEXT, detail TEXT);
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 """
 
@@ -42,7 +52,7 @@ def db_path(county: str) -> str:
     return os.path.join(DB_DIR, f"{county}.sqlite")
 
 
-SCHEMA_VERSION = "2"                                                      # a cache: a file of another version is built again
+SCHEMA_VERSION = "3"                                                      # a cache: a file of another version is built again
 
 
 def connect(county: str) -> sqlite3.Connection:
@@ -82,19 +92,29 @@ def build(county: str, force: bool = False) -> dict:
         c = connect(county)
         cur = c.cursor()
         loaded = {r["k"]: r["v"] for r in cur.execute("SELECT k, v FROM meta")}
-        man = os.path.join(base, "manifest", "files.jsonl")
+        man = os.path.join(base, "manifest", "files.jsonl"); later_p = os.path.join(base, "manifest", "counted_at_processing.jsonl")
         n_files = n_pages = n_docs = 0
-        if os.path.exists(man) and (force or loaded.get("manifest") != str(os.path.getmtime(man))):
+        man_stamp = json.dumps([os.path.getmtime(p) if os.path.exists(p) else None for p in (man, later_p)])
+        if os.path.exists(man) and (force or loaded.get("manifest") != man_stamp):
+            later = {}                                                       # counts read when a file the manifest had not counted was processed
+            if os.path.exists(later_p):
+                for line in open(later_p):
+                    try:
+                        x = json.loads(line); later[x["source_id"]] = x["pages"]
+                    except (json.JSONDecodeError, KeyError):
+                        pass
             cur.execute("DELETE FROM files")
             for line in open(man):
                 r = json.loads(line)
+                if r.get("pages") is None and r["source_id"] in later:
+                    r["pages"] = later[r["source_id"]]; r["page_error"] = None
                 ext = os.path.splitext(r["name"])[1].lower()
                 fmt = r.get("format") or {".pdf": "pdf", ".tif": "tiff", ".tiff": "tiff", ".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png"}.get(ext, "other")
                 cur.execute("INSERT OR REPLACE INTO files VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                             (r["source_id"], r["path"], r["series"], r["name"], fmt, r.get("bytes"), r.get("pages"), r.get("page_error"),
                              r.get("quickxor"), r.get("dup_of"), r.get("vol_from_name"), None))
                 n_files += 1
-            cur.execute("INSERT OR REPLACE INTO meta VALUES ('manifest', ?)", (str(os.path.getmtime(man)),))
+            cur.execute("INSERT OR REPLACE INTO meta VALUES ('manifest', ?)", (man_stamp,))
         for kind in ("pages", "docs"):
             d = os.path.join(base, kind)
             if not os.path.isdir(d):
@@ -128,7 +148,7 @@ def build(county: str, force: bool = False) -> dict:
                         for rid in old:
                             row = cur.execute("SELECT title, parties, text FROM docs WHERE rowid=?", (rid,)).fetchone()
                             cur.execute("INSERT INTO docs_fts(docs_fts, rowid, title, parties, text) VALUES('delete', ?, ?, ?, ?)", (rid, row[0] or "", row[1] or "", row[2] or ""))
-                        for t in ("fields", "clauses"):
+                        for t in ("fields", "clauses", "doc_index"):
                             cur.execute(f"DELETE FROM {t} WHERE doc_id IN (SELECT doc_id FROM docs WHERE source_id=?)", (sid,))
                         cur.execute("DELETE FROM docs WHERE source_id=?", (sid,))
                         fr = cur.execute("SELECT series, path FROM files WHERE source_id=?", (sid,)).fetchone()
@@ -161,6 +181,7 @@ def build(county: str, force: bool = False) -> dict:
                                          json.dumps(d.get("index_ids") or []), json.dumps(extra)))
                             cur.execute("INSERT INTO docs_fts(rowid, title, parties, text) VALUES (last_insert_rowid(), ?, ?, ?)",
                                         (d.get("title") or "", parties, d.get("text") or ""))
+                            cur.executemany("INSERT INTO doc_index VALUES (?, ?)", [(i, d["doc_id"]) for i in d.get("index_ids") or []])
                             for f in d.get("fields", []):
                                 detail = {k: v for k, v in f.items() if k not in ("key", "value", "value_iso", "page_id", "lines", "ocr_conf", "rule", "review")}
                                 cur.execute("INSERT INTO fields VALUES (?,?,?,?,?,?,?,?,?,?)",
@@ -173,9 +194,36 @@ def build(county: str, force: bool = False) -> dict:
                                              cl.get("ocr_conf"), cl.get("rule"), cl.get("review")))
                             n_docs += 1
                     cur.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (key, stamp))
+        # a file read whole whose count the manifest has not reached yet: its count is the pages read
+        cur.execute("UPDATE files SET pages = (SELECT COUNT(*) FROM pages p WHERE p.source_id = files.source_id), page_error = NULL "
+                    "WHERE pages IS NULL AND EXISTS (SELECT 1 FROM pages p WHERE p.source_id = files.source_id)")
+        _load_links(cur, base, loaded, force)
         cur.execute("INSERT OR REPLACE INTO meta VALUES ('built', ?)", (time.strftime("%Y-%m-%d %H:%M"),))
         c.commit(); c.close()
     return {"files": n_files, "pages": n_pages, "docs": n_docs}
+
+
+def _load_links(cur, base: str, loaded: dict, force: bool) -> None:
+    """The links between instruments, and to tracts, and the review queue (lgs_links.py), reloaded whole when they change."""
+    d = os.path.join(base, "links")
+    files = {n: os.path.join(d, n + ".jsonl.gz") for n in ("xrefs", "tracts", "review")}
+    stamp = json.dumps([os.path.getmtime(p) if os.path.exists(p) else None for p in files.values()])
+    if not force and loaded.get("links") == stamp:
+        return
+    for t in ("xrefs", "doc_tracts", "review"):
+        cur.execute(f"DELETE FROM {t}")
+    if os.path.exists(files["xrefs"]):
+        cur.executemany("INSERT INTO xrefs VALUES (?,?,?,?,?,?,?,?,?)",
+                        [(x["from_doc"], x.get("to_doc"), x.get("to_page_id"), x["status"], x["kind"], x.get("as_written"), x.get("page_id"),
+                          json.dumps(x.get("lines") or []), json.dumps({k: x[k] for k in ("cited", "how", "series", "candidates") if k in x}))
+                         for x in _gz_lines(files["xrefs"])])
+    if os.path.exists(files["tracts"]):
+        cur.executemany("INSERT INTO doc_tracts VALUES (?,?,?,?)",
+                        [(t["doc_id"], t["apn"], t["status"], json.dumps({k: t.get(k) for k in ("index", "text", "text_lands")})) for t in _gz_lines(files["tracts"])])
+    if os.path.exists(files["review"]):
+        cur.executemany("INSERT INTO review VALUES (?,?,?,?,?)",
+                        [(r["kind"], r.get("doc_id"), r.get("apn"), r.get("page_id"), r.get("detail")) for r in _gz_lines(files["review"])])
+    cur.execute("INSERT OR REPLACE INTO meta VALUES ('links', ?)", (stamp,))
 
 
 def _fts_query(q: str) -> str:
@@ -263,6 +311,13 @@ def doc(county: str, doc_id: str) -> dict | None:
         out["clauses"] = [{**dict(r), "detail": json.loads(r["detail"] or "{}"), "lines": json.loads(r["lines"] or "[]")}
                           for r in c.execute("SELECT * FROM clauses WHERE doc_id = ?", (doc_id,))]
         out["page_info"] = [page(county, pid, c) for pid in out["pages"]]
+        out["tracts"] = [{**dict(r), "detail": json.loads(r["detail"] or "{}")} for r in c.execute(
+            "SELECT apn, status, detail FROM doc_tracts WHERE doc_id = ? ORDER BY CASE status WHEN 'corroborated' THEN 0 WHEN 'candidate' THEN 1 "
+            "WHEN 'conflict' THEN 2 WHEN 'same_survey_only' THEN 3 ELSE 4 END, apn", (doc_id,))]
+        out["cites"] = [{**dict(r), "detail": json.loads(r["detail"] or "{}"), "lines": json.loads(r["lines"] or "[]")} for r in c.execute(
+            "SELECT x.*, d.title to_title FROM xrefs x LEFT JOIN docs d ON d.doc_id = x.to_doc WHERE x.from_doc = ?", (doc_id,))]
+        out["cited_by"] = [dict(r) for r in c.execute(
+            "SELECT x.from_doc, x.as_written, x.page_id, d.title from_title, d.series FROM xrefs x JOIN docs d ON d.doc_id = x.from_doc WHERE x.to_doc = ?", (doc_id,))]
         sid = out["source_id"]
         out["neighbours"] = [dict(r) for r in c.execute(
             "SELECT doc_id, title, kind FROM docs WHERE source_id = ? AND doc_id IN (?, ?)",
@@ -302,3 +357,64 @@ def export_doc_csv(county: str, doc_id: str) -> str:
     for cl in d["clauses"]:
         w.writerow([doc_id, d["series"], d["path"], "clause", cl["type"], cl["text"], "", cl["page_id"], json.dumps(cl["lines"]), cl["ocr_conf"], cl["rule"], cl["review"]])
     return buf.getvalue()
+
+
+def tract_docs(county: str, apn: str) -> dict:
+    """The instruments in the delivered archive linked to one tract, by date, each with how it is linked."""
+    c = connect(county)
+    try:
+        rows = [{**dict(r), "detail": json.loads(r["detail"] or "{}"), "index_ids": json.loads(r["index_ids"] or "[]")} for r in c.execute(
+            "SELECT t.status link, t.detail, d.doc_id, d.title, d.kind, d.series, d.path, d.first_page, d.n_pages, d.date_first, d.date_last, "
+            "d.index_types, d.index_ids, d.boundary_confidence FROM doc_tracts t JOIN docs d ON d.doc_id = t.doc_id WHERE t.apn = ? "
+            "ORDER BY COALESCE(d.date_first, '9999'), d.doc_id", (str(apn),))]
+    finally:
+        c.close()
+    return {"apn": str(apn), "docs": rows, "coverage": coverage(county),
+            "note": "Instruments read so far that the county's index or the instrument's own text places on this tract; names alone never place one. "
+                    "What they state is not a finding of present title."}
+
+
+def by_index(county: str, ids: list[str]) -> dict:
+    """index entry -> the archive instrument it was located as."""
+    c = connect(county)
+    try:
+        out = {}
+        for i in range(0, len(ids), 500):
+            chunk = ids[i:i + 500]
+            for r in c.execute(f"SELECT index_id, doc_id FROM doc_index WHERE index_id IN ({','.join('?' * len(chunk))})", chunk):
+                out[r["index_id"]] = r["doc_id"]
+    finally:
+        c.close()
+    return out
+
+
+def review_queue(county: str, kind: str | None = None, limit: int = 100, offset: int = 0) -> dict:
+    c = connect(county)
+    try:
+        counts = {r["kind"]: r["n"] for r in c.execute("SELECT kind, COUNT(*) n FROM review GROUP BY kind")}
+        rows = [dict(r) for r in c.execute("SELECT r.*, d.title FROM review r LEFT JOIN docs d ON d.doc_id = r.doc_id " + ("WHERE r.kind = ? " if kind else "") +
+                                           "ORDER BY r.kind, r.doc_id LIMIT ? OFFSET ?", ([kind] if kind else []) + [limit, offset])]
+    finally:
+        c.close()
+    return {"counts": counts, "items": rows}
+
+
+def volumes(county: str) -> list[dict]:
+    """Pages supplied and read, by file (a volume, or one page of a folder of page TIFFs gathered by folder), with the dates its instruments state."""
+    c = connect(county)
+    try:
+        rows = [dict(r) for r in c.execute(
+            "SELECT f.series, CASE WHEN f.path LIKE '%.tif' AND f.bytes < 2000000 THEN rtrim(f.path, replace(f.path, '/', '')) ELSE f.path END unit, "
+            "COUNT(*) files, SUM(COALESCE(f.pages, 0)) pages_counted, SUM(CASE WHEN f.pages IS NULL THEN 1 ELSE 0 END) files_unknown_count, "
+            "SUM((SELECT COUNT(*) FROM pages p WHERE p.source_id = f.source_id)) pages_read, "
+            "SUM((SELECT COUNT(*) FROM pages p WHERE p.source_id = f.source_id AND p.status IN ('transcribed', 'partial'))) pages_text, "
+            "SUM((SELECT COUNT(*) FROM pages p WHERE p.source_id = f.source_id AND p.status IN ('handwriting_unreadable', 'image_mostly'))) pages_not_machine_readable "
+            "FROM files f WHERE f.format IN ('pdf', 'tiff', 'jpeg', 'png') GROUP BY f.series, unit ORDER BY f.series, unit")]
+        dates = {r["path"]: (r["lo"], r["hi"], r["n"]) for r in c.execute(
+            "SELECT path, MIN(date_first) lo, MAX(date_last) hi, COUNT(*) n FROM docs WHERE kind = 'instrument' GROUP BY path")}
+    finally:
+        c.close()
+    for r in rows:
+        lo, hi, n = dates.get(r["unit"].rstrip("/"), (None, None, 0))
+        r.update({"instruments": n, "dates_stated_from": lo, "dates_stated_to": hi})
+    return rows

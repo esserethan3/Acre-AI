@@ -3234,6 +3234,7 @@ def archive_search(request: Request, county: str, q: str = "", series: str | Non
 def archive_doc_csv(request: Request, county: str, doc_id: str):
     current(request)
     c = _arch_county(county)
+    docarchive.build(c)
     body = docarchive.export_doc_csv(c, doc_id)
     if not body:
         raise HTTPException(404, "no such document")
@@ -3244,10 +3245,62 @@ def archive_doc_csv(request: Request, county: str, doc_id: str):
 def archive_doc(request: Request, county: str, doc_id: str):
     current(request)
     c = _arch_county(county)
+    docarchive.build(c)
     d = docarchive.doc(c, doc_id)
     if d is None:
         raise HTTPException(404, "no such document")
     return d
+
+
+@app.get("/api/archive/{county}/tract/{apn}")
+def archive_tract(request: Request, county: str, apn: str):
+    current(request)
+    c = _arch_county(county)
+    docarchive.build(c)
+    return docarchive.tract_docs(c, apn)
+
+
+@app.post("/api/archive/{county}/by_index")
+async def archive_by_index(request: Request, county: str):
+    current(request)
+    c = _arch_county(county)
+    body = await request.json()
+    ids = [str(i) for i in (body.get("ids") or [])][:20000]
+    docarchive.build(c)
+    return docarchive.by_index(c, ids)
+
+
+@app.get("/api/archive/{county}/review")
+def archive_review(request: Request, county: str, kind: str | None = None, limit: int = 100, offset: int = 0):
+    current(request)
+    c = _arch_county(county)
+    docarchive.build(c)
+    return docarchive.review_queue(c, kind, max(1, min(limit, 500)), max(0, offset))
+
+
+@app.get("/api/archive/{county}/volumes")
+def archive_volumes(request: Request, county: str):
+    current(request)
+    c = _arch_county(county)
+    docarchive.build(c)
+    return {"volumes": docarchive.volumes(c), "coverage": docarchive.coverage(c)}
+
+
+@app.get("/api/archive/{county}/report.json")
+def archive_report(request: Request, county: str):
+    """The machine-readable coverage report: the delivery, the pages read by state, the index both ways, the links."""
+    current(request)
+    c = _arch_county(county)
+    docarchive.build(c)
+    base = os.path.join(ROOT, "data", "records", c.lower())
+    def j(*p):
+        f = os.path.join(base, *p)
+        return json.load(open(f)) if os.path.exists(f) else None
+    return {"county": c, "manifest": j("manifest", "summary.json"), "pages": j("pages", "_status.json"), "coverage": docarchive.coverage(c),
+            "volumes": docarchive.volumes(c), "index_reconciliation": j("reconcile", "summary.json"), "links": j("links", "summary.json"),
+            "definitions": {"pages_by_status": "each page read is in exactly one state: transcribed, partial, handwriting_unreadable, image_mostly, blank, duplicate, failed",
+                            "pages_awaiting": "pages counted in the manifest and not yet read",
+                            "paged_files_unknown_count": "files whose page count is not known yet; while any remain no complete-coverage claim is made"}}
 
 
 @app.get("/api/archive/{county}/page/{page_id}.png")
@@ -3269,6 +3322,7 @@ def archive_page_png(request: Request, county: str, page_id: str):
 def archive_page(request: Request, county: str, page_id: str):
     current(request)
     c = _arch_county(county)
+    docarchive.build(c)
     pg = docarchive.page(c, page_id)
     if pg is None:
         raise HTTPException(404, "no such page")

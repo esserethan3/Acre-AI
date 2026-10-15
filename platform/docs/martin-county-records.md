@@ -65,11 +65,9 @@ first page in the same volume; the log carries no page count.
 
 ## What does not load yet, and what it takes
 
-- **Volumes in this environment.** The session's data-handling guard blocks downloading the
-  volume scans here (they carry people's names). The code path is written and unit-tested on
-  a synthetic volume; running it needs the command allowed, or the volumes placed beside the
-  portal by hand. 88 GB will not fit this container in any case; volumes are fetched on demand
-  and cached.
+- **Volumes in this environment.** Superseded: the volumes are now read page by page from the share
+  (a volume is downloaded, read and deleted; the viewer fetches a single page by byte range). See
+  [martin-archive.md](martin-archive.md).
 - **1883 to 1992: the index books.** The index for those years exists only as 26 scanned,
   hand-written ledgers (direct by grantor and reverse by grantee, by period; the 1991-1992 book
   points into the OPR volumes and the mechanics-lien book, the earlier books into the deed
@@ -154,13 +152,10 @@ first page in the same volume; the log carries no page count.
   tract's section with no survey or block by a party in its chain (NAME ONLY), and gives a row naming
   a survey laid out in blocks but no section an ABSTRACT link only where it names the tract's block
   (540 rows naming "T&P" alone had reached up to 319 tracts each).
-- **The instrument text itself.** Every volume page can be read the same way: tesseract for
-  typed pages (free, slow: on the order of days of CPU for the whole county), a vision model
-  for handwritten pages (paid per page). The reader already pulls terms and flags from page
-  images; the transcription is what feeds it.
-- **Durability.** `cad_local` is not in git and this container is reclaimed when idle. The
-  instruments file rebuilds from the drive in minutes; rendered pages and transcriptions need a
-  home of their own (a bucket, or the machine the portal runs on).
+- **The instrument text itself, and durability.** Now done by the archive pipeline
+  ([martin-archive.md](martin-archive.md)): every page read locally with tesseract, kept with its state
+  and evidence, instruments assembled at the index's pages, results committed to the repository a cycle
+  at a time.
 
 ## Counts (build of 2026-10-15, after the DIRECT and REVERSE index books)
 

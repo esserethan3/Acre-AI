@@ -36,9 +36,9 @@ import argparse, collections, gzip, json, os, re, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lgs_returnlog import parse_legal  # noqa: E402
+from lgs_returnlog import ledger_legal  # noqa: E402  (reads prose too: "Section 21, Block 35, Township 3 North" as the index's SEC 21 BLK 35 T3N)
 
-EXTRACT = "extract-2"
+EXTRACT = "extract-4"
 READABLE = {"transcribed", "partial"}
 
 TITLE_WORDS = (r"DEED|LEASE|ASSIGNMENT|RELEASE|AFFIDAVIT|TRUST|LIEN|AGREEMENT|RATIFICATION|EASEMENT|RIGHT[- ]OF[- ]WAY|POWER OF ATTORNEY|"
@@ -79,7 +79,8 @@ DATE_KIND = [("acknowledged", re.compile(r"acknowledg|before\s+me|notary|persona
 MONEY = re.compile(r"\$\s?([\d,]+(?:\.\d{2})?)")
 CONSIDERATION = re.compile(r"(?:consideration\s+of|sum\s+of|for\s+and\s+in\s+consideration\s+of)\s+(.{0,90}?\$\s?[\d,]+(?:\.\d{2})?[^,.;]{0,40})", re.I | re.S)
 ACRES = re.compile(r"([\d,]+(?:\.\d+)?)\s*(?:acres?|ac\.?)\b(?:\s+of\s+land)?(?:,?\s+more\s+or\s+less)?", re.I)
-REF = re.compile(r"(?:Volume|Vol\.?|Book|Bk\.?)\s*(\d{1,4})\s*,?\s*(?:at\s+)?(?:Page|Pg\.?|P\.)\s*(\d{1,4})(?:\s*[-–]\s*(\d{1,4}))?(?:[^.;]{0,60}?((?:Official\s+Public|Deed(?:\s+of\s+Trust)?|Oil\s+and\s+Gas(?:\s+Lease)?|Mechanic'?s?\s+Lien|Probate|Plat|Minutes?)\s+Records?))?", re.I)
+REF = re.compile(r"(?:Volume|Vol\.?|Book|Bk\.?)\s*(\d{1,4})\s*,?\s*(?:at\s+)?(?:Page|Pg\.?|P\.)\s*(\d{1,4})(?:\s*[-–]\s*(\d{1,4}))?(?:[^.;]{0,60}?((?:Official\s+Public|Deed(?:\s+of\s+Trust)?|Oil\s+and\s+Gas(?:\s+Lease)?|Mechanic'?s?\s+Lien|Probate|Plat|Minutes?)\s+Records?))?"
+                 r"(?:[^.;]{0,40}?\bof\s+([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)?)\s+County)?", re.I)   # whose records: another county's, often
 INSTNO = re.compile(r"(?:Instrument|Inst\.?|Document|Doc\.?|File)\s*(?:No\.?|Number|#)\s*:?\s*([0-9][0-9-]{2,12})", re.I)
 CASENO = re.compile(r"(?:Cause|Case|Probate|Docket)\s*(?:No\.?|Number|#)\s*:?\s*([0-9A-Z][0-9A-Z-]{1,12})", re.I)
 FRACTION = re.compile(r"\b(?:\d+/\d+|one[- ](?:half|third|fourth|eighth|sixteenth)|(?:two|three|five|seven)[- ](?:eighths|sixteenths|fourths|thirds)|one[- ]sixth|one[- ]fifth)\b", re.I)
@@ -204,6 +205,9 @@ def segment(pages: list[dict]) -> list[dict]:
     return segs
 
 
+NOT_A_START = re.compile(r"CERTIFICAT|^\W*\d+\s*[.)]\s|VOLUME\s+\d+,?\s+PAGE|\bDATED\b|SUBJECT\s+TO\s+THIS|REFERRED\s+TO|PLEASE\s+RETURN", re.I)
+
+
 def _cuts(pg: dict) -> list[int]:
     """Lines of a page where an instrument could begin after another ended above it on the same page: a title
     line or KNOW ALL MEN after a filing stamp."""
@@ -309,9 +313,11 @@ def segment_anchored(pages: list[dict], anchors: list[dict]) -> list[dict]:
                     seg["title"] = t.strip()
                 if i in st:
                     ended = True; seg["end"] = [p["page_id"], i]
-        # a running title (printed at the foot or head of every page) is not a new instrument
+        # a running title (printed at the foot or head of every page) is not a new instrument, nor a clerk's certificate,
+        # nor a numbered list of the records an instrument cites ("1. LAST WILL AND TESTAMENT VOLUME 212, PAGE 794")
         seen = collections.Counter(re.sub(r"[^A-Z]", "", t.upper()) for _, _, _, t in seg["lines"] if title_of(t))
-        seg["possible_unindexed_starts"] = [x for x in seg["possible_unindexed_starts"] if seen[re.sub(r"[^A-Z]", "", x["text"].upper())] < 2]
+        seg["possible_unindexed_starts"] = [x for x in seg["possible_unindexed_starts"] if seen[re.sub(r"[^A-Z]", "", x["text"].upper())] < 2
+                                            and not NOT_A_START.search(x["text"])]
         if not seg["possible_unindexed_starts"]:
             del seg["possible_unindexed_starts"]
         if not seg["lines"] and seg.get("duplicate_pages") and len(seg["duplicate_pages"]) == len(seg["pages"]):
@@ -332,6 +338,9 @@ def _span(lines: list, a: int, b: int) -> dict:
         return {}
     confs = [c for _, _, c in out]
     return {"page_id": out[0][0], "lines": [[pid, i] for pid, i, _ in out], "ocr_conf": round(sum(confs) / len(confs))}
+
+
+LAND_WORD = re.compile(r"\b(?:Labor|League|Section|Sec\.|Survey|Abstract|Abst|Block|Blk|Lot)\b", re.I)
 
 
 def _sentences(text: str):
@@ -363,16 +372,19 @@ def extract(seg: dict) -> dict:
         add("acres_stated", m.group(0).strip(), m.start(), m.end(), "acres", basis="stated in the instrument")
     for m in REF.finditer(text):
         add("reference", m.group(0).strip(), m.start(), m.end(), "volume-page reference", volume=m.group(1), page=m.group(2),
-            page_to=m.group(3), record_series=(m.group(4) or "").strip() or None)
+            page_to=m.group(3), record_series=(m.group(4) or "").strip() or None, county=(m.group(5) or "").strip().title() or None)
     for m in INSTNO.finditer(text):
         add("instrument_number", m.group(1), m.start(), m.end(), "instrument number")
     for m in CASENO.finditer(text):
         add("case_number", m.group(1), m.start(), m.end(), "case number")
     for a, b, s in _sentences(text):
         if re.search(r"\b(?:Section|Sec\.|Survey|Block|Blk|Abstract|Abst|Labor|League|Lot)\b", s, re.I):
-            lg = parse_legal(s)
+            lg = ledger_legal(s)[0]
             if any(k in lg for k in ("Sec", "Survey", "Abst", "Labor", "League", "Lot")):
-                add("land", s[:400], a, b, "land description", parsed=lg)
+                raw = text[a:b]                                             # the description itself, not the long sentence around it
+                km = LAND_WORD.search(raw); k = km.start() if km else 0
+                lo = a + max(0, k - 80); hi = min(b, a + k + 320)
+                add("land", text[lo:hi], lo, hi, "land description", parsed=lg)
         for kind, rx in CLAUSES:
             km = rx.search(s)
             if km:

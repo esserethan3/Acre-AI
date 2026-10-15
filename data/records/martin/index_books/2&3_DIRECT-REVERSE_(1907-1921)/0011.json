@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 11,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Armentrout, L. H.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Mar 19 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:05 PM",
+   "book": "2",
+   "page": "513",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Albrecht, Frederick B.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 14 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "1:59 PM",
+   "book": "2",
+   "page": "266",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Armentrout, L. H.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Apr 19 1921",
+   "file_date": "Aug 13 1921",
+   "file_time": "2:14 PM",
+   "book": "2",
+   "page": "581",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Anderson, Andrew et al",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Nov 16 1921",
+   "file_date": "Nov 22 1921",
+   "file_time": "10:00 AM",
+   "book": "2",
+   "page": "632",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Anderson, Eliz F.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "July 14 1921",
+   "file_date": "Sept 8 1921",
+   "file_time": "8:57 AM",
+   "book": "3",
+   "page": "42",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Adams, J. F.",
+   "grantor": "S. E. J. Cox Co.",
+   "kind": "Assignment",
+   "inst_date": "Aug 6 1921",
+   "file_date": "Dec 16 1921",
+   "file_time": "4:16 PM",
+   "book": "3",
+   "page": "66",
+   "remarks": "See Assign Record"
+  },
+  {
+   "grantee": "Abbott, T. R.",
+   "grantor": "W. A. Kaderli",
+   "kind": "Deed",
+   "inst_date": "Feb 2 1921",
+   "file_date": "Oct 21 1921",
+   "file_time": "1:30 PM",
+   "book": "15",
+   "page": "613",
+   "remarks": "Deed"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Reverse. Columns on the page are Grantee then Grantor. The year of the filing dates is partly illegible, and the 1921 years were inferred from the ditto marks. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 847,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017c9jUAtDfS1qxhTKBNKP85"
+ },
+ "read": "2026-10-15 09:54"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "2&3 DIRECT-REVERSE (1907-1921)",
+ "page": 33,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "W. R. Hill",
+   "grantor": "Brown, W. J. et ux",
+   "kind": "W. D.",
+   "inst_date": "Apr - 1921",
+   "file_date": "June 27 1921",
+   "file_time": "4 PM",
+   "book": "19",
+   "page": "249-50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred Fromholz",
+   "grantor": "Butler, A. C.",
+   "kind": "assign oil & Gas",
+   "inst_date": "May 22 1920",
+   "file_date": "Oct 3 1921",
+   "file_time": "8 01 A.M",
+   "book": "19",
+   "page": "393-4",
+   "remarks": "E1/2 of N.W. 1/4 of Sec no 31 Blk 35 Twp 2-N"
+  },
+  {
+   "grantee": "C. H. Hurley",
+   "grantor": "Butler, A. C.",
+   "kind": "assign oil & Gas",
+   "inst_date": "Mar 25 1921",
+   "file_date": "Oct 3 1921",
+   "file_time": "8 02 A.M",
+   "book": "19",
+   "page": "394-5",
+   "remarks": "NE 1/4 of S.E. 1/4 of Sec 31 Blk 35 Twp 2-N"
+  },
+  {
+   "grantee": "Fred Fromholz",
+   "grantor": "Butler, A. C.",
+   "kind": "assign oil & Gas",
+   "inst_date": "Mar 25 1921",
+   "file_date": "Oct 3 1921",
+   "file_time": "8 03 A.M",
+   "book": "19",
+   "page": "395-6",
+   "remarks": "S.E. 1/4 of S.E. 1/4 of Sec No-31 Blk 35-2-N"
+  },
+  {
+   "grantee": "Mrs. Sibyl Boling",
+   "grantor": "Boiling, John L.",
+   "kind": "W. D.",
+   "inst_date": "Aug 11 1921",
+   "file_date": "Oct 3 1921",
+   "file_time": "10 03 A.M",
+   "book": "19",
+   "page": "396-7",
+   "remarks": "81/2 of Sec No 24 under it Blk 35 Twp 1-N"
+  },
+  {
+   "grantee": "W. M. Collins",
+   "grantor": "Brandon, J. B.",
+   "kind": "W. D.",
+   "inst_date": "Oct 21 1921",
+   "file_date": "Dec 19 1921",
+   "file_time": "11 A.M",
+   "book": "15",
+   "page": "624",
+   "remarks": "Lots 3,4,5,6,7,8&9 in Blk 41 Stanton"
+  },
+  {
+   "grantee": "W. E. Odell",
+   "grantor": "Brandon, C. L. et ux",
+   "kind": "Deed",
+   "inst_date": "Oct 26 1921",
+   "file_date": "Nov 12 1921",
+   "file_time": "2 p.m",
+   "book": "15",
+   "page": "617",
+   "remarks": "S.W. 1/4 of Sec no 3 Blk 26 Twp 1 north"
+  },
+  {
+   "grantee": "A. J. Graham",
+   "grantor": "Bond, T. W.",
+   "kind": "Rel. V. L",
+   "inst_date": "Dec 20 1916",
+   "file_date": "Oct 17 1921",
+   "file_time": "10 05 a.m",
+   "book": "19",
+   "page": "416",
+   "remarks": "E1/4 of Sec no 19 Blk 36 Twp 1-S"
+  },
+  {
+   "grantee": "L. A. Lewis",
+   "grantor": "Burleson, J. W.",
+   "kind": "Rel. V. L.",
+   "inst_date": "Oct 19 1921",
+   "file_date": "Nov 7 1921",
+   "file_time": "2 03 P.m",
+   "book": "19",
+   "page": "421-2",
+   "remarks": "81/2 of Sec no 42 Blk 36 Twp 4-N"
+  }
+ ],
+ "notes": "Heading: General Index of Deeds - Direct. The second line (Butler, M. H. to S. E. J. Cox les, assign, See assign Record, filed July 30, book 2) is struck through and omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 1243,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017c9jUAtDfS1qxhTKBNKP85"
+ },
+ "read": "2026-10-15 09:54"
+}

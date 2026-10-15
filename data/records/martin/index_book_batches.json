@@ -5514,6 +5514,11 @@
    64
   ],
   "submitted": "2026-10-15 09:41",
-  "collected": null
+  "collected": "2026-10-15 09:54",
+  "succeeded": 64,
+  "failed": 0,
+  "rows": 2374,
+  "input_tokens": 343432,
+  "output_tokens": 276834
  }
 ]

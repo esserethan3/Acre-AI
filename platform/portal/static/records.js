@@ -367,7 +367,12 @@ async function recDocuments(h, county, apn, body) {
     if (m && typeof m === 'object' && !m.detail) { scans = m; draw(); sel(); }
   }).catch(() => {});
   api(`/api/archive/${encodeURIComponent(county)}/tract/${encodeURIComponent(apn)}`, {quiet: true}).then(t => {
-    if (t && t.docs && $('#rdArch')) $('#rdArch').innerHTML = archTractCard(county, t);
+    if (!(t && t.docs && $('#rdArch'))) return;
+    $('#rdArch').innerHTML = archTractCard(county, t);
+    const hb = $('#rdHist'); if (hb) hb.onclick = async () => {
+      const h = await api(`/api/archive/${encodeURIComponent(county)}/tract/${encodeURIComponent(apn)}/history`);
+      $('#rdHistOut').innerHTML = archHistory(county, h); hb.remove();
+    };
   }).catch(() => {});
   $('#rdBuild').onclick = async () => {
     const ids = [...body.querySelectorAll('.rdSel:checked')].map(i => i.value);
@@ -634,7 +639,15 @@ function archTractCard(county, t) {
   if (!docs.length) return '';
   return `<div class="card" style="margin-top:14px"><div class="up">In the delivered archive (${docs.length})</div>
     <p class="small mute">Instruments read from the county's scanned volumes that the county index or the instrument's own text places on this tract, by the dates they state. ${esc(t.note)}</p>
-    <div class="tbl"><table><thead><tr><th>Dates stated</th><th>Instrument</th><th>Series</th><th>Link</th><th></th></tr></thead><tbody>${docs.map(r => `<tr><td class="mono small">${esc(r.date_first || '—')}${r.date_last && r.date_last !== r.date_first ? ' – ' + esc(r.date_last) : ''}</td><td>${esc(r.title || r.index_types || 'Untitled')}</td><td class="small">${esc(r.series || '')}</td><td class="small"><b>${esc((ARCH_LINK[r.link] || r.link).split(' — ')[0])}</b></td><td><a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(r.doc_id)}">Scan →</a></td></tr>`).join('')}</tbody></table></div></div>`;
+    <div class="tbl"><table><thead><tr><th>Dates stated</th><th>Instrument</th><th>Series</th><th>Link</th><th></th></tr></thead><tbody>${docs.map(r => `<tr><td class="mono small">${esc(r.date_first || '—')}${r.date_last && r.date_last !== r.date_first ? ' – ' + esc(r.date_last) : ''}</td><td>${esc(r.title || r.index_types || 'Untitled')}</td><td class="small">${esc(r.series || '')}</td><td class="small"><b>${esc((ARCH_LINK[r.link] || r.link).split(' — ')[0])}</b></td><td><a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(r.doc_id)}">Scan →</a></td></tr>`).join('')}</tbody></table></div>
+    <div style="margin-top:10px"><button class="sec" id="rdHist">History by kind of interest</button><div id="rdHistOut"></div></div></div>`;
+}
+
+function archHistory(county, h) {
+  const C = encodeURIComponent(county);
+  return `<div class="rec-sample" style="margin-top:10px">${esc(h.note)}</div>` + Object.entries(h.lanes).map(([lane, items]) => `<h4 style="margin:14px 0 6px">${esc(lane)} (${items.length})</h4>` +
+    items.map(e => `<div class="rec-look"><span class="mono small">${esc(e.date_filed || e.date_first || '—')}</span>${e.date_filed_from ? ` <span class="small mute">filed, from ${esc(e.date_filed_from)}</span>` : ''} · <a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(e.doc_id)}">${esc(e.title || 'Untitled')}</a> <span class="small mute">${esc((ARCH_LINK[e.link] || e.link).split(' — ')[0])}</span>
+      ${(e.states || []).map(st => `<div class="small" style="margin-left:12px"><b>${esc(st.type)}</b>${st.fractions_as_written ? ` (fractions as written: ${esc(st.fractions_as_written.join(', '))})` : ''} — it states: “${esc(st.text)}” <a class="ul" href="#/records/archive/${C}/page/${encodeURIComponent(st.page_id)}">${esc(String(st.page_id || '').split('#')[1] || '')}</a></div>`).join('')}</div>`).join('')).join('');
 }
 
 async function recArchiveReview(county, kind) {

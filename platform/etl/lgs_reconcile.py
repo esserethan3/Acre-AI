@@ -35,7 +35,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SERIES = {"Official Public Records": "OPR", "Deed Records": "DR", "Deed Trust": "DT", "OGL Records": "OGL", "Mechanics Lein": "MML",
           "Abstract of Judgement": "AJ", "Federal Tax Lein": "FTL", "State Tax Lein": "STL", "District Court Minutes": "DCM",
           "Probate Minutes": "PM", "Plats Vol 1-5": "PLAT", "ACL": "ACL", "Field Notes": "FN"}
-BOOK_CODES = {"OPR": ["OPR"], "MML": ["MML"], "MM": ["MML"], "MMC": ["MML"], "M": ["MML"], "MAL": ["MML"], "MR": ["MML"], "PM": ["PM"], "DCM": ["DCM"]}
+# a lien entry in the index books ("MML", "MM", ...) may be in the mechanic's lien volumes or in the Affidavit Claiming Lien
+# volumes (the ACL folder: its pages cite "the Affid. Claiming Lien Records of Martin County"); a party named on the page decides
+LIEN = ["MML", "ACL"]
+BOOK_CODES = {"OPR": ["OPR"], "MML": LIEN, "MM": LIEN, "MMC": LIEN, "M": LIEN, "MAL": LIEN, "MR": LIEN, "ACL": ["ACL"], "PM": ["PM"], "DCM": ["DCM"]}
 LEASEY = re.compile(r"\b(?:O\.?\s*&?\s*G|OIL|GAS|MINERAL\s+LEASE|O\.?\s*L\.?|LSE|LEASE|ROY|DIV(?:ISION)?\s+ORDER|POOL|UNIT)\b", re.I)
 TRUSTY = re.compile(r"\b(?:D\.?\s*/?\s*T\.?|DEED\s+OF\s+TRUST|MTG|MORTGAGE|LIEN|NOTE|TR\.?\s*(?:&|AND)?\s*ASSN|ASSN\s+(?:OF\s+)?LIEN)\b", re.I)
 STOP = {"estate", "trust", "company", "corp", "bank", "county", "state", "texas", "national", "first", "deceased", "heirs", "trustee", "etal",

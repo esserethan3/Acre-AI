@@ -3260,6 +3260,14 @@ def archive_tract(request: Request, county: str, apn: str):
     return docarchive.tract_docs(c, apn)
 
 
+@app.get("/api/archive/{county}/tract/{apn}/history")
+def archive_tract_history(request: Request, county: str, apn: str):
+    current(request)
+    c = _arch_county(county)
+    docarchive.build(c)
+    return docarchive.tract_history(c, apn)
+
+
 @app.post("/api/archive/{county}/by_index")
 async def archive_by_index(request: Request, county: str):
     current(request)

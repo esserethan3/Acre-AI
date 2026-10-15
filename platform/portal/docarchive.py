@@ -361,19 +361,87 @@ def export_doc_csv(county: str, doc_id: str) -> str:
     return buf.getvalue()
 
 
-def tract_docs(county: str, apn: str) -> dict:
+def tract_docs(county: str, apn: str, keep_extra: bool = False) -> dict:
     """The instruments in the delivered archive linked to one tract, by date, each with how it is linked."""
     c = connect(county)
     try:
         rows = [{**dict(r), "detail": json.loads(r["detail"] or "{}"), "index_ids": json.loads(r["index_ids"] or "[]")} for r in c.execute(
             "SELECT t.status link, t.detail, d.doc_id, d.title, d.kind, d.series, d.path, d.first_page, d.n_pages, d.date_first, d.date_last, "
-            "d.index_types, d.index_ids, d.boundary_confidence FROM doc_tracts t JOIN docs d ON d.doc_id = t.doc_id WHERE t.apn = ? "
+            "d.index_types, d.index_ids, d.boundary_confidence, d.extra FROM doc_tracts t JOIN docs d ON d.doc_id = t.doc_id WHERE t.apn = ? "
             "ORDER BY COALESCE(d.date_first, '9999'), d.doc_id", (str(apn),))]
     finally:
         c.close()
+    if not keep_extra:
+        for r in rows:
+            r.pop("extra", None)
     return {"apn": str(apn), "docs": rows, "coverage": coverage(county),
             "note": "Instruments read so far that the county's index or the instrument's own text places on this tract; names alone never place one. "
                     "What they state is not a finding of present title."}
+
+
+LANES = [("Minerals and royalty", re.compile(r"MINERAL|ROYALT", re.I)), ("Leases, assignments, pooling", None), ("Conveyances of the land", None),
+         ("Financing", re.compile(r"DEED OF TRUST|\bD\.?/?T\b|MORTGAGE|SECURITY", re.I)), ("Liens and claims", None), ("Releases", None),
+         ("Easements and rights of way", None), ("Probate", None), ("Court", None), ("Other", None)]
+STATE_CLAUSES = ("reservation", "exception", "royalty", "term", "pooling", "release", "security", "warranty")
+
+
+def _lane(title: str, index_types: str, clauses: list[dict]) -> str:
+    import instruments as I
+    text = f"{index_types or ''} {title or ''}"
+    cls, chip = I.kind_of(text)
+    if re.search(r"\bPOOL|UNIT", text, re.I): return "Leases, assignments, pooling"
+    if chip == "Probate": return "Probate"
+    if chip == "Releases": return "Releases"
+    if chip in ("Leases",): return "Leases, assignments, pooling"
+    if chip == "Easements": return "Easements and rights of way"
+    if cls == "lien":
+        return "Financing" if LANES[3][1].search(text) else "Liens and claims"   # type: ignore[union-attr]
+    if cls == "conveyance":
+        mineral = LANES[0][1].search(text) or any(c["type"] in ("reservation", "royalty") and re.search(r"mineral|royalt", c.get("text") or "", re.I) for c in clauses)  # type: ignore[union-attr]
+        return "Minerals and royalty" if mineral and re.search(r"MINERAL|ROYALT", text, re.I) else "Conveyances of the land"
+    if re.search(r"JUDG|CAUSE|DECREE|COURT", text, re.I): return "Court"
+    return "Other"
+
+
+def tract_history(county: str, apn: str) -> dict:
+    """The archive instruments placed on a tract, by kind of interest and by date, each with what it states in its own words
+    (reservations, exceptions, royalty fractions as written, terms) and where on the page. A machine-built list of what the
+    instruments say; not a title opinion, and not the present state of any interest."""
+    t = tract_docs(county, apn, keep_extra=True)
+    docs = [r for r in t["docs"] if r["link"] in ("corroborated", "candidate", "conflict")]
+    c = connect(county)
+    try:
+        cl: dict = {}
+        for r in docs:
+            cl[r["doc_id"]] = [{**dict(x), "detail": json.loads(x["detail"] or "{}"), "lines": json.loads(x["lines"] or "[]")} for x in c.execute(
+                "SELECT type, text, detail, page_id, lines FROM clauses WHERE doc_id = ?", (r["doc_id"],))]
+        filed = {r["doc_id"]: r["value_iso"] for r in c.execute(
+            f"SELECT doc_id, MIN(value_iso) value_iso FROM fields WHERE key='date' AND detail LIKE '%\"filed\"%' AND doc_id IN ({','.join('?' * len(docs))}) GROUP BY doc_id",
+            [r["doc_id"] for r in docs])} if docs else {}
+    finally:
+        c.close()
+    lanes: dict = {name: [] for name, _ in LANES}
+    def index_filed(r: dict) -> str | None:
+        for e in json.loads(r.get("extra") or "{}").get("index") or []:
+            m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", str(e.get("filed") or ""))
+            if m:
+                return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+        return None
+    for r in docs:
+        cs = cl.get(r["doc_id"], [])
+        fi = index_filed(r)
+        states = [{"type": x["type"], "text": x["text"][:400], "fractions_as_written": x["detail"].get("fractions_as_written"), "page_id": x["page_id"], "lines": x["lines"]}
+                  for x in cs if x["type"] in STATE_CLAUSES][:6]
+        lanes[_lane(r.get("title") or "", r.get("index_types") or "", cs)].append({
+            "doc_id": r["doc_id"], "title": r.get("title") or r.get("index_types"), "series": r["series"], "date_filed": fi or filed.get(r["doc_id"]),
+            "date_filed_from": "the county's index" if fi else "the instrument's filing stamp" if filed.get(r["doc_id"]) else None,
+            "date_first": r.get("date_first"), "link": r["link"], "states": states})
+    for v in lanes.values():
+        v.sort(key=lambda e: (e["date_filed"] or e["date_first"] or "9999", e["doc_id"]))
+    return {"apn": str(apn), "lanes": {k: v for k, v in lanes.items() if v}, "coverage": t["coverage"],
+            "note": ("What each instrument states, in its own words, with the page it is on: not a title opinion, and not the present state of any "
+                     "interest. Only instruments read so far and placed on the tract by the county's index or their own text are here; a party's name "
+                     "alone places nothing.")}
 
 
 def by_index(county: str, ids: list[str]) -> dict:

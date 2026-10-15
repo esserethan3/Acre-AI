@@ -35,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SERIES = {"Official Public Records": "OPR", "Deed Records": "DR", "Deed Trust": "DT", "OGL Records": "OGL", "Mechanics Lein": "MML",
           "Abstract of Judgement": "AJ", "Federal Tax Lein": "FTL", "State Tax Lein": "STL", "District Court Minutes": "DCM",
           "Probate Minutes": "PM", "Plats Vol 1-5": "PLAT", "ACL": "ACL", "Field Notes": "FN"}
-BOOK_CODES = {"OPR": ["OPR"], "MML": ["MML"], "MM": ["MML"], "MMC": ["MML"], "M": ["MML"], "MAL": ["MML"], "MR": ["MML"]}
+BOOK_CODES = {"OPR": ["OPR"], "MML": ["MML"], "MM": ["MML"], "MMC": ["MML"], "M": ["MML"], "MAL": ["MML"], "MR": ["MML"], "PM": ["PM"], "DCM": ["DCM"]}
 LEASEY = re.compile(r"\b(?:O\.?\s*&?\s*G|OIL|GAS|MINERAL\s+LEASE|O\.?\s*L\.?|LSE|LEASE|ROY|DIV(?:ISION)?\s+ORDER|POOL|UNIT)\b", re.I)
 TRUSTY = re.compile(r"\b(?:D\.?\s*/?\s*T\.?|DEED\s+OF\s+TRUST|MTG|MORTGAGE|LIEN|NOTE|TR\.?\s*(?:&|AND)?\s*ASSN|ASSN\s+(?:OF\s+)?LIEN)\b", re.I)
 STOP = {"estate", "trust", "company", "corp", "bank", "county", "state", "texas", "national", "first", "deceased", "heirs", "trustee", "etal",
@@ -176,8 +176,23 @@ def _ref(r: dict) -> tuple[str, str]:
 
 
 def index_rows(county: str) -> dict:
+    """The county's indexes as entries pointing at a volume and page: the instruments file (return logs and
+    index books), and every minutes reference of the probate and district civil indexes (lgs_causes.py)."""
     inst = json.load(open(os.path.join(ROOT, "cad_local", f"{county}.instruments.json")))
-    return {k: r for k, r in inst.items() if not k.startswith("_")}
+    rows = {k: {**r, "index_source": "index books" if k.startswith("IB-") else "return logs"} for k, r in inst.items() if not k.startswith("_")}
+    cp = os.path.join(base_dir(county), "court_index", "causes.jsonl.gz")
+    if os.path.exists(cp):
+        with gzip.open(cp, "rt") as fh:
+            for line in fh:
+                c = json.loads(line)
+                for vol, pg in c.get("minutes") or []:
+                    rows[f"{c['id']}@{vol}-{pg}"] = {
+                        "book": c["series"], "volume": str(vol), "page": str(pg), "type_code": c.get("kind") or c.get("type"),
+                        "file_date_raw": c.get("filed"), "cause": c["cause"], "category": c["category"],
+                        "_grantors": [c["plaintiff"]] if c.get("plaintiff") else [n for n in c.get("names") or [] if c["series"] == "PM"],
+                        "_grantees": [c["defendant"]] if c.get("defendant") else [],
+                        "index_source": "probate index" if c["series"] == "PM" else "district civil index"}
+    return rows
 
 
 def manifest(county: str) -> dict:
@@ -240,7 +255,8 @@ def anchors(county: str, force: bool = False) -> int:
                 named = sorted(x for x in names if x in txt)
                 cand = {"index_id": k, "pos": pos, "page_id": pages[pos]["page_id"], "how": how, "names_on_page": named,
                         "status": "confirmed" if named else "page_located", "series": code, "volume": vol, "page": pg,
-                        "inst_no": None if k.startswith("IB-") else k, "type": r.get("type_code"), "filed": r.get("file_date_raw"),
+                        "inst_no": None if (k.startswith("IB-") or r.get("cause")) else k, "type": r.get("type_code"), "filed": r.get("file_date_raw"),
+                        "cause": r.get("cause"), "sensitive": r.get("category") == "sensitive", "index_source": r.get("index_source"),
                         "grantors": r.get("_grantors") or [], "grantees": r.get("_grantees") or [],
                         "primary_series": candidates(r)[0] == code}
                 if best is None or (named and not best["names_on_page"]):
@@ -283,7 +299,7 @@ def summary(county: str) -> dict:
                         for x in d.get("possible_unindexed_starts") or []:
                             unindexed.append({"doc_id": d["doc_id"], "title": x["text"], "pages": [x["page_id"]], "line": x["line"],
                                               "kind": "possible instrument start inside the range of an indexed one (a title after a filing stamp): to review"})
-    st = collections.Counter(); links = []
+    st = collections.Counter(); by_src: collections.Counter = collections.Counter(); links = []
     for k, r in rows.items():
         vol, pg = _ref(r)
         e = {"index_id": k, "book": r.get("book"), "volume": vol, "page": pg, "type": r.get("type_code"), "filed": r.get("file_date_raw")}
@@ -298,7 +314,8 @@ def summary(county: str) -> dict:
             unread = [c for c in cands if (c, vol) not in read_vols]
             e["status"] = "not_delivered" if not cands else "pending" if unread else "page_not_found"
             if unread: e["candidates_unread"] = unread
-        st[e["status"]] += 1; links.append(e)
+        e["index_source"] = r.get("index_source")
+        st[e["status"]] += 1; by_src[(r.get("index_source"), e["status"])] += 1; links.append(e)
     out = os.path.join(base_dir(county), "reconcile"); os.makedirs(out, exist_ok=True)
     # in the repository: the entries located in a volume or looked for and not found; the full list (pending ones too,
     # which only restate the index) goes to the regenerable cache, so a cycle does not commit the whole index again
@@ -313,7 +330,8 @@ def summary(county: str) -> dict:
     with gzip.open(os.path.join(out, "unindexed.jsonl.gz"), "wt") as fh:
         for d in unindexed:
             fh.write(json.dumps(d, separators=(",", ":")) + "\n")
-    s = {"built": time.strftime("%Y-%m-%d %H:%M"), "index_entries": len(links), "by_status": dict(st), "volumes_read": len(read_vols),
+    s = {"built": time.strftime("%Y-%m-%d %H:%M"), "index_entries": len(links), "by_status": dict(st),
+         "by_index_and_status": {f"{a}: {b}": n for (a, b), n in sorted(by_src.items(), key=lambda x: (str(x[0][0]), x[0][1]))}, "volumes_read": len(read_vols),
          "volumes_delivered": len(delivered),
          "scanned_without_index_entry": dict(collections.Counter(u["kind"].split(" (")[0].split(",")[0] for u in unindexed)),
          "note": "entries stay pending until a candidate volume is read; an instrument without an index entry is counted among volumes read only"}

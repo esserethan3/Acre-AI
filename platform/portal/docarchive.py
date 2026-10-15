@@ -172,7 +172,9 @@ def build(county: str, force: bool = False) -> dict:
                                                        | {e["index_id"] for e in idx} | {e["inst_no"] for e in idx if e.get("inst_no")}))
                             series, path = (fr[0], fr[1]) if fr else (d.get("tiff_folder", "").split("/")[0] or None, d.get("tiff_folder"))
                             extra = {k: d[k] for k in ("index", "possible_unindexed_starts", "unread_pages", "duplicate_pages", "shares_text_with",
-                                                       "index_basis", "tiff_folder", "statement") if d.get(k)}
+                                                       "index_basis", "tiff_folder", "statement", "sensitive") if d.get(k)}
+                            if d.get("sensitive"):
+                                d["kind"] = "sensitive"                    # kept and viewable; left out of search
                             cur.execute("INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                                         (d["doc_id"], sid, d["kind"], d.get("status"), d.get("title"), pg[0] if pg else None, pg[-1] if pg else None,
                                          len(pg), json.dumps(pg), d.get("boundary_start"), d.get("boundary_end"), d.get("boundary_confidence"),
@@ -281,7 +283,7 @@ def search(county: str, q: str = "", series: str | None = None, kind: str | None
         sql = ("SELECT d.doc_id, d.kind, d.status, d.title, d.first_page, d.last_page, d.n_pages, d.boundary_confidence, d.ocr_conf, d.date_first, d.date_last, "
                "d.series, d.path, d.parties, d.index_types, d.index_ids, " + ("snippet(docs_fts, 2, '[', ']', ' … ', 24) snip " if fq else "substr(d.text, 1, 240) snip ") +
                "FROM docs d " + ("JOIN docs_fts ON docs_fts.rowid = d.rowid " if fq else "") +
-               "WHERE " + " AND ".join((["docs_fts MATCH ?"] if fq else []) + where or ["1=1"]) +
+               "WHERE " + " AND ".join((["docs_fts MATCH ?"] if fq else []) + where + ["d.kind != 'sensitive'"]) +
                (" ORDER BY rank" if fq else " ORDER BY d.date_first") + " LIMIT ? OFFSET ?")
         rows = [dict(r) for r in c.execute(sql, ([fq] if fq else []) + args + [limit, offset])]
         pages = []

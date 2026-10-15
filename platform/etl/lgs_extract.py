@@ -279,13 +279,15 @@ def segment_anchored(pages: list[dict], anchors: list[dict]) -> list[dict]:
         entries = starts[k]["entries"]
         seg = {"kind": "instrument", "pages": [], "lines": [], "n_lines": 0, "start": [by_pos[a_pos]["page_id"] if a_pos in by_pos else None, a_line],
                "index_ids": [e["index_id"] for e in entries],
-               "index": [{x: e.get(x) for x in ("index_id", "inst_no", "type", "filed", "grantors", "grantees", "series", "volume", "page", "status", "how", "names_on_page")}
-                         for e in entries],
+               "index": [{x: e.get(x) for x in ("index_id", "inst_no", "cause", "index_source", "type", "filed", "grantors", "grantees", "series", "volume", "page",
+                                                "status", "how", "names_on_page")} for e in entries],
                "boundary_start": f"index entry located: {entries[0]['how']} ({a_how})",
                "boundary_end": "the next index entry" if nxt else "end of the volume",
                "boundary_confidence": ("index-anchored; a party named in the index is on the page" if any(e["status"] == "confirmed" for e in entries)
                                        else "index-anchored; page found by its number only"),
                "possible_unindexed_starts": []}
+        if any(e.get("sensitive") for e in entries):
+            seg["sensitive"] = "a family or personal matter in the court's index: kept and viewable, left out of search, never tied to land"
         prior = [starts[j]["entries"][0]["index_id"] for j in order[:n] if (cut[j][0], cut[j][1]) == (a_pos, a_line)]
         if prior:
             seg["shares_text_with"] = prior                                 # the same lines: its range ends where theirs does

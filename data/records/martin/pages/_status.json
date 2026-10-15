@@ -1,6 +1,6 @@
 {
  "pipeline": "pages-2",
- "built": "2026-10-15 23:27",
+ "built": "2026-10-15 23:45",
  "by_series": {
   "ACL": {
    "files": 22,
@@ -119,8 +119,8 @@
    "pages handwriting_unreadable": 123,
    "pages blank": 13,
    "pages image_mostly": 24,
-   "pages in progress": 58,
-   "pages awaiting": 886861
+   "pages in progress": 1513,
+   "pages awaiting": 885406
   },
   "Plats Vol 1-5": {
    "files": 35,
@@ -137,15 +137,15 @@
   "Probate Minutes": {
    "files": 4416,
    "files_not_paged": 21,
-   "page_occurrences": 48052,
+   "page_occurrences": 57938,
    "files_done": 2,
    "pages transcribed": 624,
    "pages in progress": 0,
-   "pages awaiting": 47277,
+   "pages awaiting": 57163,
    "pages partial": 149,
    "pages image_mostly": 1,
    "pages handwriting_unreadable": 1,
-   "paged_files_unknown_count": 4327
+   "paged_files_unknown_count": 4315
   },
   "State Tax Lein": {
    "files": 1,
@@ -156,14 +156,16 @@
   },
   "Updated OPR Indexes": {
    "files": 60,
-   "paged_files_unknown_count": 60
+   "page_occurrences": 24068,
+   "pages in progress": 0,
+   "pages awaiting": 24068
   }
  },
  "total": {
   "files": 52155,
-  "page_occurrences": 1462776,
-  "pages in progress": 58,
-  "pages awaiting": 1446088,
+  "page_occurrences": 1496730,
+  "pages in progress": 1513,
+  "pages awaiting": 1478587,
   "files_done": 28,
   "pages transcribed": 14509,
   "pages handwriting_unreadable": 838,
@@ -171,6 +173,6 @@
   "pages image_mostly": 58,
   "files_not_paged": 477,
   "pages blank": 14,
-  "paged_files_unknown_count": 49419
+  "paged_files_unknown_count": 49347
  }
 }

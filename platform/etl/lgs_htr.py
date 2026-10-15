@@ -191,9 +191,21 @@ def load_log(county: str) -> list[dict]:
 
 
 def save_log(county: str, log: list[dict]) -> None:
+    """Write the log merged with what is on disk, under a lock: a submit and a collect can run at the same
+    time, and neither may drop the other's batches or its "collected" marks."""
+    import fcntl
     p = batch_log_path(county); os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p + ".tmp", "w") as fh: json.dump(log, fh, indent=1)
-    os.replace(p + ".tmp", p)
+    lock = os.path.join(ROOT, "cad_local", f".batchlog-{county.lower()}.lock"); os.makedirs(os.path.dirname(lock), exist_ok=True)
+    with open(lock, "w") as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        by = {e["id"]: e for e in (json.load(open(p)) if os.path.exists(p) else [])}
+        for e in log:
+            cur = by.get(e["id"])
+            if cur is None or (e.get("collected") and not cur.get("collected")): by[e["id"]] = e
+        merged = list(by.values())
+        with open(p + ".tmp", "w") as fh: json.dump(merged, fh, indent=1)
+        os.replace(p + ".tmp", p)
+    log[:] = merged
 
 
 def submit_batches(client, a, pdf: str, img_dir: str, todo: list[int], default_side: str, mixed: bool) -> None:

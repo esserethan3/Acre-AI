@@ -81,7 +81,9 @@ def book_pdf(county: str, book: str) -> str:
 
 def n_pages(pdf: str) -> int:
     out = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True, check=True).stdout
-    return int(re.search(r"Pages:\s+(\d+)", out).group(1))
+    m = re.search(r"Pages:\s+(\d+)", out)
+    if not m: raise ValueError(f"{pdf}: pdfinfo gives no page count")
+    return int(m.group(1))
 
 
 def render(pdf: str, page: int, out_dir: str) -> str:
@@ -94,10 +96,17 @@ def render(pdf: str, page: int, out_dir: str) -> str:
     return fn
 
 
-def side_of(page_png: str, default: str) -> str:
-    """Direct or reverse, from the printed heading when tesseract can read it; else the book's default."""
+def side_of(page_png: str, default: str, mixed: bool) -> str:
+    """Direct or reverse. A book that is all one side is that side; a DIRECT-REVERSE book reads the printed
+    heading in the top strip of the page with tesseract, and falls back to the book's default."""
+    if not mixed: return default
     try:
-        txt = subprocess.run(["tesseract", page_png, "-", "--psm", "6"], capture_output=True, text=True, timeout=120).stdout[:400].upper()
+        from PIL import Image
+        im = Image.open(page_png).convert("L")
+        top = im.crop((0, 0, im.width, im.height // 8))
+        strip = page_png[:-4] + ".head.png"; top.save(strip)
+        txt = subprocess.run(["tesseract", strip, "-", "--psm", "6"], capture_output=True, text=True, timeout=60).stdout.upper()
+        os.remove(strip)
         if "REVERSE" in txt: return "reverse"
         if "DIRECT" in txt: return "direct"
     except Exception:
@@ -110,7 +119,7 @@ def image_b64(png: str, edge: int) -> tuple[str, str]:
     from PIL import Image
     im = Image.open(png).convert("L")
     s = edge / max(im.size)
-    if s < 1: im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    if s < 1: im = im.resize((round(im.width * s), round(im.height * s)), Image.Resampling.LANCZOS)
     buf = io.BytesIO(); im.save(buf, "PNG", optimize=True)
     if buf.tell() > 3_700_000:
         buf = io.BytesIO(); im.save(buf, "JPEG", quality=88)
@@ -161,6 +170,7 @@ def main() -> None:
             else: pages.append(int(part))
     else: sys.exit("--pages or --all")
     default_side = a.side or ("reverse" if "REVERSE" in a.book.upper() and "DIRECT" not in a.book.upper() else "direct")
+    mixed = a.side is None and "DIRECT" in a.book.upper() and "REVERSE" in a.book.upper()
     todo = [p for p in pages if not os.path.exists(os.path.join(out_dir, f"{p:04d}.json"))]
     if a.dry_run:
         for p in todo: render(pdf, p, img_dir)
@@ -179,7 +189,7 @@ def main() -> None:
         fn = os.path.join(out_dir, f"{p:04d}.json")
         try:
             png = render(pdf, p, img_dir)
-            side = side_of(png, default_side)
+            side = side_of(png, default_side, mixed)
             data, usage = ask(client, a.model, png, side, a.effort)
         except Exception as e:  # one page failing leaves it unwritten for the next run
             with lock:

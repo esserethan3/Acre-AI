@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 228,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gutierrez, et al, Robert Eugene",
+   "grantor": "Decatur Development, et al",
+   "kind": "Deed",
+   "inst_date": "9 16 85",
+   "file_date": "9 16 85",
+   "file_time": "",
+   "book": "262",
+   "page": "557",
+   "remarks": "Description: See Record. The grantee surname, grantor, kind and instrument date are overwritten or corrected and hard to read."
+  },
+  {
+   "grantee": "Judson, et al, Edward N.",
+   "grantor": "Mike Morgan, Personal Rep, et al",
+   "kind": "Assignment",
+   "inst_date": "2 1 85",
+   "file_date": "10 23 85",
+   "file_time": "",
+   "book": "264",
+   "page": "239",
+   "remarks": "Description: See Record. 'Error' is written in the left margin by this line."
+  }
+ ],
+ "notes": "Page heading: Reverse General Index to Deeds - Marlin County, Texas; page number 87 at top right. The grantee surname and given name are in separate columns, and the file time column is not present. Two lines are struck through and marked 'Error', so I left them out: 'Johnson, et al J. M.' / Sun Exploration & Production Co, et al / Bill of Sale / inst 2 1 85 / filed 11 1 85 / book 264 page 485, and 'Johnson, et al Dennis R.' / Henry Petroleum Corp / O&G L / 7 28 87 / filed 2 5 87 / 281 / 497. One more entry I included is not struck out: Johnson, et al, Ruby / Citation Oil & Gas Investor LP, et al / O&G ML / 11 10 87 / filed 12 14 87 / book 291 / page 541.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 556,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

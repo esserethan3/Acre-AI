@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 368,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Sanders, Fred T. Jr., David",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceeding",
+   "inst_date": "3 25 88",
+   "file_date": "4 4 88",
+   "file_time": "",
+   "book": "295",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saunders, Betty J. Stewart",
+   "grantor": "John Davis",
+   "kind": "N.D.",
+   "inst_date": "12 7 87",
+   "file_date": "5 31 88",
+   "file_time": "",
+   "book": "298",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sanchez, et ux, Nick",
+   "grantor": "Randall K. Huckaby, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 4 88",
+   "file_date": "8 9 88",
+   "file_time": "",
+   "book": "300",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Santora, etal, Jane Anne, Co-Trustee",
+   "grantor": "Jeanne Hill Collin, etal",
+   "kind": "Stip.",
+   "inst_date": "8 25 88",
+   "file_date": "9 26 88",
+   "file_time": "",
+   "book": "302",
+   "page": "3",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sanders, etal, William W.",
+   "grantor": "Clarence W. Sanders, Surviving Granton, etal",
+   "kind": "Amendment to Reference Oil & Gas Lease",
+   "inst_date": "9 14 88",
+   "file_date": "2 7 89",
+   "file_time": "",
+   "book": "305",
+   "page": "775",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sandell, etal, Jim D.",
+   "grantor": "Esperanza Energy Corp.",
+   "kind": "Name of Joint Oper. Agrmt",
+   "inst_date": "2 1 88",
+   "file_date": "8 18 89",
+   "file_time": "",
+   "book": "311",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sanchez, Lupe",
+   "grantor": "Marqueide Anne McCree, Exec, etal",
+   "kind": "W.D.",
+   "inst_date": "11 13 89",
+   "file_date": "11 15 89",
+   "file_time": "",
+   "book": "314",
+   "page": "260",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Savell, Pat",
+   "grantor": "Thomas Wayne Savell",
+   "kind": "Deed",
+   "inst_date": "7 1 89",
+   "file_date": "12 1 89",
+   "file_time": "",
+   "book": "314",
+   "page": "561",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saunders, Dan",
+   "grantor": "Bivens Plumbing, Heating & Air Conditioning, Inc.",
+   "kind": "J-C Deed",
+   "inst_date": "4 16 90",
+   "file_date": "5 17 90",
+   "file_time": "",
+   "book": "320",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sanchez, et ux, Nick",
+   "grantor": "Randall K. Huckaby, dec",
+   "kind": "Release Lien",
+   "inst_date": "5 11 90",
+   "file_date": "6 4 90",
+   "file_time": "",
+   "book": "320",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sayre, et al, George II, A.I.F",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Assign",
+   "inst_date": "5 17 90",
+   "file_date": "6 11 90",
+   "file_time": "",
+   "book": "320",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sanders, etal, Fred A.",
+   "grantor": "Shell Western E&P Inc, etal",
+   "kind": "Rel O&G L",
+   "inst_date": "9 28 90",
+   "file_date": "10 2 90",
+   "file_time": "",
+   "book": "323",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sanchez, et al, Patricia B., Sub. Trst.",
+   "grantor": "Central Texas Operating Inc",
+   "kind": "Declaration of Removal & Trust for Sub. Trst",
+   "inst_date": "10 10 90",
+   "file_date": "10 11 90",
+   "file_time": "",
+   "book": "323",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sarafan, Robert",
+   "grantor": "GAEA Services Inc",
+   "kind": "Convey & Assign",
+   "inst_date": "11 1 90",
+   "file_date": "11 1 90",
+   "file_time": "",
+   "book": "324",
+   "page": "167",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sarafan, Robert",
+   "grantor": "GAEA Services Inc",
+   "kind": "Convey & Assign",
+   "inst_date": "11 1 90",
+   "file_date": "11 1 90",
+   "file_time": "",
+   "book": "324",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sarafan, Robert",
+   "grantor": "GAEA Services Inc",
+   "kind": "Convey & Assign",
+   "inst_date": "11 1 90",
+   "file_date": "11 1 90",
+   "file_time": "",
+   "book": "324",
+   "page": "175",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sarafan, Robert",
+   "grantor": "GAEA Services Inc",
+   "kind": "Convey & Assign",
+   "inst_date": "11 1 90",
+   "file_date": "11 1 90",
+   "file_time": "",
+   "book": "324",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sarafan, Robert E.",
+   "grantor": "GAEA Services, Inc.",
+   "kind": "Convey & Assign Amended",
+   "inst_date": "11 1 90",
+   "file_date": "12 26 90",
+   "file_time": "",
+   "book": "325",
+   "page": "574",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sawyer, tax, George",
+   "grantor": "Bernice Davis, etal",
+   "kind": "Farm Lease",
+   "inst_date": "12 21 90",
+   "file_date": "12 31 90",
+   "file_time": "",
+   "book": "325",
+   "page": "765",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 3. Columns: Grantee surname/given name, Grantor, Description of land, No. of acres, Kind of instrument, dates, Book, Page. Description column reads 'See Record' and is placed in remarks. No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2033,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FxUUPMXzhxn1pa5yCRVZkf"
+ },
+ "read": "2026-10-15 13:50"
+}

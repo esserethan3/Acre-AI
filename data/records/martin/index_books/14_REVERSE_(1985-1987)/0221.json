@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 221,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jarma, etal Don",
+   "grantor": "Nekler Petroleum Co. Inc.",
+   "kind": "Partial assign O&G ML",
+   "inst_date": "1 14 85",
+   "file_date": "1 15 85",
+   "file_time": "",
+   "book": "250",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, etal John",
+   "grantor": "Pitta Energy Co.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "3 1 85",
+   "file_date": "3 6 85",
+   "file_time": "",
+   "book": "252",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacks?, etal Melvin W., Jr.",
+   "grantor": "Jackson Exploration Inc Employee O/R Ownership Plan, etal",
+   "kind": "Assign of O/R Int",
+   "inst_date": "4 28 85",
+   "file_date": "5 17 85",
+   "file_time": "",
+   "book": "255",
+   "page": "456",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jalenick, etal George W., III",
+   "grantor": "Interfirst Bank Dallas, W A Dole Jr Trustee, etal",
+   "kind": "Mineral Conv",
+   "inst_date": "9 11 85",
+   "file_date": "9 23 85",
+   "file_time": "",
+   "book": "263",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacob, etal Ronald J.",
+   "grantor": "RK Petroleum Corp etal",
+   "kind": "Agree to Commingle Prod",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, Craig",
+   "grantor": "Kotlaco Operating Co. Inc.",
+   "kind": "Assign O&G ML",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "269",
+   "page": "109",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, Dere",
+   "grantor": "Kotlaco Operating Co. Inc.",
+   "kind": "Assign O&G ML",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "269",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, Dr. Frank",
+   "grantor": "Kotlaco Operating Co. Inc.",
+   "kind": "Assign O&G ML",
+   "inst_date": "1 1 86",
+   "file_date": "1 24 86",
+   "file_time": "",
+   "book": "269",
+   "page": "141",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, etal A.D. A-I-F",
+   "grantor": "Southland Roy. Co. etal",
+   "kind": "Rel of O&GL",
+   "inst_date": "5 6 86",
+   "file_date": "5 22 86",
+   "file_time": "",
+   "book": "273",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobs, Mylan C., Jr.",
+   "grantor": "The First Natl Bank of Tulsa, Trustee, etal",
+   "kind": "Trustee Deed",
+   "inst_date": "6 1 86",
+   "file_date": "6 16 86",
+   "file_time": "",
+   "book": "273",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson, W.A. Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "8 19 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, Patrick J.",
+   "grantor": "Petroleum Reserve Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "10 1 86",
+   "file_date": "11 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "679",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jansing, etal Harold R.",
+   "grantor": "J&B Joint Venture, etal",
+   "kind": "Partial assign O&GL",
+   "inst_date": "1 1 87",
+   "file_date": "2 26 87",
+   "file_time": "",
+   "book": "282",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, etal A.D. A-I-F",
+   "grantor": "Southland Royalty Co. etal",
+   "kind": "Assign, Bill of Sale & Convey",
+   "inst_date": "11 1 86",
+   "file_date": "6 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, etal A.D. A-I-F",
+   "grantor": "Southland Royalty Co. etal",
+   "kind": "Assign, Bill of Sale & Convey",
+   "inst_date": "11 1 86",
+   "file_date": "6 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James, etal A.D. A-I-F",
+   "grantor": "Southland Royalty Co. etal",
+   "kind": "Assign, Bill of Sale & Convey",
+   "inst_date": "11 1 86",
+   "file_date": "6 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobson, etal Douglas A-I-F",
+   "grantor": "Mobil Producing Texas and New Mexico, Inc, etal",
+   "kind": "Assign and Bill of Sale",
+   "inst_date": "10 1 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobson, etal Douglas, A-I-F",
+   "grantor": "Mobil Producing Texas and New Mexico, Inc, etal",
+   "kind": "Assign and Bill of Sale",
+   "inst_date": "10 1 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobson, etal Douglas, A-I-F",
+   "grantor": "Mobil Producing Texas and New Mexico, Inc, etal",
+   "kind": "Assign and Bill of Sale",
+   "inst_date": "10 1 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobson, etal Douglas, A-I-F",
+   "grantor": "Mobil Producing Texas and New Mexico, Inc, etal",
+   "kind": "Assign and Bill of Sale",
+   "inst_date": "10 1 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobson, etal Douglas, A-I-F",
+   "grantor": "Mobil Producing Texas and New Mexico, Inc, etal",
+   "kind": "Assign and Bill of Sale",
+   "inst_date": "10 1 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jacobson, etal Douglas, A-I-F",
+   "grantor": "Mobil Producing Texas and New Mexico, Inc, etal",
+   "kind": "Assign and Bill of Sale",
+   "inst_date": "10 1 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "353",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: REVERSE GENERAL INDEX TO DEEDS - Martin County, Texas; page number 77. Columns include Description of Land, No. of Acres (blank). No filing time column. Handwriting is hard to read; several entries are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2516,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

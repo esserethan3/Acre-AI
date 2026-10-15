@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 133,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Falkner, et al, Deborah Ann",
+   "grantor": "Marianna Williams",
+   "kind": "W.D.",
+   "inst_date": "7 7 86",
+   "file_date": "7 8 86",
+   "file_time": "",
+   "book": "274",
+   "page": "223",
+   "remarks": "Description: See Record; No. of acres or lot/blk: W.D."
+  }
+ ],
+ "notes": "Page 13 of Reverse General Index to Deeds, Martin County, Texas. Only the first ruled line has an entry; the rest of the page is blank. The page has no Hour/Min columns for the filing date. The 'No. of Acres or Lot or Blk' column reads 'W.D.' (probably copied from the kind column).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 237,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

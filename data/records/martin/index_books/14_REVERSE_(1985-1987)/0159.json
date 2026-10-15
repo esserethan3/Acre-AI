@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 159,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "George, et al Rosa aka Rosa George, et al",
+   "grantor": "Gonzalez, et al Rosa aka Rosa George, et al",
+   "kind": "assign. of agce. + B/Sale",
+   "inst_date": "6 16 87",
+   "file_date": "11 23 87",
+   "file_time": "",
+   "book": "290",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gibson, et al, George R.",
+   "grantor": "George R. Gibson, et al",
+   "kind": "Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "766",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35 handwritten at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Only two lines are filled in; the rest of the page is blank. The kind of instrument for row 1 is hard to read (looks like 'assign of agce.' followed by '+ B/Sale' spanning both rows); the first grantee line is partly illegible and the surname is read as George. The Description of Land column reads 'See Record' in both rows.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 383,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

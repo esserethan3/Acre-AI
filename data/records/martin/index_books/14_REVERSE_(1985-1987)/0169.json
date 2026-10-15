@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 169,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gunn, Joseph S. & the Gunn Royalty Trust",
+   "grantor": "Joaquin Oil Corp.",
+   "kind": "Assign",
+   "inst_date": "8 12 81",
+   "file_date": "2 21 85",
+   "file_time": "",
+   "book": "251",
+   "page": "748",
+   "remarks": "See Record; kind also reads 'Assign O&G L'"
+  },
+  {
+   "grantee": "Gunn, et al Martin D., Trustee",
+   "grantor": "Gunn Petroleum Corp.",
+   "kind": "Assign O/R",
+   "inst_date": "2 4 85",
+   "file_date": "2 27 85",
+   "file_time": "",
+   "book": "252",
+   "page": "152",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux Albert O. Sr.",
+   "grantor": "Harlan R. Womack, et ux",
+   "kind": "WD",
+   "inst_date": "4 21 86",
+   "file_date": "4 23 86",
+   "file_time": "",
+   "book": "272",
+   "page": "226",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gunn, et al Martin D.",
+   "grantor": "Martin D. Gunn et al",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "4 15 86",
+   "file_date": "7 14 86",
+   "file_time": "",
+   "book": "274",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gunn, et al Martin D.",
+   "grantor": "Martin D. Gunn et al",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "4 15 86",
+   "file_date": "7 14 86",
+   "file_time": "",
+   "book": "274",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et al Albert O.",
+   "grantor": "Albert O. Grothe, et al",
+   "kind": "Contract for Labor & Material & DT & Assign",
+   "inst_date": "3 16 87",
+   "file_date": "5 18 87",
+   "file_time": "",
+   "book": "MML 29",
+   "page": "707",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et al, Frances Lena Belle",
+   "grantor": "Albert O. Grothe, et al",
+   "kind": "Contract for Labor & Material & DT & Assign",
+   "inst_date": "3 16 87",
+   "file_date": "5 18 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "707",
+   "remarks": "See Record; AKA Frances Lena Belle Grothe"
+  },
+  {
+   "grantee": "Grothe, et ux Robert",
+   "grantor": "Shawn McLaury",
+   "kind": "Royalty Deed",
+   "inst_date": "12 10 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "51",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux Robert",
+   "grantor": "Lonnie McLaury",
+   "kind": "Royalty Deed",
+   "inst_date": "11 - 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "53",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux Robert",
+   "grantor": "Pearl A. Waite",
+   "kind": "Royalty Deed",
+   "inst_date": "11 30 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux Robert",
+   "grantor": "Albert Grothe",
+   "kind": "Royalty Deed",
+   "inst_date": "11 30 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux Robert",
+   "grantor": "A. F. Grothe",
+   "kind": "Royalty Deed",
+   "inst_date": "11 30 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux Robert",
+   "grantor": "Ernstein Weinkauf, et al",
+   "kind": "Royalty Deed",
+   "inst_date": "11 30 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux Robert",
+   "grantor": "Mildred Jeffers",
+   "kind": "Royalty Deed",
+   "inst_date": "11 16 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux Robert",
+   "grantor": "Elsie Bettege",
+   "kind": "Royalty Deed",
+   "inst_date": "11 10 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et ux Robert",
+   "grantor": "Esther Lewis",
+   "kind": "Royalty Deed",
+   "inst_date": "11 - 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "67",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grothe, et al Robert",
+   "grantor": "Evelyn Johnson",
+   "kind": "Royalty Deed",
+   "inst_date": "11 6 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Grover, Gerald Bruce",
+   "grantor": "In the Matter of the Marriage of Rita Faye Grover",
+   "kind": "Final Decree of Divorce",
+   "inst_date": "12 22 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "121",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 47 of Reverse General Index to Deeds, Martin County, Texas. Handwritten; the rest of the page is blank. Several readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1903,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

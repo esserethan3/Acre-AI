@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 245,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kuzmich, et al, R.W.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "assign Int O&G L",
+   "inst_date": "8 11 87",
+   "file_date": "9 9 87",
+   "file_time": "",
+   "book": "288",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "8 21 87",
+   "file_date": "9 18 87",
+   "file_time": "",
+   "book": "288",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "HCW Drilling Partnership 1982-II, et al",
+   "kind": "Partial assign O&G L",
+   "inst_date": "9 12 87",
+   "file_date": "10 28 87",
+   "file_time": "",
+   "book": "289",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "9 2 87",
+   "file_date": "11 6 87",
+   "file_time": "",
+   "book": "290",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "11 16 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "assign O&G L",
+   "inst_date": "10 30 87",
+   "file_date": "12 3 87",
+   "file_time": "",
+   "book": "291",
+   "page": "172",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "10 12 87",
+   "file_date": "12 3 87",
+   "file_time": "",
+   "book": "291",
+   "page": "174",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "Parker & Parsley 86-B Ltd, et al",
+   "kind": "Partial assign O&G L",
+   "inst_date": "9 2 87",
+   "file_date": "12 3 87",
+   "file_time": "",
+   "book": "291",
+   "page": "177",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "Parker & Parsley 86-C Ltd, et al",
+   "kind": "Partial assign O&G L",
+   "inst_date": "8 21 87",
+   "file_date": "12 3 87",
+   "file_time": "",
+   "book": "291",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "Parker & Parsley 83-B Ltd, et al",
+   "kind": "assign O&G L",
+   "inst_date": "9 8 87",
+   "file_date": "12 9 87",
+   "file_time": "",
+   "book": "291",
+   "page": "314",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "9 30 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kubica, et al, A. Frank",
+   "grantor": "HCW Exploration, Inc.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "9 30 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "320",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 97. Date of filing has no hour/min columns on this page. Description column reads 'See Record' on every line, put in remarks. Kind of instrument readings are uncertain (O&G L, 'O&G Lse').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1385,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

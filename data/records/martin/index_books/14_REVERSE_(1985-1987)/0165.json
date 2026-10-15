@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 165,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Goodwin, Jack G.",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "assign of O/R Int",
+   "inst_date": "1 7 85",
+   "file_date": "1 11 85",
+   "file_time": "",
+   "book": "250",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gotcher, Moyelle",
+   "grantor": "Donald Edwards",
+   "kind": "Mineral Deed",
+   "inst_date": "1 1 85",
+   "file_date": "2 11 85",
+   "file_time": "",
+   "book": "251",
+   "page": "447",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, et al, Henry W.",
+   "grantor": "Texana Petroleum Co",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "2 15 85",
+   "file_date": "4 23 85",
+   "file_time": "",
+   "book": "255",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gossett, et al, Bryan",
+   "grantor": "Blair Exploration Inc",
+   "kind": "assign of O/R Int",
+   "inst_date": "5 1 85",
+   "file_date": "5 6 85",
+   "file_time": "",
+   "book": "255",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodrich, et al, John S.",
+   "grantor": "Montgomery Production Co",
+   "kind": "assign O&GL",
+   "inst_date": "8 1 85",
+   "file_date": "8 21 85",
+   "file_time": "",
+   "book": "261",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodman, et al, Fred G.",
+   "grantor": "Montgomery Production Co.",
+   "kind": "assign O&GL",
+   "inst_date": "8 1 85",
+   "file_date": "8 21 85",
+   "file_time": "",
+   "book": "261",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gould, et al, Milton S.",
+   "grantor": "BTA Oil Producers, a Partnership, et al",
+   "kind": "assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goolsby, et al, Durward M.",
+   "grantor": "W. B. Brosider, Jr.",
+   "kind": "Roy. Dd.",
+   "inst_date": "8 1 85",
+   "file_date": "12 23 85",
+   "file_time": "",
+   "book": "266",
+   "page": "754",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, Rex Eldon, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings with Letters Testamentary attached",
+   "inst_date": "5 9 86",
+   "file_date": "5 19 86",
+   "file_time": "",
+   "book": "272",
+   "page": "748",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hoch, et al, Sallie Mildred, Dec'd",
+   "grantor": "G. E. Free, et al",
+   "kind": "Deed",
+   "inst_date": "10 9 86",
+   "file_date": "11 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "640",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodall, et al, Deborah, Trustee",
+   "grantor": "William M. Rankind, et al",
+   "kind": "Creation & assign of net Profits O/R Int",
+   "inst_date": "4 1 87",
+   "file_date": "4 28 87",
+   "file_time": "",
+   "book": "284",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodall, et al, Deborah, Trustee",
+   "grantor": "William M. Rankind",
+   "kind": "assign. of O&G Int.",
+   "inst_date": "4 1 87",
+   "file_date": "4 28 87",
+   "file_time": "",
+   "book": "284",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gowan, et al, Donald E.",
+   "grantor": "Keystone Energy Oil & Gas Inc",
+   "kind": "Partial assign O&GL",
+   "inst_date": "10 30 84",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, et al, Jean",
+   "grantor": "Jean Goodwin, et al",
+   "kind": "assign O&GL & Bill of Sale",
+   "inst_date": "7 1 87",
+   "file_date": "8 12 87",
+   "file_time": "",
+   "book": "287",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodwin, Vernon, Dec'd",
+   "grantor": "In the matter of the Est. of",
+   "kind": "Probate Proceedings, Exemplified copy",
+   "inst_date": "8 27 87",
+   "file_date": "9 1 87",
+   "file_time": "",
+   "book": "288",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodrum, David H.",
+   "grantor": "David A. Fuller",
+   "kind": "assign of Int O&GL",
+   "inst_date": "6 1 87",
+   "file_date": "10 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gossett, et al, Carolyn J.",
+   "grantor": "Marcum Drilling Co., et al",
+   "kind": "assign & convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gossett, et al, William A.",
+   "grantor": "Marcum Drilling Co., et al",
+   "kind": "assign & convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 43, Reverse General Index to Deeds, Martin County, Texas. Printed columns include Description of Land (filled 'See Record') and No. of Acres (blank, with remarks written in the kind column); no time columns. Entries are in the G section.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1945,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

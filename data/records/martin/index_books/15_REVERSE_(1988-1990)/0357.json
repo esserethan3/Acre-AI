@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 357,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rote, et al Jane a. (Successor to Omega Oil Corp)",
+   "grantor": "Edgar Blair, In Re: Blair Energy Inc.",
+   "kind": "Affid of Non-Compliance etc",
+   "inst_date": "8 17 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "317",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Rote, et al, Jane a.",
+   "grantor": "Margaret Shelton Anderson, Indiv. & Ind. Executor, et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "9 13 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "639",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Roach, et al, John L. & Trustee",
+   "grantor": "Adobe Drilling Prog 1972, Ltd, et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Roach, et al, John L. & Trustee",
+   "grantor": "Adobe Drilling Prog 1973, Ltd, et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "483",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Rau, et al, Warren R.",
+   "grantor": "Adobe Drilling Prog 1973, Ltd, et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "483",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Roach, et al, John L. Co-Trustee",
+   "grantor": "Adobe Drilling Prog 1974, Ltd, et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "491",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Rote, et al, Jane a., Successor (to Omega Oil Corp)",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign OG&GL",
+   "inst_date": "11 30 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "618",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page numbered 95. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; some readings uncertain (e.g. Adobe program years 1972/1973/1974). The remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 930,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FxUUPMXzhxn1pa5yCRVZkf"
+ },
+ "read": "2026-10-15 13:50"
+}

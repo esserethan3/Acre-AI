@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 58,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Campbell, et al, John F.",
+   "grantor": "Anthony Granatelli",
+   "kind": "Rel O&G L",
+   "inst_date": "12 31 86",
+   "file_date": "4 2 87",
+   "file_time": "",
+   "book": "283",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, Elsie Wolcott",
+   "grantor": "Anthony Granatelli",
+   "kind": "Rel O&G L",
+   "inst_date": "12 31 86",
+   "file_date": "4 2 87",
+   "file_time": "",
+   "book": "283",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, John F.",
+   "grantor": "Nugget Oil Corp.",
+   "kind": "Rel of O&G L",
+   "inst_date": "12 31 86",
+   "file_date": "4 22 87",
+   "file_time": "",
+   "book": "284",
+   "page": "436",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, Elsie Wolcott",
+   "grantor": "Nugget Oil Corp.",
+   "kind": "Rel of O&G L",
+   "inst_date": "12 31 86",
+   "file_date": "4 22 87",
+   "file_time": "",
+   "book": "284",
+   "page": "436",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cahoon, et al, Frank Kell",
+   "grantor": "Sibyl Kell Cahoon",
+   "kind": "Mineral Deed",
+   "inst_date": "4 1 87",
+   "file_date": "5 4 87",
+   "file_time": "",
+   "book": "284",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cahoon, et al, Frank Kell",
+   "grantor": "Sibyl Kell Cahoon",
+   "kind": "Mineral Deed",
+   "inst_date": "4 1 87",
+   "file_date": "5 4 87",
+   "file_time": "",
+   "book": "284",
+   "page": "684",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Callaghen, et al, Harold M.",
+   "grantor": "Keystone Energy Oil Gas Inc.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "10 30 84",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, John F.",
+   "grantor": "Kevin T. Lakin",
+   "kind": "Rel O&G L",
+   "inst_date": "12 31 86",
+   "file_date": "6 2 87",
+   "file_time": "",
+   "book": "285",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, Elsie Wolcott",
+   "grantor": "Kevin T. Lakin",
+   "kind": "Rel O&G L",
+   "inst_date": "12 31 86",
+   "file_date": "6 2 87",
+   "file_time": "",
+   "book": "285",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, John F.",
+   "grantor": "C. Ray Allen, et al",
+   "kind": "Quitclaim Deed",
+   "inst_date": "7 24 87",
+   "file_date": "7 31 87",
+   "file_time": "",
+   "book": "287",
+   "page": "133",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, et al, Elsie Wolcott",
+   "grantor": "C. Ray Allen, et al",
+   "kind": "Quitclaim Deed",
+   "inst_date": "7 24 87",
+   "file_date": "7 31 87",
+   "file_time": "",
+   "book": "287",
+   "page": "133",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Campbell, Connie Ann",
+   "grantor": "Marsha Jo (Campbell) Sommeryes",
+   "kind": "N.D.",
+   "inst_date": "8 1 87",
+   "file_date": "8 4 87",
+   "file_time": "",
+   "book": "287",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cahoon, Frank K.",
+   "grantor": "Carlow Corp.",
+   "kind": "Assign Int O&G ML",
+   "inst_date": "11 12 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caffey, et al, Woodie S.",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift Roy Deed",
+   "inst_date": "12 23 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "247",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Caffey, et al, Ralph",
+   "grantor": "Daisy Ruth Caffey",
+   "kind": "Gift Roy Deed",
+   "inst_date": "12 23 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "247",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record'), No. of Acres or Lot or Blk (blank). No filing time column. Index tab letters on right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1634,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

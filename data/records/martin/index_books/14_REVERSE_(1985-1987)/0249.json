@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 249,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page has no handwritten or typed entries. Every ruled line is blank. It is a printed Cotto Universal Index form headed 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW'. The ruled columns are Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each paired with a PAGE column. At right is a 'KEY TABLE for MIXED NAMES' listing surname letter ranges with page numbers: L (Laa to Lu-Ly), Ma, Mc, Me, Mi, Mo, Mu, My, N, O, P, Q and R. A side tab reads 'L to R Corporations, Firms and Special'. The footer reads 'Assign additional \"set out\" Names to succeeding ODD numbered pages'. The scan has punch-hole marks and speckling. Because the page is only a printed index form, it does not have the GRANTEE/GRANTOR columns described, and there is nothing to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 348,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

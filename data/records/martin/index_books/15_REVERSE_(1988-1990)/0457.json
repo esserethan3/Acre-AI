@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 457,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "ZG Energy Corp.",
+   "grantor": "Citation Oil & Gas Investors Limited Partnership, etal",
+   "kind": "Partial assign. O&G L",
+   "inst_date": "1 1 88",
+   "file_date": "9 13 88",
+   "file_time": "",
+   "book": "301",
+   "page": "420",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Zenex Corporation",
+   "grantor": "Maple Gulf Coast Production Corp., etal",
+   "kind": "assign Bill of Sale Conveying",
+   "inst_date": "10 1 88",
+   "file_date": "12 15 88",
+   "file_time": "",
+   "book": "304",
+   "page": "381",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Zenex Corporation",
+   "grantor": "Collet Oil Ventures, Inc., as nominee",
+   "kind": "assign B.O.S. & Conveying",
+   "inst_date": "10 1 88",
+   "file_date": "1 19 89",
+   "file_time": "",
+   "book": "305",
+   "page": "372",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Young Oil Corporation, etal",
+   "grantor": "John H. Hill",
+   "kind": "Mem. of Letter Agree & Joint Op. Agree",
+   "inst_date": "5 1 82",
+   "file_date": "9 5 89",
+   "file_time": "",
+   "book": "311",
+   "page": "474",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Young Oil Cap., etal",
+   "grantor": "John H. Hill",
+   "kind": "Memorandum Letter agree Joint operating Agree",
+   "inst_date": "5 1 82",
+   "file_date": "9 22 89",
+   "file_time": "",
+   "book": "312",
+   "page": "304",
+   "remarks": "Re- (refiled); Description of land: See Record"
+  },
+  {
+   "grantee": "ZG Energy Corporation",
+   "grantor": "Citation Oil & Gas Investors, etal, Ltd. Part.",
+   "kind": "Part assign O&G Lease",
+   "inst_date": "9 1 89",
+   "file_date": "9 28 89",
+   "file_time": "",
+   "book": "312",
+   "page": "417",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "ZG Energy Corp.",
+   "grantor": "R.G. Mason Trustee, et al",
+   "kind": "Rel. Indenture, etc.",
+   "inst_date": "4 27 90",
+   "file_date": "5 11 90",
+   "file_time": "",
+   "book": "319",
+   "page": "697",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page number 87, Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; kind of instrument column is hard to read, so some readings are approximate. No crossed-out lines (the first line has a strikethrough-like ruled line through the grantee name, but it is treated as an entry).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 912,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NCHKy3dvug8p5ztj1N5sm8"
+ },
+ "read": "2026-10-15 13:50"
+}

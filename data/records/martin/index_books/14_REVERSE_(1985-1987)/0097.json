@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 97,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dall, etal, Louie P.",
+   "grantor": "John Pakim, et ux",
+   "kind": "Correction Mineral Deed",
+   "inst_date": "3 28 69",
+   "file_date": "3 28 85",
+   "file_time": "",
+   "book": "253",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dacy, etal, Nancy K. Self",
+   "grantor": "Republic Bank First Nat'l Midland Success Surety etal",
+   "kind": "Ft Comty assign",
+   "inst_date": "7 9 85",
+   "file_date": "8 12 85",
+   "file_time": "",
+   "book": "260",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dallon, etal, Robert",
+   "grantor": "Walter Exploration Inc., Success, etal",
+   "kind": "Partial assign of OG&ML",
+   "inst_date": "9 11 85",
+   "file_date": "9 19 85",
+   "file_time": "",
+   "book": "262",
+   "page": "709",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, etal, Truman B., A-I-F",
+   "grantor": "Conquest Exploration Co., etal",
+   "kind": "assign of O&GL",
+   "inst_date": "8 23 85",
+   "file_date": "10 4 85",
+   "file_time": "",
+   "book": "263",
+   "page": "438",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, etal, Truman B., A-I-F",
+   "grantor": "Conquest Exploration Co. etal",
+   "kind": "Rel of O&GL",
+   "inst_date": "12 30 85",
+   "file_date": "7 14 86",
+   "file_time": "",
+   "book": "272",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, etal, Truman B., A-I-F",
+   "grantor": "Conquest Exploration Co. etal",
+   "kind": "assign O&GL",
+   "inst_date": "7 2 86",
+   "file_date": "8 27 86",
+   "file_time": "",
+   "book": "276",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, etal, Truman B., A-I-F",
+   "grantor": "Atlantic Richfield Co., etal",
+   "kind": "O&GL",
+   "inst_date": "12 2 85",
+   "file_date": "9 22 86",
+   "file_time": "",
+   "book": "277",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dalby, Giler W.",
+   "grantor": "Charlcie Dalby Hunt",
+   "kind": "General Power of atty.",
+   "inst_date": "5 3 87",
+   "file_date": "5 20 87",
+   "file_time": "",
+   "book": "285",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daily, Edelle Neeland, Decd.",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "6 5 87",
+   "file_date": "6 15 87",
+   "file_time": "",
+   "book": "285",
+   "page": "642",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daily, Paul",
+   "grantor": "Houston Oil & Mineral Corp",
+   "kind": "Rel of O&GL",
+   "inst_date": "7 14 87",
+   "file_date": "7 20 87",
+   "file_time": "",
+   "book": "286",
+   "page": "662",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daily, etal, Paul",
+   "grantor": "Union Tex Petroleum Corp.",
+   "kind": "Rel O&GL",
+   "inst_date": "7 31 87",
+   "file_date": "8 12 87",
+   "file_time": "",
+   "book": "287",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Daniel, etal, Rosie Delores, Trust",
+   "grantor": "Texas Energy Ltd., etal",
+   "kind": "Rel O&GL",
+   "inst_date": "4 10 87",
+   "file_date": "10 21 87",
+   "file_time": "",
+   "book": "289",
+   "page": "515",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 61. Description column reads 'See Record' on each line; the acres column is blank. No file times are given. Some readings are uncertain because the handwriting is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1338,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

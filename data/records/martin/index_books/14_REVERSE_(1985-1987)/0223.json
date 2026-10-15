@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 223,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jenkins, R. Lee",
+   "grantor": "Petroleum Reserve Corp",
+   "kind": "assign O&GL",
+   "inst_date": "10 1 86",
+   "file_date": "11 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennings, R.A.",
+   "grantor": "W. B. Perry Jr.",
+   "kind": "assign O/R",
+   "inst_date": "4 3 87",
+   "file_date": "4 10 87",
+   "file_time": "",
+   "book": "284",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennings, R.A.",
+   "grantor": "John S. Bullard",
+   "kind": "assign O/R",
+   "inst_date": "4 2 87",
+   "file_date": "4 10 87",
+   "file_time": "",
+   "book": "284",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennings, R.A.",
+   "grantor": "Tom D. Fowler",
+   "kind": "assign O/R",
+   "inst_date": "3 30 87",
+   "file_date": "4 10 87",
+   "file_time": "",
+   "book": "284",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennings, R.A.",
+   "grantor": "George S. Carey",
+   "kind": "assign O/R",
+   "inst_date": "4 1 87",
+   "file_date": "4 10 87",
+   "file_time": "",
+   "book": "284",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennings, R.A.",
+   "grantor": "James C. Smith",
+   "kind": "assign O/R",
+   "inst_date": "4 28 87",
+   "file_date": "5 5 87",
+   "file_time": "",
+   "book": "284",
+   "page": "719",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jensen, Serena Belle, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "",
+   "inst_date": "7 28 87",
+   "file_date": "7 28 87",
+   "file_time": "",
+   "book": "287",
+   "page": "71",
+   "remarks": "See Record; c/c Probate Proceedings with Letters Testamentary attached"
+  },
+  {
+   "grantee": "Jensen, Herman D. Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "",
+   "inst_date": "7 28 87",
+   "file_date": "7 28 87",
+   "file_time": "",
+   "book": "287",
+   "page": "85",
+   "remarks": "See Record; c/c Probate Proceedings with Letters Testamentary attached"
+  },
+  {
+   "grantee": "Jennings, Richard A., Trustee",
+   "grantor": "Ted McVay",
+   "kind": "assign O/R",
+   "inst_date": "9 1 87",
+   "file_date": "9 3 87",
+   "file_time": "",
+   "book": "288",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennings, R.A., Trustee",
+   "grantor": "James R. Lutton, Jr.",
+   "kind": "assign O/R",
+   "inst_date": "9 1 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "158",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jensen, et al Linda",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jelaco, et al. Paul, A-I-F",
+   "grantor": "Federal Deposit Ins. Corp",
+   "kind": "Limited P-O-A",
+   "inst_date": "8 10 87",
+   "file_date": "10 1 87",
+   "file_time": "",
+   "book": "289",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennings, R.A.",
+   "grantor": "R.A. Jennings, Trustee",
+   "kind": "Mineral Royalty Deed",
+   "inst_date": "9 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "296",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jennings, R.A.",
+   "grantor": "R.A. Jennings, Trustee",
+   "kind": "Mineral Royalty Deed",
+   "inst_date": "9 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "299",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index; the page has no filing time column. Lower part of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1443,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

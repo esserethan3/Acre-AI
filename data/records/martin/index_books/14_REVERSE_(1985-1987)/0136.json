@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 136,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fidler, et al Ben",
+   "grantor": "Dougwill Wbk. Fuller Oil & Gas Co",
+   "kind": "Assign of O&GL",
+   "inst_date": "12 26 84",
+   "file_date": "1 4 85",
+   "file_time": "",
+   "book": "249",
+   "page": "737",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fielder, Nancy Brooks Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "4 24 85",
+   "file_date": "5 6 85",
+   "file_time": "",
+   "book": "255",
+   "page": "595",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fielder, A.O. Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "4 24 85",
+   "file_date": "5 6 85",
+   "file_time": "",
+   "book": "255",
+   "page": "203",
+   "remarks": ""
+  },
+  {
+   "grantee": "Feaster, et al Royce Rudell",
+   "grantor": "Sammy Gayle Feaster, Indiv. as Testamentary Devisee & Indep Exec, et al",
+   "kind": "Convey",
+   "inst_date": "9 26 85",
+   "file_date": "9 27 85",
+   "file_time": "",
+   "book": "263",
+   "page": "283",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fielder, Nancy Brooks Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "9 23 85",
+   "file_date": "10 29 85",
+   "file_time": "",
+   "book": "264",
+   "page": "362",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fielder, A.O. Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "9 23 85",
+   "file_date": "10 29 85",
+   "file_time": "",
+   "book": "264",
+   "page": "365",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fearheiley, et al Robert",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Agree to Commingle Prod",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "83",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fields, Terry S.",
+   "grantor": "Darrell Ray Newton",
+   "kind": "Mineral Deed",
+   "inst_date": "2 1 86",
+   "file_date": "2 27 86",
+   "file_time": "",
+   "book": "270",
+   "page": "269",
+   "remarks": ""
+  },
+  {
+   "grantee": "Feinstone, Dr. Harry",
+   "grantor": "Petroleum Reserve Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "10 1 86",
+   "file_date": "11 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "283",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fields, Terry S.",
+   "grantor": "Karl Lee Herzog, et al",
+   "kind": "OG&ML",
+   "inst_date": "10 10 86",
+   "file_date": "12 2 86",
+   "file_time": "",
+   "book": "279",
+   "page": "191",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fields, Terry S.",
+   "grantor": "Georgeann Herzog Walton",
+   "kind": "Ratif. O&GL",
+   "inst_date": "10 10 86",
+   "file_date": "12 5 86",
+   "file_time": "",
+   "book": "279",
+   "page": "237",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fields, Terry S.",
+   "grantor": "Texakoma Oils Gas Corp",
+   "kind": "Assign O/R Int.",
+   "inst_date": "12 17 86",
+   "file_date": "12 22 86",
+   "file_time": "",
+   "book": "279",
+   "page": "731",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fearheiley, et al Robert",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Assign Int. O&GL",
+   "inst_date": "3 24 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "652",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fields, E. Kimen, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "6 24 87",
+   "file_date": "6 29 87",
+   "file_time": "",
+   "book": "286",
+   "page": "197",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fields, et al Erma Barnes, Trustee Testamentary Trust for the Benefit of",
+   "grantor": "Erma Barnes Fields",
+   "kind": "Assign, Deed & Convey",
+   "inst_date": "6 22 87",
+   "file_date": "6 29 87",
+   "file_time": "",
+   "book": "286",
+   "page": "203",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fields, et al Erma Barnes",
+   "grantor": "Erma Barnes Fields",
+   "kind": "Assign Deed & Convey",
+   "inst_date": "6 22 87",
+   "file_date": "6 29 87",
+   "file_time": "",
+   "book": "286",
+   "page": "203",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 17, Reverse General Index to Deeds, Martin County, Texas. Last line (Parker?, et al Barbara / R C Kimball, OG&ML, 12 11 87, filed 12 22 87, book 292 page 71) is struck through and marked 'Error', so omitted. A handwritten 'Error' also appears at left of that line.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1711,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 411,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tucker, et al, Carl A.",
+   "grantor": "Rosewood Resources, Inc., et al",
+   "kind": "Assgn O+G L",
+   "inst_date": "5 23 88",
+   "file_date": "2 9 89",
+   "file_time": "",
+   "book": "305",
+   "page": "815",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turentine, et al, Frank G.",
+   "grantor": "Mary Jane Turentine, et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "3 22 89",
+   "file_date": "4 11 89",
+   "file_time": "",
+   "book": "307",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turentine, et al, Mary Jane",
+   "grantor": "Mary Jane Turentine, et al",
+   "kind": "Quit Claim Deed",
+   "inst_date": "3 22 89",
+   "file_date": "4 11 89",
+   "file_time": "",
+   "book": "307",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turentine, Frank, Trustee",
+   "grantor": "Frank G. Turentine, Ind & Trustee",
+   "kind": "Quit Claim Deed",
+   "inst_date": "9 30 89",
+   "file_date": "10 16 89",
+   "file_time": "",
+   "book": "313",
+   "page": "48",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tubb, et ux, Horace E",
+   "grantor": "Alton C. Goodrich, et ux",
+   "kind": "Release of Lien",
+   "inst_date": "2 28 90",
+   "file_date": "3 5 90",
+   "file_time": "",
+   "book": "317",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tucker, et al, Carl A.",
+   "grantor": "Rosewood Resources Inc, et al",
+   "kind": "Assgn of O&GL",
+   "inst_date": "9 2 89",
+   "file_date": "6 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tuck, et al, J. Byron",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem of Op. Agree",
+   "inst_date": "12 11 89",
+   "file_date": "7 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tuck, et al, J. Byron",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "12 11 89",
+   "file_date": "7 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "402",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Turner, etal, Neva, Trustee",
+   "grantor": "Bluebonnet Savings Bank, FSB, a federal savings bank",
+   "kind": "Removal of Trustee & Appt of Sub. Trustee",
+   "inst_date": "9 6 90",
+   "file_date": "9 10 90",
+   "file_time": "",
+   "book": "322",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, Deceased, Peter Bates",
+   "grantor": "In Re: Estate of",
+   "kind": "CC Probate Proceedings",
+   "inst_date": "8 6 90",
+   "file_date": "9 11 90",
+   "file_time": "",
+   "book": "322",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tyson, Deceased, Peter Bates",
+   "grantor": "In Re: Estate of",
+   "kind": "CC Order accepting Resign, etc.",
+   "inst_date": "8 6 90",
+   "file_date": "9 11 90",
+   "file_time": "",
+   "book": "322",
+   "page": "520",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "R.V. Tool, Inc.",
+   "kind": "Part. assign & B.O.S.",
+   "inst_date": "10 2 90",
+   "file_date": "10 30 90",
+   "file_time": "",
+   "book": "324",
+   "page": "93",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "Wes-Tex Drilling Co.",
+   "kind": "Part. Assign & B.O.S.",
+   "inst_date": "10 2 90",
+   "file_date": "10 30 90",
+   "file_time": "",
+   "book": "324",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, etal, Brad",
+   "grantor": "Montgomery Production Inc",
+   "kind": "Partial Assign + Bill of Sale",
+   "inst_date": "10 2 90",
+   "file_date": "10 31 90",
+   "file_time": "",
+   "book": "324",
+   "page": "101",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "Charles Perry",
+   "kind": "Part. assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "Montgomery Production Inc.",
+   "kind": "Part. assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "Robert E. Montgomery",
+   "kind": "Part. Assign & BOS",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "Max Milam, et al",
+   "kind": "Part. Assign & B.O.S",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "Fred G. Goodman",
+   "kind": "Part. Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "365",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "Kenneth A. Peeler",
+   "kind": "Part. Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "Roy Rotan",
+   "kind": "Part. Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tunnell, et al, Brad",
+   "grantor": "Petro Plex Partners",
+   "kind": "Part. Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "377",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No file time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2386,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

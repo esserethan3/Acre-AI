@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 456,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zimmerman, Hardin M. Jr.",
+   "grantor": "Veteran Land Board of the State of Texas",
+   "kind": "Deed",
+   "inst_date": "7 10 89",
+   "file_date": "3 15 89",
+   "file_time": "",
+   "book": "306",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zuchelli, Donald R.",
+   "grantor": "James Murphy & Co., Inc.",
+   "kind": "Pet. Assign. MOG & ML",
+   "inst_date": "10 20 88",
+   "file_date": "11 3 89",
+   "file_time": "",
+   "book": "313",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zuchelli, Donald R.",
+   "grantor": "James Murphy & Co., Inc.",
+   "kind": "Pet. Assign. OG & ML",
+   "inst_date": "10 20 88",
+   "file_date": "11 3 89",
+   "file_time": "",
+   "book": "313",
+   "page": "592",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas; page number 77. The description of land column reads 'See Record' on each line; it is put in remarks. The kind of instrument on lines 2 and 3 is a small, hard-to-read abbreviation (likely 'Pet. Assign. MOG & ML' / 'Pet. Assign. OG & ML'). No filing time column is present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 465,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NCHKy3dvug8p5ztj1N5sm8"
+ },
+ "read": "2026-10-15 13:50"
+}

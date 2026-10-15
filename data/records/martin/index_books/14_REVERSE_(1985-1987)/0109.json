@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 109,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dryden, et al, Robert D.",
+   "grantor": "Nobler Petroleum Co, Inc.",
+   "kind": "Partial assign O&G ML",
+   "inst_date": "1 14 85",
+   "file_date": "1 15 85",
+   "file_time": "",
+   "book": "250",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragasic, et al, N.C. Co-Indep. Executor",
+   "grantor": "Discovery operating Inc",
+   "kind": "assign",
+   "inst_date": "1 20 85",
+   "file_date": "2 5 85",
+   "file_time": "",
+   "book": "251",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragasic, et al., N.C. Co-Indy, Exec.",
+   "grantor": "Discovery Operating, Inc.",
+   "kind": "assign. O&L",
+   "inst_date": "1 28 85",
+   "file_date": "2 5 85",
+   "file_time": "",
+   "book": "251",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragasic, et al N.C. Co-Indep. Exec.",
+   "grantor": "Pitts Energy Co.",
+   "kind": "Partial assign of O&GL",
+   "inst_date": "3 1 85",
+   "file_date": "3 6 85",
+   "file_time": "",
+   "book": "252",
+   "page": "445",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragasic, et al N.C.",
+   "grantor": "O'Neill Properties Ltd. et al",
+   "kind": "assign of O&GL",
+   "inst_date": "9 23 84",
+   "file_date": "3 20 85",
+   "file_time": "",
+   "book": "253",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragasic, et al, Jeanette Barnett",
+   "grantor": "Joe E. Nobles et al",
+   "kind": "Assign. R/R",
+   "inst_date": "5 15 85",
+   "file_date": "7 18 85",
+   "file_time": "",
+   "book": "259",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragasic, et al, Sandra Self",
+   "grantor": "Republic Bank Fort Nat'l Midland, Success. Trustee, et al",
+   "kind": "Pc Convey assign",
+   "inst_date": "7 9 85",
+   "file_date": "8 12 85",
+   "file_time": "",
+   "book": "260",
+   "page": "555",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dragasic, et al, N.C. Co-Indep Exec",
+   "grantor": "Discovery Operating, Inc.",
+   "kind": "assign",
+   "inst_date": "9 23 85",
+   "file_date": "9 25 85",
+   "file_time": "",
+   "book": "263",
+   "page": "223",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 73, Reverse General Index to Deeds, Martin County, Texas. Heading has no hour/min columns. Remainder of page blank. Description column reads 'See Record' on each line (placed in remarks).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 945,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

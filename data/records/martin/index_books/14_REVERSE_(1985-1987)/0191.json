@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 191,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hill, et al, Bill",
+   "grantor": "Miranda Energy Corp",
+   "kind": "Partial assign O&G",
+   "inst_date": "8 19 87",
+   "file_date": "8 21 87",
+   "file_time": "",
+   "book": "287",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heil, et al, Goodrich",
+   "grantor": "Miranda Energy Corp",
+   "kind": "Partial assign O&G",
+   "inst_date": "8 19 87",
+   "file_date": "8 21 87",
+   "file_time": "",
+   "book": "287",
+   "page": "582",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hildreth, et ux, Jerry",
+   "grantor": "Briercroft Savings assoc.",
+   "kind": "Rel of Lien",
+   "inst_date": "8 18 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hillger, et al, Ina Doris",
+   "grantor": "Ina Doris Hillger, Ind & Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "9 2 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hillger, et al, Ina Doris",
+   "grantor": "Ina Doris Hillger, et al",
+   "kind": "Partition Deed",
+   "inst_date": "9 2 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hillger, et al, Paul Duane",
+   "grantor": "Clarence Hillger, et al",
+   "kind": "Partition Deed",
+   "inst_date": "7 15 87",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hillger, et al, Clarence",
+   "grantor": "Clarence Hillger, et al",
+   "kind": "Partition Deed",
+   "inst_date": "7 15 87",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Heitkamp, William E., Trustee",
+   "grantor": "United States Bankruptcy Court Southern Dist. of Tex Houston Div. In Re: James Ronald Beck Jr.",
+   "kind": "Order",
+   "inst_date": "9 25 87",
+   "file_date": "11 10 87",
+   "file_time": "",
+   "book": "290",
+   "page": "239",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, John Henry, Jr., Partner",
+   "grantor": "Lawrence H. Inman Jr., Trust Dated March 4, 1981, F/B/O Lawrence H. Inman, Jr., et al",
+   "kind": "Partial Assign O&G ML",
+   "inst_date": "9 1 87",
+   "file_date": "11 20 87",
+   "file_time": "",
+   "book": "290",
+   "page": "488",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyatt, et al, George Jeffrey",
+   "grantor": "George Jeffrey Hyatt, et al",
+   "kind": "Salt water + Disposal agree.",
+   "inst_date": "10 29 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyatt, et al, John Robert",
+   "grantor": "John Robert Hyatt, et al",
+   "kind": "Salt water + Disposal agree.",
+   "inst_date": "10 29 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hyatt, et al, Robert H.",
+   "grantor": "Robert H. Hyatt, et al",
+   "kind": "Salt water + Disposal agree.",
+   "inst_date": "10 29 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, James Robert, Exec.",
+   "grantor": "James Robert Hill, Exec., et al",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, Emma A., Dec'd, Est of",
+   "grantor": "James Robert Hill, Exec., et al",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, James Robert",
+   "grantor": "James Robert Hill, et al",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "70",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59 handwritten top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Description of Land column reads 'See Record' on every line (placed in remarks). No hour/min column filled. Entries are H surnames.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1733,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

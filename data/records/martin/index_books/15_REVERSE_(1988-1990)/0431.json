@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 431,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wasson, et al, Ann McEldonney, Co-Trustee",
+   "grantor": "Eloise M. McEldonney, Co-Trustee, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 90",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "385",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 53 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Only the first ruled line has an entry; the rest are blank. The grantee surname and given name columns read 'Wasson, etal, Ann' and 'McEldonney, Co-Trustee'. The description of land column reads 'See Record'. The Date of Filing has no hour/min columns on this page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 269,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

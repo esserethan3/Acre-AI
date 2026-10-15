@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 137,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fiongos, et al, K. J.",
+   "grantor": "Horizon Exploration Co. et al",
+   "kind": "assign of O/R Int",
+   "inst_date": "2 20 85",
+   "file_date": "3 5 85",
+   "file_time": "",
+   "book": "252",
+   "page": "421",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ferguson, et al, D. Bryan",
+   "grantor": "Amoco Production Co. et al",
+   "kind": "Rel of O&G ML",
+   "inst_date": "3 25 85",
+   "file_date": "3 29 85",
+   "file_time": "",
+   "book": "253",
+   "page": "653",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitz-Gerald, Gerald Jr.",
+   "grantor": "Gerald Fitz-Gerald Jr. Indep Exec. et al",
+   "kind": "Quit Deed",
+   "inst_date": "1 1 85",
+   "file_date": "4 12 85",
+   "file_time": "",
+   "book": "254",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ferguson, et ux, Charles E.",
+   "grantor": "Paul Bishop, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 15 85",
+   "file_date": "5 22 85",
+   "file_time": "",
+   "book": "257",
+   "page": "75",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fiongos, et al, K. J.",
+   "grantor": "Horizon Exploration, et al",
+   "kind": "assign O/R Int",
+   "inst_date": "4 9 85",
+   "file_date": "12 12 85",
+   "file_time": "",
+   "book": "266",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fischlowitz, et al, Alan",
+   "grantor": "R.K. Petroleum Corp, et al",
+   "kind": "Agree of Commingled Prod",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "163",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ferrell, et al, Ann Grafa",
+   "grantor": "John P. Butler, Surviving Co-Trustee, et al",
+   "kind": "General Convey",
+   "inst_date": "10 28 85",
+   "file_date": "4 18 86",
+   "file_time": "",
+   "book": "272",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ferrell, et al, Ann Grafa Separate Property Trust",
+   "grantor": "Ann Grafa Ferrell",
+   "kind": "General Convey",
+   "inst_date": "2 11 86",
+   "file_date": "4 18 86",
+   "file_time": "",
+   "book": "272",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ferguson, Newbill Crolie, Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "6 10 83",
+   "file_date": "8 18 86",
+   "file_time": "",
+   "book": "275",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Finch, et al, John G., Trustee",
+   "grantor": "Petroleum Reserve Corp.",
+   "kind": "assign O&G L",
+   "inst_date": "10 1 86",
+   "file_date": "11 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Finch, et al, Marie, Trustee",
+   "grantor": "Petroleum Reserve Corp.",
+   "kind": "assign O&G L",
+   "inst_date": "10 1 86",
+   "file_date": "11 13 86",
+   "file_time": "",
+   "book": "278",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ferguson, John T.",
+   "grantor": "First Federal Savings and Loan Assn of Big Spring",
+   "kind": "Appoint of Sub. Trustee",
+   "inst_date": "3 11 87",
+   "file_date": "3 16 87",
+   "file_time": "",
+   "book": "283",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitzgerald, et al, David N.",
+   "grantor": "Discovery Operating, Inc",
+   "kind": "assign",
+   "inst_date": "10 1 86",
+   "file_date": "4 27 87",
+   "file_time": "",
+   "book": "284",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fitzsimmons, et al, M. Nadine",
+   "grantor": "Bronco Petroleum Co.",
+   "kind": "assign O&G L",
+   "inst_date": "12 30 86",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Finley, et al, James D.",
+   "grantor": "Over Wagner, Jr, et ux",
+   "kind": "assign",
+   "inst_date": "7 1 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "672",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 19 of Reverse General Index to Deeds, Martin County, Texas (grantee index, F names). Columns include Description of Land (all 'See Record') and No. of Acres (blank); no file time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1644,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

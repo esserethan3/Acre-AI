@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 409,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Trammel, et ux Pat",
+   "grantor": "Burl D. Mills, et ux",
+   "kind": "Partial assign O&G L",
+   "inst_date": "5 9 88",
+   "file_date": "5 9 88",
+   "file_time": "",
+   "book": "297",
+   "page": "74",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trott, et al Don",
+   "grantor": "Robert E. Landreth",
+   "kind": "assign O/R Int",
+   "inst_date": "1 1 88",
+   "file_date": "5 11 88",
+   "file_time": "",
+   "book": "297",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Treleaven, et al Phillips A.",
+   "grantor": "Macoil, Inc.",
+   "kind": "assign O&G L",
+   "inst_date": "8 12 88",
+   "file_date": "8 15 88",
+   "file_time": "",
+   "book": "300",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Truitt, et al Dorthy Butler",
+   "grantor": "Macoil, Inc.",
+   "kind": "assign O&G L",
+   "inst_date": "8 12 88",
+   "file_date": "8 15 88",
+   "file_time": "",
+   "book": "300",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trapolin, et al. Ivor A.",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "assign Int O&G L",
+   "inst_date": "6 5 87",
+   "file_date": "8 19 88",
+   "file_time": "",
+   "book": "301",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Treadwell, et al Cheryl Ames Co-Trustee",
+   "grantor": "H. D. Williams, et al",
+   "kind": "Addendum to Unit Agree.",
+   "inst_date": "10 10 88",
+   "file_date": "10 12 88",
+   "file_time": "",
+   "book": "302",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trobaugh, Allen K., Decd",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "10 18 88",
+   "file_date": "12 8 88",
+   "file_time": "",
+   "book": "304",
+   "page": "234",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trimble, et ux Jon",
+   "grantor": "Ted Stewart, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 24 89",
+   "file_date": "5 24 89",
+   "file_time": "",
+   "book": "309",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trott, et al, James I.",
+   "grantor": "Amerind Oils, GP, et al",
+   "kind": "Mem Op Agre, etc",
+   "inst_date": "8 15 89",
+   "file_date": "10 4 89",
+   "file_time": "",
+   "book": "312",
+   "page": "540",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trapolin, et al. Ivor A.",
+   "grantor": "R. K. Petroleum Corp.",
+   "kind": "assign Interest in O&G L",
+   "inst_date": "10 5 89",
+   "file_date": "12 20 89",
+   "file_time": "",
+   "book": "315",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trammell, et al, W.B. Estate of E. W. O., Deceased",
+   "grantor": "Texas Commerce Bank, N.A., Co-Indep. Exec., et al",
+   "kind": "Convey. & B.O.S.",
+   "inst_date": "10 1 89",
+   "file_date": "9 18 90",
+   "file_time": "",
+   "book": "322",
+   "page": "611",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37. Heading: Reverse General Index to Deeds, Martin County, Texas. No struck-through lines. Some handwriting is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1202,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 77,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cromwell, et al, U. S.",
+   "grantor": "Kersey E. Blein A-I-F",
+   "kind": "assign of O/R Int",
+   "inst_date": "3 4 85",
+   "file_date": "3 15 85",
+   "file_time": "",
+   "book": "253",
+   "page": "182",
+   "remarks": "No. of acres column: Error"
+  },
+  {
+   "grantee": "Crozier, et al, Kenneth",
+   "grantor": "Discovery Operating, Inc.",
+   "kind": "assign",
+   "inst_date": "2 22 85",
+   "file_date": "9 25 85",
+   "file_time": "",
+   "book": "263",
+   "page": "221",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crozier, et al, Kenneth, Sr.",
+   "grantor": "Discovery Operating, Inc.",
+   "kind": "assign",
+   "inst_date": "9 23 85",
+   "file_date": "9 25 85",
+   "file_time": "",
+   "book": "263",
+   "page": "223",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crosthwait, et al, Paul, Trustee",
+   "grantor": "R. D. Anderson, Trustee, et al",
+   "kind": "Amended Designation of Trustee",
+   "inst_date": "6 20 84",
+   "file_date": "9 30 85",
+   "file_time": "",
+   "book": "263",
+   "page": "331",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crow, et al, Elvin",
+   "grantor": "K&S Land Co, Inc.",
+   "kind": "Pipeline Right of Way Grant",
+   "inst_date": "11 19 85",
+   "file_date": "11 22 85",
+   "file_time": "",
+   "book": "265",
+   "page": "273",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crow, et al, Elvin",
+   "grantor": "K&S Land Co, Inc.",
+   "kind": "W.D.",
+   "inst_date": "11 21 85",
+   "file_date": "11 22 85",
+   "file_time": "",
+   "book": "265",
+   "page": "276",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crow, et al, Elvin, Ptn.",
+   "grantor": "P.D.S. Development Co.",
+   "kind": "Pipeline R/W Grant",
+   "inst_date": "11 22 85",
+   "file_date": "12 23 85",
+   "file_time": "",
+   "book": "266",
+   "page": "771",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crow, et al, Elvin, Partner",
+   "grantor": "K&S Land Co, Inc.",
+   "kind": "Pipeline Right-of-way Grant",
+   "inst_date": "11 19 85",
+   "file_date": "1 16 86",
+   "file_time": "",
+   "book": "268",
+   "page": "489",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cruse, et al, Richard, temporary",
+   "grantor": "Richard R. Cruse, temporary (above, et al)",
+   "kind": "Memo of Sublease Agree.",
+   "inst_date": "10 30 86",
+   "file_date": "11 3 86",
+   "file_time": "",
+   "book": "278",
+   "page": "505",
+   "remarks": "grantee also has 'above, et al' written"
+  },
+  {
+   "grantee": "Crosthwait, et al, Paul, Trustee",
+   "grantor": "R. D. Anderson, Trustee, et al; Nettie Millhollon, Ed. Tr. Est.",
+   "kind": "Amended Designation of Trustee",
+   "inst_date": "4 3 87",
+   "file_date": "4 7 87",
+   "file_time": "",
+   "book": "284",
+   "page": "119",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crosthwait, et al, Paul, Trustee",
+   "grantor": "R. D. Anderson, Trustee, et al; Nettie Millhollon, Ed. Tr. Est.",
+   "kind": "Amended Designation of Trustee",
+   "inst_date": "4 14 87",
+   "file_date": "4 20 87",
+   "file_time": "",
+   "book": "284",
+   "page": "353",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crosthwait, Paul",
+   "grantor": "Gerald Jones, et ux, et al",
+   "kind": "W.D.",
+   "inst_date": "4 27 87",
+   "file_date": "5 7 87",
+   "file_time": "",
+   "book": "285",
+   "page": "71",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crown Resources, Inc.",
+   "grantor": "EM Nominee Partnership Co.",
+   "kind": "Amend. Bill of Sale & Conveyance",
+   "inst_date": "8 1 87",
+   "file_date": "10 1 87",
+   "file_time": "",
+   "book": "289",
+   "page": "",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crump, et al, Jessie Blevin, Family Trust",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Rel O&GL",
+   "inst_date": "10 20 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "701",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crump, et al, Joel & Jessie, Fund",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Rel O&GL",
+   "inst_date": "10 20 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "701",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 57, Reverse General Index to Deeds, Martin County, Texas. Second line (Turner?, Robert W., David; grantor 'In Re: Est of', Probate, 5 9 85, filed 5 15 85, 256/256) is struck through and marked Error, so omitted. All descriptions 'See Record'. No filing times.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1720,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

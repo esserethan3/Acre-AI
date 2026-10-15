@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 181,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Holl, etal Florence Thelma, Testamentary trust",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Rel O&G L",
+   "inst_date": "9 25 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "263",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, etux Geo. W., Jr.",
+   "grantor": "Mobil Producing Texas New Mexico etal",
+   "kind": "Rel O&G L",
+   "inst_date": "12 3 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "510",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 handwritten at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Only two entries; the rest of the page is blank. The Description of Land column holds 'See Record' and the acres column is blank. The kind of instrument reads 'Rel O&G L' (release of oil and gas lease), and the exact wording is uncertain. The grantee in line 1 is partly uncertain, with 'trust' written above 'Testamentary'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 386,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

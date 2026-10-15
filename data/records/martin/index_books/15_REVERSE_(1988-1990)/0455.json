@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 455,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Zetzman, et al, Milton",
+   "grantor": "B.H. Boney, et al",
+   "kind": "Relinquishment of O/R and conveyance of working int.",
+   "inst_date": "7 1 87",
+   "file_date": "2 29 88",
+   "file_time": "",
+   "book": "294",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zack, et ux, Jim",
+   "grantor": "Jim Zack, Trustee, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "12 31 87",
+   "file_date": "4 7 88",
+   "file_time": "",
+   "book": "295",
+   "page": "370",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dale Gene, Trustee",
+   "grantor": "Leslie Zant",
+   "kind": "W.D.",
+   "inst_date": "5 17 89",
+   "file_date": "5 18 89",
+   "file_time": "",
+   "book": "308",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dudley D., Trustee",
+   "grantor": "Leslie Zant",
+   "kind": "W.D.",
+   "inst_date": "5 17 89",
+   "file_date": "5 18 89",
+   "file_time": "",
+   "book": "308",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Zant Family Revocable Trust, et al",
+   "grantor": "Leslie Zant",
+   "kind": "W.D.",
+   "inst_date": "5 17 89",
+   "file_date": "5 18 89",
+   "file_time": "",
+   "book": "308",
+   "page": "677",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zelisko, Hans",
+   "grantor": "R.A. Jennings",
+   "kind": "Mineral Deed",
+   "inst_date": "9 15 90",
+   "file_date": "10 5 90",
+   "file_time": "",
+   "book": "323",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dale Gene, Trustee",
+   "grantor": "Lloyd Zant, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 30 90",
+   "file_date": "10 31 90",
+   "file_time": "",
+   "book": "324",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Zant, et al, Dudley D., Trustee",
+   "grantor": "Lloyd Zant, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 30 90",
+   "file_date": "10 31 90",
+   "file_time": "",
+   "book": "324",
+   "page": "112",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Zant Family Revocable Trust, et al",
+   "grantor": "Lloyd Zant, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 30 90",
+   "file_date": "10 31 90",
+   "file_time": "",
+   "book": "324",
+   "page": "112",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 75, Reverse General Index to Deeds, Martin County, Texas. The third line (struck through and marked Error, grantee apparently 'Zoot Cay', grantor 'Maple Gulf Coast Properties Corp, et al', dated 12 1 88, filed 12 15 88, book 307 page 384) is omitted. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1029,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NCHKy3dvug8p5ztj1N5sm8"
+ },
+ "read": "2026-10-15 13:50"
+}

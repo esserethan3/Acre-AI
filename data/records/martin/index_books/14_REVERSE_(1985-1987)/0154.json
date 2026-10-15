@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 154,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gall, Hubert aka John Hubert Spencer Gall aka John Hubert Gall, Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Last Will & Testament",
+   "inst_date": "12 18 84",
+   "file_date": "1 31 85",
+   "file_time": "",
+   "book": "251",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gall, Hubert aka John Hubert Spencer Gall aka John Hubert Gall, Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Order for Probate",
+   "inst_date": "12 20 84",
+   "file_date": "1 31 85",
+   "file_time": "",
+   "book": "251",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallop, et al, M. Robert, Esq.",
+   "grantor": "BTA Oil Producers, a Partnership, et al",
+   "kind": "Assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gallop, et al, Richard C.",
+   "grantor": "BTA Oil Producers, a Partnership, et al",
+   "kind": "Assign",
+   "inst_date": "10 17 85",
+   "file_date": "10 30 85",
+   "file_time": "",
+   "book": "264",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Galusha, et al, Marilyn Jean Guitar",
+   "grantor": "Mary Beth Guitar",
+   "kind": "Min. Deed",
+   "inst_date": "11 25 85",
+   "file_date": "12 18 85",
+   "file_time": "",
+   "book": "266",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Galliven, et al, Robert J., Jr. (Balanced Financial Planning)",
+   "grantor": "RK Petroleum Corp, et al",
+   "kind": "Assign to Commence Prod",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Galusha, et al, Marilyn Jean Guitar",
+   "grantor": "Mary Beth Guitar",
+   "kind": "Min. Deed",
+   "inst_date": "11 25 85",
+   "file_date": "2 13 86",
+   "file_time": "",
+   "book": "269",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gall, LaRue Uhl, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Last Will & Testament",
+   "inst_date": "4 29 86",
+   "file_date": "6 5 86",
+   "file_time": "",
+   "book": "273",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gall, LaRue Uhl, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Codicil to Last Will & Testament",
+   "inst_date": "5 15 86",
+   "file_date": "6 5 86",
+   "file_time": "",
+   "book": "273",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gall, LaRue Uhl, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "2nd Codicil to Last Will & Testament",
+   "inst_date": "4 29 86",
+   "file_date": "6 5 86",
+   "file_time": "",
+   "book": "273",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gall, LaRue Uhl aka LaRue Gall, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Order for Probate",
+   "inst_date": "5 5 86",
+   "file_date": "6 5 86",
+   "file_time": "",
+   "book": "273",
+   "page": "255",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 31; heading 'Reverse General Index to Deeds - Martin County, Texas'. The last line (Guitar, Jennie Elred / Mark Slate, 3 11 87, filed 3 27 87, book 283 page 621) is marked 'Error' in the margin and is omitted. No filing time column filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1322,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 43,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bryant, et al, Philip L.",
+   "grantor": "Willard W. Bryant, et al",
+   "kind": "Partnership agree",
+   "inst_date": "1 31 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "290",
+   "page": "370",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bryant, et al, Willard W.",
+   "grantor": "Willard W. Bryant, et al",
+   "kind": "Partnership agree",
+   "inst_date": "1 31 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "290",
+   "page": "370",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bryant, et al, William D., Est of",
+   "grantor": "Willard W. Bryant, et al",
+   "kind": "Partnership agree",
+   "inst_date": "1 31 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "290",
+   "page": "370",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bryant, et al, Evelyn V., Est of",
+   "grantor": "Willard W. Bryant, et al",
+   "kind": "Partnership agree",
+   "inst_date": "1 31 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "290",
+   "page": "370",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bristow, et ux, P. M. II",
+   "grantor": "Depco, Inc",
+   "kind": "Instr surrender",
+   "inst_date": "11 23 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "523",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Page number 31. Description column reads 'See Record' on each line (placed in remarks). Grantee column is split into surname and given name. Rest of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 589,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

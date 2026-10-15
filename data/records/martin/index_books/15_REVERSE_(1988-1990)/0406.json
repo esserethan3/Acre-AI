@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 406,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Thompson, et al, Evaline, Co-trustee",
+   "grantor": "Leland Thompson, Jr., et ux",
+   "kind": "Quitclaim Deed",
+   "inst_date": "9 1 89",
+   "file_date": "9 15 89",
+   "file_time": "",
+   "book": "312",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomason, et al, Jeffrey F.",
+   "grantor": "Western National Bank",
+   "kind": "Removal of Trustee & Appt of Sub. Trustee",
+   "inst_date": "10 11 89",
+   "file_date": "10 17 89",
+   "file_time": "",
+   "book": "313",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thompson, et al, Franklin, Family Agency",
+   "grantor": "NCNB Texas National Bank, Trustee, et al",
+   "kind": "Assign.",
+   "inst_date": "7 1 89",
+   "file_date": "11 2 89",
+   "file_time": "",
+   "book": "313",
+   "page": "533",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, G. Thad",
+   "grantor": "Mary M. Thomas, Indiv. Ind. Exec., et al)",
+   "kind": "Mineral Deed",
+   "inst_date": "12 8 89",
+   "file_date": "12 13 89",
+   "file_time": "",
+   "book": "315",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, et al, Carol Ann",
+   "grantor": "John E. Thomas, et al",
+   "kind": "Assign.",
+   "inst_date": "7 1 84",
+   "file_date": "1 29 90",
+   "file_time": "",
+   "book": "316",
+   "page": "234",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, et al, John E.",
+   "grantor": "John E. Thomas, et al",
+   "kind": "Assign.",
+   "inst_date": "7 1 84",
+   "file_date": "1 29 90",
+   "file_time": "",
+   "book": "316",
+   "page": "234",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thompson, et al, J. Cleo, James Cleo, Jr., managing a Partnership",
+   "grantor": "Seay Exploration Inc., et al",
+   "kind": "Memo of operating Agree & Lien created thereby F.S.",
+   "inst_date": "1 30 90",
+   "file_date": "4 12 90",
+   "file_time": "",
+   "book": "319",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thompson, et al, James Cleo, Jr., Gen. Ptr.",
+   "grantor": "Seay Exploration Inc., et al",
+   "kind": "Memo of operating Agree & Lien created thereby F.S.",
+   "inst_date": "1 30 90",
+   "file_date": "4 12 90",
+   "file_time": "",
+   "book": "319",
+   "page": "103",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, et al, Mrs. M.A.",
+   "grantor": "Roger Miller, et al",
+   "kind": "W.D.",
+   "inst_date": "1 10 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomson, et al, Steve",
+   "grantor": "Steve Thomson",
+   "kind": "Corr. Stip. of Interest",
+   "inst_date": "12 31 88",
+   "file_date": "5 9 90",
+   "file_time": "",
+   "book": "319",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, Mrs. M.K.",
+   "grantor": "Marilyn Thomas, asn., et al",
+   "kind": "Spec. W.D.",
+   "inst_date": "5 15 90",
+   "file_date": "5 22 90",
+   "file_time": "",
+   "book": "320",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thompson, et al, J. Cleo and James Cleo Thompson, a Partnership",
+   "grantor": "Seay Exploration, Inc.",
+   "kind": "Assign",
+   "inst_date": "5 30 90",
+   "file_date": "6 4 90",
+   "file_time": "",
+   "book": "320",
+   "page": "300",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thompson, Victoria Lynn",
+   "grantor": "Donald Clyde Thompson",
+   "kind": "Quitclaim Deed",
+   "inst_date": "8 9 90",
+   "file_date": "8 10 90",
+   "file_time": "",
+   "book": "322",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thompson, Judy A.",
+   "grantor": "Donald C. Thompson, et al",
+   "kind": "Special W.D.",
+   "inst_date": "7 20 90",
+   "file_date": "8 16 90",
+   "file_time": "",
+   "book": "322",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thornton, Frankie Lee, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "8 2 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "305",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thompson, et al, Guy Bryan",
+   "grantor": "Adobe Drilling Prog. 1972, Ltd., et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, et al, Robert H.",
+   "grantor": "Adobe Drilling Prog 1973 Ltd., et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas, et ux, Howard L.",
+   "grantor": "Dode Rine Hudsey",
+   "kind": "Special W.D.",
+   "inst_date": "12 26 90",
+   "file_date": "12 31 90",
+   "file_time": "",
+   "book": "325",
+   "page": "766",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'See Record' text is in the Description of Land column, placed in remarks. Acres column blank. Remainder of page empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2035,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

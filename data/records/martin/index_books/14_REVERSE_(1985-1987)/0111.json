@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 111,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dunnien, Richard B.",
+   "grantor": "Sammy Anderson",
+   "kind": "Assgn of Producing Lease Partial",
+   "inst_date": "11 26 85",
+   "file_date": "1 29 87",
+   "file_time": "",
+   "book": "281",
+   "page": "463",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Duncan, etal John",
+   "grantor": "Henry Petroleum Corp.",
+   "kind": "Assign OG+ML",
+   "inst_date": "2 9 87",
+   "file_date": "2 9 87",
+   "file_time": "",
+   "book": "281",
+   "page": "565",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dozer, Wanda L.",
+   "grantor": "M. E. Dozer, Jr.",
+   "kind": "W.D.",
+   "inst_date": "1 22 87",
+   "file_date": "2 24 87",
+   "file_time": "",
+   "book": "282",
+   "page": "463",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Duensing, ext J.C.",
+   "grantor": "D. R. Strand",
+   "kind": "W.D.",
+   "inst_date": "3 6 87",
+   "file_date": "3 6 87",
+   "file_time": "",
+   "book": "282",
+   "page": "659",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Duke, et al M.L.",
+   "grantor": "Patterson Petroleum Inc., etal",
+   "kind": "Assign O&GL",
+   "inst_date": "4 24 87",
+   "file_date": "4 27 87",
+   "file_time": "",
+   "book": "284",
+   "page": "501",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Duke, etal Rex",
+   "grantor": "Dorie Mae Pinkerton, etal",
+   "kind": "W.D.",
+   "inst_date": "6 8 87",
+   "file_date": "6 9 87",
+   "file_time": "",
+   "book": "285",
+   "page": "547",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dunigan, etal E. J. Jr.",
+   "grantor": "Adobe Resources Corp., etal",
+   "kind": "Assign O&GL",
+   "inst_date": "6 8 87",
+   "file_date": "6 15 87",
+   "file_time": "",
+   "book": "285",
+   "page": "621",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dugan, etux Dan Lee",
+   "grantor": "Housing & Urban Development, Washington D.C.",
+   "kind": "Special W.D.",
+   "inst_date": "7 2 87",
+   "file_date": "7 17 87",
+   "file_time": "",
+   "book": "286",
+   "page": "651",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dugan, etal A. W. J.",
+   "grantor": "Amoco Production Co., etal",
+   "kind": "Assign",
+   "inst_date": "6 1 87",
+   "file_date": "8 10 87",
+   "file_time": "",
+   "book": "287",
+   "page": "400",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Duque, etal Louis",
+   "grantor": "Bob Knight Selling Co.",
+   "kind": "Rel of Lien",
+   "inst_date": "9 9 87",
+   "file_date": "9 17 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "731",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Duque, etal Mary",
+   "grantor": "Bob Knight Selling Co.",
+   "kind": "Rel of Lien",
+   "inst_date": "9 9 87",
+   "file_date": "9 17 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "731",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Dyz, etal George I.",
+   "grantor": "John L. Cox",
+   "kind": "Assign O&GL",
+   "inst_date": "5 4 82",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "311",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 75 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee names (Du- section) are hard to read, so spellings are approximate. The columns are Description of Land and No. of Acres, with no time columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1308,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 384,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Speidel, etal, Mary M., Sub-Trustee",
+   "grantor": "Statesman Mortgage Company",
+   "kind": "Appt of Sub. Trustee",
+   "inst_date": "6 2 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "186",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spiller, Roman",
+   "grantor": "Beatrice Spiller",
+   "kind": "Gen. Durable P/A",
+   "inst_date": "11 15 90",
+   "file_date": "11 15 90",
+   "file_time": "",
+   "book": "324",
+   "page": "464",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spiller, Levie",
+   "grantor": "Beatrice Spiller",
+   "kind": "Gen. Durable P/A",
+   "inst_date": "11 15 90",
+   "file_date": "11 15 90",
+   "file_time": "",
+   "book": "324",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Spinks, et ux, Benj H.",
+   "grantor": "First Bankers Trust & Savings Association, F.A., et al",
+   "kind": "Part. Rel. of Lien",
+   "inst_date": "12 13 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sprouls, etal Estate of Allie C, Dec'd",
+   "grantor": "JMW Resources, Inc.",
+   "kind": "Rel. O+G Lse",
+   "inst_date": "10 25 90",
+   "file_date": "12 27 90",
+   "file_time": "",
+   "book": "325",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sprouls, et al Estate of Allie C, Dec'd",
+   "grantor": "JMW Resources, Inc.",
+   "kind": "Rel. O+G Lse",
+   "inst_date": "10 25 90",
+   "file_date": "12 27 90",
+   "file_time": "",
+   "book": "325",
+   "page": "656",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas; page number 19. The Description of Land column reads 'See Record' on every line and is placed in remarks. No filing time column is filled in. Handwriting is partly uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 734,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FxUUPMXzhxn1pa5yCRVZkf"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 404,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tinsley, et al, Meredith",
+   "grantor": "M. A. Hanna Co, et al",
+   "kind": "Assign. & B.O.S.",
+   "inst_date": "12 1 88",
+   "file_date": "1 6 89",
+   "file_time": "",
+   "book": "305",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tipton, Marjorie",
+   "grantor": "Edna Lee Pinkerton",
+   "kind": "C/C W.D.",
+   "inst_date": "1 26 90",
+   "file_date": "1 29 90",
+   "file_time": "",
+   "book": "316",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tipton, decd, Clara M.",
+   "grantor": "In Re: Estate of",
+   "kind": "Cert / Ex. Copy Last Will & Testament, etc.",
+   "inst_date": "6 7 90",
+   "file_date": "6 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "558",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tipton, decd, Austin M.",
+   "grantor": "Estate of",
+   "kind": "Cert Ex. Copy & Probate, w/ Death Cert",
+   "inst_date": "6 7 90",
+   "file_date": "6 22 90",
+   "file_time": "",
+   "book": "320",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrell, Deceased, Mary Agnes",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "11 1 90",
+   "file_date": "12 6 90",
+   "file_time": "",
+   "book": "325",
+   "page": "125",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 31, Reverse General Index to Deeds, Martin County, Texas. The second line (Tipton, et al, Marjorie, Trustee / Edna Lee Pinkerton Ind. & Trustee, et al; C/C Reverse Trust Deed?, 1 26 90, filed 1 29 90, 316/223) is struck through and marked 'error', so it is omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 671,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

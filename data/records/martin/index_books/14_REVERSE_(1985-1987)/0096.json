@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 96,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cennen of Texas, Inc.",
+   "grantor": "Richard A. Jennings, Trustee",
+   "kind": "Mineral Day Deed",
+   "inst_date": "9 1 87",
+   "file_date": "10 14 87",
+   "file_time": "",
+   "book": "289",
+   "page": "305",
+   "remarks": ""
+  },
+  {
+   "grantee": "Conoco Inc, etal",
+   "grantor": "Conoco Inc, etal",
+   "kind": "Partial Assign + Bill of Sale",
+   "inst_date": "10 1 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "360",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crown Resources Inc, etal",
+   "grantor": "Mobil Producing Texas & New Mexico, Inc, etal",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "10 1 87",
+   "file_date": "10 22 87",
+   "file_time": "",
+   "book": "289",
+   "page": "530",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative Inc",
+   "grantor": "Clyton R Crim",
+   "kind": "W.D.",
+   "inst_date": "10 29 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "694",
+   "remarks": ""
+  },
+  {
+   "grantee": "Christensen Petroleum Inc, etal",
+   "grantor": "Christensen Petroleum Inc, etal",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "751",
+   "remarks": ""
+  },
+  {
+   "grantee": "C-D Construction Co, etal",
+   "grantor": "C-D Construction Co, etal",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "755",
+   "remarks": ""
+  },
+  {
+   "grantee": "Con-Nor, Inc, etal",
+   "grantor": "CON-NOR, Inc, etal",
+   "kind": "Assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "53",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crown Resources Inc, etal",
+   "grantor": "KK Petroleum Inc, etal",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "12 1 87",
+   "file_date": "12 3 87",
+   "file_time": "",
+   "book": "291",
+   "page": "155",
+   "remarks": ""
+  },
+  {
+   "grantee": "Canada, Province of Saskatchewan Public Trustee for, Guardian for",
+   "grantor": "Citation Oil & Gas Investors L.P., etal",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "11 10 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "541",
+   "remarks": ""
+  },
+  {
+   "grantee": "CME Oil & Gas, Inc.",
+   "grantor": "Calnov Corp.",
+   "kind": "Assign O&G L",
+   "inst_date": "11 12 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "533",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crump Petroleum Corp, etal",
+   "grantor": "Houston Oil & Minerals Corp, etal",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "11 1 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "94",
+   "remarks": ""
+  },
+  {
+   "grantee": "Crump Petroleum Corp, etal",
+   "grantor": "Houston Oil & Minerals Corp, etal",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "11 1 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "102",
+   "remarks": ""
+  },
+  {
+   "grantee": "Casa Energy, Inc.",
+   "grantor": "PED Oil Corp.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "12 21 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "297",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; handwritten page number 81. Description column reads 'See Record' on every line. Handwriting is hard to read, so some names and kinds are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1423,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 46,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bruns, Earl R., Jr.",
+   "grantor": "A.E. Richmond, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 10 85",
+   "file_date": "2 12 85",
+   "file_time": "",
+   "book": "251",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, Richard C. Sub Trustee",
+   "grantor": "FinanceAmerica Credit Corp",
+   "kind": "Appoint. of Sub Trustee",
+   "inst_date": "5 14 85",
+   "file_date": "5 16 85",
+   "file_time": "",
+   "book": "256",
+   "page": "638",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, Earl R.",
+   "grantor": "Thomas R. Barr",
+   "kind": "Partial assign",
+   "inst_date": "12 1 85",
+   "file_date": "11 21 85",
+   "file_time": "",
+   "book": "265",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, etal Earl R.",
+   "grantor": "Texaco Inc., et al",
+   "kind": "assign",
+   "inst_date": "12 1 85",
+   "file_date": "11 22 85",
+   "file_time": "",
+   "book": "265",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, Richard C, Subtrustee",
+   "grantor": "FinanceAmerica Corp",
+   "kind": "Appoint. of Sub Trustee",
+   "inst_date": "12 18 85",
+   "file_date": "12 24 85",
+   "file_time": "",
+   "book": "267",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, Earl R.",
+   "grantor": "Susan Hamilton-Barr",
+   "kind": "Partial assign",
+   "inst_date": "12 1 85",
+   "file_date": "1 13 86",
+   "file_time": "",
+   "book": "268",
+   "page": "209",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, etal Randy",
+   "grantor": "Earl R. Bruns",
+   "kind": "Partial assign",
+   "inst_date": "12 1 85",
+   "file_date": "1 15 86",
+   "file_time": "",
+   "book": "268",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, etal Penny",
+   "grantor": "Earl R. Bruns",
+   "kind": "Partial assign",
+   "inst_date": "12 1 85",
+   "file_date": "1 15 86",
+   "file_time": "",
+   "book": "268",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, etal Lee",
+   "grantor": "Earl R. Bruns",
+   "kind": "Partial assign",
+   "inst_date": "12 1 85",
+   "file_date": "1 15 86",
+   "file_time": "",
+   "book": "268",
+   "page": "326",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruns, Richard C.",
+   "grantor": "FinanceAmerica Credit Corp.",
+   "kind": "Appointment of Sub Trustee",
+   "inst_date": "7 18 86",
+   "file_date": "7 21 86",
+   "file_time": "",
+   "book": "274",
+   "page": "435",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten; remaining lines blank. Several readings of the surname and kind are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1056,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VGnQEfTbM6rZcTenUcEe55"
+ },
+ "read": "2026-10-15 13:50"
+}

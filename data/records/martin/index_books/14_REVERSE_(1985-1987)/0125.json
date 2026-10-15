@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 125,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Erwin, Abel",
+   "grantor": "Mike Equinoer, et al",
+   "kind": "W.D.",
+   "inst_date": "2 8 85",
+   "file_date": "2 18 85",
+   "file_time": "",
+   "book": "251",
+   "page": "681",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Equinoer, Mike",
+   "grantor": "Mary Helen Alvarez, Ind & A-I-F, et al",
+   "kind": "W.D.",
+   "inst_date": "8 26 85",
+   "file_date": "8 26 85",
+   "file_time": "",
+   "book": "261",
+   "page": "299",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, etal John Edward",
+   "grantor": "James F Eplez, Jr., etal",
+   "kind": "Partition Deed",
+   "inst_date": "8 22 85",
+   "file_date": "10 1 85",
+   "file_time": "",
+   "book": "263",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, etal James F. Jr.",
+   "grantor": "James F. Eplez Jr. etal",
+   "kind": "Partition Deed",
+   "inst_date": "8 22 85",
+   "file_date": "10 1 85",
+   "file_time": "",
+   "book": "263",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, etal James F. Trust",
+   "grantor": "James F. Eplez Jr., etal",
+   "kind": "Partition Deed",
+   "inst_date": "9 30 85",
+   "file_date": "10 1 85",
+   "file_time": "",
+   "book": "263",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, etal J. F. Trust",
+   "grantor": "James F. Eplez Jr., etal",
+   "kind": "Partition Deed",
+   "inst_date": "9 30 85",
+   "file_date": "10 1 85",
+   "file_time": "",
+   "book": "263",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, etal John Edward Trust",
+   "grantor": "James F. Eplez Jr., etal",
+   "kind": "Partition Deed",
+   "inst_date": "9 30 85",
+   "file_date": "10 1 85",
+   "file_time": "",
+   "book": "263",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, etal James F. Jr.",
+   "grantor": "James F. Eplez Jr., etal",
+   "kind": "Partition Deed",
+   "inst_date": "9 30 85",
+   "file_date": "10 1 85",
+   "file_time": "",
+   "book": "263",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, etal J. C.",
+   "grantor": "R. K. Petroleum Corp.",
+   "kind": "Rel of O&G L",
+   "inst_date": "10 16 85",
+   "file_date": "10 18 85",
+   "file_time": "",
+   "book": "264",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, etal Ernest",
+   "grantor": "R. K. Petroleum Corp.",
+   "kind": "Rel of O&G L",
+   "inst_date": "10 16 85",
+   "file_date": "10 18 85",
+   "file_time": "",
+   "book": "264",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Erwin, et ux Miguel",
+   "grantor": "J. B. Webb Jr., et ux",
+   "kind": "W.D.",
+   "inst_date": "12 6 85",
+   "file_date": "12 6 85",
+   "file_time": "",
+   "book": "265",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, Jimmy",
+   "grantor": "J. C. Eplez",
+   "kind": "Power of atty",
+   "inst_date": "3 18 86",
+   "file_date": "3 20 86",
+   "file_time": "",
+   "book": "271",
+   "page": "193",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, Jimmy",
+   "grantor": "Augustine Eplez",
+   "kind": "Power of atty",
+   "inst_date": "3 18 86",
+   "file_date": "3 20 86",
+   "file_time": "",
+   "book": "271",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Equinoer, etal Mike",
+   "grantor": "Abel Erwin",
+   "kind": "W.D.",
+   "inst_date": "1 22 87",
+   "file_date": "1 23 87",
+   "file_time": "",
+   "book": "281",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Equinoer, etal Josephine",
+   "grantor": "Abel Erwin",
+   "kind": "W.D.",
+   "inst_date": "1 22 87",
+   "file_date": "1 23 87",
+   "file_time": "",
+   "book": "281",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Erwin, et ux W.D.",
+   "grantor": "Robert C. Hill, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 29 87",
+   "file_date": "1 30 87",
+   "file_time": "",
+   "book": "281",
+   "page": "419",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Erwin, et ux Abel",
+   "grantor": "Mike Equinoer, etal",
+   "kind": "W.D.",
+   "inst_date": "1 22 87",
+   "file_date": "2 1 87",
+   "file_time": "",
+   "book": "283",
+   "page": "783",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eplez, etal John Edward",
+   "grantor": "John Edward Eplez, etal",
+   "kind": "W.D.",
+   "inst_date": "10 7 87",
+   "file_date": "10 8 87",
+   "file_time": "",
+   "book": "289",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Erwin, David Curtis",
+   "grantor": "John Scherer, Trustee etal",
+   "kind": "Cust. Deed",
+   "inst_date": "11 12 87",
+   "file_date": "11 17 87",
+   "file_time": "",
+   "book": "290",
+   "page": "405",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 9. Names are hand-written and some spellings are uncertain (Erwin/Erwen, Equinoer, Eplez). The 'Equinoer, etal Mike' line has overwriting but is not struck out.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1954,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

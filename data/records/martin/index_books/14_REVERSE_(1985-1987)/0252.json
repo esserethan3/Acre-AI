@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 252,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "LaForce, et al, W.W., Jr.",
+   "grantor": "Carlow Corp., et al",
+   "kind": "assign O&G Lse",
+   "inst_date": "11 1 86",
+   "file_date": "3 9 87",
+   "file_time": "",
+   "book": "282",
+   "page": "724",
+   "remarks": "Re"
+  },
+  {
+   "grantee": "LaForce, et al, W.W., Jr.",
+   "grantor": "Trinity Production Co., et al",
+   "kind": "assign O&G+ML",
+   "inst_date": "5 1 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "285",
+   "page": "753",
+   "remarks": ""
+  },
+  {
+   "grantee": "LaForce, et al, Flora B.",
+   "grantor": "Trinity Production Co., et al",
+   "kind": "assign O&G+ML",
+   "inst_date": "5 1 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "285",
+   "page": "753",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lampkin, et al, Charles",
+   "grantor": "Miranda Energy Corp.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "8 19 87",
+   "file_date": "8 21 87",
+   "file_time": "",
+   "book": "281",
+   "page": "579",
+   "remarks": ""
+  },
+  {
+   "grantee": "Lampkin, et al, Philip",
+   "grantor": "Miranda Energy Corp.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "8 19 87",
+   "file_date": "8 21 87",
+   "file_time": "",
+   "book": "281",
+   "page": "582",
+   "remarks": ""
+  },
+  {
+   "grantee": "LaForce, et al, W.W., Jr.",
+   "grantor": "Trinity Production Co., et al",
+   "kind": "assign O&G Lse",
+   "inst_date": "8 11 87",
+   "file_date": "9 10 87",
+   "file_time": "",
+   "book": "288",
+   "page": "309",
+   "remarks": ""
+  },
+  {
+   "grantee": "LaForce, et al, Flora B.",
+   "grantor": "Trinity Production Co., et al",
+   "kind": "assign O&GL",
+   "inst_date": "9 1 87",
+   "file_date": "9 15 87",
+   "file_time": "",
+   "book": "288",
+   "page": "449",
+   "remarks": ""
+  },
+  {
+   "grantee": "LaForce, et al, Flora B.",
+   "grantor": "Trinity Production Co., et al",
+   "kind": "assign O&GL",
+   "inst_date": "9 1 87",
+   "file_date": "10 1 87",
+   "file_time": "",
+   "book": "289",
+   "page": "96",
+   "remarks": ""
+  },
+  {
+   "grantee": "Laird, et al, E. J.",
+   "grantor": "Marcum Drilling Co., et al",
+   "kind": "assign + convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": ""
+  },
+  {
+   "grantee": "Laird, et al, Louis H.",
+   "grantor": "Marcum Drilling Co., et al",
+   "kind": "assign + convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page number 1. Heading: Reverse General Index to Deeds, Martin County, Texas. Description column reads 'See Record' on every row. Grantee surname/given-name columns are not split cleanly; names are written across them. Side tab letters appear at the right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1064,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

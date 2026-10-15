@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 72,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Coon, Everett",
+   "grantor": "Lillian Faye Langston, et al Clapton, Indep. Exec, etc.",
+   "kind": "Mineral Deed",
+   "inst_date": "6 20 86",
+   "file_date": "7 25 86",
+   "file_time": "",
+   "book": "274",
+   "page": "554",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cooper, Miles Hall, Substitute Trustee",
+   "grantor": "E. S. Jalin",
+   "kind": "Appoint. of Sub. Trustee",
+   "inst_date": "11 25 86",
+   "file_date": "12 1 86",
+   "file_time": "",
+   "book": "279",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, etal Wayne",
+   "grantor": "Ector Thornton Implement Co. Inc. a Texas Corp.",
+   "kind": "W.D.",
+   "inst_date": "2 23 87",
+   "file_date": "2 23 87",
+   "file_time": "",
+   "book": "282",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, et al Opal Jean, Dec'd",
+   "grantor": "Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "2 24 87",
+   "file_date": "3 2 87",
+   "file_time": "",
+   "book": "282",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, etal Opal Jean",
+   "grantor": "Cities Service Oil & Gas Corp, et al",
+   "kind": "Rel O&GL",
+   "inst_date": "10 13 86",
+   "file_date": "3 9 87",
+   "file_time": "",
+   "book": "282",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Coon, Everett",
+   "grantor": "Robert B. Porter, Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "1 8 87",
+   "file_date": "4 24 87",
+   "file_time": "",
+   "book": "284",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Connally, etal Virginia, Revocable Trust",
+   "grantor": "Parker and Parsley Petroleum Co.",
+   "kind": "Assign O&GL",
+   "inst_date": "4 1 87",
+   "file_date": "7 14 87",
+   "file_time": "",
+   "book": "286",
+   "page": "516",
+   "remarks": "See Record; Parties"
+  },
+  {
+   "grantee": "Cook, Gayle, Helwayne",
+   "grantor": "Eddie Claude Cook",
+   "kind": "Gen. Power of Atty",
+   "inst_date": "9 1 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, Eddie Claude",
+   "grantor": "Gayle Helwayne Cook",
+   "kind": "General Power of Atty",
+   "inst_date": "9 3 87",
+   "file_date": "9 11 87",
+   "file_time": "",
+   "book": "288",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, R L, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "10 22 87",
+   "file_date": "11 9 87",
+   "file_time": "",
+   "book": "290",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conway, etal William J.",
+   "grantor": "William J. Conway, etal",
+   "kind": "Assign O&GL & Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "154",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Conway, etal William J.",
+   "grantor": "William J. Conway, etal",
+   "kind": "Assign O&GL & Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "160",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cook, William L. Jr.",
+   "grantor": "Barbara Cook Polk",
+   "kind": "S/C Power of Atty",
+   "inst_date": "3 8 82",
+   "file_date": "12 10 87",
+   "file_time": "",
+   "book": "291",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Canine, etal Lynn W.",
+   "grantor": "Heritage Resources, Inc.",
+   "kind": "Assign O/R",
+   "inst_date": "6 26 86",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "17",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surname and given name in separate columns; no time column. Description of land column reads 'See Record' on each line (placed in remarks). Right-margin tabs ignored.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1540,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

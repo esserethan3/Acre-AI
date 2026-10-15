@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 402,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Topley, Ronnie Chris",
+   "grantor": "Beverly Jean Topley",
+   "kind": "Final Decree of Divorce",
+   "inst_date": "5 31 88",
+   "file_date": "6 14 88",
+   "file_time": "",
+   "book": "298",
+   "page": "363",
+   "remarks": "See Record; a handwritten 'Simon' appears above the grantee"
+  },
+  {
+   "grantee": "Taylor, et al, Ward N.",
+   "grantor": "Trafalgar House Oil & Gas Inc.",
+   "kind": "Assn. OR Int",
+   "inst_date": "3 12 88",
+   "file_date": "7 27 88",
+   "file_time": "",
+   "book": "300",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, et ux, Walter T.",
+   "grantor": "Southwest Savings Assn.",
+   "kind": "Rel of Lien",
+   "inst_date": "3 7 89",
+   "file_date": "3 29 89",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "127",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Talbot (decd), Jean L.",
+   "grantor": "Estate of",
+   "kind": "C/C Last Will & Testament",
+   "inst_date": "8 4 87",
+   "file_date": "6 30 89",
+   "file_time": "",
+   "book": "310",
+   "page": "261",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Talbot (decd), Jean L.",
+   "grantor": "Estate of",
+   "kind": "C/C Order Prob. of Will, etc.",
+   "inst_date": "8 5 87",
+   "file_date": "6 30 89",
+   "file_time": "",
+   "book": "310",
+   "page": "266",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tarango, et ux, Manuel Benny",
+   "grantor": "Rodger G. Burck, et al",
+   "kind": "N.S.",
+   "inst_date": "1 9 90",
+   "file_date": "1 11 90",
+   "file_time": "",
+   "book": "315",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Taylor, et al, Paul",
+   "grantor": "A. F. Gibbs Employees Pay Pool, et al",
+   "kind": "Assn. O&G",
+   "inst_date": "2 1 90",
+   "file_date": "2 21 90",
+   "file_time": "",
+   "book": "317",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Talbott, C.A.",
+   "grantor": "Snyder Nat'l Bank, Snyder, Tx",
+   "kind": "Partial Rel of D.T. etc.",
+   "inst_date": "4 1 90",
+   "file_date": "4 16 90",
+   "file_time": "",
+   "book": "319",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Talbat, C.A.",
+   "grantor": "Snyder Nat'l Bank, Snyder, Tx",
+   "kind": "Partial Rel of D.T. etc.",
+   "inst_date": "4 1 90",
+   "file_date": "4 16 90",
+   "file_time": "",
+   "book": "319",
+   "page": "285",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Torpley, et al, Mike",
+   "grantor": "Mike Topley, G.R., et al",
+   "kind": "Assignmt O&G Int.",
+   "inst_date": "7 1 90",
+   "file_date": "7 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "397",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Talbat, A.D., et al",
+   "grantor": "Adobe Resources Corporation, et al",
+   "kind": "Waterflood & Lease Consolidation",
+   "inst_date": "11 6 89",
+   "file_date": "9 10 90",
+   "file_time": "",
+   "book": "322",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Talbat, deceased, Estate of Jean L., et al",
+   "grantor": "Adobe Resources Corporation, et al",
+   "kind": "Waterflood & Lease Consolidation",
+   "inst_date": "11 6 89",
+   "file_date": "9 10 90",
+   "file_time": "",
+   "book": "322",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tanner, et al Allie Mae AKA Allie Mae Jeffcoat",
+   "grantor": "Allie Mae Tanner AKA Allie Mae Jeffcoat",
+   "kind": "Indiv Grant Deed",
+   "inst_date": "11 16 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "558",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tanner, et al Allie Mae AKA Allie Mae Jeffcoat",
+   "grantor": "Allie Mae Tanner AKA Allie Mae Jeffcoat",
+   "kind": "Indiv Grant Deed",
+   "inst_date": "11 16 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "558",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 27, Reverse General Index to Deeds, Martin County, Texas. One line (Tockett, et al, N.M. / Margaret Pope, 1 23 89, filed 1 26 89, 305-459) is struck through and marked 'Error', so it is omitted. The page has no filing-time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1665,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

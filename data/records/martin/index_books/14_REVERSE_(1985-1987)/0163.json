@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 163,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Glasscock, et al, Carl",
+   "grantor": "Ricky Glasscock",
+   "kind": "Stipulation 9 Int",
+   "inst_date": "2 1 86",
+   "file_date": "6 25 86",
+   "file_time": "",
+   "book": "273",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glasscock, et al, Vickie aka Vicky McDonald",
+   "grantor": "Ricky Glasscock",
+   "kind": "Stipulation 9 Int",
+   "inst_date": "2 1 86",
+   "file_date": "6 25 86",
+   "file_time": "",
+   "book": "273",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn, et al, Virginia, Indp Exec, etc.",
+   "grantor": "Virginia Glenn, Indp. Exec, etal.",
+   "kind": "Partial Release & Grant",
+   "inst_date": "12 9 85",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glenn, et al, S.E. Inst. Z.",
+   "grantor": "Virginia Glenn, Indp. Exec, etc.",
+   "kind": "Partial Release & Grant",
+   "inst_date": "12 9 85",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glasscock, R.E.",
+   "grantor": "Martha Kirby",
+   "kind": "Royalty Deed",
+   "inst_date": "9 16 86",
+   "file_date": "11 3 86",
+   "file_time": "",
+   "book": "278",
+   "page": "501",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glaze, et ux, Orvin V.",
+   "grantor": "N.C. Glaze, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "11 17 86",
+   "file_date": "11 17 86",
+   "file_time": "",
+   "book": "278",
+   "page": "749",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glasscock, et al, R.E.",
+   "grantor": "Atkins Petroleum Corp. etal",
+   "kind": "Correction assign O&G L",
+   "inst_date": "2 1 86",
+   "file_date": "3 20 87",
+   "file_time": "",
+   "book": "283",
+   "page": "444",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Richard L.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign Int O&G L",
+   "inst_date": "3 24 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glantz, et al, Topsy",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign Int O&G L",
+   "inst_date": "3 24 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glick, et al, Gilbert M.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Int O&G L",
+   "inst_date": "2 1 86",
+   "file_date": "4 22 87",
+   "file_time": "",
+   "book": "284",
+   "page": "438",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glickman, et al, Stanley I",
+   "grantor": "Stanley I Glickman",
+   "kind": "Assign",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glickman, et al, Ruth M.",
+   "grantor": "Stanley I Glickman",
+   "kind": "Assign",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glickman, et al, Stanley I",
+   "grantor": "Stanley I Glickman",
+   "kind": "Assign",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glickman, et al, Ruth M.",
+   "grantor": "Stanley I Glickman",
+   "kind": "Assign",
+   "inst_date": "1 1 87",
+   "file_date": "4 30 87",
+   "file_time": "",
+   "book": "284",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glazer, et al, Louis M.D.",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "Assign O&G L",
+   "inst_date": "12 30 86",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Glynn, et ux, George T.",
+   "grantor": "Carr Well Service, Inc.",
+   "kind": "Rel of O&G L",
+   "inst_date": "8 24 87",
+   "file_date": "8 25 87",
+   "file_time": "",
+   "book": "287",
+   "page": "259",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds - Martin County, Texas, page 39. Handwritten entries; the rest of the page is blank. Columns for acres and description (See Record) are shown in remarks. No file times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1719,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

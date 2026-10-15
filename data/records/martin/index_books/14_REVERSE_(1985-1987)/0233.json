@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 233,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "JSF Interests, Inc, etal",
+   "grantor": "Magnatex Corp, etal",
+   "kind": "Assign, Bill of Sale, Conveyance",
+   "inst_date": "4 20 87",
+   "file_date": "7 9 87",
+   "file_time": "",
+   "book": "286",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jefso Inc, et al",
+   "grantor": "Alhanco Energy Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "3 3 87",
+   "file_date": "7 15 87",
+   "file_time": "",
+   "book": "286",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jade Corp, et al",
+   "grantor": "Alhanco Energy Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "3 3 87",
+   "file_date": "7 15 87",
+   "file_time": "",
+   "book": "286",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet oil Co.",
+   "grantor": "R. J. Shorter, Indiv & A-I-F, etal",
+   "kind": "O&GL",
+   "inst_date": "7 22 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "603",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet oil Co.",
+   "grantor": "R. J. Shorter, Indiv & A-I-F, etal",
+   "kind": "O&GL",
+   "inst_date": "7 22 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "610",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet oil Co.",
+   "grantor": "R. J. Shorter, Indiv & A-I-F, etal",
+   "kind": "O&GL",
+   "inst_date": "7 22 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "617",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet oil Co.",
+   "grantor": "Ruth F. Wood",
+   "kind": "O&GML",
+   "inst_date": "7 8 87",
+   "file_date": "8 31 87",
+   "file_time": "",
+   "book": "287",
+   "page": "721",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet oil Co, et al",
+   "grantor": "Vora Lydia Smith, Indiv & Exec, etal",
+   "kind": "",
+   "inst_date": "8 12 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "155",
+   "remarks": "See Record; Tank Battery easement"
+  },
+  {
+   "grantee": "Jet oil Co.",
+   "grantor": "Louie O. Shorter, et ux",
+   "kind": "O&GL",
+   "inst_date": "8 24 87",
+   "file_date": "9 14 87",
+   "file_time": "",
+   "book": "288",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet oil Co.",
+   "grantor": "Edgar Phillips, etal",
+   "kind": "O&GL",
+   "inst_date": "9 1 87",
+   "file_date": "9 14 87",
+   "file_time": "",
+   "book": "288",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jefso Inc, et al",
+   "grantor": "Alhanco Energy Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 18 87",
+   "file_date": "9 21 87",
+   "file_time": "",
+   "book": "288",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jade Corporation, etal",
+   "grantor": "Alhanco Energy Corp",
+   "kind": "assign O&GL",
+   "inst_date": "9 18 87",
+   "file_date": "9 21 87",
+   "file_time": "",
+   "book": "288",
+   "page": "517",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson Exploration, Inc, etal",
+   "grantor": "Jerry Wayne Cain, etal",
+   "kind": "Pipeline R/W Grant",
+   "inst_date": "6 5 87",
+   "file_date": "9 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackson Exploration, Inc, etal",
+   "grantor": "Alvin Harris, et al",
+   "kind": "Pipeline R/W Grant",
+   "inst_date": "6 5 87",
+   "file_date": "9 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "12",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet oil Co, etal",
+   "grantor": "Jet oil Co, etal",
+   "kind": "",
+   "inst_date": "8 1 75",
+   "file_date": "10 8 87",
+   "file_time": "",
+   "book": "289",
+   "page": "266",
+   "remarks": "See Record; assign of O&GL & Conveyance agmt"
+  },
+  {
+   "grantee": "Jade Corporation",
+   "grantor": "A.K. Guthrie, Indiv & Trustee, etal",
+   "kind": "O&GL",
+   "inst_date": "10 2 87",
+   "file_date": "10 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jade Corporation",
+   "grantor": "Andrew Hancock",
+   "kind": "O&GML",
+   "inst_date": "10 1 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "697",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet oil Co.",
+   "grantor": "Fabain George Shorter, etux",
+   "kind": "O&GL",
+   "inst_date": "10 20 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "ITAG Exploration, Inc, etal",
+   "grantor": "Duer Wagner, Jr, et ux",
+   "kind": "assign",
+   "inst_date": "7 1 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "672",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jara Production Co.",
+   "grantor": "Paula C. Gentile, Exec, etal",
+   "kind": "Mineral Deed",
+   "inst_date": "11 17 87",
+   "file_date": "12 1 87",
+   "file_time": "",
+   "book": "290",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph G. Kluthe Inc, etal",
+   "grantor": "Joseph G. Kluthe, Inc, etal",
+   "kind": "O&GL & Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "44",
+   "remarks": "See Record; assign"
+  },
+  {
+   "grantee": "James B. Lewis, Jet oil Co, etal",
+   "grantor": "RK Petroleum Corp, etal",
+   "kind": "assign",
+   "inst_date": "11 20 87",
+   "file_date": "12 9 87",
+   "file_time": "",
+   "book": "291",
+   "page": "297",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 107, Reverse General Index to Deeds, Martin County, Texas. Grantee column is not split into surname/given name; entries are written as one name. Description column reads 'See Record'. No crossed-out lines. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2315,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

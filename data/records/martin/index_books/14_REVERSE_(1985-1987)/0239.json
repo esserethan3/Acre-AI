@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 239,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Keyes, Nancy L.",
+   "grantor": "L. Edward Innerarity, Jr., etal",
+   "kind": "assign O&G L",
+   "inst_date": "1 23 87",
+   "file_date": "2 9 87",
+   "file_time": "",
+   "book": "281",
+   "page": "548",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kirby, Martha",
+   "grantor": "R.E. Glasscock, etal",
+   "kind": "Royalty Deed",
+   "inst_date": "1 23 87",
+   "file_date": "2 16 87",
+   "file_time": "",
+   "book": "282",
+   "page": "133",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kirby, Martha",
+   "grantor": "R.E. Glasscock, etal",
+   "kind": "Royalty Deed",
+   "inst_date": "1 23 87",
+   "file_date": "2 16 87",
+   "file_time": "",
+   "book": "282",
+   "page": "135",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keyes, etal Bruce, Trustee",
+   "grantor": "R.O. Anderson, Trustee, etal; Nettie Millhollon Ed. Tr. Est.",
+   "kind": "amended Designation of Trustee",
+   "inst_date": "4 3 87",
+   "file_date": "4 7 87",
+   "file_time": "",
+   "book": "284",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keyes, etal Nancy L.",
+   "grantor": "Trinity Production Co., etal",
+   "kind": "assign O&G L",
+   "inst_date": "12 1 86",
+   "file_date": "4 9 87",
+   "file_time": "",
+   "book": "284",
+   "page": "135",
+   "remarks": "Collection; See Record"
+  },
+  {
+   "grantee": "Keyes, etal Bruce, Trustee",
+   "grantor": "R.O. Anderson, Trustee, etal; Nettie Millhollon Ed. Tr. Est.",
+   "kind": "amended Designation of Trustees",
+   "inst_date": "4 14 87",
+   "file_date": "4 20 87",
+   "file_time": "",
+   "book": "284",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kenter, etal Dr. Wm.",
+   "grantor": "Keystone Energy Oil & Gas Inc.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "10 30 84",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keyes, etal M. M. Jr.",
+   "grantor": "Brazos Petroleum Co.",
+   "kind": "assign O&G L",
+   "inst_date": "12 30 86",
+   "file_date": "5 8 87",
+   "file_time": "",
+   "book": "285",
+   "page": "81",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "King, Bertram E.",
+   "grantor": "King Living Joint Venture, etal",
+   "kind": "assign O&G L",
+   "inst_date": "5 12 87",
+   "file_date": "5 14 87",
+   "file_time": "",
+   "book": "285",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kennedy, John Ernest, Decd",
+   "grantor": "Estate of",
+   "kind": "C/C Probate",
+   "inst_date": "6 24 87",
+   "file_date": "6 26 87",
+   "file_time": "",
+   "book": "286",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kerr, Dan W.",
+   "grantor": "Miranda Energy Corp.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "8 19 87",
+   "file_date": "8 21 87",
+   "file_time": "",
+   "book": "287",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keyes, etal Nancy L.",
+   "grantor": "Trinity Production Co.",
+   "kind": "assign O&G L",
+   "inst_date": "9 1 87",
+   "file_date": "9 25 87",
+   "file_time": "",
+   "book": "288",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kennemer, Mark L. Aka Mark Kennemer",
+   "grantor": "Ronald R. Nichols, etal",
+   "kind": "W. D.",
+   "inst_date": "9 21 87",
+   "file_date": "9 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keyes, etal Nancy L.",
+   "grantor": "Trinity Production Co., etal",
+   "kind": "assign O&G L",
+   "inst_date": "9 1 87",
+   "file_date": "10 1 87",
+   "file_time": "",
+   "book": "289",
+   "page": "96",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "King, Bertram E.",
+   "grantor": "King Living Joint Venture, etal",
+   "kind": "assign of O&G ML",
+   "inst_date": "8 20 87",
+   "file_date": "10 21 87",
+   "file_time": "",
+   "book": "289",
+   "page": "495",
+   "remarks": "Ratify & Correct of; See Record"
+  },
+  {
+   "grantee": "Kendrick, etal Richard",
+   "grantor": "Texaco Producing Inc., etal",
+   "kind": "Rel O&G ML",
+   "inst_date": "10 30 87",
+   "file_date": "11 11 87",
+   "file_time": "",
+   "book": "290",
+   "page": "254",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keyes, Nancy L.",
+   "grantor": "Trinity Production Co., etal",
+   "kind": "assign O&G L",
+   "inst_date": "9 1 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kisin, etal Margaret L.",
+   "grantor": "Margaret L. Kisin, etal",
+   "kind": "assign O&G L + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kennemer, etal Mark",
+   "grantor": "Mark Kennemer, etal",
+   "kind": "Mechanic and Materialmen Lien & assign",
+   "inst_date": "12 21 87",
+   "file_date": "12 23 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keyes, Nancy L.",
+   "grantor": "Trinity Production Co., etal",
+   "kind": "Corr. assign O&G L",
+   "inst_date": "9 1 87",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "278",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 89. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten; some readings uncertain. Marginal bracket marks ignored.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2147,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 237,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Keene, Roy J., Jr.",
+   "grantor": "Zele H. Lewis, et ux",
+   "kind": "OG&M Lse",
+   "inst_date": "2 2 87",
+   "file_date": "7 31 87",
+   "file_time": "",
+   "book": "287",
+   "page": "192",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Keene, Roy J., Jr.",
+   "grantor": "Willard Paul Pollock, et ux",
+   "kind": "OG&M Lse",
+   "inst_date": "2 2 87",
+   "file_date": "7 31 87",
+   "file_time": "",
+   "book": "287",
+   "page": "195",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kimbell, R.C.",
+   "grantor": "Helen Williams",
+   "kind": "OG&ML",
+   "inst_date": "9 11 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "532",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kimbell, R.C.",
+   "grantor": "Jerit Deal Wahlford",
+   "kind": "OG&ML",
+   "inst_date": "9 11 87",
+   "file_date": "9 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "4",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kelly, etal Dr. Ken",
+   "grantor": "Trinity Production Co, etal",
+   "kind": "Assign OG&L",
+   "inst_date": "9 1 87",
+   "file_date": "10 1 87",
+   "file_time": "",
+   "book": "289",
+   "page": "92",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kelly, et ux Wallace",
+   "grantor": "Cities Service Oil & Gas Corp, etal",
+   "kind": "Rel of OG&L",
+   "inst_date": "12 17 86",
+   "file_date": "10 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "107",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kimbell, R.C.",
+   "grantor": "Fay Trantham Johnson",
+   "kind": "OG&ML",
+   "inst_date": "9 21 87",
+   "file_date": "10 15 87",
+   "file_time": "",
+   "book": "289",
+   "page": "316",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kelly, Jerry & Jean",
+   "grantor": "Nancy Adkins, D.V.M.",
+   "kind": "Judgment",
+   "inst_date": "10 20 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "289",
+   "page": "622",
+   "remarks": "Rel Abst. Judgment; Description: See Record"
+  },
+  {
+   "grantee": "Kelly, Jean & Jerry",
+   "grantor": "Nancy Adkins, D.V.M.",
+   "kind": "Judgment",
+   "inst_date": "10 20 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "289",
+   "page": "622",
+   "remarks": "Abst. of Judgment; Description: See Record"
+  },
+  {
+   "grantee": "Kelly, etal Mary Frances",
+   "grantor": "Mary Frances Kelly, etal",
+   "kind": "Assign OG&L, Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "734",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kelly, etal Dee J., Trustee",
+   "grantor": "Dee J. Kelly, Trustee, etal",
+   "kind": "Assign OG&L, Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 3 87",
+   "file_time": "",
+   "book": "290",
+   "page": "45",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kelly Children's Trust, etal",
+   "grantor": "Dee J. Kelly, Trustee, etal",
+   "kind": "Assign OG&L, Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 3 87",
+   "file_time": "",
+   "book": "290",
+   "page": "45",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Kimbell, R.C.",
+   "grantor": "J. A. Currie, Exec., etal",
+   "kind": "OG&ML",
+   "inst_date": "9 9 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "290",
+   "page": "317",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Keaton, Herbert D., Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceed. Assign with Letters Testamentary attached",
+   "inst_date": "5 17 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "465",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 87 at top right. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Handwritten entries; the grantee column is split into surname and given name. Some readings of the kind-of-instrument column are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1593,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NmUgeFsy4Gtg7DQakYZCs3"
+ },
+ "read": "2026-10-15 13:50"
+}

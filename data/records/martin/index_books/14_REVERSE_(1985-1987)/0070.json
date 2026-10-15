@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 70,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Cole, et al, Chloe",
+   "grantor": "Elton Gilliland",
+   "kind": "Correction Mineral Deed",
+   "inst_date": "10 13 86",
+   "file_date": "Re- 11 11 86",
+   "file_time": "",
+   "book": "278",
+   "page": "593",
+   "remarks": "No. of acres column: minerals"
+  },
+  {
+   "grantee": "Cole, et ux, Jimmy Dale",
+   "grantor": "J. L. Karge",
+   "kind": "M.D.",
+   "inst_date": "12 19 86",
+   "file_date": "12 19 86",
+   "file_time": "",
+   "book": "279",
+   "page": "703",
+   "remarks": ""
+  },
+  {
+   "grantee": "Coggin, etal, William Eugene",
+   "grantor": "Friendly Fords, Inc.",
+   "kind": "M.D.",
+   "inst_date": "12 19 86",
+   "file_date": "12 19 86",
+   "file_time": "",
+   "book": "279",
+   "page": "703",
+   "remarks": ""
+  },
+  {
+   "grantee": "Coggins, etal, William Eugene",
+   "grantor": "Eldon L. Hull",
+   "kind": "Release of Lien",
+   "inst_date": "8 1 84",
+   "file_date": "12 24 86",
+   "file_time": "",
+   "book": "280",
+   "page": "45",
+   "remarks": ""
+  },
+  {
+   "grantee": "Coff, etal, Winnie Beatrice",
+   "grantor": "Amoco Production Co., etal",
+   "kind": "Release",
+   "inst_date": "12 23 86",
+   "file_date": "12 24 86",
+   "file_time": "",
+   "book": "280",
+   "page": "51",
+   "remarks": ""
+  },
+  {
+   "grantee": "Coff, etal, Winnie Beatrice",
+   "grantor": "Amoco Production Co., etal",
+   "kind": "Release",
+   "inst_date": "11 4 86",
+   "file_date": "1 14 87",
+   "file_time": "",
+   "book": "280",
+   "page": "691",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cochran, etal, Fielding B., III",
+   "grantor": "Nancy House Cochran, Trustee",
+   "kind": "Release",
+   "inst_date": "11 4 86",
+   "file_date": "1 14 87",
+   "file_time": "",
+   "book": "280",
+   "page": "696",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cochran, etal, Walter House",
+   "grantor": "Nancy House Cochran, Trustee",
+   "kind": "Mineral Deed",
+   "inst_date": "1 30 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "369",
+   "remarks": ""
+  },
+  {
+   "grantee": "Collins, etal, Alvin",
+   "grantor": "Caprock Oil & Gas, Inc.",
+   "kind": "Mineral Deed",
+   "inst_date": "1 30 87",
+   "file_date": "3 19 87",
+   "file_time": "",
+   "book": "283",
+   "page": "369",
+   "remarks": ""
+  },
+  {
+   "grantee": "Collins, etal, Lorraine",
+   "grantor": "Caprock Oil & Gas, Inc.",
+   "kind": "Assign O&G L",
+   "inst_date": "5 26 87",
+   "file_date": "5 27 87",
+   "file_time": "",
+   "book": "285",
+   "page": "381",
+   "remarks": ""
+  },
+  {
+   "grantee": "Collins, etal, Maurice M.",
+   "grantor": "Edith H. Collins",
+   "kind": "Assign O&G L",
+   "inst_date": "5 26 87",
+   "file_date": "5 27 87",
+   "file_time": "",
+   "book": "285",
+   "page": "381",
+   "remarks": ""
+  },
+  {
+   "grantee": "Collins, etal, Patricia G.",
+   "grantor": "Edith H. Collins",
+   "kind": "Mineral Deed",
+   "inst_date": "8 18 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "183",
+   "remarks": ""
+  },
+  {
+   "grantee": "Collins, etal, Barbara K.",
+   "grantor": "Edith H. Collins",
+   "kind": "Mineral Deed",
+   "inst_date": "8 18 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "183",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cockburn, etal, Darleen, Managing Partner",
+   "grantor": "Henry Petroleum Corp., etal",
+   "kind": "Mineral Deed",
+   "inst_date": "8 18 87",
+   "file_date": "9 8 87",
+   "file_time": "",
+   "book": "288",
+   "page": "183",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cockburn, etal, Talbert, Partner",
+   "grantor": "Henry Petroleum Corp., etal",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": ""
+  },
+  {
+   "grantee": "Collins, etal, Calvert, Co-Trustee",
+   "grantor": "Edwin L. Cox Jr., Individual Trustee and as Exec., etal",
+   "kind": "unit agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": ""
+  },
+  {
+   "grantee": "Cohen, etal, Albert B.",
+   "grantor": "Albert B. Cohen, etal",
+   "kind": "Stip + Cross Conveyance, Assign O&G L, Bill of Sale",
+   "inst_date": "6 30 87",
+   "file_date": "10 19 87",
+   "file_time": "",
+   "book": "289",
+   "page": "431",
+   "remarks": ""
+  },
+  {
+   "grantee": "Coffman, etal, David K.",
+   "grantor": "Marcum Drilling Co., etal",
+   "kind": "Assign + Convey",
+   "inst_date": "9 1 87",
+   "file_date": "11 3 87",
+   "file_time": "",
+   "book": "290",
+   "page": "48",
+   "remarks": ""
+  },
+  {
+   "grantee": "Colombo, etal, Frederick",
+   "grantor": "Marcum Drilling Co., etal",
+   "kind": "Assign + Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": ""
+  },
+  {
+   "grantee": "Colombo, etal, Frances",
+   "grantor": "Marcum Drilling Co., etal",
+   "kind": "Assign + Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 49, Reverse General Index to Deeds, Martin County, Texas. One line (Coffman, etal Mildred C., Marcum Drilling Co., book 291 page 361) is struck through and marked Error; omitted. Description column reads 'See Record' on all lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2085,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Q21cnoox3awCYao553VsSh"
+ },
+ "read": "2026-10-15 13:50"
+}

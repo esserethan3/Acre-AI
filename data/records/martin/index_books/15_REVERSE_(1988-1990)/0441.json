@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 441,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wendell, et al, Svann E.",
+   "grantor": "Dekalb Energy Co. Succ to Depco, Inc",
+   "kind": "Instrument of surrender",
+   "inst_date": "3 14 90",
+   "file_date": "3 26 90",
+   "file_time": "",
+   "book": "318",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Witherspoon, et al, D. J.",
+   "grantor": "D. J. Witherspoon, et al",
+   "kind": "Assign",
+   "inst_date": "4 6 90",
+   "file_date": "5 30 90",
+   "file_time": "",
+   "book": "320",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wisenbaker, et al, Michael B.",
+   "grantor": "NCNB Texas Nat'l Bank, N.A.",
+   "kind": "Rel of Lien",
+   "inst_date": "5 31 90",
+   "file_date": "6 14 90",
+   "file_time": "",
+   "book": "320",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wisenbaker, et al, John D.",
+   "grantor": "NCNB Texas Nat'l Bank, N.A.",
+   "kind": "Rel of Lien",
+   "inst_date": "5 31 90",
+   "file_date": "6 14 90",
+   "file_time": "",
+   "book": "320",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West, et al, Charles L.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "12 11 89",
+   "file_date": "7 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "399",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West, et al, Charles L.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "12 11 89",
+   "file_date": "7 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "402",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "West, et al, Charles L.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "12 11 89",
+   "file_date": "7 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "404",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winter, Deceased, Vivian",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "8 7 90",
+   "file_date": "8 9 90",
+   "file_time": "",
+   "book": "321",
+   "page": "771",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Witherspoon, et al, D. J.",
+   "grantor": "D. J. Witherspoon, et al",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "4 1 90",
+   "file_date": "8 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "156",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winslow, et al, Barbara J.",
+   "grantor": "Alfred P. Slaner, Trustee, et al",
+   "kind": "Assignment",
+   "inst_date": "9 17 90",
+   "file_date": "10 17 90",
+   "file_time": "",
+   "book": "323",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Witherspoon, D. J.",
+   "grantor": "Collett Oil Ventures Inc. Int + as G.P. + Nominee, et al",
+   "kind": "Assign. + Bill of Sale",
+   "inst_date": "11 1 87",
+   "file_date": "10 17 90",
+   "file_time": "",
+   "book": "323",
+   "page": "659",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Winters, Richard Wall",
+   "grantor": "Kathleen May Winters Marik",
+   "kind": "C/C P/A",
+   "inst_date": "10 22 90",
+   "file_date": "12 10 90",
+   "file_time": "",
+   "book": "325",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Witherspoon, et al, D. J.",
+   "grantor": "D. J. Witherspoon, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "8 1 90",
+   "file_date": "12 26 90",
+   "file_time": "",
+   "book": "325",
+   "page": "651",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59 at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Grantee surnames starting with W. Remaining lines blank. Description column reads 'See Record' on every entry; no acres entries; no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1477,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

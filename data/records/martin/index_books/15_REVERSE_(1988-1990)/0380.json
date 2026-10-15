@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 380,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Smith, Jr. 1984 Trust, et al, The William Noble",
+   "grantor": "Raymond B Keating III, Trustee, et al",
+   "kind": "Assign O G & M Interests",
+   "inst_date": "1 1 89",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Snell, et ux, B.J.",
+   "grantor": "The Equitable Life Assurance Society of the United States",
+   "kind": "Release of D/T",
+   "inst_date": "12 5 90",
+   "file_date": "12 17 90",
+   "file_time": "",
+   "book": "325",
+   "page": "385",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas; page number 15 at top right. The Description of Land column reads 'See Record' on both lines (put in remarks); the No. of Acres column is blank. The rest of the page is empty. The grantee on line 1 is partly unclear, with the 'The William Noble' portion running into the grantor column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 356,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01FxUUPMXzhxn1pa5yCRVZkf"
+ },
+ "read": "2026-10-15 13:50"
+}

@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 425,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vaughn, et al, Mary Sue McDonell",
+   "grantor": "Lamesa Nat'l Bank, Trustee, et al",
+   "kind": "assign",
+   "inst_date": "12 28 84",
+   "file_date": "3 10 88",
+   "file_time": "",
+   "book": "294",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vasquez, et ux, Estevan, ?",
+   "grantor": "Elizabeth A. Manor",
+   "kind": "assumption W.D. (with ?)",
+   "inst_date": "7 18 88",
+   "file_date": "8 26 88",
+   "file_time": "",
+   "book": "301",
+   "page": "235",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vargo, R.P.",
+   "grantor": "Sohio Petroleum Co. aka Standard Oil Production Co.",
+   "kind": "Power of atty.",
+   "inst_date": "10 6 88",
+   "file_date": "11 2 88",
+   "file_time": "",
+   "book": "303",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vargo, et al, R.P., Agent A-I-F",
+   "grantor": "Sohio Petroleum Co., AKA Standard Oil Prod. Co., et al",
+   "kind": "assign + Bill of Sale",
+   "inst_date": "10 1 88",
+   "file_date": "11 2 88",
+   "file_time": "",
+   "book": "303",
+   "page": "97",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Valls, et al, Roy K.",
+   "grantor": "M.A. Hanna Co, et al",
+   "kind": "assign + Bill of Sale",
+   "inst_date": "11 1 88",
+   "file_date": "11 22 88",
+   "file_time": "",
+   "book": "303",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Van Voorhis, et al, John R.",
+   "grantor": "M.A. Hanna Co, et al",
+   "kind": "assign + Bill of Sale",
+   "inst_date": "11 1 88",
+   "file_date": "11 22 88",
+   "file_time": "",
+   "book": "303",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Valls, et al, Roy K.",
+   "grantor": "M.A. Hanna Co, et al",
+   "kind": "assign + B.O.S.",
+   "inst_date": "12 1 88",
+   "file_date": "1 6 89",
+   "file_time": "",
+   "book": "305",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vaughn, Gary M.",
+   "grantor": "Farm Credit Bank of Texas (formerly Federal Land Bank of ?)",
+   "kind": "appoint Sub. Trustee",
+   "inst_date": "2 22 89",
+   "file_date": "3 6 89",
+   "file_time": "",
+   "book": "306",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vaughn, Gary M.",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "appoint Sub. Trustee",
+   "inst_date": "4 6 89",
+   "file_date": "4 10 89",
+   "file_time": "",
+   "book": "307",
+   "page": "670",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vaughn, Gary M., substitute Trustee",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "appoint. sub. trustee",
+   "inst_date": "5 10 89",
+   "file_date": "5 15 89",
+   "file_time": "",
+   "book": "308",
+   "page": "551",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vaughn, Gary M.",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "appoint of sub trustee",
+   "inst_date": "6 8 89",
+   "file_date": "6 12 89",
+   "file_time": "",
+   "book": "309",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Valice, Juan J., et ux",
+   "grantor": "G. I. Madison, Sr.",
+   "kind": "W.D.",
+   "inst_date": "2 15 90",
+   "file_date": "2 15 90",
+   "file_time": "",
+   "book": "317",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Valencia, et al, Ray S.",
+   "grantor": "Anacleto, Casas, et al",
+   "kind": "mechanics Lien Contract",
+   "inst_date": "7 3 90",
+   "file_date": "7 12 90",
+   "file_time": "",
+   "book": "M&ML 10",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Van Dyke, et al, Willard",
+   "grantor": "Adobe Drilling Prog. 1972 Ltd., et al",
+   "kind": "Conveyance & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds, Martin County, Texas, page 43. Grantee surname column covers Va- names. The description column reads 'See Record' on each line; the remainder of the page is blank. No struck-through lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1621,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01TNjmyt5wCK9unSSdgL3nWi"
+ },
+ "read": "2026-10-15 13:50"
+}

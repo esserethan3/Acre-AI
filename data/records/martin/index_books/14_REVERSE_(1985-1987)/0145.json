@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "14 REVERSE (1985-1987)",
+ "page": 145,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Futrell, etal W R",
+   "grantor": "Doug Tull dba Tull Oil & Gas Co.",
+   "kind": "Assign of OD&GL",
+   "inst_date": "12 26 84",
+   "file_date": "1 4 85",
+   "file_time": "",
+   "book": "249",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuquhar, etal Evelyn Lucille",
+   "grantor": "Stanley W. Blackburn, Trustee, et al",
+   "kind": "Correction W.D.",
+   "inst_date": "1 20 81",
+   "file_date": "1 11 85",
+   "file_time": "",
+   "book": "250",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Funkhouser, Ernest Montgomery Decd",
+   "grantor": "In Re: Est of",
+   "kind": "St Probate Proceedings",
+   "inst_date": "8 21 84",
+   "file_date": "2 25 85",
+   "file_time": "",
+   "book": "252",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Funkhouser, etal James Hammond",
+   "grantor": "Dr. Fred M. Hammond, Trustee, et al",
+   "kind": "Trustees Mineral Deed & Beneficiaries Agree.",
+   "inst_date": "1 24 85",
+   "file_date": "2 25 85",
+   "file_time": "",
+   "book": "252",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Funkhouser, etal Garrett Lee",
+   "grantor": "Dr. Fred M. Hammond, Trustee, etal",
+   "kind": "Trustees Mineral Deed & Beneficiaries Agree.",
+   "inst_date": "1 24 85",
+   "file_date": "2 25 85",
+   "file_time": "",
+   "book": "252",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Funsten, etal Reed L.",
+   "grantor": "O'Neill Properties Ltd, etal",
+   "kind": "Assign of OD&GL",
+   "inst_date": "9 23 84",
+   "file_date": "3 20 85",
+   "file_time": "",
+   "book": "253",
+   "page": "289",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, etal David",
+   "grantor": "Bryan Petroleum Co.",
+   "kind": "Assign",
+   "inst_date": "5 17 85",
+   "file_date": "5 29 85",
+   "file_time": "",
+   "book": "257",
+   "page": "223",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, etal David A., A-I-F",
+   "grantor": "Magnetic Corp., etal",
+   "kind": "Partial Release O,G+M",
+   "inst_date": "12 9 85",
+   "file_date": "7 29 86",
+   "file_time": "",
+   "book": "274",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulmer, etal Mrs N. agt+ A-I-F",
+   "grantor": "Anglae W. Bradshaw, Indiv, Exec, etal",
+   "kind": "Consent",
+   "inst_date": "7 1 86",
+   "file_date": "8 29 86",
+   "file_time": "",
+   "book": "276",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulbright, etal William E.",
+   "grantor": "Charlie Dewayne Stoker, etal",
+   "kind": "Commencing Mortgage Amend of",
+   "inst_date": "8 15 86",
+   "file_date": "1 15 87",
+   "file_time": "",
+   "book": "280",
+   "page": "741",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, etal Thomas R.",
+   "grantor": "Nellin Oil Co, etal",
+   "kind": "Assign",
+   "inst_date": "1 1 87",
+   "file_date": "3 27 87",
+   "file_time": "",
+   "book": "283",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, etal Odell",
+   "grantor": "Trinity Production Co etal",
+   "kind": "Rel of OD&GL",
+   "inst_date": "6 22 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "286",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, etal Tommy E.",
+   "grantor": "Trinity Production Co etal",
+   "kind": "Rel of OD&GL",
+   "inst_date": "6 22 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "286",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, David A.",
+   "grantor": "Monte J. Moore, etal dba Moore-Moore Partnership",
+   "kind": "Assign Int O&G Lse",
+   "inst_date": "6 1 87",
+   "file_date": "8 3 87",
+   "file_time": "",
+   "book": "287",
+   "page": "203",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, David A.",
+   "grantor": "Charles R. Battin, etal",
+   "kind": "Assign Int OD&GL",
+   "inst_date": "6 1 87",
+   "file_date": "8 19 87",
+   "file_time": "",
+   "book": "287",
+   "page": "553",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fuller, etal Thomas R.",
+   "grantor": "Henry Petroleum Corp etal",
+   "kind": "Unit Agree",
+   "inst_date": "9 21 87",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, etal R. H., Trustee",
+   "grantor": "R. H. Fulton, Trustee & Trustor, etal",
+   "kind": "Memorandum Ratif+Addition",
+   "inst_date": "10 14 87",
+   "file_date": "10 20 87",
+   "file_time": "",
+   "book": "289",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, etal Joe Kirk Trustee + Trustor",
+   "grantor": "R. H. Fulton, Trustee & Trustor, etal",
+   "kind": "Memorandum Ratif+Addition",
+   "inst_date": "10 14 87",
+   "file_date": "10 20 87",
+   "file_time": "",
+   "book": "289",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, etal Evelyn, Trustee 1975 Amt,",
+   "grantor": "R. H. Fulton, Trustee & Trustor, etal",
+   "kind": "Memorandum Ratif+Addition",
+   "inst_date": "10 14 87",
+   "file_date": "10 20 87",
+   "file_time": "",
+   "book": "289",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fulton, etal R H and Evelyn Fulton",
+   "grantor": "R. H. Fulton, Trustee and Trustor, etal",
+   "kind": "Memorandum Ratif+Addition",
+   "inst_date": "10 14 87",
+   "file_date": "10 20 87",
+   "file_time": "",
+   "book": "289",
+   "page": "487",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 29, Reverse General Index to Deeds, Martin County, Texas. Grantee surnames Fu-. Description column reads 'See Record' on all rows. No filing time column. Handwriting is hard to read; some entries are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2288,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_0131EZohEZNd2voFTVx5WQwZ"
+ },
+ "read": "2026-10-15 13:50"
+}

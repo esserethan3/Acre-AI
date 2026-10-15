@@ -114,6 +114,10 @@ m = I.match({"legal": {"Sec": "13"}, "legal_raw": "Sec 13", "grantors": ["PAT EX
 check("NAME ONLY: the tract's section with no survey, a party in the chain", m["label"] == "NAME ONLY" and "section 13" in m["why"], m)
 m = I.match({"legal": {"Sec": "9"}, "legal_raw": "Sec 9", "grantors": ["PAT EXAMPLE"], "grantees": []}, SURV, {"PAT EXAMPLE"})
 check("another section with no survey is another tract's", m["label"] is None, m)
+m = I.match({"legal": {"Survey": "T&P RR CO"}}, SURV, set())
+check("the T&P named with no block or section places no land", m["label"] is None, m)
+m = I.match({"legal": {"Survey": "T&P RR CO", "Block": "41 T1S"}}, SURV, set())
+check("ABSTRACT: the T&P block and township, no section", m["label"] == "ABSTRACT", m)
 
 # ---- the index books' land descriptions, in the ledgers' shorthand
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl"))
@@ -122,6 +126,10 @@ lg, raw = ledger_legal("NW1/4 11-37-1S")
 check("ledger: section-block-township in one", lg.get("Sec") == "11" and lg.get("Block") == "37 T1S" and lg.get("Survey") == "T&P RR CO", lg)
 lg, raw = ledger_legal("SE/4 Sec 62 & SW/4 Sec 63 Blk \"A\" B+C Sur.")
 check("ledger: two sections in Bauer & Cockrell block A", lg.get("Secs") == "62 63" and lg.get("Block") == "A" and lg.get("Survey") == "BAUER & COCKRELL", lg)
+lg, raw = ledger_legal("EAST 1/2 SECT. 4, BLK NO 35, TAP 1 NORTH, T&P SURVEY")
+check("ledger: 'Sect.', 'Blk No' and a township spelled out", lg.get("Sec") == "4" and lg.get("Block") == "35 T1N", lg)
+lg, raw = ledger_legal("S/2 SUR 25 BLK 37 T&P 1-S")
+check("ledger: a T&P section written as a survey number", lg.get("Sec") == "25" and lg.get("Block") == "37 T1S", lg)
 lg, raw = ledger_legal("Labor 22, League 260, Borden Co. Sch. Land")
 check("ledger: a labor in a league of county school land", lg.get("Survey") == "BORDEN CSL" and lg.get("Sec") == "260" and lg.get("Labor") == "22", lg)
 check("ledger: 'See Rec.', a ditto mark and acreage alone name no land",

@@ -129,8 +129,12 @@ def ledger_legal(text: str) -> tuple[dict, str]:
     raw = re.sub(r"\s+", " ", (text or "").replace("½", "/2").replace("¼", "/4")).strip()
     t = " " + raw.upper() + " "
     t = re.sub(r'"([A-Z0-9]{1,3})"', r" \1 ", t)
-    t = re.sub(r"\bSECS?\b\.?\s*#?|\bSECTIONS?\b", " SEC ", t)
-    t = re.sub(r"\bT(?:SP|WP|OWNSHIP)?\.?\s*-?\s*([1-5])\s*-?\s*([NS])(?:ORTH|OUTH)?\b", r" T\1\2 ", t)
+    t = re.sub(r"\bSECTIONS?\b\.?|\bSECTS?\b\.?|\bSECS?\b\.?", " SEC ", t)
+    t = re.sub(r"\b(SEC|BLK|BLOCK)\s*(?:NO\b\.?|#)\s*", r" \1 ", t)                                # "Sec No. 9", "Blk No 35", "Sec #10"
+    if re.search(r"\bT ?& ?P\b", t) and not re.search(r"\bSEC \d", t):
+        t = re.sub(r"\bSUR(?:VEY)?\b\.?\s*(?:NO\b\.?\s*)?(\d+)\b", r" SEC \1 ", t)                 # a T&P section written "Sur 25"
+    t = re.sub(r"\bT ?& ?P(?: RY\.?(?: CO\.?)?)?\s*[,-]?\s*([1-5])\s*-?\s*([NS])(?:ORTH|OUTH)?\b", r" T&P T\1\2 ", t)  # "Blk 35 T&P 1 N"
+    t = re.sub(r"\bT(?:SP|WP|AP|OWNSHIP)?\.?\s*-?\s*([1-5])\s*-?\s*([NS])(?:ORTH|OUTH)?\b", r" T\1\2 ", t)
     # section-block-township in one: "SEC 26-35-3-N", "33-36-1N", "SEC 30-34-3", "SEC 10-B-34-3N" (T&P blocks 33 to 40 about Martin)
     t = re.sub(r"(\bSEC\s*)?\b(\d{1,3})\s*-\s*(?:B\s*-?\s*)?(3[3-9]|40)\s*-\s*T?([1-5])\s*-?\s*(?:([NS])(?:ORTH|OUTH)?)?\b",
                lambda m: f" SEC {m.group(2)} BLK {m.group(3)} T{m.group(4)}{m.group(5) or ''} " if (m.group(1) or m.group(5)) else m.group(0), t)

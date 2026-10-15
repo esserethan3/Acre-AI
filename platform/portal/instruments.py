@@ -262,7 +262,10 @@ def match(inst: dict, surveys: list[dict], chain_parties: set, keys: list[tuple]
         if (abs_hit or sur_hit) and sec_hit and _blk_ok(u["block"], blk):
             return {"label": "EXACT", "why": f"its legal description names {landrecords.survey_label(s)}"}
     for ab, sv, sec, blk, s in keys:
-        if (u["abstract"] and u["abstract"] == ab) or (u["survey"] and sv and _same_survey(u["survey"], sv) and not u["section"]):
+        survey_only = u["survey"] and sv and _same_survey(u["survey"], sv) and not u["section"]
+        if survey_only and blk and not (u["block"] and _blk_ok(u["block"], blk)):
+            survey_only = False      # a survey laid out in blocks (the T&P grid): a row naming no block, or another, does not place land here
+        if (u["abstract"] and u["abstract"] == ab) or survey_only:
             return {"label": "ABSTRACT", "why": f"its legal description names {s.get('abstract') or s.get('survey')} but no section — it may cover another part of the survey"}
     unnamed = not (inst.get("legal") or {}) and _UNNAMED.match((inst.get("legal_raw") or "").strip().upper()) is not None
     if not unnamed and u["sections"] and not (u["survey"] or u["abstract"]) and chain_parties and _names_of(inst) & chain_parties:

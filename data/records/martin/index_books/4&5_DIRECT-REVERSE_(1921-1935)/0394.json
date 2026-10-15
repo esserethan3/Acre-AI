@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 394,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rozona Pet. Corp.",
+   "grantor": "J. L. Taylor",
+   "kind": "assignment oil + Gas Lease",
+   "inst_date": "Mch 28 28",
+   "file_date": "Apr 10 28",
+   "file_time": "1:00 PM",
+   "book": "30",
+   "page": "464",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "Roberts, Dora Mrs",
+   "grantor": "Bob Slaughter",
+   "kind": "R.V.L.",
+   "inst_date": "May 7 28",
+   "file_date": "May 12 28",
+   "file_time": "8:00 AM",
+   "book": "30",
+   "page": "540",
+   "remarks": ""
+  },
+  {
+   "grantee": "Robinson, C. J.",
+   "grantor": "B. F. Harrison",
+   "kind": "W.D.",
+   "inst_date": "May 1 28",
+   "file_date": "Jun 14 28",
+   "file_time": "9:00 AM",
+   "book": "30",
+   "page": "583-584",
+   "remarks": ""
+  },
+  {
+   "grantee": "L. Roden, J. C. Mills",
+   "grantor": "J. H. Zimmerman Sheriff",
+   "kind": "Sheriff's Deed",
+   "inst_date": "Jan 7 27",
+   "file_date": "Sep 7 28",
+   "file_time": "3:00 PM",
+   "book": "30",
+   "page": "78-79",
+   "remarks": ""
+  },
+  {
+   "grantee": "Renfro, J. D.",
+   "grantor": "N. R. Ehhusel",
+   "kind": "W.D.",
+   "inst_date": "Oct 9 28",
+   "file_date": "Oct 10 28",
+   "file_time": "3:00 PM",
+   "book": "31",
+   "page": "145",
+   "remarks": "Lot 4 Blk 10"
+  },
+  {
+   "grantee": "Reynolds, W. P.",
+   "grantor": "Phillips Pet. Corp.",
+   "kind": "Assignment oil + Gas Lease",
+   "inst_date": "Nov 28 28",
+   "file_date": "Dec 12 28",
+   "file_time": "8:00 AM",
+   "book": "31",
+   "page": "316-317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reed, Emma Vosu",
+   "grantor": "V. Y. Sadler",
+   "kind": "S.D.",
+   "inst_date": "Dec 20 28",
+   "file_date": "Dec 20 28",
+   "file_time": "11:00 AM",
+   "book": "31",
+   "page": "366-367",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Reverse (columns on this page: Grantee, then Grantor). Hand-written entries are partly hard to read, so some names and the book numbers are uncertain. A large black ink blot sits near the bottom of the page, and the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5376,
+  "output_tokens": 846,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Pcf2kGsQEJhVn15kawRvrc"
+ },
+ "read": "2026-10-15 08:43"
+}

@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "4&5 DIRECT-REVERSE (1921-1935)",
+ "page": 401,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Chas Ebersol",
+   "grantor": "Rogers, W. F. et al",
+   "kind": "Tr D L",
+   "inst_date": "May 5 30",
+   "file_date": "Nov 20 34",
+   "file_time": "8:02 am",
+   "book": "38",
+   "page": "167-8",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Land Bank Comr",
+   "grantor": "Rumsey, David, etal",
+   "kind": "Tr & Assn.",
+   "inst_date": "Nov 15 34",
+   "file_date": "Nov 22 34",
+   "file_time": "9:30 am",
+   "book": "38",
+   "page": "172-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "A. C. Woodward",
+   "grantor": "Rumsey, David etal",
+   "kind": "Rel. Lien",
+   "inst_date": "Dec 4 34",
+   "file_date": "Dec 20 34",
+   "file_time": "9:01 AM",
+   "book": "38",
+   "page": "232-3",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "M. C. Lindsey",
+   "grantor": "Roberts, Dora",
+   "kind": "Royalty Deed",
+   "inst_date": "Jan 19 35",
+   "file_date": "Feb 1 35",
+   "file_time": "9: AM",
+   "book": "38",
+   "page": "368",
+   "remarks": "See Rec"
+  },
+  {
+   "grantee": "Heggietahan-Bartett",
+   "grantor": "Rieghoffer, Mrs Alma",
+   "kind": "Tr D",
+   "inst_date": "Feb 5 35",
+   "file_date": "Feb 14 35",
+   "file_time": "11: am",
+   "book": "38",
+   "page": "397-8",
+   "remarks": "N 1/2 Sec 27-36-27"
+  },
+  {
+   "grantee": "J. C. Wilbun",
+   "grantor": "Kalleff, Effie Beckerwis",
+   "kind": "W D",
+   "inst_date": "Feb 21 35",
+   "file_date": "Feb 26 35",
+   "file_time": "10:01 am",
+   "book": "38",
+   "page": "411-2",
+   "remarks": "E 1/2 NE 1/4 30-34-3"
+  },
+  {
+   "grantee": "Martin County",
+   "grantor": "Roberts, Dora",
+   "kind": "Right-of-way",
+   "inst_date": "April 9 35",
+   "file_date": "April 10 35",
+   "file_time": "10: am",
+   "book": "38",
+   "page": "455",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Robt. V. Middleton",
+   "grantor": "Rogers, Flora & vir",
+   "kind": "Agreement",
+   "inst_date": "July 22 35",
+   "file_date": "July 27 35",
+   "file_time": "9:30 am",
+   "book": "38",
+   "page": "566-5",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "Empire Southern Gas Co",
+   "grantor": "Robbins, B. F.",
+   "kind": "Agreement",
+   "inst_date": "July 10 35",
+   "file_date": "Sept 6 35",
+   "file_time": "9: am",
+   "book": "39",
+   "page": "44-5",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "E. M. Reese",
+   "grantor": "Reese, Emma et vir",
+   "kind": "W D",
+   "inst_date": "Sept 24 35",
+   "file_date": "Sept 30 35",
+   "file_time": "11: am",
+   "book": "39",
+   "page": "86",
+   "remarks": "See Rec."
+  },
+  {
+   "grantee": "R. W. Hamilton et ux",
+   "grantor": "Rogers, J. W.",
+   "kind": "Rel. V L",
+   "inst_date": "Oct 28 35",
+   "file_date": "Nov 12 35",
+   "file_time": "3:15 pm",
+   "book": "39",
+   "page": "185-6",
+   "remarks": "See Rec."
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. One line (Rogers, Flora Lewis et vir to Garrett Boome, Cont, Sept 26 35, filed Oct 3 35, 11 am, Book 39 p 95-6) is struck through and omitted.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5369,
+  "output_tokens": 1253,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Pcf2kGsQEJhVn15kawRvrc"
+ },
+ "read": "2026-10-15 08:43"
+}

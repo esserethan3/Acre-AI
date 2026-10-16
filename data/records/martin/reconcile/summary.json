@@ -1,13 +1,13 @@
 {
- "built": "2026-10-16 18:26",
+ "built": "2026-10-16 19:14",
  "index_entries": 347085,
  "by_status": {
-  "pending": 331885,
-  "confirmed": 10521,
-  "page_located": 3257,
+  "pending": 331257,
+  "confirmed": 11059,
+  "page_located": 3294,
+  "page_not_found": 168,
   "no_reference": 741,
-  "not_delivered": 566,
-  "page_not_found": 115
+  "not_delivered": 566
  },
  "by_index_and_status": {
   "district civil index: confirmed": 58,
@@ -26,18 +26,18 @@
   "probate index: page_located": 7,
   "probate index: page_not_found": 1,
   "probate index: pending": 6686,
-  "return logs: confirmed": 3510,
+  "return logs: confirmed": 4048,
   "return logs: no_reference": 124,
   "return logs: not_delivered": 4,
-  "return logs: page_located": 56,
-  "return logs: page_not_found": 85,
-  "return logs: pending": 130897
+  "return logs: page_located": 93,
+  "return logs: page_not_found": 138,
+  "return logs: pending": 130269
  },
- "volumes_read": 64,
+ "volumes_read": 69,
  "volumes_delivered": 1777,
  "scanned_without_index_entry": {
-  "instrument divided by its text": 574,
-  "possible instrument start inside the range of an indexed one": 618
+  "instrument divided by its text": 591,
+  "possible instrument start inside the range of an indexed one": 688
  },
  "note": "entries stay pending until a candidate volume is read; an instrument without an index entry is counted among volumes read only"
 }

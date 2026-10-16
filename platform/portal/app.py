@@ -3253,6 +3253,7 @@ def archive_doc(request: Request, county: str, doc: str):
     d = docarchive.doc(c, doc)
     if d is None:
         raise HTTPException(404, "no such document")
+    d["research"] = dossier.for_doc(c, doc)
     return d
 
 
@@ -3314,6 +3315,15 @@ def records_dossier_csv(request: Request, county: str, did: str):
     reg = _dossier(_arch_county(county), did)
     return PlainTextResponse(dossier.register_csv(reg), media_type="text/csv",
                              headers={"Content-Disposition": f'attachment; filename="{did}-register.csv"'})
+
+
+@app.get("/api/records/dossier/{county}/{did}/package.zip")
+def records_dossier_package(request: Request, county: str, did: str):
+    current(request)
+    c = _arch_county(county)
+    reg = _dossier(c, did)
+    data = dossier.package(c, reg, portal_base=str(request.base_url).rstrip("/") + "/")
+    return Response(data, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{did}-research-package.zip"'})
 
 
 @app.get("/api/archive/{county}/review")

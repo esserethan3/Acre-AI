@@ -560,9 +560,9 @@ function archCoverageLine(c) {
     `${c.complete ? '' : '<b>Not the whole archive yet:</b> unread pages are not searched.'} <a class="ul" href="#/records/archive/Martin/coverage">Coverage →</a> <a class="ul" href="#/records/archive/Martin/review">Review queue →</a></div>`;
 }
 
-async function recArchive(county = 'Martin', mode, id) {
+async function recArchive(county = 'Martin', mode, id, ...more) {
   county = decodeURIComponent(county || 'Martin');
-  if (mode === 'doc') return recArchiveDoc(county, decodeURIComponent(id));
+  if (mode === 'doc') return recArchiveDoc(county, decodeURIComponent(id), more[0] === 'hl' ? {page: decodeURIComponent(more[1] || ''), lines: (more[2] || '').split(',').filter(x => x !== '').map(Number)} : null);
   if (mode === 'page') return recArchivePage(county, decodeURIComponent(id));
   if (mode === 'coverage') return recArchiveCoverage(county);
   if (mode === 'review') return recArchiveReview(county, id ? decodeURIComponent(id) : '');
@@ -613,7 +613,7 @@ function archCite(pg) {
   return `${esc((pg.path || '').split('/').pop())}, file page ${esc(String(pg.pos))}${pg.label ? ` (printed page ${esc(pg.label)}, read from the ${esc(pg.label_where || 'margin')})` : ' (no printed page number read)'}`;
 }
 
-async function recArchiveDoc(county, docId) {
+async function recArchiveDoc(county, docId, focus = null) {
   const v = $('#view');
   const d = await api(`/api/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(docId)}`);
   const pages = d.page_info || [];
@@ -621,11 +621,17 @@ async function recArchiveDoc(county, docId) {
   v.innerHTML = recHeader(`${esc(county)} archive · ${esc(d.series)}`, esc(title),
       `${esc(d.path)} · file pages ${esc(String(d.first_page || '').split('#p')[1] || '?')}–${esc(String(d.last_page || '').split('#p')[1] || '?')} · boundary: ${esc(d.boundary_confidence || '—')} (${esc(d.boundary_start || '')}${d.boundary_end ? '; ' + esc(d.boundary_end) : ''}) · read quality ${fmt(d.ocr_conf, 0)}%`,
       `<a class="ul" href="#/records/archive/${encodeURIComponent(county)}">← Archive search</a> <a class="ul" href="/api/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(docId)}.csv">Export fields (CSV) ↓</a>`) +
-    `<div class="rec-sample" style="background:var(--panel2,#f4f6f8);color:inherit">Machine reading and machine extraction, <b>not reviewed</b>. Each value is what the instrument's text states, linked to the page lines it came from — not a finding of present ownership, status or balance.</div>` +
+    (d.research || []).map(r => `<div class="rec-sample rs-banner">Part of the research package for <a class="ul" href="#/records/tract/${encodeURIComponent(county)}/${encodeURIComponent(r.apn)}/research">${esc(r.title)}</a>${r.check ? ` · <b>checked against the scan</b>: ${esc(r.check.by)}, ${esc(r.check.at)}` : ''}</div>`).join('') +
+    `<div class="rec-sample" style="background:var(--panel2,#f4f6f8);color:inherit">Machine reading and machine extraction${(d.research || []).some(r => r.check) ? ', with the values listed under <b>Checked against the scan</b> compared with the page image' : ', <b>not reviewed</b>'}. Each value is what the instrument's text states, linked to the page lines it came from — not a finding of present ownership, status or balance.</div>` +
     `<div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start">
       <div><div class="row" style="margin-bottom:6px;flex-wrap:wrap">${pages.map((p, n) => `<button class="sm arPg ${n === 0 ? 'pri' : ''}" data-n="${n}">p${esc(String(p.pos))}${p.label ? ' (' + esc(p.label) + ')' : ''}</button>`).join('')}</div>
         <div id="arImg"></div><p class="small mute" id="arCite"></p></div>
-      <div class="grid" style="gap:12px">${archDocLinks(county, d)}
+      <div class="grid" style="gap:12px">${(d.research || []).filter(r => r.check || (r.findings || []).length).map(r => `<div class="card rs-checked"><div class="up">Checked against the scan</div>
+          <p class="small mute" style="margin:4px 0 8px">${esc(r.check ? r.check.by + ', ' + r.check.at + '. ' + (r.check.note || '') : '')}</p>
+          ${((r.check || {}).items || []).map(x => `<div class="rec-fieldrow rsItem" data-p="${esc(x.page_id || '')}" data-l="${esc((x.lines || []).join(','))}" style="cursor:pointer"><span class="lab">${esc(x.what)}</span><span class="v">${esc(x.as_on_scan)}${x.status && x.status !== 'matches' ? `<br><span class="small"><b>${esc(x.status)}</b>${x.machine ? ': machine read “' + esc(x.machine) + '”' : ''}</span>` : ''}</span><span class="small mute n">${esc(x.status === 'matches' ? '✓ matches' : '')}</span></div>`).join('')}
+          ${(r.findings || []).map(f => `<div class="rec-look rsItem" data-p="${esc(f.page_id || '')}" data-l="${esc((f.lines || []).join(','))}" style="cursor:pointer"><b>${esc(f.title)}</b><div class="small">“${esc(f.quote)}”</div><div class="small mute">${esc(f.why || '')}</div></div>`).join('')}</div>`).join('')}
+        <div class="card"><div class="up" id="arTxH">Machine transcription of this page</div><p class="small mute" style="margin:4px 0 6px">What the reader took from the scan, line by line: the scan is the record. Click a line to find it on the page.</p><div id="arTx" class="rs-tx"></div></div>
+        ${archDocLinks(county, d)}
         <div class="card"><div class="up">Fields (${(d.fields || []).length})</div><p class="small mute" style="margin:4px 0 8px">Click a value to see it on the page. ✓ ✗ ? record your check of it — kept apart from the machine's reading, with every earlier check.</p>${(d.fields || []).map((f, i) => `<div class="rec-fieldrow arF" data-i="${i}" style="cursor:pointer"><span class="lab">${esc(f.key.replace(/_/g, ' '))}${f.detail && (f.detail.kind || f.detail.what || f.detail.acreage_kind || f.detail.shape) ? `<br><span class="small mute">${esc(f.detail.kind || f.detail.what || f.detail.acreage_kind || f.detail.shape)}</span>` : ''}${f.detail && f.detail.closure ? `<br><span class="small mute">closure ${esc(f.detail.closure)} over ${fmt(f.detail.perimeter_ft)} ft — ${esc(f.detail.reading || '')}</span>` : ''}</span><span class="v">${esc(f.value)}${f.value_iso ? ` <span class="small mute">(${esc(f.value_iso)})</span>` : ''}${f.detail && f.detail.parsed ? `<br><span class="small mute">${esc(Object.entries(f.detail.parsed).map(([k, x]) => k + ' ' + x).join(', '))}</span>` : ''}<span class="small arRv" data-t="field:${i}"></span></span><span class="small mute n">${fmt(f.ocr_conf)}%<br><span class="arChk" data-t="field:${i}" data-v="${esc(f.value)}" style="white-space:nowrap"><a class="ul" data-k="correct" title="correct as read">✓</a> <a class="ul" data-k="wrong" title="wrong: give the right value">✗</a> <a class="ul" data-k="unsure" title="cannot tell from the page">?</a></span></span></div>`).join('') || '<p class="small mute">none extracted</p>'}</div>
         <div class="card"><div class="up">Clauses (${(d.clauses || []).length})</div>${(d.clauses || []).map((c, i) => `<div class="rec-look arC" data-i="${i}" style="cursor:pointer"><b>${esc(c.type.replace(/_/g, ' '))}</b>${c.detail && c.detail.fractions_as_written ? ` <span class="small">fractions as written: ${esc(c.detail.fractions_as_written.join(', '))}</span>` : ''}<div class="small">“${esc(c.text)}”</div></div>`).join('') || '<p class="small mute">none found</p>'}</div>
         <details class="card"><summary class="up" style="cursor:pointer">Read text (${fmt((d.text || '').length)} characters)</summary><div class="rec-text" style="margin-top:8px;white-space:pre-wrap">${esc(d.text || '')}</div></details>
@@ -633,12 +639,18 @@ async function recArchiveDoc(county, docId) {
   const boxesFor = (pid, lines) => {
     const pg = pages.find(p => p.page_id === pid); if (!pg) return [];
     const want = new Set((lines || []).filter(l => l[0] === pid).map(l => l[1]));
-    return (pg.lines || []).filter((l, i) => want.has(i)).map(l => ({x: l[0], y: l[1], w: l[2], h: l[3], kind: 'term'}));
+    return (pg.lines || []).map((l, i) => [l, i]).filter(([l, i]) => want.has(i)).map(([l, i]) => ({x: l[0], y: l[1], w: l[2], h: l[3], kind: 'term', i}));
   };
   const show = (n, boxes) => {
     const pg = pages[n]; if (!pg) return;
     $('#arImg').innerHTML = archImage(county, pg, boxes); $('#arCite').innerHTML = 'Source: ' + archCite(pg) + ` · <a class="ul" href="#/records/archive/${encodeURIComponent(county)}/page/${encodeURIComponent(pg.page_id)}">page record</a>`;
     v.querySelectorAll('.arPg').forEach(b => b.classList.toggle('pri', +b.dataset.n === n));
+    const on = new Set((boxes || []).map(b => b.i));
+    $('#arTxH').textContent = `Machine transcription of file page ${pg.pos}${pg.label ? ' (printed page ' + pg.label + ')' : ''}`;
+    $('#arTx').innerHTML = (pg.lines || []).map((l, i) => `<div class="rs-line ${on.has(i) ? 'on' : ''}" data-i="${i}">${esc(l[5] || '')}</div>`).join('') || `<p class="small mute">${esc(ARCH_STATUS[pg.status] || pg.status || 'no text read')}</p>`;
+    $('#arTx').querySelectorAll('.rs-line').forEach(e => e.onclick = () => { const L = pg.lines[+e.dataset.i]; show(n, [{x: L[0], y: L[1], w: L[2], h: L[3], kind: 'term', i: +e.dataset.i}]); });
+    const first = $('#arTx').querySelector('.rs-line.on'); if (first) first.scrollIntoView({block: 'nearest'});
+    const hb = $('#arImg').querySelector('.hl'); if (hb && focus) hb.scrollIntoView({block: 'center'});
   };
   v.querySelectorAll('.arPg').forEach(b => b.onclick = () => show(+b.dataset.n, []));
   const jump = item => { const n = pages.findIndex(p => p.page_id === item.page_id); if (n >= 0) show(n, boxesFor(item.page_id, item.lines)); };
@@ -658,7 +670,8 @@ async function recArchiveDoc(county, docId) {
   });
   showReviews();
   v.querySelectorAll('.arC').forEach(e => e.onclick = () => jump(d.clauses[+e.dataset.i]));
-  show(0, []);
+  v.querySelectorAll('.rsItem').forEach(e => e.onclick = () => { if (e.dataset.p) jump({page_id: e.dataset.p, lines: e.dataset.l.split(',').filter(x => x !== '').map(x => [e.dataset.p, +x])}); });
+  if (focus && focus.page) jump({page_id: focus.page, lines: focus.lines.map(x => [focus.page, x])}); else show(0, []);
 }
 
 const ARCH_LINK = {corroborated: 'corroborated — the index entry and the instrument\'s own text both place it here', candidate: 'candidate — one source places it here, the other is silent',

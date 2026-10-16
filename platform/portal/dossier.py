@@ -52,6 +52,19 @@ def for_apn(county: str, apn: str) -> dict | None:
     return next((s for s in scopes(county) if any(a["apn"] == str(apn) for a in s.get("apns", []))), None)
 
 
+def for_doc(county: str, doc_id: str) -> list[dict]:
+    """The research packages an instrument is checked or cited in: what was checked on its scan, by whom, and the
+    findings that rest on its pages."""
+    out = []
+    for sc in scopes(county):
+        d = dossier_dir(county, sc["id"])
+        ck = _json(os.path.join(d, "checks.json"), {}).get(doc_id)
+        fs = [f for f in _json(os.path.join(d, "findings.json"), []) if f.get("doc_id") == doc_id]
+        if ck or fs:
+            out.append({"id": sc["id"], "title": sc["title"], "apn": sc["apns"][0]["apn"] if sc.get("apns") else None, "check": ck, "findings": fs})
+    return out
+
+
 def _json(path: str, default):
     return json.load(open(path)) if os.path.exists(path) else default
 
@@ -228,3 +241,125 @@ def _ranges(ns: list[int]) -> str:
             out.append(f"{a}-{b}" if b > a else str(a)); a = b = n
     out.append(f"{a}-{b}" if b > a else str(a))
     return ", ".join(out)
+
+
+# ------------------------------------------------------------------------------------------- the package ---
+def page_pdf(county: str, page_id: str) -> bytes:
+    """One delivered page as a one-page PDF holding the scan exactly as the volume stores it (its page object and
+    image, taken out of the volume by byte range, not re-rendered). Cached under cad_local/page_cache."""
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    import lgs_pageimg as G
+    sid, n = page_id.split("#p")
+    dest = os.path.join(G.CACHE, sid, f"{int(n)}.pdf")
+    if os.path.exists(dest):
+        return open(dest, "rb").read()
+    rec = G.manifest_row(county, sid)
+    if not str(rec.get("path", "")).lower().endswith(".pdf"):
+        raise ValueError("not a PDF page")
+    local = os.path.join(ROOT, "cad_local", "raw", county.lower(), rec["path"])
+    if os.path.exists(local) and os.path.getsize(local) == rec["bytes"]:
+        from pypdf import PdfReader, PdfWriter
+        w = PdfWriter(); w.add_page(PdfReader(local).pages[int(n) - 1])
+        buf = io.BytesIO(); w.write(buf); data = buf.getvalue()
+    else:
+        from lgs_drive import Drive, API
+        from lgs_manifest import RemoteFile
+        d = Drive(os.environ.get("ACRE_LGS_LINK") or "", county)
+        drive_id = d.root()["parentReference"]["driveId"]
+        f = RemoteFile(lambda: d._get(f"{API}/drives/{drive_id}/items/{rec['drive_id']}")["@content.downloadUrl"], rec["bytes"])
+        data = G.PagePDF(f).one_page_pdf(int(n))
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with open(dest + ".tmp", "wb") as fh:
+        fh.write(data)
+    os.replace(dest + ".tmp", dest)
+    return data
+
+
+def instrument_pdf(county: str, page_ids: list[str]) -> bytes:
+    """An instrument's pages, in order, as one PDF of the original scans."""
+    from pypdf import PdfReader, PdfWriter
+    w = PdfWriter()
+    for pid in page_ids:
+        for p in PdfReader(io.BytesIO(page_pdf(county, pid))).pages:
+            w.add_page(p)
+    buf = io.BytesIO(); w.write(buf)
+    return buf.getvalue()
+
+
+def _slug(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "-", s or "").strip("-")[:60]
+
+
+def package(county: str, reg: dict, portal_base: str = "") -> bytes:
+    """The research package as a ZIP: index.html (the property, the scope, the stages, findings with their pages,
+    gaps, and every instrument with its source file, PDF pages and printed pages), register.csv, findings.csv,
+    gaps.csv, scope.json, and instruments/<...>.pdf holding each located instrument's original page scans."""
+    import html, zipfile, datetime
+    esc = html.escape
+    sc = reg["scope"]; rows = reg["rows"]
+    z = io.BytesIO()
+    made = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        pdfs = {}
+        for r in rows:
+            src = r.get("source") or {}
+            if src.get("page_ids"):
+                name = f"instruments/{r.get('filed') or 'undated'}_{_slug(r.get('title') or r['type'])}_{_slug((src.get('series') or r['book']) + '-' + r['volume'] + '-' + r['page'])}.pdf"
+                try:
+                    zf.writestr(name, instrument_pdf(county, src["page_ids"]))
+                    pdfs[r["key"]] = name
+                except Exception as e:                                             # noqa: BLE001 - listed as not bundled, with the reason
+                    pdfs[r["key"]] = f"not bundled: {type(e).__name__}"
+        zf.writestr("register.csv", register_csv(reg))
+        fb = io.StringIO(); fw = csv.writer(fb)
+        fw.writerow(["finding", "passage as checked on the scan", "why it matters", "instrument", "page", "lines", "check"])
+        for f in reg["findings"]:
+            fw.writerow([f.get("title"), f.get("quote"), f.get("why"), f.get("doc_id"), f.get("page_id"), " ".join(map(str, f.get("lines") or [])), f.get("check")])
+        zf.writestr("findings.csv", fb.getvalue())
+        gb = io.StringIO(); gw = csv.writer(gb); gw.writerow(["gap", "instrument (as indexed)", "detail"])
+        for g in reg["gaps"]:
+            gw.writerow([g["kind"], g["row"], g.get("detail") or ""])
+        zf.writestr("gaps.csv", gb.getvalue())
+        zf.writestr("scope.json", json.dumps(sc, indent=1))
+        stage_n = {k: sum(1 for r in rows if (k == "indexed") or (k == "located" and r["located"]["status"] in ("confirmed", "page_located"))
+                          or (k == "read" and r.get("read")) or (k == "checked" and r.get("checked"))
+                          or (k == "tied" and "own legal description" in (r["tied"] or {}).get("status", ""))) for k in ("indexed", "located", "read", "checked", "tied")}
+        def pdf_link(p: str) -> str:
+            return f'<a href="{esc(p)}">scans (PDF)</a>' if p.startswith("instruments/") else esc(p)
+
+        def link(r):
+            d = r["located"].get("doc_id")
+            return f'<a href="{esc(portal_base)}#/records/archive/{esc(county)}/doc/{esc(d)}">portal</a>' if d else ""
+        trs = []
+        for r in rows:
+            src = r.get("source") or {}; p = pdfs.get(r["key"], "")
+            trs.append(f"<tr><td>{esc(r.get('filed') or '')}</td><td>{esc(r.get('title') or r['type'])}<br><small>{esc(r['lane'])}</small></td>"
+                       f"<td>{esc('; '.join(r['grantors'][:3]))} &rarr; {esc('; '.join(r['grantees'][:3]))}</td>"
+                       f"<td>{esc((r['located'].get('series') or r['book']) + ' ' + r['volume'] + ' p.' + r['page'] if r['volume'] else 'inst. ' + str(r.get('inst_no') or ''))}</td>"
+                       f"<td>{esc(r['portion'])}</td><td>{esc(r['stage'])}<br><small>{esc(r['tied']['status'])}</small></td>"
+                       f"<td>{esc(src.get('path') or r['located']['status'].replace('_', ' '))}<br><small>PDF pages {esc(_ranges(src.get('pdf_pages') or []))}"
+                       f"{(' &middot; printed ' + esc(', '.join(src.get('printed_pages') or []))) if src.get('printed_pages') else ''}</small></td>"
+                       f"<td>{pdf_link(p)} {link(r)}</td></tr>")
+        fs = "".join(f"<li><b>{esc(f.get('title') or '')}</b><blockquote>{esc(f.get('quote') or '')}</blockquote><small>{esc(f.get('why') or '')}<br>"
+                     f"{esc(f.get('check') or '')} &middot; page {esc(f.get('page_id') or '')}</small></li>" for f in reg["findings"])
+        gaps = collections.Counter(g["kind"] for g in reg["gaps"])
+        page = f"""<!doctype html><html><head><meta charset="utf-8"><title>{esc(sc['title'])} &middot; research package</title>
+<style>body{{font:14px/1.5 system-ui,sans-serif;margin:32px;color:#18222b}}h1{{font-size:22px;margin:0 0 4px}}table{{border-collapse:collapse;width:100%;font-size:12.5px}}
+td,th{{border-bottom:1px solid #dde3e8;padding:5px 6px;text-align:left;vertical-align:top}}th{{background:#f2f5f7}}small{{color:#5b6874}}blockquote{{margin:4px 0;padding:4px 10px;border-left:3px solid #b5402d;background:#faf6f4}}
+.k{{display:inline-block;margin-right:14px}}.k b{{font-size:20px;display:block}}</style></head><body>
+<h1>{esc(sc['title'])}</h1><p><small>Martin County, Texas &middot; research package made {made} &middot; {esc(reg.get('note') or '')}</small></p>
+<h2>The property</h2><table><tr><th>Appraisal account</th><th>Legal acres</th><th>Market value</th></tr>
+{''.join(f"<tr><td>{esc(a['apn'])}</td><td>{a['legal_acres']}</td><td>${a['market_value']:,.0f}</td></tr>" for a in sc['apns'])}</table>
+<p><small>{esc(sc.get('appraisal_source') or '')}</small></p>
+<h2>Scope and coverage</h2><p>{esc(sc['research_start'])}</p><ul>{''.join(f"<li>{esc(c['name'])} &middot; {esc(c['coverage'])}</li>" for c in sc['collections'])}</ul>
+<p>{''.join(f'<span class="k"><b>{n}</b>{esc(k)}</span>' for k, n in stage_n.items())}</p>
+<p><small>Stages are kept apart: an instrument can be indexed without its pages located, located without being read, read without its values
+checked against the scan, and named by the index without its own description being matched yet.</small></p>
+<h2>Findings</h2><ol>{fs or '<li>none recorded</li>'}</ol>
+<h2>Gaps</h2><ul>{''.join(f'<li>{esc(k)}: {n}</li>' for k, n in gaps.items()) or '<li>none</li>'}</ul><p><small>Listed one by one in gaps.csv. Resolving every identified reference does not prove that no unindexed, undelivered or later record exists.</small></p>
+<h2>Register ({len(rows)} instruments from {reg['summary']['index_entries']} index entries)</h2>
+<table><tr><th>Filed</th><th>Instrument</th><th>Parties (as indexed)</th><th>Recorded at</th><th>Part</th><th>Stage</th><th>Source in the delivery</th><th>Open</th></tr>{''.join(trs)}</table>
+</body></html>"""
+        zf.writestr("index.html", page)
+    return z.getvalue()

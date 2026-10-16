@@ -71,3 +71,9 @@ main#view:focus-visible{outline:none}   /* the view takes focus on every route c
 .rs-arrow{align-self:center;color:var(--mute)}
 .rs-dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);margin-right:3px;vertical-align:middle}
 .rs-dot.on{background:var(--rec);border-color:var(--rec)}
+.rs-banner{background:var(--panel2,#f4f6f8);color:inherit;border-left:3px solid var(--rec)}
+.rs-tx{max-height:340px;overflow:auto;font:12.5px/1.45 "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:3px;padding:6px 8px;background:var(--panel)}
+.rs-line{cursor:pointer;padding:0 3px;border-radius:2px;white-space:pre-wrap}
+.rs-line:hover{background:var(--panel2,#f4f6f8)}
+.rs-line.on{background:rgba(232,176,64,.35);outline:1px solid rgba(200,140,30,.6)}
+.rs-checked{border-left:3px solid var(--rec)}

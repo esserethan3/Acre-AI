@@ -3293,44 +3293,47 @@ async def archive_by_index(request: Request, county: str):
 _DOSSIER_CACHE: dict = {}
 
 
-def _dossier(county: str, did: str) -> dict:
-    """A property's research register, rebuilt when the archive, the reconciliation or the dossier's own files change."""
-    d = dossier.dossier_dir(county, did)
+def _dossier(county: str, name: str) -> dict:
+    """A property's research register, rebuilt when the archive, the reconciliation or the dossier's own files change.
+    A package is named by a slug (sec70-blk-b): shared county research, like the archive's documents, not a workspace row."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", name):
+        raise HTTPException(404, "no such research package")
+    d = dossier.dossier_dir(county, name)
     if not os.path.exists(os.path.join(d, "scope.json")):
         raise HTTPException(404, "no such research package")
     docarchive.build(county)
     files = [os.path.join(d, f) for f in sorted(os.listdir(d))] + [docarchive.db_path(county),
              os.path.join(ROOT, "cad_local", "reconcile", f"{county}.index_links_all.jsonl.gz")]
     stamp = tuple(os.path.getmtime(f) if os.path.exists(f) else None for f in files)
-    hit = _DOSSIER_CACHE.get((county, did))
+    hit = _DOSSIER_CACHE.get((county, name))
     if hit and hit[0] == stamp:
         return hit[1]
-    reg = dossier.register(county, did)
-    _DOSSIER_CACHE[(county, did)] = (stamp, reg)
+    reg = dossier.register(county, name)
+    _DOSSIER_CACHE[(county, name)] = (stamp, reg)
     return reg
 
 
-@app.get("/api/records/dossier/{county}/{did}")
-def records_dossier(request: Request, county: str, did: str):
+@app.get("/api/records/dossier/{county}/{name}")
+def records_dossier(request: Request, county: str, name: str):
     current(request)
-    return _dossier(_arch_county(county), did)
+    return _dossier(_arch_county(county), name)
 
 
-@app.get("/api/records/dossier/{county}/{did}/register.csv")
-def records_dossier_csv(request: Request, county: str, did: str):
+@app.get("/api/records/dossier/{county}/{name}/register.csv")
+def records_dossier_csv(request: Request, county: str, name: str):
     current(request)
-    reg = _dossier(_arch_county(county), did)
+    reg = _dossier(_arch_county(county), name)
     return PlainTextResponse(dossier.register_csv(reg), media_type="text/csv",
-                             headers={"Content-Disposition": f'attachment; filename="{did}-register.csv"'})
+                             headers={"Content-Disposition": f'attachment; filename="{name}-register.csv"'})
 
 
-@app.get("/api/records/dossier/{county}/{did}/package.zip")
-def records_dossier_package(request: Request, county: str, did: str):
+@app.get("/api/records/dossier/{county}/{name}/package.zip")
+def records_dossier_package(request: Request, county: str, name: str):
     current(request)
     c = _arch_county(county)
-    reg = _dossier(c, did)
+    reg = _dossier(c, name)
     data = dossier.package(c, reg, portal_base=str(request.base_url).rstrip("/") + "/")
-    return Response(data, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{did}-research-package.zip"'})
+    return Response(data, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{name}-research-package.zip"'})
 
 
 @app.get("/api/archive/{county}/review")

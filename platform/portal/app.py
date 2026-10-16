@@ -3254,7 +3254,13 @@ def archive_doc(request: Request, county: str, doc: str):
     if d is None:
         raise HTTPException(404, "no such document")
     d["research"] = dossier.for_doc(c, doc)
-    d["page_parties"] = dossier.page_parties(c, d.get("pages") or [])
+    near = dossier.page_parties(c, dossier.pages_around(d.get("pages") or []))
+    for other in {x.get("to_doc") for x in d.get("cites") or []} | {x.get("from_doc") for x in d.get("cited_by") or []}:
+        if other:                                                       # a release names the parties of the lease it releases
+            od = docarchive.doc(c, other) or {}
+            near += [n for e in od.get("index") or [] for n in (e.get("grantors") or []) + (e.get("grantees") or [])]
+    d["page_parties"] = sorted(set(near))
+    d["privacy_boxes"] = dossier.privacy_boxes(c, d.get("pages") or [])
     return d
 
 

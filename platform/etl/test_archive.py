@@ -170,12 +170,29 @@ try:
     check("a page whose count closes is numbered though its own reading is a fragment", lm.get(190) and lm[190][0][0] == 190 and "set aside" in lm[190][0][1], lm.get(190))
     check("no printed page placed at two positions", all(len(h) == 1 for h in lm.values()))
 
+    # ---- printed pages: stray single digits read off the text do not make a page count
+    vol = {p: {} for p in range(1, 533)}
+    for p, lab in ((16, "5"), (65, "4"), (98, "5"), (124, "8"), (163, "163"), (226, "228"), (243, "17"), (417, "83"), (464, "3")):
+        vol[p]["label"] = lab
+    lm = R.label_map(vol)
+    check("an index date's year is read however the index writes it",
+          (R._year("02/25/1966"), R._year("1966-02-25"), R._year("2/25/66"), R._year("")) == (1966, 1966, 1966, None))
+    check("an entry without a year takes its index book's years", R._years({"filed": "7 16", "index_id": "IB-6_DIRECT_(1935-1948)-0189-12"}) == (1935, 1948))
+    check("a volume whose page numbers were hardly read is taken by position, and says so",
+          lm.get(162) and lm[162][0][0] == 162 and "too few printed page numbers" in lm[162][0][1], lm.get(162))
+
     # ---- the filing stamp, and instruments divided at the index's pages
     notice = [[0, 0, 9, 9, 90, "NOTICE OF CONFIDENTIALITY RIGHTS: IF YOU ARE A NATURAL PERSON, YOU MAY"],
               [0, 0, 9, 9, 90, "INSTRUMENT THAT TRANSFERS AN INTEREST IN REAL PROPERTY BEFORE IT IS"],
               [0, 0, 9, 9, 90, "FILED FOR RECORD IN THE PUBLIC RECORDS: YOUR SOCIAL SECURITY NUMBER OR"],
               [0, 0, 9, 9, 90, "recorded in Volume 982, Page 99, Official Public Records of Martin County"],
               [0, 0, 9, 9, 90, "I hereby certify that this instrument was FILED on the date stamped hereon"]]
+    stamp = [[0, 0, 9, 9, 90, "Given under my hand and seal of office this the 29th day of January A.D. 1966"],
+             [0, 0, 9, 9, 90, "| A.D, 19 66 aT b#30_orcLOcK Ps i."],
+             [0, 0, 9, 9, 90, "© INSTRUMENT Wo.\u201d bebag ee ~. Doris Stephenson: COUNTY CLERK"],
+             [0, 0, 9, 9, 90, "RELEASE ;"]]
+    check("a stamp read badly is still a stamp, and the instrument after it begins at its title",
+          E.stamp_lines(stamp) == {1, 2} and E._cuts({"status": "transcribed", "lines": stamp}) == [3], (E.stamp_lines(stamp), E._cuts({"status": "transcribed", "lines": stamp})))
     check("the confidentiality notice and a citation of another record are not filing stamps; the clerk's certificate is",
           E.stamp_lines(notice) == {4}, E.stamp_lines(notice))
     def vp(pos, lines, status="transcribed"):
@@ -201,6 +218,9 @@ try:
 
     # ---- links to tracts: the index entry and the instrument's own text, each counted for what it shows
     import lgs_links as K
+    named = lambda t: next((code for rx, code in K.SERIES_WORDS if rx.search(t)), None)
+    check("a citation of the Oil & Gas records, as written and as misread, names the lease records",
+          (named("Oil & Gas records"), named("O41 & Gas records"), named("Oil and Gas Lease Records"), named("Deed Records")) == ("OGL", "OGL", "OGL", "DR"))
     pf_dir = os.path.join(tmp, "pf"); os.makedirs(pf_dir)
     sv = [{"abstract": "A-594", "abstract_no": "594", "survey": "BRISCOE CSL", "block": "", "section": "255"}]
     json.dump({"apn": "T1", "surveys": sv, "instruments": [{"inst": "100", "match": "EXACT", "match_why": "names No. 255"},

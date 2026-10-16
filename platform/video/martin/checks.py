@@ -38,6 +38,15 @@ def lines_for(county, page_id, words):
 def doc_of(county, item):
     c = A.connect(county)
     try:
+        if item.get("index_id") and item.get("page_id"):                 # the instrument that holds the checked page, whatever the index anchored
+            have = [r["doc_id"] for r in c.execute("SELECT doc_id, pages FROM docs WHERE source_id = ?", (item["page_id"].split("#")[0],))
+                    if item["page_id"] in json.loads(r["pages"] or "[]")]
+            ix = c.execute("SELECT doc_id FROM doc_index WHERE index_id = ?", (item["index_id"],)).fetchone()
+            if ix and ix["doc_id"] in have:                              # a page shared by two instruments: the one the index names
+                return ix["doc_id"]
+            starts = [d for d in have if json.loads(c.execute("SELECT pages FROM docs WHERE doc_id = ?", (d,)).fetchone()["pages"] or "[]")[:1] == [item["page_id"]]]
+            if starts or have:
+                return (starts or have)[-1]
         if item.get("index_id"):
             r = c.execute("SELECT doc_id FROM doc_index WHERE index_id = ?", (item["index_id"],)).fetchone()
             if r:
@@ -62,6 +71,8 @@ def main():
             problems.append(f"no archive instrument for {inst.get('index_id') or inst.get('page_id')}"); continue
         items = []
         for it in inst["items"]:
+            if "lines" in it or "box" in it:                            # placed by hand where the machine transcription reads the page poorly
+                items.append({k: v for k, v in {**it, "lines": it.get("lines") or []}.items() if k != "find"}); continue
             ln = lines_for(county, it["page_id"], it.get("find") or it["as_on_scan"]) if it.get("page_id") else []
             if it.get("page_id") and not ln:
                 problems.append(f"{doc_id}: '{(it.get('find') or it['as_on_scan'])[:50]}' not found on {it['page_id']}")
@@ -74,6 +85,8 @@ def main():
             findings.append({**{k: v for k, v in f.items() if k != "find"}, "doc_id": doc_id, "lines": ln, "check": S["by"] + ", " + S["at"]})
     for ix in S.get("index_lines") or []:                               # a handwritten index line: compared with the page image as a whole
         checks["index:" + ix["index_id"]] = {"by": S["by"], "at": S["at"], "note": ix.get("note", ""), "items": ix["items"]}
+    if S.get("privacy_boxes"):
+        checks["privacy_boxes"] = S["privacy_boxes"]
     d = D.dossier_dir(county, did)
     json.dump(checks, open(os.path.join(d, "checks.json"), "w"), indent=1)
     json.dump(findings, open(os.path.join(d, "findings.json"), "w"), indent=1)

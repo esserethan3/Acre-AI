@@ -92,11 +92,12 @@ def label_map(pages: dict) -> dict:
     missing, or unnumbered pages inserted) only the pages whose own reading is one character from the
     count from either side are numbered, and the rest are left without a number rather than guessed.
     In a volume where (almost) no number was read, the position is taken as the page, and the how says so."""
-    read = {pos: int(p["label"]) for pos, p in pages.items() if p.get("label") and str(p["label"]).isdigit() and int(p["label"]) > 0}
+    read = {pos: int(p["label"]) for pos, p in pages.items() if p.get("label") and str(p["label"]).isdigit() and int(p["label"]) > 0
+            and (len(str(p["label"])) >= 2 or pos <= 12)}  # past the first pages a lone digit is a fragment of the text, not a page number
     out: dict = collections.defaultdict(list)
     if len(read) < max(3, 0.05 * len(pages)):
         for pos in pages:
-            out[pos].append((pos, "position taken as the page (no printed page numbers read in this volume)"))
+            out[pos].append((pos, "position taken as the page (too few printed page numbers read in this volume to count by them)"))
         return out
     seq = sorted(read)                                   # positions in order; the longest chain of strictly rising numbers
     tails: list[int] = []; tail_idx: list[int] = []; prev = [-1] * len(seq)
@@ -149,6 +150,25 @@ def label_map(pages: dict) -> dict:
             if pos in pages:
                 fill(pos, trusted[tp[-1]] + pos - tp[-1], f"counted on from the printed number read at position {tp[-1]}")
     return out
+
+
+def _year(raw) -> int | None:
+    """The year of an index date as the index gives it (02/25/1966, 1966-02-25, 2/25/66)."""
+    m = re.search(r"(1[89]\d\d|20\d\d)", str(raw or ""))
+    if m:
+        return int(m.group(1))
+    m = re.search(r"/(\d\d)$", str(raw or "").strip())
+    return 1900 + int(m.group(1)) if m else None
+
+
+def _years(anchor: dict) -> tuple[int, int] | None:
+    """The years an index entry can have been filed in: its date's year, or, where the index gives no year, the
+    years of the index book it was read from (IB-6_DIRECT_(1935-1948)-...)."""
+    y = _year(anchor.get("filed"))
+    if y:
+        return (y, y)
+    m = re.search(r"\((\d{4})-(\d{4})\)", str(anchor.get("index_id") or ""))
+    return (int(m.group(1)), int(m.group(2))) if m else None
 
 
 def surnames(names: list[str]) -> set:
@@ -266,6 +286,12 @@ def anchors(county: str, force: bool = False) -> int:
                     best = cand
             if best and (best["status"] == "confirmed" or best["primary_series"]):
                 found[pages[best["pos"]]["source_id"]].append(best)
+        for sid, lst in found.items():                   # an entry filed years outside the volume's own years belongs to another
+            yrs = sorted(y for y in (_year(a["filed"]) for a in lst if a["status"] == "confirmed") if y)   # book of the same number
+            if len(yrs) >= 10:                           # (Deed Records 42 of 1937 is not Oil and Gas Lease Records 42 of 1966):
+                j = max(range(len(yrs)), key=lambda i: bisect.bisect_right(yrs, yrs[i] + 6) - i)   # the volume's years are the densest
+                lo, hi = yrs[j], yrs[bisect.bisect_right(yrs, yrs[j] + 6) - 1]                      # six-year run of its entries
+                found[sid] = [a for a in lst if _years(a) is None or (_years(a)[0] <= hi + 3 and _years(a)[1] >= lo - 3)]
         basis = collections.Counter(h.split(" (")[0] for hits in lm.values() for _, h in hits).most_common(3)
         for sid, dest in dests.items():
             lst = sorted(found.get(sid, []), key=lambda a: (a["pos"], a["index_id"]))

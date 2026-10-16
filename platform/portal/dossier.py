@@ -162,6 +162,38 @@ def page_parties(county: str, page_ids: list) -> list[str]:
     return sorted({n for p in page_ids for n in hit[1].get(p, ())})
 
 
+def privacy_boxes(county: str, page_ids: list) -> dict:
+    """Covers placed by hand over names the transcription holds no line for (a handwritten signature), from the
+    research packages' checks: page id -> [[x, y, w, h]] in the page's reading coordinates."""
+    out: dict = {}
+    for sc in scopes(county):
+        pb = _json(os.path.join(dossier_dir(county, sc["id"]), "checks.json"), {}).get("privacy_boxes") or {}
+        for p in page_ids:
+            out.setdefault(p, []).extend(pb.get(p) or [])
+    return {k: v for k, v in out.items() if v}
+
+
+_TITLE_END = re.compile(r"\b(?:DEED|LEASE|ASSIGNMENT|RELEASE|AFFIDAVIT|TRUST|LIENS?|AGREEMENT|RATIFICATION|EASEMENT|RIGHT[- ]OF[- ]WAY|ATTORNEY|AMENDMENT|"
+                        r"SUBORDINATION OF LIEN\(S\))\b", re.I)
+
+
+def clean_title(t) -> str:
+    """A machine-read title cut at its last instrument word, without the scan's noise around it."""
+    t = re.sub(r"^[^A-Za-z]+", "", str(t or ""))
+    ends = [m.end() for m in _TITLE_END.finditer(t)]
+    return re.sub(r"[\s\-–—:;,.|]+$", "", t[:ends[-1]] if ends else t)
+
+
+def pages_around(page_ids: list, before: int = 6) -> list[str]:
+    """An instrument's pages and the few before it in the same volume: the instrument that ends on its first page
+    began on one of those."""
+    nums = [int(p.split("#p")[1]) for p in page_ids if "#p" in p and p.split("#p")[1].isdigit()]
+    if not nums:
+        return list(page_ids)
+    src = page_ids[0].split("#p")[0]
+    return [f"{src}#p{n}" for n in range(max(1, min(nums) - before), max(nums) + 1)]
+
+
 def _index_book_files(county: str) -> dict:
     """index book name as the index ids spell it ('7_DIRECT_(1948-1951)') -> the delivered PDF's source id."""
     out = {}
@@ -265,7 +297,7 @@ def register(county: str, did: str) -> dict:
             states = collections.Counter(p.get("status") for p in pinfo if p)
             row["source"] = {"path": dv.get("path"), "series": dv.get("series"), "pdf_pages": [int(p.split("#p")[1]) for p in dv.get("pages") or []],
                              "page_ids": dv.get("pages") or [], "printed_pages": [p.get("label") for p in pinfo if p and p.get("label")]}
-            row["title"] = re.sub(r"[\s\-–—:;,.]+$", "", dv.get("title") or "") or None
+            row["title"] = clean_title(dv.get("title")) or None
             row["read"] = {"pages": len(pinfo), "states": dict(states), "boundary": dv.get("boundary_confidence"),
                            "fields": len(dv.get("fields") or []), "clauses": len(dv.get("clauses") or [])}
             ties = [t for t in dv.get("tracts") or [] if t["apn"] in apns]

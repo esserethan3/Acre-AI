@@ -46,7 +46,7 @@ END = """<div class="k">ACRE <span>AI</span> · MARTIN COUNTY, TEXAS</div><div c
 <h1 style="font-size:40px;margin:14px 0 18px">Section 70, Block B, Bauer &amp; Cockrell Survey · Abstract 346</h1>
 <div class="cols">
  <div class="col"><b>Obtained and checked</b><ul><li>Every index entry naming the section, 1883 to August 2026, each instrument at its stage.</li>
-  <li>The 1948 mineral deed and a 1966 lease to Pan American compared with their scans.</li></ul></div>
+  <li>Four instruments compared with their scans: the 1948 mineral deed, the 1948 lease and its 1958 release, a 1966 lease to Pan American; and two lines of the 1948 index.</li></ul></div>
  <div class="col u"><b>Still open</b><ul><li>Volumes not read yet, pages not found, citations not resolved: listed one by one.</li>
   <li>Unindexed or undelivered records cannot be ruled out.</li></ul></div>
  <div class="col n"><b>Not claimed</b><ul><li>Who owns the minerals or the land today.</li><li>Whether any lease is in force; any production, value or price.</li></ul></div>
@@ -93,6 +93,7 @@ async def main():
         def row(book, vol, pg):
             return next((x for x in reg["rows"] if x["volume"] == str(vol) and x["page"] == str(pg) and (x["book"] == book or (x["located"].get("series") == book))), None)
         deed = row("DR", 55, 247); lease = row("DR", 42, 162)            # the index books file the 1966 leases as book 42 of the lease records
+        L48, R58 = row("DR", 15, 154)["located"]["doc_id"], row("DR", 30, 23)["located"]["doc_id"]   # the 1948 lease of the SW/4 and its 1958 release
         DEED, LEASE = deed["located"]["doc_id"], lease["located"]["doc_id"]
         if not LEASE:                                                    # its volume not read yet: a dry run stands the deed in for it
             assert DRY, "the 1966 lease (OGL 42 p.162) is not located in the archive yet"
@@ -161,6 +162,9 @@ async def main():
             await r.click("document.getElementById('rcCounty')", 0.5, 0.5, 800)
             await E("document.getElementById('rcCounty').value = ''"); await r.type("Martin", 0.8)
             await r.click("document.getElementById('rcAbs')", 0.5, 0.5, 700); await r.type("346", 0.6)
+            await r.click("document.getElementById('rcSur')", 0.5, 0.5, 600); await r.type("Bauer & Cockrell", 1.2)
+            await r.click("document.getElementById('rcBlk')", 0.5, 0.5, 500); await r.type("B", 0.3)
+            await r.click("document.getElementById('rcSec')", 0.5, 0.5, 500); await r.type("70", 0.4)
             await r.click("document.querySelector('#rcForm button[type=submit]')", 0.5, 0.5, 700)
             await r.wait("#rcParcels tr.click", 120); await zz(1.6)
             await r.hl("document.getElementById('rcAbsCard')", 4)
@@ -215,6 +219,11 @@ async def main():
             await r.scroll_el("[...document.querySelectorAll('#rcBody .card .up')].find(e => /^Gaps/.test(e.textContent))", 200, 1200)
             await r.hl("[...document.querySelectorAll('#rcBody .card .up')].find(e => /^Gaps/.test(e.textContent)).parentElement", 4)
             await r.shot("gaps")
+            await cue(5, 0.0)
+            await r.hl("document.querySelector('.rsGap[data-k=\"search limit\"]')", 4)
+            await r.shot("limits")
+            await cue(6, 0.0)
+            await r.hl("document.querySelector('.rsGap[data-k=\"search limit\"] div')", 3)
         await r.scene("package", package_)
 
         # ================================================================== 3 from the index to the deed
@@ -234,6 +243,18 @@ async def main():
             await r.scroll_el("document.getElementById('__row')", 330, 1000)
             await r.hl("document.getElementById('__row')", 4)
             await r.shot("index_row")
+            await cue(2, 0.0)
+            await r.hl("document.getElementById('ixL7')", 3)
+            await r.hl2("document.getElementById('ixL7').nextElementSibling")
+            await r.shot("index_checks")
+            await cue(2, 4.5)
+            await E("window.__rec.hl2(null)")
+            await r.hl("document.getElementById('ixL8')", 3)
+            await r.hl2("document.getElementById('ixL8').nextElementSibling")
+            await cue(3, 0.0)
+            await r.hl("document.getElementById('ixL8').nextElementSibling", 3)
+            await E("window.__rec.hl2(null)")
+            await r.shot("index_corrected")
         await r.scene("index", index_)
 
         async def deed_(cue):
@@ -253,14 +274,24 @@ async def main():
             await r.scroll_el("document.querySelector('#arImg .hl')", 380, 900)
             await r.hl("document.querySelector('#arImg .hl')", 6)
             await cue(3, 0.0)
+            await r.scroll_el("document.getElementById('arTx')", 160, 1000)
+            await r.hl("document.getElementById('arTx')", 4)
+            await r.shot("deed_tx")
+            await cue(3, 3.8)
+            TXL = "[...document.querySelectorAll('#arTx .rs-line')].find(e => /Section Seventy/.test(e.textContent))"
+            await r.click(TXL, 0.3, 0.5, 900); await zz(0.6)
+            await r.scroll_el("document.querySelector('#arImg .hl')", 380, 1000)
+            await r.hl("document.querySelector('#arImg .hl')", 6)
+            await r.shot("deed_tx_found")
+            await cue(4, 0.0)
             await r.click(check_item("Acreage as stated"), 0.3, 0.5, 800); await zz(0.5)
             await r.hl("document.querySelector('.rs-checked')", 4)
-            await cue(4, 0.0)
+            await cue(5, 0.0)
             await r.click(check_item("Filed"), 0.3, 0.5, 800); await zz(0.6)
             await r.scroll_el("document.querySelector('#arImg .hl')", 380, 900)
             await r.hl("document.querySelector('#arImg .hl')", 6)
             await r.shot("deed_filed")
-            await cue(4, 4.0)
+            await cue(5, 4.0)
             await r.click(check_item("Existing lease"), 0.3, 0.5, 800); await zz(0.6)
             await r.scroll_el("document.querySelector('#arImg .hl')", 380, 900)
             await r.hl("document.querySelector('#arImg .hl')", 6)
@@ -281,11 +312,60 @@ async def main():
             await r.hl("[...document.querySelectorAll('#rsRows tr')].find(t => /55 p\\.247/.test(t.textContent)).querySelectorAll('td')[4]", 3)
         await r.scene("minerals", minerals_)
 
-        # ================================================================== 5 the 1966 leases
+        # ================================================================== 5 a lease and its release
+        async def release_(cue):
+            await r.spa(f"#/records/tract/{C}/{APN}/research", "#rsRows tr", 0.8)
+            await r.scroll_el("document.querySelector('.rsLane')", 120, 900)
+            await r.click("[...document.querySelectorAll('.rsLane')].find(a => a.dataset.v === 'Oil and gas leases')", 0.5, 0.5, 900); await zz(0.5)
+            R48 = "[...document.querySelectorAll('#rsRows tr')].find(t => /15 p\\.154/.test(t.textContent))"
+            await r.scroll_el(R48, 260, 900)
+            await r.hl(R48, 3)
+            await cue(0, 0.0)
+            await r.shot("rel_row")
+            await r.click(f"{R48}.querySelector('a[href*=\"/doc/\"]')", 0.5, 0.5, 900)
+            await r.wait("#arImg img"); await zz(1.0)
+            await r.click(check_item("Land"), 0.3, 0.5, 800); await zz(0.5)
+            await r.scroll_el("document.querySelector('#arImg .hl')", 380, 900)
+            await r.hl("document.querySelector('#arImg .hl')", 6)
+            await r.shot("rel_lease_land")
+            await cue(1, 0.0)
+            await r.click(check_item("Primary term"), 0.3, 0.5, 800); await zz(0.5)
+            await r.scroll_el("document.querySelector('#arImg .hl')", 380, 900)
+            await r.hl("document.querySelector('#arImg .hl')", 6)
+            await cue(1, 4.5)
+            await r.click(check_item("Royalty on oil"), 0.3, 0.5, 800); await zz(0.5)
+            await r.scroll_el("document.querySelector('#arImg .hl')", 380, 900)
+            await r.hl("document.querySelector('#arImg .hl')", 6)
+            await r.shot("rel_lease_royalty")
+            await cue(2, 0.0)
+            CITES = "[...document.querySelectorAll('#view .card .up')].find(e => /^Cites/.test(e.textContent)).parentElement"
+            await r.scroll_el(CITES, 300, 1100)
+            await r.hl(CITES, 4)
+            await r.shot("rel_cited_by")
+            await zz(1.0)
+            await r.click(f"{CITES}.querySelector('a[href*=\"{R58.replace(':', '%3A')}\"]') || {CITES}.querySelector('a[href*=\"/doc/\"]')", 0.5, 0.5, 900)
+            await r.wait_js(f"location.hash.includes({json.dumps(R58.replace(':', '%3A'))}) || location.hash.includes({json.dumps(R58)})", 60)
+            await r.wait("#arImg img"); await zz(1.0)
+            await r.jump_top(); await zz(0.4)
+            await cue(3, 0.0)
+            await r.click(check_item("Lease released"), 0.3, 0.5, 800); await zz(0.5)
+            await r.scroll_el("document.querySelector('#arImg .hl')", 380, 900)
+            await r.hl("document.querySelector('#arImg .hl')", 6)
+            await r.shot("rel_release_cites")
+            await cue(3, 6.0)
+            await r.click(check_item("Land"), 0.3, 0.5, 800); await zz(0.5)
+            await r.scroll_el("document.querySelector('#arImg .hl')", 380, 900)
+            await r.hl("document.querySelector('#arImg .hl')", 6)
+            await cue(4, 0.0)
+            await r.scroll_el(CITES, 300, 1100)
+            await r.hl(CITES, 4)
+            await r.shot("rel_release_resolved")
+        await r.scene("release", release_)
+
+        # ================================================================== 6 the 1966 leases
         async def leases_(cue):
-            await r.unhl()
+            await r.spa(f"#/records/tract/{C}/{APN}/research", "#rsRows tr", 0.8)
             await r.scroll_el("document.querySelector('.rsLane')", 120, 800)
-            await r.click("[...document.querySelectorAll('.rsLane')].find(a => a.dataset.v === 'Minerals and royalty')", 0.5, 0.5, 700)
             await r.click("[...document.querySelectorAll('.rsLane')].find(a => a.dataset.v === 'Oil and gas leases')", 0.5, 0.5, 800); await zz(0.5)
             await r.scroll_el("[...document.querySelectorAll('#rsRows tr')].find(t => /1966-0/.test(t.textContent))", 220, 1000)
             await r.hl("[...document.querySelectorAll('#rsRows tr')].find(t => /1966-0/.test(t.textContent))", 3)

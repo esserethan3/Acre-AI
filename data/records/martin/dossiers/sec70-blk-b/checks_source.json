@@ -76,7 +76,8 @@
      "find": "undivided One Hundred Ninety",
      "why": "The minerals under the north half and southwest quarter of Section 70 were divided into undivided fractional interests in 1948, sold with the same lands of Section 69. It is what the deed conveyed in 1948, not who owns the minerals today."
     }
-   ]
+   ],
+   "page_id": "Sd0bc7721521a#p247"
   },
   {
    "index_id": "IB-9_DIRECT_(1962-1969)-0293-15",
@@ -145,23 +146,38 @@
      "what": "Acknowledged",
      "as_on_scan": "Given under my hand and seal of office this the 29th day of January A.D. 1966, Tulsa County, Oklahoma",
      "page_id": "S34be2e87f4b1#p163",
-     "find": "Given under my hand and seal of office",
-     "status": "matches"
+     "status": "matches",
+     "lines": [
+      55
+     ],
+     "placed": "line placed by hand: the machine transcription reads this hand-filled line poorly"
     },
     {
      "what": "Filed",
      "as_on_scan": "FILED FOR RECORD ON THE 25 DAY OF February A.D. 1966 AT 10:15 O'CLOCK A.M.",
      "page_id": "S34be2e87f4b1#p163",
-     "find": "FILED FOR RECORD ON THE",
      "status": "matches",
-     "note": "the index gives 02/25/1966"
+     "note": "the index gives 02/25/1966",
+     "box": [
+      600,
+      3030,
+      2310,
+      105
+     ],
+     "placed": "box placed by hand on the filing stamp: the machine transcription reads only part of it"
     },
     {
      "what": "Recorded",
      "as_on_scan": "DULY RECORDED THIS THE 1 DAY OF March A.D. 1966 AT 4:30 O'CLOCK P.M.; INSTRUMENT NO. 212",
      "page_id": "S34be2e87f4b1#p163",
-     "find": "DULY RECORDED THIS THE",
-     "status": "matches"
+     "status": "matches",
+     "box": [
+      590,
+      3135,
+      2340,
+      190
+     ],
+     "placed": "box placed by hand on the filing stamp: the machine transcription reads only part of it"
     }
    ],
    "findings": [
@@ -178,6 +194,162 @@
      "page_id": "S34be2e87f4b1#p162",
      "find": "one-eighth of that produced and saved",
      "why": "The royalty this lease reserved to its lessor, as the form states it; it says nothing about the share any lessor held or what was produced."
+    }
+   ],
+   "page_id": "S34be2e87f4b1#p162"
+  },
+  {
+   "index_id": "IB-7_DIRECT_(1948-1951)-0089-06",
+   "page_id": "S2b5bd41d2f0e#p154",
+   "summary": "type, date, land, acreage, primary term, royalty on oil, filing",
+   "note": "OGL 15 pages 154-157 (PDF pages 154-157). Page 154 opens with the end of the instrument before it (a release, filed October 18, 1948); this lease begins below it. Its lessees are individuals.",
+   "items": [
+    {
+     "what": "Instrument",
+     "as_on_scan": "OIL, GAS AND MINERAL LEASE",
+     "page_id": "S2b5bd41d2f0e#p154",
+     "find": "OIL, GAS AND MINERAL LEASE",
+     "status": "matches"
+    },
+    {
+     "what": "Made",
+     "as_on_scan": "THIS AGREEMENT made this 13th day of September, 1948",
+     "page_id": "S2b5bd41d2f0e#p154",
+     "find": "THIS AGREEMENT made this 13th day of September",
+     "status": "matches"
+    },
+    {
+     "what": "Land",
+     "as_on_scan": "South West Quarter (SW1/4) of Section Seventy (70), Block B, of the Bauer & Cockrell Survey",
+     "page_id": "S2b5bd41d2f0e#p154",
+     "find": "South West Quarter",
+     "status": "matches"
+    },
+    {
+     "what": "Acreage as stated",
+     "as_on_scan": "said land is estimated to comprise 160 acres, whether it actually comprises more or less",
+     "page_id": "S2b5bd41d2f0e#p154",
+     "find": "hereinafter provided for",
+     "status": "matches"
+    },
+    {
+     "what": "Primary term",
+     "as_on_scan": "a term of ten years from this date (called \"primary term\")",
+     "page_id": "S2b5bd41d2f0e#p154",
+     "find": "term of ten years from this date",
+     "status": "matches"
+    },
+    {
+     "what": "Royalty on oil",
+     "as_on_scan": "on oil, one-eighth of that produced and saved from said land",
+     "page_id": "S2b5bd41d2f0e#p154",
+     "find": "The royalties to be paid by Lessee are",
+     "status": "matches"
+    },
+    {
+     "what": "Filed",
+     "as_on_scan": "FILED: October 19, 1948 at 1:05 P.M.",
+     "page_id": "S2b5bd41d2f0e#p157",
+     "find": "october 19, 1948 at 1:05",
+     "status": "matches",
+     "note": "the index gives 10/19/1948"
+    },
+    {
+     "what": "Recorded",
+     "as_on_scan": "RECORDED: October 19, 1948 at 2:30 P.M.",
+     "page_id": "S2b5bd41d2f0e#p157",
+     "find": "RECORDED: October 19, 1948",
+     "status": "matches"
+    }
+   ],
+   "findings": [
+    {
+     "title": "1948: the SW/4 of Section 70 leased for a primary term of ten years",
+     "quote": "South West Quarter (SW1/4) of Section Seventy (70), Block B, of the Bauer & Cockrell Survey",
+     "page_id": "S2b5bd41d2f0e#p154",
+     "find": "South West Quarter",
+     "why": "A lease of the southwest quarter alone, made in September 1948, a month before the mineral deeds of the same quarter; its term ran ten years and as long after as oil, gas or other mineral was produced. It is what was recorded in 1948, not the lease's status today."
+    }
+   ]
+  },
+  {
+   "index_id": "IB-8_DIRECT_(1952-1961)-0312-26",
+   "page_id": "Sccf9f3b76fea#p23",
+   "summary": "type, the lease released and where it is recorded, land, acreage, execution, filing",
+   "note": "OGL 30 pages 23-24 (PDF pages 23-24). The release gives the lessee's initials as R. E.; the 1948 lease at volume 15 page 154 reads R. B. The index also lists a release of the same date at book 78 page 23, not located yet.",
+   "items": [
+    {
+     "what": "Instrument",
+     "as_on_scan": "RELEASE OF OIL AND GAS LEASE",
+     "page_id": "Sccf9f3b76fea#p23",
+     "find": "RELEASE OF OIL AND GaS LEASE",
+     "status": "matches"
+    },
+    {
+     "what": "Lease released",
+     "as_on_scan": "a certain oil and gas lease, dated September 13, 1948, ... and recorded in volume 15 at page 154 of the Oil & Gas records of Martin County, State of Texas",
+     "page_id": "Sccf9f3b76fea#p23",
+     "find": "certain oil and gas lease, dated September 13, 1948",
+     "status": "matches",
+     "note": "the 1948 lease checked at OGL 15 p.154: same date, same volume and page"
+    },
+    {
+     "what": "Land",
+     "as_on_scan": "SW/4 of Section 70, Block B, of the Bauer and Cockrell Survey",
+     "page_id": "Sccf9f3b76fea#p23",
+     "find": "SW/4 of Section 70, Block B",
+     "status": "matches"
+    },
+    {
+     "what": "Acreage as stated",
+     "as_on_scan": "and containing 160.00 acres, more or less",
+     "page_id": "Sccf9f3b76fea#p23",
+     "find": "and containing 160,00 acres",
+     "status": "matches"
+    },
+    {
+     "what": "Executed",
+     "as_on_scan": "EXECUTED this 14th day of Oct, 1958; GETTY OIL COMPANY and MISSION CORPORATION, by their vice president",
+     "page_id": "Sccf9f3b76fea#p23",
+     "find": "GETTY O1L COMPANY",
+     "status": "matches",
+     "note": "the day and month are written by hand"
+    },
+    {
+     "what": "Filed",
+     "as_on_scan": "Filed for Record on the 18 day of Oct. A.D. 1958, at 8:40 o'clock A.M.",
+     "page_id": "Sccf9f3b76fea#p24",
+     "box": [
+      370,
+      4585,
+      2360,
+      85
+     ],
+     "status": "matches",
+     "note": "the index gives 10/18/1958",
+     "placed": "box placed by hand on the filing stamp: the machine transcription does not read it"
+    },
+    {
+     "what": "Recorded",
+     "as_on_scan": "Duly Recorded this the 21 day of Oct. A.D. 1958, at 10:30 o'clock A.M.; Instrument No. 1189",
+     "page_id": "Sccf9f3b76fea#p24",
+     "box": [
+      370,
+      4690,
+      2360,
+      170
+     ],
+     "status": "matches",
+     "placed": "box placed by hand on the filing stamp: the machine transcription does not read it"
+    }
+   ],
+   "findings": [
+    {
+     "title": "1958: the 1948 lease of the SW/4 released",
+     "quote": "a certain oil and gas lease, dated September 13, 1948 ... recorded in volume 15 at page 154 of the Oil & Gas records",
+     "page_id": "Sccf9f3b76fea#p23",
+     "find": "certain oil and gas lease, dated September 13, 1948",
+     "why": "The release names the lease it releases by date and by volume and page, and describes the same quarter section, so the citation ties the two instruments together. It shows that lease released as of October 1958; it says nothing about leases made later."
     }
    ]
   }
@@ -252,5 +424,29 @@
     }
    ]
   }
- ]
+ ],
+ "privacy_boxes": {
+  "S34be2e87f4b1#p163": [
+   [
+    1950,
+    2722,
+    1180,
+    160
+   ],
+   [
+    470,
+    2250,
+    560,
+    550
+   ]
+  ],
+  "Sccf9f3b76fea#p24": [
+   [
+    1650,
+    3200,
+    1350,
+    560
+   ]
+  ]
+ }
 }

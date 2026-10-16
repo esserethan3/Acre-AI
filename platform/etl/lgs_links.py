@@ -36,7 +36,8 @@ import lgs_reconcile as R  # noqa: E402
 
 LINKS = "links-1"
 SERIES_WORDS = [(re.compile(r"official\s+public", re.I), "OPR"), (re.compile(r"deed\s+of\s+trust", re.I), "DT"),
-                (re.compile(r"oil\s+and\s+gas", re.I), "OGL"), (re.compile(r"mechanic", re.I), "MML"),
+                (re.compile(r"oil\s+and\s+gas", re.I), "OGL"), (re.compile(r"\bo[il14|]{1,2}\s*&\s*gas", re.I), "OGL"),   # "Oil & Gas", read "O41 & Gas"
+                (re.compile(r"mechanic", re.I), "MML"),
                 (re.compile(r"probate", re.I), "PM"), (re.compile(r"plat", re.I), "PLAT"), (re.compile(r"minutes", re.I), "DCM"),
                 (re.compile(r"deed", re.I), "DR")]
 
@@ -74,7 +75,9 @@ def run(county: str) -> dict:
     vmaps = volume_maps(county, man)
     all_docs = list(docs(county))
     by_page: dict = collections.defaultdict(list); by_inst: dict = {}; by_index: dict = {}
+    first: dict = {}
     for d in all_docs:
+        first[d["doc_id"]] = (d.get("pages") or [None])[0]
         for p in d.get("pages") or []:
             by_page[p].append(d["doc_id"])
         for e in d.get("index") or []:
@@ -91,11 +94,11 @@ def run(county: str) -> dict:
                 order = [named] if named else [c for c in dict.fromkeys([own, "OPR", "DR", "OGL", "DT"]) if c]
                 x = {"from_doc": d["doc_id"], "field": i, "page_id": f.get("page_id"), "lines": f.get("lines"), "as_written": f["value"],
                      "cited": {"series": named, "volume": vol, "page": pg, "county": f.get("county")}, "kind": "volume and page"}
-                if f.get("county") and f["county"].lower() != county.lower():
+                if f.get("county") and f["county"].lower() != county.lower() and not R._one_edit(f["county"].lower(), county.lower()):   # "Mertin" is Martin misread
                     x["status"] = "other_county"; xrefs.append(x); continue
                 hit = next(((c, vmaps[(c, vol)].get(pg)) for c in order if (c, vol) in vmaps and vmaps[(c, vol)].get(pg)), None)
                 if hit:
-                    tgt = hit[1]; to = [t for t in by_page.get(tgt, []) if t != d["doc_id"]]
+                    tgt = hit[1]; to = sorted((t for t in by_page.get(tgt, []) if t != d["doc_id"]), key=lambda t: first.get(t) != tgt)   # the one that begins there
                     x.update({"status": "resolved", "to_page_id": tgt, "to_doc": to[0] if to else None, "series": hit[0],
                               "how": ("series as written" if named else "series not written: inferred, the first read volume of that number holding the page")})
                 elif any((c, vol) in vmaps for c in order) and any((c, vol) in delivered and (c, vol) not in vmaps for c in order):

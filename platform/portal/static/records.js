@@ -28,7 +28,13 @@ function personTokens(names) {     // the words of individuals' names that mark 
   return out;
 }
 const NOTARY_RX = /notary\s+public/i;
-const pvLine = (lines, i, toks) => hasToken((lines[i] || [])[5], toks) || NOTARY_RX.test((lines[i] || [])[5] || '') || NOTARY_RX.test((lines[i + 1] || [])[5] || '');   // a notary signs on the line of, or just above, "Notary Public"
+const TITLE_END = /\b(?:DEED|LEASE|ASSIGNMENT|RELEASE|AFFIDAVIT|TRUST|LIEN\(?S?\)?|AGREEMENT|RATIFICATION|EASEMENT|RIGHT[- ]OF[- ]WAY|ATTORNEY|AMENDMENT|SUBORDINATION OF LIEN\(S\))\b/gi;
+function cleanTitle(t) {          // a machine title ends at its last instrument word: "- OIL, GAS AND MINERAL LEASE 2/>" is the lease
+  t = String(t || '').replace(/^[^A-Za-z]+/, ''); let end = -1, m; TITLE_END.lastIndex = 0;
+  while ((m = TITLE_END.exec(t))) end = m.index + m[0].length;
+  return (end > 0 ? t.slice(0, end) : t).replace(/[\s\-–—:;,.|]+$/, '');
+}
+const pvLine = (lines, i, toks) => hasToken((lines[i] || [])[5], toks) || [0, 1, 2].some(k => NOTARY_RX.test((lines[i + k] || [])[5] || ''));   // a notary signs on the line of, or just above, "Notary Public"
 const hasToken = (text, toks) => { if (!toks || !toks.size) return false; const T = String(text || '').toUpperCase(); for (const t of toks) if (new RegExp('\\b' + t + '\\b').test(T)) return true; return false; };
 const parties = r => `<span class="parties">${(r.grantors || []).map(n => pv(nameCase(n))).join('; ') || '—'}<span class="arr">→</span>${(r.grantees || []).map(n => pv(nameCase(n))).join('; ') || '—'}</span>`;
 let RECMAP = null;
@@ -395,7 +401,7 @@ async function recResearch(h, county, apn, body) {
   const draw = () => {
     const rows = R.rows.filter(r => (!F.lane || r.lane === F.lane) && (!F.part || r.portion === F.part) && (!F.stage || stageOf(r)[F.stage]));
     $('#rsRows').innerHTML = rows.map(r => { const s = stageOf(r); const src = r.source || {};
-      return `<tr><td class="mono small">${esc(r.filed || '—')}</td><td>${esc(r.title || r.type)}<div class="small mute">${esc(r.lane)}${r.title && r.title !== r.type ? ' · indexed as ' + esc(r.type) : ''}</div></td>
+      return `<tr><td class="mono small">${esc(r.filed || '—')}</td><td>${esc(cleanTitle(r.title) || r.type)}<div class="small mute">${esc(r.lane)}${r.title && r.title !== r.type ? ' · indexed as ' + esc(r.type) : ''}</div></td>
         <td class="small">${r.grantors.slice(0, 2).map(pv).join('; ')}${r.grantors.length > 2 ? ' …' : ''} → ${r.grantees.slice(0, 2).map(pv).join('; ')}${r.grantees.length > 2 ? ' …' : ''}</td>
         <td class="mono small">${r.volume ? esc(`${r.located.series || r.book} ${r.volume} p.${r.page}`) : esc('inst. ' + (r.inst_no || ''))}</td><td class="small">${esc(r.portion)}</td>
         <td title="${esc(LOC_T[r.located.status] || r.located.status)}">${['indexed', 'located', 'read', 'checked', 'tied'].map(k => dot(s[k])).join('')}<div class="small mute">${esc(STAGE_T[r.stage] || r.stage)}</div></td>
@@ -625,10 +631,10 @@ async function recArchive(county = 'Martin', mode, id, ...more) {
   if (L.q || L.kind || L.field) run();
 }
 
-function archImage(county, pg, boxes, toks) {
+function archImage(county, pg, boxes, toks, covers = []) {
   const img = `<img src="${archPage(county, pg.page_id)}.png" alt="page image: ${esc(pg.path || '')}, file page ${esc(String(pg.pos))}" style="width:100%;display:block">`;
   const W = pg.ocr_w || 1, H = pg.ocr_h || 1;
-  const blur = PRIV && !pg.rotated ? (pg.lines || []).filter((l, i) => pvLine(pg.lines, i, toks)).map(l => `<div class="pvbox" style="left:${(l[0] - 6) / W * 100}%;top:${(l[1] - 6) / H * 100}%;width:${(l[2] + 12) / W * 100}%;height:${(l[3] + 12) / H * 100}%"></div>`).join('') : '';
+  const blur = PRIV && !pg.rotated ? (pg.lines || []).filter((l, i) => pvLine(pg.lines, i, toks)).concat(covers || []).map(l => `<div class="pvbox" style="left:${(l[0] - 6) / W * 100}%;top:${(l[1] - 6) / H * 100}%;width:${(l[2] + 12) / W * 100}%;height:${(l[3] + 12) / H * 100}%"></div>`).join('') : '';   // covers: names placed by hand, where the transcription has no line (a signature)
   const hl = blur + (pg.rotated ? '' : (boxes || []).map(b => `<div class="hl ${b.kind}" style="left:${(b.x - 4) / W * 100}%;top:${(b.y - 4) / H * 100}%;width:${(b.w + 8) / W * 100}%;height:${(b.h + 8) / H * 100}%"></div>`).join(''));
   return `<div class="rec-page" style="position:relative">${img}${hl}</div>` + (pg.rotated ? `<p class="small mute">This page was read turned ${pg.rotated}°; highlights are not drawn on it.</p>` : '');
 }
@@ -644,7 +650,7 @@ async function recArchiveDoc(county, docId, focus = null) {
   const toks = personTokens([...(d.index || []).flatMap(e => [...(e.grantors || []), ...(e.grantees || [])]), ...(d.page_parties || [])]);
   const pvt = t => PRIV && hasToken(t, toks) ? `<span class="pv">${esc(t)}</span>` : esc(t);
   const pvw = t => PRIV && toks.size ? esc(t).replace(new RegExp('\\b(' + [...toks].join('|') + ')\\b', 'gi'), m => `<span class="pv">${m}</span>`) : esc(t);   // the name's words only, in a sentence
-  const title = (d.title || '').replace(/[\s\-–—:;,.]+$/, '') || (d.kind === 'unread' ? `Pages not read (${ARCH_STATUS[d.status] || d.status})` : 'Untitled instrument');
+  const title = cleanTitle(d.title) || (d.kind === 'unread' ? `Pages not read (${ARCH_STATUS[d.status] || d.status})` : 'Untitled instrument');
   v.innerHTML = recHeader(`${esc(county)} archive · ${esc(d.series)}`, esc(title),
       `${esc(d.path)} · file pages ${esc(String(d.first_page || '').split('#p')[1] || '?')}–${esc(String(d.last_page || '').split('#p')[1] || '?')} · boundary: ${esc(d.boundary_confidence || '—')} (${esc(d.boundary_start || '')}${d.boundary_end ? '; ' + esc(d.boundary_end) : ''}) · read quality ${fmt(d.ocr_conf, 0)}%`,
       `<a class="ul" href="#/records/archive/${encodeURIComponent(county)}">← Archive search</a> <a class="ul" href="/api/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(docId)}.csv">Export fields (CSV) ↓</a>`) +
@@ -655,7 +661,7 @@ async function recArchiveDoc(county, docId, focus = null) {
         <div id="arImg"></div><p class="small mute" id="arCite"></p></div>
       <div class="grid" style="gap:12px">${(d.research || []).filter(r => r.check || (r.findings || []).length).map(r => `<div class="card rs-checked"><div class="up">Checked against the scan</div>
           <p class="small mute" style="margin:4px 0 8px">${r.check ? esc(r.check.by + ', ' + r.check.at + '. ') + pvw(r.check.note || '') : ''}</p>
-          ${((r.check || {}).items || []).map(x => `<div class="rec-fieldrow rsItem" data-p="${esc(x.page_id || '')}" data-l="${esc((x.lines || []).join(','))}" style="cursor:pointer"><span class="lab">${esc(x.what)}</span><span class="v">${pvw(x.as_on_scan)}${x.note ? `<br><span class="small mute">${pvw(x.note)}</span>` : ''}${x.status && x.status !== 'matches' ? `<br><span class="small"><b>${esc(x.status)}</b>${x.machine ? ': machine read “' + pvw(x.machine) + '”' : ''}</span>` : ''}</span><span class="small mute n" style="white-space:nowrap">${esc(x.status === 'matches' ? '✓ matches' : '')}</span></div>`).join('')}
+          ${((r.check || {}).items || []).map(x => `<div class="rec-fieldrow rsItem" data-p="${esc(x.page_id || '')}" data-l="${esc((x.lines || []).join(','))}" data-b="${esc((x.box || []).join(','))}" style="cursor:pointer"><span class="lab">${esc(x.what)}</span><span class="v">${pvw(x.as_on_scan)}${x.note ? `<br><span class="small mute">${pvw(x.note)}</span>` : ''}${x.placed ? `<br><span class="small mute">${esc(x.placed)}</span>` : ''}${x.status && x.status !== 'matches' ? `<br><span class="small"><b>${esc(x.status)}</b>${x.machine ? ': machine read “' + pvw(x.machine) + '”' : ''}</span>` : ''}</span><span class="small mute n" style="white-space:nowrap">${esc(x.status === 'matches' ? '✓ matches' : '')}</span></div>`).join('')}
           ${(r.findings || []).map(f => `<div class="rec-look rsItem" data-p="${esc(f.page_id || '')}" data-l="${esc((f.lines || []).join(','))}" style="cursor:pointer"><b>${pvw(f.title)}</b><div class="small">“${pvw(f.quote)}”</div><div class="small mute">${pvw(f.why || '')}</div></div>`).join('')}</div>`).join('')}
         <div class="card"><div class="up" id="arTxH">Machine transcription of this page</div><p class="small mute" style="margin:4px 0 6px">What the reader took from the scan, line by line: the scan is the record. Click a line to find it on the page.</p><div id="arTx" class="rs-tx"></div></div>
         ${archDocLinks(county, d)}
@@ -670,7 +676,7 @@ async function recArchiveDoc(county, docId, focus = null) {
   };
   const show = (n, boxes) => {
     const pg = pages[n]; if (!pg) return;
-    $('#arImg').innerHTML = archImage(county, pg, boxes, toks); $('#arCite').innerHTML = 'Source: ' + archCite(pg) + ` · <a class="ul" href="#/records/archive/${encodeURIComponent(county)}/page/${encodeURIComponent(pg.page_id)}">page record</a>`;
+    $('#arImg').innerHTML = archImage(county, pg, boxes, toks, (d.privacy_boxes || {})[pg.page_id]); $('#arCite').innerHTML = 'Source: ' + archCite(pg) + ` · <a class="ul" href="#/records/archive/${encodeURIComponent(county)}/page/${encodeURIComponent(pg.page_id)}">page record</a>`;
     v.querySelectorAll('.arPg').forEach(b => b.classList.toggle('pri', +b.dataset.n === n));
     const on = new Set((boxes || []).map(b => b.i));
     $('#arTxH').textContent = `Machine transcription of file page ${pg.pos}${pg.label ? ' (printed page ' + pg.label + ')' : ''}`;
@@ -697,7 +703,11 @@ async function recArchiveDoc(county, docId, focus = null) {
   });
   showReviews();
   v.querySelectorAll('.arC').forEach(e => e.onclick = () => jump(d.clauses[+e.dataset.i]));
-  v.querySelectorAll('.rsItem').forEach(e => e.onclick = () => { if (e.dataset.p) jump({page_id: e.dataset.p, lines: e.dataset.l.split(',').filter(x => x !== '').map(x => [e.dataset.p, +x])}, 'chk'); });
+  v.querySelectorAll('.rsItem').forEach(e => e.onclick = () => {
+    if (!e.dataset.p) return;
+    const b = (e.dataset.b || '').split(',').filter(x => x !== '').map(Number), n = pages.findIndex(p => p.page_id === e.dataset.p);
+    if (b.length === 4 && n >= 0) return show(n, [{x: b[0], y: b[1], w: b[2], h: b[3], kind: 'chk', i: -1}]);   // a box placed by hand on the scan
+    jump({page_id: e.dataset.p, lines: e.dataset.l.split(',').filter(x => x !== '').map(x => [e.dataset.p, +x])}, 'chk'); });
   if (focus && focus.page) jump({page_id: focus.page, lines: focus.lines.map(x => [focus.page, x])}, 'chk'); else show(0, []);
 }
 

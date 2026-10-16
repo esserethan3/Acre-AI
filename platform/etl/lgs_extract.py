@@ -50,7 +50,8 @@ KNOW_ALL = re.compile(r"KNOW\s+ALL\s+(?:MEN|PERSONS)\s+BY\s+THESE\s+PRESENTS", r
 # the clerk's filing or recording stamp. Not "recorded in Volume 982, Page 99" or "Official Public Records of":
 # those are how one instrument cites another, and they turn up mid-text
 END = re.compile(r"FILED\s+FOR\s+RECORD|^\W{0,3}[FP]ILED\s*[:;&]|^\s*RECORDED\s*[:;]|DULY\s+RECORDED|instrument\s+was\s+FILED|"
-                 r"County\s+Clerk,?\s+Martin\s+County", re.I)
+                 r"County\s+Clerk,?\s+Martin\s+County|"
+                 r"INSTRUMENT\s+[NW][O0]\b.{0,60}COUNTY\s+CLERK|\bA\.?\s?D\W{0,3}\s*19\s?\d\d\W{0,4}\s*AT\b.{0,20}CL[O0]C?K\b", re.I)   # the stamp's own lines, as misread
 
 NOTICE = re.compile(r"NOTICE\s+OF\.?\s+CONFIDENTIALITY|CONFIDENTIALITY\s+RIGHTS", re.I)
 NOTICE_WORDS = re.compile(r"PUBLIC\s+RECORDS?|SOCIAL\s+SECURITY|BEFORE\s+IT\s+IS|DRIVER", re.I)

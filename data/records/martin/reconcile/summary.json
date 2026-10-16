@@ -1,42 +1,43 @@
 {
- "built": "2026-10-16 02:34",
+ "built": "2026-10-16 03:24",
  "index_entries": 347085,
  "by_status": {
-  "pending": 338414,
+  "pending": 337626,
+  "confirmed": 5284,
+  "page_located": 2753,
   "no_reference": 741,
   "not_delivered": 566,
-  "confirmed": 4248,
-  "page_located": 2812,
-  "page_not_found": 304
+  "page_not_found": 115
  },
  "by_index_and_status": {
   "district civil index: confirmed": 58,
   "district civil index: not_delivered": 1,
-  "district civil index: page_located": 116,
-  "district civil index: page_not_found": 6,
+  "district civil index: page_located": 96,
+  "district civil index: page_not_found": 26,
   "district civil index: pending": 23642,
-  "index books: confirmed": 1819,
+  "index books: confirmed": 2447,
   "index books: no_reference": 617,
   "index books: not_delivered": 542,
-  "index books: page_located": 2645,
+  "index books: page_located": 2605,
   "index books: page_not_found": 3,
-  "index books: pending": 176184,
-  "probate index: confirmed": 64,
+  "index books: pending": 175596,
+  "probate index: confirmed": 63,
   "probate index: not_delivered": 19,
   "probate index: page_located": 7,
+  "probate index: page_not_found": 1,
   "probate index: pending": 6686,
-  "return logs: confirmed": 2307,
+  "return logs: confirmed": 2716,
   "return logs: no_reference": 124,
   "return logs: not_delivered": 4,
-  "return logs: page_located": 44,
-  "return logs: page_not_found": 295,
-  "return logs: pending": 131902
+  "return logs: page_located": 45,
+  "return logs: page_not_found": 85,
+  "return logs: pending": 131702
  },
- "volumes_read": 41,
+ "volumes_read": 44,
  "volumes_delivered": 1777,
  "scanned_without_index_entry": {
-  "instrument divided by its text": 695,
-  "possible instrument start inside the range of an indexed one": 380
+  "instrument divided by its text": 574,
+  "possible instrument start inside the range of an indexed one": 317
  },
  "note": "entries stay pending until a candidate volume is read; an instrument without an index entry is counted among volumes read only"
 }

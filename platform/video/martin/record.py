@@ -63,7 +63,7 @@ def scan_viewer(png_paths, blur_boxes, name):
     doc = f"""<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(name)}</title><style>
 body{{margin:0;background:#2a2f33;font-family:"IBM Plex Sans",system-ui,sans-serif}}#bar{{position:fixed;top:0;left:0;right:0;height:44px;background:#1b1f22;color:#e8eef0;display:flex;align-items:center;padding:0 18px;font-size:15px;z-index:5}}
 #wrap{{position:absolute;top:44px;bottom:0;left:0;right:0;overflow:auto}}.pg{{position:relative;width:820px;margin:18px auto;box-shadow:0 4px 16px rgba(0,0,0,.5)}}.pg img{{width:100%;display:block}}
-.bl{{position:absolute;backdrop-filter:blur(12px);background:rgba(226,223,215,.94)}}</style></head><body><div id="bar">{html.escape(name)}</div><div id="wrap">{pages}</div></body></html>"""
+.bl{{position:absolute;backdrop-filter:blur(12px);background:#dcd9cf}}</style></head><body><div id="bar">{html.escape(name)}</div><div id="wrap">{pages}</div></body></html>"""
     fn = os.path.join(OUT, "viewer", re.sub(r"[^A-Za-z0-9]+", "_", name) + ".html")
     open(fn, "w").write(doc)
     return fn
@@ -100,12 +100,13 @@ async def main():
             LEASE = DEED; VIEW_BOXES["pdf_key"] = "-55-247"
         IDX = deed["index_pages"][0]["page_id"]
         fnd = {f["title"][:20]: f for f in reg["findings"]}
+        fnd_of = lambda head: next((f for f in reg["findings"] if f["title"].startswith(head)), None)
         print("deed", DEED, "lease", LEASE, "index page", IDX, flush=True)
         # the lines of the lease's pages that carry an individual's name, as the portal blurs them in the privacy mode,
         # for the view of the PDF opened from the package
         VIEW_BOXES["lease"] = await page.evaluate(f"""fetch('/api/archive/{C}/doc/{LEASE}').then(r => r.json()).then(d => {{
           const toks = personTokens([...(d.index || []).flatMap(e => [...(e.grantors || []), ...(e.grantees || [])]), ...(d.page_parties || [])]);
-          return (d.page_info || []).map(pg => pg.rotated ? [[0, 0, 100, 100]] : (pg.lines || []).filter((l, i) => pvLine(pg.lines, i, toks)).map(l =>
+          return (d.page_info || []).map(pg => pg.rotated ? [[0, 0, 100, 100]] : (pg.lines || []).filter((l, i) => pvLine(pg.lines, i, toks)).concat((d.privacy_boxes || {{}})[pg.page_id] || []).map(l =>
             [(l[0] - 6) / pg.ocr_w * 100, (l[1] - 6) / pg.ocr_h * 100, (l[2] + 12) / pg.ocr_w * 100, (l[3] + 12) / pg.ocr_h * 100])); }})""")
 
         async def warm_hash(h, sel, ms=1200):
@@ -118,6 +119,9 @@ async def main():
                 await warm_hash(f"#/records/archive/{C}/doc/{d}", "#arImg img", 3000)
                 await page.evaluate(f"fetch('/api/archive/{C}/doc/{d}').then(r => r.json()).then(j => Promise.all(j.pages.map(p => fetch('/api/archive/{C}/page/' + encodeURIComponent(p) + '.png'))))")
             await warm_hash(f"#/records/tract/{C}/{APN}/zones", "#view .card", 6000)
+            print("package", await page.evaluate(f"fetch('/api/records/dossier/{C}/{DID}/package.zip').then(r => r.arrayBuffer()).then(b => b.byteLength)"), flush=True)
+            for d in (L48, R58):
+                await warm_hash(f"#/records/archive/{C}/doc/{d}", "#arImg img", 2000)
         await page.evaluate("location.hash = '#/records'"); await page.wait_for_selector("#rcForm"); await page.wait_for_timeout(800)
         await page.evaluate(f"window.__rec.card({json.dumps(TITLE)}); document.getElementById('__card').style.transition='none'; document.getElementById('__card').style.opacity=1; document.getElementById('__cur').style.transition='none'; document.getElementById('__cur').style.opacity=0;")
         await page.wait_for_timeout(600)
@@ -135,7 +139,7 @@ async def main():
 
         # ================================================================== open: the lease page itself
         async def open_(cue):
-            f = fnd.get("1966: the N/2 and SW/")
+            f = fnd_of("1966: the N/2 and SW/4")
             h = f"#/records/archive/{C}/doc/{LEASE}" + (f"/hl/{f['page_id'].replace('#', '%23')}/{','.join(map(str, f['lines']))}" if f else "")
             await E(f"location.hash = {json.dumps(h)}"); await r.wait("#arImg img"); await zz(1.6)
             await E("window.__rec.card(null)"); await zz(0.8)
@@ -244,6 +248,7 @@ async def main():
             await r.hl("document.getElementById('__row')", 4)
             await r.shot("index_row")
             await cue(2, 0.0)
+            await r.scroll_el("document.getElementById('ixL7')", 300, 1000)
             await r.hl("document.getElementById('ixL7')", 3)
             await r.hl2("document.getElementById('ixL7').nextElementSibling")
             await r.shot("index_checks")
@@ -258,7 +263,7 @@ async def main():
         await r.scene("index", index_)
 
         async def deed_(cue):
-            f = fnd.get("1948: a fractional mi")
+            f = fnd_of("1948: a fractional mineral")
             h = f"#/records/archive/{C}/doc/{DEED}" + (f"/hl/{f['page_id'].replace('#', '%23')}/{','.join(map(str, f['lines']))}" if f else "")
             await r.spa(h, "#arImg img", 1.0, top=True)
             await cue(0, 0.0)

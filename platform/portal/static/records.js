@@ -14,7 +14,21 @@ const STATE_COL = {active: '#2fbf71', permitted: '#f2b33d', 'plugged or dry': '#
 const mlab = m => m ? `<span class="mlab ${esc(m.split(' ')[0])}">${esc(m)}</span>` : '';
 const src = (k, t) => `<span class="rec-src ${k}">${esc(t || k)}</span>`;
 const nameCase = s => String(s || '').split(' ').map(w => /^(LLC|LP|T&P|RR|II|III)[,.]?$/.test(w) || !/[AEIOUY]/i.test(w) ? w : /^(OF|AND|THE)$/.test(w) ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');   // a word with no vowel is an acronym: SJWTX, WSC
-const parties = r => `<span class="parties">${esc((r.grantors || []).map(nameCase).join('; ') || '—')}<span class="arr">→</span>${esc((r.grantees || []).map(nameCase).join('; ') || '—')}</span>`;
+/* Privacy for recordings: ?privacy=1 (or localStorage acre.privacy = "persons") blurs the names of individual people
+   wherever the desk prints a party (the register, the index entries, the transcription, and the scan's lines that carry
+   one), and leaves companies, the land and the instruments' terms readable. Off in normal use. */
+const PRIV = (() => { try { if (/[?&]privacy=1/.test(location.search)) localStorage.setItem('acre.privacy', 'persons'); return localStorage.getItem('acre.privacy') === 'persons'; } catch (e) { return /[?&]privacy=1/.test(location.search); } })();
+const ENTITY_RX = /\b(CO|COMPANY|CORP|CORPORATION|INC|INCORPORATED|LLC|L\.L\.C|LP|L\.P|LTD|LIMITED|BANK|TRUST|OIL|OILS|PETROLEUM|PET|ENERGY|MINERALS?|ROYALT\w*|PIPE ?LINE|GAS|RESOURCES|OPERATING|MIDSTREAM|EXPLORATION|HOLDINGS|FUND|PARTNERS|PRTS|PARTNERSHIP|STATE|CITY|COUNTY|UNIVERSITY|SCHOOL|ASSOC\w*|GROUP|VENTURES|PROPERTIES|CATTLE|RANCH|INVESTMENTS?|CAPITAL|SERVICES|PUBLIC|DEVELOPMENT|PRODUCTION|CRUDE|TRANSMISSION|ELECTRIC|DELIVERY|GATHERING|LOGISTICS|SOLUTIONS|DRILLING|SUPPLY|SOCIETY|CHURCH|FOUNDATION|FARMS?|DIRT|PAVING|CONTR\w*)\b/i;
+const isPerson = n => !!n && !ENTITY_RX.test(n);
+const pv = n => PRIV && isPerson(n) ? `<span class="pv">${esc(n)}</span>` : esc(n);
+const PV_STOP = new Set(['ETAL', 'ETUX', 'ETVIR', 'TRUSTEE', 'TTEE', 'ESTATE', 'EXEC', 'EXECUTOR', 'EXECUTRIX', 'INDIV', 'WIFE', 'HUSBAND', 'JR', 'SR', 'MRS', 'MISS', 'DECD', 'THE', 'AND', 'OF', 'SUCC', 'HEIRS', 'GUARDIAN']);
+function personTokens(names) {     // the words of individuals' names that mark a line on the scan as carrying one
+  const out = new Set();
+  (names || []).filter(isPerson).forEach(n => String(n).toUpperCase().split(/[^A-Z]+/).forEach(t => { if (t.length >= 4 && !PV_STOP.has(t)) out.add(t); }));
+  return out;
+}
+const hasToken = (text, toks) => { if (!toks || !toks.size) return false; const T = String(text || '').toUpperCase(); for (const t of toks) if (new RegExp('\\b' + t + '\\b').test(T)) return true; return false; };
+const parties = r => `<span class="parties">${(r.grantors || []).map(n => pv(nameCase(n))).join('; ') || '—'}<span class="arr">→</span>${(r.grantees || []).map(n => pv(nameCase(n))).join('; ') || '—'}</span>`;
 let RECMAP = null;
 
 function recRings(rings) { return {type: 'Polygon', coordinates: rings}; }
@@ -380,7 +394,7 @@ async function recResearch(h, county, apn, body) {
     const rows = R.rows.filter(r => (!F.lane || r.lane === F.lane) && (!F.part || r.portion === F.part) && (!F.stage || stageOf(r)[F.stage]));
     $('#rsRows').innerHTML = rows.map(r => { const s = stageOf(r); const src = r.source || {};
       return `<tr><td class="mono small">${esc(r.filed || '—')}</td><td>${esc(r.title || r.type)}<div class="small mute">${esc(r.lane)}${r.title && r.title !== r.type ? ' · indexed as ' + esc(r.type) : ''}</div></td>
-        <td class="small">${esc(r.grantors.slice(0, 2).join('; '))}${r.grantors.length > 2 ? ' …' : ''} → ${esc(r.grantees.slice(0, 2).join('; '))}${r.grantees.length > 2 ? ' …' : ''}</td>
+        <td class="small">${r.grantors.slice(0, 2).map(pv).join('; ')}${r.grantors.length > 2 ? ' …' : ''} → ${r.grantees.slice(0, 2).map(pv).join('; ')}${r.grantees.length > 2 ? ' …' : ''}</td>
         <td class="mono small">${r.volume ? esc(`${r.located.series || r.book} ${r.volume} p.${r.page}`) : esc('inst. ' + (r.inst_no || ''))}</td><td class="small">${esc(r.portion)}</td>
         <td title="${esc(LOC_T[r.located.status] || r.located.status)}">${['indexed', 'located', 'read', 'checked', 'tied'].map(k => dot(s[k])).join('')}<div class="small mute">${esc(STAGE_T[r.stage] || r.stage)}</div></td>
         <td class="small">${src.path ? esc(src.path.split('/').pop()) + ' p.' + esc((src.pdf_pages || []).length > 1 ? src.pdf_pages[0] + '–' + src.pdf_pages[src.pdf_pages.length - 1] : String(src.pdf_pages || '')) : `<span class="mute">${esc(LOC_T[r.located.status] || '')}</span>`}</td>
@@ -609,10 +623,11 @@ async function recArchive(county = 'Martin', mode, id, ...more) {
   if (L.q || L.kind || L.field) run();
 }
 
-function archImage(county, pg, boxes) {
+function archImage(county, pg, boxes, toks) {
   const img = `<img src="${archPage(county, pg.page_id)}.png" alt="page image: ${esc(pg.path || '')}, file page ${esc(String(pg.pos))}" style="width:100%;display:block">`;
   const W = pg.ocr_w || 1, H = pg.ocr_h || 1;
-  const hl = pg.rotated ? '' : (boxes || []).map(b => `<div class="hl ${b.kind}" style="left:${(b.x - 4) / W * 100}%;top:${(b.y - 4) / H * 100}%;width:${(b.w + 8) / W * 100}%;height:${(b.h + 8) / H * 100}%"></div>`).join('');
+  const blur = PRIV && !pg.rotated ? (pg.lines || []).filter(l => hasToken(l[5], toks)).map(l => `<div class="pvbox" style="left:${(l[0] - 6) / W * 100}%;top:${(l[1] - 6) / H * 100}%;width:${(l[2] + 12) / W * 100}%;height:${(l[3] + 12) / H * 100}%"></div>`).join('') : '';
+  const hl = blur + (pg.rotated ? '' : (boxes || []).map(b => `<div class="hl ${b.kind}" style="left:${(b.x - 4) / W * 100}%;top:${(b.y - 4) / H * 100}%;width:${(b.w + 8) / W * 100}%;height:${(b.h + 8) / H * 100}%"></div>`).join(''));
   return `<div class="rec-page" style="position:relative">${img}${hl}</div>` + (pg.rotated ? `<p class="small mute">This page was read turned ${pg.rotated}°; highlights are not drawn on it.</p>` : '');
 }
 
@@ -624,6 +639,8 @@ async function recArchiveDoc(county, docId, focus = null) {
   const v = $('#view');
   const d = await api(`/api/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(docId)}`);
   const pages = d.page_info || [];
+  const toks = personTokens([...(d.index || []).flatMap(e => [...(e.grantors || []), ...(e.grantees || [])])]);
+  const pvt = t => PRIV && hasToken(t, toks) ? `<span class="pv">${esc(t)}</span>` : esc(t);
   const title = d.title || (d.kind === 'unread' ? `Pages not read (${ARCH_STATUS[d.status] || d.status})` : 'Untitled instrument');
   v.innerHTML = recHeader(`${esc(county)} archive · ${esc(d.series)}`, esc(title),
       `${esc(d.path)} · file pages ${esc(String(d.first_page || '').split('#p')[1] || '?')}–${esc(String(d.last_page || '').split('#p')[1] || '?')} · boundary: ${esc(d.boundary_confidence || '—')} (${esc(d.boundary_start || '')}${d.boundary_end ? '; ' + esc(d.boundary_end) : ''}) · read quality ${fmt(d.ocr_conf, 0)}%`,
@@ -639,9 +656,9 @@ async function recArchiveDoc(county, docId, focus = null) {
           ${(r.findings || []).map(f => `<div class="rec-look rsItem" data-p="${esc(f.page_id || '')}" data-l="${esc((f.lines || []).join(','))}" style="cursor:pointer"><b>${esc(f.title)}</b><div class="small">“${esc(f.quote)}”</div><div class="small mute">${esc(f.why || '')}</div></div>`).join('')}</div>`).join('')}
         <div class="card"><div class="up" id="arTxH">Machine transcription of this page</div><p class="small mute" style="margin:4px 0 6px">What the reader took from the scan, line by line: the scan is the record. Click a line to find it on the page.</p><div id="arTx" class="rs-tx"></div></div>
         ${archDocLinks(county, d)}
-        <div class="card"><div class="up">Fields (${(d.fields || []).length})</div><p class="small mute" style="margin:4px 0 8px">Click a value to see it on the page. ✓ ✗ ? record your check of it — kept apart from the machine's reading, with every earlier check.</p>${(d.fields || []).map((f, i) => `<div class="rec-fieldrow arF" data-i="${i}" style="cursor:pointer"><span class="lab">${esc(f.key.replace(/_/g, ' '))}${f.detail && (f.detail.kind || f.detail.what || f.detail.acreage_kind || f.detail.shape) ? `<br><span class="small mute">${esc(f.detail.kind || f.detail.what || f.detail.acreage_kind || f.detail.shape)}</span>` : ''}${f.detail && f.detail.closure ? `<br><span class="small mute">closure ${esc(f.detail.closure)} over ${fmt(f.detail.perimeter_ft)} ft — ${esc(f.detail.reading || '')}</span>` : ''}</span><span class="v">${esc(f.value)}${f.value_iso ? ` <span class="small mute">(${esc(f.value_iso)})</span>` : ''}${f.detail && f.detail.parsed ? `<br><span class="small mute">${esc(Object.entries(f.detail.parsed).map(([k, x]) => k + ' ' + x).join(', '))}</span>` : ''}<span class="small arRv" data-t="field:${i}"></span></span><span class="small mute n">${fmt(f.ocr_conf)}%<br><span class="arChk" data-t="field:${i}" data-v="${esc(f.value)}" style="white-space:nowrap"><a class="ul" data-k="correct" title="correct as read">✓</a> <a class="ul" data-k="wrong" title="wrong: give the right value">✗</a> <a class="ul" data-k="unsure" title="cannot tell from the page">?</a></span></span></div>`).join('') || '<p class="small mute">none extracted</p>'}</div>
-        <div class="card"><div class="up">Clauses (${(d.clauses || []).length})</div>${(d.clauses || []).map((c, i) => `<div class="rec-look arC" data-i="${i}" style="cursor:pointer"><b>${esc(c.type.replace(/_/g, ' '))}</b>${c.detail && c.detail.fractions_as_written ? ` <span class="small">fractions as written: ${esc(c.detail.fractions_as_written.join(', '))}</span>` : ''}<div class="small">“${esc(c.text)}”</div></div>`).join('') || '<p class="small mute">none found</p>'}</div>
-        <details class="card"><summary class="up" style="cursor:pointer">Read text (${fmt((d.text || '').length)} characters)</summary><div class="rec-text" style="margin-top:8px;white-space:pre-wrap">${esc(d.text || '')}</div></details>
+        <div class="card"><div class="up">Fields (${(d.fields || []).length})</div><p class="small mute" style="margin:4px 0 8px">Click a value to see it on the page. ✓ ✗ ? record your check of it — kept apart from the machine's reading, with every earlier check.</p>${(d.fields || []).map((f, i) => `<div class="rec-fieldrow arF" data-i="${i}" style="cursor:pointer"><span class="lab">${esc(f.key.replace(/_/g, ' '))}${f.detail && (f.detail.kind || f.detail.what || f.detail.acreage_kind || f.detail.shape) ? `<br><span class="small mute">${esc(f.detail.kind || f.detail.what || f.detail.acreage_kind || f.detail.shape)}</span>` : ''}${f.detail && f.detail.closure ? `<br><span class="small mute">closure ${esc(f.detail.closure)} over ${fmt(f.detail.perimeter_ft)} ft — ${esc(f.detail.reading || '')}</span>` : ''}</span><span class="v">${pvt(f.value)}${f.value_iso ? ` <span class="small mute">(${esc(f.value_iso)})</span>` : ''}${f.detail && f.detail.parsed ? `<br><span class="small mute">${esc(Object.entries(f.detail.parsed).map(([k, x]) => k + ' ' + x).join(', '))}</span>` : ''}<span class="small arRv" data-t="field:${i}"></span></span><span class="small mute n">${fmt(f.ocr_conf)}%<br><span class="arChk" data-t="field:${i}" data-v="${esc(f.value)}" style="white-space:nowrap"><a class="ul" data-k="correct" title="correct as read">✓</a> <a class="ul" data-k="wrong" title="wrong: give the right value">✗</a> <a class="ul" data-k="unsure" title="cannot tell from the page">?</a></span></span></div>`).join('') || '<p class="small mute">none extracted</p>'}</div>
+        <div class="card"><div class="up">Clauses (${(d.clauses || []).length})</div>${(d.clauses || []).map((c, i) => `<div class="rec-look arC" data-i="${i}" style="cursor:pointer"><b>${esc(c.type.replace(/_/g, ' '))}</b>${c.detail && c.detail.fractions_as_written ? ` <span class="small">fractions as written: ${esc(c.detail.fractions_as_written.join(', '))}</span>` : ''}<div class="small">“${pvt(c.text)}”</div></div>`).join('') || '<p class="small mute">none found</p>'}</div>
+        <details class="card"><summary class="up" style="cursor:pointer">Read text (${fmt((d.text || '').length)} characters)</summary><div class="rec-text" style="margin-top:8px;white-space:pre-wrap">${PRIV ? (d.text || '').split('\n').map(pvt).join('\n') : esc(d.text || '')}</div></details>
         <div class="card small">${(d.neighbours || []).map(n => `<a class="ul" href="#/records/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(n.doc_id)}">${n.doc_id < docId ? '← ' : ''}${esc(n.title || n.kind)}${n.doc_id > docId ? ' →' : ''}</a>`).join(' · ') || ''}</div></div></div>`;
   const boxesFor = (pid, lines) => {
     const pg = pages.find(p => p.page_id === pid); if (!pg) return [];
@@ -650,11 +667,11 @@ async function recArchiveDoc(county, docId, focus = null) {
   };
   const show = (n, boxes) => {
     const pg = pages[n]; if (!pg) return;
-    $('#arImg').innerHTML = archImage(county, pg, boxes); $('#arCite').innerHTML = 'Source: ' + archCite(pg) + ` · <a class="ul" href="#/records/archive/${encodeURIComponent(county)}/page/${encodeURIComponent(pg.page_id)}">page record</a>`;
+    $('#arImg').innerHTML = archImage(county, pg, boxes, toks); $('#arCite').innerHTML = 'Source: ' + archCite(pg) + ` · <a class="ul" href="#/records/archive/${encodeURIComponent(county)}/page/${encodeURIComponent(pg.page_id)}">page record</a>`;
     v.querySelectorAll('.arPg').forEach(b => b.classList.toggle('pri', +b.dataset.n === n));
     const on = new Set((boxes || []).map(b => b.i));
     $('#arTxH').textContent = `Machine transcription of file page ${pg.pos}${pg.label ? ' (printed page ' + pg.label + ')' : ''}`;
-    $('#arTx').innerHTML = (pg.lines || []).map((l, i) => `<div class="rs-line ${on.has(i) ? 'on' : ''}" data-i="${i}">${esc(l[5] || '')}</div>`).join('') || `<p class="small mute">${esc(ARCH_STATUS[pg.status] || pg.status || 'no text read')}</p>`;
+    $('#arTx').innerHTML = (pg.lines || []).map((l, i) => `<div class="rs-line ${on.has(i) ? 'on' : ''} ${PRIV && hasToken(l[5], toks) ? 'pv' : ''}" data-i="${i}">${esc(l[5] || '')}</div>`).join('') || `<p class="small mute">${esc(ARCH_STATUS[pg.status] || pg.status || 'no text read')}</p>`;
     $('#arTx').querySelectorAll('.rs-line').forEach(e => e.onclick = () => { const L = pg.lines[+e.dataset.i]; show(n, [{x: L[0], y: L[1], w: L[2], h: L[3], kind: 'term', i: +e.dataset.i}]); });
     const first = $('#arTx').querySelector('.rs-line.on'); if (first) first.scrollIntoView({block: 'nearest'});
     const hb = $('#arImg').querySelector('.hl'); if (hb && focus) hb.scrollIntoView({block: 'center'});
@@ -698,7 +715,7 @@ function archDocLinks(county, d) {
   const tr = d.tracts || [];
   const shown = tr.filter(t => !['names_only', 'same_survey_only'].includes(t.status));
   const hidden = tr.length - shown.length;
-  return (idx.length ? `<div class="card"><div class="up">County index (${idx.length} entr${idx.length === 1 ? 'y' : 'ies'})</div>${idx.map(e => `<div class="rec-fieldrow"><span class="lab">${esc(e.type || '—')}${e.inst_no ? `<br><span class="small mute">Inst. ${esc(e.inst_no)}</span>` : ''}</span><span class="v">${esc((e.grantors || []).join('; '))} → ${esc((e.grantees || []).join('; '))}<br><span class="small mute">filed ${esc(e.filed || '—')} · ${esc(e.series || '')} Vol ${esc(e.volume || '')} Pg ${esc(e.page || '')} · ${esc(e.status === 'confirmed' ? 'a party named in the index is on the page' : 'page found by its number only')}</span></span><span class="small mute n">${esc(e.index_id.startsWith('IB-') ? 'index book' : 'return log')}</span></div>`).join('')}</div>`
+  return (idx.length ? `<div class="card"><div class="up">County index (${idx.length} entr${idx.length === 1 ? 'y' : 'ies'})</div>${idx.map(e => `<div class="rec-fieldrow"><span class="lab">${esc(e.type || '—')}${e.inst_no ? `<br><span class="small mute">Inst. ${esc(e.inst_no)}</span>` : ''}</span><span class="v">${(e.grantors || []).map(pv).join('; ')} → ${(e.grantees || []).map(pv).join('; ')}<br><span class="small mute">filed ${esc(e.filed || '—')} · ${esc(e.series || '')} Vol ${esc(e.volume || '')} Pg ${esc(e.page || '')} · ${esc(e.status === 'confirmed' ? 'a party named in the index is on the page' : 'page found by its number only')}</span></span><span class="small mute n">${esc(e.index_id.startsWith('IB-') ? 'index book' : 'return log')}</span></div>`).join('')}</div>`
       : `<div class="card small"><div class="up">County index</div>No index entry located for this instrument${d.kind === 'instrument' ? ' — listed among the instruments scanned but not indexed' : ''}.</div>`) +
     (notes.length ? `<div class="card small"><div class="up">Notes on the pages</div>${notes.map(n => `<div>· ${n}</div>`).join('')}</div>` : '') +
     `<div class="card"><div class="up">Land</div>${shown.map(t => `<div class="rec-look"><a class="ul" href="#/records/tract/${C}/${encodeURIComponent(t.apn)}/documents">${esc(t.apn)}</a> <span class="small"><b>${esc((ARCH_LINK[t.status] || t.status).split(' — ')[0])}</b> — ${esc((ARCH_LINK[t.status] || '').split(' — ').slice(1).join(' — '))}</span>

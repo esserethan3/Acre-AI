@@ -78,3 +78,6 @@ main#view:focus-visible{outline:none}   /* the view takes focus on every route c
 .rs-line.on{background:rgba(232,176,64,.35);outline:1px solid rgba(200,140,30,.6)}
 .rs-checked{border-left:3px solid var(--rec)}
 .rs-sec{background:rgba(232,176,64,.35);padding:0 3px;border-radius:2px}
+/* privacy for recordings: individuals' names blurred */
+.pv{filter:blur(4.5px);user-select:none}
+.pvbox{position:absolute;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);background:rgba(240,240,240,.25);border-radius:2px;pointer-events:none}

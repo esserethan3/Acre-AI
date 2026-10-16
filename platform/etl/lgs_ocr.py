@@ -604,6 +604,7 @@ def main() -> None:
     ap.add_argument("--reread", type=int, metavar="N", help="read again up to N partial pages an older pipeline left")
     ap.add_argument("--shard", help="k/n: this reader takes its share of the queue, so n readers can run on one machine")
     ap.add_argument("--prefetch", action="store_true", help="download the next file while this one is read")
+    ap.add_argument("--ids", help="a file of source ids, one a line: read only these (the files this machine claimed, lgs_claims.py)")
     a = ap.parse_args()
     if a.status:
         s = status(a.county); os.makedirs(out_dir(a.county), exist_ok=True)
@@ -619,6 +620,9 @@ def main() -> None:
     q = queue(a.county, a.only, shard)                                    # type: ignore[arg-type]
     if a.series:
         q = [r for r in q if r["series"] in a.series]
+    if a.ids:
+        mine = set(open(a.ids).read().split())
+        q = [r for r in q if r["source_id"] in mine]
     if a.max_files:
         q = q[:a.max_files]
     deadline = time.time() + a.hours * 3600

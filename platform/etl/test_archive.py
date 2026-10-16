@@ -274,5 +274,41 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
+# several machines: each claims files before reading them, and none reads a file another holds
+tmp = tempfile.mkdtemp()
+try:
+    import lgs_claims as C, datetime as _dt
+    rows = [{"source_id": f"S{i}", "path": f"OPR/OPR VOL {i}.pdf", "pages": 100, "format": "pdf"} for i in range(10)]
+    real_queue, real_out = O.queue, O.out_dir
+    O.queue = lambda county, only=None, shard=None: [r for r in rows if not os.path.exists(os.path.join(tmp, "done", r["source_id"]))]
+    O.out_dir = lambda county: os.path.join(tmp, "pages")
+    a = C.claim("Test", "vm", 1, 300); b = C.claim("Test", "pc", 1, 300)
+    ca = {x["source_id"] for x in json.load(open(os.path.join(C.claims_dir("Test"), "vm.json")))["files"]}
+    cb = {x["source_id"] for x in json.load(open(os.path.join(C.claims_dir("Test"), "pc.json")))["files"]}
+    check("two machines claim about the pages they can read, and no file twice",
+          a["claimed_files"] == 3 and b["claimed_files"] == 3 and not ca & cb and b["held_by_others"] == 3, (a, b, ca, cb))
+    os.makedirs(os.path.join(tmp, "done")); open(os.path.join(tmp, "done", "S0"), "w").close()
+    c = json.load(open(os.path.join(C.claims_dir("Test"), "vm.json")))
+    c["until"] = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(minutes=1)).isoformat(timespec="seconds")
+    json.dump(c, open(os.path.join(C.claims_dir("Test"), "vm.json"), "w"))
+    b2 = C.claim("Test", "pc", 1, 1000)
+    cb2 = [x["source_id"] for x in json.load(open(os.path.join(C.claims_dir("Test"), "pc.json")))["files"]]
+    check("a lapsed claim holds nothing: its unread files go to the next machine to claim, the read one to none",
+          "S1" in cb2 and "S0" not in cb2 and b2["held_by_others"] == 0, cb2)
+    late = json.load(open(os.path.join(C.claims_dir("Test"), "pc.json")))      # the same minute: vm's claim is a moment earlier
+    first = dict(late, machine="vm", at=(_dt.datetime.fromisoformat(late["at"]) - _dt.timedelta(seconds=5)).isoformat(timespec="seconds"),
+                 files=late["files"][:2])
+    json.dump(first, open(os.path.join(C.claims_dir("Test"), "vm.json"), "w"))
+    gave = C.settle("Test", "pc")
+    left = [x["source_id"] for x in json.load(open(os.path.join(C.claims_dir("Test"), "pc.json")))["files"]]
+    check("two claims of one file in the same minute: the later machine gives it up", gave == 2 and not set(left) & {x["source_id"] for x in first["files"]}, (gave, left))
+    parts = C.split([{"source_id": "a", "pages": 900}, {"source_id": "b", "pages": 100}, {"source_id": "c", "pages": 100}, {"source_id": "d", "pages": 700}], 2)
+    check("a claim is dealt to readers by pages", sorted(sum(x["pages"] for x in p) for p in parts) == [900, 900], parts)
+    C.release("Test", "pc")
+    check("a machine that stops gives up its claims", C.held_by_others("Test", "vm") == {})
+finally:
+    O.queue, O.out_dir = real_queue, real_out
+    shutil.rmtree(tmp, ignore_errors=True)
+
 print("\nall passed" if not FAILS else f"\n{len(FAILS)} failed")
 sys.exit(1 if FAILS else 0)

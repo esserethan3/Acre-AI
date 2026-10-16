@@ -9,6 +9,7 @@
 #     workers              workers per reader (default: vCPUs / readers, less one)
 #     hours                length of a round between commits (default 1)
 #     shutdown-when-done   "yes" (default) powers the VM off when the run ends, so it stops costing compute
+#     machine              its name in the claims other machines see (default: the instance name)
 # It runs at every boot; a VM stopped part way (a Spot VM preempted, say) continues where its last round
 # committed. The run itself is a systemd service, acre-archive: `journalctl -u acre-archive -f` follows it.
 set -u
@@ -22,6 +23,7 @@ NCPU=$(nproc)
 WORKERS=$(md workers $(( NCPU / READERS > 1 ? NCPU / READERS - 1 : 1 )))
 HOURS=$(md hours 1)
 SHUTDOWN=$(md shutdown-when-done yes)
+MACHINE=$(md machine "$(hostname -s)")
 LINK=$(md acre-lgs-link)
 TOKEN=$(md github-token)
 exec >> /var/log/acre-archive.log 2>&1
@@ -52,7 +54,7 @@ fi
 DONE_CMD=true
 [ "$SHUTDOWN" = "yes" ] && DONE_CMD="shutdown -h +2"
 systemd-run --unit=acre-archive --property=EnvironmentFile=/root/acre.env --property=WorkingDirectory=/opt/acre \
-  --setenv=HOME=/root --setenv=PATH=/opt/venv/bin:/usr/local/bin:/usr/bin:/bin --setenv=OMP_THREAD_LIMIT=1 \
+  --setenv=HOME=/root --setenv=PATH=/opt/venv/bin:/usr/local/bin:/usr/bin:/bin --setenv=OMP_THREAD_LIMIT=1 --setenv=ACRE_MACHINE="$MACHINE" \
   /bin/bash -c "platform/etl/lgs_bigrun.sh Martin $HOURS $READERS $WORKERS >> /var/log/acre-archive.log 2>&1; \
                 echo \"\$(date -u +%FT%TZ) run ended\" >> /var/log/acre-archive.log; $DONE_CMD"
 echo "$(date -u +%FT%TZ) started the acre-archive service"

@@ -175,11 +175,17 @@ are rebuilt from the committed results.
 
 ### On a machine with more processors
 
-The pages are independent of one another, so the run scales with processors. `lgs_bigrun.sh` runs several
-readers, each taking its share of the queue (`lgs_ocr.py --shard k/n`, by a hash of the file's id, so no file is
-read twice) and downloading its next file while it reads one (`--prefetch`); every round (an hour by default)
-it assembles, reconciles, links and scores, then commits and pushes. It stops when the queue is empty, or after
-two rounds that read nothing.
+The pages are independent of one another, so the run scales with processors, on one machine or several at once.
+`lgs_bigrun.sh` runs rounds (an hour by default). Each round the machine pulls the branch and claims the files it
+expects to read in the round (`lgs_claims.py`: `data/records/<county>/claims/<machine>.json`, sized by the pages an
+hour it measured in its last round), and pushes the claim before reading; other machines skip files under another's
+unexpired claim, and of two claims of one file in the same minute the earlier stands. The claim is dealt to the
+machine's readers by pages; each reader downloads its next file while it reads one (`--prefetch`). Then it
+assembles, reconciles, links and scores, commits and pushes. A claim lapses three quarters of an hour after its
+round, so a machine that goes away (a session ended, a computer switched off) holds its files only that long. A
+machine stops when the queue is empty, when what is left has been claimed by others for two hours, or after two
+rounds in which it read nothing, and gives up its claims as it stops. The run logs that every machine appends to
+merge by keeping both sides' lines (`.gitattributes`). `lgs_cycle.sh` is one such round with one reader.
 
     ACRE_LGS_LINK='<the share link>' platform/etl/lgs_bigrun.sh Martin 1 2 4      # 8 processors: 2 readers x 4 workers
     ACRE_LGS_LINK='<the share link>' platform/etl/lgs_bigrun.sh Martin 1 4 15     # 64 processors: 4 readers x 15 workers
@@ -193,8 +199,8 @@ the repository); a machine without them keeps the tract links already committed 
 and a GitHub token are given as instance metadata (`acre-lgs-link`, `github-token`), never kept in the
 repository; `readers` and `workers` size the run; the VM powers off when the run ends. A free-trial account
 allows 8 vCPUs at a time (`n2d-highcpu-8`, readers=2, workers=4: about twice this session's rate, around the
-clock); a paid account can use 64 (`n2d-highcpu-64`, readers=4, workers=15). Only one machine should read at a
-time: two would read the same files.
+clock); a paid account can use 64 (`n2d-highcpu-64`, readers=4, workers=15). Any other machine (a session like
+this one, an office computer) can read beside it with the same script and its own `ACRE_MACHINE` name.
 
 ## Known limits and what would change them
 

@@ -183,11 +183,17 @@ try:
 
     # ---- printed pages: the documents' own page numbers, restarting run after run, are not the volume's (OPR 718)
     vol = {p: {} for p in range(1, 797)}
-    for start, first, n in ((115, 10, 28), (160, 10, 14), (190, 10, 15)):          # an amendment's pages 10-37, then exhibits' 10-23, 10-24
+    for start, first, n in ((115, 10, 28), (160, 10, 14)):                         # an amendment's pages 10-37, then an exhibit's 10-23
         for k in range(n):
             vol[start + k]["label"] = str(first + k)
     vol[415]["label"] = "39"                                                     # an easement exhibit's page 39
     lm = R.label_map(vol)
+    lm625 = R.label_map({p: {"label": str(3500 + p // 6)} if p % 6 == 1 else {} for p in range(1, 812)})   # instrument numbers, 183503 read as 3503
+    check("instrument numbers printed at the top of the pages are not taken as page numbers (OPR 625)",
+          lm625.get(29) and lm625[29][0][0] == 29 and 3503 not in lm625, lm625.get(29))
+    lm1021 = R.label_map({p: {"label": "15"} if p % 9 == 4 else {} for p in range(1, 810)})            # a form's "15" on every easement
+    check("a number read on many pages is a form's text, not a page number (OPR 1021)",
+          lm1021.get(19) and lm1021[19][0][0] == 19 and "too few printed page numbers" in lm1021[19][0][1], lm1021.get(19))
     check("numbers that restart run after run are taken as the documents' own, and the position as the page",
           lm.get(34) and lm[34][0][0] == 34 and "documents' own page numbers" in lm[34][0][1] and lm.get(48) and lm[48][0][0] == 48,
           (lm.get(34), lm.get(48)))

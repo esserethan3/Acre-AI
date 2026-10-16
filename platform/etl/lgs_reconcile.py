@@ -92,8 +92,13 @@ def label_map(pages: dict) -> dict:
     missing, or unnumbered pages inserted) only the pages whose own reading is one character from the
     count from either side are numbered, and the rest are left without a number rather than guessed.
     In a volume where (almost) no number was read, the position is taken as the page, and the how says so."""
-    read = {pos: int(p["label"]) for pos, p in pages.items() if p.get("label") and str(p["label"]).isdigit() and int(p["label"]) > 0
+    most = 2 * max(max(pages, default=0), len(pages)) + 50   # a volume is one file: a number far past its pages is no page of it
+    read = {pos: int(p["label"]) for pos, p in pages.items() if p.get("label") and str(p["label"]).isdigit() and 0 < int(p["label"]) <= most
             and (len(str(p["label"])) >= 2 or pos <= 12)}  # past the first pages a lone digit is a fragment of the text, not a page number
+    # (the modern volumes print each instrument's number at the top of its pages: 183503 is read as 3503, and such numbers
+    # rise through the volume like page numbers; they are thousands, the volume's pages hundreds)
+    seen = collections.Counter(read.values())             # a page number is printed once in a volume: a number read on three
+    read = {pos: v for pos, v in read.items() if seen[v] < 3}   # pages or more is a form's own text (OPR 1021: "15" on 44 easements)
     out: dict = collections.defaultdict(list)
     if len(read) < max(3, 0.05 * len(pages)):
         for pos in pages:

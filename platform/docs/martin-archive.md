@@ -82,6 +82,13 @@ read, the volume is taken by position. OPR 718 (2019) had been counted by its do
 14-page special warranty deed was given 285 pages and 422 citations, and 37 of the volume's 90 index
 entries were anchored, none confirmed by a party on the page. Taken by position, all 90 are anchored and
 confirmed. Of the 70 volumes read when this rule was added, OPR 718 is the only one it changes.
+Two more kinds of number are not page numbers. The modern volumes print each instrument's number at the
+top of its pages (183503 read as 3503); such numbers rise through the volume like page numbers, but a
+volume is one file and its pages are hundreds, so a number more than twice the file's page count is set
+aside (OPR 625, 2018: 4 of its 142 index entries had been anchored, none confirmed; now 142 anchored,
+141 confirmed). And a page number is printed once in a volume: a number read on three pages or more is
+a form's own text (OPR 1021, 2024: "15" on 44 pipeline easements; 2 of 87 entries anchored before, 87
+now, 86 confirmed). Compared volume by volume against the rule before, no other volume changes.
 
 **Which book of that number.** The index books cite "book 42" for the Deed Records of 1937 and for the
 Oil and Gas Lease Records of 1966 alike. An entry is anchored in a volume only if its filing year falls

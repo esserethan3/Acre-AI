@@ -1,6 +1,6 @@
 {
  "pipeline": "pages-2",
- "built": "2026-10-16 03:25",
+ "built": "2026-10-16 15:24",
  "by_series": {
   "ACL": {
    "files": 22,
@@ -30,14 +30,14 @@
   "Deed Records": {
    "files": 330,
    "page_occurrences": 231941,
-   "files_done": 2,
-   "pages handwriting_unreadable": 607,
-   "pages image_mostly": 31,
+   "files_done": 5,
+   "pages handwriting_unreadable": 624,
+   "pages image_mostly": 32,
    "pages blank": 1,
-   "pages in progress": 0,
-   "pages awaiting": 230662,
-   "pages transcribed": 614,
-   "pages partial": 26
+   "pages in progress": 387,
+   "pages awaiting": 228427,
+   "pages transcribed": 2358,
+   "pages partial": 112
   },
   "Deed Trust": {
    "files": 32573,
@@ -115,14 +115,14 @@
   "Official Public Records": {
    "files": 1123,
    "page_occurrences": 899069,
-   "files_done": 27,
-   "pages transcribed": 20365,
-   "pages partial": 1148,
-   "pages handwriting_unreadable": 250,
-   "pages blank": 34,
-   "pages image_mostly": 34,
-   "pages in progress": 1308,
-   "pages awaiting": 875930
+   "files_done": 28,
+   "pages transcribed": 21083,
+   "pages partial": 1238,
+   "pages handwriting_unreadable": 279,
+   "pages blank": 35,
+   "pages image_mostly": 36,
+   "pages in progress": 769,
+   "pages awaiting": 875629
   },
   "Plats Vol 1-5": {
    "files": 35,
@@ -166,15 +166,15 @@
  "total": {
   "files": 52155,
   "page_occurrences": 1496730,
-  "pages in progress": 1308,
-  "pages awaiting": 1466165,
-  "files_done": 45,
-  "pages transcribed": 26222,
-  "pages handwriting_unreadable": 973,
-  "pages partial": 1959,
-  "pages image_mostly": 68,
+  "pages in progress": 1156,
+  "pages awaiting": 1463629,
+  "files_done": 49,
+  "pages transcribed": 28684,
+  "pages handwriting_unreadable": 1019,
+  "pages partial": 2135,
+  "pages image_mostly": 71,
   "files_not_paged": 477,
-  "pages blank": 35,
+  "pages blank": 36,
   "paged_files_unknown_count": 49347
  }
 }

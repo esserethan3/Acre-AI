@@ -65,14 +65,22 @@ range is listed as a possible instrument the index does not list (the review que
 no entry is located (pages before the first, volumes the indexes do not cover) the text decides: a title
 line or KNOW ALL MEN starts an instrument, a filing or recording stamp ends it, and a boundary without both
 is marked uncertain. The confidentiality notice printed at the head of modern instruments, and a
-citation of another record ("recorded in Volume 982, Page 99"), are not stamps.
+citation of another record ("recorded in Volume 982, Page 99"), are not stamps; a stamp read badly
+("INSTRUMENT No ... COUNTY CLERK", "A.D. 19 66 AT ... O'CLOCK") still is.
 
 **Printed page numbers.** The index cites a book's printed page. The numbers read off the pages are
 trusted where they form the longest chain rising with the position (a digit misread on a run of pages,
 452 for 152, cannot join it); between two trusted numbers whose difference equals the difference in
 position, the pages are numbered by count; a misread that fits the order but breaks the count is set
 aside. Where no numbers are printed (the modern OPR volumes) the position is the page, and the anchor
-says so.
+says so. Past a volume's first pages a lone digit is a fragment of the text, not a page number, and a
+volume where too few numbers were read is taken by position (OGL 42, 1966: 50 "numbers" read on 532
+pages, nearly all fragments; counting by them had put page 162 at position 496).
+
+**Which book of that number.** The index books cite "book 42" for the Deed Records of 1937 and for the
+Oil and Gas Lease Records of 1966 alike. An entry is anchored in a volume only if its filing year falls
+within three years of the volume's own years: the densest six-year run of the entries confirmed in it
+(an entry without a year takes its index book's years).
 
 **What is extracted.** Dates by kind (executed, acknowledged, filed, recorded, effective; the kind is the
 words near the date, or "kind not stated"), consideration as written (never called a price), money with
@@ -99,6 +107,29 @@ instrument's own stamp). "History by kind of interest" groups them (minerals and
 pooling, conveyances, financing, liens and claims, releases, easements, probate, court) with what each
 states in its own words: reservations, exceptions, royalty fractions as written, terms, each with its page. None of this is a title opinion: an instrument
 states what it states; whether it is in force today is not decided here.
+
+## Research packages
+
+A research package (`data/records/<county>/dossiers/<id>/`, `platform/portal/dossier.py`) is one property's
+register: `scope.json` names the land (section, block, survey words, abstract), its appraisal accounts
+with their roll values and source, where the research starts, the collections searched and the search's
+stated limits. The register is every county index entry whose legal description names the land, grouped
+into instruments, each with its stages kept apart (indexed, pages located, read, checked against the
+scan, tied by its own description), its source file and PDF pages, its citations both ways, and the gaps
+(volume not read, page not found, citation not located, search limits). `checks_source.json` holds the
+values compared with the page images, by whom and when; `platform/video/martin/checks.py` places them
+on page lines (or a box placed by hand where the transcription reads a stamp or handwriting poorly) and
+writes `checks.json` and `findings.json`. An index line can be checked too; where its land as written
+differs from the machine reading, the register carries the land as written and keeps the reading.
+`rrc.json` holds the Railroad Commission's wells, laterals, permits and P-16 tract tables as retrieved.
+
+The package exports as a ZIP (`/api/records/dossier/<county>/<id>/package.zip`): `index.html`,
+`register.csv`, `findings.csv`, `gaps.csv`, `scope.json`, `railroad_commission.json` and each located
+instrument's original page objects, taken from the volume, not re-rendered. The privacy mode (`?privacy=1`)
+blurs individuals' names wherever the portal prints them and covers the lines of a scan that carry one:
+the parties of the instrument, of every instrument the index places on its pages or the six before, of
+every instrument it cites or that cites it, notary lines, and covers placed by hand
+(`checks_source.json` `privacy_boxes`) over signatures the transcription does not read.
 
 ## Verification
 

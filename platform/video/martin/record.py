@@ -77,6 +77,10 @@ async def main():
                                             f"--force-device-scale-factor={DPR}", f"--window-size={W_CSS},{H_CSS + CHROME_PAD}", "--allow-file-access-from-files"])
         ctx = await br.new_context(no_viewport=True, color_scheme="dark", accept_downloads=True)
         await ctx.add_init_script(f"window.__SLOW = {SLOW};" + INIT)
+        # the film is about one Martin County section: the portal's statewide counters (the header's parcel count, the
+        # land records page's coverage tiles) are hidden in the recording; nothing else on the screen is changed
+        await ctx.add_init_script("document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); "
+                                  "s.textContent = '#indexLine, #rcStats { display: none !important }'; document.head.appendChild(s); });")
         page = await ctx.new_page()
         page.on("pageerror", lambda e: print("pageerror:", str(e)[:200], flush=True))
         r = Rec(page, None)

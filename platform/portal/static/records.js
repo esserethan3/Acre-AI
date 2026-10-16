@@ -92,7 +92,7 @@ async function recHome(tab) {
   const L = REC.last;
   const county = `<div><label for="rcCounty">County</label><input id="rcCounty" list="rcCounties" value="${esc(L.county || 'Travis')}"></div>`;
   const forms = {
-    abstract: `${county}<div><label for="rcAbs">Abstract</label><input id="rcAbs" value="${esc(L.abstract || '')}" placeholder="218"></div><div><label for="rcSur">Survey</label><input id="rcSur" value="${esc(L.survey || '')}" placeholder="Dowman"></div><div><label for="rcBlk">Block</label><input id="rcBlk" value="${esc(L.block || '')}" placeholder="41 T1S"></div><div><label for="rcSec">Section</label><input id="rcSec" value="${esc(L.section || '')}" placeholder="13"></div>`,
+    abstract: `${county}<div><label for="rcAbs">Abstract</label><input id="rcAbs" value="${esc(L.abstract || '')}" placeholder="number"></div><div><label for="rcSur">Survey</label><input id="rcSur" value="${esc(L.survey || '')}" placeholder="name"></div><div><label for="rcBlk">Block</label><input id="rcBlk" value="${esc(L.block || '')}" placeholder="block"></div><div><label for="rcSec">Section</label><input id="rcSec" value="${esc(L.section || '')}" placeholder="section"></div>`,
     parcel: `${county}<div style="grid-column:span 3"><label for="rcApn">Appraisal account or GEO ID</label><input id="rcApn" value="${esc(L.apn || '')}" placeholder="0456180304"></div>`,
     party: `${county}<div style="grid-column:span 3"><label for="rcParty">Grantor or grantee on a recorded instrument</label><input id="rcParty" value="${esc(L.party || '')}"></div>`,
     instrument: `${county}<div><label for="rcVol">Volume</label><input id="rcVol"></div><div><label for="rcPg">Page</label><input id="rcPg"></div><div><label for="rcInst">Instrument no.</label><input id="rcInst"></div>`,

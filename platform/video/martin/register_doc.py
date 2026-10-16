@@ -54,6 +54,8 @@ def main():
             vols = collections.Counter(g["detail"].split(" p.")[0] for g in gs)
             L += ["Instruments indexed against the section whose volume has not been read yet, by volume:", "",
                   ", ".join(f"{v} ({c})" for v, c in sorted(vols.items(), key=lambda x: (-x[1], x[0]))), ""]
+        elif k.startswith("citation"):
+            L += [f"- {g['row'].strip('|').replace('|', ' ', 1).replace('|', ' p.')}: cites {('instrument number ' if str(g.get('detail')).isdigit() else '') + str(g.get('detail'))}, not found in the instruments read" for g in gs] + [""]
         else:
             L += [f"- {g.get('detail') or g['row']}" for g in gs] + [""]
     L += ["## Oil and gas context", "", f"Railroad Commission of Texas, retrieved {reg['rrc']['retrieved']}: {reg['rrc']['wells_on_tract']} wells "

@@ -296,7 +296,7 @@ def register(county: str, did: str) -> dict:
             pinfo = dv.get("page_info") or []
             states = collections.Counter(p.get("status") for p in pinfo if p)
             row["source"] = {"path": dv.get("path"), "series": dv.get("series"), "pdf_pages": [int(p.split("#p")[1]) for p in dv.get("pages") or []],
-                             "page_ids": dv.get("pages") or [], "printed_pages": [p.get("label") for p in pinfo if p and p.get("label")]}
+                             "page_ids": dv.get("pages") or [], "printed_pages": [str(p["label"]) for p in pinfo if p and str(p.get("label") or "").isdigit() and len(str(p["label"])) >= 2]}   # a lone digit is a fragment of the text
             row["title"] = clean_title(dv.get("title")) or None
             row["read"] = {"pages": len(pinfo), "states": dict(states), "boundary": dv.get("boundary_confidence"),
                            "fields": len(dv.get("fields") or []), "clauses": len(dv.get("clauses") or [])}

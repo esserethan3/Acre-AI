@@ -1,6 +1,6 @@
 {
  "pipeline": "pages-2",
- "built": "2026-10-16 01:15",
+ "built": "2026-10-16 02:35",
  "by_series": {
   "ACL": {
    "files": 22,
@@ -30,12 +30,14 @@
   "Deed Records": {
    "files": 330,
    "page_occurrences": 231941,
-   "files_done": 1,
+   "files_done": 2,
    "pages handwriting_unreadable": 607,
    "pages image_mostly": 31,
    "pages blank": 1,
    "pages in progress": 0,
-   "pages awaiting": 231302
+   "pages awaiting": 230662,
+   "pages transcribed": 614,
+   "pages partial": 26
   },
   "Deed Trust": {
    "files": 32573,
@@ -96,12 +98,12 @@
   "OGL Records": {
    "files": 45,
    "page_occurrences": 26734,
-   "pages in progress": 0,
-   "pages awaiting": 26094,
-   "files_done": 1,
-   "pages transcribed": 584,
-   "pages partial": 54,
-   "pages handwriting_unreadable": 2
+   "pages in progress": 55,
+   "pages awaiting": 24337,
+   "files_done": 4,
+   "pages transcribed": 2109,
+   "pages partial": 225,
+   "pages handwriting_unreadable": 8
   },
   "OPR Index": {
    "files": 751,
@@ -164,12 +166,12 @@
  "total": {
   "files": 52155,
   "page_occurrences": 1496730,
-  "pages in progress": 769,
-  "pages awaiting": 1471257,
-  "files_done": 38,
-  "pages transcribed": 22018,
-  "pages handwriting_unreadable": 950,
-  "pages partial": 1636,
+  "pages in progress": 824,
+  "pages awaiting": 1468860,
+  "files_done": 42,
+  "pages transcribed": 24157,
+  "pages handwriting_unreadable": 956,
+  "pages partial": 1833,
   "pages image_mostly": 66,
   "files_not_paged": 477,
   "pages blank": 34,

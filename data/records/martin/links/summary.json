@@ -1,28 +1,28 @@
 {
- "built": "2026-10-16 01:38",
+ "built": "2026-10-16 02:35",
  "links": "links-1",
- "documents": 5386,
+ "documents": 6205,
  "citations": {
-  "instrument number: not_located": 1942,
-  "volume and page: not_read_yet": 11587,
-  "volume and page: other_county": 1432,
-  "volume and page: resolved": 177,
-  "volume and page: not_delivered": 400,
-  "volume and page: page_not_found": 152,
+  "instrument number: not_located": 2062,
+  "volume and page: not_read_yet": 11820,
+  "volume and page: other_county": 1479,
+  "volume and page: resolved": 256,
+  "volume and page: not_delivered": 403,
+  "volume and page: page_not_found": 154,
   "instrument number: resolved": 87
  },
  "tract_links": {
-  "same_survey_only": 3840,
-  "candidate": 3960,
-  "names_only": 7648,
-  "corroborated": 1893,
-  "conflict": 121
+  "same_survey_only": 5865,
+  "candidate": 4888,
+  "names_only": 8064,
+  "corroborated": 2129,
+  "conflict": 337
  },
  "review_queue": {
-  "instrument boundary uncertain": 37,
-  "possible instrument without an index entry": 295,
-  "citation not found in a volume read": 152,
-  "tract link: conflict": 121
+  "instrument boundary uncertain": 38,
+  "possible instrument without an index entry": 380,
+  "citation not found in a volume read": 154,
+  "tract link: conflict": 337
  },
  "tracts_considered": 460,
  "tract_links_kept_from_last_run": false,

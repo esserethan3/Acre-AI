@@ -1,10 +1,10 @@
 {
- "built": "2026-10-16 16:11",
+ "built": "2026-10-16 16:59",
  "index_entries": 347085,
  "by_status": {
-  "pending": 335326,
-  "confirmed": 7252,
-  "page_located": 3085,
+  "pending": 334124,
+  "confirmed": 8384,
+  "page_located": 3155,
   "no_reference": 741,
   "not_delivered": 566,
   "page_not_found": 115
@@ -15,29 +15,29 @@
   "district civil index: page_located": 96,
   "district civil index: page_not_found": 26,
   "district civil index: pending": 23642,
-  "index books: confirmed": 4220,
+  "index books: confirmed": 5345,
   "index books: no_reference": 617,
   "index books: not_delivered": 542,
-  "index books: page_located": 2931,
+  "index books: page_located": 3001,
   "index books: page_not_found": 3,
-  "index books: pending": 173497,
+  "index books: pending": 172302,
   "probate index: confirmed": 63,
   "probate index: not_delivered": 19,
   "probate index: page_located": 7,
   "probate index: page_not_found": 1,
   "probate index: pending": 6686,
-  "return logs: confirmed": 2911,
+  "return logs: confirmed": 2918,
   "return logs: no_reference": 124,
   "return logs: not_delivered": 4,
   "return logs: page_located": 51,
   "return logs: page_not_found": 85,
-  "return logs: pending": 131501
+  "return logs: pending": 131494
  },
- "volumes_read": 52,
+ "volumes_read": 55,
  "volumes_delivered": 1777,
  "scanned_without_index_entry": {
   "instrument divided by its text": 574,
-  "possible instrument start inside the range of an indexed one": 536
+  "possible instrument start inside the range of an indexed one": 562
  },
  "note": "entries stay pending until a candidate volume is read; an instrument without an index entry is counted among volumes read only"
 }

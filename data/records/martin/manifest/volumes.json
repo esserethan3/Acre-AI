@@ -1,5 +1,5 @@
 {
- "built": "2026-10-16 16:12",
+ "built": "2026-10-16 17:00",
  "series": {
   "ACL": {
    "delivered": 11,
@@ -1599,7 +1599,10 @@
       1945,
       1950
      ],
-     "years_read": null
+     "years_read": [
+      1919,
+      1951
+     ]
     },
     "58": {
      "delivered": [
@@ -1745,7 +1748,10 @@
       1953,
       1954
      ],
-     "years_read": null
+     "years_read": [
+      1931,
+      1954
+     ]
     },
     "71": {
      "delivered": [
@@ -8160,7 +8166,10 @@
       1992,
       1992
      ],
-     "years_read": null
+     "years_read": [
+      1959,
+      1992
+     ]
     },
     "25": {
      "delivered": [

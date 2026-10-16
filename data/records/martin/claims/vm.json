@@ -1,6 +1,32 @@
 {
 "machine": "vm",
-"at": "2026-10-16T15:24:43+00:00",
-"until": "2026-10-16T16:12:32+00:00",
-"files": []
+"at": "2026-10-16T16:12:47+00:00",
+"until": "2026-10-16T17:42:47+00:00",
+"files": [
+{
+"source_id": "Se7877ce50c40",
+"path": "Official Public Records/OPR Vol 24.pdf",
+"pages": 786
+},
+{
+"source_id": "S2138117856e0",
+"path": "Deed Records/DR Vol 57.pdf",
+"pages": 640
+},
+{
+"source_id": "S309b3a185043",
+"path": "Deed Records/DR Vol 70.pdf",
+"pages": 548
+},
+{
+"source_id": "S6c775d5c0fd0",
+"path": "Deed Records/DR Vol 90.pdf",
+"pages": 602
+},
+{
+"source_id": "Sab2060fc171f",
+"path": "Deed Records/DR Vol 97.pdf",
+"pages": 570
+}
+]
 }

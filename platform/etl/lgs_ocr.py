@@ -407,8 +407,20 @@ def queue(county: str, only: list[str] | None = None, shard: tuple[int, int] | N
         rows = [r for r in rows if r["path"] in only]
     rank = {s: i for i, s in enumerate(SERIES_ORDER)}
     started = {f.split(".")[0] for f in os.listdir(work_dir()) if f.endswith(".partial.jsonl")} if os.path.isdir(work_dir()) else set()
-    rows.sort(key=lambda r: (r["source_id"] not in started, rank.get(r["series"], 99), r["format"] != "pdf", r["path"]))   # files begun, first
+    first = priority(county)
+    # files on the priority list first (a property being researched), in its order; then files begun; then the series
+    rows.sort(key=lambda r: (first.get(r["source_id"], len(first)), r["source_id"] not in started, rank.get(r["series"], 99), r["format"] != "pdf", r["path"]))
     return [r for r in rows if not os.path.exists(result_path(county, r)) and in_shard(r["source_id"], shard)]
+
+
+def priority(county: str) -> dict:
+    """source_id -> place, from data/records/<county>/manifest/priority.txt (one source id a line, # for notes): the
+    volumes a property being researched needs, read before the rest of the queue by every machine."""
+    p = os.path.join(ROOT, "data", "records", county.lower(), "manifest", "priority.txt")
+    if not os.path.exists(p):
+        return {}
+    ids = [ln.split("#")[0].strip() for ln in open(p)]
+    return {sid: i for i, sid in enumerate(x for x in ids if x)}
 
 
 def counted_path(county: str) -> str:

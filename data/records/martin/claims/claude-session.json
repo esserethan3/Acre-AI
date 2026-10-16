@@ -1,27 +1,6 @@
 {
 "machine": "claude-session",
 "at": "2026-10-16T02:35:54+00:00",
-"until": "2026-10-16T04:05:54+00:00",
-"files": [
-{
-"source_id": "Sccf9f3b76fea",
-"path": "OGL Records/OGL Vol 30.pdf",
-"pages": 604
-},
-{
-"source_id": "S1364f83f5f8b",
-"path": "Official Public Records/OPR VOL 672.pdf",
-"pages": 806
-},
-{
-"source_id": "Sc245344f502a",
-"path": "Official Public Records/OPR VOL 856.pdf",
-"pages": 801
-},
-{
-"source_id": "S7f4ddf78994d",
-"path": "Official Public Records/OPR VOL 830.pdf",
-"pages": 840
-}
-]
+"until": "2026-10-16T03:25:41+00:00",
+"files": []
 }

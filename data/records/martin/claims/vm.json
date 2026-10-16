@@ -1,37 +1,6 @@
 {
 "machine": "vm",
 "at": "2026-10-16T15:24:43+00:00",
-"until": "2026-10-16T16:54:43+00:00",
-"files": [
-{
-"source_id": "S0f8e78ec1db6",
-"path": "Deed Records/DR Vol 93.pdf",
-"pages": 530
-},
-{
-"source_id": "Sede19f71a75f",
-"path": "OGL Records/OGL Vol 16.pdf",
-"pages": 638
-},
-{
-"source_id": "Se7fa7c5fa9df",
-"path": "OGL Records/OGL Vol 27.pdf",
-"pages": 552
-},
-{
-"source_id": "Sbe376f8fa63c",
-"path": "Official Public Records/OPR VOL 863.pdf",
-"pages": 798
-},
-{
-"source_id": "Se7877ce50c40",
-"path": "Official Public Records/OPR Vol 24.pdf",
-"pages": 786
-},
-{
-"source_id": "S2138117856e0",
-"path": "Deed Records/DR Vol 57.pdf",
-"pages": 640
-}
-]
+"until": "2026-10-16T16:12:32+00:00",
+"files": []
 }

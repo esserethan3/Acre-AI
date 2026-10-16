@@ -315,6 +315,8 @@ def register(county: str, did: str) -> dict:
             row["follow_ups"] = None
         ck = checks.get(doc_id or row["key"])
         row["checked"] = ck
+        if ck and not row.get("title"):                                 # no title read by machine: the type as checked on the scan
+            row["title"] = next((x["as_on_scan"] for x in ck.get("items") or [] if x.get("what") == "Instrument"), None)
         row["stage"] = ("checked" if ck else "read" if row.get("read") else "located" if st in ("confirmed", "page_located") else "indexed")
         out.append(row)
     summary = collections.Counter(r["stage"] for r in out)

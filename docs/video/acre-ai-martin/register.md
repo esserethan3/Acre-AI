@@ -39,22 +39,22 @@ An instrument can be indexed without its pages located, located without being re
 | 1948-11-03 | MINERAL DEED | DR 55 p.329 | DR Vol 55.pdf 329–330 | 960 acres | read | its own legal description names the property | 0 / 0 |
 | 1948-12-31 | MINERAL DEED | DR 55 p.575 | DR Vol 55.pdf 575 | N/2 & SW/4 | read | its own legal description names the property | 0 / 0 |
 | 1949-01-21 | MINERAL DEED | DR 55 p.638 | DR Vol 55.pdf 638–639 | N/2 OF SW/4 | read | its own legal description names the property | 0 / 0 |
-| 1958-10-18 | Rel. O&GL | OGL 30 p.23 | OGL Vol 30.pdf 23–24 | SW/4 | checked | placed by the county's index | 1 / 0 |
+| 1958-10-18 | RELEASE OF OIL AND GAS LEASE | OGL 30 p.23 | OGL Vol 30.pdf 23–24 | SW/4 | checked | placed by the county's index | 1 / 0 |
 | 1966-02-25 | OIL, GAS AND MINERAL LEASE | OGL 42 p.162 | OGL Vol 42.pdf 162–163 (163) | N/2 & SW/4 | checked | its own legal description names the property | 0 / 1 |
-| 1966-02-26 | OG+ML | OGL 42 p.167 | OGL Vol 42.pdf 167–169 (5) | N/2 & SW/4 | read | its own legal description names the property | 0 / 1 |
+| 1966-02-26 | OG+ML | OGL 42 p.167 | OGL Vol 42.pdf 167–169 | N/2 & SW/4 | read | its own legal description names the property | 0 / 1 |
 | 1966-03-08 | OIL, GAS AND MINERAL LEASE | OGL 42 p.186 | OGL Vol 42.pdf 186–187 | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
 | 1966-03-08 | OIL, GAS AND MINERAL LEASE | OGL 42 p.187 | OGL Vol 42.pdf 187–188 | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
 | 1966-03-08 | OIL, GAS AND MINERAL LEASE | OGL 42 p.184 | OGL Vol 42.pdf 184–185 | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
-| 1966-03-08 | OIL, GAS AND MINERAL LEASE | OGL 42 p.189 | OGL Vol 42.pdf 189–190 (4) | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
-| 1966-03-08 | OIL, GAS AND MINERAL LEASE | OGL 42 p.190 | OGL Vol 42.pdf 190–191 (4, 5) | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
+| 1966-03-08 | OIL, GAS AND MINERAL LEASE | OGL 42 p.189 | OGL Vol 42.pdf 189–190 | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
+| 1966-03-08 | OIL, GAS AND MINERAL LEASE | OGL 42 p.190 | OGL Vol 42.pdf 190–191 | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
 | 1966-03-08 | OIL, GAS AND MINERAL LEASE | OGL 42 p.183 | OGL Vol 42.pdf 183–184 | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
 | 1966-03-12 | OIL, CAS AND MINERAL LEASE | OGL 42 p.202 | OGL Vol 42.pdf 202–203 | N/2 AND SW/4 | read | its own legal description names the property | 1 / 1 |
 | 1966-03-12 | O,G+M L | OGL 42 p.208 | OGL Vol 42.pdf 208–210 | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
-| 1966-03-12 | OIL, GAS AND MINERAL LEASE | OGL 42 p.205 | OGL Vol 42.pdf 205–206 (4) | N/2 AND SW/4 | read | its own legal description names the property | 1 / 1 |
+| 1966-03-12 | OIL, GAS AND MINERAL LEASE | OGL 42 p.205 | OGL Vol 42.pdf 205–206 | N/2 AND SW/4 | read | its own legal description names the property | 1 / 1 |
 | 1966-03-23 | OIL, GAS AND MINERAL LEASE | OGL 42 p.259 | OGL Vol 42.pdf 259–260 | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
 | 1966-03-23 | OIL, GAS AND MINERAL LEASE | OGL 42 p.262 | OGL Vol 42.pdf 262–263 | N/2 AND SW/4 | read | its own legal description names the property | 0 / 1 |
 | 1966-04-13 | OIL, GAS AND MINERAL LEASE | OGL 42 p.344 | OGL Vol 42.pdf 344–346 | N/2 & SW/4 | read | placed by the county's index | 0 / 1 |
-| 1967-03-29 | RELEASE OF OIL, GAS, AND MINERAL LEASE | OGL 44 p.421 | OGL Vol 44.pdf 421–422 (4) | SE/4 | read | its own legal description names the property | 0 / 0 |
+| 1967-03-29 | RELEASE OF OIL, GAS, AND MINERAL LEASE | OGL 44 p.421 | OGL Vol 44.pdf 421–422 | SE/4 | read | its own legal description names the property | 0 / 0 |
 | 2022-04-07 | AMENDMENT TO OIL AND GAS LEASE | OPR 856 p.740 | OPR VOL 856.pdf 740–742 | NE/4 | read | its own legal description names the property | 2 / 0 |
 
 ## Gaps

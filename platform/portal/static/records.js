@@ -650,7 +650,8 @@ async function recArchiveDoc(county, docId, focus = null) {
   const toks = personTokens([...(d.index || []).flatMap(e => [...(e.grantors || []), ...(e.grantees || [])]), ...(d.page_parties || [])]);
   const pvt = t => PRIV && hasToken(t, toks) ? `<span class="pv">${esc(t)}</span>` : esc(t);
   const pvw = t => PRIV && toks.size ? esc(t).replace(new RegExp('\\b(' + [...toks].join('|') + ')\\b', 'gi'), m => `<span class="pv">${m}</span>`) : esc(t);   // the name's words only, in a sentence
-  const title = cleanTitle(d.title) || (d.kind === 'unread' ? `Pages not read (${ARCH_STATUS[d.status] || d.status})` : 'Untitled instrument');
+  const checkedType = ((((d.research || []).find(r => r.check) || {}).check || {}).items || []).find(x => x.what === 'Instrument');
+  const title = cleanTitle(d.title) || (checkedType ? checkedType.as_on_scan : '') || (d.kind === 'unread' ? `Pages not read (${ARCH_STATUS[d.status] || d.status})` : 'Untitled instrument');
   v.innerHTML = recHeader(`${esc(county)} archive · ${esc(d.series)}`, esc(title),
       `${esc(d.path)} · file pages ${esc(String(d.first_page || '').split('#p')[1] || '?')}–${esc(String(d.last_page || '').split('#p')[1] || '?')} · boundary: ${esc(d.boundary_confidence || '—')} (${esc(d.boundary_start || '')}${d.boundary_end ? '; ' + esc(d.boundary_end) : ''}) · read quality ${fmt(d.ocr_conf, 0)}%`,
       `<a class="ul" href="#/records/archive/${encodeURIComponent(county)}">← Archive search</a> <a class="ul" href="/api/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(docId)}.csv">Export fields (CSV) ↓</a>`) +

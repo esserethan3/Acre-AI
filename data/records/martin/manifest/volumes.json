@@ -1,5 +1,5 @@
 {
- "built": "2026-10-15 23:44",
+ "built": "2026-10-16 01:15",
  "series": {
   "ACL": {
    "delivered": 11,
@@ -19059,7 +19059,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      1997,
+      2024
+     ]
     },
     "1015": {
      "delivered": [
@@ -19070,7 +19073,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      1963,
+      2028
+     ]
     },
     "1016": {
      "delivered": [
@@ -19081,7 +19087,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      1997,
+      2027
+     ]
     },
     "1017": {
      "delivered": [
@@ -19092,7 +19101,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      1939,
+      2027
+     ]
     },
     "1018": {
      "delivered": [
@@ -19103,7 +19115,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      1934,
+      2024
+     ]
     },
     "1019": {
      "delivered": [
@@ -19114,7 +19129,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      1982,
+      2024
+     ]
     },
     "1020": {
      "delivered": [
@@ -19125,7 +19143,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      2004,
+      2027
+     ]
     },
     "1021": {
      "delivered": [
@@ -19136,7 +19157,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      2002,
+      2027
+     ]
     },
     "1022": {
      "delivered": [
@@ -19147,7 +19171,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      1970,
+      2025
+     ]
     },
     "1023": {
      "delivered": [
@@ -19158,7 +19185,10 @@
       2024,
       2024
      ],
-     "years_read": null
+     "years_read": [
+      1981,
+      2025
+     ]
     },
     "1024": {
      "delivered": [

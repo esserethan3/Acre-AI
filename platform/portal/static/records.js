@@ -277,9 +277,9 @@ async function recTract(county, apn, tab = 'overview') {
   const h = await api(recPath(county, apn) + recQS(county, apn));
   const s0 = (h.surveys || [])[0];
   const w = h.wells || {};
-  const TABS = [['overview', 'Overview'], ['water', 'Water'], ['documents', `Documents<span class="ct">${h.documents}</span>`], ['analysis', 'Analysis'], ['zones', 'Pay zones &amp; wells'], ['runsheet', 'Runsheet']];
+  const TABS = [['overview', 'Overview'], ...(h.dossier ? [['research', 'Research package']] : []), ['water', 'Water'], ['documents', `Documents<span class="ct">${h.documents}</span>`], ['analysis', 'Analysis'], ['zones', 'Pay zones &amp; wells'], ['runsheet', 'Runsheet']];
   v.innerHTML = recHeader(`Matched tract · ${h.county} County`, `${esc(h.survey_label || 'Account ' + apn)}`,
-      `Account <span class="mono">${esc(apn)}</span> · ${fmt(h.acres, 1)} acres${h.dsl_score != null ? ` · develop-and-sell-lots score <b>${fmt(h.dsl_score, 1)}</b>` : ''} · ${fmt(w.on_tract)} well${w.on_tract === 1 ? '' : 's'} on the tract ${src('rrc', 'RRC')}`,
+      `Account <span class="mono">${esc(apn)}</span> · ${fmt(h.acres, 1)} ${h.dossier ? 'legal acres on the appraisal roll' : 'acres'}${h.dsl_score != null && !h.dossier ? ` · develop-and-sell-lots score <b>${fmt(h.dsl_score, 1)}</b>` : ''} · ${fmt(w.on_tract)} well${w.on_tract === 1 ? '' : 's'} on the tract ${src('rrc', 'RRC')}`,
       `<a class="ul" href="${siteHash(h.county, apn)}">Site page →</a>`) +
     (h.source === 'sample' ? `<div class="rec-sample"><b>SAMPLE INSTRUMENTS</b> — no clerk records are loaded for ${esc(h.county)} County yet. The instruments on this tract are a fictitious set, watermarked and labelled, that shows how the desk works. They are not this tract's title. Surveys, parcels and wells are real. <a href="#" id="rcSampleOff">Hide the sample</a></div>` : '') +
     `<nav class="rec-tabs">${TABS.map(([k, t]) => `<a href="${recHash(county, apn, k)}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav><div id="rcBody"></div>`;
@@ -287,6 +287,7 @@ async function recTract(county, apn, tab = 'overview') {
   const body = $('#rcBody');
   if (tab === 'water') return recWater(h, county, apn, body);
   if (tab === 'documents') return recDocuments(h, county, apn, body);
+  if (tab === 'research' && h.dossier) return recResearch(h, county, apn, body);
   if (tab === 'analysis') return recAnalysis(h, county, apn, body);
   if (tab === 'zones') return recZones(h, county, apn, body);
   if (tab === 'runsheet') return recRunsheet(h, county, apn, body);
@@ -329,6 +330,60 @@ async function recOverview(h, county, apn, body) {
     m.addLayer({id: 'wells', type: 'circle', source: 'wells', paint: {'circle-radius': ['case', ['==', ['get', 'on'], 1], 5, 3.2], 'circle-color': ['match', ['get', 'st'], 'active', STATE_COL.active, 'permitted', STATE_COL.permitted, 'plugged or dry', STATE_COL['plugged or dry'], STATE_COL.other], 'circle-stroke-color': '#111', 'circle-stroke-width': 1}});
   }
   if ((h.surveys || [])[0]) recLabel(m, 'svyl', [{type: 'Feature', geometry: {type: 'Point', coordinates: centroid(h.surveys[0].rings)}, properties: {t: h.surveys[0].abstract}}], '#ffffff', 20);
+}
+
+/* ------------------------------------------------------------- research package --- */
+const STAGE_T = {indexed: 'Indexed', located: 'Pages located', read: 'Read', checked: 'Checked against the scan', tied: 'Tied by its own description'};
+const LOC_T = {confirmed: 'pages located, a party named in the index found on the page', page_located: 'pages located by the volume\'s printed page numbers',
+  page_not_found: 'the page was not found in the volume read', not_delivered: 'the volume is not in the delivery', pending: 'its volume is not read yet', no_reference: 'the index gives no volume and page'};
+function stageOf(r) {
+  const s = {indexed: true, located: ['confirmed', 'page_located'].includes(r.located.status), read: !!r.read, checked: !!r.checked,
+             tied: /own legal description/.test((r.tied || {}).status || '')};
+  return s;
+}
+async function recResearch(h, county, apn, body) {
+  body.innerHTML = '<p class="mute">Building the research register…</p>';
+  const R = await api(`/api/records/dossier/${encodeURIComponent(county)}/${encodeURIComponent(h.dossier.id)}`);
+  const C = encodeURIComponent(county), sc = R.scope;
+  const counts = {indexed: 0, located: 0, read: 0, checked: 0, tied: 0};
+  R.rows.forEach(r => { const s = stageOf(r); Object.keys(counts).forEach(k => { if (s[k]) counts[k]++; }); });
+  const lanes = [...new Set(R.rows.map(r => r.lane))];
+  const parts = [...new Set(R.rows.map(r => r.portion))].sort((a, b) => (R.rows.filter(r => r.portion === b).length - R.rows.filter(r => r.portion === a).length));
+  const F = {lane: null, part: null, stage: null};
+  body.innerHTML = `<div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start">
+    <div class="card"><div class="up">Research package · ${esc(sc.title)}</div>
+      <p class="small" style="margin:6px 0 10px">${esc(sc.research_start)}</p>
+      <table class="tbl small"><thead><tr><th>Appraisal account</th><th class="n">Legal acres</th><th class="n">Market value</th><th>Category</th></tr></thead><tbody>
+      ${sc.apns.map(a => `<tr><td class="mono">${esc(a.apn)}</td><td class="n">${fmt(a.legal_acres, 2)}</td><td class="n">$${fmt(a.market_value)}</td><td>real property (surface), 2026 roll</td></tr>`).join('')}</tbody></table>
+      <p class="small mute" style="margin-top:6px">${esc(sc.appraisal_source)}</p></div>
+    <div class="card"><div class="up">Collections searched</div>${sc.collections.map(c => `<div class="small" style="margin:4px 0"><b>${esc(c.name)}</b> <span class="mute">· ${esc(c.coverage)}</span></div>`).join('')}
+      <p class="small mute" style="margin-top:8px">${esc(R.note || '')}</p></div></div>
+    <div class="card" style="margin-top:16px"><div class="up">${fmt(R.summary.instruments)} instruments from ${fmt(R.summary.index_entries)} index entries naming the section</div>
+      <div class="rs-pipe">${Object.keys(counts).map(k => `<button class="rs-stage" data-s="${k}"><b>${fmt(counts[k])}</b><span>${esc(STAGE_T[k])}</span></button>`).join('<span class="rs-arrow">→</span>')}</div>
+      <div class="row" style="flex-wrap:wrap;gap:6px;margin:10px 0"><span class="small mute">Kind of interest</span>${lanes.map(l => `<a class="chip rsLane" data-v="${esc(l)}">${esc(l)} ${R.rows.filter(r => r.lane === l).length}</a>`).join('')}</div>
+      <div class="row" style="flex-wrap:wrap;gap:6px;margin:0 0 10px"><span class="small mute">Part of the section</span>${parts.slice(0, 8).map(l => `<a class="chip rsPart" data-v="${esc(l)}">${esc(l)} ${R.rows.filter(r => r.portion === l).length}</a>`).join('')}
+        <span style="flex:1"></span><a class="ul small" href="/api/records/dossier/${C}/${encodeURIComponent(R.id)}/register.csv">Register (CSV) ↓</a> <a class="ul small" id="rsZip" href="/api/records/dossier/${C}/${encodeURIComponent(R.id)}/package.zip">Research package (ZIP) ↓</a></div>
+      <div class="tbl" style="max-height:640px;overflow:auto"><table><thead><tr><th>Filed</th><th>Instrument</th><th>Parties</th><th>Recorded at</th><th>Part (as indexed)</th><th>Stage</th><th>Source pages</th><th></th></tr></thead><tbody id="rsRows"></tbody></table></div></div>
+    <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start">
+      <div class="card"><div class="up">Findings (${R.findings.length})</div>${R.findings.map(f => `<div class="rec-look"><b>${esc(f.title)}</b><div class="small">“${esc(f.quote)}”</div><div class="small mute">${esc(f.why || '')}</div>
+        <div class="small">${f.doc_id ? `<a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(f.doc_id)}${f.page_id ? '/hl/' + encodeURIComponent(f.page_id) + '/' + (f.lines || []).join(',') : ''}">Open the page →</a>` : ''} <span class="mute">${esc(f.check || '')}</span></div></div>`).join('') || '<p class="small mute">No findings are recorded for this property yet.</p>'}</div>
+      <div class="card"><div class="up">Gaps (${R.gaps.length})</div>${Object.entries(R.gaps.reduce((a, g) => { (a[g.kind] = a[g.kind] || []).push(g); return a; }, {})).map(([k, gs]) => `<details class="rec-look"><summary><b>${esc(k)}</b> · ${gs.length}</summary>${gs.slice(0, 40).map(g => `<div class="small mono">${esc(g.detail || '')}</div>`).join('')}</details>`).join('') || '<p class="small mute">none</p>'}</div></div>`;
+  const dot = on => `<span class="rs-dot ${on ? 'on' : ''}"></span>`;
+  const draw = () => {
+    const rows = R.rows.filter(r => (!F.lane || r.lane === F.lane) && (!F.part || r.portion === F.part) && (!F.stage || stageOf(r)[F.stage]));
+    $('#rsRows').innerHTML = rows.map(r => { const s = stageOf(r); const src = r.source || {};
+      return `<tr><td class="mono small">${esc(r.filed || '—')}</td><td>${esc(r.title || r.type)}<div class="small mute">${esc(r.lane)}${r.title && r.title !== r.type ? ' · indexed as ' + esc(r.type) : ''}</div></td>
+        <td class="small">${esc(r.grantors.slice(0, 2).join('; '))}${r.grantors.length > 2 ? ' …' : ''} → ${esc(r.grantees.slice(0, 2).join('; '))}${r.grantees.length > 2 ? ' …' : ''}</td>
+        <td class="mono small">${r.volume ? esc(`${r.located.series || r.book} ${r.volume} p.${r.page}`) : esc('inst. ' + (r.inst_no || ''))}</td><td class="small">${esc(r.portion)}</td>
+        <td title="${esc(LOC_T[r.located.status] || r.located.status)}">${['indexed', 'located', 'read', 'checked', 'tied'].map(k => dot(s[k])).join('')}<div class="small mute">${esc(STAGE_T[r.stage] || r.stage)}</div></td>
+        <td class="small">${src.path ? esc(src.path.split('/').pop()) + ' p.' + esc((src.pdf_pages || []).length > 1 ? src.pdf_pages[0] + '–' + src.pdf_pages[src.pdf_pages.length - 1] : String(src.pdf_pages || '')) : `<span class="mute">${esc(LOC_T[r.located.status] || '')}</span>`}</td>
+        <td>${r.located.doc_id ? `<a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(r.located.doc_id)}">Open →</a>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="8" class="mute">No instrument matches.</td></tr>';
+  };
+  const toggle = (sel, key) => body.querySelectorAll(sel).forEach(a => a.onclick = e => { e.preventDefault(); F[key] = F[key] === a.dataset.v ? null : a.dataset.v;
+    body.querySelectorAll(sel).forEach(b => b.classList.toggle('on', b.dataset.v === F[key])); draw(); });
+  toggle('.rsLane', 'lane'); toggle('.rsPart', 'part');
+  body.querySelectorAll('.rs-stage').forEach(b => b.onclick = () => { F.stage = F.stage === b.dataset.s ? null : b.dataset.s; body.querySelectorAll('.rs-stage').forEach(x => x.classList.toggle('on', x.dataset.s === F.stage)); draw(); });
+  draw();
 }
 
 async function recDocuments(h, county, apn, body) {

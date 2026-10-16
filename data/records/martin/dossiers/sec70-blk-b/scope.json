@@ -1,0 +1,88 @@
+{
+ "id": "sec70-blk-b",
+ "county": "Martin",
+ "title": "Section 70, Block B, Bauer & Cockrell Survey, Abstract 346",
+ "survey": {
+  "abstract": "A-346",
+  "survey": "BAUER & COCKRELL",
+  "block": "B",
+  "section": "70"
+ },
+ "match": {
+  "section": "70",
+  "block": "B",
+  "abstract": "346",
+  "survey_words": [
+   "B&C",
+   "B+C",
+   "B & C",
+   "BAUER",
+   "BC SURVEY",
+   "BB&S",
+   "B-E",
+   "BRC",
+   "BLK SUR"
+  ]
+ },
+ "apns": [
+  {
+   "apn": "00600-00070-00100-000000",
+   "legal_acres": 447.91,
+   "market_value": 67140.0,
+   "land_value": 67140.0,
+   "drawn_acres": 638.1,
+   "legal_on_roll": "SEC B BAUER &COCKRELL"
+  },
+  {
+   "apn": "00600-00070-00100-000002",
+   "legal_acres": 59.03,
+   "market_value": 7800.0,
+   "land_value": 7800.0,
+   "drawn_acres": 638.1,
+   "legal_on_roll": "SEC B BAUER & COCKRELL"
+  },
+  {
+   "apn": "00600-00070-00100-000008",
+   "legal_acres": 59.03,
+   "market_value": 7800.0,
+   "land_value": 7800.0,
+   "drawn_acres": 638.1,
+   "legal_on_roll": "SEC B BAUER & COCKRELL"
+  }
+ ],
+ "appraisal_source": "StratMap Land Parcels 2026 (Texas Geographic Information Office), which publishes the Martin County Appraisal District's 2026 roll values. Market and land value are the district's values for the account's real property (the surface); mineral interests are appraised separately and are not in this source. StratMap draws all three accounts on the full section boundary.",
+ "research_start": "Every entry of the Martin County index books (1883-1992) and the clerk's return logs and numeric indexes (1993 to August 2026) whose legal description names Section 70 of Block B of the Bauer & Cockrell Survey (or Abstract 346), as those indexes were read; then every instrument those entries point to, and every instrument those instruments cite.",
+ "collections": [
+  {
+   "name": "Index books (grantor/grantee, DIRECT and REVERSE)",
+   "coverage": "1883-1992",
+   "path": "Index Books/"
+  },
+  {
+   "name": "Return logs and numeric indexes (OPR Index, Updated OPR Indexes)",
+   "coverage": "1993 to August 2026",
+   "path": "OPR Index/"
+  },
+  {
+   "name": "Deed Records volumes",
+   "coverage": "DR 1-325",
+   "path": "Deed Records/"
+  },
+  {
+   "name": "Oil and Gas Lease Records volumes",
+   "coverage": "OGL 1-45",
+   "path": "OGL Records/"
+  },
+  {
+   "name": "Official Public Records volumes",
+   "coverage": "OPR 1-1123 (1985 to August 2026)",
+   "path": "Official Public Records/"
+  },
+  {
+   "name": "Railroad Commission of Texas: well locations, horizontal laterals, drilling permits (W-1)",
+   "coverage": "as served on the date retrieved",
+   "path": "gis.rrc.texas.gov, webapps2.rrc.texas.gov"
+  }
+ ],
+ "not_a_title_opinion": "A machine-assembled research register of recorded instruments, not a title opinion or a certified title search. What an instrument states is not a finding of present ownership, lease status or balance."
+}

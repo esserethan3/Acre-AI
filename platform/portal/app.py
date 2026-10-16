@@ -56,6 +56,7 @@ import encumbrances                                                       # noqa
 import landrecords                                                        # noqa: E402
 import instruments                                                        # noqa: E402
 import docarchive                                                         # noqa: E402
+import dossier                                                            # noqa: E402
 import waterdesk                                                          # noqa: E402
 import changes                                                            # noqa: E402
 import offers                                                             # noqa: E402
@@ -3159,6 +3160,9 @@ def records_tract(request: Request, county: str, apn: str, sample: int = 0):
         chips[r["chip"]] = chips.get(r["chip"], 0) + 1
     h.update({"documents": len(t["instruments"]), "chips": chips, "source": t["source"], "sample_available": t["sample_available"],
               "clerk_loaded": t["clerk_loaded"], "probate": len(t.get("probate") or []), "court": len(t.get("court") or [])})
+    ds = dossier.for_apn(rec["parcel.county"], apn)
+    if ds:
+        h["dossier"] = {"id": ds["id"], "title": ds["title"], "apns": ds["apns"], "appraisal_source": ds.get("appraisal_source")}
     return h
 
 
@@ -3276,6 +3280,40 @@ async def archive_by_index(request: Request, county: str):
     ids = [str(i) for i in (body.get("ids") or [])][:20000]
     docarchive.build(c)
     return docarchive.by_index(c, ids)
+
+
+_DOSSIER_CACHE: dict = {}
+
+
+def _dossier(county: str, did: str) -> dict:
+    """A property's research register, rebuilt when the archive, the reconciliation or the dossier's own files change."""
+    d = dossier.dossier_dir(county, did)
+    if not os.path.exists(os.path.join(d, "scope.json")):
+        raise HTTPException(404, "no such research package")
+    docarchive.build(county)
+    files = [os.path.join(d, f) for f in sorted(os.listdir(d))] + [docarchive.db_path(county),
+             os.path.join(ROOT, "cad_local", "reconcile", f"{county}.index_links_all.jsonl.gz")]
+    stamp = tuple(os.path.getmtime(f) if os.path.exists(f) else None for f in files)
+    hit = _DOSSIER_CACHE.get((county, did))
+    if hit and hit[0] == stamp:
+        return hit[1]
+    reg = dossier.register(county, did)
+    _DOSSIER_CACHE[(county, did)] = (stamp, reg)
+    return reg
+
+
+@app.get("/api/records/dossier/{county}/{did}")
+def records_dossier(request: Request, county: str, did: str):
+    current(request)
+    return _dossier(_arch_county(county), did)
+
+
+@app.get("/api/records/dossier/{county}/{did}/register.csv")
+def records_dossier_csv(request: Request, county: str, did: str):
+    current(request)
+    reg = _dossier(_arch_county(county), did)
+    return PlainTextResponse(dossier.register_csv(reg), media_type="text/csv",
+                             headers={"Content-Disposition": f'attachment; filename="{did}-register.csv"'})
 
 
 @app.get("/api/archive/{county}/review")

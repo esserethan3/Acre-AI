@@ -77,3 +77,4 @@ main#view:focus-visible{outline:none}   /* the view takes focus on every route c
 .rs-line:hover{background:var(--panel2,#f4f6f8)}
 .rs-line.on{background:rgba(232,176,64,.35);outline:1px solid rgba(200,140,30,.6)}
 .rs-checked{border-left:3px solid var(--rec)}
+.rs-sec{background:rgba(232,176,64,.35);padding:0 3px;border-radius:2px}

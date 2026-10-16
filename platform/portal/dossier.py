@@ -206,7 +206,7 @@ def register(county: str, did: str) -> dict:
         for x in (r.get("follow_ups") or {}).get("cites") or []:
             if x["status"] not in ("resolved", "other_county"):
                 gaps.append({"kind": f"citation {x['status'].replace('_', ' ')}", "row": r["key"], "detail": x["as_written"]})
-    return {"id": did, "scope": scope, "rows": out, "findings": findings, "gaps": gaps,
+    return {"id": did, "scope": scope, "rows": out, "findings": findings, "gaps": gaps, "rrc": _json(os.path.join(d, "rrc.json"), None),
             "summary": {"instruments": len(out), "index_entries": len(rows), "by_stage": dict(summary),
                         "by_lane": dict(collections.Counter(r["lane"] for r in out))},
             "stages": STAGES, "note": scope.get("not_a_title_opinion")}
@@ -322,6 +322,8 @@ def package(county: str, reg: dict, portal_base: str = "") -> bytes:
             gw.writerow([g["kind"], g["row"], g.get("detail") or ""])
         zf.writestr("gaps.csv", gb.getvalue())
         zf.writestr("scope.json", json.dumps(sc, indent=1))
+        if reg.get("rrc"):
+            zf.writestr("railroad_commission.json", json.dumps(reg["rrc"], indent=1))
         stage_n = {k: sum(1 for r in rows if (k == "indexed") or (k == "located" and r["located"]["status"] in ("confirmed", "page_located"))
                           or (k == "read" and r.get("read")) or (k == "checked" and r.get("checked"))
                           or (k == "tied" and "own legal description" in (r["tied"] or {}).get("status", ""))) for k in ("indexed", "located", "read", "checked", "tied")}
@@ -356,6 +358,10 @@ td,th{{border-bottom:1px solid #dde3e8;padding:5px 6px;text-align:left;vertical-
 <p>{''.join(f'<span class="k"><b>{n}</b>{esc(k)}</span>' for k, n in stage_n.items())}</p>
 <p><small>Stages are kept apart: an instrument can be indexed without its pages located, located without being read, read without its values
 checked against the scan, and named by the index without its own description being matched yet.</small></p>
+<h2>Oil and gas context (Railroad Commission of Texas, retrieved {esc((reg.get('rrc') or {}).get('retrieved') or 'not retrieved')})</h2>
+<table><tr><th>API</th><th>Where</th><th>Operator</th><th>Lease / well</th><th>Profile</th><th>Completed</th><th>Acreage designation (P-16): wells whose acreage it carries</th></tr>
+{''.join(f"<tr><td>{esc(w['api10'])}</td><td>{'on the section' if w['on_tract'] else 'lateral under the section'}</td><td>{esc(w.get('operator') or '')}</td><td>{esc((w.get('lease') or '') + ' ' + (w.get('well_no') or ''))}</td><td>{esc(w.get('profile') or '')} {esc(w.get('horizontal') or '')}</td><td>{esc(w.get('completed') or '')}</td><td>{esc('; '.join(c['lease'] + ' #' + c['well_no'] + ' (' + c['api'] + ')' for c in ((w.get('p16') or {}).get('wells_carried') or [])))}</td></tr>" for w in ((reg.get('rrc') or {}).get('wells') or []))}</table>
+<p><small>{esc((reg.get('rrc') or {}).get('note') or '')}</small></p>
 <h2>Findings</h2><ol>{fs or '<li>none recorded</li>'}</ol>
 <h2>Gaps</h2><ul>{''.join(f'<li>{esc(k)}: {n}</li>' for k, n in gaps.items()) or '<li>none</li>'}</ul><p><small>Listed one by one in gaps.csv. Resolving every identified reference does not prove that no unindexed, undelivered or later record exists.</small></p>
 <h2>Register ({len(rows)} instruments from {reg['summary']['index_entries']} index entries)</h2>
@@ -363,3 +369,52 @@ checked against the scan, and named by the index without its own description bei
 </body></html>"""
         zf.writestr("index.html", page)
     return z.getvalue()
+
+
+# ---------------------------------------------------------------------------------- oil and gas context ---
+def rrc_context(county: str, did: str) -> dict:
+    """The Railroad Commission's records for the property, as served on the day retrieved: the wells located on it,
+    the horizontal laterals under it, each well's drilling permit (operator, lease name, field, profile, dates),
+    and, for allocation wells, the tract table of the acreage designation (Form P-16), which lists the leases and
+    wells whose acreage the well carries. Written to rrc.json in the dossier; nothing here is a finding of what
+    any lease covers or who owns the minerals."""
+    import datetime, subprocess, tempfile, urllib.request
+    import landrecords as L
+    sc = json.load(open(os.path.join(dossier_dir(county, did), "scope.json")))
+    apn = sc["apns"][0]["apn"]
+    w = L.wells_around(county, apn, radius_mi=0.0)
+    on = [x for x in w["wells"] if x["on_tract"]]
+    lats = w.get("laterals") or []
+    apis = sorted({x["api"] for x in on if x.get("api")} | {x["api"] for x in lats if x.get("api")})
+    wells = []
+    for a in apis:
+        p = L.permit(a) or {}
+        s = L.well_summary(p)
+        rec = {"api10": L.api10(a), "on_tract": any(x.get("api") == a for x in on), "lateral_under": any(x.get("api") == a for x in lats),
+               "rrc_symbol": next((x["status"] for x in on if x.get("api") == a), None), **{k: s.get(k) for k in ("operator", "lease", "well_no", "profile", "spud", "completed", "issued", "total_depth_ft")},
+               "fields": [f.get("field") for pm in p.get("permits") or [] for f in pm.get("fields") or []][:3],
+               "surface_survey": ((p.get("permits") or [{}])[0].get("survey") or {}), "horizontal": (p.get("permits") or [{}])[0].get("horizontal"),
+               "p16": None}
+        p16 = next((at for pm in p.get("permits") or [] for at in pm.get("attachments") or [] if at.get("type") == "P-16"), None)
+        if p16 and rec.get("horizontal") == "Allocation":
+            try:
+                with tempfile.TemporaryDirectory() as tmp:
+                    f = os.path.join(tmp, "p16.pdf")
+                    req = urllib.request.Request(p16["url"], headers={"User-Agent": "Mozilla/5.0 (records research)"})
+                    open(f, "wb").write(urllib.request.urlopen(req, timeout=90).read())
+                    txt = subprocess.run(["pdftotext", "-layout", f, "-"], capture_output=True, text=True, timeout=60).stdout
+                tracts = [{"tract": m.group(1), "id": m.group(2), "beginning_acres": float(m.group(3)), "allocated_acres": float(m.group(4))}
+                          for m in re.finditer(r"^\s*([A-H])\s+(\S+)\s+\S+\s+([\d.]+)\s+([\d.]+)\s+[\d.]+", txt, re.M)]
+                carried = [{"rrc_lease": m.group(1), "lease": m.group(2).strip(), "api": m.group(3), "well_no": m.group(4), "acres": float(m.group(5))}
+                           for m in re.finditer(r"^\s*(\d{4,6})\s+(.+?)\s+(317-\d{5})\s+(\S+)\s+(?:Vert\.|Horiz\.|Dir\.)\s+([\d.]+)", txt, re.M)]
+                rec["p16"] = {"url": p16["url"], "file": p16.get("file"), "tracts": tracts, "wells_carried": carried}
+            except Exception as e:                                                  # noqa: BLE001 - recorded as not read
+                rec["p16"] = {"url": p16["url"], "error": f"{type(e).__name__}: {e}"[:200]}
+        wells.append(rec)
+    out = {"retrieved": datetime.date.today().isoformat(), "apn": apn, "wells": wells,
+           "laterals_under": len(lats), "wells_on_tract": len(on),
+           "sources": ["RRC public map service (well locations, horizontal lateral lines)", "RRC drilling permit query (W-1) and its attachments, webapps2.rrc.texas.gov / webapps.rrc.texas.gov"],
+           "note": "Regulatory records: operator, lease name, field and acreage as the Commission holds them on the date retrieved. A well on or "
+                   "under the section does not show that any instrument in the register covers it, and a lease's or unit's production is not one tract's."}
+    json.dump(out, open(os.path.join(dossier_dir(county, did), "rrc.json"), "w"), indent=1)
+    return out

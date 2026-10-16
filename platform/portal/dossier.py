@@ -142,6 +142,26 @@ def _reconcile(county: str) -> dict:
 _REC_CACHE: dict = {}
 
 
+_PP_CACHE: dict = {}
+
+
+def page_parties(county: str, page_ids: list) -> list[str]:
+    """The parties of every county index entry whose instrument was found to begin on one of these pages: a page often
+    carries the end of one instrument and the start of the next, and a viewer that hides individuals' names has to
+    know the names of both."""
+    rec = _reconcile(county)
+    hit = _PP_CACHE.get(county)
+    if not hit or hit[0] is not rec:
+        rows = {(r["id"][1:] if r["id"][:1] == "C" else r["id"]): r for r in I.clerk_rows(county)}
+        by_page: dict = collections.defaultdict(set)
+        for iid, x in rec.items():
+            r = rows.get(iid)
+            if r and x.get("page_id"):
+                by_page[x["page_id"]].update((r.get("grantors") or []) + (r.get("grantees") or []))
+        hit = _PP_CACHE[county] = (rec, by_page)
+    return sorted({n for p in page_ids for n in hit[1].get(p, ())})
+
+
 def _index_book_files(county: str) -> dict:
     """index book name as the index ids spell it ('7_DIRECT_(1948-1951)') -> the delivered PDF's source id."""
     out = {}
@@ -160,6 +180,40 @@ def _index_page(index_id: str, books: dict) -> dict | None:
         return None
     pg = int(m.group(2)); ln = int(m.group(3))
     return {"book": m.group(1).replace("_", " "), "page": pg, "line": ln, "page_id": f"{books[m.group(1)]}#p{pg}"}
+
+
+_IB_PAGES: dict = {}
+
+
+def index_page_entries(county: str, page_id: str) -> list[dict]:
+    """The county index entries read from one page of a delivered index book, in line order: what the reading of the
+    handwriting gives for each line (parties, kind, dates, book and page, the land as written), and, where a line was
+    compared with the scan for a research package, that check. The reading is the index reading, not a transcription
+    checked line by line."""
+    src, _, n = page_id.partition("#p")
+    if county not in _IB_PAGES:
+        books = {sid: name for name, sid in _index_book_files(county).items()}
+        by: dict = collections.defaultdict(list)
+        for r in I.clerk_rows(county):
+            m = re.match(r"C?IB-(.+)-(\d{4})-(\d{2})$", r["id"])
+            if m:
+                by[(m.group(1), int(m.group(2)))].append((int(m.group(3)), r))
+        _IB_PAGES[county] = (books, by)
+    books, by = _IB_PAGES[county]
+    if src not in books or not n.isdigit():
+        return []
+    checks: dict = {}
+    for sc in scopes(county):
+        for k, v in _json(os.path.join(dossier_dir(county, sc["id"]), "checks.json"), {}).items():
+            if k.startswith("index:"):
+                checks[k[6:]] = v
+    out = []
+    for ln, r in sorted(by.get((books[src], int(n)), []), key=lambda x: x[0]):
+        iid = r["id"][1:] if r["id"].startswith("C") else r["id"]
+        out.append({"line": ln, "index_id": iid, "type": r.get("type"), "filed": r.get("filed"), "dated": r.get("dated"),
+                    "book": r.get("book"), "volume": r.get("volume"), "page": r.get("page"), "legal_raw": r.get("legal_raw"),
+                    "grantors": r.get("grantors") or [], "grantees": r.get("grantees") or [], "check": checks.get(iid)})
+    return out
 
 
 def _key(r: dict) -> tuple:
@@ -195,6 +249,13 @@ def register(county: str, did: str) -> dict:
                "legal_as_indexed": entries[0].get("legal_raw"), "portion": _portion(entries[0].get("legal_raw") or "", scope),
                "indexed": [{"index_id": i, "source": (rec.get(i) or {}).get("index_source") or ("index books" if i.startswith("IB-") else "return logs")} for i in ids]}
         row["index_pages"] = [ip for ip in (_index_page(i, books) for i in ids) if ip]
+        ixc = next((checks["index:" + i] for i in ids if "index:" + i in checks), None)
+        if ixc:                                                        # the index line was compared with the scan: its land as the clerk wrote it
+            row["index_check"] = ixc
+            land = next((x for x in ixc.get("items") or [] if x.get("what") == "Land as written"), None)
+            if land and land.get("status") != "matches":
+                row["legal_machine_read"] = row["legal_as_indexed"]
+                row["legal_as_indexed"] = land["as_on_scan"]; row["portion"] = _portion(land["as_on_scan"], scope)
         st = best.get("status") or "pending"
         row["located"] = {"status": st, "series": best.get("series"), "page_id": best.get("page_id"), "candidates_unread": best.get("candidates_unread"),
                           "doc_id": doc_id}
@@ -204,7 +265,7 @@ def register(county: str, did: str) -> dict:
             states = collections.Counter(p.get("status") for p in pinfo if p)
             row["source"] = {"path": dv.get("path"), "series": dv.get("series"), "pdf_pages": [int(p.split("#p")[1]) for p in dv.get("pages") or []],
                              "page_ids": dv.get("pages") or [], "printed_pages": [p.get("label") for p in pinfo if p and p.get("label")]}
-            row["title"] = dv.get("title")
+            row["title"] = re.sub(r"[\s\-–—:;,.]+$", "", dv.get("title") or "") or None
             row["read"] = {"pages": len(pinfo), "states": dict(states), "boundary": dv.get("boundary_confidence"),
                            "fields": len(dv.get("fields") or []), "clauses": len(dv.get("clauses") or [])}
             ties = [t for t in dv.get("tracts") or [] if t["apn"] in apns]
@@ -225,7 +286,7 @@ def register(county: str, did: str) -> dict:
         row["stage"] = ("checked" if ck else "read" if row.get("read") else "located" if st in ("confirmed", "page_located") else "indexed")
         out.append(row)
     summary = collections.Counter(r["stage"] for r in out)
-    gaps = []
+    gaps = [{"kind": "search limit", "row": x["years"], "detail": x["years"] + ": " + x["detail"]} for x in scope.get("search_limits") or []]
     for r in out:
         st = r["located"]["status"]
         if st == "not_delivered":
@@ -370,22 +431,28 @@ def package(county: str, reg: dict, portal_base: str = "") -> bytes:
         for r in rows:
             src = r.get("source") or {}; p = pdfs.get(r["key"], "")
             trs.append(f"<tr><td>{esc(r.get('filed') or '')}</td><td>{esc(r.get('title') or r['type'])}<br><small>{esc(r['lane'])}</small></td>"
-                       f"<td>{esc('; '.join(r['grantors'][:3]))} &rarr; {esc('; '.join(r['grantees'][:3]))}</td>"
+                       f"<td class=\"pt\">{esc('; '.join(r['grantors'][:3]))} &rarr; {esc('; '.join(r['grantees'][:3]))}</td>"
                        f"<td>{esc((r['located'].get('series') or r['book']) + ' ' + r['volume'] + ' p.' + r['page'] if r['volume'] else 'inst. ' + str(r.get('inst_no') or ''))}</td>"
                        f"<td>{esc(r['portion'])}</td><td>{esc(r['stage'])}<br><small>{esc(r['tied']['status'])}</small></td>"
                        f"<td>{esc(src.get('path') or r['located']['status'].replace('_', ' '))}<br><small>PDF pages {esc(_ranges(src.get('pdf_pages') or []))}"
                        f"{(' &middot; printed ' + esc(', '.join(src.get('printed_pages') or []))) if src.get('printed_pages') else ''}</small></td>"
                        f"<td>{pdf_link(p)} {link(r)}</td></tr>")
+        paths = {r["located"].get("doc_id"): (r.get("source") or {}).get("path") for r in rows if r["located"].get("doc_id")}
+
+        def where(f):
+            n = str(f.get("page_id") or "").partition("#p")[2]
+            return f"{paths.get(f.get('doc_id')) or 'the delivered volume'}, PDF page {n}, transcription line{'s' if len(f.get('lines') or []) > 1 else ''} {', '.join(str(x + 1) for x in f.get('lines') or [])}"
         fs = "".join(f"<li><b>{esc(f.get('title') or '')}</b><blockquote>{esc(f.get('quote') or '')}</blockquote><small>{esc(f.get('why') or '')}<br>"
-                     f"{esc(f.get('check') or '')} &middot; page {esc(f.get('page_id') or '')}</small></li>" for f in reg["findings"])
+                     f"{esc(f.get('check') or '')} &middot; {esc(where(f))}</small></li>" for f in reg["findings"])
         gaps = collections.Counter(g["kind"] for g in reg["gaps"])
+        PERSON_LEASE = re.compile(r"^[A-Z'-]+, [A-Z]")                  # a lease named "Last, First": marked, so a film can blur it
         page = f"""<!doctype html><html><head><meta charset="utf-8"><title>{esc(sc['title'])} &middot; research package</title>
 <style>body{{font:14px/1.5 system-ui,sans-serif;margin:32px;color:#18222b}}h1{{font-size:22px;margin:0 0 4px}}table{{border-collapse:collapse;width:100%;font-size:12.5px}}
 td,th{{border-bottom:1px solid #dde3e8;padding:5px 6px;text-align:left;vertical-align:top}}th{{background:#f2f5f7}}small{{color:#5b6874}}blockquote{{margin:4px 0;padding:4px 10px;border-left:3px solid #b5402d;background:#faf6f4}}
 .k{{display:inline-block;margin-right:14px}}.k b{{font-size:20px;display:block}}</style></head><body>
 <h1>{esc(sc['title'])}</h1><p><small>Martin County, Texas &middot; research package made {made} &middot; {esc(reg.get('note') or '')}</small></p>
 <h2>The property</h2><table><tr><th>Appraisal account</th><th>Legal acres</th><th>Market value</th></tr>
-{''.join(f"<tr><td>{esc(a['apn'])}</td><td>{a['legal_acres']}</td><td>${a['market_value']:,.0f}</td></tr>" for a in sc['apns'])}</table>
+{''.join(f"<tr><td>{esc(a['apn'])}{('<br><small>' + esc(a['note']) + '</small>') if a.get('note') else ''}</td><td>{a['legal_acres']}</td><td>${a['market_value']:,.0f}</td></tr>" for a in sc['apns'])}</table>
 <p><small>{esc(sc.get('appraisal_source') or '')}</small></p>
 <h2>Scope and coverage</h2><p>{esc(sc['research_start'])}</p><ul>{''.join(f"<li>{esc(c['name'])} &middot; {esc(c['coverage'])}</li>" for c in sc['collections'])}</ul>
 <p>{''.join(f'<span class="k"><b>{n}</b>{esc(k)}</span>' for k, n in stage_n.items())}</p>
@@ -393,7 +460,7 @@ td,th{{border-bottom:1px solid #dde3e8;padding:5px 6px;text-align:left;vertical-
 checked against the scan, and named by the index without its own description being matched yet.</small></p>
 <h2>Oil and gas context (Railroad Commission of Texas, retrieved {esc((reg.get('rrc') or {}).get('retrieved') or 'not retrieved')})</h2>
 <table><tr><th>API</th><th>Where</th><th>Operator</th><th>Lease / well</th><th>Profile</th><th>Completed</th><th>Acreage designation (P-16): wells whose acreage it carries</th></tr>
-{''.join(f"<tr><td>{esc(w['api10'])}</td><td>{'on the section' if w['on_tract'] else 'lateral under the section'}</td><td>{esc(w.get('operator') or '')}</td><td>{esc((w.get('lease') or '') + ' ' + (w.get('well_no') or ''))}</td><td>{esc(w.get('profile') or '')} {esc(w.get('horizontal') or '')}</td><td>{esc(w.get('completed') or '')}</td><td>{esc('; '.join(c['lease'] + ' #' + c['well_no'] + ' (' + c['api'] + ')' for c in ((w.get('p16') or {}).get('wells_carried') or [])))}</td></tr>" for w in ((reg.get('rrc') or {}).get('wells') or []))}</table>
+{''.join(f"<tr><td>{esc(w['api10'])}</td><td>{'on the section' if w['on_tract'] else 'lateral under the section'}{(' (mapped on it; the permit gives the surface location as Sec ' + esc(str((w.get('surface_survey') or {}).get('section'))) + ')') if w['on_tract'] and (w.get('surface_survey') or {}).get('section') not in (None, '', sc['survey']['section']) else ''}</td><td>{esc(w.get('operator') or '')}</td><td{' class=pt' if PERSON_LEASE.match(w.get('lease') or '') else ''}>{esc((w.get('lease') or '') + ' ' + (w.get('well_no') or ''))}</td><td>{esc(w.get('profile') or '')} {esc(w.get('horizontal') or '')}</td><td>{esc(w.get('completed') or '')}</td><td>{esc('; '.join(c['lease'] + ' #' + c['well_no'] + ' (' + c['api'] + ')' for c in ((w.get('p16') or {}).get('wells_carried') or [])))}</td></tr>" for w in ((reg.get('rrc') or {}).get('wells') or []))}</table>
 <p><small>{esc((reg.get('rrc') or {}).get('note') or '')}</small></p>
 <h2>Findings</h2><ol>{fs or '<li>none recorded</li>'}</ol>
 <h2>Gaps</h2><ul>{''.join(f'<li>{esc(k)}: {n}</li>' for k, n in gaps.items()) or '<li>none</li>'}</ul><p><small>Listed one by one in gaps.csv. Resolving every identified reference does not prove that no unindexed, undelivered or later record exists.</small></p>

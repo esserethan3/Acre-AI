@@ -3254,6 +3254,7 @@ def archive_doc(request: Request, county: str, doc: str):
     if d is None:
         raise HTTPException(404, "no such document")
     d["research"] = dossier.for_doc(c, doc)
+    d["page_parties"] = dossier.page_parties(c, d.get("pages") or [])
     return d
 
 
@@ -3417,6 +3418,8 @@ def archive_page(request: Request, county: str, page: str):
     pg = docarchive.page(c, page)
     if pg is None:
         raise HTTPException(404, "no such page")
+    if str(pg.get("path") or "").startswith("Index Books/"):
+        pg["index_entries"] = dossier.index_page_entries(c, page)
     return pg
 
 

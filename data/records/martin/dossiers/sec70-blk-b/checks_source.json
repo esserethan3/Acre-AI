@@ -181,5 +181,76 @@
     }
    ]
   }
+ ],
+ "index_lines": [
+  {
+   "index_id": "IB-7_DIRECT_(1948-1951)-0053-07",
+   "note": "Index book 7, DIRECT, page 53, line 7, compared with the page image.",
+   "items": [
+    {
+     "what": "Land as written",
+     "as_on_scan": "N/2 + SW/4 Sec 69 & N/2 + SW/4 Sec 70, both in Blk \"B\", B&C Surv",
+     "status": "matches"
+    },
+    {
+     "what": "Acres",
+     "as_on_scan": "960",
+     "status": "matches"
+    },
+    {
+     "what": "Kind",
+     "as_on_scan": "Min. D.",
+     "status": "matches"
+    },
+    {
+     "what": "Date of instrument",
+     "as_on_scan": "10 25 48",
+     "status": "not read",
+     "machine": "none"
+    },
+    {
+     "what": "Date of filing",
+     "as_on_scan": "10 30 48",
+     "status": "matches"
+    },
+    {
+     "what": "Book, page",
+     "as_on_scan": "55, 247",
+     "status": "matches"
+    }
+   ]
+  },
+  {
+   "index_id": "IB-7_DIRECT_(1948-1951)-0053-08",
+   "note": "Index book 7, DIRECT, page 53, line 8, compared with the page image: the land column is ditto marks under line 7, so it repeats line 7's land.",
+   "items": [
+    {
+     "what": "Land as written",
+     "as_on_scan": "N/2 + SW/4 Sec 69 & N/2 + SW/4 Sec 70, both in Blk \"B\", B&C Surv (ditto marks under line 7)",
+     "status": "differs",
+     "machine": "N/2 of SW/4 Sec 69 & N/2 of SW/4 Sec 70, in Blk B, B&C Sur; 960"
+    },
+    {
+     "what": "Acres",
+     "as_on_scan": "960",
+     "status": "matches"
+    },
+    {
+     "what": "Kind",
+     "as_on_scan": "Min. D.",
+     "status": "matches"
+    },
+    {
+     "what": "Date of filing",
+     "as_on_scan": "10 30 48",
+     "status": "matches"
+    },
+    {
+     "what": "Book, page",
+     "as_on_scan": "55, 248",
+     "status": "matches"
+    }
+   ]
+  }
  ]
 }

@@ -42,6 +42,15 @@
    "legal_on_roll": "SEC B BAUER & COCKRELL"
   },
   {
+   "apn": "00600-00070-00100-000006",
+   "legal_acres": 59.03,
+   "market_value": 7800.0,
+   "land_value": 7800.0,
+   "drawn_acres": 638.1,
+   "legal_on_roll": "SEC B BAUER & COCKRELL",
+   "note": "Not in the Acre parcel index, so it has no tract page; its values were read from the StratMap Land Parcels service (PROP_ID 9544, tax year 2026) on 2026-10-16."
+  },
+  {
    "apn": "00600-00070-00100-000008",
    "legal_acres": 59.03,
    "market_value": 7800.0,
@@ -50,7 +59,7 @@
    "legal_on_roll": "SEC B BAUER & COCKRELL"
   }
  ],
- "appraisal_source": "StratMap Land Parcels 2026 (Texas Geographic Information Office), which publishes the Martin County Appraisal District's 2026 roll values. Market and land value are the district's values for the account's real property (the surface); mineral interests are appraised separately and are not in this source. StratMap draws all three accounts on the full section boundary.",
+ "appraisal_source": "StratMap Land Parcels 2026 (Texas Geographic Information Office), which publishes the Martin County Appraisal District's 2026 roll values. Market and land value are the district's values for the account's real property (the surface); mineral interests are appraised separately and are not in this source. StratMap draws all four accounts on the full section boundary; their legal acres sum to 625.0.",
  "research_start": "Every entry of the Martin County index books (1883-1992) and the clerk's return logs and numeric indexes (1993 to August 2026) whose legal description names Section 70 of Block B of the Bauer & Cockrell Survey (or Abstract 346), as those indexes were read; then every instrument those entries point to, and every instrument those instruments cite.",
  "collections": [
   {
@@ -84,5 +93,23 @@
    "path": "gis.rrc.texas.gov, webapps2.rrc.texas.gov"
   }
  ],
- "not_a_title_opinion": "A machine-assembled research register of recorded instruments, not a title opinion or a certified title search. What an instrument states is not a finding of present ownership, lease status or balance."
+ "not_a_title_opinion": "A machine-assembled research register of recorded instruments, not a title opinion or a certified title search. What an instrument states is not a finding of present ownership, lease status or balance.",
+ "search_limits": [
+  {
+   "years": "1969-1992",
+   "detail": "The county's index books for these years (books 10-15 and 1A, DIRECT and REVERSE) mostly do not describe the land: the clerk wrote \"See Record\" (seen on the page images). Of 92,539 entries read from them, about 2% carry a land description, so instruments of these years that cover Section 70 are found only by reading the volumes themselves or by following parties and citations. The wells on the section were completed in 1983-1985."
+  },
+  {
+   "years": "1883-1907",
+   "detail": "Of 6,903 entries read from index book 1, 183 (2.7%) carry a land description; instruments of these years, the patent among them, are not found by the land search."
+  },
+  {
+   "years": "1935-1948",
+   "detail": "Of 10,609 entries read from index book 6, 3,506 (33%) carry a land description; no entry before October 1948 names the section, which does not show that none was recorded."
+  },
+  {
+   "years": "all",
+   "detail": "Entries are found by the land as the index (or the return log) reads it; a misread or abbreviated description can hide an entry, and an instrument recorded without an index entry is not found."
+  }
+ ]
 }

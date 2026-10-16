@@ -72,6 +72,8 @@ def main():
             if not ln:
                 problems.append(f"{doc_id}: finding '{f['title']}' not found on {f['page_id']}")
             findings.append({**{k: v for k, v in f.items() if k != "find"}, "doc_id": doc_id, "lines": ln, "check": S["by"] + ", " + S["at"]})
+    for ix in S.get("index_lines") or []:                               # a handwritten index line: compared with the page image as a whole
+        checks["index:" + ix["index_id"]] = {"by": S["by"], "at": S["at"], "note": ix.get("note", ""), "items": ix["items"]}
     d = D.dossier_dir(county, did)
     json.dump(checks, open(os.path.join(d, "checks.json"), "w"), indent=1)
     json.dump(findings, open(os.path.join(d, "findings.json"), "w"), indent=1)

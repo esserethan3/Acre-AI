@@ -42,6 +42,7 @@
 .rec-page img{display:block;width:100%;height:auto}
 .rec-page .hl{position:absolute;border-radius:2px;pointer-events:none;mix-blend-mode:multiply}
 .hl.party{background:var(--hl-party)}.hl.term{background:var(--hl-term)}.hl.legal{background:var(--hl-legal)}.hl.ref{background:var(--hl-ref)}.hl.look{background:transparent;border:2px solid #b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.18)}
+.hl.chk{background:rgba(227,162,26,.34);outline:2px solid #d18b0f;outline-offset:1px}
 .rec-fieldrow{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;padding:7px 0;border-bottom:1px solid var(--line2);align-items:center;font-size:13px}
 .rec-fieldrow .lab{color:var(--mute)}.rec-fieldrow .v{font-weight:500}
 .conf{height:5px;background:var(--line2);border-radius:3px;overflow:hidden}.conf i{display:block;height:100%;background:var(--go)}.conf.low i{background:var(--nogo)}
@@ -71,13 +72,14 @@ main#view:focus-visible{outline:none}   /* the view takes focus on every route c
 .rs-arrow{align-self:center;color:var(--mute)}
 .rs-dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);margin-right:3px;vertical-align:middle}
 .rs-dot.on{background:var(--rec);border-color:var(--rec)}
-.rs-banner{background:var(--panel2,#f4f6f8);color:inherit;border-left:3px solid var(--rec)}
+.rs-banner{background:var(--tint);color:var(--ink);border-left:3px solid var(--rec)}
 .rs-tx{max-height:340px;overflow:auto;font:12.5px/1.45 "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:3px;padding:6px 8px;background:var(--panel)}
 .rs-line{cursor:pointer;padding:0 3px;border-radius:2px;white-space:pre-wrap}
-.rs-line:hover{background:var(--panel2,#f4f6f8)}
+.rs-line:hover{background:var(--tint)}
 .rs-line.on{background:rgba(232,176,64,.35);outline:1px solid rgba(200,140,30,.6)}
 .rs-checked{border-left:3px solid var(--rec)}
 .rs-sec{background:rgba(232,176,64,.35);padding:0 3px;border-radius:2px}
 /* privacy for recordings: individuals' names blurred */
-.pv{filter:blur(4.5px);user-select:none}
-.pvbox{position:absolute;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);background:rgba(240,240,240,.25);border-radius:2px;pointer-events:none}
+.pv{filter:blur(6px);user-select:none}
+.pvbox{position:absolute;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(226,223,215,.94);border-radius:2px;pointer-events:none}
+tr.rs-on td{background:color-mix(in srgb,#e3a21a 18%,transparent)}

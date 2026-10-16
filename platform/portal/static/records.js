@@ -27,6 +27,8 @@ function personTokens(names) {     // the words of individuals' names that mark 
   (names || []).filter(isPerson).forEach(n => String(n).toUpperCase().split(/[^A-Z]+/).forEach(t => { if (t.length >= 4 && !PV_STOP.has(t)) out.add(t); }));
   return out;
 }
+const NOTARY_RX = /notary\s+public/i;
+const pvLine = (lines, i, toks) => hasToken((lines[i] || [])[5], toks) || NOTARY_RX.test((lines[i] || [])[5] || '') || NOTARY_RX.test((lines[i + 1] || [])[5] || '');   // a notary signs on the line of, or just above, "Notary Public"
 const hasToken = (text, toks) => { if (!toks || !toks.size) return false; const T = String(text || '').toUpperCase(); for (const t of toks) if (new RegExp('\\b' + t + '\\b').test(T)) return true; return false; };
 const parties = r => `<span class="parties">${(r.grantors || []).map(n => pv(nameCase(n))).join('; ') || '—'}<span class="arr">→</span>${(r.grantees || []).map(n => pv(nameCase(n))).join('; ') || '—'}</span>`;
 let RECMAP = null;
@@ -368,7 +370,7 @@ async function recResearch(h, county, apn, body) {
     <div class="card"><div class="up">Research package · ${esc(sc.title)}</div>
       <p class="small" style="margin:6px 0 10px">${esc(sc.research_start)}</p>
       <table class="tbl small"><thead><tr><th>Appraisal account</th><th class="n">Legal acres</th><th class="n">Market value</th><th>Category</th></tr></thead><tbody>
-      ${sc.apns.map(a => `<tr><td class="mono">${esc(a.apn)}</td><td class="n">${fmt(a.legal_acres, 2)}</td><td class="n">$${fmt(a.market_value)}</td><td>real property (surface), 2026 roll</td></tr>`).join('')}</tbody></table>
+      ${sc.apns.map(a => `<tr><td><span class="mono">${esc(a.apn)}</span>${a.note ? `<div class="small mute">${esc(a.note)}</div>` : ''}</td><td class="n">${fmt(a.legal_acres, 2)}</td><td class="n">$${fmt(a.market_value)}</td><td>real property (surface), 2026 roll</td></tr>`).join('')}</tbody></table>
       <p class="small mute" style="margin-top:6px">${esc(sc.appraisal_source)}</p></div>
     <div class="card"><div class="up">Collections searched</div>${sc.collections.map(c => `<div class="small" style="margin:4px 0"><b>${esc(c.name)}</b> <span class="mute">· ${esc(c.coverage)}</span></div>`).join('')}
       <p class="small mute" style="margin-top:8px">${esc(R.note || '')}</p></div></div>
@@ -382,13 +384,13 @@ async function recResearch(h, county, apn, body) {
       <p class="small" style="margin:6px 0 8px">${fmt(R.rrc.wells_on_tract)} wells located on the section · ${fmt(R.rrc.laterals_under)} horizontal laterals under it. ${esc(R.rrc.note)}</p>
       <div class="tbl"><table><thead><tr><th>API</th><th>Where</th><th>Operator</th><th>Lease and well</th><th>Profile</th><th>Completed</th><th>Its acreage designation (P-16) carries</th></tr></thead><tbody>
       ${R.rrc.wells.map(w => { const sec = new Set(R.rrc.wells.filter(x => x.on_tract).map(x => x.api10.slice(3)));
-        return `<tr><td class="mono small">${esc(w.api10)}</td><td class="small">${w.on_tract ? 'on the section' : 'lateral under it'}</td><td class="small">${esc(w.operator || '—')}</td><td class="small">${esc((w.lease || '') + ' ' + (w.well_no || ''))}</td><td class="small">${esc(w.profile || '')}${w.horizontal ? ' · ' + esc(w.horizontal) : ''}</td><td class="mono small">${esc(w.completed || '')}</td>
+        return `<tr><td class="mono small">${esc(w.api10)}</td><td class="small">${w.on_tract ? 'on the section' : 'lateral under it'}${w.on_tract && w.surface_survey && w.surface_survey.section && w.surface_survey.section !== sc.survey.section ? `<div class="mute">mapped on it; the permit gives the surface location as Sec ${esc(w.surface_survey.section)}, Blk ${esc(w.surface_survey.block || '')}</div>` : ''}</td><td class="small">${esc(w.operator || '—')}</td><td class="small">${/^[A-Z'-]+, [A-Z]/.test(w.lease || '') && PRIV ? `<span class="pv">${esc(w.lease)}</span>` : esc(w.lease || '')} ${esc(w.well_no || '')}</td><td class="small">${esc(w.profile || '')}${w.horizontal ? ' · ' + esc(w.horizontal) : ''}</td><td class="mono small">${esc(w.completed || '')}</td>
         <td class="small">${((w.p16 || {}).wells_carried || []).map(c => `<span class="${sec.has(c.api) ? 'rs-sec' : ''}">${esc(c.lease)} #${esc(c.well_no)}</span>`).join(', ') || ''}${w.p16 && w.p16.url ? ` <a class="ul" href="${esc(w.p16.url)}" target="_blank" rel="noopener">P-16</a>` : ''}</td></tr>`; }).join('')}</tbody></table></div>
       <p class="small mute" style="margin-top:6px"><span class="rs-sec">Highlighted</span>: wells located on Section 70 whose acreage the allocation well carries.</p></div>` : ''}
     <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start">
       <div class="card"><div class="up">Findings (${R.findings.length})</div>${R.findings.map(f => `<div class="rec-look"><b>${esc(f.title)}</b><div class="small">“${esc(f.quote)}”</div><div class="small mute">${esc(f.why || '')}</div>
         <div class="small">${f.doc_id ? `<a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(f.doc_id)}${f.page_id ? '/hl/' + encodeURIComponent(f.page_id) + '/' + (f.lines || []).join(',') : ''}">Open the page →</a>` : ''} <span class="mute">${esc(f.check || '')}</span></div></div>`).join('') || '<p class="small mute">No findings are recorded for this property yet.</p>'}</div>
-      <div class="card"><div class="up">Gaps (${R.gaps.length})</div>${Object.entries(R.gaps.reduce((a, g) => { (a[g.kind] = a[g.kind] || []).push(g); return a; }, {})).map(([k, gs]) => `<details class="rec-look"><summary><b>${esc(k)}</b> · ${gs.length}</summary>${gs.slice(0, 40).map(g => `<div class="small mono">${esc(g.detail || '')}</div>`).join('')}</details>`).join('') || '<p class="small mute">none</p>'}</div></div>`;
+      <div class="card"><div class="up">Gaps (${R.gaps.length})</div>${Object.entries(R.gaps.reduce((a, g) => { (a[g.kind] = a[g.kind] || []).push(g); return a; }, {})).map(([k, gs]) => `<details class="rec-look rsGap" data-k="${esc(k)}" ${k === 'search limit' ? 'open' : ''}><summary><b>${esc(k)}</b> · ${gs.length}</summary>${gs.slice(0, 40).map(g => `<div class="small ${k === 'search limit' ? '' : 'mono'}" style="margin:3px 0">${esc(g.detail || '')}</div>`).join('')}</details>`).join('') || '<p class="small mute">none</p>'}</div></div>`;
   const dot = on => `<span class="rs-dot ${on ? 'on' : ''}"></span>`;
   const draw = () => {
     const rows = R.rows.filter(r => (!F.lane || r.lane === F.lane) && (!F.part || r.portion === F.part) && (!F.stage || stageOf(r)[F.stage]));
@@ -398,7 +400,7 @@ async function recResearch(h, county, apn, body) {
         <td class="mono small">${r.volume ? esc(`${r.located.series || r.book} ${r.volume} p.${r.page}`) : esc('inst. ' + (r.inst_no || ''))}</td><td class="small">${esc(r.portion)}</td>
         <td title="${esc(LOC_T[r.located.status] || r.located.status)}">${['indexed', 'located', 'read', 'checked', 'tied'].map(k => dot(s[k])).join('')}<div class="small mute">${esc(STAGE_T[r.stage] || r.stage)}</div></td>
         <td class="small">${src.path ? esc(src.path.split('/').pop()) + ' p.' + esc((src.pdf_pages || []).length > 1 ? src.pdf_pages[0] + '–' + src.pdf_pages[src.pdf_pages.length - 1] : String(src.pdf_pages || '')) : `<span class="mute">${esc(LOC_T[r.located.status] || '')}</span>`}</td>
-        <td class="small" style="white-space:nowrap">${r.located.doc_id ? `<a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(r.located.doc_id)}">Open →</a><br>` : ''}${(r.index_pages || []).slice(0, 1).map(ip => `<a class="ul rsIdx" href="#/records/archive/${C}/page/${encodeURIComponent(ip.page_id)}">Index p.${esc(String(ip.page))}, line ${esc(String(ip.line))}</a>`).join('')}</td></tr>`; }).join('') || '<tr><td colspan="8" class="mute">No instrument matches.</td></tr>';
+        <td class="small" style="white-space:nowrap">${r.located.doc_id ? `<a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(r.located.doc_id)}">Open →</a><br>` : ''}${(r.index_pages || []).slice(0, 1).map(ip => `<a class="ul rsIdx" href="#/records/archive/${C}/page/${encodeURIComponent(ip.page_id)}/line/${ip.line}">Index p.${esc(String(ip.page))}, line ${esc(String(ip.line))}</a>`).join('')}</td></tr>`; }).join('') || '<tr><td colspan="8" class="mute">No instrument matches.</td></tr>';
   };
   const toggle = (sel, key) => body.querySelectorAll(sel).forEach(a => a.onclick = e => { e.preventDefault(); F[key] = F[key] === a.dataset.v ? null : a.dataset.v;
     body.querySelectorAll(sel).forEach(b => b.classList.toggle('on', b.dataset.v === F[key])); draw(); });
@@ -584,7 +586,7 @@ function archCoverageLine(c) {
 async function recArchive(county = 'Martin', mode, id, ...more) {
   county = decodeURIComponent(county || 'Martin');
   if (mode === 'doc') return recArchiveDoc(county, decodeURIComponent(id), more[0] === 'hl' ? {page: decodeURIComponent(more[1] || ''), lines: (more[2] || '').split(',').filter(x => x !== '').map(Number)} : null);
-  if (mode === 'page') return recArchivePage(county, decodeURIComponent(id));
+  if (mode === 'page') return recArchivePage(county, decodeURIComponent(id), more[0] === 'line' ? +more[1] : null);
   if (mode === 'coverage') return recArchiveCoverage(county);
   if (mode === 'review') return recArchiveReview(county, id ? decodeURIComponent(id) : '');
   const v = $('#view');
@@ -626,7 +628,7 @@ async function recArchive(county = 'Martin', mode, id, ...more) {
 function archImage(county, pg, boxes, toks) {
   const img = `<img src="${archPage(county, pg.page_id)}.png" alt="page image: ${esc(pg.path || '')}, file page ${esc(String(pg.pos))}" style="width:100%;display:block">`;
   const W = pg.ocr_w || 1, H = pg.ocr_h || 1;
-  const blur = PRIV && !pg.rotated ? (pg.lines || []).filter(l => hasToken(l[5], toks)).map(l => `<div class="pvbox" style="left:${(l[0] - 6) / W * 100}%;top:${(l[1] - 6) / H * 100}%;width:${(l[2] + 12) / W * 100}%;height:${(l[3] + 12) / H * 100}%"></div>`).join('') : '';
+  const blur = PRIV && !pg.rotated ? (pg.lines || []).filter((l, i) => pvLine(pg.lines, i, toks)).map(l => `<div class="pvbox" style="left:${(l[0] - 6) / W * 100}%;top:${(l[1] - 6) / H * 100}%;width:${(l[2] + 12) / W * 100}%;height:${(l[3] + 12) / H * 100}%"></div>`).join('') : '';
   const hl = blur + (pg.rotated ? '' : (boxes || []).map(b => `<div class="hl ${b.kind}" style="left:${(b.x - 4) / W * 100}%;top:${(b.y - 4) / H * 100}%;width:${(b.w + 8) / W * 100}%;height:${(b.h + 8) / H * 100}%"></div>`).join(''));
   return `<div class="rec-page" style="position:relative">${img}${hl}</div>` + (pg.rotated ? `<p class="small mute">This page was read turned ${pg.rotated}°; highlights are not drawn on it.</p>` : '');
 }
@@ -639,31 +641,32 @@ async function recArchiveDoc(county, docId, focus = null) {
   const v = $('#view');
   const d = await api(`/api/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(docId)}`);
   const pages = d.page_info || [];
-  const toks = personTokens([...(d.index || []).flatMap(e => [...(e.grantors || []), ...(e.grantees || [])])]);
+  const toks = personTokens([...(d.index || []).flatMap(e => [...(e.grantors || []), ...(e.grantees || [])]), ...(d.page_parties || [])]);
   const pvt = t => PRIV && hasToken(t, toks) ? `<span class="pv">${esc(t)}</span>` : esc(t);
-  const title = d.title || (d.kind === 'unread' ? `Pages not read (${ARCH_STATUS[d.status] || d.status})` : 'Untitled instrument');
+  const pvw = t => PRIV && toks.size ? esc(t).replace(new RegExp('\\b(' + [...toks].join('|') + ')\\b', 'gi'), m => `<span class="pv">${m}</span>`) : esc(t);   // the name's words only, in a sentence
+  const title = (d.title || '').replace(/[\s\-–—:;,.]+$/, '') || (d.kind === 'unread' ? `Pages not read (${ARCH_STATUS[d.status] || d.status})` : 'Untitled instrument');
   v.innerHTML = recHeader(`${esc(county)} archive · ${esc(d.series)}`, esc(title),
       `${esc(d.path)} · file pages ${esc(String(d.first_page || '').split('#p')[1] || '?')}–${esc(String(d.last_page || '').split('#p')[1] || '?')} · boundary: ${esc(d.boundary_confidence || '—')} (${esc(d.boundary_start || '')}${d.boundary_end ? '; ' + esc(d.boundary_end) : ''}) · read quality ${fmt(d.ocr_conf, 0)}%`,
       `<a class="ul" href="#/records/archive/${encodeURIComponent(county)}">← Archive search</a> <a class="ul" href="/api/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(docId)}.csv">Export fields (CSV) ↓</a>`) +
     (d.research || []).map(r => `<div class="rec-sample rs-banner">Part of the research package for <a class="ul" href="#/records/tract/${encodeURIComponent(county)}/${encodeURIComponent(r.apn)}/research">${esc(r.title)}</a>${r.check ? ` · <b>checked against the scan</b>: ${esc(r.check.by)}, ${esc(r.check.at)}` : ''}</div>`).join('') +
-    `<div class="rec-sample" style="background:var(--panel2,#f4f6f8);color:inherit">Machine reading and machine extraction${(d.research || []).some(r => r.check) ? ', with the values listed under <b>Checked against the scan</b> compared with the page image' : ', <b>not reviewed</b>'}. Each value is what the instrument's text states, linked to the page lines it came from — not a finding of present ownership, status or balance.</div>` +
+    `<div class="rec-sample" style="background:var(--tint);color:var(--ink)">Machine reading and machine extraction${(d.research || []).some(r => r.check) ? ', with the values listed under <b>Checked against the scan</b> compared with the page image' : ', <b>not reviewed</b>'}. Each value is what the instrument's text states, linked to the page lines it came from — not a finding of present ownership, status or balance.</div>` +
     `<div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start">
       <div><div class="row" style="margin-bottom:6px;flex-wrap:wrap">${pages.map((p, n) => `<button class="sm arPg ${n === 0 ? 'pri' : ''}" data-n="${n}">p${esc(String(p.pos))}${p.label ? ' (' + esc(p.label) + ')' : ''}</button>`).join('')}</div>
         <div id="arImg"></div><p class="small mute" id="arCite"></p></div>
       <div class="grid" style="gap:12px">${(d.research || []).filter(r => r.check || (r.findings || []).length).map(r => `<div class="card rs-checked"><div class="up">Checked against the scan</div>
-          <p class="small mute" style="margin:4px 0 8px">${esc(r.check ? r.check.by + ', ' + r.check.at + '. ' + (r.check.note || '') : '')}</p>
-          ${((r.check || {}).items || []).map(x => `<div class="rec-fieldrow rsItem" data-p="${esc(x.page_id || '')}" data-l="${esc((x.lines || []).join(','))}" style="cursor:pointer"><span class="lab">${esc(x.what)}</span><span class="v">${esc(x.as_on_scan)}${x.status && x.status !== 'matches' ? `<br><span class="small"><b>${esc(x.status)}</b>${x.machine ? ': machine read “' + esc(x.machine) + '”' : ''}</span>` : ''}</span><span class="small mute n">${esc(x.status === 'matches' ? '✓ matches' : '')}</span></div>`).join('')}
-          ${(r.findings || []).map(f => `<div class="rec-look rsItem" data-p="${esc(f.page_id || '')}" data-l="${esc((f.lines || []).join(','))}" style="cursor:pointer"><b>${esc(f.title)}</b><div class="small">“${esc(f.quote)}”</div><div class="small mute">${esc(f.why || '')}</div></div>`).join('')}</div>`).join('')}
+          <p class="small mute" style="margin:4px 0 8px">${r.check ? esc(r.check.by + ', ' + r.check.at + '. ') + pvw(r.check.note || '') : ''}</p>
+          ${((r.check || {}).items || []).map(x => `<div class="rec-fieldrow rsItem" data-p="${esc(x.page_id || '')}" data-l="${esc((x.lines || []).join(','))}" style="cursor:pointer"><span class="lab">${esc(x.what)}</span><span class="v">${pvw(x.as_on_scan)}${x.note ? `<br><span class="small mute">${pvw(x.note)}</span>` : ''}${x.status && x.status !== 'matches' ? `<br><span class="small"><b>${esc(x.status)}</b>${x.machine ? ': machine read “' + pvw(x.machine) + '”' : ''}</span>` : ''}</span><span class="small mute n" style="white-space:nowrap">${esc(x.status === 'matches' ? '✓ matches' : '')}</span></div>`).join('')}
+          ${(r.findings || []).map(f => `<div class="rec-look rsItem" data-p="${esc(f.page_id || '')}" data-l="${esc((f.lines || []).join(','))}" style="cursor:pointer"><b>${pvw(f.title)}</b><div class="small">“${pvw(f.quote)}”</div><div class="small mute">${pvw(f.why || '')}</div></div>`).join('')}</div>`).join('')}
         <div class="card"><div class="up" id="arTxH">Machine transcription of this page</div><p class="small mute" style="margin:4px 0 6px">What the reader took from the scan, line by line: the scan is the record. Click a line to find it on the page.</p><div id="arTx" class="rs-tx"></div></div>
         ${archDocLinks(county, d)}
         <div class="card"><div class="up">Fields (${(d.fields || []).length})</div><p class="small mute" style="margin:4px 0 8px">Click a value to see it on the page. ✓ ✗ ? record your check of it — kept apart from the machine's reading, with every earlier check.</p>${(d.fields || []).map((f, i) => `<div class="rec-fieldrow arF" data-i="${i}" style="cursor:pointer"><span class="lab">${esc(f.key.replace(/_/g, ' '))}${f.detail && (f.detail.kind || f.detail.what || f.detail.acreage_kind || f.detail.shape) ? `<br><span class="small mute">${esc(f.detail.kind || f.detail.what || f.detail.acreage_kind || f.detail.shape)}</span>` : ''}${f.detail && f.detail.closure ? `<br><span class="small mute">closure ${esc(f.detail.closure)} over ${fmt(f.detail.perimeter_ft)} ft — ${esc(f.detail.reading || '')}</span>` : ''}</span><span class="v">${pvt(f.value)}${f.value_iso ? ` <span class="small mute">(${esc(f.value_iso)})</span>` : ''}${f.detail && f.detail.parsed ? `<br><span class="small mute">${esc(Object.entries(f.detail.parsed).map(([k, x]) => k + ' ' + x).join(', '))}</span>` : ''}<span class="small arRv" data-t="field:${i}"></span></span><span class="small mute n">${fmt(f.ocr_conf)}%<br><span class="arChk" data-t="field:${i}" data-v="${esc(f.value)}" style="white-space:nowrap"><a class="ul" data-k="correct" title="correct as read">✓</a> <a class="ul" data-k="wrong" title="wrong: give the right value">✗</a> <a class="ul" data-k="unsure" title="cannot tell from the page">?</a></span></span></div>`).join('') || '<p class="small mute">none extracted</p>'}</div>
         <div class="card"><div class="up">Clauses (${(d.clauses || []).length})</div>${(d.clauses || []).map((c, i) => `<div class="rec-look arC" data-i="${i}" style="cursor:pointer"><b>${esc(c.type.replace(/_/g, ' '))}</b>${c.detail && c.detail.fractions_as_written ? ` <span class="small">fractions as written: ${esc(c.detail.fractions_as_written.join(', '))}</span>` : ''}<div class="small">“${pvt(c.text)}”</div></div>`).join('') || '<p class="small mute">none found</p>'}</div>
         <details class="card"><summary class="up" style="cursor:pointer">Read text (${fmt((d.text || '').length)} characters)</summary><div class="rec-text" style="margin-top:8px;white-space:pre-wrap">${PRIV ? (d.text || '').split('\n').map(pvt).join('\n') : esc(d.text || '')}</div></details>
         <div class="card small">${(d.neighbours || []).map(n => `<a class="ul" href="#/records/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(n.doc_id)}">${n.doc_id < docId ? '← ' : ''}${esc(n.title || n.kind)}${n.doc_id > docId ? ' →' : ''}</a>`).join(' · ') || ''}</div></div></div>`;
-  const boxesFor = (pid, lines) => {
+  const boxesFor = (pid, lines, kind = 'term') => {
     const pg = pages.find(p => p.page_id === pid); if (!pg) return [];
     const want = new Set((lines || []).filter(l => l[0] === pid).map(l => l[1]));
-    return (pg.lines || []).map((l, i) => [l, i]).filter(([l, i]) => want.has(i)).map(([l, i]) => ({x: l[0], y: l[1], w: l[2], h: l[3], kind: 'term', i}));
+    return (pg.lines || []).map((l, i) => [l, i]).filter(([l, i]) => want.has(i)).map(([l, i]) => ({x: l[0], y: l[1], w: l[2], h: l[3], kind, i}));
   };
   const show = (n, boxes) => {
     const pg = pages[n]; if (!pg) return;
@@ -671,13 +674,13 @@ async function recArchiveDoc(county, docId, focus = null) {
     v.querySelectorAll('.arPg').forEach(b => b.classList.toggle('pri', +b.dataset.n === n));
     const on = new Set((boxes || []).map(b => b.i));
     $('#arTxH').textContent = `Machine transcription of file page ${pg.pos}${pg.label ? ' (printed page ' + pg.label + ')' : ''}`;
-    $('#arTx').innerHTML = (pg.lines || []).map((l, i) => `<div class="rs-line ${on.has(i) ? 'on' : ''} ${PRIV && hasToken(l[5], toks) ? 'pv' : ''}" data-i="${i}">${esc(l[5] || '')}</div>`).join('') || `<p class="small mute">${esc(ARCH_STATUS[pg.status] || pg.status || 'no text read')}</p>`;
+    $('#arTx').innerHTML = (pg.lines || []).map((l, i) => `<div class="rs-line ${on.has(i) ? 'on' : ''} ${PRIV && pvLine(pg.lines, i, toks) ? 'pv' : ''}" data-i="${i}">${esc(l[5] || '')}</div>`).join('') || `<p class="small mute">${esc(ARCH_STATUS[pg.status] || pg.status || 'no text read')}</p>`;
     $('#arTx').querySelectorAll('.rs-line').forEach(e => e.onclick = () => { const L = pg.lines[+e.dataset.i]; show(n, [{x: L[0], y: L[1], w: L[2], h: L[3], kind: 'term', i: +e.dataset.i}]); });
     const first = $('#arTx').querySelector('.rs-line.on'); if (first) first.scrollIntoView({block: 'nearest'});
     const hb = $('#arImg').querySelector('.hl'); if (hb && focus) hb.scrollIntoView({block: 'center'});
   };
   v.querySelectorAll('.arPg').forEach(b => b.onclick = () => show(+b.dataset.n, []));
-  const jump = item => { const n = pages.findIndex(p => p.page_id === item.page_id); if (n >= 0) show(n, boxesFor(item.page_id, item.lines)); };
+  const jump = (item, kind) => { const n = pages.findIndex(p => p.page_id === item.page_id); if (n >= 0) show(n, boxesFor(item.page_id, item.lines, kind)); };
   v.querySelectorAll('.arF').forEach(e => e.onclick = ev => { if (!ev.target.closest('.arChk')) jump(d.fields[+e.dataset.i]); });
   const RV = `/api/archive/${encodeURIComponent(county)}/doc/${encodeURIComponent(docId)}/reviews`;
   const showReviews = async () => {
@@ -694,8 +697,8 @@ async function recArchiveDoc(county, docId, focus = null) {
   });
   showReviews();
   v.querySelectorAll('.arC').forEach(e => e.onclick = () => jump(d.clauses[+e.dataset.i]));
-  v.querySelectorAll('.rsItem').forEach(e => e.onclick = () => { if (e.dataset.p) jump({page_id: e.dataset.p, lines: e.dataset.l.split(',').filter(x => x !== '').map(x => [e.dataset.p, +x])}); });
-  if (focus && focus.page) jump({page_id: focus.page, lines: focus.lines.map(x => [focus.page, x])}); else show(0, []);
+  v.querySelectorAll('.rsItem').forEach(e => e.onclick = () => { if (e.dataset.p) jump({page_id: e.dataset.p, lines: e.dataset.l.split(',').filter(x => x !== '').map(x => [e.dataset.p, +x])}, 'chk'); });
+  if (focus && focus.page) jump({page_id: focus.page, lines: focus.lines.map(x => [focus.page, x])}, 'chk'); else show(0, []);
 }
 
 const ARCH_LINK = {corroborated: 'corroborated — the index entry and the instrument\'s own text both place it here', candidate: 'candidate — one source places it here, the other is silent',
@@ -751,15 +754,22 @@ async function recArchiveReview(county, kind) {
     `<div class="card"><table class="tbl"><thead><tr><th>Kind</th><th>Instrument</th><th>Page</th><th>Detail</th></tr></thead><tbody>${r.items.map(x => `<tr><td class="small">${esc(x.kind)}</td><td>${x.doc_id ? `<a class="ul" href="#/records/archive/${C}/doc/${encodeURIComponent(x.doc_id)}">${esc(x.title || x.doc_id)}</a>` : ''}${x.apn ? ` · tract <a class="ul" href="#/records/tract/${C}/${encodeURIComponent(x.apn)}/documents">${esc(x.apn)}</a>` : ''}</td><td class="mono small">${x.page_id ? `<a class="ul" href="#/records/archive/${C}/page/${encodeURIComponent(x.page_id)}">${esc(x.page_id.split('#')[1])}</a>` : ''}</td><td class="small">${esc(x.detail || '')}</td></tr>`).join('') || '<tr><td colspan="4" class="mute">Nothing queued.</td></tr>'}</tbody></table></div>`;
 }
 
-async function recArchivePage(county, pageId) {
+async function recArchivePage(county, pageId, line = null) {
   const v = $('#view');
   const pg = await api(archPage(county, pageId));
+  const ix = pg.index_entries || [];
+  const ixCard = `<div class="card"><div class="up">Index entries read from this page (${ix.length})</div>
+    <p class="small mute" style="margin:4px 0 8px">The reading of the clerk's handwriting, line by line: parties, the land as written, the kind of instrument, the dates and the book and page it points to. A machine reading, not checked line by line; a line compared with the scan says so.</p>
+    <div class="tbl"><table><thead><tr><th class="n">Line</th><th>Grantor → grantee</th><th>Land as written</th><th>Kind</th><th>Filed</th><th>Book, page</th></tr></thead><tbody>
+    ${ix.map(e => `<tr class="${e.line === line ? 'rs-on' : ''}" id="ixL${e.line}"><td class="n mono">${e.line}</td><td class="small">${(e.grantors || []).map(pv).join('; ')} → ${(e.grantees || []).map(pv).join('; ')}</td><td class="small">${esc(e.legal_raw || '')}</td><td class="small">${esc(e.type || '')}</td><td class="mono small">${esc(e.filed || '')}</td><td class="mono small">${esc(e.volume || '')}, ${esc(e.page || '')}</td></tr>` +
+      (e.check ? `<tr class="${e.line === line ? 'rs-on' : ''}"><td></td><td colspan="5" class="small"><b>Checked against the scan</b> <span class="mute">(${esc(e.check.by)}, ${esc(e.check.at)})</span>${(e.check.items || []).map(x => `<div>${esc(x.what)}: ${esc(x.as_on_scan)}${x.status && x.status !== 'matches' ? ` <b>${esc(x.status)}</b>${x.machine ? ' (machine read “' + esc(x.machine) + '”)' : ''}` : ' ✓'}</div>`).join('')}${e.check.note ? `<div class="mute">${esc(e.check.note)}</div>` : ''}</td></tr>` : '')).join('')}</tbody></table></div></div>`;
   v.innerHTML = recHeader(`${esc(county)} archive · ${esc(pg.series || '')}`, `${esc((pg.path || '').split('/').pop())}, file page ${esc(String(pg.pos))}`,
-      `${esc(ARCH_STATUS[pg.status] || pg.status)}${pg.mean_conf != null ? ` · machine read quality ${fmt(pg.mean_conf, 0)}%` : ''}${pg.label ? ` · printed page ${esc(pg.label)}` : ''}${pg.duplicate_of ? ` · same scan as <a class="ul" href="#/records/archive/${encodeURIComponent(county)}/page/${encodeURIComponent(pg.duplicate_of)}">${esc(pg.duplicate_of)}</a>` : ''}`,
+      `${ix.length ? `${ix.length} index entries read from the handwriting, listed beside the page; the page is not transcribed as running text` : esc(ARCH_STATUS[pg.status] || pg.status)}${pg.mean_conf != null ? ` · machine read quality ${fmt(pg.mean_conf, 0)}%` : ''}${pg.label ? ` · printed page ${esc(pg.label)}` : ''}${pg.duplicate_of ? ` · same scan as <a class="ul" href="#/records/archive/${encodeURIComponent(county)}/page/${encodeURIComponent(pg.duplicate_of)}">${esc(pg.duplicate_of)}</a>` : ''}`,
       `<a class="ul" href="#/records/archive/${encodeURIComponent(county)}">← Archive search</a>`) +
     (pg.reliability ? `<div class="rec-sample">${esc(pg.reliability)}</div>` : '') +
     `<div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start"><div>${pg.status === 'awaiting processing' ? `<div class="rec-page" style="position:relative"><img src="${archPage(county, pageId)}.png" style="width:100%;display:block" alt="page image">${PRIV && /^Index Books\//.test(pg.path || '') ? '<div class="pvbox" style="left:13.5%;top:7%;width:37.5%;height:91%"></div>' : ''}</div>` : archImage(county, pg, [])}<p class="small mute">Source: ${archCite(pg)}</p></div>
-     <div class="card"><div class="up">Machine text</div><div class="rec-text" style="white-space:pre-wrap">${esc(pg.text || '(none)')}</div></div></div>`;
+     ${ix.length ? ixCard : `<div class="card"><div class="up">Machine text</div><div class="rec-text" style="white-space:pre-wrap">${esc(pg.text || '(none)')}</div></div>`}</div>`;
+  const on = line != null && $('#ixL' + line); if (on) on.scrollIntoView({block: 'nearest'});
 }
 
 async function recArchiveCoverage(county) {

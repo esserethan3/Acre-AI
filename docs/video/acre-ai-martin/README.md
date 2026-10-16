@@ -13,7 +13,7 @@ Survey, Abstract 346**. It goes from the land records search to:
 Every value spoken or highlighted on a scan was compared with the page image. That comparison was
 made by the assistant, not by a person. See `verification.md`.
 
-Recorded live in the running portal in one take, at 2560×1440 (the portal at 2560×1290 over a
+Recorded live in the running portal in one take (7:57), at 2560×1440 (the portal at 2560×1290 over a
 150 px caption band), with burned-in captions, a soft caption track and MP4 chapters. Portal
 responses play at twice their real speed. Individuals' names are hidden wherever the film shows
 them: blurred in the portal's lists and in the exported package, and covered by boxes on the scans.
@@ -36,7 +36,18 @@ hidden in the recording to keep the film to this county. Nothing else on screen 
 
 ## The chapters
 
-CHAPTERS
+| Starts | Chapter | What it shows |
+|---|---|---|
+| 0:00.0 | Opening: a 1966 lease, as recorded | The 1966 lease's page; its land and its royalty on oil highlighted on the scan from the check card |
+| 0:32.5 | 1. The property | Search by county, abstract, survey, block and section; the tract and its abstract (97%); four appraisal accounts and their surface values; 8 wells and 20 laterals on the map |
+| 1:30.2 | 2. What has been obtained | Where the research starts and the collections searched; 131 index entries, 125 instruments; the stages kept apart; filters; gaps, and the search's stated limits |
+| 2:36.5 | 3. From the index to the deed | The handwritten 1948 index line, checked (and a ditto line the machine misread); the 1948 mineral deed, its values highlighted on the scan; the transcription beside it |
+| 4:11.6 | 4. The minerals, divided | The register filtered to minerals and royalty: the 1948-1950 deeds of the same land |
+| 4:42.7 | 5. A lease and its release | The 1948 lease of the SW/4; the 1958 release that cites it by date and volume and page; the citation resolved both ways |
+| 5:35.9 | 6. The 1966 leases | The 1966 leases to Pan American; one checked against its scan: land, the handwritten five-year term, the royalty, the filing stamp |
+| 6:28.9 | 7. Oil and gas context | Railroad Commission wells on the section, laterals under it, and the acreage designations (P-16) that carry the section's wells |
+| 7:12.5 | 8. The hand-off | The research package downloaded; its index.html opened from disk; the lease's original pages from the package |
+| 7:36.5 | 9. What it is, and what it is not | What was obtained and checked, what is still open, and what is not claimed |
 
 ## What the film does not claim
 

@@ -291,7 +291,7 @@ def anchors(county: str, force: bool = False) -> int:
             if len(yrs) >= 10:                           # (Deed Records 42 of 1937 is not Oil and Gas Lease Records 42 of 1966):
                 j = max(range(len(yrs)), key=lambda i: bisect.bisect_right(yrs, yrs[i] + 6) - i)   # the volume's years are the densest
                 lo, hi = yrs[j], yrs[bisect.bisect_right(yrs, yrs[j] + 6) - 1]                      # six-year run of its entries
-                found[sid] = [a for a in lst if _years(a) is None or (_years(a)[0] <= hi + 3 and _years(a)[1] >= lo - 3)]
+                found[sid] = [a for a in lst if (yr := _years(a)) is None or (yr[0] <= hi + 3 and yr[1] >= lo - 3)]
         basis = collections.Counter(h.split(" (")[0] for hits in lm.values() for _, h in hits).most_common(3)
         for sid, dest in dests.items():
             lst = sorted(found.get(sid, []), key=lambda a: (a["pos"], a["index_id"]))

@@ -1,0 +1,22 @@
+{
+ "by": "Assistant visual check (Claude) against the page image; not human review",
+ "at": "2026-10-16",
+ "instruments": [
+  {"index_id": "IB-7_DIRECT_(1948-1951)-0053-07", "summary": "type, consideration recital, interest conveyed, land, acreage, lease clause, dates, filing",
+   "note": "DR 55 pages 247-248 (PDF pages 247-248; printed page numbers match the PDF positions).",
+   "items": [
+    {"what": "Instrument", "as_on_scan": "MINERAL DEED", "page_id": "Sd0bc7721521a#p247", "find": "MINERAL DEED", "status": "matches"},
+    {"what": "Interest conveyed", "as_on_scan": "an undivided One Hundred Ninety-Nine Hundred Sixtieths (190/960ths) interest in and to all of the oil, gas and other minerals", "page_id": "Sd0bc7721521a#p247", "find": "undivided One Hundred Ninety", "status": "matches", "note": "the fraction in words and in figures agree"},
+    {"what": "Land", "as_on_scan": "The North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Sixty-Nine (69), and the North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Seventy (70), both in Block B, Bauer and Cockrell Surveys of Martin County, Texas", "page_id": "Sd0bc7721521a#p247", "find": "Section Seventy (70), both in Block B", "status": "matches"},
+    {"what": "Acreage as stated", "as_on_scan": "containing 960 acres, more or less", "page_id": "Sd0bc7721521a#p247", "find": "containing 960 acres, more or less", "status": "matches", "note": "the gross acreage of the land described (Sections 69 and 70 together), not net mineral acres"},
+    {"what": "Existing lease", "as_on_scan": "This sale is made subject to any rights now existing to any lessee or assigns under any valid and subsisting oil and gas lease heretofore executed and now of legal record", "page_id": "Sd0bc7721521a#p247", "find": "subject to any rights now existing to any lessee", "status": "matches", "note": "the deed names no lease; which lease, if any, is not stated"},
+    {"what": "Signed", "as_on_scan": "WITNESS my hand this 25th day of October A.D. 1948", "page_id": "Sd0bc7721521a#p247", "find": "WITNESS my hand this 25th day of October", "status": "matches"},
+    {"what": "Filed", "as_on_scan": "FILED: October 30, 1948 at 11:00 A.M.", "page_id": "Sd0bc7721521a#p248", "find": "FILED: October 30, 1948", "status": "matches", "note": "the index gives 10/30/1948"},
+    {"what": "Recorded", "as_on_scan": "RECORDED: November 1, 1948 at 10:40 A.M.", "page_id": "Sd0bc7721521a#p248", "find": "RECORDED: November 1, 1948", "status": "matches"}
+   ],
+   "findings": [
+    {"title": "1948: a fractional mineral interest in the N/2 and SW/4 of Sections 69 and 70", "quote": "an undivided One Hundred Ninety-Nine Hundred Sixtieths (190/960ths) interest in and to all of the oil, gas and other minerals", "page_id": "Sd0bc7721521a#p247", "find": "undivided One Hundred Ninety",
+     "why": "The minerals under the north half and southwest quarter of Section 70 were divided into undivided fractional interests in 1948, sold with the same lands of Section 69. It is what the deed conveyed in 1948, not who owns the minerals today."}
+   ]}
+ ]
+}

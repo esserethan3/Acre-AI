@@ -131,6 +131,26 @@ def _reconcile(county: str) -> dict:
 _REC_CACHE: dict = {}
 
 
+def _index_book_files(county: str) -> dict:
+    """index book name as the index ids spell it ('7_DIRECT_(1948-1951)') -> the delivered PDF's source id."""
+    out = {}
+    p = os.path.join(ROOT, "data", "records", county.lower(), "manifest", "files.jsonl")
+    for line in open(p):
+        r = json.loads(line)
+        if r["path"].startswith("Index Books/") and r["path"].lower().endswith(".pdf") and r["path"].count("/") == 1:
+            out[r["name"][:-4].replace(" ", "_")] = r["source_id"]
+    return out
+
+
+def _index_page(index_id: str, books: dict) -> dict | None:
+    """Where an index-book entry is in the delivered book: the PDF page (the book's printed page) and the line on it."""
+    m = re.match(r"IB-(.+)-(\d{4})-(\d{2})$", index_id)
+    if not m or m.group(1) not in books:
+        return None
+    pg = int(m.group(2)); ln = int(m.group(3))
+    return {"book": m.group(1).replace("_", " "), "page": pg, "line": ln, "page_id": f"{books[m.group(1)]}#p{pg}"}
+
+
 def _key(r: dict) -> tuple:
     return (str(r.get("book") or "").upper(), str(r.get("volume") or "").lstrip("0"), str(r.get("page") or "").lstrip("0"), str(r.get("inst") or "") if not r.get("volume") else "")
 
@@ -148,6 +168,7 @@ def register(county: str, did: str) -> dict:
     for r in sorted(rows, key=lambda r: (r.get("filed") or "9999", r["id"])):
         groups.setdefault(_key(r), []).append(r)
     apns = {a["apn"] for a in scope["apns"]}
+    books = _index_book_files(county)
     out = []
     for key, entries in groups.items():
         ids = [e["id"][1:] for e in entries]
@@ -162,6 +183,7 @@ def register(county: str, did: str) -> dict:
                "grantors": sorted({g for e in entries for g in e.get("grantors") or []}), "grantees": sorted({g for e in entries for g in e.get("grantees") or []}),
                "legal_as_indexed": entries[0].get("legal_raw"), "portion": _portion(entries[0].get("legal_raw") or "", scope),
                "indexed": [{"index_id": i, "source": (rec.get(i) or {}).get("index_source") or ("index books" if i.startswith("IB-") else "return logs")} for i in ids]}
+        row["index_pages"] = [ip for ip in (_index_page(i, books) for i in ids) if ip]
         st = best.get("status") or "pending"
         row["located"] = {"status": st, "series": best.get("series"), "page_id": best.get("page_id"), "candidates_unread": best.get("candidates_unread"),
                           "doc_id": doc_id}

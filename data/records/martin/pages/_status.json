@@ -1,6 +1,6 @@
 {
  "pipeline": "pages-2",
- "built": "2026-10-16 15:24",
+ "built": "2026-10-16 16:12",
  "by_series": {
   "ACL": {
    "files": 22,
@@ -30,14 +30,14 @@
   "Deed Records": {
    "files": 330,
    "page_occurrences": 231941,
-   "files_done": 5,
-   "pages handwriting_unreadable": 624,
+   "files_done": 6,
+   "pages handwriting_unreadable": 628,
    "pages image_mostly": 32,
    "pages blank": 1,
-   "pages in progress": 387,
-   "pages awaiting": 228427,
-   "pages transcribed": 2358,
-   "pages partial": 112
+   "pages in progress": 0,
+   "pages awaiting": 228284,
+   "pages transcribed": 2804,
+   "pages partial": 192
   },
   "Deed Trust": {
    "files": 32573,
@@ -99,11 +99,11 @@
    "files": 45,
    "page_occurrences": 26734,
    "pages in progress": 0,
-   "pages awaiting": 23788,
-   "files_done": 5,
-   "pages transcribed": 2671,
-   "pages partial": 265,
-   "pages handwriting_unreadable": 10
+   "pages awaiting": 22598,
+   "files_done": 7,
+   "pages transcribed": 3808,
+   "pages partial": 313,
+   "pages handwriting_unreadable": 15
   },
   "OPR Index": {
    "files": 751,
@@ -115,14 +115,14 @@
   "Official Public Records": {
    "files": 1123,
    "page_occurrences": 899069,
-   "files_done": 28,
-   "pages transcribed": 21083,
-   "pages partial": 1238,
-   "pages handwriting_unreadable": 279,
-   "pages blank": 35,
-   "pages image_mostly": 36,
-   "pages in progress": 769,
-   "pages awaiting": 875629
+   "files_done": 29,
+   "pages transcribed": 21820,
+   "pages partial": 1293,
+   "pages handwriting_unreadable": 282,
+   "pages blank": 36,
+   "pages image_mostly": 38,
+   "pages in progress": 1048,
+   "pages awaiting": 874552
   },
   "Plats Vol 1-5": {
    "files": 35,
@@ -166,15 +166,15 @@
  "total": {
   "files": 52155,
   "page_occurrences": 1496730,
-  "pages in progress": 1156,
-  "pages awaiting": 1463629,
-  "files_done": 49,
-  "pages transcribed": 28684,
-  "pages handwriting_unreadable": 1019,
-  "pages partial": 2135,
-  "pages image_mostly": 71,
+  "pages in progress": 1048,
+  "pages awaiting": 1461219,
+  "files_done": 53,
+  "pages transcribed": 31004,
+  "pages handwriting_unreadable": 1031,
+  "pages partial": 2318,
+  "pages image_mostly": 73,
   "files_not_paged": 477,
-  "pages blank": 36,
+  "pages blank": 37,
   "paged_files_unknown_count": 49347
  }
 }

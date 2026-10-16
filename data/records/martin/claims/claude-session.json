@@ -1,7 +1,7 @@
 {
 "machine": "claude-session",
-"at": "2026-10-16T01:16:54+00:00",
-"until": "2026-10-16T03:31:54+00:00",
+"at": "2026-10-16T01:29:04+00:00",
+"until": "2026-10-16T02:59:04+00:00",
 "files": [
 {
 "source_id": "Sd0bc7721521a",
@@ -9,49 +9,9 @@
 "pages": 640
 },
 {
-"source_id": "S015275986b3f",
-"path": "Deed Records/DR Vol 56.pdf",
-"pages": 640
-},
-{
-"source_id": "S2138117856e0",
-"path": "Deed Records/DR Vol 57.pdf",
-"pages": 640
-},
-{
-"source_id": "S12476bd92bc2",
-"path": "Deed Records/DR Vol 59.pdf",
-"pages": 640
-},
-{
-"source_id": "S309b3a185043",
-"path": "Deed Records/DR Vol 70.pdf",
-"pages": 548
-},
-{
-"source_id": "S02a1d70be75f",
-"path": "Deed Records/DR Vol 74.pdf",
-"pages": 568
-},
-{
-"source_id": "S6c775d5c0fd0",
-"path": "Deed Records/DR Vol 90.pdf",
-"pages": 602
-},
-{
-"source_id": "S0f8e78ec1db6",
-"path": "Deed Records/DR Vol 93.pdf",
-"pages": 530
-},
-{
-"source_id": "Sab2060fc171f",
-"path": "Deed Records/DR Vol 97.pdf",
-"pages": 570
-},
-{
-"source_id": "S37c9348fea47",
-"path": "Deed Records/DR VOL 22.pdf",
-"pages": 640
+"source_id": "S34be2e87f4b1",
+"path": "OGL Records/OGL Vol 42.pdf",
+"pages": 532
 },
 {
 "source_id": "S2b5bd41d2f0e",
@@ -59,9 +19,19 @@
 "pages": 640
 },
 {
-"source_id": "Sede19f71a75f",
-"path": "OGL Records/OGL Vol 16.pdf",
-"pages": 638
+"source_id": "S80db39de19b6",
+"path": "OGL Records/OGL Vol 44.pdf",
+"pages": 530
+},
+{
+"source_id": "Sccf9f3b76fea",
+"path": "OGL Records/OGL Vol 30.pdf",
+"pages": 604
+},
+{
+"source_id": "S1364f83f5f8b",
+"path": "Official Public Records/OPR VOL 672.pdf",
+"pages": 806
 }
 ]
 }

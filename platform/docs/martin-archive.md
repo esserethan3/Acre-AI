@@ -75,7 +75,13 @@ position, the pages are numbered by count; a misread that fits the order but bre
 aside. Where no numbers are printed (the modern OPR volumes) the position is the page, and the anchor
 says so. Past a volume's first pages a lone digit is a fragment of the text, not a page number, and a
 volume where too few numbers were read is taken by position (OGL 42, 1966: 50 "numbers" read on 532
-pages, nearly all fragments; counting by them had put page 162 at position 496).
+pages, nearly all fragments; counting by them had put page 162 at position 496). Numbers that restart
+run after run below numbers already passed are the documents' own page numbers (an amendment's pages
+10-37 in its header, an exhibit's 10-24), not the volume's; where such runs hold a quarter of what was
+read, the volume is taken by position. OPR 718 (2019) had been counted by its documents' numbers: a
+14-page special warranty deed was given 285 pages and 422 citations, and 37 of the volume's 90 index
+entries were anchored, none confirmed by a party on the page. Taken by position, all 90 are anchored and
+confirmed. Of the 70 volumes read when this rule was added, OPR 718 is the only one it changes.
 
 **Which book of that number.** The index books cite "book 42" for the Deed Records of 1937 and for the
 Oil and Gas Lease Records of 1966 alike. An entry is anchored in a volume only if its filing year falls

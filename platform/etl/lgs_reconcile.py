@@ -110,6 +110,24 @@ def label_map(pages: dict) -> dict:
     while k >= 0:
         chain.append(seq[k]); k = prev[k]
     chain.reverse()
+    # the numbers read can be the documents' own page numbers (an amendment's 10, 11, 12 ... in its header) rather than
+    # the volume's: they then restart, run after run, below numbers already passed. Where such runs hold a quarter of
+    # what was read, the volume's own numbers were not read, and the position is taken as the page.
+    on_chain = set(chain); back = 0; i = 0
+    while i < len(seq):
+        j = i
+        while j + 1 < len(seq) and seq[j + 1] == seq[j] + 1 and read[seq[j + 1]] == read[seq[j]] + 1:
+            j += 1
+        run = seq[i:j + 1]
+        passed = max((read[p] for p in chain if p < seq[i]), default=0)
+        if len(run) >= 3 and not on_chain & set(run) and read[seq[i]] < passed:
+            back += len(run)
+        i = j + 1
+    if back >= 0.25 * len(read):
+        for pos in pages:
+            out[pos].append((pos, "position taken as the page (the numbers read restart run after run: they are the "
+                                  "documents' own page numbers, not the volume's)"))
+        return out
     trusted = {pos: read[pos] for pos in chain}
     changed = True                                       # a misread that fits the chain (72 for 75) breaks the count on both sides: drop it
     while changed:

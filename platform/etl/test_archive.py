@@ -181,6 +181,17 @@ try:
     check("a volume whose page numbers were hardly read is taken by position, and says so",
           lm.get(162) and lm[162][0][0] == 162 and "too few printed page numbers" in lm[162][0][1], lm.get(162))
 
+    # ---- printed pages: the documents' own page numbers, restarting run after run, are not the volume's (OPR 718)
+    vol = {p: {} for p in range(1, 797)}
+    for start, first, n in ((115, 10, 28), (160, 10, 14), (190, 10, 15)):          # an amendment's pages 10-37, then exhibits' 10-23, 10-24
+        for k in range(n):
+            vol[start + k]["label"] = str(first + k)
+    vol[415]["label"] = "39"                                                     # an easement exhibit's page 39
+    lm = R.label_map(vol)
+    check("numbers that restart run after run are taken as the documents' own, and the position as the page",
+          lm.get(34) and lm[34][0][0] == 34 and "documents' own page numbers" in lm[34][0][1] and lm.get(48) and lm[48][0][0] == 48,
+          (lm.get(34), lm.get(48)))
+
     # ---- the filing stamp, and instruments divided at the index's pages
     notice = [[0, 0, 9, 9, 90, "NOTICE OF CONFIDENTIALITY RIGHTS: IF YOU ARE A NATURAL PERSON, YOU MAY"],
               [0, 0, 9, 9, 90, "INSTRUMENT THAT TRANSFERS AN INTEREST IN REAL PROPERTY BEFORE IT IS"],

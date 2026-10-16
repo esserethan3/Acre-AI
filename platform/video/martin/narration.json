@@ -32,8 +32,8 @@
      "say": "This is an oil, gas and mineral lease recorded in Martin County, Texas, in 1966. Oil and Gas Lease Records, Volume 42, page 162."
     },
     {
-     "cap": "It covers the north half and southwest quarter of Section 70, Block B, Bauer and Cockrell Survey, and reserves one-eighth of the oil produced.",
-     "say": "It covers the north half and southwest quarter of Section 70, Block B, of the Bauer and Cockrell Survey, and reserves to the lessor one eighth of the oil produced."
+     "cap": "It covers the north half and southwest quarter of Section 70, Block B, Bauer and Cockrell Survey; its royalty on oil is one-eighth of that produced and saved.",
+     "say": "It covers the north half and southwest quarter of Section 70, Block B, of the Bauer and Cockrell Survey, and its royalty on oil is one eighth of that produced and saved."
     },
     {
      "cap": "This is how Acre AI ties that page to the land, and to the rest of what is recorded against it.",
@@ -114,8 +114,8 @@
      "say": "The search also states its own limits. From 1969 to 1992, the county's index books mostly do not describe the land. The clerk wrote, see record."
     },
     {
-     "cap": "Instruments of those years, when the first wells on the section were drilled, are found only by reading the volumes themselves.",
-     "say": "So instruments of those years, when the first wells on the section were drilled, are found only by reading the volumes themselves."
+     "cap": "Instruments of those years are found only by reading the volumes themselves; the section's oldest permitted wells were completed in them.",
+     "say": "So instruments of those years are found only by reading the volumes themselves. The section's oldest permitted wells were completed in those years."
     }
    ]
   },
@@ -141,8 +141,8 @@
      "say": "This line describes the north half and southwest quarter of Sections 69 and 70, in Block B, 960 acres, and points to Book 55, page 247."
     },
     {
-     "cap": "The reading of the handwriting is checked too. This line matches the page. On the next, ditto marks repeat the same land; the machine had misread them.",
-     "say": "The reading of the handwriting is checked too. This line matches the page. On the next line, ditto marks repeat the same land. The machine had misread them."
+     "cap": "The reading of the handwriting is checked too: what the machine read from this line matches the page. On the next, ditto marks repeat the same land; the machine had misread them.",
+     "say": "The reading of the handwriting is checked too. What the machine read from this line matches the page. On the next line, ditto marks repeat the same land. The machine had misread them."
     },
     {
      "cap": "The register now carries that land as the clerk wrote it, with the machine's reading kept beside it.",
@@ -198,8 +198,8 @@
    ],
    "lines": [
     {
-     "cap": "Filtered to minerals and royalty: deeds of the same land to other buyers, in 1948, 1949 and 1950.",
-     "say": "Filtered to minerals and royalty, the register shows deeds of the same land to other buyers, in 1948, 1949 and 1950."
+     "cap": "Filtered to minerals and royalty: deeds of the same land, or parts of it, to other grantees in 1948, 1949 and 1950.",
+     "say": "Filtered to minerals and royalty, the register shows deeds of the same land, or parts of it, to other grantees, in 1948, 1949 and 1950."
     },
     {
      "cap": "Each opens on its own pages. Its own description, not the index alone, ties it to Section 70.",

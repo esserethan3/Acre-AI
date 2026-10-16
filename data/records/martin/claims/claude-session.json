@@ -1,13 +1,8 @@
 {
 "machine": "claude-session",
-"at": "2026-10-16T01:29:04+00:00",
-"until": "2026-10-16T02:59:04+00:00",
+"at": "2026-10-16T01:47:37+00:00",
+"until": "2026-10-16T03:17:37+00:00",
 "files": [
-{
-"source_id": "Sd0bc7721521a",
-"path": "Deed Records/DR Vol 55.pdf",
-"pages": 640
-},
 {
 "source_id": "S34be2e87f4b1",
 "path": "OGL Records/OGL Vol 42.pdf",
@@ -32,6 +27,11 @@
 "source_id": "S1364f83f5f8b",
 "path": "Official Public Records/OPR VOL 672.pdf",
 "pages": 806
+},
+{
+"source_id": "Sc245344f502a",
+"path": "Official Public Records/OPR VOL 856.pdf",
+"pages": 801
 }
 ]
 }

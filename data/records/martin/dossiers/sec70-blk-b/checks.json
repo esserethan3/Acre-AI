@@ -1,0 +1,86 @@
+{
+ "Sd0bc7721521a:d0162": {
+  "by": "Assistant visual check (Claude) against the page image; not human review",
+  "at": "2026-10-16",
+  "note": "DR 55 pages 247-248 (PDF pages 247-248; printed page numbers match the PDF positions).",
+  "summary": "type, consideration recital, interest conveyed, land, acreage, lease clause, dates, filing",
+  "items": [
+   {
+    "what": "Instrument",
+    "as_on_scan": "MINERAL DEED",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "lines": [
+     0
+    ]
+   },
+   {
+    "what": "Interest conveyed",
+    "as_on_scan": "an undivided One Hundred Ninety-Nine Hundred Sixtieths (190/960ths) interest in and to all of the oil, gas and other minerals",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "note": "the fraction in words and in figures agree",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "what": "Land",
+    "as_on_scan": "The North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Sixty-Nine (69), and the North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Seventy (70), both in Block B, Bauer and Cockrell Surveys of Martin County, Texas",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "lines": [
+     15
+    ]
+   },
+   {
+    "what": "Acreage as stated",
+    "as_on_scan": "containing 960 acres, more or less",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "note": "the gross acreage of the land described (Sections 69 and 70 together), not net mineral acres",
+    "lines": [
+     17
+    ]
+   },
+   {
+    "what": "Existing lease",
+    "as_on_scan": "This sale is made subject to any rights now existing to any lessee or assigns under any valid and subsisting oil and gas lease heretofore executed and now of legal record",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "note": "the deed names no lease; which lease, if any, is not stated",
+    "lines": [
+     21
+    ]
+   },
+   {
+    "what": "Signed",
+    "as_on_scan": "WITNESS my hand this 25th day of October A.D. 1948",
+    "page_id": "Sd0bc7721521a#p247",
+    "status": "matches",
+    "lines": [
+     41
+    ]
+   },
+   {
+    "what": "Filed",
+    "as_on_scan": "FILED: October 30, 1948 at 11:00 A.M.",
+    "page_id": "Sd0bc7721521a#p248",
+    "status": "matches",
+    "note": "the index gives 10/30/1948",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "what": "Recorded",
+    "as_on_scan": "RECORDED: November 1, 1948 at 10:40 A.M.",
+    "page_id": "Sd0bc7721521a#p248",
+    "status": "matches",
+    "lines": [
+     9
+    ]
+   }
+  ]
+ }
+}

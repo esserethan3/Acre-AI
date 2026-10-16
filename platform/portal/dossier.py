@@ -69,9 +69,12 @@ def _json(path: str, default):
     return json.load(open(path)) if os.path.exists(path) else default
 
 
+_PROSE_NO = re.compile(r"\b(Section|Sec\.?|Block|Blk\.?)\s+(?:No\.?\s*)?(?:[A-Za-z]+(?:[-\s][A-Za-z]+){0,2})\s*\((\d{1,4})\)", re.I)
+
+
 def names_property(scope: dict, legal: str) -> bool:
     """The entry's legal description names the property's section and block, with its survey or abstract."""
-    m = scope["match"]; t = (legal or "").upper()
+    m = scope["match"]; t = _PROSE_NO.sub(r"\1 \2", legal or "").upper()
     if not re.search(rf"\bSEC(?:TION)?\.?\s*{m['section']}\b|\b{m['section']}\s*[-,]\s*(?:BLK\.?\s*)?{m['block']}\b", t):
         return False
     blk = re.search(rf"\bB(?:LK|LOCK)?\.?\s*-?\s*\"?{m['block']}\"?(?![A-Z0-9])|\bB-{m['block']}\b|\bB-8\b|\b{m['section']}\s*-\s*{m['block']}\b", t)
@@ -108,6 +111,14 @@ def lane_of(types: str) -> str:
                 return "Oil and gas leases" if re.search(r"O\s*[&+]\s*G|OGL|LEASE|BOS|\bORR", t) else "Minerals and royalty" if re.search(r"MIN|ROY", t) else "Assignments"
             return name
     return "Other"
+
+
+def _run_on(text: str, value: str, more: int = 160) -> str:
+    """A land description with the words that follow it in the instrument's text: a stray mark read on the scan can end
+    the sentence the description was taken from before its block or survey."""
+    text = re.sub(r"\s+", " ", text); value = re.sub(r"\s+", " ", value)
+    i = text.find(value[:60]) if value else -1
+    return text[i:i + len(value) + more] if i >= 0 else value
 
 
 def _reconcile(county: str) -> dict:
@@ -197,7 +208,7 @@ def register(county: str, did: str) -> dict:
             row["read"] = {"pages": len(pinfo), "states": dict(states), "boundary": dv.get("boundary_confidence"),
                            "fields": len(dv.get("fields") or []), "clauses": len(dv.get("clauses") or [])}
             ties = [t for t in dv.get("tracts") or [] if t["apn"] in apns]
-            own = [f for f in dv.get("fields") or [] if f["key"] == "land" and names_property(scope, f.get("value") or "")]
+            own = [f for f in dv.get("fields") or [] if f["key"] == "land" and names_property(scope, _run_on(dv.get("text") or "", f.get("value") or ""))]
             row["tied"] = {"status": "its own legal description names the property" if own else
                            ("placed by the county's index" if ties else "the index names the property; the instrument's own description not yet matched"),
                            "evidence": [{"value": f["value"][:300], "page_id": f.get("page_id"), "lines": f.get("lines")} for f in own][:3],

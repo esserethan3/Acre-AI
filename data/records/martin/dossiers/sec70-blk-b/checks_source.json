@@ -2,21 +2,184 @@
  "by": "Assistant visual check (Claude) against the page image; not human review",
  "at": "2026-10-16",
  "instruments": [
-  {"index_id": "IB-7_DIRECT_(1948-1951)-0053-07", "summary": "type, consideration recital, interest conveyed, land, acreage, lease clause, dates, filing",
+  {
+   "index_id": "IB-7_DIRECT_(1948-1951)-0053-07",
+   "summary": "type, consideration recital, interest conveyed, land, acreage, lease clause, dates, filing",
    "note": "DR 55 pages 247-248 (PDF pages 247-248; printed page numbers match the PDF positions).",
    "items": [
-    {"what": "Instrument", "as_on_scan": "MINERAL DEED", "page_id": "Sd0bc7721521a#p247", "find": "MINERAL DEED", "status": "matches"},
-    {"what": "Interest conveyed", "as_on_scan": "an undivided One Hundred Ninety-Nine Hundred Sixtieths (190/960ths) interest in and to all of the oil, gas and other minerals", "page_id": "Sd0bc7721521a#p247", "find": "undivided One Hundred Ninety", "status": "matches", "note": "the fraction in words and in figures agree"},
-    {"what": "Land", "as_on_scan": "The North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Sixty-Nine (69), and the North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Seventy (70), both in Block B, Bauer and Cockrell Surveys of Martin County, Texas", "page_id": "Sd0bc7721521a#p247", "find": "Section Seventy (70), both in Block B", "status": "matches"},
-    {"what": "Acreage as stated", "as_on_scan": "containing 960 acres, more or less", "page_id": "Sd0bc7721521a#p247", "find": "containing 960 acres, more or less", "status": "matches", "note": "the gross acreage of the land described (Sections 69 and 70 together), not net mineral acres"},
-    {"what": "Existing lease", "as_on_scan": "This sale is made subject to any rights now existing to any lessee or assigns under any valid and subsisting oil and gas lease heretofore executed and now of legal record", "page_id": "Sd0bc7721521a#p247", "find": "subject to any rights now existing to any lessee", "status": "matches", "note": "the deed names no lease; which lease, if any, is not stated"},
-    {"what": "Signed", "as_on_scan": "WITNESS my hand this 25th day of October A.D. 1948", "page_id": "Sd0bc7721521a#p247", "find": "WITNESS my hand this 25th day of October", "status": "matches"},
-    {"what": "Filed", "as_on_scan": "FILED: October 30, 1948 at 11:00 A.M.", "page_id": "Sd0bc7721521a#p248", "find": "FILED: October 30, 1948", "status": "matches", "note": "the index gives 10/30/1948"},
-    {"what": "Recorded", "as_on_scan": "RECORDED: November 1, 1948 at 10:40 A.M.", "page_id": "Sd0bc7721521a#p248", "find": "RECORDED: November 1, 1948", "status": "matches"}
+    {
+     "what": "Instrument",
+     "as_on_scan": "MINERAL DEED",
+     "page_id": "Sd0bc7721521a#p247",
+     "find": "MINERAL DEED",
+     "status": "matches"
+    },
+    {
+     "what": "Interest conveyed",
+     "as_on_scan": "an undivided One Hundred Ninety-Nine Hundred Sixtieths (190/960ths) interest in and to all of the oil, gas and other minerals",
+     "page_id": "Sd0bc7721521a#p247",
+     "find": "undivided One Hundred Ninety",
+     "status": "matches",
+     "note": "the fraction in words and in figures agree"
+    },
+    {
+     "what": "Land",
+     "as_on_scan": "The North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Sixty-Nine (69), and the North Half (N1/2) and the Southwest Quarter (SW1/4) of Section Seventy (70), both in Block B, Bauer and Cockrell Surveys of Martin County, Texas",
+     "page_id": "Sd0bc7721521a#p247",
+     "find": "Section Seventy (70), both in Block B",
+     "status": "matches"
+    },
+    {
+     "what": "Acreage as stated",
+     "as_on_scan": "containing 960 acres, more or less",
+     "page_id": "Sd0bc7721521a#p247",
+     "find": "containing 960 acres, more or less",
+     "status": "matches",
+     "note": "the gross acreage of the land described (Sections 69 and 70 together), not net mineral acres"
+    },
+    {
+     "what": "Existing lease",
+     "as_on_scan": "This sale is made subject to any rights now existing to any lessee or assigns under any valid and subsisting oil and gas lease heretofore executed and now of legal record",
+     "page_id": "Sd0bc7721521a#p247",
+     "find": "subject to any rights now existing to any lessee",
+     "status": "matches",
+     "note": "the deed names no lease; which lease, if any, is not stated"
+    },
+    {
+     "what": "Signed",
+     "as_on_scan": "WITNESS my hand this 25th day of October A.D. 1948",
+     "page_id": "Sd0bc7721521a#p247",
+     "find": "WITNESS my hand this 25th day of October",
+     "status": "matches"
+    },
+    {
+     "what": "Filed",
+     "as_on_scan": "FILED: October 30, 1948 at 11:00 A.M.",
+     "page_id": "Sd0bc7721521a#p248",
+     "find": "FILED: October 30, 1948",
+     "status": "matches",
+     "note": "the index gives 10/30/1948"
+    },
+    {
+     "what": "Recorded",
+     "as_on_scan": "RECORDED: November 1, 1948 at 10:40 A.M.",
+     "page_id": "Sd0bc7721521a#p248",
+     "find": "RECORDED: November 1, 1948",
+     "status": "matches"
+    }
    ],
    "findings": [
-    {"title": "1948: a fractional mineral interest in the N/2 and SW/4 of Sections 69 and 70", "quote": "an undivided One Hundred Ninety-Nine Hundred Sixtieths (190/960ths) interest in and to all of the oil, gas and other minerals", "page_id": "Sd0bc7721521a#p247", "find": "undivided One Hundred Ninety",
-     "why": "The minerals under the north half and southwest quarter of Section 70 were divided into undivided fractional interests in 1948, sold with the same lands of Section 69. It is what the deed conveyed in 1948, not who owns the minerals today."}
-   ]}
+    {
+     "title": "1948: a fractional mineral interest in the N/2 and SW/4 of Sections 69 and 70",
+     "quote": "an undivided One Hundred Ninety-Nine Hundred Sixtieths (190/960ths) interest in and to all of the oil, gas and other minerals",
+     "page_id": "Sd0bc7721521a#p247",
+     "find": "undivided One Hundred Ninety",
+     "why": "The minerals under the north half and southwest quarter of Section 70 were divided into undivided fractional interests in 1948, sold with the same lands of Section 69. It is what the deed conveyed in 1948, not who owns the minerals today."
+    }
+   ]
+  },
+  {
+   "index_id": "IB-9_DIRECT_(1962-1969)-0293-15",
+   "summary": "type, date, lessee, land, acreage, primary term, royalty, rental, signature, acknowledgment, filing",
+   "note": "OGL 42 pages 162-163 (PDF pages 162-163; printed page numbers match the PDF positions). The filing stamp at the top of page 162 is the end of the instrument before it (No. 211); this lease's own stamp is on page 163. The index book reading gives the lessor as 'McClure, W.H.'; the lease and its signature read 'W. W. McClure'.",
+   "items": [
+    {
+     "what": "Instrument",
+     "as_on_scan": "OIL, GAS AND MINERAL LEASE (Producers 88 form)",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "OIL, GAS AND MINERAL LEASE",
+     "status": "matches"
+    },
+    {
+     "what": "Made",
+     "as_on_scan": "THIS AGREEMENT made this 27th day of January 1966",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "THIS AGREEMENT made this",
+     "status": "matches"
+    },
+    {
+     "what": "Lessee",
+     "as_on_scan": "Pan American Petroleum Corporation",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "Pan American Petroleum Corporation",
+     "status": "matches"
+    },
+    {
+     "what": "Land",
+     "as_on_scan": "N/2 and SW/4 Section 70, Block B, Bauer & Cockrell Survey, Martin County, Texas",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "N/2 and SW/4 Section 70, Block B",
+     "status": "matches"
+    },
+    {
+     "what": "Acreage as stated",
+     "as_on_scan": "estimated to comprise 480 acres, whether it actually comprises more or less",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "estimated to comprise",
+     "status": "matches",
+     "note": "the gross acreage of the land described"
+    },
+    {
+     "what": "Primary term",
+     "as_on_scan": "a term of 5 years from this date (the 5 written by hand over the form's printed figure)",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "years from this date",
+     "status": "matches",
+     "note": "the machine reading does not read the hand-written figure"
+    },
+    {
+     "what": "Royalty on oil",
+     "as_on_scan": "on oil, one-eighth of that produced and saved from said land",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "one-eighth of that produced and saved",
+     "status": "matches"
+    },
+    {
+     "what": "Delay rental",
+     "as_on_scan": "Four Hundred Eighty and No/100 Dollars ($480.00), depository First National Bank & Trust Company, Tulsa, Oklahoma",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "Four Hundred Eighty",
+     "status": "matches"
+    },
+    {
+     "what": "Acknowledged",
+     "as_on_scan": "Given under my hand and seal of office this the 29th day of January A.D. 1966, Tulsa County, Oklahoma",
+     "page_id": "S34be2e87f4b1#p163",
+     "find": "Given under my hand and seal of office",
+     "status": "matches"
+    },
+    {
+     "what": "Filed",
+     "as_on_scan": "FILED FOR RECORD ON THE 25 DAY OF February A.D. 1966 AT 10:15 O'CLOCK A.M.",
+     "page_id": "S34be2e87f4b1#p163",
+     "find": "FILED FOR RECORD ON THE",
+     "status": "matches",
+     "note": "the index gives 02/25/1966"
+    },
+    {
+     "what": "Recorded",
+     "as_on_scan": "DULY RECORDED THIS THE 1 DAY OF March A.D. 1966 AT 4:30 O'CLOCK P.M.; INSTRUMENT NO. 212",
+     "page_id": "S34be2e87f4b1#p163",
+     "find": "DULY RECORDED THIS THE",
+     "status": "matches"
+    }
+   ],
+   "findings": [
+    {
+     "title": "1966: the N/2 and SW/4 of Section 70 leased to Pan American Petroleum Corporation",
+     "quote": "N/2 and SW/4 Section 70, Block B, Bauer & Cockrell Survey",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "N/2 and SW/4 Section 70, Block B",
+     "why": "One of the 1966 leases the index names on the same 480 acres, each from a different lessor, all to Pan American. A recorded lease does not show that the lease is in force today."
+    },
+    {
+     "title": "The lease's royalty on oil: one-eighth",
+     "quote": "on oil, one-eighth of that produced and saved from said land",
+     "page_id": "S34be2e87f4b1#p162",
+     "find": "one-eighth of that produced and saved",
+     "why": "The royalty this lease reserved to its lessor, as the form states it; it says nothing about the share any lessor held or what was produced."
+    }
+   ]
+  }
  ]
 }

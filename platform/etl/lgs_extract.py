@@ -38,7 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lgs_returnlog import ledger_legal  # noqa: E402  (reads prose too: "Section 21, Block 35, Township 3 North" as the index's SEC 21 BLK 35 T3N)
 
-EXTRACT = "extract-6"
+EXTRACT = "extract-7"
 READABLE = {"transcribed", "partial"}
 
 TITLE_WORDS = (r"DEED|LEASE|ASSIGNMENT|RELEASE|AFFIDAVIT|TRUST|LIEN|AGREEMENT|RATIFICATION|EASEMENT|RIGHT[- ]OF[- ]WAY|POWER OF ATTORNEY|"
@@ -368,6 +368,8 @@ def _span(lines: list, a: int, b: int) -> dict:
     return {"page_id": out[0][0], "lines": [[pid, i] for pid, i, _ in out], "ocr_conf": round(sum(confs) / len(confs))}
 
 
+# a number written out and then in figures, as the older instruments give a section or block: "Section Sixty-Nine (69)"
+PROSE_NO = re.compile(r"\b(Section|Sec\.?|Block|Blk\.?|Survey|Labor|League|Lot)\s+(?:No\.?\s*)?(?:[A-Za-z]+(?:[-\s][A-Za-z]+){0,2})\s*\((\d{1,4})\)", re.I)
 LAND_WORD = re.compile(r"\b(?:Labor|League|Section|Sec\.|Survey|Abstract|Abst|Block|Blk|Lot)\b", re.I)
 
 
@@ -427,11 +429,11 @@ def extract(seg: dict) -> dict:
         add("case_number", m.group(1), m.start(), m.end(), "case number")
     for a, b, s in _sentences(text):
         if re.search(r"\b(?:Section|Sec\.|Survey|Block|Blk|Abstract|Abst|Labor|League|Lot)\b", s, re.I):
-            lg = ledger_legal(s)[0]
+            lg = ledger_legal(PROSE_NO.sub(r"\1 \2", s))[0]                # "Section Seventy (70)" as "Section 70"
             if any(k in lg for k in ("Sec", "Survey", "Abst", "Labor", "League", "Lot")):
                 raw = text[a:b]                                             # the description itself, not the long sentence around it
                 km = LAND_WORD.search(raw); k = km.start() if km else 0
-                lo = a + max(0, k - 80); hi = min(b, a + k + 320)
+                lo = a + max(0, k - 80); hi = min(b, a + k + 520)                # a long prose description runs on to its block and survey
                 add("land", text[lo:hi], lo, hi, "land description", parsed=lg)
         for kind, rx in CLAUSES:
             km = rx.search(s)

@@ -200,7 +200,10 @@ and a GitHub token are given as instance metadata (`acre-lgs-link`, `github-toke
 repository; `readers` and `workers` size the run; the VM powers off when the run ends. A free-trial account
 allows 8 vCPUs at a time (`n2d-highcpu-8`, readers=2, workers=4: about twice this session's rate, around the
 clock); a paid account can use 64 (`n2d-highcpu-64`, readers=4, workers=15). Any other machine (a session like
-this one, an office computer) can read beside it with the same script and its own `ACRE_MACHINE` name.
+this one, an office computer) can read beside it with the same script and its own `ACRE_MACHINE` name. On a
+Windows computer, `wsl_setup.sh` does it under Ubuntu 24.04 (WSL): it asks for the GitHub token and the share link
+once (kept in `~/.acre`, readable by that user only), installs what the pipeline needs, and reads with all the
+processors but two.
 
 ## Known limits and what would change them
 

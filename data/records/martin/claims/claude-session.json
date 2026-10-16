@@ -1,0 +1,67 @@
+{
+"machine": "claude-session",
+"at": "2026-10-16T00:08:46+00:00",
+"until": "2026-10-16T02:17:46+00:00",
+"files": [
+{
+"source_id": "Scabd508cc812",
+"path": "Official Public Records/OPR VOL 1018.pdf",
+"pages": 800
+},
+{
+"source_id": "S45cc350b97ce",
+"path": "Official Public Records/OPR VOL 1019.pdf",
+"pages": 812
+},
+{
+"source_id": "S96aa6ba66ec7",
+"path": "Official Public Records/OPR VOL 1020.pdf",
+"pages": 803
+},
+{
+"source_id": "Sf519a3132ae9",
+"path": "Official Public Records/OPR VOL 1021.pdf",
+"pages": 809
+},
+{
+"source_id": "S4fc26156ad71",
+"path": "Official Public Records/OPR VOL 1022.pdf",
+"pages": 807
+},
+{
+"source_id": "Sa609f7e0c675",
+"path": "Official Public Records/OPR VOL 1023.pdf",
+"pages": 823
+},
+{
+"source_id": "S51cfd1c94cbf",
+"path": "Official Public Records/OPR VOL 1024.pdf",
+"pages": 839
+},
+{
+"source_id": "S63a598695309",
+"path": "Official Public Records/OPR VOL 1025.pdf",
+"pages": 802
+},
+{
+"source_id": "S7aab904eca2e",
+"path": "Official Public Records/OPR VOL 1026.pdf",
+"pages": 800
+},
+{
+"source_id": "S3145e06aa62e",
+"path": "Official Public Records/OPR VOL 1027.pdf",
+"pages": 802
+},
+{
+"source_id": "S56304f40ddb0",
+"path": "Official Public Records/OPR VOL 1028.pdf",
+"pages": 803
+},
+{
+"source_id": "Sb9f411de2583",
+"path": "Official Public Records/OPR VOL 1029.pdf",
+"pages": 805
+}
+]
+}

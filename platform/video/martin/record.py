@@ -420,11 +420,16 @@ async def main():
             await cue(0, 4.0)
             await r.hl(f"[...{card}.querySelectorAll('tbody tr')].find(t => /STONE/.test(t.textContent))", 3)
             await cue(1, 0.0)
+            EUD = f"[...{card}.querySelectorAll('tbody tr')].find(t => /BALCONES E UNIT D/.test(t.textContent))"
+            await r.scroll_el(EUD, 640, 1200)                              # the laterals and the allocation wells, down to the last row, on screen
             await r.hl(f"[...{card}.querySelectorAll('tbody tr')].find(t => /BALCONES W UNIT A/.test(t.textContent))", 3)
             await cue(2, 0.0)
-            await r.hl(f"[...{card}.querySelectorAll('tbody tr')].find(t => /BALCONES E UNIT D/.test(t.textContent)).querySelectorAll('td')[6]", 3)
+            await r.hl(f"{EUD}.querySelectorAll('td')[6]", 3)
+            await r.hl2(f"[...{card}.querySelectorAll('tbody tr')].find(t => /BALCONES W UNIT A/.test(t.textContent)).querySelectorAll('td')[6]")
             await r.shot("wells_p16")
             await cue(3, 0.0)
+            await E("window.__rec.hl2(null)")
+            await r.scroll_el(f"{card}.querySelector('p.small')", 120, 1000)
             await r.hl(f"{card}.querySelector('p.small')", 4)
         await r.scene("wells", wells_)
 

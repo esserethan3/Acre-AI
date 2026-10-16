@@ -1,23 +1,84 @@
-# Volumes read before the rest of the queue: the instruments of Section 70, Block B, Bauer & Cockrell Survey
-# (A-346), the Martin County property of the document demonstration, as the index books and return logs cite them.
-Sd0bc7721521a  # DR 55 (1948-49 mineral deeds)
-S015275986b3f  # DR 56
-S2138117856e0  # DR 57
-S12476bd92bc2  # DR 59
-S02a1d70be75f  # DR 74
-S0f8e78ec1db6  # DR 93
-S2b5bd41d2f0e  # OGL 15 (1948 lease)
-Sede19f71a75f  # OGL 16
-Se7fa7c5fa9df  # OGL 27
-Sccf9f3b76fea  # OGL 30
-S34be2e87f4b1  # OGL 42 (1966 Pan American leases)
-S80db39de19b6  # OGL 44
-Se7877ce50c40  # OPR 24
-S1364f83f5f8b  # OPR 672
-Sb2697d3edd35  # OPR 721
-S7f4ddf78994d  # OPR 830
-Sde7e157fa133  # OPR 838
-Sc245344f502a  # OPR 856
-Sbe376f8fa63c  # OPR 863
-S94b411b3a191  # OPR 923
-Se76c0841c28e  # OPR 934
+# Volumes read before the rest of the queue: the instruments the Martin County index books and return logs cite for
+# Section 70, Block B, Bauer & Cockrell Survey (A-346), the property of the document demonstration, in the order
+# they are needed. One source id a line; # starts a note.
+# 1948-1967 mineral deeds, leases and releases (index books)
+Sd0bc7721521a  # DR 55 (640 pages)
+S015275986b3f  # DR 56 (640 pages)
+S2138117856e0  # DR 57 (640 pages)
+S12476bd92bc2  # DR 59 (640 pages)
+S309b3a185043  # DR 70 (548 pages)
+S02a1d70be75f  # DR 74 (568 pages)
+S6c775d5c0fd0  # DR 90 (602 pages)
+S0f8e78ec1db6  # DR 93 (530 pages)
+Sab2060fc171f  # DR 97 (570 pages)
+S37c9348fea47  # DR 22 (640 pages)
+S2b5bd41d2f0e  # OGL 15 (640 pages)
+Sede19f71a75f  # OGL 16 (638 pages)
+Se7fa7c5fa9df  # OGL 27 (552 pages)
+Sccf9f3b76fea  # OGL 30 (604 pages)
+S34be2e87f4b1  # OGL 42 (532 pages)
+S80db39de19b6  # OGL 44 (530 pages)
+# 1993-2026 lease and mineral chain of the N/2 and SW/4
+S1364f83f5f8b  # OPR 672 (806 pages)
+Sc245344f502a  # OPR 856 (801 pages)
+Sbe376f8fa63c  # OPR 863 (798 pages)
+Sd1cd2482635a  # OPR 738 (802 pages)
+S5196f85cf66f  # OPR 741 (794 pages)
+Sd45ddd6c1707  # OPR 808 (827 pages)
+S64a9177c0849  # OPR 816 (799 pages)
+S3ca499f7f233  # OPR 712 (806 pages)
+Sd234761acf9f  # OPR 713 (803 pages)
+S6c93b59605a6  # OPR 718 (796 pages)
+S6cc71db2c4b8  # OPR 767 (801 pages)
+Sa9b7c4b16798  # OPR 896 (802 pages)
+Sa99fd39e9d59  # OPR 903 (802 pages)
+Sa07753b7c0ff  # OPR 905 (800 pages)
+S70dab497640b  # OPR 1122 (804 pages)
+S580c3f610649  # OPR 571 (783 pages)
+S2b176d7b1615  # OPR 625 (811 pages)
+Se32e673cbb6f  # OPR 635 (800 pages)
+S2edeeb49348e  # OPR 304 (796 pages)
+S087a99d0b9bd  # OPR 123 (816 pages)
+S7390661eb89c  # OPR 109 (858 pages)
+Se7877ce50c40  # OPR 24 (786 pages)
+S29540810f3e2  # OPR 48 (766 pages)
+# 1993-2026 surface conveyances, rights of way and easements
+Sb2697d3edd35  # OPR 721 (800 pages)
+S7f4ddf78994d  # OPR 830 (840 pages)
+Sde7e157fa133  # OPR 838 (801 pages)
+S94b411b3a191  # OPR 923 (802 pages)
+Se76c0841c28e  # OPR 934 (850 pages)
+S9fed775a53c1  # OPR 774 (804 pages)
+Seed54ea71633  # OPR 779 (801 pages)
+Saef51f7896a1  # OPR 798 (807 pages)
+S9b9f0faff47b  # OPR 800 (803 pages)
+Sac2cc9539081  # OPR 801 (807 pages)
+S44a1a96f729a  # OPR 726 (800 pages)
+S0062fa33b8d4  # OPR 851 (803 pages)
+S32d730e3f6f0  # OPR 853 (801 pages)
+S0a4ccc03ac7c  # OPR 917 (801 pages)
+S8ff08aec5f3d  # OPR 1046 (803 pages)
+S9589f1c284c1  # OPR 209 (804 pages)
+Sece401601a18  # OPR 334 (748 pages)
+S297c03ef15e4  # OPR 448 (785 pages)
+S318a12cb6f61  # OPR 475 (748 pages)
+S1b3b96391e92  # OPR 603 (799 pages)
+Sc02470b1e1f7  # OPR 626 (800 pages)
+S57f8d31e8acb  # OPR 697 (803 pages)
+Sdcc34957c7ba  # OPR 884 (826 pages)
+# 1993-2026 the SE/4's own chain
+Se99722d06b7a  # OPR 70 (794 pages)
+S7043d1773c44  # OPR 94 (846 pages)
+Scb0cf450ec89  # OPR 99 (874 pages)
+S7c76d20d3ed9  # OPR 105 (836 pages)
+S28f415547714  # OPR 118 (828 pages)
+S6d1e6af4e50c  # OPR 127 (812 pages)
+Sd4e2831c0eec  # OPR 197 (796 pages)
+S1d4b1d73abe6  # OPR 202 (788 pages)
+Sc4e90a858f29  # OPR 204 (784 pages)
+S8158b71e8161  # OPR 264 (796 pages)
+Sda2dc7770e03  # OPR 268 (822 pages)
+Saf215b31dcdf  # OPR 839 (801 pages)
+Sa5a2b91fdae4  # OPR 918 (802 pages)
+S0c3986d88736  # OPR 922 (802 pages)
+S746f3da0ac34  # OPR 927 (800 pages)

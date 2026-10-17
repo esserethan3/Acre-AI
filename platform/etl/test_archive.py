@@ -215,6 +215,38 @@ try:
     check("a page read with the wrong hundreds digit says how it was taken",
           lm.get(118) and "read as 418" in lm[118][0][1] and lm.get(593) and "read as 93" in lm[593][0][1], (lm.get(118), lm.get(593)))
 
+    # ---- printed pages: a stray number first in the chain does not shift or blank the first pages (OPR 297, 298, 299)
+    vol = {p: {} for p in range(1, 803)}
+    for p in range(15, 803, 4):
+        vol[p]["label"] = str(p)                                                 # the volume's own numbers, page = position
+    vol[9]["label"] = "7"                                                        # OPR 298: "7" read off a form's "(7/69-04)"
+    lm = R.label_map(vol)
+    check("a stray first number does not shift the pages counted back from it (OPR 298)",
+          all(lm.get(p) and lm[p][0][0] == p for p in (1, 3, 9, 11, 13)), {p: lm.get(p) and lm[p][0][0] for p in (1, 3, 9, 11, 13)})
+    vol = {p: {} for p in range(1, 803)}
+    for p in range(10, 803, 3):
+        vol[p]["label"] = str(p)
+    vol[1]["label"] = "4"                                                        # OPR 299: "4" read on page 1
+    lm = R.label_map(vol)
+    check("a stray first number that does not close with the next leaves no page before it unnumbered (OPR 299)",
+          all(lm.get(p) and lm[p][0][0] == p for p in range(1, 10)) and "misreading of 1" in lm[1][0][1],
+          {p: lm.get(p) and lm[p][0][0] for p in range(1, 10)})
+    vol = {p: {} for p in range(1, 807)}
+    for p in range(117, 807, 3):
+        vol[p]["label"] = str(p)
+    vol[112]["label"] = "557"                                                    # OPR 297: instrument 110557's stamp, "557"
+    lm = R.label_map(vol)
+    check("a reading out of order with the first number read is set aside, and the page counted back (OPR 297)",
+          lm.get(112) and lm[112][0][0] == 112 and "out of order" in lm[112][0][1] and [p for p, _ in lm.get(557, [])] == [557],
+          (lm.get(112), lm.get(557)))
+    vol = {p: {} for p in range(1, 40)}
+    for p in (1, 10, 13, 16, 19):
+        vol[p]["label"] = str(p + 2)                                             # pages missing from the scan: the count from
+    vol[1]["label"] = "1"                                                        # page 1 does not close, and page 1 is kept
+    lm = R.label_map(vol)
+    check("a first number is kept where the count back from the next does not reach page 1",
+          lm.get(1) and lm[1][0][0] == 1 and not any(lm.get(p) for p in range(3, 12)), {p: lm.get(p) for p in (1, 3, 11)})
+
     # ---- the filing stamp, and instruments divided at the index's pages
     notice = [[0, 0, 9, 9, 90, "NOTICE OF CONFIDENTIALITY RIGHTS: IF YOU ARE A NATURAL PERSON, YOU MAY"],
               [0, 0, 9, 9, 90, "INSTRUMENT THAT TRANSFERS AN INTEREST IN REAL PROPERTY BEFORE IT IS"],

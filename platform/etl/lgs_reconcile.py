@@ -150,18 +150,31 @@ def label_map(pages: dict) -> dict:
             closes = lambda x, y: trusted[y] - trusted[x] == y - x
             if not (closes(a_, b_) and closes(b_, c_)) and closes(a_, c_):
                 del trusted[b_]; changed = True; break
+    # the first number has no number before it to check it by: a stray read off the text (OPR 298: "7" from a form's
+    # "(7/69-04)" at position 9; OPR 299: "4" at position 1) joins the chain and the count from it either shifts the
+    # first pages or does not close and leaves them unnumbered. It is dropped where it does not close with the next
+    # number, the next two close, and the count back from the next reaches page 1 at the volume's first page
+    tp = sorted(trusted)
+    if len(tp) >= 3 and trusted[tp[1]] - trusted[tp[0]] != tp[1] - tp[0] and trusted[tp[2]] - trusted[tp[1]] == tp[2] - tp[1] \
+            and trusted[tp[1]] - (tp[1] - min(pages)) == 1:
+        del trusted[tp[0]]
     for pos, lab in trusted.items():
         out[lab].append((pos, f"printed number read as {hundreds[pos]}, taken as {lab} (it differs by whole hundreds from the count "
                               f"the numbers read keep: the hundreds digit misread or lost)" if pos in hundreds
                               else "printed number read, in order with the volume"))
-    def fill(pos: int, lab: int, how: str, closed: bool = False):
+    def fill(pos: int, lab: int, how: str, closed: bool = False, below: int | None = None, above: int | None = None):
         own = read.get(pos)
-        if own is None:
+        if own is None or own == lab:
             out[lab].append((pos, how))
         elif _one_edit(str(own), str(lab)):
             out[lab].append((pos, f"{how}; its own reading, {own}, taken as a misreading of {lab}"))
         elif closed:                                     # the count between two trusted numbers closes: it outweighs a stray reading
             out[lab].append((pos, f"{how}; its own reading, {own}, disagrees and is set aside"))
+        elif (below is not None and own >= below) or (above is not None and own <= above):
+            # before the first trusted number a page's own number must be lower than it, after the last one higher: a
+            # reading that is not (OPR 297: the instrument stamp "557" on page 112, before the 117 read at 117) cannot
+            # be this page's number, and the count stands as it does on a page with no reading
+            out[lab].append((pos, f"{how}; its own reading, {own}, is out of order with the printed numbers read and is set aside"))
     tp = sorted(trusted)
     for a_, b_ in zip(tp, tp[1:]):
         la, lb = trusted[a_], trusted[b_]
@@ -179,10 +192,12 @@ def label_map(pages: dict) -> dict:
     if tp:                                              # before the first and after the last trusted number: counted on
         for pos in range(min(pages), tp[0]):
             if trusted[tp[0]] - (tp[0] - pos) > 0:
-                fill(pos, trusted[tp[0]] - (tp[0] - pos), f"counted back from the printed number read at position {tp[0]}")
+                fill(pos, trusted[tp[0]] - (tp[0] - pos), f"counted back from the printed number read at position {tp[0]}",
+                     below=trusted[tp[0]])
         for pos in range(tp[-1] + 1, max(pages) + 1):
             if pos in pages:
-                fill(pos, trusted[tp[-1]] + pos - tp[-1], f"counted on from the printed number read at position {tp[-1]}")
+                fill(pos, trusted[tp[-1]] + pos - tp[-1], f"counted on from the printed number read at position {tp[-1]}",
+                     above=trusted[tp[-1]])
     return out
 
 

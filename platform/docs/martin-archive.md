@@ -89,6 +89,17 @@ aside (OPR 625, 2018: 4 of its 142 index entries had been anchored, none confirm
 141 confirmed). And a page number is printed once in a volume: a number read on three pages or more is
 a form's own text (OPR 1021, 2024: "15" on 44 pipeline easements; 2 of 87 entries anchored before, 87
 now, 86 confirmed). Compared volume by volume against the rule before, no other volume changes.
+The stamp's hundreds digit can also be misread on runs of pages (OPR 202: 418, 424, 459 ... read on
+pages 118 to 196, and 213 to 298 on pages 313 to 398) or lost (93, 64, 70 on pages 593, 764, 770).
+Such misreads rise with the pages, so they join the chain and carry whole stretches of the volume to the
+wrong place: 97 of OPR 202's 180 index entries found no page, and its instruments swallowed their
+neighbours (a will given 176 pages). Where one count holds for the most numbers read (the position plus
+the same offset, at least a quarter of them), a number that differs from that count by whole hundreds is
+taken as that count's page, and the anchor says what was read ("printed number read as 418, taken as
+118"). OPR 202 now has 172 of its 180 entries anchored, 169 confirmed by a party on the page (83 and 59
+before). Of the 111 volumes read when this rule was added, four others change, all for the better:
+DR 56 (287 anchored, 278 confirmed, to 478 and 464, of 499 entries), OPR 204 (129/77 to 176/122 of
+199), OPR 118 (153/151 to 170/169 of 176) and OPR 123 (130/127 to 156/153 of 168).
 
 **Which book of that number.** The index books cite "book 42" for the Deed Records of 1937 and for the
 Oil and Gas Lease Records of 1966 alike. An entry is anchored in a volume only if its filing year falls

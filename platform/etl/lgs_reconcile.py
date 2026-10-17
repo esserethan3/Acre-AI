@@ -99,6 +99,15 @@ def label_map(pages: dict) -> dict:
     # rise through the volume like page numbers; they are thousands, the volume's pages hundreds)
     seen = collections.Counter(read.values())             # a page number is printed once in a volume: a number read on three
     read = {pos: v for pos, v in read.items() if seen[v] < 3}   # pages or more is a form's own text (OPR 1021: "15" on 44 easements)
+    # the stamp's hundreds digit can be misread on runs of pages (OPR 202: 418, 424, 459 ... on pages 118 to 196, 213 to 298 on
+    # 313 to 398) or lost (93, 64, 70 on pages 593, 764, 770), and such misreads rise with the pages and join the chain. A number
+    # that differs by whole hundreds from the count most numbers read keep (position + the same offset) is taken as that count
+    offs = collections.Counter(v - pos for pos, v in read.items()); hundreds: dict = {}
+    if offs:
+        d0, n0 = offs.most_common(1)[0]
+        if n0 >= max(10, 0.25 * len(read)):
+            hundreds = {pos: v for pos, v in read.items() if v != pos + d0 and (v - pos - d0) % 100 == 0 and pos + d0 > 0}
+            read.update({pos: pos + d0 for pos in hundreds})
     out: dict = collections.defaultdict(list)
     if len(read) < max(3, 0.05 * len(pages)):
         for pos in pages:
@@ -142,7 +151,9 @@ def label_map(pages: dict) -> dict:
             if not (closes(a_, b_) and closes(b_, c_)) and closes(a_, c_):
                 del trusted[b_]; changed = True; break
     for pos, lab in trusted.items():
-        out[lab].append((pos, "printed number read, in order with the volume"))
+        out[lab].append((pos, f"printed number read as {hundreds[pos]}, taken as {lab} (it differs by whole hundreds from the count "
+                              f"the numbers read keep: the hundreds digit misread or lost)" if pos in hundreds
+                              else "printed number read, in order with the volume"))
     def fill(pos: int, lab: int, how: str, closed: bool = False):
         own = read.get(pos)
         if own is None:

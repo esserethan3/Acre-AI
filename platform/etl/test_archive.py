@@ -198,6 +198,23 @@ try:
           lm.get(34) and lm[34][0][0] == 34 and "documents' own page numbers" in lm[34][0][1] and lm.get(48) and lm[48][0][0] == 48,
           (lm.get(34), lm.get(48)))
 
+    # ---- printed pages: the stamp's hundreds digit misread or lost on runs of pages (OPR 202)
+    vol = {p: {} for p in range(1, 789)}
+    for p in range(10, 789, 12):
+        vol[p]["label"] = str(p)                                                 # read right
+    for p in range(110, 197, 2):
+        vol[p]["label"] = "4" + str(p)[1:]                                       # 118 read as 418
+    for p in range(313, 399, 5):
+        vol[p]["label"] = "2" + str(p)[1:]                                       # 313 read as 213
+    for p in range(593, 781, 10):
+        vol[p]["label"] = str(p)[1:]                                             # 593 read as 93
+    lm = R.label_map(vol)
+    check("a hundreds digit misread or lost on runs of pages does not move the pages it names (OPR 202)",
+          all(lm.get(p) and lm[p][0][0] == p for p in (118, 222, 313, 418, 461, 593, 770)),
+          {p: lm.get(p) and lm[p][0][0] for p in (118, 222, 313, 418, 461, 593, 770)})
+    check("a page read with the wrong hundreds digit says how it was taken",
+          lm.get(118) and "read as 418" in lm[118][0][1] and lm.get(593) and "read as 93" in lm[593][0][1], (lm.get(118), lm.get(593)))
+
     # ---- the filing stamp, and instruments divided at the index's pages
     notice = [[0, 0, 9, 9, 90, "NOTICE OF CONFIDENTIALITY RIGHTS: IF YOU ARE A NATURAL PERSON, YOU MAY"],
               [0, 0, 9, 9, 90, "INSTRUMENT THAT TRANSFERS AN INTEREST IN REAL PROPERTY BEFORE IT IS"],

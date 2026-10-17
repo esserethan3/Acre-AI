@@ -246,6 +246,32 @@ try:
     lm = R.label_map(vol)
     check("a first number is kept where the count back from the next does not reach page 1",
           lm.get(1) and lm[1][0][0] == 1 and not any(lm.get(p) for p in range(3, 12)), {p: lm.get(p) for p in (1, 3, 11)})
+    vol = {p: {} for p in range(1, 759)}
+    for p in range(10, 741, 3):
+        vol[p]["label"] = str(p)
+    for p in (750, 754, 756, 758):
+        vol[p]["label"] = str(p + 40)                                            # OPR 301: the tens digit's 5 read as 9
+    lm = R.label_map(vol)
+    check("a digit misread the same way on a run of pages does not outvote the count (OPR 301)",
+          all(lm.get(p) and lm[p][0][0] == p for p in (741, 745, 749, 750, 758)) and 790 not in lm and "one digit differs" in lm[750][0][1],
+          {p: lm.get(p) and lm[p][0][0] for p in (741, 745, 750, 758)})
+    vol = {p: {} for p in range(1, 817)}
+    for p in range(10, 817, 7):
+        vol[p]["label"] = str(p)
+    for p in (161, 163, 166, 263, 268):
+        vol[p]["label"] = str(p - 10)                                            # OPR 123: the tens digit's 6 read as 5, twice over
+    lm = R.label_map(vol)
+    check("the same digit misread in two places of a volume is set right in both (OPR 123)",
+          all(lm.get(p) and lm[p][0][0] == p for p in (161, 163, 263, 268)), {p: lm.get(p) and lm[p][0][0] for p in (161, 163, 263, 268)})
+    vol = {p: {} for p in range(1, 600)}
+    for p in range(10, 300, 4):
+        vol[p]["label"] = str(p)
+    for p in range(302, 600, 4):
+        vol[p]["label"] = str(p + 30)                                            # thirty pages missing from the scan: every decade
+    lm = R.label_map(vol)                                                        # shifted by a different digit, not a misread
+    check("pages missing from the scan are not taken as a misread digit",
+          lm.get(332) and lm[332][0][0] == 302 and lm.get(560) and lm[560][0][0] == 530 and not any("one digit differs" in h for hs in lm.values() for _, h in hs),
+          (lm.get(332), lm.get(560)))
 
     # ---- the filing stamp, and instruments divided at the index's pages
     notice = [[0, 0, 9, 9, 90, "NOTICE OF CONFIDENTIALITY RIGHTS: IF YOU ARE A NATURAL PERSON, YOU MAY"],

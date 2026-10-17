@@ -102,12 +102,29 @@ def label_map(pages: dict) -> dict:
     # the stamp's hundreds digit can be misread on runs of pages (OPR 202: 418, 424, 459 ... on pages 118 to 196, 213 to 298 on
     # 313 to 398) or lost (93, 64, 70 on pages 593, 764, 770), and such misreads rise with the pages and join the chain. A number
     # that differs by whole hundreds from the count most numbers read keep (position + the same offset) is taken as that count
-    offs = collections.Counter(v - pos for pos, v in read.items()); hundreds: dict = {}
+    offs = collections.Counter(v - pos for pos, v in read.items()); hundreds: dict = {}; digit: dict = {}
     if offs:
         d0, n0 = offs.most_common(1)[0]
         if n0 >= max(10, 0.25 * len(read)):
             hundreds = {pos: v for pos, v in read.items() if v != pos + d0 and (v - pos - d0) % 100 == 0 and pos + d0 > 0}
-            read.update({pos: pos + d0 for pos in hundreds})
+            # any other digit of the stamp misread the same way on a run of pages (OPR 301: 750-758 read as 790-798, the
+            # tens digit's 5 as a 9; OPR 123: 161-168 and 261-268 as 151-158 and 251-258) rises with the pages, joins the
+            # chain and leaves the pages before it unnumbered. The readings at such an offset from the count are taken as
+            # the count where there are three or more and EVERY one is the same digit in the same place read as the same
+            # wrong digit. Pages missing from the scan shift the numbers across decades, each decade a different digit
+            # (OPR 204: 546 at 516, 553 at 523, 563 at 533), and are left to the chain
+            sub, by_k = {}, collections.defaultdict(list)
+            for pos, v in read.items():
+                if v == pos + d0 or pos in hundreds or pos + d0 <= 0:
+                    continue
+                by_k[v - pos - d0].append(pos)
+                a, b = str(v), str(pos + d0)
+                at = [i for i in range(len(a)) if a[i] != b[i]] if len(a) == len(b) else []
+                if abs(v - pos - d0) >= 10 and len(at) == 1:
+                    sub[pos] = (len(a) - at[0], b[at[0]], a[at[0]])
+            digit = {pos: read[pos] for k, ps in by_k.items() if len(ps) >= 3 and all(p in sub for p in ps)
+                     and len({sub[p] for p in ps}) == 1 for pos in ps}
+            read.update({pos: pos + d0 for pos in list(hundreds) + list(digit)})
     out: dict = collections.defaultdict(list)
     if len(read) < max(3, 0.05 * len(pages)):
         for pos in pages:
@@ -161,6 +178,8 @@ def label_map(pages: dict) -> dict:
     for pos, lab in trusted.items():
         out[lab].append((pos, f"printed number read as {hundreds[pos]}, taken as {lab} (it differs by whole hundreds from the count "
                               f"the numbers read keep: the hundreds digit misread or lost)" if pos in hundreds
+                              else f"printed number read as {digit[pos]}, taken as {lab} (one digit differs from the count the "
+                                   f"numbers read keep, misread the same way on other pages)" if pos in digit
                               else "printed number read, in order with the volume"))
     def fill(pos: int, lab: int, how: str, closed: bool = False, below: int | None = None, above: int | None = None):
         own = read.get(pos)

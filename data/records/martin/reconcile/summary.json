@@ -1,11 +1,11 @@
 {
- "built": "2026-10-17 12:44",
+ "built": "2026-10-17 13:36",
  "index_entries": 347085,
  "by_status": {
-  "pending": 318430,
-  "confirmed": 23766,
+  "pending": 317956,
+  "confirmed": 24229,
   "page_not_found": 94,
-  "page_located": 3488,
+  "page_located": 3499,
   "no_reference": 741,
   "not_delivered": 566
  },
@@ -26,18 +26,18 @@
   "probate index: page_located": 7,
   "probate index: page_not_found": 1,
   "probate index: pending": 6686,
-  "return logs: confirmed": 16569,
+  "return logs: confirmed": 17032,
   "return logs: no_reference": 124,
   "return logs: not_delivered": 4,
-  "return logs: page_located": 282,
+  "return logs: page_located": 293,
   "return logs: page_not_found": 64,
-  "return logs: pending": 117633
+  "return logs: pending": 117159
  },
- "volumes_read": 180,
+ "volumes_read": 186,
  "volumes_delivered": 1777,
  "scanned_without_index_entry": {
   "instrument divided by its text": 540,
-  "possible instrument start inside the range of an indexed one": 1626
+  "possible instrument start inside the range of an indexed one": 1651
  },
  "note": "entries stay pending until a candidate volume is read; an instrument without an index entry is counted among volumes read only"
 }

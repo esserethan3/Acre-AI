@@ -1,5 +1,5 @@
 {
- "built": "2026-10-17 11:06",
+ "built": "2026-10-17 11:57",
  "series": {
   "ACL": {
    "delivered": 11,
@@ -20222,7 +20222,10 @@
       2025,
       2025
      ],
-     "years_read": null
+     "years_read": [
+      1971,
+      2028
+     ]
     },
     "1082": {
      "delivered": [
@@ -20233,7 +20236,10 @@
       2025,
       2025
      ],
-     "years_read": null
+     "years_read": [
+      1971,
+      2028
+     ]
     },
     "1083": {
      "delivered": [
@@ -20244,7 +20250,10 @@
       2025,
       2025
      ],
-     "years_read": null
+     "years_read": [
+      1988,
+      2025
+     ]
     },
     "1084": {
      "delivered": [
@@ -20255,7 +20264,10 @@
       2025,
       2025
      ],
-     "years_read": null
+     "years_read": [
+      1989,
+      2025
+     ]
     },
     "1085": {
      "delivered": [
@@ -20266,7 +20278,10 @@
       2025,
       2025
      ],
-     "years_read": null
+     "years_read": [
+      1987,
+      2025
+     ]
     },
     "1086": {
      "delivered": [

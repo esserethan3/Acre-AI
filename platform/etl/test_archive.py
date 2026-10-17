@@ -272,6 +272,23 @@ try:
     check("pages missing from the scan are not taken as a misread digit",
           lm.get(332) and lm[332][0][0] == 302 and lm.get(560) and lm[560][0][0] == 530 and not any("one digit differs" in h for hs in lm.values() for _, h in hs),
           (lm.get(332), lm.get(560)))
+    vol = {p: {} for p in range(1, 811)}
+    for p in list(range(10, 88, 1)) + list(range(131, 811, 3)):
+        vol[p]["label"] = str(p)
+    vol[90]["label"], vol[129]["label"] = "96", "128"                            # OPR 308: two misreads in a row
+    lm = R.label_map(vol)
+    check("two misreads in a row between numbers that close do not leave the pages between unnumbered (OPR 308)",
+          all(lm.get(p) and lm[p][0][0] == p for p in (88, 90, 110, 129)), {p: lm.get(p) and lm[p][0][0] for p in (88, 90, 110, 129)})
+    vol = {p: {} for p in range(1, 400)}
+    for p in range(10, 200, 3):
+        vol[p]["label"] = str(p)
+    for p in (201, 202, 203):
+        vol[p]["label"] = str(p + 5)                                             # five pages missing: a run that keeps its own count
+    for p in range(210, 400, 3):
+        vol[p]["label"] = str(p + 5)
+    lm = R.label_map(vol)
+    check("a run of numbers that keeps its own count is not taken for misreads",
+          lm.get(206) and lm[206][0][0] == 201 and lm.get(250) and lm[250][0][0] == 245, (lm.get(206), lm.get(250)))
 
     # ---- the filing stamp, and instruments divided at the index's pages
     notice = [[0, 0, 9, 9, 90, "NOTICE OF CONFIDENTIALITY RIGHTS: IF YOU ARE A NATURAL PERSON, YOU MAY"],

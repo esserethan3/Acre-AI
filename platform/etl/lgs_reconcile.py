@@ -161,12 +161,28 @@ def label_map(pages: dict) -> dict:
         return out
     trusted = {pos: read[pos] for pos in chain}
     changed = True                                       # a misread that fits the chain (72 for 75) breaks the count on both sides: drop it
+    closes = lambda x, y: trusted[y] - trusted[x] == y - x
     while changed:
         changed = False; tp = sorted(trusted)
         for a_, b_, c_ in zip(tp, tp[1:], tp[2:]):
-            closes = lambda x, y: trusted[y] - trusted[x] == y - x
             if not (closes(a_, b_) and closes(b_, c_)) and closes(a_, c_):
                 del trusted[b_]; changed = True; break
+        if changed:
+            continue
+        # two or three misreads in a row (OPR 308: "96" at 90, "128" at 129, between 87 at 87 and 131 at 131) break the
+        # count with each neighbour, so neither is dropped above. Where the numbers either side close and the ones between
+        # close with nothing, not even each other, they are the misreads; a run that keeps its own count is left standing
+        for i in range(len(tp)):
+            for k in (2, 3):
+                if i + k + 1 >= len(tp):
+                    break
+                a_, mid, d_ = tp[i], tp[i + 1:i + k + 1], tp[i + k + 1]
+                if closes(a_, d_) and not any(closes(x, y) for x in [a_] + mid for y in mid + [d_] if x < y and (x, y) != (a_, d_)):
+                    for m in mid:
+                        del trusted[m]
+                    changed = True; break
+            if changed:
+                break
     # the first number has no number before it to check it by: a stray read off the text (OPR 298: "7" from a form's
     # "(7/69-04)" at position 9; OPR 299: "4" at position 1) joins the chain and the count from it either shifts the
     # first pages or does not close and leaves them unnumbered. It is dropped where it does not close with the next

@@ -141,10 +141,10 @@ scenes.append({"id": "records", "chapter": [1, "County records", "All 254 Texas 
 scenes.append({"id": "region", "chapter": [2, "The region", "Sixteen counties on the Census Bureau's county boundaries"], "tag": ["LIVE · CENSUS TIGER · STRATMAP 2026", True], "lines": [
     L("This is the region: sixteen counties, drawn from the Census Bureau's county boundaries.", do=[{"go": "#/map", "wait": "#regionMap canvas"}, {"zz": 2.5}]),
     L(f"The index holds each county's tracts of 500 acres or more: from {inv[lo_c]} in {lo_c} County to {inv[hi_c]} in {hi_c}.",
-      then=[{"scroll": ".card|Tracts of 500+", "off": 120}, {"hl": ".card|Tracts of 500+"}]),
+      then=[{"scroll": ".card|500+ ac tracts", "off": 120}, {"hl": ".card|500+ ac tracts"}]),
     L("The large tracts only: the index is not every parcel in these counties.", then=[{"at": 2, "unhl": 1}, {"top": 1}]),
     L("The orange points are the sixteen tracts this film follows, one in every county.", then=[{"hl": "#regionMap"}]),
-    L("They were chosen by facts alone: 500 acres or more, no oil or gas well, lateral or pipeline on the tract, measured on its own outline."),
+    L("They were chosen by facts alone: 500 acres or more, measured on their own outlines, and clear of the subjects this film leaves out."),
     L("The largest that passed was kept, unless a smaller one showed a public water service area or a city's jurisdiction."),
     L(f"Each point is tested against the county lines. All sixteen fall inside the county the appraisal district names; the closest is {closest['edge_m'] / 1609.344:.1f} miles from a line.",
       then=[{"scroll": ".card|County check", "off": 120}, {"hl": ".card|County check"}]),
@@ -386,11 +386,11 @@ for j, t in enumerate(tour):
     k = "t_" + c.lower().replace(" ", "")
     jt = jur(o).split(",")[0]
     lines = [L(f"{c} County: account {a}, {ac(o.get('acres') or 0)} acres, {jt}.", say=f"{c} County: account {spell_id(a)}, {speak(ac(o.get('acres') or 0))} acres, {speak(jt)}.",
-               do=[{"unhl": 1}, {"go": site_hash(c, a), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 0.6},
-                   {"scroll": "#aerialCard", "off": 70}], then=[{"hl": "#aerialCard"}])]
+               do=[{"unhl": 1}, {"go": site_hash(c, a), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 0.6}], then=[{"hl": ".hero"}])]
     gap = abs((g.get("gross_acres") or 0) - (o.get("acres") or 0)) / (o.get("acres") or 1) * 100
     if gap >= 5:
-        lines.append(L(f"The drawn outline measures {n1(g['gross_acres'])} acres, {gap:.0f}% from the roll's figure: the page measures the outline and shows both."))
+        lines.append(L(f"The drawn outline measures {n1(g['gross_acres'])} acres, {gap:.0f}% from the roll's figure: the page measures the outline and shows both.",
+                       do=[{"unhl": 1}, {"scroll": "#aerialCard", "off": 70}], then=[{"hl": "#aerialCard"}]))
     t_ = taken(cons)
     lines.append(L(f"Net developable: {n1(g['net_developable_acres'])} of {n1(g['gross_acres'])} acres" + (f", after {join(t_)}." if t_ else ", with nothing mapped against it."),
                    do=[{"unhl": 1}, {"waitjs": "document.querySelector('#geomBody table')", "t": 240}, {"scroll": "#geomCard", "off": 70}], then=[{"hl": "#geomBody table"}]))
@@ -454,32 +454,37 @@ short = [
     {"id": "s_records", "chapter": [1, "County records", "All 254 Texas counties, back to sovereignty: in progress"], "tag": ["THE ACQUISITION · IN PROGRESS", True], "lines": [
         L("Acre AI is acquiring the official public records of all 254 Texas counties, back to sovereignty for each county.",
           do=[{"card": None}, {"go": "#/home", "wait": ".present-records"}, {"scroll": ".present-records", "off": 260}, {"hl": ".present-records"}]),
-        L("The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county.")]},
+        L("The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county."),
+        L("What each clerk can deliver varies, and the sixteen counties in this film are not in the records desk yet.")]},
     {"id": "s_region", "chapter": [2, "The region and the search", "Sixteen counties; a sentence becomes an inventory"], "tag": ["LIVE · CENSUS TIGER · STRATMAP 2026", True], "lines": [
         L("Sixteen counties on the Census Bureau's boundaries, and one tract followed in each, chosen by facts alone.",
           do=[{"unhl": 1}, {"go": "#/map", "wait": "#regionMap canvas"}, {"zz": 2.5}], then=[{"hl": "#regionMap"}]),
+        L(f"Each point is tested against the county lines; all sixteen fall inside the county the appraisal district names.",
+          then=[{"scroll": ".card|County check", "off": 120}, {"hl": ".card|County check"}]),
         L(f"Ask for a residential subdivision of 500 acres or more in those counties, and {matched:,} tracts meet it: listed by county and size, never ranked.",
           do=[{"unhl": 1}, {"go": "#/search/" + ASK.replace(" ", "%20").replace(",", "%2C"), "wait": "#factRows table", "t": 300}], then=[{"hl": ".funnel"}])]},
     {"id": "s_tract", "chapter": [3, "One tract", "Kendall County · Boerne's ETJ"], "tag": ["LIVE · KENDALL COUNTY", True], "lines": [
         L(f"One of them, in Kendall County, in Boerne's extraterritorial jurisdiction: {ac(ko['acres'])} acres, measured on its own outline.",
-          do=[{"unhl": 1}, {"go": site_hash("Kendall", "1-0166-0174-0133"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"scroll": "#aerialCard", "off": 70}],
-          then=[{"hl": "#aerialCard"}]),
+          do=[{"unhl": 1}, {"go": site_hash("Kendall", "1-0166-0174-0133"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 0.6}],
+          then=[{"hl": ".hero"}, {"at": 4.5, "scroll": "#aerialCard", "off": 70}, {"hl": "#aerialCard"}]),
         L(f"Floodplain, wetlands, grade and corridors taken out leave {n1(kg['net_developable_acres'])} net developable acres, before setbacks or streets.",
           do=[{"unhl": 1}, {"waitjs": "document.querySelector('#geomBody table')", "t": 240}, {"scroll": "#geomCard", "off": 70}], then=[{"hl": "#geomBody table"}]),
+        L("Frontage: " + join([f"{ft} feet on {rd.strip()}" for ft, rd in (frontage(kf["gf"]) or [])[:2]]) + ", mapped beside the boundary. Legal access is the title company's question.",
+          then=[{"hl": "#geomBody li|road frontage"}]),
         L("The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.", do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]),
         L(f"Water: no certificated provider here; the {ko.get('aquifer')} aquifer, in the {ko.get('gcd')}, whose rules and drillers' reports are on the page.",
           do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]),
         L("The water desk adds the drillers' reports around the tract, the aquifer's trend across the county and the State Water Plan's projections, each with its source.",
           do=[{"unhl": 1}, {"go": "#/records/tract/Kendall/1-0166-0174-0133/water", "wait": "#wtTiles", "t": 300}, {"zz": 1.2}], then=[{"hl": "#wtTiles"}]),
-        L("Back on the page: power and internet, schools and services, market and taxes, lot arithmetic, development allowances and the entitlement timeline.",
+        L("Back on the page: power and internet, schools and services, market and values, lot arithmetic, development allowances and the entitlement timeline.",
           do=[{"unhl": 1}, {"go": site_hash("Kendall", "1-0166-0174-0133"), "wait": SITE_WAIT, "t": 300}, {"scroll": "#powerCard", "off": 70}], then=[{"at": 3, "scroll": "#lotCard", "off": 70}, {"hl": "#lotCard"}]),
         L("And a fact memo that writes it all down, with no score and no recommendation in it.", do=[{"unhl": 1}, {"top": 1}], then=[{"hl": "#btnReport"}])]},
     {"id": "s_tour", "chapter": [4, "Every county", "The same page for each of the sixteen"], "tag": ["LIVE · CENTRAL TEXAS", True], "lines": [
         L("The same page for every tract: Lampasas, inside a public water service area.",
-          do=[{"unhl": 1}, {"go": site_hash("Lampasas", "20598-010-000-00"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"scroll": "#aerialCard", "off": 70}]),
-        L("Bell, in Killeen's jurisdiction.", do=[{"go": site_hash("Bell", "115770"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"scroll": "#aerialCard", "off": 70}]),
-        L("Kerr, in Kerrville's jurisdiction, with the City of Kerrville's water service.", do=[{"go": site_hash("Kerr", "0178-0147-014001"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"scroll": "#aerialCard", "off": 70}]),
-        L("Burnet, inside Kempner's water supply corporation.", do=[{"go": site_hash("Burnet", "B0584-0000-00002-000"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"scroll": "#aerialCard", "off": 70}]),
+          do=[{"unhl": 1}, {"go": site_hash("Lampasas", "20598-010-000-00"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}]),
+        L("Bell, in Killeen's jurisdiction.", do=[{"go": site_hash("Bell", "115770"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}]),
+        L("Kerr, in Kerrville's jurisdiction, with the City of Kerrville's water service.", do=[{"go": site_hash("Kerr", "0178-0147-014001"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}]),
+        L("Burnet, inside Kempner's water supply corporation.", do=[{"go": site_hash("Burnet", "B0584-0000-00002-000"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}]),
         L("Compare puts any of them side by side, fact for fact, with no ranking.", do=[{"js": f"localStorage.setItem('acre.compare', {json.dumps(CMP)})"}, {"go": "#/compare", "wait": "#view table", "t": 300}], then=[{"hl": "#view table"}]),
         L("And all sixteen side by side in one project, ready to export with a fact memo for each.", do=[{"go": f"#/project/{PROJECT}", "wait": "#presentSites", "t": 120}], then=[{"hl": "#presentSites"}])]},
     {"id": "s_close", "band": "Close", "lines": [

@@ -52,6 +52,9 @@ def target(t):
     return f"document.querySelector({json.dumps(t)})"
 
 
+MOVES = ("go", "goto", "scroll", "top", "click", "type", "key", "card")     # actions that change what is on screen
+
+
 async def act(r, a):
     if "go" in a:
         await r.spa(a["go"], a.get("wait", "#view > *"), a.get("settle", 0.8))
@@ -92,6 +95,8 @@ async def run(r, sid):
 
     async def choreo(cue):
         for i, ln in enumerate(sd["lines"]):
+            if i and any(k in a for a in ln.get("do", []) for k in MOVES):
+                await cue(i - 1, DUR[(sid, i - 1)])     # the view moves on only once the voice has finished the line about what is on screen
             for a in ln.get("do", []):
                 await act(r, a)
             await cue(i, 0.0)

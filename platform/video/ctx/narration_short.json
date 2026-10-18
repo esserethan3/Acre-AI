@@ -76,6 +76,10 @@
     {
      "cap": "The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county.",
      "say": "The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county."
+    },
+    {
+     "cap": "What each clerk can deliver varies, and the sixteen counties in this film are not in the records desk yet.",
+     "say": "What each clerk can deliver varies, and the sixteen counties in this film are not in the records desk yet."
     }
    ]
   },
@@ -109,6 +113,19 @@
      "then": [
       {
        "hl": "#regionMap"
+      }
+     ]
+    },
+    {
+     "cap": "Each point is tested against the county lines; all sixteen fall inside the county the appraisal district names.",
+     "say": "Each point is tested against the county lines; all sixteen fall inside the county the appraisal district names.",
+     "then": [
+      {
+       "scroll": ".card|County check",
+       "off": 120
+      },
+      {
+       "hl": ".card|County check"
       }
      ]
     },
@@ -162,11 +179,18 @@
        "t": 120
       },
       {
-       "scroll": "#aerialCard",
-       "off": 70
+       "zz": 0.6
       }
      ],
      "then": [
+      {
+       "hl": ".hero"
+      },
+      {
+       "at": 4.5,
+       "scroll": "#aerialCard",
+       "off": 70
+      },
       {
        "hl": "#aerialCard"
       }
@@ -191,6 +215,15 @@
      "then": [
       {
        "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "Frontage: 6,721 feet on Upper Cibolo Creek Rd and 4,618 feet on IH 10, mapped beside the boundary. Legal access is the title company's question.",
+     "say": "Frontage: six thousand seven hundred twenty-one feet on Upper Cibolo Creek Road and four thousand six hundred eighteen feet on Interstate ten, mapped beside the boundary. Legal access is the title company's question.",
+     "then": [
+      {
+       "hl": "#geomBody li|road frontage"
       }
      ]
     },
@@ -253,8 +286,8 @@
      ]
     },
     {
-     "cap": "Back on the page: power and internet, schools and services, market and taxes, lot arithmetic, development allowances and the entitlement timeline.",
-     "say": "Back on the page: power and internet, schools and services, market and taxes, lot arithmetic, development allowances and the entitlement timeline.",
+     "cap": "Back on the page: power and internet, schools and services, market and values, lot arithmetic, development allowances and the entitlement timeline.",
+     "say": "Back on the page: power and internet, schools and services, market and values, lot arithmetic, development allowances and the entitlement timeline.",
      "do": [
       {
        "unhl": 1
@@ -326,10 +359,11 @@
       {
        "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
        "t": 120
-      },
+      }
+     ],
+     "then": [
       {
-       "scroll": "#aerialCard",
-       "off": 70
+       "hl": ".hero"
       }
      ]
     },
@@ -345,10 +379,11 @@
       {
        "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
        "t": 120
-      },
+      }
+     ],
+     "then": [
       {
-       "scroll": "#aerialCard",
-       "off": 70
+       "hl": ".hero"
       }
      ]
     },
@@ -364,10 +399,11 @@
       {
        "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
        "t": 120
-      },
+      }
+     ],
+     "then": [
       {
-       "scroll": "#aerialCard",
-       "off": 70
+       "hl": ".hero"
       }
      ]
     },
@@ -383,10 +419,11 @@
       {
        "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
        "t": 120
-      },
+      }
+     ],
+     "then": [
       {
-       "scroll": "#aerialCard",
-       "off": 70
+       "hl": ".hero"
       }
      ]
     },

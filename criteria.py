@@ -300,6 +300,16 @@ def parse(text: str) -> dict:
         # "Travis County", and "Travis, Hays or Williamson County" — a name a few words ahead of the word
         if (re.search(r"\b" + re.escape(c.lower()) + r" count(?:y|ies)\b", t) or re.search(r"\b" + re.escape(c.lower()) + r"\b(?=(?:\s*,\s*|\s+(?:or|and)\s+)(?:[a-z.]+\s+){0,6}?count(?:y|ies)\b)", t)) and c not in p["counties"]:
             p["counties"].append(c); p["understood"].append(f"{c} County")
+    # a longer list ending in the word ("Erath, Comanche, Hamilton, ... Blanco and Bell counties"): the rule above
+    # reaches six words ahead, so only a list's last names were read. Each item of a comma/and/or list that runs
+    # up to "counties" is taken when it is, or ends in, a county's name; the list is read in its own order
+    names = {c.lower(): c for c in counties}
+    for m in re.finditer(r"((?:[a-z][a-z.' -]*?\s*,\s*)+[a-z][a-z.' ,-]*?)\s+counties\b", t):
+        for part in re.split(r"\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+", m.group(1)):
+            part = part.strip()
+            hit = names.get(part) or next((v for k, v in names.items() if part.endswith(" " + k)), None)
+            if hit and hit not in p["counties"]:
+                p["counties"].append(hit); p["understood"].append(f"{hit} County")
     # tree cover: "wooded" and "cleared" on NLCD's tree share in a parcel-sized window
     if re.search(r"\bwooded\b|\btimbered\b|\bforested\b|heavily treed|tree cover(?:ed)?\b|\btimberland\b", t):
         p["min_tree_pct"] = 50.0; p["understood"].append("wooded (tree cover 50%+ in a parcel-sized window, NLCD 2021; unstamped parcels pass)")

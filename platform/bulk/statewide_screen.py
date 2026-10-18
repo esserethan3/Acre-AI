@@ -152,7 +152,7 @@ def main() -> None:
             led = json.load(open(LOCAL_LEDGER))
         except (OSError, ValueError):
             led = {}
-        todo = [c for c in todo if c != "Burnet" and not (led.get(c, {}).get("ccn") == "ok" and led.get(c, {}).get("city") == "ok")]
+        todo = [c for c in todo if not (led.get(c, {}).get("ccn") == "ok" and led.get(c, {}).get("city") == "ok")]
         print(f"{len(todo)} counties", flush=True)
         with ProcessPoolExecutor(max_workers=a.workers) as ex:
             for r in ex.map(local_county, todo):
@@ -163,7 +163,7 @@ def main() -> None:
         return
 
     if a.cmd == "prescore":
-        todo = [c.strip() for c in a.counties.split(",")] if a.counties else [c for c in counties() if c != "Burnet"]
+        todo = [c.strip() for c in a.counties.split(",")] if a.counties else counties()
         rows = []
         t0 = time.time()
         with ProcessPoolExecutor(max_workers=a.workers) as ex:

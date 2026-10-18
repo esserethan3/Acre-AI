@@ -464,7 +464,7 @@ def main() -> None:
         for d in dirs:
             for path in sorted(glob.glob(os.path.join(d, "*.json"))):
                 c = os.path.splitext(os.path.basename(path))[0]
-                if c not in _ledger_load() or c == "Burnet":
+                if "tracts" not in _ledger_load().get(c, {}):   # only the files this pull made (a county's own enriched file is never touched)
                     continue
                 data, st = cadio.read_lite(path, ("parcel.land_value", "parcel.market_value", "parcel.improvement_value"))
                 upd = {}
@@ -499,7 +499,7 @@ def main() -> None:
         for d in dirs:
             for path in sorted(glob.glob(os.path.join(d, "*.json"))):
                 c = os.path.splitext(os.path.basename(path))[0]
-                if c not in _ledger_load() or c == "Burnet":
+                if "tracts" not in _ledger_load().get(c, {}):   # only the files this pull made (a county's own enriched file is never touched)
                     continue
                 data, st = cadio.read_lite(path, ("parcel.legal_acres", "parcel.gross_acres", "parcel.acquisition_acres_basis"))
                 # count the figure over the COUNTY file (the shortlist holds only part of it)
@@ -546,7 +546,7 @@ def main() -> None:
             done = {}
         want = None if a.all else {c.strip() for c in (a.counties or "").split(",") if c.strip()}
         todo = [x for x in sorted(catalogue(), key=lambda x: -int(x.get("filesize") or 0))
-                if county_of(x) not in ("Texas", "Burnet") and (want is None or county_of(x) in want)
+                if county_of(x) != "Texas" and "tracts" in _ledger_load().get(county_of(x), {}) and (want is None or county_of(x) in want)
                 and "with_code" not in done.get(county_of(x), {})]
         print(f"{len(todo)} counties", flush=True)
         with ProcessPoolExecutor(max_workers=a.workers) as ex:

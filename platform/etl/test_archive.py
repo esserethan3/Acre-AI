@@ -299,6 +299,22 @@ try:
     check("a document's own page numbers before the volume's stamp is read do not set the count (OPR 324)",
           all(lm.get(p) and lm[p][0][0] == p for p in (1, 58, 126, 139, 417)) and [q for q, _ in lm.get(29, [])] == [29] and [q for q, _ in lm.get(37, [])] == [37],
           {p: lm.get(p) and lm[p][0][0] for p in (1, 58, 139, 417)})
+    vol = {p: {} for p in range(1, 793)}
+    for p in range(26, 135, 2):
+        vol[p]["label"] = str(p - 1)                                             # OPR 335: the stamp read on 26-134 only
+    vol[311]["label"] = "10"                                                     # 310 with its hundreds digit lost
+    vol[335]["label"], vol[685]["label"] = "637", "1574"                         # strays off the text after the last stamp read
+    lm = R.label_map(vol)
+    check("stray numbers after a volume's stamp stops being read do not set the count (OPR 335)",
+          all(lm.get(p - 1) and lm[p - 1][0][0] == p for p in (312, 336, 636, 792)) and 335 not in [q for q, _ in lm.get(637, [])],
+          {p: [q for q, _ in lm.get(p - 1, [])] for p in (312, 336, 636, 792)})
+    vol = {p: {} for p in range(1, 641)}
+    for p in range(1, 628, 3):
+        vol[p]["label"] = str(p)
+    vol[633]["label"] = "683"                                                    # OGL 14: 633 read as 683 on the last stamp
+    lm = R.label_map(vol)
+    check("a misread on the last stamp read does not shift the pages after it (OGL 14)",
+          all(lm.get(p) and lm[p][0][0] == p for p in (628, 633, 640)) and not lm.get(683), {p: lm.get(p) for p in (628, 633, 640)})
 
     # ---- the filing stamp, and instruments divided at the index's pages
     notice = [[0, 0, 9, 9, 90, "NOTICE OF CONFIDENTIALITY RIGHTS: IF YOU ARE A NATURAL PERSON, YOU MAY"],

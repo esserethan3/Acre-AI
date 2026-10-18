@@ -206,6 +206,21 @@ def label_map(pages: dict) -> dict:
                 for p in early:
                     del trusted[p]
             break
+    # and at the other end: a volume whose stamp stops being read (OPR 335: none read after page 134 but a "310" at 311)
+    # takes stray numbers off the text for its count there (637 at 335, 1574 at 685) and leaves every page after them
+    # unnumbered. After the last three numbers in a row that keep one count, the numbers that follow are dropped when
+    # every one is more than twenty pages off that count and no two of them keep a count of their own: pages missing
+    # from a scan shift the numbers after them together (OPR 204), and those still close with each other
+    tp = sorted(trusted)
+    for i in range(len(tp) - 3, -1, -1):
+        a_, b_, c_ = tp[i], tp[i + 1], tp[i + 2]
+        if closes(a_, b_) and closes(b_, c_):
+            off = trusted[c_] - c_
+            late = tp[i + 3:]
+            if late and all(abs(trusted[p] - p - off) > 20 for p in late) and not any(closes(x, y) for x in late for y in late if x < y):
+                for p in late:
+                    del trusted[p]
+            break
     for pos, lab in trusted.items():
         out[lab].append((pos, f"printed number read as {hundreds[pos]}, taken as {lab} (it differs by whole hundreds from the count "
                               f"the numbers read keep: the hundreds digit misread or lost)" if pos in hundreds

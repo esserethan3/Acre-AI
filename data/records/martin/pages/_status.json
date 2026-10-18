@@ -1,6 +1,6 @@
 {
  "pipeline": "pages-2",
- "built": "2026-10-18 01:14",
+ "built": "2026-10-18 02:08",
  "by_series": {
   "ACL": {
    "files": 22,
@@ -115,14 +115,14 @@
   "Official Public Records": {
    "files": 1123,
    "page_occurrences": 899069,
-   "files_done": 220,
-   "pages transcribed": 162057,
-   "pages partial": 11055,
-   "pages handwriting_unreadable": 3225,
+   "files_done": 225,
+   "pages transcribed": 165782,
+   "pages partial": 11273,
+   "pages handwriting_unreadable": 3248,
    "pages blank": 215,
-   "pages image_mostly": 480,
-   "pages in progress": 275,
-   "pages awaiting": 721760,
+   "pages image_mostly": 484,
+   "pages in progress": 551,
+   "pages awaiting": 717514,
    "pages duplicate": 2
   },
   "Plats Vol 1-5": {
@@ -167,13 +167,13 @@
  "total": {
   "files": 52155,
   "page_occurrences": 1496730,
-  "pages in progress": 275,
-  "pages awaiting": 1305427,
-  "files_done": 249,
-  "pages transcribed": 173814,
-  "pages handwriting_unreadable": 4022,
-  "pages partial": 12458,
-  "pages image_mostly": 516,
+  "pages in progress": 551,
+  "pages awaiting": 1301181,
+  "files_done": 254,
+  "pages transcribed": 177539,
+  "pages handwriting_unreadable": 4045,
+  "pages partial": 12676,
+  "pages image_mostly": 520,
   "files_not_paged": 477,
   "pages blank": 216,
   "paged_files_unknown_count": 49347,

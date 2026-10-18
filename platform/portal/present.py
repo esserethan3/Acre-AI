@@ -48,7 +48,12 @@ KEEP_VERDICT = frozenset({"timeline"})
 # Blocks built for other kinds of project that the presentation page never draws: industrial tax incentives (abatements,
 # JETI), wholesale power-price economics, and the comparison against the residual land value. And the development
 # allowances' dollar ranges, which developers read as a verdict on the tract: they stay off the property screens.
-OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", "against_residual", "budget"})
+OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", "against_residual", "budget",
+                            # Acre's own valuations of the tract (an estimated acquisition, the pasture average times its acres,
+                            # a comparable-implied value): a price put on the property is read as a verdict on it, so the value
+                            # ledger keeps the roll's and the market's figures only
+                            "modeled"})
+_MODELED = re.compile(r"\bestimated acquisition\b|raw-dirt floor|comparable implied value", re.I)
 OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeline", "rrc", "rrc_wells", "oil_gas", "mix_ercot",
                          "pay_zones", "permits", "laterals", "wells_rrc", "mineral", "minerals", "royalty"})
 OILGAS = re.compile(
@@ -75,7 +80,7 @@ def clean_text(s: str) -> str | None:
     t = s
     for f in _FRAGMENTS:
         t = f.sub("", t)
-    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t) or _LOAD.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
+    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t) or _LOAD.search(t) or _MODELED.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
         return None
     return t
 
@@ -83,6 +88,9 @@ def clean_text(s: str) -> str | None:
 def scrub(v, key: str | None = None):
     """The response as the presentation shows it (see the module note). Lists keep their order."""
     if isinstance(v, dict):
+        # a row of Acre's own valuation of the tract (the value ledger's "modeled" kind, and its evidence entry)
+        if v.get("kind") == "modeled" or str(v.get("key") or "").startswith("value.modeled"):
+            return _DROP
         # a row that is itself an oil or gas measurement (a geometry constraint, an evidence finding), read on its own text
         for name in _ROW_NAMES:
             if isinstance(v.get(name), str) and (OILGAS.search(v[name]) or _RESIDUAL.match(v[name])):
@@ -103,6 +111,8 @@ def scrub(v, key: str | None = None):
     if isinstance(v, list):
         out = []
         for x in v:
+            if key == "kinds" and x == "modeled":
+                continue
             y = scrub(x, key)
             if y is _DROP or (isinstance(x, str) and y is None):
                 continue

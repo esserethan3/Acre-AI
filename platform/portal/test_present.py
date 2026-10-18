@@ -46,10 +46,10 @@ check(site["readiness"] == 71 and "strategy_scores" in site, "the payload it was
 
 o = present.scrub_dict({"incentives": {"programs": [{"name": "County tax abatement (Chapter 312)"}]}, "incentive_facts": ["JETI"],
                          "power_economics": {"hub": "HB_SOUTH"}, "values": {"summary": {"against_residual": "under"}},
-                         "value_facts": ["modeled: estimated acquisition $12.24M; residual land value \u2014 the most the program can pay $-87.65M; usda pasture $2.38M"]})
+                         "value_facts": ["assessed $9.79M; residual land value \u2014 the most the program can pay $-87.65M; usda farmland $3,101 an acre"]})
 check(not {"incentives", "incentive_facts", "power_economics"} & set(o) and "against_residual" not in o["values"]["summary"],
       "industrial incentives, power-price economics and the residual comparison leave the payload")
-check(o["value_facts"] == ["modeled: estimated acquisition $12.24M; usda pasture $2.38M"], "a residual land value clause leaves the sentence it sits in")
+check(o["value_facts"] == ["assessed $9.79M; usda farmland $3,101 an acre"], "a residual land value clause leaves the sentence it sits in")
 o = present.scrub_dict({"value_facts": ["modeled: residual land value \u2014 the most the program can pay $-21.60M; usda pasture $2.38M",
                                         "modeled: residual land value \u2014 the most the program can pay $-21.60M", "assessed: $9.79M"]})
 check(o["value_facts"] == ["modeled: usda pasture $2.38M", "assessed: $9.79M"], "wherever the clause sits, and a sentence left with nothing goes")
@@ -72,6 +72,13 @@ check(present.clean_text("Electric service request (10 MW) and the distribution 
 check(present.clean_text("a 10 MW load ordinarily interconnects at 69 kV or above") is None
       and present.clean_text("Open the load-interconnection conversation with Pedernales Electric Coop, Inc: 10 MW, target energisation year") is None,
       "a line that rests on the assumed load is dropped")
+_v = present.scrub_dict({"values": {"entries": [{"kind": "assessed", "label": "Assessed land value", "value": 1}, {"kind": "modeled", "label": "Estimated acquisition (assessed × an assumed factor)", "value": 2}],
+                                     "by_kind": {"assessed": [1], "modeled": [2]}, "kinds": ["assessed", "modeled"]},
+                          "evidence": [{"key": "value.modeled.1", "claim": "Estimated acquisition (assessed × an assumed factor): $2"}, {"key": "value.assessed.0", "claim": "Assessed land value: $1"}],
+                          "value_facts": ["modeled: estimated acquisition (assessed × an assumed factor) $2", "assessed: $1"]})
+check([e["kind"] for e in _v["values"]["entries"]] == ["assessed"] and "modeled" not in _v["values"]["by_kind"] and _v["values"]["kinds"] == ["assessed"]
+      and [e["key"] for e in _v["evidence"]] == ["value.assessed.0"] and _v["value_facts"] == ["assessed: $1"],
+      "Acre's own valuations of the tract leave the value ledger, the evidence register and the value lines; the roll's figure stays")
 check("budget" not in present.scrub_dict({"budget": {"lines": [{"label": "Land acquisition", "low": 1, "high": 2}]}, "acres": 3000}),
       "the development allowances' dollar ranges leave the property payload")
 sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))

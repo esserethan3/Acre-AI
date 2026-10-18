@@ -1,42 +1,6 @@
 {
 "machine": "vm",
 "at": "2026-10-18T17:06:57+00:00",
-"until": "2026-10-18T18:36:57+00:00",
-"files": [
-{
-"source_id": "Se06c3ae0ce66",
-"path": "Official Public Records/OPR VOL 411.pdf",
-"pages": 801
-},
-{
-"source_id": "Sb7cc30cd1ff6",
-"path": "Official Public Records/OPR VOL 412.pdf",
-"pages": 801
-},
-{
-"source_id": "S8daffa2ec281",
-"path": "Official Public Records/OPR VOL 413.pdf",
-"pages": 801
-},
-{
-"source_id": "S5283139a6722",
-"path": "Official Public Records/OPR VOL 414.pdf",
-"pages": 796
-},
-{
-"source_id": "S439dd6ca9026",
-"path": "Official Public Records/OPR VOL 415.pdf",
-"pages": 693
-},
-{
-"source_id": "S1e270f8132b1",
-"path": "Official Public Records/OPR VOL 416.pdf",
-"pages": 795
-},
-{
-"source_id": "S22a937fb9e88",
-"path": "Official Public Records/OPR VOL 417.pdf",
-"pages": 796
-}
-]
+"until": "2026-10-18T18:04:00+00:00",
+"files": []
 }

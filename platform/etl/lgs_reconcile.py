@@ -191,6 +191,21 @@ def label_map(pages: dict) -> dict:
     if len(tp) >= 3 and trusted[tp[1]] - trusted[tp[0]] != tp[1] - tp[0] and trusted[tp[2]] - trusted[tp[1]] == tp[2] - tp[1] \
             and trusted[tp[1]] - (tp[1] - min(pages)) == 1:
         del trusted[tp[0]]
+    # the same where many numbers come before the volume's own: a volume whose stamp is not read on its first pages
+    # (OPR 324: none on 1-417) takes a long document's own numbers there (10-16 at 136-142) and strays (29, 37) for its
+    # count. Where three numbers in a row keep one count and the count back from them reaches page 1 at the volume's
+    # first page, the numbers before them are dropped when every one is more than twenty pages off that count: a
+    # document's own page numbers are hundreds off, a volume whose first pages are missing or doubled a page or two
+    tp = sorted(trusted)
+    for i in range(1, len(tp) - 2):
+        a_, b_, c_ = tp[i], tp[i + 1], tp[i + 2]
+        if closes(a_, b_) and closes(b_, c_) and trusted[a_] - (a_ - min(pages)) == 1:
+            off = trusted[a_] - a_
+            early = [p for p in tp[:i] if abs(trusted[p] - p - off) > 20]
+            if early and len(early) == i:
+                for p in early:
+                    del trusted[p]
+            break
     for pos, lab in trusted.items():
         out[lab].append((pos, f"printed number read as {hundreds[pos]}, taken as {lab} (it differs by whole hundreds from the count "
                               f"the numbers read keep: the hundreds digit misread or lost)" if pos in hundreds

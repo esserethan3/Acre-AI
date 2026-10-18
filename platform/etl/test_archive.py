@@ -289,6 +289,16 @@ try:
     lm = R.label_map(vol)
     check("a run of numbers that keeps its own count is not taken for misreads",
           lm.get(206) and lm[206][0][0] == 201 and lm.get(250) and lm[250][0][0] == 245, (lm.get(206), lm.get(250)))
+    vol = {p: {} for p in range(1, 811)}
+    for p in range(136, 143):
+        vol[p]["label"] = str(p - 126)                                           # OPR 324: a document's own pages 10-16
+    vol[280]["label"], vol[281]["label"] = "29", "37"                            # and strays, before any stamp is read
+    for p in range(418, 811, 2):
+        vol[p]["label"] = str(p)
+    lm = R.label_map(vol)
+    check("a document's own page numbers before the volume's stamp is read do not set the count (OPR 324)",
+          all(lm.get(p) and lm[p][0][0] == p for p in (1, 58, 126, 139, 417)) and [q for q, _ in lm.get(29, [])] == [29] and [q for q, _ in lm.get(37, [])] == [37],
+          {p: lm.get(p) and lm[p][0][0] for p in (1, 58, 139, 417)})
 
     # ---- the filing stamp, and instruments divided at the index's pages
     notice = [[0, 0, 9, 9, 90, "NOTICE OF CONFIDENTIALITY RIGHTS: IF YOU ARE A NATURAL PERSON, YOU MAY"],

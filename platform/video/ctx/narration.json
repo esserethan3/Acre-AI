@@ -2397,8 +2397,8 @@
    ],
    "lines": [
     {
-     "cap": "That is every tract of 2,500 acres or more this film can show. The other eleven counties are on the map with a dash.",
-     "say": "That is every tract of two thousand five hundred acres or more this film can show. The other eleven counties are on the map with a dash.",
+     "cap": "That is every tract of 2,500 acres or more this film can show. The other eleven counties have none in the demonstration column.",
+     "say": "That is every tract of two thousand five hundred acres or more this film can show. The other eleven counties have none in the demonstration column.",
      "do": [
       {
        "unhl": 1

@@ -75,8 +75,18 @@ _FRAGMENTS = [re.compile(p, re.I) for p in (
 _LOAD = re.compile(r"\b\d+(?:\.\d+)? MW\b")       # a load stated in MW is the default target's assumption (10 MW), never a fact of the tract
 
 
+# the value ledger's own sentences, as they read once Acre's valuations are out of it (see OFF_TOPIC_KEYS)
+_REWRITE = [(re.compile(re.escape(a)), b) for a, b in (
+    ("the figures are the roll's and Acre's; a listing or a closed sale is what a bid rests on",
+     "the figure is the roll's; a listing or a closed sale is what a price rests on"),
+    ("Four kinds of figure, kept apart: the roll's, a listing's, closed sales', and Acre's own — each with its source;",
+     "Each kind of figure kept apart: the roll's, a listing's and closed sales' — each with its source;"))]
+
+
 def clean_text(s: str) -> str | None:
     """A string with its oil and gas fragments taken out; None when the subject is the string itself."""
+    for rx, b in _REWRITE:
+        s = rx.sub(b, s)
     t = s
     for f in _FRAGMENTS:
         t = f.sub("", t)

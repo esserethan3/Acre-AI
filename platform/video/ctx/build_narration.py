@@ -450,7 +450,7 @@ for j, t in enumerate(tour):
     scenes.append(sc)
 
 scenes.append({"id": "gaps", "tag": ["LIVE · THE COUNTIES WITHOUT A TRACT", True], "lines": [
-    L(f"That is every tract of {MIN:,} acres or more this film can show. The other {words_n(len(SEL.get('gaps', [])))} counties are on the map with a dash.",
+    L(f"That is every tract of {MIN:,} acres or more this film can show. The other {words_n(len(SEL.get('gaps', [])))} counties have none in the demonstration column.",
       do=[{"unhl": 1}, {"go": "#/map", "wait": "#regionMap canvas"}, {"zz": 1.5}, {"scroll": f".card|{MIN:,}+ ac tracts", "off": 120}], then=[{"hl": f".card|{MIN:,}+ ac tracts"}]),
     L(f"In {join(no_gaps)}, the index holds no tract that large. In {join(og_gaps)}, the tracts that large carry subjects this film leaves out."),
 ]})

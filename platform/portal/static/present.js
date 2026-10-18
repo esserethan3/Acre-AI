@@ -63,7 +63,9 @@
 
   /* ------------------------------------------------------------ search --- */
   const PAGE = 60;
-  const factRow = r => `<tr class="click" data-c="${esc(r.county)}" data-a="${esc(r.apn)}" tabindex="0"><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}</td><td class="n">${fmt(r.acres, 1)}</td>
+  // the drawn outline where it is larger than the roll's acreage and counts (no more than half again the roll's: a larger one is more often a merged or a neighbour's polygon)
+  const outlineAc = r => (r.polygon_acres && r.acres && r.polygon_acres > r.acres * 1.05 && r.polygon_acres <= r.acres * 1.5) ? r.polygon_acres : null;
+  const factRow = r => `<tr class="click" data-c="${esc(r.county)}" data-a="${esc(r.apn)}" tabindex="0"><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}</td><td class="n">${fmt(r.acres, 1)}${outlineAc(r) ? `<div class="small mute">outline ${fmt(outlineAc(r), 1)}</div>` : ''}</td>
     <td class="small">${esc(none(r.water_ccn, 'none certificated', '—'))}</td><td class="small">${esc(none(r.sewer_ccn, 'none certificated', '—'))}</td><td class="small">${esc(juris(r))}</td>
     <td class="small">${esc(none(r.gcd, 'none', '—'))}</td><td class="n small">${r.sfha_fraction != null ? Math.round(r.sfha_fraction * 100) + '%' : '—'}</td>
     <td class="small">${r.nearest_road ? esc(r.nearest_road) + (r.nearest_road_m != null ? ` · ${fmt(r.nearest_road_m)} m` : '') : '—'}</td><td class="small">${r.town_5k ? esc(r.town_5k) + ' · ' + mi(r.town_5k_m) : '—'}</td></tr>`;
@@ -83,7 +85,7 @@
     <p style="margin:8px 0 4px"><b>${esc(q)}</b></p>
     <div>${(p.understood || []).map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${(f.defaults || []).map(d => `<span class="chip static">by default: ${esc(d)}</span>`).join('')}${(p.ignored || []).length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
     <div class="funnel"><div class="step"><span class="up">Large tracts in the index</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the stated requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">Listed below</span><b>${fmt(rows.length)}</b></div></div>
-    <p class="small mute">Listed by county, then by acreage, largest first — an inventory of what meets the stated requirements, not a judgment of it. Every figure is the public record's, with its source on the tract's page; a dash is a layer the index has not measured on that tract, which its page measures live.${f.note ? ' ' + esc(f.note) + '.' : ''}</p>
+    <p class="small mute">Listed by county, then by acreage, largest first — an inventory of what meets the stated requirements, not a judgment of it. Acres are the appraisal district's; where the tract's own drawn outline is larger, it is shown beneath, and the tract counts at the larger figure. Every figure is the public record's, with its source on the tract's page; a dash is a layer the index has not measured on that tract, which its page measures live.${f.note ? ' ' + esc(f.note) + '.' : ''}</p>
     <details class="card" id="whereCard" style="margin:10px 0" open><summary><b>Where they are</b> <span class="small mute">— the same tracts, county by county</span></summary><div id="whereOut"><p class="mute small">Counting…</p></div></details>
     <h2>The tracts</h2><div id="factRows">${factTable(rows.slice(0, shown))}</div>
     ${rows.length > shown ? `<p><button id="more">Show ${Math.min(PAGE, rows.length - shown)} more</button> <span class="small mute" id="moreN">${fmt(shown)} of ${fmt(rows.length)} shown</span></p>` : ''}`;

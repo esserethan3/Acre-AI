@@ -44,6 +44,16 @@ check([c["label"] for c in s["geometry"]["constraints"]] == ["1% annual chance f
 check(s["overview"]["water_ccn"] == "KEMPNER WSC", "names and identifiers pass untouched")
 check(site["readiness"] == 71 and "strategy_scores" in site, "the payload it was given is not changed")
 
+o = present.scrub_dict({"incentives": {"programs": [{"name": "County tax abatement (Chapter 312)"}]}, "incentive_facts": ["JETI"],
+                         "power_economics": {"hub": "HB_SOUTH"}, "values": {"summary": {"against_residual": "under"}},
+                         "value_facts": ["modeled: estimated acquisition $12.24M; residual land value \u2014 the most the program can pay $-87.65M; usda pasture $2.38M"]})
+check(not {"incentives", "incentive_facts", "power_economics"} & set(o) and "against_residual" not in o["values"]["summary"],
+      "industrial incentives, power-price economics and the residual comparison leave the payload")
+check(o["value_facts"] == ["modeled: estimated acquisition $12.24M; usda pasture $2.38M"], "a residual land value clause leaves the sentence it sits in")
+o = present.scrub_dict({"value_facts": ["modeled: residual land value \u2014 the most the program can pay $-21.60M; usda pasture $2.38M",
+                                        "modeled: residual land value \u2014 the most the program can pay $-21.60M", "assessed: $9.79M"]})
+check(o["value_facts"] == ["modeled: usda pasture $2.38M", "assessed: $9.79M"], "wherever the clause sits, and a sentence left with nothing goes")
+
 print("lot arithmetic")
 lot = present.lot_scenarios(site)
 check(lot is not None and lot["products"][0]["lots"] == 90, "lots by product are read from the engine's lot test")

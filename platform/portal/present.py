@@ -45,6 +45,9 @@ SCORE_KEYS = frozenset({
 # where "verdict" is a summary sentence, not the scoring model's: the entitlement timeline's ("about 14 months")
 KEEP_VERDICT = frozenset({"timeline"})
 # fact-line topics that are oil, gas or mineral subjects
+# Blocks built for other kinds of project that the presentation page never draws: industrial tax incentives (abatements,
+# JETI), wholesale power-price economics, and the comparison against the residual land value.
+OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", "against_residual"})
 OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeline", "rrc", "rrc_wells", "oil_gas", "mix_ercot",
                          "pay_zones", "permits", "laterals", "wells_rrc", "mineral", "minerals", "royalty"})
 OILGAS = re.compile(
@@ -58,7 +61,8 @@ VERDICTS = re.compile(r"\bINVESTIGATE\b|\bLIKELY (?:NO-)?GO\b")
 _FRAGMENTS = [re.compile(p, re.I) for p in (
     r",\s*RRC pipelines(?: in service)?", r"RRC pipelines(?: in service)?,\s*", r",\s*RRC wells(?:, laterals)?(?: and pipelines)?",
     r",\s*the Railroad Commission's wells(?:, laterals)?(?: and pipelines)?", r",\s*pipelines", r"\s*and RRC pipelines",
-    r",\s*pipeline corridors", r"\s*and the (?:transmission and )?pipeline corridors", r"\s*and pipeline", r",\s*a pipeline(?= or)")]
+    r",\s*pipeline corridors", r"\s*and the (?:transmission and )?pipeline corridors", r"\s*and pipeline", r",\s*a pipeline(?= or)",
+    r";\s*residual land value[^;]*", r"residual land value[^;]*(?:;\s*|$)")]
 
 
 def clean_text(s: str) -> str | None:
@@ -66,7 +70,7 @@ def clean_text(s: str) -> str | None:
     t = s
     for f in _FRAGMENTS:
         t = f.sub("", t)
-    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t):
+    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
         return None
     return t
 
@@ -80,7 +84,7 @@ def scrub(v, key: str | None = None):
                 return _DROP
         out = {}
         for k, x in v.items():
-            if (k in SCORE_KEYS and not (k == "verdict" and key in KEEP_VERDICT)) or k in OILGAS_KEYS:
+            if (k in SCORE_KEYS and not (k == "verdict" and key in KEEP_VERDICT)) or k in OILGAS_KEYS or k in OFF_TOPIC_KEYS:
                 continue
             y = scrub(x, k)
             if y is _DROP:

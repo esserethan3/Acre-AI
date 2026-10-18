@@ -1,0 +1,311 @@
+'use strict';
+/* present.js — the developer presentation (the server runs with ACRE_PRESENTATION=developer and /api/me says
+   "presentation": "developer"). Fact-only views stand in for the scored ones: no score, rank, readiness,
+   verdict, buyer fit or recommendation, and no oil, gas or mineral subject. The server has already taken those
+   fields out of every response (present.py); these views are written for what is left, so a card never shows
+   an empty score or a dash where one used to be. With the flag off this file changes nothing: every view below
+   hands straight back to app.js. */
+(() => {
+  const on = () => !!(ME && ME.presentation === 'developer');
+  const ORIG = {home: VIEWS.home, search: VIEWS.search, site: VIEWS.site, compare: VIEWS.compare, map: VIEWS.map, project: VIEWS.project, records: VIEWS.records};
+  const wrap = (name, fn) => (...a) => { const p = on(); document.body.classList.toggle('present', p); if (p && $('#topQ')) $('#topQ').placeholder = 'Describe the land: e.g. residential subdivision of 500 acres or more in Kerr, Kendall and Blanco counties'; return p ? fn(...a) : ORIG[name](...a); };
+  const REGION_ASK = 'residential subdivision of 500 acres or more in Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco and Bell counties';
+  const EXAMPLES = [REGION_ASK, 'residential subdivision of 500 acres or more in Kerr, Kendall and Blanco counties', 'residential subdivision of 1,000 acres or more in Burnet and Lampasas counties'];
+  const none = (v, w) => (v == null || String(v).trim() === '' || v === 'NONE') ? w : v;
+  const juris = o => (o.in_city && o.in_city !== 'NONE') ? `inside the City of ${o.in_city}` : (o.etj_of && o.etj_of !== 'NONE') ? `ETJ of ${o.etj_of}` : 'unincorporated';
+  const enc = encodeURIComponent;
+  const sitePath = (c, a) => `/api/site/${enc(c)}/${enc(a)}`;
+  // the tiers as the presentation names them: a measured fact, an estimate, a question for an authority, a constraint
+  const TIER = {fact: 'Verified fact', est: 'Estimate', conf: 'Needs confirmation', pen: 'Constraint noted'};
+  const tiers = sec => {
+    if (!sec) return '<p class="mute small">Not measured here yet.</p>';
+    const items = [...(sec.facts || []).map(t => ['fact', t]), ...(sec.estimates || []).map(t => ['est', t]), ...(sec.confirm || []).map(t => ['conf', t]), ...(sec.penalties || []).map(t => ['pen', t])];
+    return items.length ? `<ul class="t">${items.map(([k, t]) => `<li><span class="tier ${k}">${TIER[k]}<span class="sr">: </span></span>${esc(t)}</li>`).join('')}</ul>` : '<p class="mute small">Not measured here yet.</p>';
+  };
+  const lines = l => { const e = Object.entries(l || {}).filter(([, v]) => v); return e.length ? `<details class="small" style="margin-top:6px"><summary>Source lines</summary><div class="kv" style="margin-top:6px">${e.map(([k, v]) => `<div>${esc(k.replace(/_/g, ' '))}</div><div>${esc(v)}</div>`).join('')}</div></details>` : ''; };
+  const CHECK = {documented: 'go', 'needs confirmation': 'inv', missing: 'nogo', 'not applicable': 'stage'};
+  const checklistCard = s => {
+    const c = s.checklist || [];
+    return `<section class="card" id="checkCard" aria-labelledby="checkH"><h2 id="checkH" style="margin:0 0 4px">Evidence checklist</h2>
+      <p class="small mute" style="margin:0 0 8px">What is documented, what still needs an answer and from whom, and what is missing. A status, never a grade.</p>
+      ${c.length ? `<div class="tbl"><table class="small"><caption class="sr">Evidence checklist for this tract</caption><thead><tr><th>Item</th><th>Status</th><th>What the record shows</th><th>Who answers it</th><th>Next step</th></tr></thead><tbody>${c.map(i => `<tr><td><b>${esc(i.item)}</b></td><td><span class="pill ${CHECK[i.status] || 'stage'}">${esc(i.status)}</span></td><td>${esc(i.evidence)}</td><td>${esc(i.authority)}</td><td>${esc(i.next)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small mute">No checklist for this tract.</p>'}</section>`;
+  };
+  const css = document.createElement('style'); css.textContent = `
+    .ctyLabel{font:600 12px/1.1 inherit;color:#123848;background:rgba(255,255,255,.82);padding:2px 5px;border-radius:3px;pointer-events:none;white-space:nowrap}
+    .present-records{margin-top:18px;border-left:4px solid #2f6f8f}
+    .present-records h2{font-size:16px}`; document.head.appendChild(css);
+  const RECORDS = n => `<section class="card present-records" aria-labelledby="recH"><h2 id="recH" style="margin:0 0 6px">County records: all 254 counties, in progress</h2><p>${esc(n || '')}</p></section>`;
+
+  /* ------------------------------------------------------------ home --- */
+  async function homeP() {
+    const reg = await api('/api/present/region').catch(() => null);
+    const pl = await api('/api/projects').catch(() => ({projects: []}));
+    const proj = (pl.projects || []).find(p => /central texas/i.test(p.name || ''));
+    $('#view').innerHTML = `
+    <div style="max-width:980px;margin:24px auto 0">
+      <div class="up">Central Texas · ${reg ? reg.region.length : 16} counties · land development</div>
+      <h1 style="font-size:28px;margin:4px 0 6px">What land are you looking for?</h1>
+      <p class="mute">Describe the ground the way you would to an analyst — the use, the acreage, the counties. Acre lists every tract in its index that meets what you state, with the public record behind each fact.</p>
+      <form id="homeForm" class="row" style="margin:14px 0"><input class="big" id="homeQ" placeholder="${esc(EXAMPLES[0])}" aria-label="What land are you looking for"><button class="pri" style="padding:14px 22px">Search</button></form>
+      <div>${EXAMPLES.map(e => `<span class="chip" data-q="${esc(e)}">${esc(e)}</span>`).join('')}</div>
+      <div class="grid g3" style="margin-top:24px">
+        <div class="card"><div class="up">The region</div><p class="small">${reg ? `${reg.region.length} counties: ${esc(reg.region.join(', '))}.` : ''}</p><p><a href="#/map">Regional map →</a></p></div>
+        <div class="card"><div class="up">Demonstration tracts</div><p class="small">${proj ? `${proj.n_sites ?? (proj.counts ? Object.values(proj.counts).reduce((a, b) => a + b, 0) : '')} tracts, at least one in every county, saved in the project <b>${esc(proj.name)}</b>.` : 'No demonstration project yet.'}</p>${proj ? `<p><a href="#/project/${proj.id}">Open the project →</a></p>` : ''}</div>
+        <div class="card"><div class="up">Coverage</div><p class="small">${fmt(ME.index.parcels)} large tracts in ${ME.index.counties} counties in this index, with the public layers measured against each.</p><p><a href="#/data">Data / Exports →</a></p></div>
+      </div>
+      ${RECORDS(reg && reg.records_note)}
+    </div>`;
+    $('#homeForm').onsubmit = e => { e.preventDefault(); const q = $('#homeQ').value.trim() || EXAMPLES[0]; location.hash = '#/search/' + enc(q); };
+    document.querySelectorAll('.chip[data-q]').forEach(c => c.onclick = () => location.hash = '#/search/' + enc(c.dataset.q));
+  }
+
+  /* ------------------------------------------------------------ search --- */
+  const PAGE = 60;
+  const factRow = r => `<tr class="click" data-c="${esc(r.county)}" data-a="${esc(r.apn)}" tabindex="0"><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}</td><td class="n">${fmt(r.acres, 1)}</td>
+    <td class="small">${esc(none(r.water_ccn, 'none certificated'))}</td><td class="small">${esc(none(r.sewer_ccn, 'none certificated'))}</td><td class="small">${esc(juris(r))}</td>
+    <td class="small">${esc(none(r.gcd, '—'))}</td><td class="n small">${r.sfha_fraction != null ? Math.round(r.sfha_fraction * 100) + '%' : '—'}</td>
+    <td class="small">${r.nearest_road ? esc(r.nearest_road) + (r.nearest_road_m != null ? ` · ${fmt(r.nearest_road_m)} m` : '') : '—'}</td><td class="small">${r.town_5k ? esc(r.town_5k) + ' · ' + mi(r.town_5k_m) : '—'}</td></tr>`;
+  const factTable = rows => `<div class="tbl"><table><caption class="sr">Tracts that meet the stated requirements, by county then acreage</caption><thead><tr><th>County</th><th>Account</th><th class="n">Acres</th><th>Water CCN</th><th>Sewer CCN</th><th>Jurisdiction</th><th>Groundwater district</th><th class="n">In 1% floodplain</th><th>Nearest mapped road</th><th>Nearest town (5k+)</th></tr></thead><tbody>${rows.map(factRow).join('')}</tbody></table></div>`;
+  const bind = el => el.querySelectorAll('tr.click').forEach(tr => { const go = () => { location.hash = `#/site/${enc(tr.dataset.c)}/${enc(tr.dataset.a)}`; }; tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+  async function searchP(q) {
+    if (!q) { location.hash = '#/home'; return; }
+    $('#topQ').value = q;
+    const v = $('#view'); v.innerHTML = `<h1>Reading ${fmt(ME.index.parcels)} tracts…</h1><p class="mute">${esc(q)}</p>`;
+    const f = await api('/api/search', {body: {text: q}}); LAST = null;
+    const recent = [q, ...store.get('recent', []).filter(x => x !== q)].slice(0, 6); store.set('recent', recent);
+    const rows = f.rows || []; const p = f.profile || {};
+    let shown = Math.min(PAGE, rows.length);
+    v.innerHTML = `
+    <div class="row"><h1 style="margin:0">AI Search</h1><span class="mute small">${f.seconds ?? ''}${f.seconds != null ? 's' : ''}</span><span class="right"></span>
+      <select id="expFmt" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="exp">Export the list</button><a href="#/map" class="chip">Regional map</a></div>
+    <p style="margin:8px 0 4px"><b>${esc(q)}</b></p>
+    <div>${(p.understood || []).map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${(p.ignored || []).length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
+    <div class="funnel"><div class="step"><span class="up">Large tracts in the index</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the stated requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">Listed below</span><b>${fmt(rows.length)}</b></div></div>
+    <p class="small mute">Listed by county, then by acreage, largest first — an inventory of what meets the stated requirements, not a judgment of it. Every figure is the public record's, with its source on the tract's page; a dash is a layer the index has not measured on that tract, which its page measures live.${f.note ? ' ' + esc(f.note) + '.' : ''}</p>
+    <details class="card" id="whereCard" style="margin:10px 0" open><summary><b>Where they are</b> <span class="small mute">— the same tracts, county by county</span></summary><div id="whereOut"><p class="mute small">Counting…</p></div></details>
+    <h2>The tracts</h2><div id="factRows">${factTable(rows.slice(0, shown))}</div>
+    ${rows.length > shown ? `<p><button id="more">Show ${Math.min(PAGE, rows.length - shown)} more</button> <span class="small mute" id="moreN">${fmt(shown)} of ${fmt(rows.length)} shown</span></p>` : ''}`;
+    bind(v);
+    if ($('#more')) $('#more').onclick = () => { shown = Math.min(rows.length, shown + PAGE); $('#factRows').innerHTML = factTable(rows.slice(0, shown)); bind($('#factRows')); $('#moreN').textContent = `${fmt(shown)} of ${fmt(rows.length)} shown`; if (shown >= rows.length) $('#more').hidden = true; };
+    $('#exp').onclick = () => download('/api/export', {format: $('#expFmt').value, text: q, all: true}, 'acre-search');
+    try {
+      const w = await api('/api/search/counties', {body: {text: q}});
+      $('#whereOut').innerHTML = `<div class="tbl"><table class="small"><caption class="sr">Tracts meeting the requirements by county</caption><thead><tr><th>County</th><th class="n">Tracts</th><th class="n">Median acres</th><th class="n">Largest</th></tr></thead><tbody>${(w.counties || []).slice().sort((a, b) => a.county.localeCompare(b.county)).map(c => `<tr><td>${esc(c.county)}</td><td class="n">${fmt(c.matched)}</td><td class="n">${fmt(c.acres_median, 1)}</td><td class="n">${fmt(c.acres_max, 1)}</td></tr>`).join('')}</tbody></table></div><p class="small mute">${fmt(w.matched)} tracts in ${w.counties_all} counties.</p>`;
+    } catch (e) { $('#whereOut').innerHTML = `<p class="small warn">${esc(e.message)}</p>`; }
+  }
+
+  /* ------------------------------------------------------------ the region map --- */
+  async function mapP() {
+    const v = $('#view');
+    const pl = await api('/api/projects').catch(() => ({projects: []}));
+    const proj = (pl.projects || []).find(p => /central texas/i.test(p.name || ''));
+    const r = await api('/api/present/region' + (proj ? `?project=${proj.id}` : ''));
+    const feats = r.counties.features; const sites = r.sites || [];
+    v.innerHTML = `<div class="row"><h1 style="margin:0">Central Texas — ${feats.length} counties</h1><span class="right"></span>${proj ? `<a class="chip" href="#/project/${proj.id}">${esc(proj.name)}</a>` : ''}</div>
+      <p class="small mute">County lines: ${esc(r.source)}. ${sites.length ? `Each demonstration tract is placed by its own outline and tested against those lines.` : ''}</p>
+      <div id="regionMap" style="height:620px;border:1px solid var(--line);border-radius:6px;margin:10px 0" role="region" aria-label="Map of the ${feats.length} counties with their names and the demonstration tracts; the tables below list the same"></div>
+      <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <div class="card"><h2 style="margin:0 0 6px">Counties</h2><div class="tbl"><table class="small"><thead><tr><th>County</th><th class="n">Tracts of 500+ acres in the index</th><th class="n">Demonstration tracts</th></tr></thead><tbody>${feats.map(f => `<tr><td>${esc(f.properties.name)}</td><td class="n">${fmt(f.properties.tracts_500)}</td><td class="n">${sites.filter(s => s.county === f.properties.name).length}</td></tr>`).join('')}</tbody></table></div></div>
+        <div class="card"><h2 style="margin:0 0 6px">County check</h2>${sites.length ? `<div class="tbl"><table class="small"><thead><tr><th>Tract</th><th>District's county</th><th>Boundary holding its point</th><th class="n">From the line</th></tr></thead><tbody>${sites.map(s => `<tr><td><a class="ul" href="#/site/${enc(s.county)}/${enc(s.apn)}">${esc(s.apn)}</a></td><td>${esc(s.county)}</td><td>${s.matches ? '<span class="tier fact">' + esc(s.found_in) + '</span>' : `<span class="tier pen">${esc(s.found_in || 'none')}</span>`}</td><td class="n">${s.edge_m != null ? fmt(s.edge_m / 1609.344, 1) + ' mi' : '—'}</td></tr>`).join('')}</tbody></table></div><p class="small mute">${esc(r.note)}</p>` : '<p class="small mute">No demonstration project yet.</p>'}</div>
+      </div>${RECORDS(r.records_note)}`;
+    if (!window.maplibregl) return;
+    const m = new maplibregl.Map({container: 'regionMap', style: {version: 8, sources: {base: BASE_SRC}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'base', type: 'raster', source: 'base', paint: {'raster-opacity': 0.55}}]}, center: [-98.6, 31.0], zoom: 7, attributionControl: true});
+    MAP = m;
+    m.addControl(new maplibregl.NavigationControl(), 'top-right'); m.addControl(new maplibregl.ScaleControl({unit: 'imperial'}), 'bottom-right');
+    m.on('load', () => {
+      m.addSource('counties', {type: 'geojson', data: r.counties});
+      m.addLayer({id: 'cty-fill', type: 'fill', source: 'counties', paint: {'fill-color': '#2f6f8f', 'fill-opacity': 0.08}});
+      m.addLayer({id: 'cty-line', type: 'line', source: 'counties', paint: {'line-color': '#1d4e66', 'line-width': 1.6}});
+      feats.forEach(f => { const el = document.createElement('div'); el.className = 'ctyLabel'; el.setAttribute('aria-hidden', 'true'); el.textContent = f.properties.name; new maplibregl.Marker({element: el}).setLngLat([f.properties.label_lon, f.properties.label_lat]).addTo(m); });
+      const pts = {type: 'FeatureCollection', features: sites.filter(s => s.lon != null).map(s => ({type: 'Feature', geometry: {type: 'Point', coordinates: [s.lon, s.lat]}, properties: {county: s.county, apn: s.apn, acres: s.acres}}))};
+      m.addSource('sites', {type: 'geojson', data: pts});
+      m.addLayer({id: 'site-dot', type: 'circle', source: 'sites', paint: {'circle-radius': 6, 'circle-color': '#c4661f', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5}});
+      m.on('click', 'site-dot', e => { const q = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${esc(q.county)} County</b><br>${esc(q.apn)} · ${fmt(+q.acres, 1)} ac<br><a class="ul" href="#/site/${enc(q.county)}/${enc(q.apn)}">Open the tract</a>`).addTo(m); });
+      m.on('mouseenter', 'site-dot', () => { m.getCanvas().style.cursor = 'pointer'; }); m.on('mouseleave', 'site-dot', () => { m.getCanvas().style.cursor = ''; });
+      const b = new maplibregl.LngLatBounds(); feats.forEach(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).forEach(poly => poly[0].forEach(c => b.extend(c)))); m.fitBounds(b, {padding: 24, duration: 0});
+    });
+  }
+
+  /* ------------------------------------------------------------ the tract page --- */
+  async function siteP(county, apn) {
+    const qi = apn.indexOf('?'); if (qi >= 0) apn = apn.slice(0, qi);
+    const v = $('#view'); const nav0 = NAV;
+    let s; try { s = await api(sitePath(county, apn)); } catch (e) { v.innerHTML = `<div class="card bad" role="alert"><p>${esc(e.message || e)}</p></div>`; return; }
+    if (NAV !== nav0) return;
+    s.apn = apn; const o = s.overview || {}; const sec = s.sections || {};
+    const cmp = store.get('compare', []); const inCompare = cmp.some(x => x.county === s.county && x.apn === s.apn);
+    const hz = s.hazards || {}; const hm = s.housing_market || {};
+    const lot = s.lot_scenarios;
+    v.innerHTML = `
+    <div class="hero"><div>
+      <div class="up">${esc(s.county)} County · Texas</div><h1>Tract ${esc(s.apn)}</h1>
+      <div class="mute">${fmt(o.acres, 1)} acres <span title="${esc(o.acres_basis || '')}">(${o.legal_acres != null ? 'appraisal district legal acreage' : 'mapped polygon'})</span>${o.acres_discrepancy_pct >= 10 ? ` <span class="warn">· mapped polygon ${fmt(o.polygon_acres, 1)} ac, ${fmt(o.acres_discrepancy_pct)}% apart</span>` : ''} · <span class="mono">${(o.lat || 0).toFixed(5)}, ${(o.lon || 0).toFixed(5)}</span> · ${esc(juris(o))}</div>
+      <div class="row" style="margin-top:14px"><button class="pri" id="btnReport">Fact memo</button><button id="btnProject">Add to project</button><a class="ul" style="padding:6px 8px" href="#/records/tract/${enc(s.county)}/${enc(s.apn)}">Land records</a><button id="btnCompare">${inCompare ? 'In compare tray ✓' : 'Compare'}</button>
+        <select id="gisFmt" aria-label="GIS export format"><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="csv">CSV</option><option value="xlsx">Excel</option></select><button id="btnGis">Export</button></div>
+      ${(s.pipeline || []).length ? `<div class="small" style="margin-top:10px">${s.pipeline.map(p => `In <a class="ul" href="#/project/${p.project_id}">${esc(p.project || 'saved sites')}</a>`).join('<br>')}</div>` : ''}
+    </div></div>
+    <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+      <div class="grid" style="grid-template-columns:minmax(0,1fr)">
+        <figure class="card aerial" id="aerialCard" hidden><img id="aerialImg" alt="" loading="lazy"><figcaption id="aerialCap" class="small mute"></figcaption></figure>
+        <section class="card" id="changeCard" aria-labelledby="changeH" hidden><h2 id="changeH" style="margin:0 0 6px">What changed</h2><p class="small mute" id="changeStatus">Comparing two NAIP years on this window…</p><div id="changeBody"></div></section>
+        <section class="card" id="geomCard" aria-labelledby="geomH" hidden><h2 id="geomH" style="margin:0 0 6px">Usable acreage</h2><p class="small mute" id="geomStatus">Measuring the tract on its outline — flood, wetlands, grade, corridors, frontage…</p><div id="geomBody"></div></section>
+        ${checklistCard(s)}
+        <section class="card"><h2 style="margin:0 0 8px">Location and identity</h2><div class="kv">
+          <div>County and account</div><div>${esc(s.county)} County · appraisal account <span class="mono">${esc(s.apn)}</span></div>
+          <div>Acreage</div><div>${fmt(o.acres, 1)} acres — ${esc(o.acres_basis || '')}</div>
+          <div>Jurisdiction</div><div>${esc(juris(o))}</div>
+          <div>Zoning</div><div>${esc(none(o.zoning, 'none mapped'))}${o.zoning_desc ? ' — ' + esc(o.zoning_desc) : ''}</div>
+          <div>Owner of record</div><div>${o.owner_is_entity == null ? 'not read' : o.owner_is_entity ? 'an entity' : 'an individual or family'}${o.owner_out_of_state ? ', out-of-state address' : ''}</div>
+          <div>Terrain</div><div>${(s.geometry_facts || []).find(f => /^grade on the tract/.test(f)) || (o.slope_pct != null ? `mean slope ${o.slope_pct.toFixed(1)}%` + (o.elev_m != null ? ` · elevation ${fmt(o.elev_m)} m` : '') : 'measured on the outline below')}</div></div></section>
+        <section class="card"><h2 style="margin:0 0 6px">Water: public supply, groundwater and the region</h2><div class="kv">
+          <div>Water service area</div><div>${esc(none(o.water_ccn, 'no certificated water provider (PUC CCN)'))}</div>
+          <div>Aquifer</div><div>${esc(none(o.aquifer, 'outside every major aquifer'))}</div>
+          <div>Groundwater district</div><div>${esc(none(o.gcd, 'no groundwater conservation district at the tract'))}</div></div>${tiers(sec.water)}${lines(sec.water && sec.water.lines)}
+          <p class="small"><a class="ul" href="#/records/tract/${enc(s.county)}/${enc(s.apn)}/water">Water desk: wells on record, district rules, the regional plan →</a></p></section>
+        <section class="card"><h2 style="margin:0 0 6px">Wastewater, flooding, soils and hazards</h2><div class="kv">
+          <div>Sewer service area</div><div>${esc(none(o.sewer_ccn, 'no certificated sewer provider — on-site septic or a permitted plant'))}</div>
+          <div>Flood</div><div>${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '% in the 1% annual-chance floodplain' : 'not measured'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : o.flood_zones_checked ? 'none mapped' : 'not measured'} (FEMA NFHL)</div>
+          ${hz.nri ? `<div>FEMA National Risk Index</div><div>${esc(hz.nri.risk || '—')} (county level, ${esc(hz.nri.version || '')})</div>` : ''}
+          ${hz.severe ? `<div>Severe weather within ${hz.severe.radius_mi} mi</div><div>${fmt(hz.severe.hail_1in)} hail reports of 1 in or more, ${fmt(hz.severe.tornado)} tornadoes (${hz.severe.since}–${hz.severe.through}, NOAA)</div>` : ''}
+          ${hz.radon ? `<div>Radon zone</div><div>EPA zone ${esc(hz.radon.zone)} (county)</div>` : ''}</div>${tiers(sec.development)}${lines(sec.development && sec.development.lines)}</section>
+        <section class="card"><h2 style="margin:0 0 6px">Power, internet and access</h2><div class="kv">
+          <div>Electric provider</div><div>${esc(none(o.electric_utility, 'not read'))}</div>
+          <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV line ' + mi(o.grid_hv_m) + ' away' : '—'} · substation ${mi(o.substation_m)} — distribution to lots is the provider's question</div>
+          <div>Fiber</div><div>${mi(o.fiber_m)} to the nearest mapped route</div>
+          <div>Roads</div><div>highway ${mi(o.highway_m)} · interstate ${mi(o.interstate_m)}${o.drive_exit_min != null ? ` · exit ${fmt(o.drive_exit_min)} min drive` : ''}</div>
+          <div>Rail / airport</div><div>${mi(o.rail_m)} / ${mi(o.airport_m)}</div></div>
+          ${(s.geometry_facts || []).filter(f => /frontage/.test(f)).map(f => `<p class="small"><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(f)}</p>`).join('')}${tiers(sec.transportation)}${tiers(sec.power)}</section>
+        <section class="card"><h2 style="margin:0 0 6px">Schools, services and surroundings</h2><div class="kv">
+          <div>Nearest town of 5,000+</div><div>${o.drive_town_min != null ? fmt(o.drive_town_min) + ' min drive' : mi(o.town_5k_m)}</div>
+          <div>City of 50,000+</div><div>${mi(o.city_50k_m)}</div>
+          <div>Hospital</div><div>${o.drive_hospital_min != null ? fmt(o.drive_hospital_min) + ' min drive' : '—'}</div></div>
+          ${(s.change_facts || []).length ? `<ul class="t small">${s.change_facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</section>
+        <section class="card"><h2 style="margin:0 0 6px">Market and taxes</h2>
+          ${hm.acs ? `<div class="kv"><div>County median home value</div><div>${money(hm.acs.median_value)} (Census ACS)</div><div>County median rent</div><div>${money(hm.acs.median_rent)} a month (ACS)</div>${hm.hpi ? `<div>House prices</div><div>${hm.hpi.chg_5y != null ? (hm.hpi.chg_5y > 0 ? '+' : '') + fmt(hm.hpi.chg_5y, 1) + '% over five years' : ''}${hm.hpi.chg_1y != null ? `, ${(hm.hpi.chg_1y > 0 ? '+' : '') + fmt(hm.hpi.chg_1y, 1)}% over one (FHFA, ${hm.hpi.year})` : ''}</div>` : ''}${hm.agriculture ? `<div>Farmland</div><div>${money(hm.agriculture.value_acre)} an acre county average (USDA)</div>` : ''}</div>` : ''}
+          ${tiers(sec.commercial)}${valuesHtml(s)}<div id="marketBox"></div></section>
+        ${evidenceCard(s)}
+      </div>
+      <div class="grid" style="align-content:start;grid-template-columns:minmax(0,1fr)">
+        <section class="card" id="lotCard" aria-labelledby="lotH"><h2 id="lotH" style="margin:0 0 6px">Lot scenarios</h2>${lot ? `<p class="small">${fmt(lot.net_acres, 1)} net developable of ${fmt(lot.gross_acres, 1)} acres</p>
+          <div class="tbl"><table class="small"><thead><tr><th>Lot size</th><th class="n">Lots</th><th class="n">Street ROW ac</th><th class="n">Street ft</th><th>Asking-price evidence</th></tr></thead><tbody>${lot.products.map(x => `<tr><td>${fmt(x.lot_acres, x.lot_acres < 1 ? 2 : 0)} ac</td><td class="n">${fmt(x.lots)}</td><td class="n">${fmt(x.street_row_acres, 1)}</td><td class="n">${fmt(x.street_centreline_lf)}</td><td>${x.evidence_low ? `${money(x.evidence_low)}–${money(x.evidence_high)} <span class="mute">${esc(x.evidence_note || '')}</span>` : '<span class="mute">none on file</span>'}</td></tr>`).join('')}</tbody></table></div>
+          <p class="small mute">Lots of each size on the net developable acres after a street right-of-way — planning arithmetic, not a lot layout, an appraisal or a pro forma. The prices are asking prices, not closed sales. How fast lots sell is left out: the engine's pace has no cited source, and a market absorption study is what sets it.</p>` : '<p class="small mute">No lot arithmetic for this tract.</p>'}</section>
+        <div class="card" id="budgetCard"><h2 style="margin:0 0 6px">Development allowances</h2>${s.budget && s.budget.lines && s.budget.lines.length ? `<p class="small mute">${fmt(s.budget.developed_acres[0])}–${fmt(s.budget.developed_acres[1])} developed acres of ${fmt(s.budget.acres)} · ${esc(s.budget.label || '')}</p>
+          <div class="tbl"><table class="small"><thead><tr><th>Line</th><th class="n">Low</th><th class="n">High</th></tr></thead><tbody>${s.budget.lines.map(x => `<tr title="${esc(x.basis)}"><td>${esc(x.label)}<div class="mute">${esc(x.basis)}</div>${/^(transmission|interconnection)$/.test(x.key) ? `<div class="warn">Sized for the residential profile's ${fmt((s.target || {}).load_mw)} MW single load. Lots are usually served by the cooperative\'s distribution line extension under its tariff; the provider prices that.</div>` : ''}</td><td class="n">${money(x.low)}</td><td class="n">${money(x.high)}</td></tr>`).join('')}
+          <tr><td><b>Total</b></td><td class="n"><b>${money(s.budget.total[0])}</b></td><td class="n"><b>${money(s.budget.total[1])}</b></td></tr></tbody></table></div>
+          <p class="small mute">Planning allowances from the assumptions file (${esc(s.budget.version || '')}) — a range for a conversation with the engineer, never a bid or a bid ceiling.</p>` : `<p class="small mute">${esc((s.budget && s.budget.why_none) || 'No allowances for this tract.')}</p>`}</div>
+        <section class="card" id="tlCard" aria-labelledby="tlH"><h2 id="tlH" style="margin:0 0 6px">Entitlement and permitting timeline</h2>${s.timeline && s.timeline.steps ? `<p class="small"><span class="tier est">Estimate<span class="sr">: </span></span>${esc(s.timeline.verdict || '')}</p>
+          <div class="tbl"><table class="small"><thead><tr><th>Step</th><th>Authority</th><th class="n">Months: best / expected / difficult</th></tr></thead><tbody>${s.timeline.steps.map(x => `<tr><td>${esc(x.label)}<div class="mute">${esc(x.basis)}</div></td><td>${esc(x.authority)}</td><td class="n">${x.months[0]} / ${x.months[1]} / ${x.months[2]}</td></tr>`).join('')}</tbody></table></div>` : `<p class="small mute">${esc((s.timeline && s.timeline.why_none) || 'No timeline.')}</p>`}</section>
+        <div class="card"><h2 style="margin:0 0 6px">County subdivision rules on file</h2>${s.gates && s.gates.n ? `<p class="small">${s.gates.n} cited rule items for ${esc(s.county)} County; ${s.gates.unverified} not yet verified against the order.</p><ul class="t small">${(s.gates.load_bearing || []).map(g => `<li><span class="mono">${esc(g.path)}</span> = ${esc(String(g.value ?? '').slice(0, 60))} <span class="mute">(${esc(g.status || '—')}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc((s.gates && s.gates.note) || 'No county rule set on file.')}</p>`}</div>
+        <div class="card"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
+        <section class="card" id="verifyCard" aria-labelledby="verifyH"><h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">Loading the requests on file…</p></section>
+        <section class="card" id="researchCard" aria-labelledby="researchH"><h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">Reading every open question…</p></section>
+        <section class="card" id="roomCard" aria-labelledby="roomH"><h2 id="roomH" style="margin:0 0 6px">Data room</h2><p class="small mute">Loading the documents on file…</p></section>
+      </div>
+    </div>`;
+    const t = s.target || {};
+    api(`${sitePath(s.county, s.apn)}/aerial.json`).then(a => { const card = $('#aerialCard'); if (!card || !a || !a.aerial) return;
+      const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across${a.aerial.outline ? '; the cyan line is the tract\'s outline from TxGIO\'s StratMap layer' : ''} — what the camera saw that day, not a survey. USDA, public domain.`; card.hidden = false; loadChanges(s);
+      api(`${sitePath(s.county, s.apn)}/outline.json?fetch=0`).then(ol => { if (!ol || !ol.outline || !(ol.facts || []).length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
+        ul.innerHTML = ol.facts.map(x => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(x)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
+    loadVerify(s, t); loadResearch(s, t); loadRoom(s).then(() => retext($('#roomCard'))); loadMarket(s);
+    $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
+      try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id}}); toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); } finally { b.disabled = false; b.textContent = 'Fact memo'; } };
+    $('#btnProject').onclick = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: [{county: s.county, apn: s.apn, how: 'site page'}]}}); toast(r.added ? 'Added to the project' : 'Already in that project'); route(); });
+    $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
+    $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, water_ccn: o.water_ccn, sewer_ccn: o.sewer_ccn, jurisdiction: juris(o), groundwater_district: o.gcd, aquifer: o.aquifer, electric_utility: o.electric_utility, highlights: (s.facts || []).slice(0, 8)}]}, `acre-${s.county}-${s.apn}`);
+  }
+  // phrases a shared card says about the scoring model, said without it
+  const RETEXT = [[/A finding moves the score and alerts the team/g, 'A finding alerts the team']];
+  function retext(el) { if (!el) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) RETEXT.forEach(([a, b]) => { if (a.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(a, b); }); }
+
+  const ORIG_GEOM = loadGeometry;
+  loadGeometry = async s => { await ORIG_GEOM(s); if (!on()) return; document.querySelectorAll('#geomBody li').forEach(li => { if (/^estimated usable acreage by project/.test(li.textContent)) li.remove(); }); };
+  // the pads table numbers pads by size; the presentation drops the field named "rank", so number them here
+  const ORIG_PADS = loadPads;
+  loadPads = async s => { if (!on()) return ORIG_PADS(s);
+    const body = $('#padsBody'); if (!body) return;
+    let p; try { p = await api(`${sitePath(s.county, s.apn)}/pads.json`); } catch (e) { body.innerHTML = `<p class="small mute">${esc(e.message)}</p>`; return; }
+    if (!p || !p.pads) { body.innerHTML = `<p class="small mute">${esc((p && p.why) || 'No pads.')}</p>`; return; }
+    const P = (p.pads.pads || []).map((x, i) => ({...x, n: i + 1}));
+    body.innerHTML = `<h3 style="margin:14px 0 4px">Buildable ground</h3>${P.length ? `<p class="small"><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc((p.facts || [])[0] || '')}</p>
+      <div id="padMap" style="height:380px;border:1px solid var(--line);border-radius:6px;margin:8px 0" role="region" aria-label="Map of the tract outline, the ground taken out in red and the developable ground in green"></div>
+      <p class="small mute">${esc(p.pads.basis || '')}</p>` : `<p class="small">${esc((p.facts || [])[0] || '')}</p>`}`;
+    if (!P.length || !window.maplibregl || !document.getElementById('padMap')) return;
+    const m = new maplibregl.Map({container: 'padMap', style: {version: 8, sources: {base: BASE_SRC}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'base', type: 'raster', source: 'base'}]}, center: [s.lon, s.lat], zoom: 13, attributionControl: true});
+    m.addControl(new maplibregl.NavigationControl(), 'top-right'); m.addControl(new maplibregl.ScaleControl({unit: 'imperial'}), 'bottom-right');
+    m.on('load', () => {
+      m.addSource('excluded', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.excluded}}); m.addLayer({id: 'excluded-fill', type: 'fill', source: 'excluded', paint: {'fill-color': '#b3261e', 'fill-opacity': 0.3}});
+      m.addSource('net', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.net}}); m.addLayer({id: 'net-fill', type: 'fill', source: 'net', paint: {'fill-color': '#1f7a4d', 'fill-opacity': 0.18}});
+      m.addSource('outline', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.outline}}); m.addLayer({id: 'outline-line', type: 'line', source: 'outline', paint: {'line-color': '#0aa', 'line-width': 2.2}});
+      const b = new maplibregl.LngLatBounds(); (p.outline.coordinates[0] || []).forEach(x => b.extend(x)); if (!b.isEmpty()) m.fitBounds(b, {padding: 30, maxZoom: 16, duration: 0}); });
+    window.__padMap = m;
+  };
+
+  /* ------------------------------------------------------------ compare --- */
+  async function compareP() {
+    const l = store.get('compare', []); const v = $('#view');
+    if (!l.length) { v.innerHTML = '<h1>Compare</h1><p class="mute">Add tracts from their pages with Compare.</p>'; return; }
+    v.innerHTML = '<h1>Compare</h1><p class="mute">Reading the tracts…</p>';
+    const ss = await Promise.all(l.map(x => api(sitePath(x.county, x.apn)).then(s => ({...s, apn: x.apn})).catch(e => ({county: x.county, apn: x.apn, error: e.message}))));
+    const geo = await Promise.all(ss.map(s => s.error ? null : api(`${sitePath(s.county, s.apn)}/geometry.json?fetch=0`).catch(() => null)));
+    const R = [
+      ['Acres', s => fmt((s.overview || {}).acres, 1)],
+      ['Net developable (measured)', (s, g) => g && g.geometry ? `${fmt(g.geometry.net_developable_acres, 1)} (${Math.round((g.geometry.net_share || 0) * 100)}%)` : 'not measured'],
+      ['Jurisdiction', s => juris(s.overview || {})],
+      ['Water service area', s => none((s.overview || {}).water_ccn, 'none certificated')],
+      ['Groundwater district', s => none((s.overview || {}).gcd, '—')],
+      ['Aquifer', s => none((s.overview || {}).aquifer, '—')],
+      ['Sewer service area', s => none((s.overview || {}).sewer_ccn, 'none certificated')],
+      ['In the 1% floodplain', s => (s.overview || {}).sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : '—'],
+      ['Electric provider', s => none((s.overview || {}).electric_utility, '—')],
+      ['Road frontage', s => ((s.geometry_facts || []).find(f => /frontage/.test(f)) || 'not measured').replace(/^road frontage /, '')],
+      ['Highway', s => mi((s.overview || {}).highway_m)],
+      ['Nearest town of 5,000+', s => (s.overview || {}).drive_town_min != null ? fmt(s.overview.drive_town_min) + ' min' : mi((s.overview || {}).town_5k_m)],
+      ['Assessed land value', s => { const e = ((s.values || {}).entries || []).find(x => x.kind === 'assessed'); return e ? `${money(e.value)} (${money(e.per_acre)}/ac)` : '—'; }],
+      ['Checklist: missing', s => (s.checklist || []).filter(i => i.status === 'missing').map(i => i.item).join(', ') || 'none'],
+      ['Checklist: needs confirmation', s => (s.checklist || []).filter(i => i.status === 'needs confirmation').map(i => i.item).join(', ') || 'none'],
+    ];
+    v.innerHTML = `<div class="row"><h1 style="margin:0">Compare</h1><span class="right"></span><button id="cmpClear">Clear the tray</button></div>
+      <p class="small mute">The same facts side by side, in the order the tracts were added — no ranking.</p>
+      <div class="tbl"><table><thead><tr><th></th>${ss.map(s => `<th><a class="ul" href="#/site/${enc(s.county)}/${enc(s.apn)}">${esc(s.county)}<br><span class="mono small">${esc(s.apn)}</span></a></th>`).join('')}</tr></thead>
+      <tbody>${R.map(([label, f]) => `<tr><td><b>${esc(label)}</b></td>${ss.map((s, i) => `<td class="small">${s.error ? esc(s.error) : esc(f(s, geo[i]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    $('#cmpClear').onclick = () => { store.set('compare', []); route(); };
+  }
+
+  /* ------------------------------------------------------------ project --- */
+  async function projectP(id) {
+    // the board's cards carry the scores app.js reads; the presentation's project is its tracts, their facts and stage
+    const p = await api(`/api/projects/${id}`); const v = $('#view');
+    const sites = (p.sites || []).slice().sort((a, b) => a.county.localeCompare(b.county) || (b.acres || 0) - (a.acres || 0));
+    v.innerHTML = `<div class="row"><h1 style="margin:0">${esc(p.name)}</h1><span class="right"></span><a class="chip" href="#/map">Regional map</a>
+      <select id="pxFmt" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="pxExp">Export the tracts</button></div>
+      ${p.description ? `<p class="mute">${esc(p.description)}</p>` : ''}
+      <section class="card" id="presentSites"><h2 style="margin:0 0 6px">${sites.length} tracts</h2><div class="tbl"><table class="small"><caption class="sr">Tracts in this project, by county</caption><thead><tr><th>County</th><th>Account</th><th class="n">Acres</th><th>Stage</th><th>Added</th></tr></thead><tbody>${sites.map(x => `<tr class="click" data-c="${esc(x.county)}" data-a="${esc(x.apn)}" tabindex="0"><td>${esc(x.county)}</td><td class="mono">${esc(x.apn)}</td><td class="n">${fmt(x.acres, 1)}</td><td>${esc(STAGE_LABEL[x.stage] || x.stage)}</td><td class="small mute">${esc(x.how || '')}</td></tr>`).join('')}</tbody></table></div>
+      <p class="small mute">Listed by county, then acreage. Saved searches on this project re-run on their schedule and report the tracts that enter or leave the list.</p></section>
+      ${(p.searches || []).length ? `<section class="card"><h2 style="margin:0 0 6px">Monitoring</h2><ul class="small">${p.searches.map(x => `<li><b>${esc(x.name)}</b> — ${esc(x.text)} · ${x.monitor ? 'monitored' : 'not monitored'} · last run ${x.last_run ? when(x.last_run) : 'never'}</li>`).join('')}</ul></section>` : ''}
+      ${(p.reports || []).length ? `<section class="card"><h2 style="margin:0 0 6px">Memos</h2><ul class="small">${p.reports.map(r => `<li><a class="ul" href="/r/${esc(r.token)}" target="_blank" rel="noopener">${esc(r.title)}</a> <span class="mute">${when(r.created)}</span></li>`).join('')}</ul></section>` : ''}`;
+    bind(v);
+    $('#pxExp').onclick = () => download('/api/export', {format: $('#pxFmt').value, project_id: p.id}, 'acre-project');
+  }
+
+  /* ------------------------------------------------------------ the records desk --- */
+  // The desk's well, lateral, pipeline and pay-zone views are oil and gas subjects whole; the server sends none of their
+  // data in the mode, and these lines take their tabs, counts and legend entries off the page.
+  async function recordsP(sub, ...rest) {
+    if (sub === 'tract' && /^(analysis|zones)$/.test(rest[2] || '')) { location.hash = `#/records/tract/${enc(rest[0])}/${enc(rest[1])}`; return; }
+    if (sub === 'wells') { location.hash = '#/records/abstract'; return; }
+    const tidy = () => {
+      document.querySelectorAll('.rec-tabs a').forEach(a => { if (/\/(analysis|zones)$|#\/records\/wells$/.test(a.getAttribute('href') || '')) a.remove(); });
+      const sb = $('.rec-head .sub'); if (sb && /wells? on the tract/.test(sb.textContent)) sb.innerHTML = sb.innerHTML.replace(/ · [^·]*wells? on the tract[\s\S]*$/, '');
+      const oc = $('#ovCounts'); if (oc) oc.querySelectorAll('.g3 > div').forEach(d => { if (/wells/.test(d.textContent)) d.remove(); });
+      const lg = $('#ovLegend'); if (lg) lg.innerHTML = lg.innerHTML.replace(/<span class="dot" style="background:[^"]*;?"><\/span>(active well|permitted|plugged)[^<]*/g, '');
+      document.querySelectorAll('#rcStats .rec-stat').forEach(d => { if (/wells located/.test(d.textContent)) d.remove(); });
+      const sh = $('#rcBody .rec-sample, .rec-sample'); if (sh) sh.innerHTML = sh.innerHTML.replace(/ Surveys, parcels and wells are real\./, ' Surveys and parcels are real.');
+    };
+    const mo = new MutationObserver(tidy); mo.observe($('#view'), {childList: true, subtree: true});
+    try { await ORIG.records(sub, ...rest); } finally { tidy(); setTimeout(() => { tidy(); mo.disconnect(); }, 4000); }
+  }
+
+  VIEWS.home = wrap('home', homeP); VIEWS.search = wrap('search', searchP); VIEWS.site = wrap('site', siteP);
+  VIEWS.compare = wrap('compare', compareP); VIEWS.map = wrap('map', mapP); VIEWS.project = wrap('project', projectP); VIEWS.records = wrap('records', recordsP);
+})();

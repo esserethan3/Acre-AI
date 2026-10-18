@@ -1549,3 +1549,128 @@ def export_rows(rows: list, fmt: str) -> tuple[bytes, str, str]:
         buf = io.BytesIO(); wb.save(buf)
         return buf.getvalue(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "xlsx"
     raise ValueError(f"format must be csv, geojson, kml or xlsx (not {fmt})")
+
+
+# ------------------------------------------------------------------ the fact memo --
+# The developer presentation mode's memo (present.py): the same facts, sources and tiers as the acquisition memo,
+# with no score, verdict, rank, tile, buyer fit or success probability, and no oil, gas or mineral subject. It
+# reads the site payload through present.scrub, so a field the presentation leaves out cannot reach it, and it
+# adds the evidence checklist — development readiness as statuses, never as a number.
+FACT_SECTIONS = (("Water", "water", ("water_system", "pws_sources", "ccn_release", "source_water_protection", "drillers_reports", "groundwater",
+                                     "aquifer_condition", "groundwater_planning", "desired_future_conditions", "groundwater_pumpage", "usgs_groundwater",
+                                     "groundwater_model", "brackish_evidence", "recoverable_storage", "water_plan", "water_planning_area", "water_use",
+                                     "entity_pumpage", "watermaster")),
+                 ("Wastewater", "water", ("wastewater_capacity", "outfalls")),
+                 ("Flooding, drainage and surface water", "water", ("watershed", "gauge", "reservoir", "springs", "impaired", "water_quality_monitoring",
+                                                                    "rainfall", "design_storm", "evaporation", "drought")),
+                 ("Soils, ground and hazards", "development", ("floodzones", "soil", "severe_weather", "hazard_index", "levees", "radon", "historic", "air")),
+                 ("Access and transportation", "transportation", ("road", "highway", "evacuation")),
+                 ("Market, taxes and the area", "commercial", ("housing_market", "tax", "city", "agriculture", "cropland", "incentive_geography")),
+                 ("Power", "power", ("utilities", "power")))
+CHECK_CLS = {"documented": "fact", "needs confirmation": "conf", "missing": "pen", "not applicable": "est"}
+
+
+def _fact_lines(site: dict, comp: str, keys: tuple) -> str:
+    sec = (site.get("sections") or {}).get(comp) or {}
+    ls = {**(site.get("lines") or {}), **(sec.get("lines") or {})}
+    rows = [(k, ls[k]) for k in keys if ls.get(k)]
+    return ("<table>" + "".join(f"<tr><th>{_esc(k.replace('_', ' '))}</th><td>{_esc(v)}</td></tr>" for k, v in rows) + "</table>") if rows else ""
+
+
+def _fact_tiered(sec: dict) -> str:
+    items = ([("fact", "Verified fact", f) for f in sec.get("facts") or []] + [("est", "Acre estimate", f) for f in sec.get("estimates") or []]
+             + [("conf", "Requires confirmation", f) for f in sec.get("confirm") or []] + [("pen", "Constraint noted", f) for f in sec.get("penalties") or []])
+    return ("<ul>" + "".join(f'<li><span class="tier {k}">{lab}</span>{_esc(t)}</li>' for k, lab, t in items) + "</ul>") if items else ""
+
+
+def checklist_html(items: list) -> str:
+    rows = "".join(f"<tr><th>{_esc(x['item'])}</th><td><span class='tier {CHECK_CLS.get(x['status'], 'est')}'>{_esc(x['status'])}</span></td>"
+                   f"<td>{_esc(x['evidence'])}</td><td>{_esc(x['authority'])}</td><td>{_esc(x['next'])}</td></tr>" for x in items)
+    return ("<table><tr><th>Item</th><th>Status</th><th>What the record shows</th><th>Who answers</th><th>Next step</th></tr>" + rows + "</table>"
+            "<p class=mute>Statuses, not a score: documented means a public record or measurement is on file; needs confirmation means the "
+            "answer belongs to the authority named; missing means nothing is held yet.</p>")
+
+
+def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | None = None) -> str:
+    import present
+    raw = site
+    site = present.scrub_dict(site)
+    o = site.get("overview") or {}
+    county, apn = site.get("county") or "", site.get("apn") or ""
+    city, etj = present._named(o.get("in_city")), present._named(o.get("etj_of"))
+    juris = f"inside the city limits of {city}" if city else f"in the ETJ of {etj}" if etj else "unincorporated"
+    parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre property facts — {_esc(county)} County {_esc(apn)}</title><style>{CSS}</style></head><body><div class=page>",
+             f"<div class=head><div><div class=brand>ACRE AI · PROPERTY FACT MEMO</div><h1>{_esc(county)} County, parcel {_esc(apn)}</h1>"
+             f"<div class=mute>{o.get('acres') or 0:,.1f} acres ({_esc(o.get('acres_basis') or 'mapped polygon')}) · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · {_esc(juris)}</div>"
+             + (f"<div class=mute>Project: {_esc(project['name'])}</div>" if project else "") + "</div></div>",
+             "<div class=rec>A summary of public records and measurements for one tract, each with its source and tier. It carries no score, rank "
+             "or recommendation, and it leaves oil, gas and mineral subjects out. It is not a survey, a title examination, an engineering study, "
+             "an appraisal or an approval, and listing the tract here does not mean it is for sale.</div>",
+             "<h2>1 · Identity and acreage</h2><table>"
+             f"<tr><th>County</th><td>{_esc(county)} County, Texas</td></tr><tr><th>Parcel</th><td>{_esc(apn)} (appraisal district account)</td></tr>"
+             f"<tr><th>Location</th><td>{o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} (centroid)</td></tr>"
+             f"<tr><th>Acreage</th><td>{o.get('acres') or 0:,.1f} acres — {_esc(o.get('acres_basis') or 'mapped polygon')}"
+             + (f"; district legal {o['legal_acres']:,.1f} ac" if o.get("legal_acres") else "")
+             + (f"; mapped polygon {o['polygon_acres']:,.1f} ac" if o.get("polygon_acres") else "")
+             + (f"; <b>{o['acres_discrepancy_pct']:.0f}% apart — a survey settles which acreage is being bought</b>" if (o.get("acres_discrepancy_pct") or 0) >= 10 else "") + "</td></tr>"
+             f"<tr><th>Jurisdiction</th><td>{_esc(juris)} · zoning: {_esc(o.get('zoning') or 'none mapped')}</td></tr>"
+             f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre) — the appraisal district's assessment, not a price</td></tr></table>",
+             _aerial_figure(raw) + _outline_lines(raw) + _changes_html(raw),
+             "<h2>2 · The evidence checklist</h2>" + checklist_html(present.checklist(raw)),
+             "<h2>3 · Usable acreage screen</h2>" + (_geometry_html(site) or "<p class=mute>Not measured on the outline yet — the site page measures it on its first look.</p>")]
+    n = 3
+    for title, comp, keys in FACT_SECTIONS:
+        sec = (site.get("sections") or {}).get(comp) or {}
+        body = (_fact_tiered(sec) if keys == FACT_SECTIONS[0][2] or comp in ("transportation", "power") else "") + _fact_lines(site, comp, keys)
+        if title == "Wastewater":
+            sw = present._named(o.get("sewer_ccn"))
+            body = (f"<p>Sewer service area (PUC CCN): {_esc(sw)} — a service area is not a commitment to serve.</p>" if sw else
+                    "<p>No certificated sewer service area at the tract — on-site systems or a permitted plant would be the path.</p>") + body
+        if title == "Power":
+            body = (f"<p>Electric service territory: {_esc(o.get('electric_utility') or '—')}. Nearest transmission line {_mi(o.get('grid_hv_m'))}"
+                    + (f" ({o['grid_hv_kv']:,.0f} kV)" if o.get("grid_hv_kv") else "") + f"; substation {_mi(o.get('substation_m'))}; fiber {_mi(o.get('fiber_m'))}. "
+                    "Nearby transmission is not distribution service to lots.</p>") + body
+        if body:
+            n += 1
+            parts.append(f"<h2>{n} · {title}</h2>{body}")
+    gates = site.get("gates") or {}
+    gate_rows = "".join(f"<tr><td><code>{_esc(g.get('path') or '')}</code></td><td>{_esc(str(g.get('value'))[:80])}</td><td>{_esc(g.get('status') or '—')}</td><td>{_esc(g.get('as_of') or '—')}</td></tr>"
+                        for g in gates.get("load_bearing") or [])
+    for title, body in (("County rules, timeline and recorded restrictions",
+                         (f"<p>{gates['n']} cited rule items for {_esc(county)} County; {gates.get('unverified', 0)} not yet verified.</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"
+                          if gates.get("n") else "<p class=mute>No county rule set on file.</p>") + _encumbrances_html(site) + _timeline_html(site)),
+                        ("Values and taxes", _values_html(site) or "<p class=mute>No value records on file.</p>"),
+                        ("Planning allowances", _budget_html({**site, "residual": {}})),
+                        ("Requests, research and documents", (_verifications_html(site) + _research_html(site) + _dataroom_html(site)) or "<p class=mute>No request, research item or document on file.</p>"),
+                        ("Outstanding diligence", "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or []) + "</ol>"),
+                        ("Next actions", "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or []) + "</ol>"),
+                        ("Evidence register", _evidence_html(site))):
+        n += 1
+        parts.append(f"<h2>{n} · {title}</h2>{body}")
+    parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+                 + "<br>Facts are public records with their source and date; estimates are Acre's reading and say so; items marked confirmation need the "
+                 "named authority's answer. A service area is not service, a mapped road is not legal access, a FEMA map is not a drainage study, and an "
+                 "empty registry is not a clearance. Distances are straight-line unless a drive time is stated. Oil, gas and mineral subjects are outside this memo.</div>")
+    parts.append("</div></body></html>")
+    return "".join(parts)
+
+
+def facts_markdown(site: dict, ws: dict) -> str:
+    import present
+    raw = site
+    site = present.scrub_dict(site)
+    o = site.get("overview") or {}
+    out = [f"# {site.get('county')} County, parcel {site.get('apn')} — property facts", "",
+           f"{o.get('acres') or 0:,.1f} acres ({o.get('acres_basis') or 'mapped polygon'}) · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}", "",
+           "No score, rank or recommendation; oil, gas and mineral subjects are outside this memo. Not a survey, title examination, engineering study or approval.", "",
+           "## Evidence checklist", "", "| Item | Status | What the record shows | Who answers | Next step |", "|---|---|---|---|---|"]
+    out += [f"| {x['item']} | {x['status']} | {x['evidence']} | {x['authority']} | {x['next']} |" for x in present.checklist(raw)]
+    for title, comp, keys in FACT_SECTIONS:
+        sec = (site.get("sections") or {}).get(comp) or {}
+        ls = {**(site.get("lines") or {}), **(sec.get("lines") or {})}
+        rows = [(k, ls[k]) for k in keys if ls.get(k)]
+        if rows:
+            out += ["", f"## {title}", ""] + [f"- **{k.replace('_', ' ')}**: {v}" for k, v in rows]
+    out += ["", "## Outstanding diligence", ""] + [f"1. {p}" for p in site.get("diligence") or []]
+    out += ["", f"_Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {ws.get('name')}._"]
+    return "\n".join(out) + "\n"

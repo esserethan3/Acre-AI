@@ -39,6 +39,7 @@ from fastapi.staticfiles import StaticFiles                              # noqa:
 from starlette.middleware.base import BaseHTTPMiddleware                  # noqa: E402
 import db                                                                 # noqa: E402
 import memo as memo_mod                                                   # noqa: E402
+import present                                                            # noqa: E402
 import aerial                                                             # noqa: E402
 import outline                                                            # noqa: E402
 import evidence as evidence_mod                                            # noqa: E402
@@ -161,6 +162,31 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
 
 
 app.add_middleware(Headers)
+
+
+class Presentation(BaseHTTPMiddleware):
+    """The developer presentation mode (present.py, ACRE_PRESENTATION=developer): every /api/ JSON response is
+    passed through present.scrub_response, so the scoring model and oil, gas and mineral subjects never reach a
+    screen. Nothing stored changes; with the variable unset this middleware is not installed."""
+    async def dispatch(self, request, call_next):
+        resp = await call_next(request)
+        path = request.url.path
+        if not path.startswith("/api/") or not (resp.headers.get("content-type") or "").startswith("application/json"):
+            return resp
+        body_iter = getattr(resp, "body_iterator", None)     # a streamed response from call_next; anything else passes
+        if body_iter is None:
+            return resp
+        raw = b"".join([chunk async for chunk in body_iter])
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            return Response(content=raw, status_code=resp.status_code, headers=dict(resp.headers))
+        hdrs = {k: v for k, v in resp.headers.items() if k.lower() not in ("content-length", "content-type")}
+        return JSONResponse(present.scrub_response(data, path), status_code=resp.status_code, headers=hdrs)
+
+
+if present.ON:
+    app.add_middleware(Presentation)
 
 
 class _Serialised:
@@ -1005,7 +1031,8 @@ def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int |
         f = json.loads(json.dumps(hit["f"]))
     else:
         with _index_lock:
-            f = cr.funnel(p, index_con(), limit=limit, index_dir=INDEX)
+            # the presentation mode lists the tracts that meet the stated requirements by county and acreage, unranked
+            f = cr.facts_list(p, index_con(), limit=10000, index_dir=INDEX) if present.ON else cr.funnel(p, index_con(), limit=limit, index_dir=INDEX)
         _search_cache[key] = {"at": now(), "f": json.loads(json.dumps(f))}
         if len(_search_cache) > 40:
             _search_cache.pop(next(iter(_search_cache)))
@@ -2605,6 +2632,9 @@ def site(request: Request, county: str, apn: str, use: str | None = None, load_m
     u = current(request)
     target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy, "acres_min": acres_min, "acres_max": acres_max})
     out = site_payload(county, apn, target, u["workspace_id"])
+    if present.ON:                      # the evidence checklist and the lot arithmetic, read before the scrub drops the engine's fields
+        out["checklist"] = present.checklist(out)
+        out["lot_scenarios"] = present.lot_scenarios(out)
     if not u.get("api"):
         for s in out.get("pipeline") or []:
             if s["stage"] == "identified":
@@ -2624,6 +2654,37 @@ def _aerial_of(county: str, apn: str, fetch: bool):
     o = outline.fetch(rec["parcel.county"], apn, float(lon), float(lat)) if fetch else outline.cached(rec["parcel.county"], apn)
     m = aerial.fetch(rec["parcel.county"], apn, float(lon), float(lat), ac, outline=o) if fetch else aerial.cached(rec["parcel.county"], apn)
     return rec, m
+
+
+@app.get("/api/present/region")
+def present_region(request: Request, project: int | None = None):
+    """The developer presentation's regional overview (present.region): the region's county boundaries with each
+    county's count of 500-acre-and-larger tracts in the index, and a project's sites placed against the boundaries."""
+    u = current(request)
+    if not present.ON:
+        raise HTTPException(404, "the presentation mode is off")
+    inv = {}
+    for c in present.REGION:
+        path = _county_file(c)
+        if not path:
+            continue
+        with _index_lock:
+            inv[c] = (index_con().execute('select count(*) from read_parquet(?) where try_cast("parcel.gross_acres" as double) >= 500', (path,)).fetchone() or (0,))[0]
+    sites = []
+    if project is not None:
+        project_for(u, project)
+        for r in q("select county, apn from sites where project_id=? order by county, apn", (project,)):
+            rec = index_row(r["county"], r["apn"]) or {}
+            o = outline.cached(r["county"], r["apn"])
+            lon, lat = rec.get("location.lon"), rec.get("location.lat")
+            if o and o.get("rings"):                     # the outline's own point, not the roll's centroid, where one is held
+                from shapely.geometry import Polygon
+                pt = Polygon(o["rings"][0]).representative_point(); lon, lat = pt.x, pt.y
+            sites.append({"county": r["county"], "apn": r["apn"], "lon": lon, "lat": lat, "acres": rec.get("parcel.gross_acres"),
+                          "point": "outline" if o and o.get("rings") else "roll centroid"})
+    out = present.region(sites, inv)
+    out["records_note"] = present.RECORDS_NOTE
+    return out
 
 
 @app.get("/api/site/{county}/{apn}/evidence.json")
@@ -3943,7 +4004,7 @@ def project_get(request: Request, pid: int):
     u = current(request); p = project_for(u, pid)
     p["profile"] = db.loads(p.pop("profile_json", None)); p["target"] = db.loads(p.pop("target_json", None))
     sites = q("select * from sites where project_id=? order by case stage when 'closed' then 0 when 'diligence' then 1 when 'loi' then 2 when 'interested' then 3 "
-              "when 'contacted' then 4 when 'viewed' then 5 when 'identified' then 6 else 7 end, readiness desc", (pid,))
+              "when 'contacted' then 4 when 'viewed' then 5 when 'identified' then 6 else 7 end, " + ("county, apn" if present.ON else "readiness desc"), (pid,))
     for s in sites:
         s["snapshot"] = db.loads(s.pop("snapshot_json", None))
     _assignees(sites); _stage_age(sites)
@@ -4703,16 +4764,21 @@ async def report_create(request: Request):
     if d.get("strategy") == sts.STRATEGY and (out.get("strategy_scores") or {}).get(sts.STRATEGY, {}).get("score") is not None:
         out["strategy_context"] = sts.STRATEGY
     rank = d.get("rank"); top_pct = d.get("top_pct"); funnel = d.get("funnel")
-    html = memo_mod.html(out, u["workspace"], author=u.get("name") or u.get("email"), project=project, rank=rank, top_pct=top_pct, funnel=funnel)
+    if present.ON:      # the fact memo: no score, verdict, rank or oil, gas and mineral subject (present.py)
+        html = memo_mod.facts_html(out, u["workspace"], author=u.get("name") or u.get("email"), project=project)
+    else:
+        html = memo_mod.html(out, u["workspace"], author=u.get("name") or u.get("email"), project=project, rank=rank, top_pct=top_pct, funnel=funnel)
     token = secrets.token_urlsafe(12)
     os.makedirs(REPORTS_DIR, exist_ok=True)
     path = os.path.join(REPORTS_DIR, f"{token}.html")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(html)
     with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:               # the markdown twin, scored against the SAME target as the HTML
-        fh.write(memo_mod.markdown(out, u["workspace"]))
+        fh.write(memo_mod.facts_markdown(out, u["workspace"]) if present.ON else memo_mod.markdown(out, u["workspace"]))
     title = f"{out['county']} County {apn} — {out['verdict']} {out['readiness'] or '—'}/100"
-    if out.get("strategy_context"):
+    if present.ON:
+        title = f"{out['county']} County {apn} — property fact memo"
+    elif out.get("strategy_context"):
         title = f"{out['county']} County {apn} — develop and sell lots {out['strategy_scores'][sts.STRATEGY]['score']:.1f}/100"
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, kind) values (?,?,?,?,?,?,?,?,?,'site')",
             (u["workspace_id"], site_id, out["county"], apn, token, u["id"], now(), path, title))
@@ -5519,9 +5585,13 @@ async def export(request: Request):
     elif d.get("text"):
         f = run_search(d["text"], u["workspace"], area=search_area(d.get("area"))); mark_pipeline(u, f)
         rows = f["tier1"] + [r for r in f["qualified_rows"] if r not in f["tier1"]] if d.get("all") else f["tier1"]
+        if present.ON:                                     # the presentation lists every tract that meets the ask, unranked
+            rows = list(f["qualified_rows"])
         name = "acre-search"
     else:
         name = "acre-sites"
+    if present.ON:                                         # no score column and no oil, gas or mineral subject in the file
+        rows = [r_ for r_ in (present.scrub(r) for r in rows) if isinstance(r_, dict)]
     if not rows:
         raise HTTPException(400, "nothing to export")
     try:

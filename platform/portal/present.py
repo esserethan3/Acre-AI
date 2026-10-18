@@ -1,0 +1,328 @@
+"""
+present — the developer presentation mode: the portal's facts without its scoring model, and without oil,
+gas or mineral subjects, for a demonstration to land developers.
+
+    ACRE_PRESENTATION=developer python3 platform/portal/app.py --port 8320
+
+ONLY THE RESPONSES CHANGE. Nothing stored is touched: the index, the county files, the workspace database and
+the reports already written hold exactly what they held. Unset the variable, restart, and every screen is as
+it was. In the mode:
+
+  * the scoring model's fields leave every /api/ JSON response — readiness, verdict and its reasons, the
+    components and their weights, the strategy, industrial and acquisition scores, ranks and tiers, the success
+    probability, the "what decides this" findings — so no screen, memo or export can show one. The front end
+    reads the flag from /api/me and leaves out the cards that held them;
+  * oil, gas and mineral subjects leave the fact lists and text lines: Railroad Commission wells, laterals and
+    permits, pipelines, injection and disposal wells, mineral sites, leases and royalties. Their mention is
+    taken out of source strings ("..., RRC pipelines, ..."). Groundwater wells, drinking-water systems, aquifers
+    and water supply stay in full, as do surface, water, drainage and electric easements. A demonstration that
+    uses this mode shows tracts with no pipeline crossing and no oil or gas well on them, so leaving the subject
+    out hides no constraint of the tract on screen, and the film says once that the subject is outside it;
+  * a search lists the tracts that meet its stated requirements by county and acreage instead of ranking them
+    (criteria.facts_list), and the site memo is the fact memo (memo.facts_html).
+
+A presentation is not a finding: every figure that stays keeps its source, its date and its tier.
+"""
+from __future__ import annotations
+import os
+import re
+
+ON = (os.environ.get("ACRE_PRESENTATION") or "").strip().lower() in ("developer", "1", "on", "true")
+
+# keys of the scoring model, dropped wherever they appear in a response
+SCORE_KEYS = frozenset({
+    "readiness", "verdict", "reasons", "components", "weights", "success_probability", "engine_note",
+    "decisive", "strategy_scores", "strategy_score", "strategy_band", "strategy_version", "strategy_financial",
+    "strategy_imputed", "strategy_gates_passed", "strategy_context", "dsl_score", "development_score", "card", "price",
+    "fits", "analysis", "rank", "top_pct", "tier1", "qualified", "qualified_rows", "score", "scores", "band",
+    "growth_score", "school_score", "acquisition_score", "score_floor", "min_readiness", "min_strategy_score",
+    "strategy_strict", "unscored", "strategy_versions", "strategy_label", "subscores", "industrial",
+    "deductions", "band_formula", "model_version", "gates_passed", "blocking", "rescore",
+    # the program's residual land value ends in a sentence on whether the land price fits the program — a verdict
+    "residual",
+})
+# where "verdict" is a summary sentence, not the scoring model's: the entitlement timeline's ("about 14 months")
+KEEP_VERDICT = frozenset({"timeline"})
+# fact-line topics that are oil, gas or mineral subjects
+OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeline", "rrc", "rrc_wells", "oil_gas",
+                         "pay_zones", "permits", "laterals", "wells_rrc", "mineral", "minerals", "royalty"})
+OILGAS = re.compile(
+    r"\boil\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
+    r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b",
+    re.I)
+SCOREWORDS = re.compile(r"\bscore[ds]?\b|\breadiness\b|\bverdict\b|\btier 1\b|\branked\b|\bweighted\b|\bweak:|"
+                        r"\bheuristic range\b|\bimputed placeholder\b", re.I)
+VERDICTS = re.compile(r"\bINVESTIGATE\b|\bLIKELY (?:NO-)?GO\b")
+# fragments a source string names oil and gas layers with; taken out, the rest of the string kept
+_FRAGMENTS = [re.compile(p, re.I) for p in (
+    r",\s*RRC pipelines(?: in service)?", r"RRC pipelines(?: in service)?,\s*", r",\s*RRC wells(?:, laterals)?(?: and pipelines)?",
+    r",\s*the Railroad Commission's wells(?:, laterals)?(?: and pipelines)?", r",\s*pipelines", r"\s*and RRC pipelines",
+    r",\s*pipeline corridors", r"\s*and the (?:transmission and )?pipeline corridors", r"\s*and pipeline")]
+
+
+def clean_text(s: str) -> str | None:
+    """A string with its oil and gas fragments taken out; None when the subject is the string itself."""
+    t = s
+    for f in _FRAGMENTS:
+        t = f.sub("", t)
+    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t):
+        return None
+    return t
+
+
+def scrub(v, key: str | None = None):
+    """The response as the presentation shows it (see the module note). Lists keep their order."""
+    if isinstance(v, dict):
+        # a row that is itself an oil or gas measurement (a geometry constraint, an evidence finding), read on its own text
+        for name in _ROW_NAMES:
+            if isinstance(v.get(name), str) and (OILGAS.search(v[name]) or _RESIDUAL.match(v[name])):
+                return _DROP
+        out = {}
+        for k, x in v.items():
+            if (k in SCORE_KEYS and not (k == "verdict" and key in KEEP_VERDICT)) or k in OILGAS_KEYS:
+                continue
+            y = scrub(x, k)
+            if y is _DROP:
+                continue
+            out[k] = y
+        # a row whose own sentence was a statement of the scoring model goes whole, not as a row with a blank in it
+        for name in _ROW_TEXT:
+            if isinstance(v.get(name), str) and out.get(name) is None:
+                return _DROP
+        return out
+    if isinstance(v, list):
+        out = []
+        for x in v:
+            y = scrub(x, key)
+            if y is _DROP or (isinstance(x, str) and y is None):
+                continue
+            out.append(y)
+        return out
+    if isinstance(v, str):
+        if key in _FREE_TEXT:                 # identifiers, names and codes are never text to judge
+            return v
+        return clean_text(v)
+    return v
+
+
+class _Drop:
+    pass
+
+
+_ROW_NAMES = ("kind", "label", "item", "title", "domain", "claim", "use")
+_RESIDUAL = re.compile(r"residual land value", re.I)
+_ROW_TEXT = ("claim", "label", "title", "item", "head")
+
+
+_DROP = _Drop()
+# string fields that are names or identifiers, not sentences
+_FREE_TEXT = frozenset({"county", "apn", "id", "url", "href", "name", "email", "slug", "role", "stage", "status",
+                        "created", "updated", "at", "when", "date", "fmt", "format", "token", "text_hash", "page_id",
+                        "source_id", "doc_id", "kind_label", "water_ccn", "sewer_ccn", "electric_utility", "gcd",
+                        "aquifer", "zoning", "etj_of", "in_city", "highway_name", "nearest_road", "town_5k", "city_50k",
+                        "survey", "abstract", "survey_label", "workspace", "user", "project", "author", "label_short"})
+
+
+def scrub_dict(d: dict) -> dict:
+    """scrub for a payload that is a dict and stays one ({} when the whole of it is an excluded subject)."""
+    out = scrub(d)
+    return out if isinstance(out, dict) else {}
+
+
+def scrub_response(data, path: str):
+    """The JSON a /api/ path returns in the mode. The session and the index status pass whole (they hold no score);
+    everything else goes through scrub."""
+    if path in ("/api/me",):
+        if isinstance(data, dict):
+            data = dict(data)
+            data["presentation"] = "developer"
+            data.pop("targets", None)
+        return data
+    if _RECORDS_WELLS.match(path):           # the Railroad Commission's wells, laterals and pipelines around a tract: none shown
+        return {"wells": [], "tract_rings": (data or {}).get("tract_rings") if isinstance(data, dict) else None}
+    if _RECORDS_OILGAS.match(path):          # the pay-zone and lease analysis pages are oil and gas subjects whole
+        return {"why": "not part of this presentation"}
+    if isinstance(data, dict) and _RECORDS_TRACT.match(path):
+        data = {k: v for k, v in data.items() if k not in ("wells",)}
+        if isinstance(data.get("chips"), dict):   # instrument-kind counts, keyed by the kind's own name
+            data["chips"] = {k: n for k, n in data["chips"].items() if not OILGAS.search(k)}
+    if isinstance(data, dict) and path == "/api/records/stats":
+        data = {k: v for k, v in data.items() if not k.startswith("wells")}
+    out = scrub(data)
+    return None if out is _DROP else out
+
+
+_RECORDS_WELLS = re.compile(r"^/api/records/tract/[^/]+/[^/]+/wells$")
+_RECORDS_OILGAS = re.compile(r"^/api/records/(?:tract/[^/]+/[^/]+/analysis|well)$")
+_RECORDS_TRACT = re.compile(r"^/api/records/tract/[^/]+/[^/]+$")
+
+
+# ------------------------------------------------------------------ the evidence checklist --
+# Development readiness as the presentation shows it: what is documented, what still needs an answer and from
+# whom, what is missing. Statuses only — never a count of them, a percentage or a verdict.
+DOCUMENTED, CONFIRM, MISSING, NOT_APPLICABLE = "documented", "needs confirmation", "missing", "not applicable"
+
+
+def _named(v) -> str | None:
+    s = str(v or "").strip()
+    return None if not s or s.upper() in ("NONE", "NULL", "FALSE", "0") else s
+
+
+def checklist(site: dict) -> list[dict]:
+    """[{item, status, evidence, authority, next}] for one tract, from the site payload's own facts (unscrubbed is
+    fine: nothing here reads a score)."""
+    o = site.get("overview") or {}
+    g = site.get("geometry") or {}
+    gates = site.get("gates") or {}
+    county = site.get("county") or o.get("county") or ""
+    out: list[dict] = []
+
+    def add(item, status, evidence, authority, nxt):
+        out.append({"item": item, "status": status, "evidence": evidence, "authority": authority, "next": nxt})
+
+    city, etj = _named(o.get("in_city")), _named(o.get("etj_of"))
+    juris = (f"inside the city limits of {city}" if city else f"in the extraterritorial jurisdiction (ETJ) of {etj}" if etj
+             else "unincorporated: outside every city's limits and ETJ on the state's boundary layers")
+    add("Jurisdiction", DOCUMENTED, f"{juris}; {county} County", f"{county} County" + (f" and the City of {city or etj}" if (city or etj) else ""),
+        "Confirm which subdivision rules govern the plat" + (" (city and county may share them in an ETJ)" if etj else ""))
+    n, unv = gates.get("n") or 0, gates.get("unverified") or 0
+    plat = next((x for x in gates.get("load_bearing") or [] if str(x.get("path", "")).startswith("platting.last_amended")), None)
+    add("Subdivision and platting rules researched", DOCUMENTED if n and not unv else CONFIRM if n else MISSING,
+        (f"{n} cited rule items on file for {county} County, {unv} not yet verified" + (f"; platting rules last amended {plat['value']}" if plat and plat.get("value") else ""))
+        if n else f"no county rule set on file for {county} County", f"{county} County Commissioners Court",
+        "Read the current subdivision regulations and confirm lot-size, road and water-availability requirements")
+    front = next((f for f in (site.get("geometry_facts") or []) if f.startswith("road frontage")), None)
+    road = _named(o.get("nearest_road")) if "nearest_road" in o else None
+    add("Access", CONFIRM if front else MISSING,
+        (front + "; a mapped road beside the boundary is not proof of legal access") if front else "no mapped public road measured at the boundary",
+        "a title company and surveyor; TxDOT or the county road department for a driveway permit",
+        "Title commitment and survey to confirm legal access; driveway and sight-distance review")
+    w = _named(o.get("water_ccn"))
+    add("Water pathway", CONFIRM,
+        (f"inside {w}'s certificated water service area (PUC CCN) — a service area is not a commitment to serve" if w
+         else "no certificated water service area at the tract (PUC CCN); groundwater wells under the district's rules are the likely path")
+        + (f"; groundwater district: {_named(o.get('gcd'))}" if _named(o.get("gcd")) else "") + (f"; aquifer: {_named(o.get('aquifer'))}" if _named(o.get("aquifer")) else ""),
+        w or (_named(o.get("gcd")) or "the groundwater conservation district"),
+        "Will-serve or capacity request (supply, main size, pressure, fire flow, fees, timing)" if w
+        else "Groundwater district inquiry (spacing, permits, production limits) and a hydrogeologist's supply opinion")
+    sw = _named(o.get("sewer_ccn"))
+    add("Wastewater pathway", CONFIRM,
+        (f"inside {sw}'s certificated sewer service area (PUC CCN) — capacity and collection route not confirmed" if sw
+         else "no certificated sewer service area at the tract; on-site septic or a permitted package plant would be the path"),
+        sw or "the county (on-site sewage facilities) and TCEQ",
+        "Capacity and extension request" if sw else "Soils and lot-size check under the county's on-site sewage rules; a TCEQ permit question if a plant is needed")
+    e = _named(o.get("electric_utility"))
+    add("Electric service", CONFIRM if e else MISSING,
+        (f"retail service territory of {e} (HIFLD)" if e else "no electric service territory read") + "; nearby transmission is not distribution service to lots",
+        e or "the electric provider", "Line-extension and capacity request with cost and schedule")
+    fl = next((c for c in g.get("constraints") or [] if c.get("key") in ("sfha", "floodplain") or "floodplain" in str(c.get("label", "")).lower()), None)
+    sf = o.get("sfha_fraction")
+    if g.get("gross_acres") is not None or sf is not None:
+        ev = (f"{fl['acres']:,.1f} acres in FEMA's 1% annual-chance floodplain on the outline" if fl
+              else f"{round((sf or 0) * 100)}% of the tract in FEMA's 1% annual-chance floodplain" if sf is not None else "measured on the outline")
+        add("Floodplain and drainage", DOCUMENTED, ev + "; a FEMA map is not a drainage study and unmapped ground can still flood",
+            f"{county} County floodplain administrator", "Drainage study and detention plan with the engineer")
+    else:
+        add("Floodplain and drainage", MISSING, "flood layers not measured on this tract", f"{county} County floodplain administrator", "Measure the tract against FEMA's flood map")
+    unmeasured = " ".join(g.get("unmeasured") or [])
+    if "wetlands" in unmeasured or not g:
+        add("Wetlands", MISSING, "the wetlands inventory was not measured on this tract", "a wetland consultant; the U.S. Army Corps of Engineers", "Measure against the National Wetlands Inventory; delineate if any is mapped")
+    else:
+        wt = next((c for c in g.get("constraints") or [] if c.get("key") == "wetlands"), None)
+        add("Wetlands", DOCUMENTED, (f"{wt['acres']:,.1f} acres of mapped vegetated wetland on the outline" if wt and wt.get("acres") else "no mapped vegetated wetland on the outline (USFWS National Wetlands Inventory)")
+            + "; an inventory drawn from imagery, not a delineation", "a wetland consultant; the U.S. Army Corps of Engineers", "Field delineation where the engineer's layout needs it")
+    add("Environmental records", CONFIRM, "public registry checks are a screen; an empty registry result is not a clearance",
+        "an environmental consultant (ASTM E1527-21)", "Phase I environmental site assessment")
+    room = [d for d in (site.get("dataroom") or {}).get("documents") or []]
+    kinds = {d.get("kind") for d in room}
+    add("Title and survey", DOCUMENTED if {"title", "survey"} <= kinds else MISSING,
+        "title commitment and survey in the data room" if {"title", "survey"} <= kinds else "no title commitment or survey in the data room",
+        "a title company and a surveyor", "Order the title commitment and a boundary and easement survey")
+    add("Studies still needed", MISSING, "geotechnical, drainage, traffic and utility studies are not on file", "the project's engineers",
+        "Scope the studies once the concept plan is set")
+    add("Plat approval", CONFIRM, f"a subdivision plat goes to {county} County" + (f" and the City of {etj}" if etj else f" and the City of {city}" if city else ""),
+        f"{county} County" + (f" / City of {etj or city}" if (etj or city) else ""), "Pre-application meeting with the county engineer or planning staff")
+    return out
+
+
+# ------------------------------------------------------------------ the region --
+# The counties a presentation is about, in the order the overview lists them (ACRE_PRESENT_REGION, comma list).
+REGION = [c.strip() for c in (os.environ.get("ACRE_PRESENT_REGION") or
+          "Erath,Comanche,Hamilton,Mills,San Saba,Brown,McCulloch,Mason,Menard,Kimble,Kerr,Kendall,Lampasas,Burnet,Blanco,Bell").split(",") if c.strip()]
+BOUNDARIES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "boundaries", "tx_counties.geojson")
+_SHAPES: dict | None = None
+
+
+def _shapes() -> dict:
+    """{county name: (shapely geometry, GeoJSON geometry, fips)} for all 254 counties (Census TIGERweb)."""
+    global _SHAPES
+    if _SHAPES is None:
+        import json
+        from shapely.geometry import shape
+        with open(BOUNDARIES, encoding="utf-8") as fh:
+            feats = json.load(fh)["features"]
+        _SHAPES = {f["properties"]["name"]: (shape(f["geometry"]), f["geometry"], f["properties"]["fips"]) for f in feats}
+    return _SHAPES
+
+
+def county_at(lon: float, lat: float) -> tuple[str | None, float | None]:
+    """(the county whose Census boundary holds the point, metres from the point to that boundary) — or (None, None)."""
+    import math
+    from shapely.geometry import Point
+    from shapely.ops import nearest_points
+    p = Point(lon, lat)
+    for name, (g, _, _) in _shapes().items():
+        if g.contains(p):
+            q = nearest_points(g.boundary, p)[0]
+            return name, round(math.hypot((q.x - lon) * 111_320 * math.cos(math.radians(lat)), (q.y - lat) * 110_540))
+    return None, None
+
+
+def region(sites: list[dict], inventory: dict) -> dict:
+    """The regional overview: each county's boundary and its large-tract count, and each listed site placed by its
+    own point against the boundaries (pure apart from reading the boundary file). sites: [{county, apn, lon, lat}]."""
+    sh = _shapes()
+    feats = []
+    for c in REGION:
+        if c not in sh:
+            continue
+        g, gj, fips = sh[c]
+        rp = g.representative_point()
+        feats.append({"type": "Feature", "geometry": gj, "properties": {"name": c, "fips": fips, "tracts_500": inventory.get(c),
+                      "label_lon": round(rp.x, 4), "label_lat": round(rp.y, 4)}})
+    placed = []
+    for s in sites:
+        if s.get("lon") is None or s.get("lat") is None:
+            placed.append({**s, "found_in": None, "matches": None, "edge_m": None})
+            continue
+        found, edge = county_at(float(s["lon"]), float(s["lat"]))
+        placed.append({**s, "found_in": found, "matches": found == s.get("county"), "edge_m": edge})
+    return {"counties": {"type": "FeatureCollection", "features": feats}, "region": REGION, "sites": placed,
+            "source": "US Census TIGERweb county boundaries (data/boundaries/tx_counties.geojson, simplified to 20 m)",
+            "note": "Each site's point is tested against the county boundaries; a point within about 20 m of a line is "
+                    "inside the simplification band and is checked against the appraisal district's own county."}
+
+
+# The statement the presentation makes about county records, word for word on screen and in the film.
+RECORDS_NOTE = ("Acre AI is acquiring the official public records of all 254 Texas counties, going back to sovereignty for "
+                "each county. That work is under way: Martin County's archive is in the platform and being read now, and "
+                "the county clerks are in the quoting stage. The counties in this demonstration are not in the records "
+                "desk yet. When the acquisition is complete, the platform will carry up-to-date official records for every county.")
+
+
+def lot_scenarios(site: dict) -> dict | None:
+    """Lot-yield arithmetic for the tract, without the model's verdict, score or required price: lots by product,
+    street right-of-way and length, the assumed sell-out pace (named as unsourced where it is), and the asking-price
+    evidence the engine holds. None when the engine has no lot test for the tract."""
+    lots = ((site.get("strategy_scores") or {}).get("develop_and_sell_lots") or {}).get("lots") or {}
+    prods = lots.get("products") or []
+    if not prods:
+        return None
+    keep = ("product", "lot_acres", "lots", "street_row_acres", "row_width_ft", "street_centreline_lf", "sellout_months",
+            "evidence_low", "evidence_high", "evidence_note")
+    return {"gross_acres": lots.get("gross_acres"), "net_acres": lots.get("net_acres"),
+            "pace_months_per_lot": lots.get("absorption_months_per_lot"), "pace_source": lots.get("absorption_source"),
+            "products": [{k: p.get(k) for k in keep} for p in prods],
+            "note": "Planning arithmetic on the net developable acres: lots of each size after a street right-of-way, and how "
+                    "long they take to sell at the stated pace. Not a lot layout, an appraisal or a pro forma; the pace is a "
+                    "placeholder until a market absorption study replaces it, and the prices are asking prices, not closed sales."}

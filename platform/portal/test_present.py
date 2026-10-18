@@ -1,0 +1,76 @@
+"""Checks for the developer presentation mode (present.py): what the scrub removes, what it keeps, the records desk's
+oil and gas views, the evidence checklist and the county test of the regional overview.
+
+    python3 platform/portal/test_present.py
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import present  # noqa: E402
+
+FAILS = []
+
+
+def check(cond, what):
+    print(("  [PASS] " if cond else "  [FAIL] ") + what)
+    if not cond:
+        FAILS.append(what)
+
+
+site = {
+    "readiness": 71, "verdict": "LIKELY GO", "reasons": ["water"], "components": {"water": {"score": 40}}, "weights": {"water": 0.2},
+    "strategy_scores": {"develop_and_sell_lots": {"score": 80, "lots": {"gross_acres": 600, "net_acres": 500, "absorption_months_per_lot": 1.6,
+                        "absorption_source": "model constant", "products": [{"product": "5ac", "lot_acres": 5, "lots": 90, "street_row_acres": 50,
+                        "row_width_ft": 60, "street_centreline_lf": 40000, "sellout_months": 144, "evidence_low": 200000, "evidence_high": 400000,
+                        "evidence_note": "asking prices", "verdict": "DOES NOT PENCIL", "score": 5, "required_price": 900000}]}}},
+    "residual": {"verdict": "the land's estimate sits under the central residual"},
+    "timeline": {"verdict": "about 14 months in the expected case", "steps": []},
+    "facts": ["Trinity aquifer under the parcel (TWDB)", "3 RRC wells within 2 mi", "readiness 71 from the weighted score"],
+    "sections": {"water": {"score": 40, "coverage": 0.8, "facts": ["Cow Creek GCD permits wells here"], "penalties": ["no utility water"]}},
+    "values": {"entries": [{"kind": "assessed", "label": "Assessed land value", "value": 1}, {"kind": "modeled", "label": "Residual land value — the most the program can pay", "value": -5}]},
+    "evidence": [{"claim": "Trinity aquifer", "domain": "water"}, {"claim": "pipeline crossing the tract", "domain": "other"}, {"claim": "readiness of 71", "domain": "other"}],
+    "geometry": {"constraints": [{"key": "pipelines", "label": "Pipeline easements", "acres": 0}, {"key": "sfha", "label": "1% annual chance floodplain (SFHA)", "acres": 12.0}]},
+    "overview": {"water_ccn": "KEMPNER WSC", "gcd": "Cow Creek GCD", "aquifer": "Trinity"},
+}
+print("the scrub")
+s = present.scrub_dict(site)
+for k in ("readiness", "verdict", "reasons", "components", "weights", "strategy_scores", "residual"):
+    check(k not in s, f"{k} leaves the response")
+check(s["timeline"].get("verdict") == "about 14 months in the expected case", "the timeline keeps its own summary sentence")
+check(s["facts"] == ["Trinity aquifer under the parcel (TWDB)"], "fact lines lose oil and gas and score sentences, keep the rest")
+check("score" not in s["sections"]["water"] and s["sections"]["water"]["facts"] == ["Cow Creek GCD permits wells here"], "a section keeps its facts and loses its score")
+check([e["label"] for e in s["values"]["entries"]] == ["Assessed land value"], "the residual land value row goes")
+check([e["claim"] for e in s["evidence"]] == ["Trinity aquifer"], "evidence rows about pipelines or the score go whole, not as blanks")
+check([c["label"] for c in s["geometry"]["constraints"]] == ["1% annual chance floodplain (SFHA)"], "the pipeline easement row leaves the constraints")
+check(s["overview"]["water_ccn"] == "KEMPNER WSC", "names and identifiers pass untouched")
+check(site["readiness"] == 71 and "strategy_scores" in site, "the payload it was given is not changed")
+
+print("lot arithmetic")
+lot = present.lot_scenarios(site)
+check(lot is not None and lot["products"][0]["lots"] == 90, "lots by product are read from the engine's lot test")
+check(lot is not None and all(k not in lot["products"][0] for k in ("verdict", "score", "required_price")), "without its verdict, score or required price")
+
+print("the records desk")
+check(present.scrub_response({"wells": [1], "laterals": [2], "tract_rings": [[0]]}, "/api/records/tract/Kerr/1/wells") == {"wells": [], "tract_rings": [[0]]},
+      "no RRC well, lateral or pipeline around a tract")
+h = present.scrub_response({"wells": {"on_tract": 0}, "chips": {"WD": 2, "OIL, GAS AND MINERAL LEASE": 1}, "documents": 3}, "/api/records/tract/Kerr/1")
+check("wells" not in h and h["chips"] == {"WD": 2}, "the tract header drops the well counts and the lease kinds")
+check(present.scrub_response({"zones": [1]}, "/api/records/tract/Kerr/1/analysis") == {"why": "not part of this presentation"}, "the pay-zone analysis is not served")
+check("wells_located" not in present.scrub_response({"counties": 3, "wells_located": 9}, "/api/records/stats"), "the desk's statistics drop the well count")
+check(present.scrub_response({"user": {}, "targets": [1]}, "/api/me").get("presentation") == "developer", "the session says the mode is on")
+
+print("the evidence checklist")
+c = {i["item"]: i for i in present.checklist({**site, "county": "Kendall", "geometry_facts": ["road frontage 1,200 ft on FM 474"]})}
+check(set(i["status"] for i in c.values()) <= {present.DOCUMENTED, present.CONFIRM, present.MISSING, present.NOT_APPLICABLE}, "statuses only, from the four")
+check(c["Access"]["status"] == present.CONFIRM, "measured frontage makes access a question for title, not a gap")
+check("KEMPNER WSC" in c["Water pathway"]["evidence"] and "not a commitment" in c["Water pathway"]["evidence"], "a water service area is named and not called a commitment")
+check(c["Title and survey"]["status"] == present.MISSING, "no title commitment in the room is missing, not documented")
+
+print("the regional overview")
+check(present.county_at(-98.94, 31.62)[0] == "Brown", "a point in Brown County is placed in Brown")
+check(present.county_at(-98.736, 29.79)[0] == "Kendall", "a point near Boerne is placed in Kendall")
+r = present.region([{"county": "Bell", "apn": "x", "lon": -98.736, "lat": 29.79}], {"Bell": 54})
+check(len(r["counties"]["features"]) == len(present.REGION) and r["sites"][0]["matches"] is False, "every region county drawn; a site outside its county is flagged")
+check("254" in present.RECORDS_NOTE and "under way" in present.RECORDS_NOTE, "the records statement says the work is in progress")
+
+print("all presentation checks passed" if not FAILS else f"{len(FAILS)} FAILED")
+sys.exit(1 if FAILS else 0)

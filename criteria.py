@@ -670,6 +670,42 @@ def _strategy_funnel(p, con, total, where, matched, target, strat, limit, tier1_
             "note": "; ".join(note) or None}
 
 
+FACT_COLS = {"water_ccn": "parcel.water_ccn", "water_ccn_share": "parcel.water_ccn_share", "sewer_ccn": "parcel.sewer_ccn",
+             "sewer_ccn_share": "parcel.sewer_ccn_share", "in_city": "parcel.in_city", "etj_of": "parcel.etj_of",
+             "town_5k": "parcel.town_5k", "town_5k_m": "parcel.town_5k_m", "electric_utility": "parcel.electric_utility",
+             "gcd": "parcel.gcd", "aquifer": "parcel.major_aquifer", "sfha_fraction": "parcel.sfha_fraction",
+             "slope_pct": "parcel.slope_pct", "nearest_road": "parcel.nearest_road", "nearest_road_m": "parcel.nearest_road_m",
+             "highway_name": "parcel.highway_name", "highway_m": "parcel.highway_m", "school_district": "parcel.school_district",
+             "bldg_count": "parcel.bldg_count", "bldg_footprint_m2": "parcel.bldg_footprint_m2"}
+
+
+def facts_list(p: dict, con=None, limit: int = 2000, index_dir: str = INDEX) -> dict:
+    """The tracts that meet the ask's stated requirements, listed by county and then acquisition acreage, largest
+    first — with their own recorded facts and no readiness, score or rank. What the developer presentation mode
+    (platform/portal/present.py) shows for a search: the inventory the requirements leave, not a judgment of it.
+    The funnel's keys are kept (tier1 empty, the list under qualified_rows) so the portal's callers read it."""
+    con = con or connect(index_dir)
+    total = (con.execute("select count(*) from parcels").fetchone() or (0,))[0]
+    where = where_sql(p)
+    matched = (con.execute(f"select count(*) from parcels where {where}").fetchone() or (0,))[0]
+    have = {d[0] for d in con.execute("select * from parcels limit 0").description}
+    cols = {k: c for k, c in FACT_COLS.items() if c in have}
+    cur = con.execute(f"select * from parcels where {where} order by county, {ACRES} desc limit {int(limit)}")
+    names = [d[0] for d in cur.description]
+    rows = []
+    for row in cur.fetchall():
+        rec = {c: v for c, v in zip(names, row) if v is not None}
+        x = {"county": rec["county"], "apn": rec["apn"], "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
+             "acres": acres_of(rec), "polygon_acres": rec.get("parcel.gross_acres"), "legal_acres": rec.get("parcel.legal_acres"),
+             "acres_basis": rec.get("parcel.acquisition_acres_basis"), "acres_discrepancy_pct": rec.get("parcel.acres_discrepancy_pct")}
+        x.update({k: rec.get(c) for k, c in cols.items()})
+        rows.append(x)
+    return {"profile": p, "target": target_of(p), "analysed": total, "matched": matched, "read": len(rows), "listed": len(rows),
+            "qualified": matched, "tier1": [], "qualified_rows": rows, "rows": rows, "truncated": matched > limit, "where": where,
+            "order": "county, then acquisition acreage, largest first",
+            "note": (f"{matched:,} tracts meet the requirements; the first {limit:,} are listed" if matched > limit else None)}
+
+
 def by_county(p: dict, con=None, index_dir: str = INDEX, top: int = 40) -> dict:
     """Where the parcels that meet the ask's hard requirements are, county by county — one
     group-by over the same screen the funnel counts. Acreage and transmission distance are

@@ -155,12 +155,67 @@ def wetland_polys(bb: tuple) -> list[tuple[str, object]] | None:
     except ImportError:
         return None
     if not os.path.isdir(W.GDB):
-        return None
+        return wetland_polys_service(bb)
     try:
         geoms, props = W.load_county(bb)
     except Exception:
         return None
     return [(W.type_text(p[1]), g) for g, p in zip(geoms, props)]
+
+
+# The same inventory, served by USGS for the Fish and Wildlife Service, for a host without the 2.4 GB state
+# geodatabase: the tract's box only, every page or nothing (a half-read box would subtract half the wetlands and
+# call the rest developable), kept to the vegetated types the bulk pass keeps, cached per box for 30 days.
+NWI_SERVICE = "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0/query"
+
+
+def wetland_polys_service(bb: tuple) -> list[tuple[str, object]] | None:
+    """(type, lon/lat polygon) for the vegetated wetlands touching the box, from the NWI map service; None when it
+    does not answer in full."""
+    try:
+        import urllib.parse, urllib.request
+        import wetlands_bulk as W
+        from shapely.geometry import Polygon
+        from shapely.ops import unary_union
+        import landrecords as L
+    except ImportError:
+        return None
+    feats, off = [], 0
+    while True:
+        q = {"where": W.WHERE, "geometry": f"{bb[0]},{bb[1]},{bb[2]},{bb[3]}", "geometryType": "esriGeometryEnvelope",
+             "inSR": 4326, "spatialRel": "esriSpatialRelIntersects", "outFields": "ATTRIBUTE,WETLAND_TYPE,ACRES",
+             "returnGeometry": "true", "outSR": 4326, "geometryPrecision": 6, "orderByFields": "OBJECTID",
+             "resultOffset": off, "resultRecordCount": 500, "f": "json"}
+        url = NWI_SERVICE + "?" + urllib.parse.urlencode(sorted(q.items()))
+        hit = L._read_cache("nwi", url, 30 * 86400)
+        if hit is None:
+            for attempt in range(4):
+                try:
+                    req = urllib.request.Request(url, headers={"User-Agent": L.UA})
+                    with urllib.request.urlopen(req, timeout=90, context=L._ctx()) as r:
+                        hit = json.loads(r.read().decode("utf-8", "replace"))
+                    if "error" in hit or hit.get("features") is None:
+                        raise RuntimeError(str(hit.get("error"))[:200])
+                    L._write_cache("nwi", url, hit)
+                    break
+                except Exception:                                   # noqa: BLE001
+                    hit = None
+                    time.sleep(2.0 * 2 ** attempt)
+            if hit is None:
+                return None
+        page = hit.get("features") or []
+        feats += page
+        if not (hit.get("exceededTransferLimit") or len(page) >= 500):
+            break
+        off += len(page)
+    out = []
+    for f in feats:
+        rings = (f.get("geometry") or {}).get("rings") or []
+        polys = [Polygon(r) for r in rings if len(r) >= 4]
+        polys = [p if p.is_valid else p.buffer(0) for p in polys]
+        if polys:
+            out.append((W.type_text((f.get("attributes") or {}).get("WETLAND_TYPE")), unary_union(polys)))
+    return out
 
 
 def slope_grid(bb: tuple, cache_dir: str):

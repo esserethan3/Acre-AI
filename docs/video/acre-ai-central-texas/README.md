@@ -155,8 +155,9 @@ every one was read in context:
 - **7 are the timeline's `verdict` field** in each tract's raw `site.json`. It holds the entitlement timeline's estimate
   in months, not a score.
 
-A frame from each narration line of the short film was compared with its caption. The full film's screens were sampled
-in two dry runs before the take, which is where the last fixes above came from.
+Both films were checked line by line: a frame from each of the full film's 170 narration lines and the short film's 25
+was compared with its caption. The screens were first sampled in two dry runs before the takes, which is where the last
+fixes above came from.
 
 ## Production changes made for this cut
 

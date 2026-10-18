@@ -1,0 +1,51 @@
+# Central Texas developer demonstration: how the films are made
+
+Two films, recorded live from the portal in its developer presentation mode (`ACRE_PRESENTATION=developer`,
+`platform/portal/present.py`): no score, readiness, weight, rank, tier, grade or recommendation reaches a screen, a memo or
+an export, and oil, gas and mineral subjects are left out. Groundwater, water supply and surface, drainage and electric
+easements stay in. Unset the variable and restart, and the portal is as it was.
+
+| File | Does |
+|---|---|
+| `selection.json` | The rule the sixteen tracts were chosen by (facts only, no score read) and why each one |
+| `narration.json` | The full film, scene by scene: `cap` is the caption, `say` what the voice reads |
+| `narration_short.json` | The short film |
+| `record.py` | Drives the portal in headless Chromium at 1600×810 CSS px × 1.2 (1920×972 device px) and captures frames through the CDP screencast; every action is a real interaction, each narration line starts when the choreography reaches it (`../rec.py`) |
+| `assemble.py` | The demonstration film's assembler at 1920×1080: the portal frame over a 108 px band for the captions and the chapter; MP4 (H.264 + AAC) with burned-in captions, a soft caption track and MP4 chapters, plus `.srt`, `.vtt` and the chapter list |
+| `deliverables.py` | The written deliverables, read from the running portal: the county coverage table, each tract's fact memo, the exports, the source ledger and an exclusion check of every file |
+
+## Reproduce
+
+```sh
+# 1. the portal in the presentation mode, on a scratch database (never the production store)
+ACRE_PRESENTATION=developer ACRE_PORTAL_DB=/tmp/ctx/portal.sqlite ACRE_REPORTS=/tmp/ctx/reports \
+  python3 platform/portal/app.py --port 8320 --no-bootstrap &
+
+# 2. the demonstration project (the sixteen tracts in selection.json) — once, through the API:
+#    POST /api/projects {"name": "Central Texas subdivision demonstration", ...}
+#    POST /api/projects/<id>/sites {"sites": [{"county": ..., "apn": ...}, ...]}
+
+# 3. narration (Kokoro, voice af_heart; the model files kokoro-v1.0.onnx and voices-v1.0.bin)
+python3 platform/video/tts.py platform/video/ctx/narration.json /tmp/ctx/audio <kokoro model dir>
+python3 platform/video/tts.py platform/video/ctx/narration_short.json /tmp/ctx/audio_short <kokoro model dir>
+
+# 4. record and assemble (ACRE_SLOW=2.0: recorded at half speed, played at double)
+ACRE_VIDEO_AUDIO=/tmp/ctx/audio ACRE_DEMO_PASSWORD=... python3 platform/video/ctx/record.py /tmp/ctx/take main
+ACRE_VIDEO_AUDIO=/tmp/ctx/audio ACRE_VIDEO_NARRATION=platform/video/ctx/narration.json \
+  python3 platform/video/ctx/assemble.py /tmp/ctx/take /tmp/ctx/out acre-ai-central-texas main
+ACRE_VIDEO_AUDIO=/tmp/ctx/audio_short ACRE_DEMO_PASSWORD=... python3 platform/video/ctx/record.py /tmp/ctx/take_short short
+ACRE_VIDEO_AUDIO=/tmp/ctx/audio_short ACRE_VIDEO_NARRATION=platform/video/ctx/narration_short.json \
+  python3 platform/video/ctx/assemble.py /tmp/ctx/take_short /tmp/ctx/out acre-ai-central-texas-short short
+
+# 5. the written deliverables
+ACRE_DEMO_PASSWORD=... python3 platform/video/ctx/deliverables.py /tmp/ctx/deliverables --project <id> --film /tmp/ctx/out
+```
+
+Audio, takes and the rendered films are build output and stay out of git.
+
+## What the films do not claim
+
+The tracts are examples chosen by facts, not recommendations. A tract's page is a screen of public layers measured on the
+appraisal district's drawn outline: not a survey, a wetland delineation, a flood study, a title search or a feasibility
+finding. Water service areas are not commitments to serve. Lot counts are arithmetic on net acres, not a lot layout; the
+development allowances are planning ranges, not bids. The county records statement describes work in progress.

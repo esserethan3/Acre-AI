@@ -2635,6 +2635,8 @@ def site(request: Request, county: str, apn: str, use: str | None = None, load_m
     if present.ON:                      # the evidence checklist and the lot arithmetic, read before the scrub drops the engine's fields
         out["checklist"] = present.checklist(out)
         out["lot_scenarios"] = present.lot_scenarios(out)
+        rec_ = index_row(county, apn) or {}               # schools, services and the county's growth, as the passes stamped them
+        out["surroundings"] = {k: rec_.get(f"parcel.{k}") for k in present.SURROUNDINGS}
     if not u.get("api"):
         for s in out.get("pipeline") or []:
             if s["stage"] == "identified":
@@ -2669,7 +2671,8 @@ def present_region(request: Request, project: int | None = None):
         if not path:
             continue
         with _index_lock:
-            inv[c] = (index_con().execute('select count(*) from read_parquet(?) where try_cast("parcel.gross_acres" as double) >= 500', (path,)).fetchone() or (0,))[0]
+            inv[c] = (index_con().execute('select count(*) from read_parquet(?) where coalesce(try_cast("parcel.acquisition_acres" as double), '
+                                          'try_cast("parcel.gross_acres" as double)) >= 500', (path,)).fetchone() or (0,))[0]
     sites = []
     if project is not None:
         project_for(u, project)
@@ -4481,6 +4484,8 @@ def search_run(request: Request, sid: int):
 def record_run(s: dict, f: dict, user_id: int | None) -> int:
     """Store the run's counts and keys; a Tier 1 site that was not there last
     time, or one that left, becomes an alert."""
+    if present.ON:                                       # the presentation has no Tier 1: it watches the unranked list itself
+        return _record_run_list(s, f)
     keys = [f"{r['county']}|{r['apn']}" for r in f["tier1"]]
     prev = set(db.loads(s.get("last_keys_json")) or [])
     counts = {"analysed": f["analysed"], "matched": f["matched"], "qualified": f["qualified"], "tier1": len(f["tier1"])}
@@ -4512,6 +4517,31 @@ def record_run(s: dict, f: dict, user_id: int | None) -> int:
             n += 1
     x("update saved_searches set last_run=?, last_counts_json=?, last_keys_json=? where id=?", (now(), json.dumps(counts), json.dumps(keys), s["id"]))
     return n
+
+
+def _record_run_list(s: dict, f: dict) -> int:
+    """record_run in the presentation mode: the keys are every tract on the list (criteria.facts_list), and a tract
+    that entered or left the list since the last run is the alert, said with its acreage and nothing scored."""
+    rows = f.get("rows") or []
+    keys = [f"{r['county']}|{r['apn']}" for r in rows]
+    prev = set(db.loads(s.get("last_keys_json")) or [])
+    ran_before = bool(s.get("last_run"))
+    entered = [k for k in keys if k not in prev] if ran_before else []
+    left = [k for k in prev if k not in set(keys)] if ran_before else []
+    f["since"] = {"search_id": s["id"], "name": s["name"], "last_run": s.get("last_run"), "first": not ran_before,
+                  "entered": [{"county": k.split("|", 1)[0], "apn": k.split("|", 1)[1]} for k in entered],
+                  "left": [{"county": k.split("|", 1)[0], "apn": k.split("|", 1)[1]} for k in left]}
+    by_key = {f"{r['county']}|{r['apn']}": r for r in rows}
+    for k in entered:
+        r = by_key[k]
+        alert(s["workspace_id"], "list_entered", f"{r['county']} {r['apn']} now meets “{s['name']}”: {rd.acres_phrase(r.get('acres'))}",
+              {"county": r["county"], "apn": r["apn"], "acres": r.get("acres")}, saved_search_id=s["id"])
+    for k in left:
+        c, a = k.split("|", 1)
+        alert(s["workspace_id"], "list_left", f"{c} {a} no longer meets “{s['name']}” (the tract or the data under it changed)", {"county": c, "apn": a}, saved_search_id=s["id"])
+    counts = {"analysed": f.get("analysed"), "matched": f.get("matched"), "listed": len(rows)}
+    x("update saved_searches set last_run=?, last_counts_json=?, last_keys_json=? where id=?", (now(), json.dumps(counts), json.dumps(keys), s["id"]))
+    return len(entered) + len(left)
 
 
 @app.patch("/api/searches/{sid}")

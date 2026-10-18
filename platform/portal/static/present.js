@@ -11,7 +11,8 @@
   const wrap = (name, fn) => (...a) => { const p = on(); document.body.classList.toggle('present', p); if (p && $('#topQ')) $('#topQ').placeholder = 'Describe the land: e.g. residential subdivision of 500 acres or more in Kerr, Kendall and Blanco counties'; return p ? fn(...a) : ORIG[name](...a); };
   const REGION_ASK = 'residential subdivision of 500 acres or more in Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco and Bell counties';
   const EXAMPLES = [REGION_ASK, 'residential subdivision of 500 acres or more in Kerr, Kendall and Blanco counties', 'residential subdivision of 1,000 acres or more in Burnet and Lampasas counties'];
-  const none = (v, w) => (v == null || String(v).trim() === '' || v === 'NONE') ? w : v;
+  // a layer read with nothing found (NONE) is a fact; a layer never read (null) is not, and says so
+  const none = (v, w, unread = 'not read for this tract') => (v == null || String(v).trim() === '') ? unread : v === 'NONE' ? w : v;
   const juris = o => (o.in_city && o.in_city !== 'NONE') ? `inside the City of ${o.in_city}` : (o.etj_of && o.etj_of !== 'NONE') ? `ETJ of ${o.etj_of}` : 'unincorporated';
   const enc = encodeURIComponent;
   const sitePath = (c, a) => `/api/site/${enc(c)}/${enc(a)}`;
@@ -62,8 +63,8 @@
   /* ------------------------------------------------------------ search --- */
   const PAGE = 60;
   const factRow = r => `<tr class="click" data-c="${esc(r.county)}" data-a="${esc(r.apn)}" tabindex="0"><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}</td><td class="n">${fmt(r.acres, 1)}</td>
-    <td class="small">${esc(none(r.water_ccn, 'none certificated'))}</td><td class="small">${esc(none(r.sewer_ccn, 'none certificated'))}</td><td class="small">${esc(juris(r))}</td>
-    <td class="small">${esc(none(r.gcd, '—'))}</td><td class="n small">${r.sfha_fraction != null ? Math.round(r.sfha_fraction * 100) + '%' : '—'}</td>
+    <td class="small">${esc(none(r.water_ccn, 'none certificated', '—'))}</td><td class="small">${esc(none(r.sewer_ccn, 'none certificated', '—'))}</td><td class="small">${esc(juris(r))}</td>
+    <td class="small">${esc(none(r.gcd, 'none', '—'))}</td><td class="n small">${r.sfha_fraction != null ? Math.round(r.sfha_fraction * 100) + '%' : '—'}</td>
     <td class="small">${r.nearest_road ? esc(r.nearest_road) + (r.nearest_road_m != null ? ` · ${fmt(r.nearest_road_m)} m` : '') : '—'}</td><td class="small">${r.town_5k ? esc(r.town_5k) + ' · ' + mi(r.town_5k_m) : '—'}</td></tr>`;
   const factTable = rows => `<div class="tbl"><table><caption class="sr">Tracts that meet the stated requirements, by county then acreage</caption><thead><tr><th>County</th><th>Account</th><th class="n">Acres</th><th>Water CCN</th><th>Sewer CCN</th><th>Jurisdiction</th><th>Groundwater district</th><th class="n">In 1% floodplain</th><th>Nearest mapped road</th><th>Nearest town (5k+)</th></tr></thead><tbody>${rows.map(factRow).join('')}</tbody></table></div>`;
   const bind = el => el.querySelectorAll('tr.click').forEach(tr => { const go = () => { location.hash = `#/site/${enc(tr.dataset.c)}/${enc(tr.dataset.a)}`; }; tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter') go(); }; });
@@ -79,7 +80,7 @@
     <div class="row"><h1 style="margin:0">AI Search</h1><span class="mute small">${f.seconds ?? ''}${f.seconds != null ? 's' : ''}</span><span class="right"></span>
       <select id="expFmt" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="exp">Export the list</button><a href="#/map" class="chip">Regional map</a></div>
     <p style="margin:8px 0 4px"><b>${esc(q)}</b></p>
-    <div>${(p.understood || []).map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${(p.ignored || []).length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
+    <div>${(p.understood || []).map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${/floodway_fraction/.test(f.where || '') ? '<span class="chip static">by default: under a quarter regulatory floodway</span>' : ''}${/protected_area_kind/.test(f.where || '') ? '<span class="chip static">by default: not public protected land</span>' : ''}${(p.ignored || []).length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
     <div class="funnel"><div class="step"><span class="up">Large tracts in the index</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the stated requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">Listed below</span><b>${fmt(rows.length)}</b></div></div>
     <p class="small mute">Listed by county, then by acreage, largest first — an inventory of what meets the stated requirements, not a judgment of it. Every figure is the public record's, with its source on the tract's page; a dash is a layer the index has not measured on that tract, which its page measures live.${f.note ? ' ' + esc(f.note) + '.' : ''}</p>
     <details class="card" id="whereCard" style="margin:10px 0" open><summary><b>Where they are</b> <span class="small mute">— the same tracts, county by county</span></summary><div id="whereOut"><p class="mute small">Counting…</p></div></details>
@@ -105,7 +106,7 @@
       <p class="small mute">County lines: ${esc(r.source)}. ${sites.length ? `Each demonstration tract is placed by its own outline and tested against those lines.` : ''}</p>
       <div id="regionMap" style="height:620px;border:1px solid var(--line);border-radius:6px;margin:10px 0" role="region" aria-label="Map of the ${feats.length} counties with their names and the demonstration tracts; the tables below list the same"></div>
       <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-        <div class="card"><h2 style="margin:0 0 6px">Counties</h2><div class="tbl"><table class="small"><thead><tr><th>County</th><th class="n">Tracts of 500+ acres in the index</th><th class="n">Demonstration tracts</th></tr></thead><tbody>${feats.map(f => `<tr><td>${esc(f.properties.name)}</td><td class="n">${fmt(f.properties.tracts_500)}</td><td class="n">${sites.filter(s => s.county === f.properties.name).length}</td></tr>`).join('')}</tbody></table></div></div>
+        <div class="card"><h2 style="margin:0 0 6px">Counties</h2><div class="tbl"><table class="small"><thead><tr><th>County</th><th class="n">Tracts of 500+ acres in the index (legal acreage where the district holds it)</th><th class="n">Demonstration tracts</th></tr></thead><tbody>${feats.map(f => `<tr><td>${esc(f.properties.name)}</td><td class="n">${fmt(f.properties.tracts_500)}</td><td class="n">${sites.filter(s => s.county === f.properties.name).length}</td></tr>`).join('')}</tbody></table></div></div>
         <div class="card"><h2 style="margin:0 0 6px">County check</h2>${sites.length ? `<div class="tbl"><table class="small"><thead><tr><th>Tract</th><th>District's county</th><th>Boundary holding its point</th><th class="n">From the line</th></tr></thead><tbody>${sites.map(s => `<tr><td><a class="ul" href="#/site/${enc(s.county)}/${enc(s.apn)}">${esc(s.apn)}</a></td><td>${esc(s.county)}</td><td>${s.matches ? '<span class="tier fact">' + esc(s.found_in) + '</span>' : `<span class="tier pen">${esc(s.found_in || 'none')}</span>`}</td><td class="n">${s.edge_m != null ? fmt(s.edge_m / 1609.344, 1) + ' mi' : '—'}</td></tr>`).join('')}</tbody></table></div><p class="small mute">${esc(r.note)}</p>` : '<p class="small mute">No demonstration project yet.</p>'}</div>
       </div>${RECORDS(r.records_note)}`;
     if (!window.maplibregl) return;
@@ -135,7 +136,7 @@
     s.apn = apn; const o = s.overview || {}; const sec = s.sections || {};
     const cmp = store.get('compare', []); const inCompare = cmp.some(x => x.county === s.county && x.apn === s.apn);
     const hz = s.hazards || {}; const hm = s.housing_market || {};
-    const lot = s.lot_scenarios;
+    const lot = s.lot_scenarios; const su = s.surroundings || {};
     v.innerHTML = `
     <div class="hero"><div>
       <div class="up">${esc(s.county)} County · Texas</div><h1>Tract ${esc(s.apn)}</h1>
@@ -150,37 +151,41 @@
         <section class="card" id="changeCard" aria-labelledby="changeH" hidden><h2 id="changeH" style="margin:0 0 6px">What changed</h2><p class="small mute" id="changeStatus">Comparing two NAIP years on this window…</p><div id="changeBody"></div></section>
         <section class="card" id="geomCard" aria-labelledby="geomH" hidden><h2 id="geomH" style="margin:0 0 6px">Usable acreage</h2><p class="small mute" id="geomStatus">Measuring the tract on its outline — flood, wetlands, grade, corridors, frontage…</p><div id="geomBody"></div></section>
         ${checklistCard(s)}
-        <section class="card"><h2 style="margin:0 0 8px">Location and identity</h2><div class="kv">
+        <section class="card" id="locCard"><h2 style="margin:0 0 8px">Location and identity</h2><div class="kv">
           <div>County and account</div><div>${esc(s.county)} County · appraisal account <span class="mono">${esc(s.apn)}</span></div>
           <div>Acreage</div><div>${fmt(o.acres, 1)} acres — ${esc(o.acres_basis || '')}</div>
           <div>Jurisdiction</div><div>${esc(juris(o))}</div>
           <div>Zoning</div><div>${esc(none(o.zoning, 'none mapped'))}${o.zoning_desc ? ' — ' + esc(o.zoning_desc) : ''}</div>
           <div>Owner of record</div><div>${o.owner_is_entity == null ? 'not read' : o.owner_is_entity ? 'an entity' : 'an individual or family'}${o.owner_out_of_state ? ', out-of-state address' : ''}</div>
           <div>Terrain</div><div>${(s.geometry_facts || []).find(f => /^grade on the tract/.test(f)) || (o.slope_pct != null ? `mean slope ${o.slope_pct.toFixed(1)}%` + (o.elev_m != null ? ` · elevation ${fmt(o.elev_m)} m` : '') : 'measured on the outline below')}</div></div></section>
-        <section class="card"><h2 style="margin:0 0 6px">Water: public supply, groundwater and the region</h2><div class="kv">
+        <section class="card" id="waterCard"><h2 style="margin:0 0 6px">Water: public supply, groundwater and the region</h2><div class="kv">
           <div>Water service area</div><div>${esc(none(o.water_ccn, 'no certificated water provider (PUC CCN)'))}</div>
           <div>Aquifer</div><div>${esc(none(o.aquifer, 'outside every major aquifer'))}</div>
           <div>Groundwater district</div><div>${esc(none(o.gcd, 'no groundwater conservation district at the tract'))}</div></div>${tiers(sec.water)}${lines(sec.water && sec.water.lines)}
           <p class="small"><a class="ul" href="#/records/tract/${enc(s.county)}/${enc(s.apn)}/water">Water desk: wells on record, district rules, the regional plan →</a></p></section>
-        <section class="card"><h2 style="margin:0 0 6px">Wastewater, flooding, soils and hazards</h2><div class="kv">
+        <section class="card" id="wwCard"><h2 style="margin:0 0 6px">Wastewater, flooding, soils and hazards</h2><div class="kv">
           <div>Sewer service area</div><div>${esc(none(o.sewer_ccn, 'no certificated sewer provider — on-site septic or a permitted plant'))}</div>
           <div>Flood</div><div>${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '% in the 1% annual-chance floodplain' : 'not measured'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : o.flood_zones_checked ? 'none mapped' : 'not measured'} (FEMA NFHL)</div>
           ${hz.nri ? `<div>FEMA National Risk Index</div><div>${esc(hz.nri.risk || '—')} (county level, ${esc(hz.nri.version || '')})</div>` : ''}
           ${hz.severe ? `<div>Severe weather within ${hz.severe.radius_mi} mi</div><div>${fmt(hz.severe.hail_1in)} hail reports of 1 in or more, ${fmt(hz.severe.tornado)} tornadoes (${hz.severe.since}–${hz.severe.through}, NOAA)</div>` : ''}
           ${hz.radon ? `<div>Radon zone</div><div>EPA zone ${esc(hz.radon.zone)} (county)</div>` : ''}</div>${tiers(sec.development)}${lines(sec.development && sec.development.lines)}</section>
-        <section class="card"><h2 style="margin:0 0 6px">Power, internet and access</h2><div class="kv">
+        <section class="card" id="powerCard"><h2 style="margin:0 0 6px">Power, internet and access</h2><div class="kv">
           <div>Electric provider</div><div>${esc(none(o.electric_utility, 'not read'))}</div>
           <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV line ' + mi(o.grid_hv_m) + ' away' : '—'} · substation ${mi(o.substation_m)} — distribution to lots is the provider's question</div>
-          <div>Fiber</div><div>${mi(o.fiber_m)} to the nearest mapped route</div>
+          <div>Internet</div><div>${su.fiber_provider ? `fiber offered by ${esc(su.fiber_provider)} ${mi(su.fiber_m)} away (FCC)` : o.fiber_m != null ? mi(o.fiber_m) + ' to the nearest census block with fiber (FCC)' : 'not read for this tract — the FCC broadband layer is not on this host'}</div>
           <div>Roads</div><div>highway ${mi(o.highway_m)} · interstate ${mi(o.interstate_m)}${o.drive_exit_min != null ? ` · exit ${fmt(o.drive_exit_min)} min drive` : ''}</div>
           <div>Rail / airport</div><div>${mi(o.rail_m)} / ${mi(o.airport_m)}</div></div>
           ${(s.geometry_facts || []).filter(f => /frontage/.test(f)).map(f => `<p class="small"><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(f)}</p>`).join('')}${tiers(sec.transportation)}${tiers(sec.power)}</section>
-        <section class="card"><h2 style="margin:0 0 6px">Schools, services and surroundings</h2><div class="kv">
-          <div>Nearest town of 5,000+</div><div>${o.drive_town_min != null ? fmt(o.drive_town_min) + ' min drive' : mi(o.town_5k_m)}</div>
-          <div>City of 50,000+</div><div>${mi(o.city_50k_m)}</div>
-          <div>Hospital</div><div>${o.drive_hospital_min != null ? fmt(o.drive_hospital_min) + ' min drive' : '—'}</div></div>
+        <section class="card" id="svcCard"><h2 style="margin:0 0 6px">Schools, services and surroundings</h2><div class="kv">
+          <div>School district</div><div>${esc(none(su.school_district, 'none read'))}${su.school ? ` · nearest campus ${esc(su.school)}, ${mi(su.school_m)}` : ''}</div>
+          <div>Nearest town of 5,000+</div><div>${su.town_5k ? esc(su.town_5k) + ', ' : ''}${o.drive_town_min != null ? fmt(o.drive_town_min) + ' min drive' : mi(su.town_5k_m ?? o.town_5k_m)}</div>
+          <div>City of 50,000+</div><div>${su.city_50k ? esc(su.city_50k) + ', ' : ''}${mi(su.city_50k_m ?? o.city_50k_m)}</div>
+          <div>Hospital</div><div>${su.hospital ? esc(su.hospital) + ', ' + mi(su.hospital_m) : o.drive_hospital_min != null ? fmt(o.drive_hospital_min) + ' min drive' : 'not read for this tract'}</div>
+          <div>Fire and EMS</div><div>${su.fire_station ? esc(su.fire_station) + ', ' + mi(su.fire_station_m) : 'not read for this tract'}</div>
+          ${su.county_pop_2024 ? `<div>County population</div><div>${fmt(su.county_pop_2024)} (2024)${su.county_growth_5yr_pct != null ? `, ${su.county_growth_5yr_pct > 0 ? '+' : ''}${fmt(su.county_growth_5yr_pct, 1)}% over five years` : ''} (Census)</div>` : ''}</div>
+          <p class="small mute">Distances are straight-line from the tract's centroid unless a drive time is shown.</p>
           ${(s.change_facts || []).length ? `<ul class="t small">${s.change_facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</section>
-        <section class="card"><h2 style="margin:0 0 6px">Market and taxes</h2>
+        <section class="card" id="marketCard"><h2 style="margin:0 0 6px">Market and taxes</h2>
           ${hm.acs ? `<div class="kv"><div>County median home value</div><div>${money(hm.acs.median_value)} (Census ACS)</div><div>County median rent</div><div>${money(hm.acs.median_rent)} a month (ACS)</div>${hm.hpi ? `<div>House prices</div><div>${hm.hpi.chg_5y != null ? (hm.hpi.chg_5y > 0 ? '+' : '') + fmt(hm.hpi.chg_5y, 1) + '% over five years' : ''}${hm.hpi.chg_1y != null ? `, ${(hm.hpi.chg_1y > 0 ? '+' : '') + fmt(hm.hpi.chg_1y, 1)}% over one (FHFA, ${hm.hpi.year})` : ''}</div>` : ''}${hm.agriculture ? `<div>Farmland</div><div>${money(hm.agriculture.value_acre)} an acre county average (USDA)</div>` : ''}</div>` : ''}
           ${tiers(sec.commercial)}${valuesHtml(s)}<div id="marketBox"></div></section>
         ${evidenceCard(s)}
@@ -195,8 +200,8 @@
           <p class="small mute">Planning allowances from the assumptions file (${esc(s.budget.version || '')}) — a range for a conversation with the engineer, never a bid or a bid ceiling.</p>` : `<p class="small mute">${esc((s.budget && s.budget.why_none) || 'No allowances for this tract.')}</p>`}</div>
         <section class="card" id="tlCard" aria-labelledby="tlH"><h2 id="tlH" style="margin:0 0 6px">Entitlement and permitting timeline</h2>${s.timeline && s.timeline.steps ? `<p class="small"><span class="tier est">Estimate<span class="sr">: </span></span>${esc(s.timeline.verdict || '')}</p>
           <div class="tbl"><table class="small"><thead><tr><th>Step</th><th>Authority</th><th class="n">Months: best / expected / difficult</th></tr></thead><tbody>${s.timeline.steps.map(x => `<tr><td>${esc(x.label)}<div class="mute">${esc(x.basis)}</div></td><td>${esc(x.authority)}</td><td class="n">${x.months[0]} / ${x.months[1]} / ${x.months[2]}</td></tr>`).join('')}</tbody></table></div>` : `<p class="small mute">${esc((s.timeline && s.timeline.why_none) || 'No timeline.')}</p>`}</section>
-        <div class="card"><h2 style="margin:0 0 6px">County subdivision rules on file</h2>${s.gates && s.gates.n ? `<p class="small">${s.gates.n} cited rule items for ${esc(s.county)} County; ${s.gates.unverified} not yet verified against the order.</p><ul class="t small">${(s.gates.load_bearing || []).map(g => `<li><span class="mono">${esc(g.path)}</span> = ${esc(String(g.value ?? '').slice(0, 60))} <span class="mute">(${esc(g.status || '—')}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc((s.gates && s.gates.note) || 'No county rule set on file.')}</p>`}</div>
-        <div class="card"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
+        <div class="card" id="rulesCard"><h2 style="margin:0 0 6px">County subdivision rules on file</h2>${s.gates && s.gates.n ? `<p class="small">${s.gates.n} cited rule items for ${esc(s.county)} County; ${s.gates.unverified} not yet verified against the order.</p><ul class="t small">${(s.gates.load_bearing || []).map(g => `<li><span class="mono">${esc(g.path)}</span> = ${esc(String(g.value ?? '').slice(0, 60))} <span class="mute">(${esc(g.status || '—')}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc((s.gates && s.gates.note) || 'No county rule set on file.')}</p>`}</div>
+        <div class="card" id="dilCard"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
         <section class="card" id="verifyCard" aria-labelledby="verifyH"><h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">Loading the requests on file…</p></section>
         <section class="card" id="researchCard" aria-labelledby="researchH"><h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">Reading every open question…</p></section>
         <section class="card" id="roomCard" aria-labelledby="roomH"><h2 id="roomH" style="margin:0 0 6px">Data room</h2><p class="small mute">Loading the documents on file…</p></section>
@@ -253,11 +258,11 @@
       ['Net developable (measured)', (s, g) => g && g.geometry ? `${fmt(g.geometry.net_developable_acres, 1)} (${Math.round((g.geometry.net_share || 0) * 100)}%)` : 'not measured'],
       ['Jurisdiction', s => juris(s.overview || {})],
       ['Water service area', s => none((s.overview || {}).water_ccn, 'none certificated')],
-      ['Groundwater district', s => none((s.overview || {}).gcd, '—')],
-      ['Aquifer', s => none((s.overview || {}).aquifer, '—')],
+      ['Groundwater district', s => none((s.overview || {}).gcd, 'none')],
+      ['Aquifer', s => none((s.overview || {}).aquifer, 'outside every major aquifer')],
       ['Sewer service area', s => none((s.overview || {}).sewer_ccn, 'none certificated')],
       ['In the 1% floodplain', s => (s.overview || {}).sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : '—'],
-      ['Electric provider', s => none((s.overview || {}).electric_utility, '—')],
+      ['Electric provider', s => none((s.overview || {}).electric_utility, 'none read')],
       ['Road frontage', s => ((s.geometry_facts || []).find(f => /frontage/.test(f)) || 'not measured').replace(/^road frontage /, '')],
       ['Highway', s => mi((s.overview || {}).highway_m)],
       ['Nearest town of 5,000+', s => (s.overview || {}).drive_town_min != null ? fmt(s.overview.drive_town_min) + ' min' : mi((s.overview || {}).town_5k_m)],

@@ -200,6 +200,7 @@ def checklist(site: dict) -> list[dict]:
     w = _named(o.get("water_ccn"))
     add("Water pathway", CONFIRM,
         (f"inside {w}'s certificated water service area (PUC CCN) — a service area is not a commitment to serve" if w
+         else "the water service area layer was not read for this tract (PUC CCN)" if o.get("water_ccn") is None
          else "no certificated water service area at the tract (PUC CCN); groundwater wells under the district's rules are the likely path")
         + (f"; groundwater district: {_named(o.get('gcd'))}" if _named(o.get("gcd")) else "") + (f"; aquifer: {_named(o.get('aquifer'))}" if _named(o.get("aquifer")) else ""),
         w or (_named(o.get("gcd")) or "the groundwater conservation district"),
@@ -213,7 +214,7 @@ def checklist(site: dict) -> list[dict]:
         "Capacity and extension request" if sw else "Soils and lot-size check under the county's on-site sewage rules; a TCEQ permit question if a plant is needed")
     e = _named(o.get("electric_utility"))
     add("Electric service", CONFIRM if e else MISSING,
-        (f"retail service territory of {e} (HIFLD)" if e else "no electric service territory read") + "; nearby transmission is not distribution service to lots",
+        (f"retail service territory of {e} (HIFLD)" if e else "the electric service territory was not read for this tract") + "; nearby transmission is not distribution service to lots",
         e or "the electric provider", "Line-extension and capacity request with cost and schedule")
     fl = next((c for c in g.get("constraints") or [] if c.get("key") in ("sfha", "floodplain") or "floodplain" in str(c.get("label", "")).lower()), None)
     sf = o.get("sfha_fraction")
@@ -301,6 +302,11 @@ def region(sites: list[dict], inventory: dict) -> dict:
             "source": "US Census TIGERweb county boundaries (data/boundaries/tx_counties.geojson, simplified to 20 m)",
             "note": "Each site's point is tested against the county boundaries; a point within about 20 m of a line is "
                     "inside the simplification band and is checked against the appraisal district's own county."}
+
+
+# what the tract page's surroundings card reads off the index (TEA's letter ratings are left out with the scores)
+SURROUNDINGS = ("school_district", "school", "school_m", "hospital", "hospital_m", "fire_station", "fire_station_m", "town_5k", "town_5k_m",
+                "city_50k", "city_50k_m", "county_pop_2024", "county_growth_5yr_pct", "fiber_provider", "fiber_m", "fiber_down_mbps")
 
 
 # The statement the presentation makes about county records, word for word on screen and in the film.

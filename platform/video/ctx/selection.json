@@ -1,0 +1,20 @@
+{"rule": "Facts only. Each county's 500-acre-and-larger tracts in the index were screened for oil and gas subjects (no Railroad Commission well on the tract, no horizontal lateral under it, no pipeline crossing it and no pipeline easement on its outline), and each candidate was measured live on its own outline. Of the tracts that passed, the largest by measured outline was kept, except where a smaller one shows a situation the larger does not: inside a public water service area, or inside a city's extraterritorial jurisdiction. No score, rank or model output was read.",
+ "deep": ["Kendall|1-0166-0174-0133", "Lampasas|20598-010-000-00", "Bell|115770"],
+ "tracts": [
+  {"county": "Erath", "apn": "R.0192.00010.00.0", "why": "the only screened Erath tract with no well, lateral or pipeline (19 of 20 screened carried one)"},
+  {"county": "Comanche", "apn": "SSI-02-018", "why": "the only measured Comanche candidate that passed; inside Comanche County WSC's water service area"},
+  {"county": "Hamilton", "apn": "3244", "why": "the only measured Hamilton candidate that passed"},
+  {"county": "Mills", "apn": "2058200000100", "why": "the larger of two that passed; inside Brookesmith SUD's water service area"},
+  {"county": "San Saba", "apn": "00419-00079-01600-000000", "why": "smaller than 01576-00007-00201-000000 (1,239 ac), kept because it lies inside North San Saba WSC's water service area"},
+  {"county": "Brown", "apn": "A1261-0001-00", "why": "the largest of the measured Brown tracts that passed (all 197 screened); inside Zephyr WSC's water service area"},
+  {"county": "McCulloch", "apn": "26896", "why": "smaller than 00000-09666-00000-000000 (1,011 ac), kept because it lies inside Millersview-Doole WSC's water service area"},
+  {"county": "Mason", "apn": "00531-02-00000", "why": "the larger of two that passed"},
+  {"county": "Menard", "apn": "01080-0006-300-00", "why": "the only measured Menard candidate that passed"},
+  {"county": "Kimble", "apn": "0714-0014-001000", "why": "the larger of two that passed"},
+  {"county": "Kerr", "apn": "0178-0147-014001", "why": "smaller than 0143-0417-000200 (1,433 ac), kept because it lies in Kerrville's ETJ and the City of Kerrville's water service area"},
+  {"county": "Kendall", "apn": "1-0166-0174-0133", "why": "the largest of three that passed; in Boerne's ETJ"},
+  {"county": "Lampasas", "apn": "20598-010-000-00", "why": "the larger of two that passed; inside Corix Utilities' water service area"},
+  {"county": "Burnet", "apn": "B0584-0000-00002-000", "why": "the only measured Burnet candidate that passed; inside Kempner WSC's water service area"},
+  {"county": "Blanco", "apn": "26870000001322001", "why": "the larger of two that passed"},
+  {"county": "Bell", "apn": "115770", "why": "the larger of two that passed (the other is nearly all floodplain); in Killeen's ETJ and Kempner WSC's water service area"}
+ ]}

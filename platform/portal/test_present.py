@@ -48,6 +48,10 @@ print("lot arithmetic")
 lot = present.lot_scenarios(site)
 check(lot is not None and lot["products"][0]["lots"] == 90, "lots by product are read from the engine's lot test")
 check(lot is not None and all(k not in lot["products"][0] for k in ("verdict", "score", "required_price")), "without its verdict, score or required price")
+m = present.lot_scenarios(dict(site, county="Kendall", geometry={"gross_acres": 981.7, "net_developable_acres": 826.7}))
+check(m is not None and m["net_acres"] == 826.7 and [p["lots"] for p in m["products"]] == [147, 76],
+      "on a measured outline the lots are worked on the usable-acreage card's net acres, by the engine's own street rule")
+check(m is not None and all(k not in p for p in m["products"] for k in ("verdict", "score", "required_price", "sellout_months")), "still no verdict, score, required price or pace")
 
 print("the records desk")
 check(present.scrub_response({"wells": [1], "laterals": [2], "tract_rings": [[0]]}, "/api/records/tract/Kerr/1/wells") == {"wells": [], "tract_rings": [[0]]},

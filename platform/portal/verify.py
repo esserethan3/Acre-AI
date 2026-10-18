@@ -87,7 +87,9 @@ def letter(kind: str, site: dict, authority: str, question: str, sender: str = "
     """The request as a letter: the site, the program, the specific asks, what is attached."""
     o = site.get("overview") or {}; t = site.get("target") or {}
     where = f"{site.get('county')} County, Texas — appraisal account {site.get('apn')}, about {o.get('acres') or 0:,.0f} acres at {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}"
-    prog = f"{t.get('label') or t.get('use') or 'a development'}" + (f", {t.get('load_mw'):,.0f} MW of electrical load" if _n(t.get("load_mw")) else "") + (f", about {t.get('water_afy'):,.0f} acre-feet of water a year" if _n(t.get("water_afy")) else "")
+    # the program as far as this recipient decides on it: a water district is not asked about the electrical load
+    prog = f"{t.get('label') or t.get('use') or 'a development'}" + (f", {t.get('load_mw'):,.0f} MW of electrical load" if _n(t.get("load_mw")) and not kind.startswith("water") else "") \
+        + (f", about {t.get('water_afy'):,.0f} acre-feet of water a year" if _n(t.get("water_afy")) and kind != "power" else "")
     asks = {
         "power": [f"the hosting capacity available for a new load of {_n(t.get('load_mw')) or 0:,.0f} MW at the nearest substation and along the nearest {o.get('grid_hv_kv') or ''} kV line",
                   "whether a spare bay exists or a new bay or transformer would be required, and the customer's share of that cost",

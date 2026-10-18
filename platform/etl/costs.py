@@ -79,12 +79,19 @@ def budget(rec: dict, target: dict, price: dict | None = None, A: dict | None = 
     ea = (price or {}).get("estimated_acquisition")
     est = _num(ea.get("value") if isinstance(ea, dict) else ea)
     lv = _num(rec.get("parcel.land_value"))
+    floor = float(A["land"].get("min_market_per_acre", 300))
+    odd = next((v for v in (est, lv) if v), None)
+    if odd and odd / acres < floor:                             # not a market figure: a productivity (ag-use) value, a partial interest or a roll error
+        notes.append(f"the land figure on file (${odd:,.0f}, ${odd / acres:,.2f} an acre) is far under any market price for rural Texas land: "
+                     "likely a productivity (agricultural-use) value, a partial interest or a roll error, so the budget leaves the land out; "
+                     "the total is site work only")
+        est = lv = None
     if est:
         lines.append(_line("land", "Land acquisition", est * 0.9, est * 1.2, f"the price card's estimate ({(price or {}).get('provenance') or (price or {}).get('label') or 'assessed comparison'}), ±10–20%", "land"))
     elif lv:
         m_lo, m_hi = A["land"]["assessed_to_market"]
         lines.append(_line("land", "Land acquisition", lv * m_lo, lv * m_hi, f"assessed land value {_money(lv)} × {m_lo}–{m_hi} (a non-disclosure state; no listing or comp on hand)", "land"))
-    else:
+    elif not odd:
         notes.append("no assessed land value on the roll — the budget excludes the land; the total is site work only")
     if lines:
         c_lo, c_hi = A["land"]["closing_pct"]

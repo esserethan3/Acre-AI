@@ -24,6 +24,7 @@ it was. In the mode:
 A presentation is not a finding: every figure that stays keeps its source, its date and its tier.
 """
 from __future__ import annotations
+import math
 import os
 import re
 
@@ -316,19 +317,66 @@ RECORDS_NOTE = ("Acre AI is acquiring the official public records of all 254 Tex
                 "desk yet. When the acquisition is complete, the platform will carry up-to-date official records for every county.")
 
 
+LOT_SIZES = (("5ac", 5.0), ("10ac", 10.0))   # the products the engine's asking-price bands are about (landfinance.LOT_PRODUCTS)
+
+
+def _lots_on(net: float, lot_ac: float, row_ft: float) -> dict | None:
+    """landfinance.analyse_development's lot arithmetic on a net acreage: lots before the street, the street's centreline
+    by landcost.road_geometry's rule (180 ft x the square root of the acres per lot, per lot), its right-of-way at the
+    stated width, and the lots left after it. None when no lot fits."""
+    n0 = int(net // lot_ac)
+    if n0 < 1:
+        return None
+    lf = 180.0 * math.sqrt(max(net / n0, 0.25)) * n0
+    row_ac = lf * row_ft / 43_560.0
+    n = int(max(net - row_ac, 0.0) // lot_ac)
+    return {"lot_acres": lot_ac, "lots": n, "street_row_acres": round(row_ac, 1), "row_width_ft": row_ft, "street_centreline_lf": round(lf)} if n else None
+
+
+def _price_bands(county: str) -> dict:
+    try:
+        from landfinance import LOT_PRICE_EVIDENCE           # the repository root is on the portal's path
+    except Exception:
+        return {}
+    return LOT_PRICE_EVIDENCE.get(county) or {}
+
+
 def lot_scenarios(site: dict) -> dict | None:
     """Lot-yield arithmetic for the tract, without the model's verdict, score or required price: lots by product,
-    street right-of-way and length, the assumed sell-out pace (named as unsourced where it is), and the asking-price
-    evidence the engine holds. None when the engine has no lot test for the tract."""
+    street right-of-way and length, and the asking-price evidence the engine holds. The acres are the usable-acreage
+    card's own (net developable on the measured outline) wherever that measurement exists, so the page shows one net
+    figure; otherwise the engine's lot test is read as it stands. A product the engine set aside (under the county's
+    minimum lot size) stays out. None when neither exists."""
     lots = ((site.get("strategy_scores") or {}).get("develop_and_sell_lots") or {}).get("lots") or {}
     prods = lots.get("products") or []
-    if not prods:
-        return None
-    keep = ("product", "lot_acres", "lots", "street_row_acres", "row_width_ft", "street_centreline_lf", "sellout_months",
+    keep = ("product", "lot_acres", "lots", "street_row_acres", "row_width_ft", "street_centreline_lf",
             "evidence_low", "evidence_high", "evidence_note")
-    return {"gross_acres": lots.get("gross_acres"), "net_acres": lots.get("net_acres"),
-            "pace_months_per_lot": lots.get("absorption_months_per_lot"), "pace_source": lots.get("absorption_source"),
-            "products": [{k: p.get(k) for k in keep} for p in prods],
-            "note": "Planning arithmetic on the net developable acres: lots of each size after a street right-of-way, and how "
-                    "long they take to sell at the stated pace. Not a lot layout, an appraisal or a pro forma; the pace is a "
-                    "placeholder until a market absorption study replaces it, and the prices are asking prices, not closed sales."}
+    note = ("Planning arithmetic on the net developable acres: lots of each size after a street right-of-way. Not a lot "
+            "layout, an appraisal or a pro forma; the prices are asking prices, not closed sales, and how fast lots sell is "
+            "left to a market absorption study.")
+    g = site.get("geometry") or {}
+    net, gross = g.get("net_developable_acres"), g.get("gross_acres")
+    if not net:
+        made = [p for p in prods if "lots" in p]
+        if not made:
+            return None
+        return {"gross_acres": lots.get("gross_acres"), "net_acres": lots.get("net_acres"), "basis": "the engine's lot test",
+                "products": [{k: p.get(k) for k in keep} for p in made], "note": note}
+    set_aside = {p.get("product") for p in prods if p.get("skipped") and "minimum" in str(p.get("skipped"))}
+    row_ft = next((float(p["row_width_ft"]) for p in prods if p.get("row_width_ft")), 60.0)
+    bands = _price_bands(str(site.get("county") or ""))
+    out = []
+    for key, ac in LOT_SIZES:
+        if key in set_aside:
+            continue
+        r = _lots_on(float(net), ac, row_ft)
+        if not r:
+            continue
+        b = bands.get(key)
+        r.update(product=key, evidence_low=b[0] if b else None, evidence_high=b[1] if b else None,
+                 evidence_note=(b[3] + " — asking prices, not closed sales") if b else None)
+        out.append(r)
+    if not out:
+        return None
+    return {"gross_acres": gross, "net_acres": net, "basis": "the measured outline (the usable-acreage card)",
+            "products": out, "note": note}

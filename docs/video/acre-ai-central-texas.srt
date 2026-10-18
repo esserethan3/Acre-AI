@@ -1,0 +1,1032 @@
+1
+00:00:00,600 --> 00:00:07,955
+This is Acre AI, recorded live in the portal, for developers looking at land to subdivide in Central Texas.
+
+2
+00:00:08,005 --> 00:00:15,218
+Sixteen counties: Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr,
+
+3
+00:00:15,268 --> 00:00:18,560
+Kendall, Lampasas, Burnet, Blanco and Bell.
+
+4
+00:00:18,610 --> 00:00:23,036
+Every figure on screen is a public record or a measurement, with its source.
+
+5
+00:00:23,086 --> 00:00:27,314
+There are no scores and no recommendations in this demonstration.
+
+6
+00:00:27,364 --> 00:00:33,000
+Oil, gas and mineral rights are outside its scope. Groundwater, water supply, and surface,
+
+7
+00:00:33,050 --> 00:00:36,104
+drainage and electric easements are in it.
+
+8
+00:00:36,154 --> 00:00:39,433
+Where the data runs out, the screen says so, and so will we.
+
+9
+00:00:43,536 --> 00:00:45,347
+Before the land, the records.
+
+10
+00:00:45,397 --> 00:00:51,098
+Acre AI is acquiring the official public records of all 254 Texas counties,
+
+11
+00:00:51,148 --> 00:00:54,768
+going back to sovereignty for each county.
+
+12
+00:00:54,818 --> 00:01:01,153
+That work is under way. Martin County's archive is already in the platform and is being read page by page,
+
+13
+00:01:01,203 --> 00:01:04,434
+and the county clerks are in the quoting stage.
+
+14
+00:01:04,484 --> 00:01:09,174
+What each clerk can deliver varies, and where a county's digital records begin late,
+
+15
+00:01:09,224 --> 00:01:11,599
+the earlier volumes take more work.
+
+16
+00:01:11,649 --> 00:01:17,388
+The sixteen counties in this film are not in the records desk yet. When the acquisition is complete,
+
+17
+00:01:17,438 --> 00:01:22,253
+the platform will carry up-to-date official records for every county in Texas.
+
+18
+00:01:27,640 --> 00:01:33,437
+This is the region: sixteen counties, drawn from the Census Bureau's county boundaries.
+
+19
+00:01:33,487 --> 00:01:42,026
+The index holds each county's tracts of 500 acres or more: from 51 in Bell County to 360 in Kimble.
+
+20
+00:01:42,076 --> 00:01:46,836
+The large tracts only: the index is not every parcel in these counties.
+
+21
+00:01:46,886 --> 00:01:51,989
+The orange points are the sixteen tracts this film follows, one in every county.
+
+22
+00:01:52,039 --> 00:01:57,137
+They were chosen by facts alone: 500 acres or more, measured on their own outlines,
+
+23
+00:01:57,187 --> 00:02:00,503
+and clear of the subjects this film leaves out.
+
+24
+00:02:00,553 --> 00:02:07,776
+The largest that passed was kept, unless a smaller one showed a public water service area or a city's jurisdiction.
+
+25
+00:02:07,826 --> 00:02:15,625
+Each point is tested against the county lines. All sixteen fall inside the county the appraisal district names;
+
+26
+00:02:15,675 --> 00:02:18,592
+the closest is 0.9 miles from a line.
+
+27
+00:02:22,700 --> 00:02:26,664
+Search starts with a sentence, written the way you would ask an analyst.
+
+28
+00:02:37,818 --> 00:02:42,699
+The chips show what Acre understood: the use, the acreage and each county.
+
+29
+00:02:42,749 --> 00:02:50,045
+Two defaults apply as well: under a quarter of the tract in a regulatory floodway, and no public protected land.
+
+30
+00:02:50,095 --> 00:02:53,282
+2,304 tracts meet that ask.
+
+31
+00:02:53,332 --> 00:02:57,100
+They are listed by county and then by size. Nothing is ranked:
+
+32
+00:02:57,150 --> 00:03:02,108
+this is an inventory of what meets the requirements, not a judgment of it.
+
+33
+00:03:02,158 --> 00:03:07,017
+County by county: how many tracts, their median size and the largest.
+
+34
+00:03:07,067 --> 00:03:13,564
+Each row carries its own facts: the water and sewer service areas, the jurisdiction, the groundwater district,
+
+35
+00:03:13,614 --> 00:03:16,871
+the floodplain share, the nearest road and town.
+
+36
+00:03:16,921 --> 00:03:23,442
+A dash means the index has not measured that layer on that tract. The tract's own page measures it live.
+
+37
+00:03:23,492 --> 00:03:28,561
+The list exports as it stands: a spreadsheet, GeoJSON or KML.
+
+38
+00:03:32,664 --> 00:03:42,393
+Kendall County, account 1-0166-0174-0133, in Boerne's extraterritorial jurisdiction.
+
+39
+00:03:42,443 --> 00:03:52,274
+983 acres by the appraisal district's legal acreage; the drawn outline measures 981.7. The two agree.
+
+40
+00:03:52,324 --> 00:03:57,674
+The aerial is USDA's NAIP imagery from 2022, at 0.6 metres;
+
+41
+00:03:57,724 --> 00:04:03,706
+the cyan line is the outline from the state's StratMap layer.
+
+42
+00:04:03,756 --> 00:04:09,572
+The outline is matched by where it lies, not by the account number, and the page says that too.
+
+43
+00:04:09,622 --> 00:04:18,526
+What changed compares two NAIP years on one grid, 2012 and 2022: about 18 acres changed on the tract.
+
+44
+00:04:18,576 --> 00:04:23,402
+The count is fragile and the page says to read the photographs, not the number.
+
+45
+00:04:23,452 --> 00:04:30,174
+Usable acreage is measured on the outline: FEMA's flood zones, the National Wetlands Inventory,
+
+46
+00:04:30,224 --> 00:04:35,613
+USGS elevation at ten metres, mapped transmission corridors and roads.
+
+47
+00:04:35,663 --> 00:04:45,771
+Of 981.7 acres, 14.3 acres in the 1% annual-chance floodplain and 141.2 acres over 15% grade.
+
+48
+00:04:45,821 --> 00:04:51,901
+No regulatory floodway. No mapped vegetated wetland.
+
+49
+00:04:51,951 --> 00:05:00,584
+That leaves 826.7 net developable acres, 84%, before setbacks, detention or streets.
+
+50
+00:05:00,634 --> 00:05:11,062
+Frontage: 6,721 feet on Upper Cibolo Creek Rd and 4,618 feet on IH 10. Mapped centrelines beside the boundary,
+
+51
+00:05:11,112 --> 00:05:13,988
+not proof of legal access.
+
+52
+00:05:14,038 --> 00:05:19,740
+The map shows the outline, the ground taken out in red and the developable ground in green.
+
+53
+00:05:21,219 --> 00:05:27,537
+The evidence checklist: what is documented, what needs confirmation and from whom, and what is missing.
+
+54
+00:05:27,587 --> 00:05:29,471
+Statuses, never a grade.
+
+55
+00:05:29,521 --> 00:05:36,126
+Documented here: jurisdiction; subdivision and platting rules; floodplain and drainage; wetlands.
+
+56
+00:05:36,176 --> 00:05:44,731
+Needing confirmation: access; water pathway; wastewater pathway; electric service; environmental records; plat approval.
+
+57
+00:05:44,781 --> 00:05:50,121
+Missing: title and survey; studies still needed. Nobody has ordered them yet.
+
+58
+00:05:50,676 --> 00:05:57,142
+Water. No certificated water provider serves this ground: wells under the groundwater district's rules,
+
+59
+00:05:57,192 --> 00:06:00,313
+or an extension a provider agrees to build.
+
+60
+00:06:00,363 --> 00:06:05,434
+It sits over the Trinity aquifer, in the Cow Creek GCD.
+
+61
+00:06:05,484 --> 00:06:11,487
+The district's rules cap production at 0.7 acre-feet per contiguous acre a year:
+
+62
+00:06:11,537 --> 00:06:17,512
+about 685 acre-feet on this tract. The page cites the rules and their date.
+
+63
+00:06:22,474 --> 00:06:26,076
+The water desk adds the drillers' reports around the tract.
+
+64
+00:06:26,126 --> 00:06:31,458
+202 water wells on record within 2 miles: median depth 632 feet,
+
+65
+00:06:31,508 --> 00:06:39,561
+water found at a median 401 feet while drilling, median reported yield 15 gallons a minute.
+
+66
+00:06:39,611 --> 00:06:47,635
+Across the county, 50 wells with a long record show the depth to water grown by a median 1.94 feet a year.
+
+67
+00:06:47,685 --> 00:07:00,922
+And the region: the State Water Plan projects Kendall County's demand at 9,371 acre-feet a year in 2030 and 16,310 in 2070,
+
+68
+00:07:00,972 --> 00:07:05,910
+against 12,707 of existing supply in 2030.
+
+69
+00:07:05,960 --> 00:07:09,249
+Each line names its source and date, so it can be checked.
+
+70
+00:07:13,765 --> 00:07:21,508
+Wastewater: no certificated sewer provider, so on-site septic under the county's rules, or a permitted package plant.
+
+71
+00:07:21,558 --> 00:07:25,962
+Soils: the soil survey rates the dominant map unit very limited for
+
+72
+00:07:26,012 --> 00:07:29,685
+septic fields and somewhat limited for slab foundations,
+
+73
+00:07:29,735 --> 00:07:35,122
+for depth to soft bedrock. A rating of the map unit, not a site evaluation.
+
+74
+00:07:35,172 --> 00:07:40,698
+Hazards: FEMA's National Risk Index rates the county relatively moderate;
+
+75
+00:07:40,748 --> 00:07:48,300
+NOAA records 51 reports of inch-or-larger hail and 16 tornadoes within 10 miles since 1996.
+
+76
+00:07:48,833 --> 00:07:55,919
+Electric service: the retail territory of Bandera Electric Cooperative and Pedernales Electric Cooperative.
+
+77
+00:07:55,969 --> 00:08:00,970
+Extending lines to lots is the provider's to price, under its tariff.
+
+78
+00:08:01,020 --> 00:08:08,051
+Internet: the FCC broadband layer is not on this host, and the page says it was not read rather than guess.
+
+79
+00:08:08,601 --> 00:08:16,202
+Surroundings: the tract is in Boerne ISD and Boerne is 0.8 miles, straight-line from the tract's centre.
+
+80
+00:08:17,620 --> 00:08:28,873
+Market: the Census puts Kendall County's median home value at $536,800 and median rent at $1,824 a month;
+
+81
+00:08:28,923 --> 00:08:33,521
+FHFA's index is up 28% over five years.
+
+82
+00:08:33,571 --> 00:08:41,180
+The appraisal roll's land value, $9.8 million, is a value for taxation. Texas discloses no sale price,
+
+83
+00:08:41,230 --> 00:08:45,809
+and the value ledger keeps each kind of figure apart.
+
+84
+00:08:46,391 --> 00:08:53,424
+Lot scenarios are arithmetic on the net acres after a 60-foot street right-of-way:
+
+85
+00:08:53,474 --> 00:08:57,156
+about 147 lots of 5 acres or 76 of 10.
+
+86
+00:08:57,206 --> 00:09:04,968
+Asking prices for comparable lots run from $230,000 to $425,000: asking, not closed sales.
+
+87
+00:09:05,018 --> 00:09:11,346
+How fast lots would sell is left out until a market study sets it.
+
+88
+00:09:11,940 --> 00:09:17,319
+Development allowances are planning ranges from the assumptions file, line by line,
+
+89
+00:09:17,369 --> 00:09:20,910
+for a conversation with the engineer. Not a bid.
+
+90
+00:09:20,960 --> 00:09:25,199
+Where a line is sized for a different kind of project, the page says so:
+
+91
+00:09:25,249 --> 00:09:32,105
+the transmission lines here assume one large load, and lots are served by the cooperative's distribution.
+
+92
+00:09:32,621 --> 00:09:40,427
+The entitlement timeline lists each step, the authority that decides it, and a best, expected and difficult duration.
+
+93
+00:09:40,967 --> 00:09:48,337
+And the county's subdivision rules on file: 11 cited items for Kendall County, each with its status and date.
+
+94
+00:09:51,868 --> 00:09:57,324
+The land records desk opens the same tract by its original survey and abstract.
+
+95
+00:09:57,374 --> 00:10:01,651
+Kendall County's clerk records are not loaded yet, and the desk says so.
+
+96
+00:10:01,701 --> 00:10:04,586
+This is where the county acquisition lands.
+
+97
+00:10:07,683 --> 00:10:14,122
+Back on the tract page, verification: a request to the people who can answer, drafted from the facts.
+
+98
+00:10:16,562 --> 00:10:19,760
+We draft the letter to the groundwater district and save it.
+
+99
+00:10:22,261 --> 00:10:28,828
+It stays a draft. Nothing is sent from the portal, and no one has been contacted for this demonstration.
+
+100
+00:10:29,383 --> 00:10:34,819
+The data room holds the title commitment, the survey and the studies once they exist;
+
+101
+00:10:34,869 --> 00:10:39,880
+a document added here is read for easements, reservations and conditions.
+
+102
+00:10:44,612 --> 00:10:51,002
+The fact memo writes the page down: every section with its sources, the checklist, and what is still open.
+
+103
+00:10:51,052 --> 00:10:57,412
+No score, no rank and no recommendation in it. It closes by saying what it is not: a survey,
+
+104
+00:10:57,462 --> 00:11:00,618
+a title opinion or a feasibility finding.
+
+105
+00:11:04,721 --> 00:11:16,359
+Lampasas County, account 20598-010-000-00, unincorporated, outside every city's limits and ETJ.
+
+106
+00:11:16,409 --> 00:11:27,544
+3,441 acres by the appraisal district's legal acreage; the drawn outline measures 3,459.4. The two agree.
+
+107
+00:11:27,594 --> 00:11:32,943
+The aerial is USDA's NAIP imagery from 2022, at 0.6 metres;
+
+108
+00:11:32,993 --> 00:11:38,976
+the cyan line is the outline from the state's StratMap layer.
+
+109
+00:11:39,026 --> 00:11:44,842
+The outline is matched by where it lies, not by the account number, and the page says that too.
+
+110
+00:11:44,892 --> 00:11:54,052
+What changed compares two NAIP years on one grid, 2012 and 2022: about 61 acres changed on the tract.
+
+111
+00:11:54,102 --> 00:11:58,928
+The count is fragile and the page says to read the photographs, not the number.
+
+112
+00:11:58,978 --> 00:12:05,699
+Usable acreage is measured on the outline: FEMA's flood zones, the National Wetlands Inventory,
+
+113
+00:12:05,749 --> 00:12:11,139
+USGS elevation at ten metres, mapped transmission corridors and roads.
+
+114
+00:12:11,189 --> 00:12:22,725
+Of 3,459.4 acres, 81.9 acres over 15% grade. No regulatory floodway. No mapped vegetated wetland.
+
+115
+00:12:22,775 --> 00:12:32,324
+That leaves 3,377.5 net developable acres, 98%, before setbacks, detention or streets.
+
+116
+00:12:32,374 --> 00:12:44,823
+Frontage: 16,389 feet on FM 580 and 1,344 feet on County Road 1139. Mapped centrelines beside the boundary,
+
+117
+00:12:44,873 --> 00:12:48,310
+not proof of legal access.
+
+118
+00:12:48,360 --> 00:12:54,062
+The map shows the outline, the ground taken out in red and the developable ground in green.
+
+119
+00:12:55,502 --> 00:13:01,820
+The evidence checklist: what is documented, what needs confirmation and from whom, and what is missing.
+
+120
+00:13:01,870 --> 00:13:03,754
+Statuses, never a grade.
+
+121
+00:13:03,804 --> 00:13:08,386
+Documented here: jurisdiction; floodplain and drainage; wetlands.
+
+122
+00:13:08,436 --> 00:13:14,859
+Needing confirmation: subdivision and platting rules; access; water pathway; wastewater pathway;
+
+123
+00:13:14,909 --> 00:13:19,017
+electric service; environmental records; plat approval.
+
+124
+00:13:19,067 --> 00:13:24,407
+Missing: title and survey; studies still needed. Nobody has ordered them yet.
+
+125
+00:13:24,949 --> 00:13:30,981
+Water. The tract lies inside Corix Utilities Texas Inc's certificated water service area.
+
+126
+00:13:31,031 --> 00:13:38,605
+A service area is an obligation to serve the area, not a main at the fence or a commitment to this tract.
+
+127
+00:13:38,655 --> 00:13:44,201
+It sits over the Trinity aquifer, in the Saratoga UWCD.
+
+128
+00:13:47,587 --> 00:13:51,189
+The water desk adds the drillers' reports around the tract.
+
+129
+00:13:51,239 --> 00:14:00,215
+38 water wells on record within 2 miles: median depth 250 feet, water found at a median 116 feet while drilling,
+
+130
+00:14:00,265 --> 00:14:03,968
+median reported yield 4 gallons a minute.
+
+131
+00:14:04,018 --> 00:14:12,267
+Across the county, 4 wells with a long record show the depth to water grown by a median 0.03 feet a year.
+
+132
+00:14:12,317 --> 00:14:25,673
+And the region: the State Water Plan projects Lampasas County's demand at 5,427 acre-feet a year in 2030 and 6,419 in 2070,
+
+133
+00:14:25,723 --> 00:14:30,591
+against 4,442 of existing supply in 2030.
+
+134
+00:14:30,641 --> 00:14:33,930
+Each line names its source and date, so it can be checked.
+
+135
+00:14:38,340 --> 00:14:46,083
+Wastewater: no certificated sewer provider, so on-site septic under the county's rules, or a permitted package plant.
+
+136
+00:14:46,133 --> 00:14:50,538
+Soils: the soil survey rates the dominant map unit very limited for
+
+137
+00:14:50,588 --> 00:14:54,261
+septic fields and somewhat limited for slab foundations,
+
+138
+00:14:54,311 --> 00:14:59,697
+for depth to soft bedrock. A rating of the map unit, not a site evaluation.
+
+139
+00:14:59,747 --> 00:15:05,006
+Hazards: FEMA's National Risk Index rates the county relatively low;
+
+140
+00:15:05,056 --> 00:15:12,683
+NOAA records 37 reports of inch-or-larger hail and 4 tornadoes within 10 miles since 1996.
+
+141
+00:15:13,249 --> 00:15:14,364
+Electric service:
+
+142
+00:15:14,414 --> 00:15:21,833
+the retail territory of Pedernales Electric Cooperative and Hamilton County Electric Cooperative Association.
+
+143
+00:15:21,883 --> 00:15:26,911
+Extending lines to lots is the provider's to price, under its tariff.
+
+144
+00:15:31,024 --> 00:15:37,774
+Bell County, account 115770, in Killeen's extraterritorial jurisdiction.
+
+145
+00:15:37,824 --> 00:15:47,788
+1,894 acres by the appraisal district's legal acreage; the drawn outline measures 2,072.9. The two are 9% apart;
+
+146
+00:15:47,838 --> 00:15:52,261
+the page measures the outline and shows both.
+
+147
+00:15:52,311 --> 00:15:57,661
+The aerial is USDA's NAIP imagery from 2022, at 0.6 metres;
+
+148
+00:15:57,711 --> 00:16:03,693
+the cyan line is the outline from the state's StratMap layer.
+
+149
+00:16:03,743 --> 00:16:09,559
+The outline is matched by where it lies, not by the account number, and the page says that too.
+
+150
+00:16:09,609 --> 00:16:18,814
+What changed compares two NAIP years on one grid, 2012 and 2022: about 23 acres changed on the tract.
+
+151
+00:16:18,864 --> 00:16:23,690
+The count is fragile and the page says to read the photographs, not the number.
+
+152
+00:16:23,740 --> 00:16:30,462
+Usable acreage is measured on the outline: FEMA's flood zones, the National Wetlands Inventory,
+
+153
+00:16:30,512 --> 00:16:35,901
+USGS elevation at ten metres, mapped transmission corridors and roads.
+
+154
+00:16:35,951 --> 00:16:45,570
+Of 2,072.9 acres, 56.6 acres in the 1% annual-chance floodplain, 1.5 acres of mapped wetland,
+
+155
+00:16:45,620 --> 00:16:56,313
+50.4 acres over 15% grade and 29.4 acres under transmission-line easements. No regulatory floodway.
+
+156
+00:16:56,363 --> 00:17:05,635
+That leaves 1,936.4 net developable acres, 93%, before setbacks, detention or streets.
+
+157
+00:17:05,685 --> 00:17:14,653
+Frontage: 2,184 feet on Oakalla Rd and 132 feet on Gann Branch Rd. Mapped centrelines beside the boundary,
+
+158
+00:17:14,703 --> 00:17:17,315
+not proof of legal access.
+
+159
+00:17:17,365 --> 00:17:23,067
+The map shows the outline, the ground taken out in red and the developable ground in green.
+
+160
+00:17:24,540 --> 00:17:30,858
+The evidence checklist: what is documented, what needs confirmation and from whom, and what is missing.
+
+161
+00:17:30,908 --> 00:17:32,792
+Statuses, never a grade.
+
+162
+00:17:32,842 --> 00:17:39,447
+Documented here: jurisdiction; subdivision and platting rules; floodplain and drainage; wetlands.
+
+163
+00:17:39,497 --> 00:17:48,052
+Needing confirmation: access; water pathway; wastewater pathway; electric service; environmental records; plat approval.
+
+164
+00:17:48,102 --> 00:17:53,442
+Missing: title and survey; studies still needed. Nobody has ordered them yet.
+
+165
+00:17:53,993 --> 00:17:59,600
+Water. The tract lies inside Kempner WSC's certificated water service area.
+
+166
+00:17:59,650 --> 00:18:07,969
+A service area is an obligation to serve the area, not a main at the fence or a commitment to this tract.
+
+167
+00:18:08,019 --> 00:18:13,328
+It sits over the Trinity aquifer, in the Clearwater UWCD.
+
+168
+00:18:16,936 --> 00:18:20,538
+The water desk adds the drillers' reports around the tract.
+
+169
+00:18:20,588 --> 00:18:30,477
+71 water wells on record within 2 miles: median depth 380 feet, water found at a median 215 feet while drilling,
+
+170
+00:18:30,527 --> 00:18:34,831
+median reported yield 17.5 gallons a minute.
+
+171
+00:18:34,881 --> 00:18:43,055
+Across the county, 48 wells with a long record show the depth to water grown by a median 4.42 feet a year.
+
+172
+00:18:43,105 --> 00:18:57,271
+And the region: the State Water Plan projects Bell County's demand at 86,269 acre-feet a year in 2030 and 128,729 in 2070,
+
+173
+00:18:57,321 --> 00:19:02,732
+against 100,494 of existing supply in 2030.
+
+174
+00:19:02,782 --> 00:19:06,071
+Each line names its source and date, so it can be checked.
+
+175
+00:19:10,603 --> 00:19:18,346
+Wastewater: no certificated sewer provider, so on-site septic under the county's rules, or a permitted package plant.
+
+176
+00:19:18,396 --> 00:19:22,833
+Soils: the soil survey rates the dominant map unit very limited for
+
+177
+00:19:22,883 --> 00:19:26,315
+septic fields and very limited for slab foundations,
+
+178
+00:19:26,365 --> 00:19:31,788
+for depth to hard bedrock. A rating of the map unit, not a site evaluation.
+
+179
+00:19:31,838 --> 00:19:37,555
+Hazards: FEMA's National Risk Index rates the county relatively moderate;
+
+180
+00:19:37,605 --> 00:19:45,095
+NOAA records 78 reports of inch-or-larger hail and 19 tornadoes within 10 miles since 1996.
+
+181
+00:19:45,999 --> 00:19:53,285
+Electric service: the retail territory of Oncor Electric Delivery Company and Pedernales Electric Cooperative.
+
+182
+00:19:53,335 --> 00:19:58,236
+Extending lines to lots is the provider's to price, under its tariff.
+
+183
+00:20:02,348 --> 00:20:13,701
+Erath County: account R.0192.00010.00.0, 1,243 acres, unincorporated.
+
+184
+00:20:14,246 --> 00:20:24,231
+Net developable: 1,021.5 of 1,270.3 acres, after 207.0 acres in the 1% annual-chance floodplain,
+
+185
+00:20:24,281 --> 00:20:35,649
+1.1 acres of mapped wetland, 51.3 acres over 15% grade and 4.4 acres under transmission-line easements.
+
+186
+00:20:36,211 --> 00:20:49,623
+Water: no certificated provider; Middle Trinity GCD, over the Trinity aquifer. Frontage: 7,522 feet on FM 914.
+
+187
+00:20:52,661 --> 00:21:00,395
+Comanche County: account SSI-02-018, 1,015 acres, unincorporated.
+
+188
+00:21:00,931 --> 00:21:06,483
+The drawn outline measures 1,082.5 acres, 7% from the roll's figure:
+
+189
+00:21:06,533 --> 00:21:10,840
+the page measures the outline and shows both.
+
+190
+00:21:11,389 --> 00:21:23,176
+Net developable: 1,070.5 of 1,082.5 acres, after 5.0 acres of mapped wetland and 7.0 acres over 15% grade.
+
+191
+00:21:23,699 --> 00:21:38,679
+Water: inside Comanche County WSC's service area; Middle Trinity GCD. Frontage: 8,782 feet on FM 1477.
+
+192
+00:21:41,887 --> 00:21:49,389
+Hamilton County: account 3244, 1,386 acres, unincorporated.
+
+193
+00:21:49,936 --> 00:21:55,830
+The drawn outline measures 1,459.1 acres, 5% from the roll's figure:
+
+194
+00:21:55,880 --> 00:22:00,413
+the page measures the outline and shows both.
+
+195
+00:22:01,004 --> 00:22:15,691
+Net developable: 1,407.6 of 1,459.1 acres, after 1.9 acres of mapped wetland and 49.7 acres over 15% grade.
+
+196
+00:22:16,596 --> 00:22:25,304
+Water: no certificated provider, over the Trinity aquifer. Frontage: 10,082 feet on County Road 429.
+
+197
+00:22:28,561 --> 00:22:39,621
+Mills County: account 2058200000100, 1,535 acres, unincorporated.
+
+198
+00:22:40,167 --> 00:22:46,251
+The drawn outline measures 2,172.5 acres, 42% from the roll's figure:
+
+199
+00:22:46,301 --> 00:22:50,901
+the page measures the outline and shows both.
+
+200
+00:22:51,454 --> 00:23:03,709
+Net developable: 2,122.6 of 2,172.5 acres, after 49.9 acres over 15% grade.
+
+201
+00:23:04,256 --> 00:23:14,531
+Water: inside Brookesmith SUD's service area. Frontage: 5,879 feet on County Road 532.
+
+202
+00:23:17,626 --> 00:23:32,188
+San Saba County: account 00419-00079-01600-000000, 882 acres, unincorporated.
+
+203
+00:23:32,721 --> 00:23:38,342
+The drawn outline measures 562.9 acres, 36% from the roll's figure:
+
+204
+00:23:38,392 --> 00:23:42,801
+the page measures the outline and shows both.
+
+205
+00:23:43,354 --> 00:23:52,934
+Net developable: 558.0 of 562.9 acres, after 4.8 acres over 15% grade.
+
+206
+00:23:53,514 --> 00:24:04,137
+Water: inside North San Saba WSC's service area. Frontage: 7,578 feet on County Road 124.
+
+207
+00:24:07,291 --> 00:24:16,685
+Brown County: account A1261-0001-00, 1,510 acres, unincorporated.
+
+208
+00:24:17,586 --> 00:24:28,733
+Net developable: 1,277.2 of 1,457.9 acres, after 34.0 acres in the 1% annual-chance floodplain,
+
+209
+00:24:28,783 --> 00:24:38,223
+143.4 acres over 15% grade and 9.6 acres under transmission-line easements.
+
+210
+00:24:38,785 --> 00:24:50,301
+Water: inside Zephyr WSC's service area, over the Trinity aquifer. Frontage: 3,894 feet on County Road 258.
+
+211
+00:24:53,564 --> 00:25:01,224
+McCulloch County: account 26896, 1,332 acres, unincorporated.
+
+212
+00:25:01,806 --> 00:25:07,280
+The drawn outline measures 667.2 acres, 50% from the roll's figure:
+
+213
+00:25:07,330 --> 00:25:11,640
+the page measures the outline and shows both.
+
+214
+00:25:12,199 --> 00:25:25,886
+Net developable: 661.5 of 667.2 acres, after 0.2 acres of mapped wetland and 5.5 acres over 15% grade.
+
+215
+00:25:26,478 --> 00:25:33,476
+Water: inside Millersview-Doole WSC's service area. No mapped road beside the boundary.
+
+216
+00:25:36,721 --> 00:25:47,206
+Mason County: account 00531-02-00000, 2,500 acres, unincorporated.
+
+217
+00:25:47,731 --> 00:26:02,384
+Net developable: 2,133.2 of 2,541.3 acres, after 1.8 acres of mapped wetland and 406.3 acres over 15% grade.
+
+218
+00:26:03,302 --> 00:26:13,704
+Water: no certificated provider; Hickory UWCD No. 1. Frontage: 539 feet on Mills Creek Rd.
+
+219
+00:26:16,937 --> 00:26:28,463
+Menard County: account 01080-0006-300-00, 936 acres, unincorporated.
+
+220
+00:26:29,039 --> 00:26:34,049
+The drawn outline measures 753.0 acres, 20% from the roll's figure:
+
+221
+00:26:34,099 --> 00:26:38,098
+the page measures the outline and shows both.
+
+222
+00:26:38,632 --> 00:26:45,854
+Net developable: 753.0 of 753.0 acres, with nothing mapped against it.
+
+223
+00:26:46,414 --> 00:26:53,654
+Water: no certificated provider; Menard County UWCD, over the Edwards-Trinity aquifer.
+
+224
+00:26:53,704 --> 00:26:56,970
+No mapped road beside the boundary.
+
+225
+00:27:00,080 --> 00:27:12,201
+Kimble County: account 0714-0014-001000, 3,339 acres, unincorporated.
+
+226
+00:27:12,775 --> 00:27:17,689
+Net developable: 3,221.0 of 3,328.0 acres,
+
+227
+00:27:17,739 --> 00:27:28,032
+after 0.1 acres in the 1% annual-chance floodplain and 106.9 acres over 15% grade.
+
+228
+00:27:28,596 --> 00:27:40,414
+Water: no certificated provider; Kimble County GCD, over the Edwards-Trinity aquifer. Frontage: 203 feet on County Road 111.
+
+229
+00:27:43,645 --> 00:27:56,130
+Kerr County: account 0178-0147-014001, 511 acres, in Kerrville's extraterritorial jurisdiction.
+
+230
+00:27:56,668 --> 00:28:06,377
+The drawn outline measures 542.2 acres, 6% from the roll's figure: the page measures the outline and shows both.
+
+231
+00:28:06,906 --> 00:28:11,507
+Net developable: 315.4 of 542.2 acres,
+
+232
+00:28:11,557 --> 00:28:22,194
+after 215.1 acres over 15% grade and 19.5 acres under transmission-line easements.
+
+233
+00:28:22,726 --> 00:28:32,505
+Water: inside City of Kerrville's service area; Headwaters UWCD, over the Edwards-Trinity aquifer. Frontage:
+
+234
+00:28:32,555 --> 00:28:35,676
+1,010 feet on County Road 0918.
+
+235
+00:28:38,777 --> 00:28:51,122
+Burnet County: account B0584-0000-00002-000, 2,400 acres, unincorporated.
+
+236
+00:28:51,653 --> 00:29:03,497
+Net developable: 2,188.7 of 2,415.2 acres, after 124.5 acres in the 1% annual-chance floodplain,
+
+237
+00:29:03,547 --> 00:29:11,456
+1.1 acres of mapped wetland and 108.6 acres over 15% grade.
+
+238
+00:29:11,993 --> 00:29:25,429
+Water: inside Kempner WSC's service area; Central Texas GCD, over the Trinity aquifer. Frontage: 41 feet on County Road 226.
+
+239
+00:29:28,835 --> 00:29:41,073
+Blanco County: account 26870000001322001, 2,483 acres, unincorporated.
+
+240
+00:29:41,622 --> 00:29:50,798
+Net developable: 2,308.5 of 2,487.4 acres, after 2.2 acres of mapped wetland,
+
+241
+00:29:50,848 --> 00:30:00,554
+159.5 acres over 15% grade and 17.9 acres under transmission-line easements.
+
+242
+00:30:01,083 --> 00:30:13,964
+Water: no certificated provider; Blanco-Pedernales GCD, over the Trinity aquifer. Frontage: 1,732 feet on US 281.
+
+243
+00:30:18,076 --> 00:30:24,163
+Compare puts the same facts side by side, in the order the tracts were added. There is no ranking.
+
+244
+00:30:24,213 --> 00:30:29,183
+Net developable acres, water and sewer service, the groundwater district, frontage,
+
+245
+00:30:29,233 --> 00:30:31,711
+and what each checklist still lacks.
+
+246
+00:30:33,228 --> 00:30:37,822
+The sixteen tracts are kept together in one project, listed by county.
+
+247
+00:30:37,872 --> 00:30:42,472
+The search is saved to the project with monitoring on. Each run keeps the list;
+
+248
+00:30:42,522 --> 00:30:46,236
+the next one reports any tract that entered it or left it.
+
+249
+00:30:50,344 --> 00:30:54,878
+Every tract's fact memo is kept in the workspace, with a link that can be shared.
+
+250
+00:30:56,351 --> 00:31:01,825
+The tracts export as a spreadsheet, GeoJSON for a GIS, or KML for Google Earth,
+
+251
+00:31:01,875 --> 00:31:04,903
+with their facts and without any score.
+
+252
+00:31:09,010 --> 00:31:15,057
+What this demonstration is: a screen of the public record, every figure with its source and date.
+
+253
+00:31:15,107 --> 00:31:21,075
+What is still open on every tract: title, survey, legal access, the providers' will-serve letters,
+
+254
+00:31:21,125 --> 00:31:23,736
+permits and the engineering studies.
+
+255
+00:31:23,786 --> 00:31:30,496
+What it does not claim: a score, a ranking, a recommendation, a feasibility finding or a clean title.
+
+256
+00:31:31,402 --> 00:31:37,905
+Sixteen counties today. Acre AI is acquiring the official records of all 254 Texas counties,
+
+257
+00:31:37,955 --> 00:31:43,128
+back to sovereignty, and will carry them up to date as they arrive.
+
+258
+00:31:43,178 --> 00:31:45,002
+Thank you for watching.
+

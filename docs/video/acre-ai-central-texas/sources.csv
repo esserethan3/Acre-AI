@@ -1,0 +1,34 @@
+publisher,title,url,store_built,limitation,domains,tracts
+Acre,—,,,Acre's arithmetic on stated assumptions,valuation,15
+FEMA,National Flood Hazard Layer (NFHL),https://msc.fema.gov/portal/home,,"an effective map, not a study of this site; unmapped is not flood-free",flood,16
+FEMA National Flood Hazard Layer,the outline measurement,,2026-10-18,"a screening layer, not a survey, delineation, flood study or title search",geometry,16
+"HIFLD (transmission, substations, service territories); U.S. EIA-860 (generators); ERCOT (interconnection queue)","Electric transmission lines, substations, retail service territories; Form EIA-860; GIS report",https://hifld-geoplatform.opendata.arcgis.com/,,a line or substation nearby is not capacity on it; only the utility's study says what a load can take,power,16
+HIFLD transmission lines,the outline measurement,,2026-10-18,"a screening layer, not a survey, delineation, flood study or title search",geometry,16
+NOAA / NWS Storm Prediction Center,"Severe weather database (SVRGIS): tornado tracks, hail and damaging-wind reports",https://www.spc.noaa.gov/wcm/,2026-09-23,,hazard,16
+National Park Service (Cultural Resources GIS),National Register of Historic Places — non-sensitive locations,https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer,2026-09-23,"a listing, not a determination of effect; Section 106 attaches only to a federal undertaking; restricted archaeological locations, THC designations and city landmarks are not read",heritage,16
+PUC (CCN) and TWDB (service areas),—,,,"which record governs service is the provider's answer, not the map's",water,1
+Public Utility Commission of Texas,Water and sewer certificates of convenience and necessity (CCN) service areas,https://www.puc.texas.gov/industry/water/utilities/gis.aspx,2026-09-25,"a CCN is an obligation to serve on terms, not a line at the fence or a capacity figure",water,16
+TCEQ (discharge permits),Wastewater outfalls and permitted flows,https://www.tceq.texas.gov/permitting/wastewater,,a permitted flow is not spare capacity,water,16
+Texas Comptroller of Public Accounts,Property tax rates by taxing unit,https://comptroller.texas.gov/taxes/property-tax/rates/,,"special districts (MUD, ESD, hospital, college, water) are not counted",valuation,16
+Texas Department of Transportation,Roadway Inventory,https://gis-txdot.opendata.arcgis.com/,,"adjacency to a mapped road is not frontage, not physical access and not recorded legal access",access,16
+Texas Department of Transportation,TxDOT Evacuation Routes (hurricane),https://gis-txdot.opendata.arcgis.com/,2026-09-23,"a designation for evacuation traffic, not a capacity statement; contraflow and EvacuLanes exist only when activated",access,16
+Texas Water Development Board,Groundwater conservation districts; major and minor aquifers,https://www.twdb.texas.gov/mapping/gisdata.asp,2026-09-23,an aquifer mapped beneath is not water available to this parcel; the district is the one at the centroid — a parcel across a boundary may lie partly in another,water,16
+Texas Water Development Board,Water Use Survey — historical estimates,https://www.twdb.texas.gov/waterplanning/waterusesurvey/,2026-09-16,county use is not water available to a parcel,water,16
+Texas Water Development Board (groundwater management areas' adopted DFCs),"Desired future conditions, 2021 joint planning",https://www.twdb.texas.gov/groundwater/dfc/,2026-09-16,"a planning target for an aquifer, not a permit or an allocation for any parcel",water,16
+Texas Water Development Board (service areas); U.S. EPA SDWIS (system inventory),Public water system service areas; SDWIS Federal Reporting Services,https://www.twdb.texas.gov/mapping/gisdata.asp,2026-09-16,"a service area is where a system says it serves, not a main at the fence, not capacity for a new subdivision",water,8
+Texas Water Development Board / TDLR,Submitted Drillers Reports (SDR) database,https://www.twdb.texas.gov/groundwater/data/drillersdb.asp,2026-09-16,"a level recorded while a well was drilled is not today's level, not a yield and not the aquifer's",water,16
+TxDOT Roadway Inventory and OpenStreetMap roads,the outline measurement,,2026-10-18,"a screening layer, not a survey, delineation, flood study or title search",geometry,16
+TxGIO StratMap parcel layer (the district's legal acreage field); appraisal roll,—,,,neither is a survey; the deed's own description and a survey settle it,title,1
+TxGIO StratMap parcel outlines,the outline measurement,,2026-10-18,"a screening layer, not a survey, delineation, flood study or title search",geometry,16
+U.S. Army Corps of Engineers (National Levee Database),NLD leveed areas and system routes (public service),https://levees.sec.usace.army.mil,2026-09-23,,hazard,16
+U.S. Census Bureau (ACS 2020-2024 5-year); FHFA (annual House Price Index); HUD (FY2026 Fair Market Rents and Small Area FMRs),"ACS table-based Summary File (B25077, B25064, B25003, B25004, B25035, B19013); FHFA HPI tract and county annual indexes; HUD FMR/SAFMR feature services",https://www.census.gov/programs-surveys/acs/data/summary-file.html,2026-09-23,,market,16
+U.S. EPA,"EPA Map of Radon Zones (text version, 2025 spreadsheet), checked against EPA's ROE radon service",https://www.epa.gov/radon/epa-map-radon-zones,2026-09-23,a 1993 county-level screening map; EPA says it is not for deciding whether a building needs testing — no reading for any building here,hazard,16
+USDA NAIP aerial imagery,the outline measurement,,2026-10-18,"a screening layer, not a survey, delineation, flood study or title search",geometry,16
+USDA NASS land values,—,,,Acre's arithmetic on stated assumptions,valuation,16
+USDA National Agricultural Statistics Service (Cropland Data Layer),"Cropland Data Layer county clips (CropScape GetCDLFile), 30 m, EPSG:5070",https://nassgeodata.gmu.edu/CropScape/,2026-09-23,,market,16
+USFWS National Wetlands Inventory (map service),the outline measurement,,2026-10-18,"a screening layer, not a survey, delineation, flood study or title search",geometry,16
+USGS 3DEP 10 m elevation,the outline measurement,,2026-10-18,"a screening layer, not a survey, delineation, flood study or title search",geometry,16
+appraisal roll,—,,,"a value for taxation, not a price",valuation,15
+appraisal roll; TxGIO StratMap parcel outline,—,,,neither is a survey; a gap over 5% is a question for the title company and a surveyor,title,16
+source not yet registered for this line (platform/docs/data-rights.md lists the layer),—,,,,other,16
+the county appraisal district's roll export (deed references it carries),Certified appraisal roll — deed volume/page or instrument,,,"a roll's deed reference is a pointer, not the instrument; nothing here is a title search or a title opinion; title, easements and access are the title company's; the clerk's record is the source",title,16

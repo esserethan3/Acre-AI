@@ -378,5 +378,5 @@ def lot_scenarios(site: dict) -> dict | None:
         out.append(r)
     if not out:
         return None
-    return {"gross_acres": gross, "net_acres": net, "basis": "the measured outline (the usable-acreage card)",
+    return {"gross_acres": gross, "net_acres": net, "basis": "measured on the outline, as on the usable-acreage card",
             "products": out, "note": note, "left_out": [set_aside[k] for k, _ in LOT_SIZES if k in set_aside]}

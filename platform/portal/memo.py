@@ -1672,7 +1672,7 @@ def facts_markdown(site: dict, ws: dict) -> str:
     site = present.scrub_dict(site)
     o = site.get("overview") or {}
     out = [f"# {site.get('county')} County, parcel {site.get('apn')} — property facts", "",
-           f"{o.get('acres') or 0:,.1f} acres ({o.get('acres_basis') or 'mapped polygon'}) · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}", "",
+           f"{o.get('acres') or 0:,.1f} acres — {o.get('acres_basis') or 'mapped polygon'} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}", "",
            "No score, rank or recommendation; oil, gas and mineral subjects are outside this memo. Not a survey, title examination, engineering study or approval.", "",
            "## Evidence checklist", "", "| Item | Status | What the record shows | Who answers | Next step |", "|---|---|---|---|---|"]
     out += [f"| {x['item']} | {x['status']} | {x['evidence']} | {x['authority']} | {x['next']} |" for x in present.checklist(raw)]

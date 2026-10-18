@@ -1,32 +1,36 @@
 # Central Texas: county coverage
 
-Read from the portal on 2026-10-18 07:27 in the presentation mode. One tract per county, chosen as `selection.json` says:
+Read from the portal on 2026-10-18 10:39 in the presentation mode. One tract per county, chosen as `selection.json` says:
 
-> Facts only. Each county's 500-acre-and-larger tracts in the index were screened so that the subjects this demonstration leaves out are not on the tract, and each candidate was measured live on its own outline. Of the tracts that passed, the largest by measured outline was kept, except where a smaller one shows a situation the larger does not: inside a public water service area, or inside a city's extraterritorial jurisdiction. No score, rank or model output was read. The screen itself is set out in selection.json.
+> Facts only. A tract counts when the appraisal district's legal acreage, or its own drawn outline, is 2,500 acres or more. Each qualifying tract was screened so that the subjects this demonstration leaves out are not on it, and measured live on its own outline. The largest that passed in each county was kept. No score, rank or model output was read. The screen itself is set out in selection.json.
 
-| County | 500+ ac tracts in the index | Meet the search | Tract followed | Acres (roll / outline) | Net developable | Water service area | Groundwater district | Jurisdiction | Not measured | In the films |
+| County | 2,500+ ac tracts in the index | Meet the search | Tract followed | Acres (roll / outline) | Net developable | Water service area | Groundwater district | Jurisdiction | Not measured | In the films |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Erath | 144 | 144 | R.0192.00010.00.0 | 1,242.8 / 1,270.3 | 1,021.5 | none | Middle Trinity GCD | unincorporated | none | full 20:02; short (region map only) |
-| Comanche | 53 | 53 | SSI-02-018 | 1,015.0 / 1,082.5 | 1,070.5 | COMANCHE COUNTY WSC | Middle Trinity GCD | unincorporated | none | full 20:52; short (region map only) |
-| Hamilton | 79 | 79 | 3244 | 1,386.4 / 1,459.1 | 1,407.6 | none | none | unincorporated | none | full 21:41; short (region map only) |
-| Mills | 83 | 83 | 2058200000100 | 1,534.9 / 2,172.5 | 2,122.6 | BROOKESMITH SUD | none | unincorporated | none | full 22:28; short (region map only) |
-| San Saba | 197 | 197 | 00419-00079-01600-000000 | 881.7 / 562.9 | 558.0 | NORTH SAN SABA WSC | none | unincorporated | none | full 23:17; short (region map only) |
-| Brown | 195 | 195 | A1261-0001-00 | 1,509.7 / 1,457.9 | 1,277.2 | ZEPHYR WSC | none | unincorporated | none | full 24:07; short (region map only) |
-| McCulloch | 177 | 177 | 26896 | 1,332.2 / 667.2 | 661.5 | MILLERSVIEW-DOOLE WSC | none | unincorporated | none | full 24:53; short (region map only) |
-| Mason | 88 | 88 | 00531-02-00000 | 2,499.5 / 2,541.3 | 2,133.2 | none | Hickory UWCD No. 1 | unincorporated | none | full 25:36; short (region map only) |
-| Menard | 266 | 266 | 01080-0006-300-00 | 936.4 / 753.0 | 753.0 | none | Menard County UWCD | unincorporated | none | full 26:16; short (region map only) |
-| Kimble | 360 | 360 | 0714-0014-001000 | 3,339.0 / 3,328.0 | 3,221.0 | none | Kimble County GCD | unincorporated | none | full 27:00; short (region map only) |
-| Kerr | 237 | 237 | 0178-0147-014001 | 511.5 / 542.2 | 315.4 | CITY OF KERRVILLE | Headwaters UWCD | ETJ of Kerrville | none | full 27:43; short 3:01 |
-| Kendall | 69 | 69 | 1-0166-0174-0133 (walkthrough) | 983.1 / 981.7 | 826.7 | none | Cow Creek GCD | ETJ of Boerne | none | full 3:32; short 1:23 |
-| Lampasas | 74 | 74 | 20598-010-000-00 (walkthrough) | 3,441.1 / 3,459.4 | 3,377.5 | CORIX UTILITIES TEXAS INC | Saratoga UWCD | unincorporated | none | full 11:04; short 2:49 |
-| Burnet | 147 | 147 | B0584-0000-00002-000 | 2,399.5 / 2,415.2 | 2,188.7 | KEMPNER WSC | Central Texas GCD | unincorporated | none | full 28:38; short 3:07 |
-| Blanco | 89 | 89 | 26870000001322001 | 2,483.0 / 2,487.4 | 2,308.5 | none | Blanco-Pedernales GCD | unincorporated | none | full 29:28; short (region map only) |
-| Bell | 51 | 46 | 115770 (walkthrough) | 1,893.5 / 2,072.9 | 1,936.4 | KEMPNER WSC | Clearwater UWCD | ETJ of Killeen | none | full 15:31; short 2:57 |
+| Erath | 2 | 2 | none: its tracts of 2,500 acres or more carry subjects this demonstration leaves out | — | — | — | — | — | — | full 2:12; short (region map only) |
+| Comanche | 0 | 0 | none: no tract of 2,500 acres or more in the index (the largest is 1,822 acres) | — | — | — | — | — | — | full 2:19; short (region map only) |
+| Hamilton | 0 | 0 | none: no tract of 2,500 acres or more in the index (the largest is 1,627 acres) | — | — | — | — | — | — | full 2:19; short (region map only) |
+| Mills | 0 | 0 | none: no tract of 2,500 acres or more in the index (the largest is 2,164 acres) | — | — | — | — | — | — | full 2:19; short (region map only) |
+| San Saba | 0 | 0 | none: no tract of 2,500 acres or more in the index (the largest is 2,058 acres) | — | — | — | — | — | — | full 2:19; short (region map only) |
+| Brown | 2 | 2 | none: its tracts of 2,500 acres or more carry subjects this demonstration leaves out | — | — | — | — | — | — | full 2:12; short (region map only) |
+| McCulloch | 0 | 0 | none: no tract of 2,500 acres or more in the index (the largest is 1,476 acres) | — | — | — | — | — | — | full 2:19; short (region map only) |
+| Mason | 1 | 1 | 00531-02-00000 | 2,499.5 / 2,541.3 | 2,133.2 | none | Hickory UWCD No. 1 | unincorporated | none | full 21:12; short (region map only) |
+| Menard | 0 | 0 | none: no tract of 2,500 acres or more in the index (the largest is 936 acres) | — | — | — | — | — | — | full 2:19; short (region map only) |
+| Kimble | 2 | 2 | 19353 | 3,723.4 / 3,737.6 | 3,714.9 | none | Kimble County GCD | unincorporated | none | full 22:30; short 3:20 |
+| Kerr | 2 | 2 | none: its tracts of 2,500 acres or more carry subjects this demonstration leaves out | — | — | — | — | — | — | full 2:12; short (region map only) |
+| Kendall | 0 | 0 | none: no tract of 2,500 acres or more in the index (the largest is 1,768 acres) | — | — | — | — | — | — | full 2:19; short (region map only) |
+| Lampasas | 2 | 2 | 20598-010-000-00 (walkthrough) | 3,441.1 / 3,459.4 | 3,377.5 | CORIX UTILITIES TEXAS INC | Saratoga UWCD | unincorporated | none | full 3:54; short 1:37 |
+| Burnet | 2 | 2 | B0929-0000-00013-000 | 3,882.5 / 3,870.9 | 1,934.9 | none | Central Texas GCD | unincorporated | none | full 23:34; short 3:14 |
+| Blanco | 1 | 1 | 26870000001323001 | 2,359.5 / 3,036.7 | 2,930.1 | none | Blanco-Pedernales GCD | unincorporated | none | full 24:45; short (region map only) |
+| Bell | 2 | 2 | 532672 (walkthrough) | 4,218.7 / 4,201.5 | 3,729.6 | none | Clearwater UWCD | unincorporated | none | full 10:47; short 3:06 |
+| Llano | 0 | 0 | none: no tract of 2,500 acres or more in the index (the largest is 2,320 acres) | — | — | — | — | — | — | full 2:19; short (region map only) |
+| Gillespie | 1 | 1 | A0511-0023-000000-00 (walkthrough) | 3,113.5 / 3,098.1 | 2,517.8 | none | Hill Country UWCD | unincorporated | none | full 16:01; short 3:27 |
 
-The search: "residential subdivision of 500 acres or more in Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco and Bell counties" — 2304 tracts meet it, listed by county and acreage with no ranking.
+The search: "residential subdivision of 2,500 acres or more in Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco, Bell, Llano and Gillespie counties" — 17 tracts meet it, listed by county and acreage with no ranking.
 
 Every tract's point lies inside the county its appraisal district names on the Census Bureau's county boundaries (`miles_from_county_line` in the CSV).
 
-The index holds the large tracts (500 acres and more) the state's parcel layer carries; it is not a full county parcel inventory.
+The index holds the large tracts (500 acres and more) the state's parcel layer carries; this demonstration takes those of 2,500 acres or more by the roll's acreage or the tract's own drawn outline (an outline more than half again the roll's figure is not counted). It is not a full county parcel inventory.
+
+A county without a tract is named with its reason and nothing is put in its place. 'Subjects this demonstration leaves out' are the oil, gas and mineral subjects excluded from it.
 
 In the films: where the county's own example starts. Every county is also named and drawn on the regional map in both films' region chapter.

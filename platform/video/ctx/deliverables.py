@@ -214,12 +214,12 @@ print(len(written), "files;", len(hits), "exclusion-word matches to read in excl
 
 # ------------------------------------------------------------------ features A to T: where each is shown
 FEATURES = [
-    ("A", "Search, location, parcel identity", ["search", "region", "lamp_page"], "shown", "a sentence search over the index of large tracts; each tract's account, acreage basis, coordinates and county check"),
-    ("B", "Aerial and satellite imagery", ["lamp_page"], "shown", "USDA NAIP aerials (0.6 m) with the StratMap outline; two NAIP years compared for change"),
+    ("A", "Search, location, parcel identity", ["search", "region", "lamp_page", "s_region", "s_tract"], "shown", "a sentence search over the index of large tracts; each tract's account, acreage basis, coordinates and county check"),
+    ("B", "Aerial and satellite imagery", ["lamp_page", "s_tract"], "shown", "USDA NAIP aerials (0.6 m) with the StratMap outline; two NAIP years compared for change"),
     ("C", "Elevation, LiDAR, slope", ["lamp_page"], "partly", "USGS 3DEP 10 m elevation and slope on the outline; no LiDAR point cloud is held on this host"),
-    ("D", "Usable acreage", ["lamp_page", "t_mason"], "shown", "net developable acres after floodway, floodplain, wetlands, ground over 15% and corridors, measured on the outline"),
+    ("D", "Usable acreage", ["lamp_page", "t_mason", "s_tract"], "shown", "net developable acres after floodway, floodplain, wetlands, ground over 15% and corridors, measured on the outline"),
     ("E", "Flooding, drainage, wetlands", ["lamp_page"], "shown", "FEMA NFHL zones and the National Wetlands Inventory on the outline; no drainage study (said on screen)"),
-    ("F", "Public water", ["lamp_water", "bell_water"], "shown", "PUC water service areas (CCN), named; not a commitment to serve (said on screen)"),
+    ("F", "Public water", ["lamp_water", "bell_water", "s_tract"], "shown", "PUC water service areas (CCN), named; not a commitment to serve (said on screen)"),
     ("G", "Groundwater and wells", ["lamp_water"], "shown", "aquifer, groundwater district and its production rule; TWDB drillers' reports within 2 miles; the county's water-level trend"),
     ("H", "Regional water supply", ["lamp_water"], "shown", "State Water Plan demand and existing supply for the county, 2030 and 2070"),
     ("I", "Wastewater and septic", ["lamp_more"], "shown", "sewer service area; septic and slab ratings of the soil map unit"),
@@ -227,13 +227,13 @@ FEATURES = [
     ("K", "Transportation and access", ["lamp_page", "lamp_more"], "shown", "road frontage on the outline, highway and interstate distances; legal access left to title (said on screen)"),
     ("L", "Schools, services, surroundings", ["lamp_more"], "shown", "school district, nearest hospital and fire station from the HIFLD layers (their vintage is not checked here; a newer hospital may be missing), towns, county population change; TEA letter ratings left out with the scores"),
     ("M", "Soils, environment, hazards", ["lamp_more"], "shown", "SSURGO ratings, FEMA National Risk Index, NOAA severe-weather reports, EPA radon zone"),
-    ("N", "Jurisdiction and evidence checklist", ["lamp_water", "bell_water", "gill_water"], "shown", "city limits / ETJ / county; checklist of statuses with the authority that answers each"),
+    ("N", "Jurisdiction and evidence checklist", ["lamp_water", "bell_water", "gill_water", "s_tract"], "shown", "city limits / ETJ / county; checklist of statuses with the authority that answers each"),
     ("O", "Market and taxes", ["lamp_econ"], "partly", "Census home values and rents, FHFA prices, USDA farmland values, the roll's assessed value, kept apart in a value ledger; tax rates, exemptions and housing or infrastructure programs are not shown"),
     ("P", "Scenarios and economics without scoring", ["lamp_econ"], "shown", "lot arithmetic on the measured net developable acres (a lot size under the county's minimum left out, with the reason), entitlement timeline; no dollar ranges (no development allowances, no asking-price bands), no verdict, no required price, no sell-out pace, no IRR or residual"),
     ("Q", "Land records and data room", ["lamp_desk"], "partly", "the records desk by survey and abstract; the eighteen counties' clerk records are not loaded yet (the acquisition is in progress); the data room is empty until documents exist"),
     ("R", "Verification workflow (draft only)", ["lamp_desk"], "shown", "a will-serve request to the water service area's holder drafted and saved as a draft; nothing sent, no one contacted"),
-    ("S", "Compare, projects, monitoring", ["compare"], "shown", "compare side by side with no ranking; the seven tracts in one project; a saved search monitoring the unranked list"),
-    ("T", "Reports and exports", ["lamp_memo", "exports", "search"], "shown", "the fact memo (HTML, Markdown, PDF where the host prints); CSV, GeoJSON, KML and Excel exports"),
+    ("S", "Compare, projects, monitoring", ["compare", "s_tour"], "shown", "compare side by side with no ranking; the seven tracts in one project; a saved search monitoring the unranked list"),
+    ("T", "Reports and exports", ["lamp_memo", "exports", "search", "s_tract"], "shown", "the fact memo (HTML, Markdown, PDF where the host prints); CSV, GeoJSON, KML and Excel exports"),
 ]
 times = {}
 if FILM:

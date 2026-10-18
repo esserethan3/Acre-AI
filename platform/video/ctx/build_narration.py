@@ -14,9 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.environ.get("ACRE_PORTAL", "http://127.0.0.1:8320")
 PROJECT = int(sys.argv[sys.argv.index("--project") + 1]) if "--project" in sys.argv else 1
 SEL = json.load(open(os.path.join(HERE, "selection.json")))
-ASK = ("residential subdivision of 500 acres or more in Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, "
-       "Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco and Bell counties")
-TYPED = "residential subdivision of 500 acres or more in Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco and Bell counties"
+COUNTIES = "Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco, Bell, Llano and Gillespie"
+MIN = SEL.get("min_acres", 2500)
+ASK = f"residential subdivision of {MIN:,} acres or more in {COUNTIES} counties"
+TYPED = ASK
 RECORDED = os.environ.get("ACRE_RECORDED", "18 October 2026")
 
 s = requests.Session()
@@ -28,8 +29,13 @@ get = lambda p: s.get(B + p, timeout=900).json()
 
 region = get(f"/api/present/region?project={PROJECT}")
 search = s.post(B + "/api/search", json={"text": ASK}, timeout=900).json()
-inv = {f["properties"]["name"]: f["properties"]["tracts_500"] for f in region["counties"]["features"]}
-lo_c, hi_c = min(inv, key=inv.get), max(inv, key=inv.get)
+inv = {f["properties"]["name"]: f["properties"]["tracts_min"] for f in region["counties"]["features"]}
+N_REGION, N_TRACTS = len(region["region"]), len(SEL["tracts"])
+NUM = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 16: "sixteen", 17: "seventeen", 18: "eighteen"}
+words_n = lambda n: NUM.get(n, str(n))
+none_c = [c for c in region["region"] if not inv.get(c)]
+og_gaps = [g["county"] for g in SEL.get("gaps", []) if g.get("kind") == "excluded subjects"]
+no_gaps = [g["county"] for g in SEL.get("gaps", []) if g.get("kind") != "excluded subjects"]
 closest = min(region["sites"], key=lambda x: x["edge_m"] or 1e9)
 FACTS = {}
 
@@ -39,11 +45,12 @@ def tract(c, a):
     if (c, a) in FACTS:
         return FACTS[(c, a)]
     site = get(f"/api/site/{c}/{a}"); geo = get(f"/api/site/{c}/{a}/geometry.json?fetch=0"); aer = get(f"/api/site/{c}/{a}/aerial.json?fetch=0")
+    ol = ((get(f"/api/site/{c}/{a}/outline.json") or {}).get("outline") or {}).get("properties") or {}
     ch = get(f"/api/site/{c}/{a}/changes.json")
     wat = get(f"/api/records/tract/{c}/{a}/water?radius=2")
     g = (geo or {}).get("geometry") or {}
     cons = {x["label"]: x["acres"] for x in g.get("constraints") or []}
-    f = {"site": site, "o": site.get("overview") or {}, "g": g, "gf": geo.get("facts") or [], "cons": cons, "aer": (aer or {}).get("aerial") or {},
+    f = {"site": site, "o": site.get("overview") or {}, "g": g, "gf": geo.get("facts") or [], "cons": cons, "aer": (aer or {}).get("aerial") or {}, "ol": ol,
          "ch": ch, "wat": wat, "su": site.get("surroundings") or {}, "ck": {i["item"]: i for i in site.get("checklist") or []}}
     FACTS[(c, a)] = f
     return f
@@ -106,6 +113,11 @@ def taken(cons):
     return [f"{n1(cons[k])} acres {w}" for k, w in keep if cons.get(k)]
 
 
+def miles(m):
+    v = round(m / 1609.344, 1)
+    return "a mile" if v == 1.0 else f"{v:g} miles"
+
+
 def join(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else ""
 
@@ -119,12 +131,12 @@ scenes, warm = [], []
 FINE = (f"Recorded live in the Acre AI portal on {RECORDED}, in its developer presentation mode. Portal responses play at twice their "
         "real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.")
 TITLE = f"""<div class="k">ACRE <span>AI</span> · CENTRAL TEXAS</div><div class="rule" style="margin-top:26px"></div>
-<h1>Land for subdivision in sixteen counties, from the public record</h1>
+<h1>Land for subdivision: tracts of {MIN:,} acres and more in {words_n(N_REGION)} Central Texas counties</h1>
 <div class="flow"><span>Records: all 254 counties</span><span>The region</span><span>Search</span><span>Three walkthroughs</span><span>Every county</span><span>Compare and monitor</span><span>Memos and exports</span><span>Limits</span></div>
 <div class="fine">{FINE}</div>"""
 scenes.append({"id": "open", "band": "Acre AI · Central Texas", "lines": [
     L("This is Acre AI, recorded live in the portal, for developers looking at land to subdivide in Central Texas.", do=[{"card": TITLE}]),
-    L("Sixteen counties: Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco and Bell."),
+    L(f"{words_n(N_REGION).capitalize()} counties: {COUNTIES}, and tracts of {MIN:,} acres or more."),
     L("Every figure on screen is a public record or a measurement, with its source. There are no scores and no recommendations in this demonstration."),
     L("Oil, gas and mineral rights are outside its scope. Groundwater, water supply, and surface, drainage and electric easements are in it."),
     L("Where the data runs out, the screen says so, and so will we."),
@@ -135,18 +147,19 @@ scenes.append({"id": "records", "chapter": [1, "County records", "All 254 Texas 
     L("Acre AI is acquiring the official public records of all 254 Texas counties, going back to sovereignty for each county."),
     L("That work is under way. Martin County's archive is already in the platform and is being read page by page, and the county clerks are in the quoting stage."),
     L("What each clerk can deliver varies, and where a county's digital records begin late, the earlier volumes take more work."),
-    L("The sixteen counties in this film are not in the records desk yet. When the acquisition is complete, the platform will carry up-to-date official records for every county in Texas.", then=[{"at": 6, "unhl": 1}]),
+    L(f"The {words_n(N_REGION)} counties in this film are not in the records desk yet. When the acquisition is complete, the platform will carry up-to-date official records for every county in Texas.", then=[{"at": 6, "unhl": 1}]),
 ]})
 
-scenes.append({"id": "region", "chapter": [2, "The region", "Sixteen counties on the Census Bureau's county boundaries"], "tag": ["LIVE · CENSUS TIGER · STRATMAP 2026", True], "lines": [
-    L("This is the region: sixteen counties, drawn from the Census Bureau's county boundaries.", do=[{"go": "#/map", "wait": "#regionMap canvas"}, {"zz": 2.5}]),
-    L(f"The index holds each county's tracts of 500 acres or more: from {inv[lo_c]} in {lo_c} County to {inv[hi_c]} in {hi_c}.",
-      then=[{"scroll": ".card|500+ ac tracts", "off": 120}, {"hl": ".card|500+ ac tracts"}]),
+scenes.append({"id": "region", "chapter": [2, "The region", f"{words_n(N_REGION).capitalize()} counties on the Census Bureau's county boundaries"], "tag": ["LIVE · CENSUS TIGER · STRATMAP 2026", True], "lines": [
+    L(f"This is the region: {words_n(N_REGION)} counties, drawn from the Census Bureau's county boundaries.", do=[{"go": "#/map", "wait": "#regionMap canvas"}, {"zz": 2.5}]),
+    L(f"The index holds {sum(inv.values())} tracts of {MIN:,} acres or more across them, counting the appraisal district's acreage or the drawn outline, whichever is larger. {words_n(len(none_c)).capitalize()} of the counties have none.",
+      then=[{"scroll": f".card|{MIN:,}+ ac tracts", "off": 120}, {"hl": f".card|{MIN:,}+ ac tracts"}]),
     L("The large tracts only: the index is not every parcel in these counties.", then=[{"at": 2, "unhl": 1}, {"top": 1}]),
-    L("The orange points are the sixteen tracts this film follows, one in every county.", then=[{"hl": "#regionMap"}]),
-    L("They were chosen by facts alone: 500 acres or more, measured on their own outlines, and clear of the subjects this film leaves out."),
-    L("The largest that passed was kept, unless a smaller one showed a public water service area or a city's jurisdiction."),
-    L(f"Each point is tested against the county lines. All sixteen fall inside the county the appraisal district names; the closest is {closest['edge_m'] / 1609.344:.1f} miles from a line.",
+    L(f"The orange points are the {words_n(N_TRACTS)} tracts this film follows, one in each county that has one.", then=[{"hl": "#regionMap"}]),
+    L(f"They were chosen by facts alone: {MIN:,} acres or more, measured on their own outlines, and clear of the subjects this film leaves out. The largest that passed was kept."),
+    L(f"{join(og_gaps)} have tracts that size, but each carries subjects this film leaves out, so none of them is shown."),
+    L(f"{join(no_gaps)} have no tract of {MIN:,} acres in the index. They are named here, and nothing is put in their place."),
+    L(f"Each point is tested against the county lines. All {words_n(N_TRACTS)} fall inside the county the appraisal district names; the closest is {miles(closest['edge_m'])} from a line.",
       then=[{"scroll": ".card|County check", "off": 120}, {"hl": ".card|County check"}]),
 ]})
 
@@ -185,7 +198,8 @@ def walkthrough(n, c, a, label, sub, deep=True):
     if aer:
         lines.append(L(f"The aerial is USDA's NAIP imagery from {aer['date'][:4]}, at {aer['gsd_m']} metres; the cyan line is the outline from the state's StratMap layer.",
                        then=[{"scroll": "#aerialCard", "off": 70}, {"hl": "#aerialCard"}]))
-        lines.append(L("The outline is matched by where it lies, not by the account number, and the page says that too."))
+        lines.append(L("The outline is the state layer's own polygon for this account, found by its number." if f["ol"].get("matched") else
+                       "The outline is matched by where it lies, not by the account number, and the page says that too."))
     chf = (f["ch"] or {}).get("facts") or []
     if deep and chf:
         m = re.search(r"since NAIP (\d{4})-\d\d-\d\d → (\d{4})-\d\d-\d\d: (.+?) — ([\d.,]+) acres", chf[0])
@@ -268,7 +282,7 @@ def walkthrough(n, c, a, label, sub, deep=True):
     return f
 
 
-def more(c, a, k, full=True):
+def more(c, a, k, full=True, net=True):
     """Wastewater, soils and hazards; power, internet and access; schools and services — back on the tract page."""
     f = tract(c, a); o, su, site = f["o"], f["su"], f["site"]
     dev = (site.get("sections") or {}).get("development") or {}
@@ -293,7 +307,7 @@ def more(c, a, k, full=True):
                     if eu else "Electric service: the provider's territory was not read for this tract."),
                    do=[{"unhl": 1}, {"scroll": "#powerCard", "off": 70}], then=[{"hl": "#powerCard"}]))
     fp = su.get("fiber_provider")
-    if full or fp:
+    if (full and net) or fp:
         lines.append(L(f"Internet: fiber is offered by {fp} {su.get('fiber_m', 0) / 1609.344:.1f} miles away, by the FCC's map." if fp else
                        "Internet: the FCC broadband layer is not on this host, and the page says it was not read rather than guess."))
     if full:
@@ -308,7 +322,7 @@ def more(c, a, k, full=True):
     scenes.append({"id": f"{k}_more", "tag": [f"LIVE · {c.upper()} COUNTY", True], "lines": lines})
 
 
-def econ(c, a, k):
+def econ(c, a, k, first=True):
     f = tract(c, a); site = f["site"]; hm = site.get("housing_market") or {}; lot = site.get("lot_scenarios") or {}
     lines = []
     if hm.get("acs"):
@@ -317,22 +331,24 @@ def econ(c, a, k):
                        do=[{"unhl": 1}, {"scroll": "#marketCard", "off": 70}], then=[{"hl": "#marketCard"}]))
     av = next((e for e in (site.get("values") or {}).get("entries") or [] if e["kind"] == "assessed"), None)
     if av:
-        lines.append(L(f"The appraisal roll's land value, ${av['value'] / 1e6:.1f} million, is a value for taxation. Texas discloses no sale price, and the value ledger keeps each kind of figure apart.",
-                       say="The appraisal roll's land value, " + speak(f"{av['value'] / 1e6:.1f}") + " million dollars, is a value for taxation. Texas discloses no sale price, and the value ledger keeps each kind of figure apart.",
+        tail = " Texas discloses no sale price, and the value ledger keeps each kind of figure apart." if first else " It is not a price."
+        lines.append(L(f"The appraisal roll's land value, ${av['value'] / 1e6:.1f} million, is a value for taxation." + tail,
+                       say="The appraisal roll's land value, " + speak(f"{av['value'] / 1e6:.1f}") + " million dollars, is a value for taxation." + tail,
                        then=[{"hl": "#marketCard table"}]))
     prods = lot.get("products") or []
     if prods:
         p5 = prods[0]; p10 = prods[1] if len(prods) > 1 else None
-        lines.append(L(f"Lot scenarios are arithmetic on the net acres after a {p5['row_width_ft']:.0f}-foot street right-of-way: about {p5['lots']} lots of {p5['lot_acres']:g} acres"
-                       + (f" or {p10['lots']} of {p10['lot_acres']:g}." if p10 else "."), do=[{"unhl": 1}, {"scroll": "#lotCard", "off": 70}], then=[{"hl": "#lotCard"}]))
-        if p5.get("evidence_low"):
-            lines.append(L(f"Asking prices for comparable lots run from ${p5['evidence_low']:,} to ${p5['evidence_high']:,}: asking, not closed sales. How fast lots would sell is left out until a market study sets it."))
-    lines.append(L("Development allowances are planning ranges from the assumptions file, line by line, for a conversation with the engineer. Not a bid.",
-                   do=[{"unhl": 1}, {"scroll": "#budgetCard", "off": 70}], then=[{"hl": "#budgetCard"}]))
-    lines.append(L("Where a line is sized for a different kind of project, the page says so: the transmission lines here assume one large load, and lots are served by the cooperative's distribution.",
-                   then=[{"hl": "#budgetCard .warn"}]))
-    lines.append(L("The entitlement timeline lists each step, the authority that decides it, and a best, expected and difficult duration.",
-                   do=[{"unhl": 1}, {"scroll": "#tlCard", "off": 70}], then=[{"hl": "#tlCard"}]))
+        lead = f"Lot scenarios are arithmetic on the net acres after a {p5['row_width_ft']:.0f}-foot street right-of-way" if first else "Lot scenarios on the same rule"
+        lines.append(L(f"{lead}: about {p5['lots']} lots of {p5['lot_acres']:g} acres" + (f" or {p10['lots']} of {p10['lot_acres']:g}." if p10 else "."),
+                       do=[{"unhl": 1}, {"scroll": "#lotCard", "off": 70}], then=[{"hl": "#lotCard"}]))
+        for x in lot.get("left_out") or []:
+            m = re.match(r"([\d.]+)-acre lots are below the legal minimum ([\d.]+) ac", x)
+            if m:
+                lines.append(L(f"{m.group(1)}-acre lots are left out: the county's rules on file set a {m.group(2)}-acre minimum lot here, and the card says so.",
+                               then=[{"hl": "#lotCard p|Left out"}]))
+    if first:
+        lines.append(L("The entitlement timeline lists each step, the authority that decides it, and a best, expected and difficult duration.",
+                       do=[{"unhl": 1}, {"scroll": "#tlCard", "off": 70}], then=[{"hl": "#tlCard"}]))
     g = site.get("gates") or {}
     if g.get("n"):
         lines.append(L(f"And the county's subdivision rules on file: {g['n']} cited items for {c} County, each with its status and date.",
@@ -341,6 +357,8 @@ def econ(c, a, k):
 
 
 def desk(c, a, k):
+    o = tract(c, a)["o"]; wccn = named(o.get("water_ccn"))
+    LETTER = (f"We draft the will-serve request to {title(wccn)} and save it.", "/will-serve/i") if wccn else ("We draft the letter to the groundwater district and save it.", "/groundwater|district/i")
     lines = [
         L("The land records desk opens the same tract by its original survey and abstract.", do=[{"unhl": 1}, {"go": f"#/records/tract/{c.replace(' ', '%20')}/{a}", "wait": "#ovAbs", "t": 300}, {"zz": 1.2}],
           then=[{"hl": "#ovAbs"}]),
@@ -348,7 +366,7 @@ def desk(c, a, k):
         L("Back on the tract page, verification: a request to the people who can answer, drafted from the facts.",
           do=[{"unhl": 1}, {"go": site_hash(c, a), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#verifyCard .vdraft')", "t": 120}, {"scroll": "#verifyCard", "off": 70}],
           then=[{"hl": "#verifyCard"}]),
-        L("We draft the letter to the groundwater district and save it.", do=[{"click": "js:[...document.querySelectorAll('#vSugg li')].find(li => /groundwater|district/i.test(li.textContent))?.querySelector('.vdraft') || document.querySelector('#verifyCard .vdraft')"},
+        L(LETTER[0], do=[{"click": "js:[...document.querySelectorAll('#vSugg li')].find(li => " + LETTER[1] + ".test(li.textContent))?.querySelector('.vdraft') || document.querySelector('#verifyCard .vdraft')"},
                                                                             {"wait": "#vsave"}, {"zz": 1.5}], then=[{"at": 3.5, "click": "#vsave"}, {"zz": 1.0}]),
         L("It stays a draft. Nothing is sent from the portal, and no one has been contacted for this demonstration.", do=[{"waitjs": "document.querySelector('#vList')", "t": 60}], then=[{"hl": "#vList"}]),
         L("The data room holds the title commitment, the survey and the studies once they exist; a document added here is read for easements, reservations and conditions.",
@@ -368,15 +386,19 @@ def memo(c, a, k):
     scenes.append({"id": f"{k}_memo", "tag": [f"LIVE · {c.upper()} COUNTY · FACT MEMO", True], "lines": lines})
 
 
-kd = walkthrough(4, "Kendall", "1-0166-0174-0133", "Walkthrough: Kendall County", "Account 1-0166-0174-0133 · Boerne's ETJ")
-more("Kendall", "1-0166-0174-0133", "kend")
-econ("Kendall", "1-0166-0174-0133", "kend")
-desk("Kendall", "1-0166-0174-0133", "kend")
-memo("Kendall", "1-0166-0174-0133", "kend")
-walkthrough(5, "Lampasas", "20598-010-000-00", "Walkthrough: Lampasas County", "Account 20598-010-000-00 · inside a public water service area")
-more("Lampasas", "20598-010-000-00", "lamp", full=False)
-walkthrough(6, "Bell", "115770", "Walkthrough: Bell County", "Account 115770 · Killeen's ETJ")
-more("Bell", "115770", "bell", full=False)
+def sub(c, a):
+    o = tract(c, a)["o"]; w = named(o.get("water_ccn"))
+    return f"Account {a} · " + (f"{jur(o).split(',')[0]}" if named(o.get("etj_of")) or named(o.get("in_city")) else "inside a public water service area" if w else f"{ac(o.get('acres') or 0)} acres")
+
+
+DEEP = [d.split("|") for d in SEL["deep"]]
+for i, (c, a) in enumerate(DEEP):
+    k = c.lower().replace(" ", "")[:4]
+    walkthrough(4 + i, c, a, f"Walkthrough: {c} County", sub(c, a))
+    more(c, a, k, full=True, net=(i == 0))
+    econ(c, a, k, first=(i == 0))
+    if i == 0:
+        desk(c, a, k); memo(c, a, k)
 
 # ------------------------------------------------------------------ every county
 tour = [t for t in SEL["tracts"] if f"{t['county']}|{t['apn']}" not in SEL["deep"]]
@@ -385,10 +407,22 @@ for j, t in enumerate(tour):
     warm.append(f"{c}|{a}")
     k = "t_" + c.lower().replace(" ", "")
     jt = jur(o).split(",")[0]
-    lines = [L(f"{c} County: account {a}, {ac(o.get('acres') or 0)} acres, {jt}.", say=f"{c} County: account {spell_id(a)}, {speak(ac(o.get('acres') or 0))} acres, {speak(jt)}.",
+    roll = o.get("acres") or 0
+    rs = n1(roll) if roll < MIN else ac(roll)
+    on = "on the roll" if o.get("legal_acres") is not None else "by the mapped polygon; the roll records no acreage"
+    lines = [L(f"{c} County: account {a}, {rs} acres {on}, {jt}.", say=f"{c} County: account {spell_id(a)}, {speak(rs)} acres {on}, {speak(jt)}.",
                do=[{"unhl": 1}, {"go": site_hash(c, a), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 0.6}], then=[{"hl": ".hero"}])]
-    gap = abs((g.get("gross_acres") or 0) - (o.get("acres") or 0)) / (o.get("acres") or 1) * 100
-    if gap >= 5:
+    ck = f["ck"]
+    conf = [i for i, x in ck.items() if x["status"] == "needs confirmation"]
+    miss = [i for i, x in ck.items() if x["status"] == "missing"]
+    if ck:
+        lines.append(L(f"The checklist: {len(conf)} items need confirmation" + (f"; missing: {'; '.join(x.lower().replace(' researched', '') for x in miss)}." if miss else ", and none is missing."),
+                       do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]))
+    gap = abs((g.get("gross_acres") or 0) - roll) / (roll or 1) * 100
+    if roll < MIN <= (g.get("gross_acres") or 0):
+        lines.append(L(f"Its own drawn outline measures {n1(g['gross_acres'])} acres, which is what puts it over {MIN:,}: the page measures the outline and shows both figures.",
+                       do=[{"unhl": 1}, {"scroll": "#aerialCard", "off": 70}], then=[{"hl": "#aerialCard"}]))
+    elif gap >= 5:
         lines.append(L(f"The drawn outline measures {n1(g['gross_acres'])} acres, {gap:.0f}% from the roll's figure: the page measures the outline and shows both.",
                        do=[{"unhl": 1}, {"scroll": "#aerialCard", "off": 70}], then=[{"hl": "#aerialCard"}]))
     t_ = taken(cons)
@@ -400,22 +434,38 @@ for j, t in enumerate(tour):
     fr = frontage(f["gf"])
     lines.append(L(w + (f" Frontage: {fr[0][0]} feet on {fr[0][1].strip()}." if fr else " No mapped road beside the boundary."),
                    do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]))
+    sw = named(o.get("sewer_ccn"))
+    soil = (((f["site"].get("sections") or {}).get("development") or {}).get("lines") or {}).get("soil") or ""
+    m1 = re.search(r"septic absorption field: ([A-Za-z ]+?)(?: ·|$)", soil)
+    lines.append(L((f"Wastewater: inside {title(sw)}'s sewer service area." if sw else "Wastewater: no certificated sewer provider.")
+                   + (f" The soil survey rates the dominant map unit {m1.group(1).strip().lower()} for septic fields." if m1 else ""),
+                   do=[{"unhl": 1}, {"scroll": "#wwCard", "off": 70}], then=[{"hl": "#wwCard"}]))
+    eu = named(o.get("electric_utility"))
+    if eu:
+        eun = re.sub(r"\bAssn\b", "Association", re.sub(r"\bElec\b", "Electric", re.sub(r"\bCoop\b", "Cooperative", eu.replace(" / ", " and ").replace(", Inc", "").replace(" Inc", "").replace(" LLC", ""))))
+        lines.append(L(f"Electric service: {eun}.", do=[{"unhl": 1}, {"scroll": "#powerCard", "off": 70}], then=[{"hl": "#powerCard"}]))
     sc = {"id": k, "tag": [f"LIVE · {c.upper()} COUNTY", True], "lines": lines}
     if j == 0:
-        sc["chapter"] = [7, "Every county", "One tract in each of the other thirteen"]
+        sc["chapter"] = [4 + len(DEEP), "Every county", f"The other {words_n(len(tour))} tracts, and the counties without one"]
     scenes.append(sc)
 
+scenes.append({"id": "gaps", "tag": ["LIVE · THE COUNTIES WITHOUT A TRACT", True], "lines": [
+    L(f"That is every tract of {MIN:,} acres or more this film can show. The other {words_n(len(SEL.get('gaps', [])))} counties are on the map with a dash.",
+      do=[{"unhl": 1}, {"go": "#/map", "wait": "#regionMap canvas"}, {"zz": 1.5}, {"scroll": f".card|{MIN:,}+ ac tracts", "off": 120}], then=[{"hl": f".card|{MIN:,}+ ac tracts"}]),
+    L(f"In {join(no_gaps)}, the index holds no tract that large. In {join(og_gaps)}, the tracts that large carry subjects this film leaves out."),
+]})
+
 # ------------------------------------------------------------------ compare, the project, monitoring
-CMP = json.dumps([{"county": "Kendall", "apn": "1-0166-0174-0133"}, {"county": "Lampasas", "apn": "20598-010-000-00"}, {"county": "Bell", "apn": "115770"}])
-scenes.append({"id": "compare", "chapter": [8, "Compare, projects and monitoring", "The same facts side by side; the tracts kept together"], "tag": ["LIVE · THE THREE WALKTHROUGHS", True], "lines": [
+CMP = json.dumps([{"county": c, "apn": a} for c, a in DEEP])
+scenes.append({"id": "compare", "chapter": [2 + len(DEEP) + 3, "Compare, projects and monitoring", "The same facts side by side; the tracts kept together"], "tag": ["LIVE · THE THREE WALKTHROUGHS", True], "lines": [
     L("Compare puts the same facts side by side, in the order the tracts were added. There is no ranking.",
       do=[{"unhl": 1}, {"js": f"localStorage.setItem('acre.compare', {json.dumps(CMP)})"}, {"go": "#/compare", "wait": "#view table", "t": 300}, {"zz": 1}], then=[{"hl": "#view table"}]),
     L("Net developable acres, water and sewer service, the groundwater district, frontage, and what each checklist still lacks.", then=[{"hl": "#view table tbody tr:nth-child(2)"}]),
-    L("The sixteen tracts are kept together in one project, listed by county.", do=[{"unhl": 1}, {"go": f"#/project/{PROJECT}", "wait": "#presentSites", "t": 120}], then=[{"hl": "#presentSites"}]),
+    L(f"The {words_n(N_TRACTS)} tracts are kept together in one project, listed by county.", do=[{"unhl": 1}, {"go": f"#/project/{PROJECT}", "wait": "#presentSites", "t": 120}], then=[{"hl": "#presentSites"}]),
     L("The search is saved to the project with monitoring on. Each run keeps the list; the next one reports any tract that entered it or left it.",
       then=[{"scroll": ".card|Monitoring", "off": 90}, {"hl": ".card|Monitoring"}]),
 ]})
-scenes.append({"id": "exports", "chapter": [9, "Memos and exports", "What leaves the portal, and what it says"], "tag": ["LIVE · FACT MEMOS · EXPORTS", True], "lines": [
+scenes.append({"id": "exports", "chapter": [3 + len(DEEP) + 3, "Memos and exports", "What leaves the portal, and what it says"], "tag": ["LIVE · FACT MEMOS · EXPORTS", True], "lines": [
     L("Every tract's fact memo is kept in the workspace, with a link that can be shared.", do=[{"unhl": 1}, {"go": "#/reports", "wait": "#view table", "t": 120}], then=[{"hl": "#view table"}]),
     L("The tracts export as a spreadsheet, GeoJSON for a GIS, or KML for Google Earth, with their facts and without any score.",
       do=[{"unhl": 1}, {"go": f"#/project/{PROJECT}", "wait": "#presentSites", "t": 120}], then=[{"hl": "#pxExp"}]),
@@ -428,70 +478,84 @@ LIMITS = """<div class="k">ACRE <span>AI</span> · WHAT THIS IS, AND IS NOT</div
  <div class="col n"><b>Not claimed</b><ul><li>No score, rank or recommendation; no feasibility finding; no clean-title claim.</li><li>Oil, gas and mineral rights are outside this demonstration.</li></ul></div>
 </div>"""
 END = f"""<div class="k">ACRE <span>AI</span> · CENTRAL TEXAS</div><div class="rule" style="margin-top:26px"></div>
-<h1>Sixteen counties today. All 254, from sovereignty, as the records arrive.</h1>
+<h1>{words_n(N_REGION).capitalize()} counties today. All 254, from sovereignty, as the records arrive.</h1>
 <div class="fine">{FINE}</div>"""
-scenes.append({"id": "limits", "chapter": [10, "Limits", "What the demonstration shows, and what it does not claim"], "tag": ["SUMMARY", True], "lines": [
+scenes.append({"id": "limits", "chapter": [4 + len(DEEP) + 3, "Limits", "What the demonstration shows, and what it does not claim"], "tag": ["SUMMARY", True], "lines": [
     L("What this demonstration is: a screen of the public record, every figure with its source and date.", do=[{"unhl": 1}, {"card": LIMITS}]),
     L("What is still open on every tract: title, survey, legal access, the providers' will-serve letters, permits and the engineering studies."),
     L("What it does not claim: a score, a ranking, a recommendation, a feasibility finding or a clean title."),
 ]})
 scenes.append({"id": "close", "band": "Close", "lines": [
-    L("Sixteen counties today. Acre AI is acquiring the official records of all 254 Texas counties, back to sovereignty, and will carry them up to date as they arrive.", do=[{"card": END}]),
+    L(f"{words_n(N_REGION).capitalize()} counties today. Acre AI is acquiring the official records of all 254 Texas counties, back to sovereignty, and will carry them up to date as they arrive.", do=[{"card": END}]),
     L("Thank you for watching."),
 ]})
 
-json.dump({"voice": "af_heart", "speed": 1.0, "title": "Acre AI: land for subdivision in sixteen Central Texas counties", "chapters": 10, "warm": warm, "start": "#/home",
+json.dump({"voice": "af_heart", "speed": 1.0, "title": f"Acre AI: land for subdivision, {MIN:,} acres and more in {words_n(N_REGION)} Central Texas counties", "chapters": 7 + len(DEEP), "warm": warm, "start": "#/home",
            "order": {"main": [x["id"] for x in scenes]}, "scenes": scenes}, open(os.path.join(HERE, "narration.json"), "w"), indent=1)
 words = sum(len(l["say"].split()) for x in scenes for l in x["lines"])
 print("full:", len(scenes), "scenes,", sum(len(x["lines"]) for x in scenes), "lines,", words, "words, about", round(words / 2.55 / 60, 1), "min of speech")
 
 # ================================================================== the short film
-kf = tract("Kendall", "1-0166-0174-0133"); ko, kg = kf["o"], kf["g"]
+c0, a0 = DEEP[0]
+kf = tract(c0, a0); ko, kg = kf["o"], kf["g"]
+k_ccn = named(ko.get("water_ccn"))
+
+
+def one_liner(c, a):
+    o = tract(c, a)["o"]; w = named(o.get("water_ccn"))
+    j = jur(o).split(",")[0]
+    return f"{c}: {ac(o.get('acres') or 0)} acres, {j}" + (f", inside {title(w)}'s water service area." if w else ".")
+
+
+TOUR_S = [(t["county"], t["apn"]) for t in SEL["tracts"] if [t["county"], t["apn"]] != [c0, a0]]
+TOUR_S = sorted(TOUR_S, key=lambda x: -(tract(*x)["o"].get("acres") or 0))[:4]
 short = [
     {"id": "s_open", "band": "Acre AI · Central Texas", "lines": [
-        L("Acre AI, recorded live: land for subdivision in sixteen Central Texas counties, from the public record.", do=[{"card": TITLE}]),
+        L(f"Acre AI, recorded live: land for subdivision, tracts of {MIN:,} acres and more, in {words_n(N_REGION)} Central Texas counties, from the public record.", do=[{"card": TITLE}]),
         L("No scores and no recommendations: facts with their sources. Oil, gas and mineral rights are outside this film.")]},
     {"id": "s_records", "chapter": [1, "County records", "All 254 Texas counties, back to sovereignty: in progress"], "tag": ["THE ACQUISITION · IN PROGRESS", True], "lines": [
         L("Acre AI is acquiring the official public records of all 254 Texas counties, back to sovereignty for each county.",
           do=[{"card": None}, {"go": "#/home", "wait": ".present-records"}, {"scroll": ".present-records", "off": 260}, {"hl": ".present-records"}]),
         L("The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county."),
-        L("What each clerk can deliver varies, and the sixteen counties in this film are not in the records desk yet.")]},
-    {"id": "s_region", "chapter": [2, "The region and the search", "Sixteen counties; a sentence becomes an inventory"], "tag": ["LIVE · CENSUS TIGER · STRATMAP 2026", True], "lines": [
-        L("Sixteen counties on the Census Bureau's boundaries, and one tract followed in each, chosen by facts alone.",
+        L(f"What each clerk can deliver varies, and the {words_n(N_REGION)} counties in this film are not in the records desk yet.")]},
+    {"id": "s_region", "chapter": [2, "The region and the search", f"{words_n(N_REGION).capitalize()} counties; tracts of {MIN:,} acres and more"], "tag": ["LIVE · CENSUS TIGER · STRATMAP 2026", True], "lines": [
+        L(f"{words_n(N_REGION).capitalize()} counties on the Census Bureau's boundaries, and {words_n(N_TRACTS)} tracts of {MIN:,} acres or more, one in each county that has one, chosen by facts alone.",
           do=[{"unhl": 1}, {"go": "#/map", "wait": "#regionMap canvas"}, {"zz": 2.5}], then=[{"hl": "#regionMap"}]),
-        L(f"Each point is tested against the county lines; all sixteen fall inside the county the appraisal district names.",
+        L(f"The other {words_n(len(SEL.get('gaps', [])))} counties have no tract that large, or only ones that carry subjects this film leaves out; the table names each.",
+          then=[{"scroll": f".card|{MIN:,}+ ac tracts", "off": 120}, {"hl": f".card|{MIN:,}+ ac tracts"}]),
+        L(f"Each point is tested against the county lines; all {words_n(N_TRACTS)} fall inside the county the appraisal district names.",
           then=[{"scroll": ".card|County check", "off": 120}, {"hl": ".card|County check"}]),
-        L(f"Ask for a residential subdivision of 500 acres or more in those counties, and {matched:,} tracts meet it: listed by county and size, never ranked.",
+        L(f"Ask for a residential subdivision of {MIN:,} acres or more in those counties, and {matched:,} tracts meet it: listed by county and size, never ranked.",
           do=[{"unhl": 1}, {"go": "#/search/" + ASK.replace(" ", "%20").replace(",", "%2C"), "wait": "#factRows table", "t": 300}], then=[{"hl": ".funnel"}])]},
-    {"id": "s_tract", "chapter": [3, "One tract", "Kendall County · Boerne's ETJ"], "tag": ["LIVE · KENDALL COUNTY", True], "lines": [
-        L(f"One of them, in Kendall County, in Boerne's extraterritorial jurisdiction: {ac(ko['acres'])} acres, measured on its own outline.",
-          do=[{"unhl": 1}, {"go": site_hash("Kendall", "1-0166-0174-0133"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 0.6}],
+    {"id": "s_tract", "chapter": [3, "One tract", f"{c0} County · " + ("inside a public water service area" if k_ccn else jur(ko).split(",")[0])], "tag": [f"LIVE · {c0.upper()} COUNTY", True], "lines": [
+        L(f"One of them, in {c0} County, {jur(ko).split(',')[0]}: {ac(ko['acres'])} acres on the roll, measured on its own outline.",
+          do=[{"unhl": 1}, {"go": site_hash(c0, a0), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 0.6}],
           then=[{"hl": ".hero"}, {"at": 4.5, "scroll": "#aerialCard", "off": 70}, {"hl": "#aerialCard"}]),
         L(f"Floodplain, wetlands, grade and corridors taken out leave {n1(kg['net_developable_acres'])} net developable acres, before setbacks or streets.",
           do=[{"unhl": 1}, {"waitjs": "document.querySelector('#geomBody table')", "t": 240}, {"scroll": "#geomCard", "off": 70}], then=[{"hl": "#geomBody table"}]),
-        L("Frontage: " + join([f"{ft} feet on {rd.strip()}" for ft, rd in (frontage(kf["gf"]) or [])[:2]]) + ", mapped beside the boundary. Legal access is the title company's question.",
-          then=[{"hl": "#geomBody li|road frontage"}]),
+        L(("Frontage: " + join([f"{ft} feet on {rd.strip()}" for ft, rd in (frontage(kf["gf"]) or [])[:2]]) + ", mapped beside the boundary. Legal access is the title company's question.")
+          if frontage(kf["gf"]) else "No mapped public road runs beside the boundary: legal access is the title company's question.",
+          then=[{"hl": "#geomBody li|road frontage"} if frontage(kf["gf"]) else {"hl": "#geomBody .t"}]),
         L("The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.", do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]),
-        L(f"Water: no certificated provider here; the {ko.get('aquifer')} aquifer, in the {ko.get('gcd')}, whose rules and drillers' reports are on the page.",
+        L((f"Water: inside {title(k_ccn)}'s service area, which is an obligation to serve the area, not a commitment to this tract; the {ko.get('aquifer')} aquifer underneath." if k_ccn else
+           f"Water: no certificated provider here; the {ko.get('aquifer')} aquifer, in the {ko.get('gcd')}, whose rules and drillers' reports are on the page."),
           do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]),
         L("The water desk adds the drillers' reports around the tract, the aquifer's trend across the county and the State Water Plan's projections, each with its source.",
-          do=[{"unhl": 1}, {"go": "#/records/tract/Kendall/1-0166-0174-0133/water", "wait": "#wtTiles", "t": 300}, {"zz": 1.2}], then=[{"hl": "#wtTiles"}]),
-        L("Back on the page: power and internet, schools and services, market and values, lot arithmetic, development allowances and the entitlement timeline.",
-          do=[{"unhl": 1}, {"go": site_hash("Kendall", "1-0166-0174-0133"), "wait": SITE_WAIT, "t": 300}, {"scroll": "#powerCard", "off": 70}], then=[{"at": 3, "scroll": "#lotCard", "off": 70}, {"hl": "#lotCard"}]),
+          do=[{"unhl": 1}, {"go": f"#/records/tract/{c0.replace(' ', '%20')}/{a0}/water", "wait": "#wtTiles", "t": 300}, {"zz": 1.2}], then=[{"hl": "#wtTiles"}]),
+        L("Back on the page: power and internet, schools and services, market and values, lot arithmetic and the entitlement timeline.",
+          do=[{"unhl": 1}, {"go": site_hash(c0, a0), "wait": SITE_WAIT, "t": 300}, {"scroll": "#powerCard", "off": 70}], then=[{"at": 3, "scroll": "#lotCard", "off": 70}, {"hl": "#lotCard"}]),
         L("And a fact memo that writes it all down, with no score and no recommendation in it.", do=[{"unhl": 1}, {"top": 1}], then=[{"hl": "#btnReport"}])]},
-    {"id": "s_tour", "chapter": [4, "Every county", "The same page for each of the sixteen"], "tag": ["LIVE · CENTRAL TEXAS", True], "lines": [
-        L("The same page for every tract: Lampasas, inside a public water service area.",
-          do=[{"unhl": 1}, {"go": site_hash("Lampasas", "20598-010-000-00"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}]),
-        L("Bell, in Killeen's jurisdiction.", do=[{"go": site_hash("Bell", "115770"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}]),
-        L("Kerr, in Kerrville's jurisdiction, with the City of Kerrville's water service.", do=[{"go": site_hash("Kerr", "0178-0147-014001"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}]),
-        L("Burnet, inside Kempner's water supply corporation.", do=[{"go": site_hash("Burnet", "B0584-0000-00002-000"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}]),
-        L("Compare puts any of them side by side, fact for fact, with no ranking.", do=[{"js": f"localStorage.setItem('acre.compare', {json.dumps(CMP)})"}, {"go": "#/compare", "wait": "#view table", "t": 300}], then=[{"hl": "#view table"}]),
-        L("And all sixteen side by side in one project, ready to export with a fact memo for each.", do=[{"go": f"#/project/{PROJECT}", "wait": "#presentSites", "t": 120}], then=[{"hl": "#presentSites"}])]},
+    {"id": "s_tour", "chapter": [4, "Every county", f"The same page for each of the {words_n(N_TRACTS)}"], "tag": ["LIVE · CENTRAL TEXAS", True], "lines":
+        [L("The same page for every tract. " + one_liner(*TOUR_S[0]),
+           do=[{"unhl": 1}, {"go": site_hash(*TOUR_S[0]), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}])]
+        + [L(one_liner(c, a), do=[{"go": site_hash(c, a), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}], then=[{"hl": ".hero"}]) for c, a in TOUR_S[1:]]
+        + [L("Compare puts any of them side by side, fact for fact, with no ranking.", do=[{"js": f"localStorage.setItem('acre.compare', {json.dumps(CMP)})"}, {"go": "#/compare", "wait": "#view table", "t": 300}], then=[{"hl": "#view table"}]),
+           L(f"And all {words_n(N_TRACTS)} side by side in one project, ready to export with a fact memo for each.", do=[{"go": f"#/project/{PROJECT}", "wait": "#presentSites", "t": 120}], then=[{"hl": "#presentSites"}])]},
     {"id": "s_close", "band": "Close", "lines": [
         L("Every figure with its source; every gap named. Title, survey, access and the providers' answers are still to come on every tract.", do=[{"unhl": 1}, {"card": LIMITS}]),
-        L("Sixteen counties today; all 254, back to sovereignty, as the county records arrive.", do=[{"card": END}])]},
+        L(f"{words_n(N_REGION).capitalize()} counties today; all 254, back to sovereignty, as the county records arrive.", do=[{"card": END}])]},
 ]
-json.dump({"voice": "af_heart", "speed": 1.0, "title": "Acre AI: Central Texas in four minutes", "chapters": 4, "warm": ["Kendall|1-0166-0174-0133", "Lampasas|20598-010-000-00", "Bell|115770", "Kerr|0178-0147-014001", "Burnet|B0584-0000-00002-000"],
+json.dump({"voice": "af_heart", "speed": 1.0, "title": "Acre AI: Central Texas in four minutes", "chapters": 4, "warm": [f"{c0}|{a0}"] + [f"{c}|{a}" for c, a in TOUR_S],
            "start": "#/home", "order": {"short": [x["id"] for x in short]}, "scenes": short}, open(os.path.join(HERE, "narration_short.json"), "w"), indent=1)
 words = sum(len(l["say"].split()) for x in short for l in x["lines"])
 print("short:", len(short), "scenes,", sum(len(x["lines"]) for x in short), "lines,", words, "words, about", round(words / 2.55 / 60, 1), "min of speech")

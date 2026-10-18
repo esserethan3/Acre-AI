@@ -7,7 +7,7 @@ easements stay in. Unset the variable and restart, and the portal is as it was.
 
 | File | Does |
 |---|---|
-| `selection.json` | The rule the sixteen tracts were chosen by (facts only, no score read) and why each one |
+| `selection.json` | The rule the seven tracts were chosen by (2,500 acres or more by the roll or the tract's own outline; facts only, no score read), why each one, and why each of the other eleven counties has none |
 | `build_narration.py` | Writes both narration files from the running portal: every figure a caption states is read from the portal's own responses in the presentation mode |
 | `narration.json` | The full film, scene by scene: `cap` is the caption, `say` what the voice reads |
 | `narration_short.json` | The short film |
@@ -23,9 +23,11 @@ easements stay in. Unset the variable and restart, and the portal is as it was.
 ACRE_PRESENTATION=developer ACRE_PORTAL_DB=/tmp/ctx/portal.sqlite ACRE_REPORTS=/tmp/ctx/reports \
   python3 platform/portal/app.py --port 8320 --no-bootstrap &
 
-# 2. the demonstration project (the sixteen tracts in selection.json) — once, through the API:
+# 2. the demonstration project (the seven tracts in selection.json) — once, through the API:
 #    POST /api/projects {"name": "Central Texas subdivision demonstration", ...}
 #    POST /api/projects/<id>/sites {"sites": [{"county": ..., "apn": ...}, ...]}
+#    POST /api/searches {"text": <the film's search sentence>, "project_id": <id>, "monitor": true}, then POST /api/searches/<sid>/run
+#    POST /api/reports {"county": ..., "apn": ...} for each tract (the fact memos the workspace lists)
 
 # 3. the narration, read from the running portal, then the voice (Kokoro, voice af_heart; the model files kokoro-v1.0.onnx and voices-v1.0.bin)
 ACRE_DEMO_PASSWORD=... python3 platform/video/ctx/build_narration.py --project <id>
@@ -49,7 +51,7 @@ ACRE_DEMO_PASSWORD=... python3 platform/video/ctx/deliverables.py /tmp/ctx/deliv
 
 Audio, takes and the rendered films are build output and stay out of git.
 
-The full film saves one draft verification request (Kendall, to the groundwater district) and one fact memo on camera.
+The full film saves one draft verification request (Lampasas, a will-serve request to the water service area's holder) and one fact memo on camera.
 Before a second take, delete those two rows from the scratch database so the screens show the same state; nothing is
 sent either way. A line that opens a new page waits until the line before it has been spoken, so a screen never changes
 under a sentence about the previous one.
@@ -58,5 +60,6 @@ under a sentence about the previous one.
 
 The tracts are examples chosen by facts, not recommendations. A tract's page is a screen of public layers measured on the
 appraisal district's drawn outline: not a survey, a wetland delineation, a flood study, a title search or a feasibility
-finding. Water service areas are not commitments to serve. Lot counts are arithmetic on net acres, not a lot layout; the
-development allowances are planning ranges, not bids. The county records statement describes work in progress.
+finding. Water service areas are not commitments to serve. Lot counts are arithmetic on net acres, not a lot layout, and carry no
+price: the development allowances' dollar ranges and asking-price bands are left off the property screens, the memos and
+the narration. The county records statement describes work in progress.

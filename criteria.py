@@ -367,6 +367,13 @@ STRATEGIES = {"develop_and_sell_lots": ("score.dsl", "develop-and-sell-lots scor
 # a county has not been stamped it is the polygon, as before. The search, the
 # site page and the memo all read this, and the polygon stays beside it.
 ACRES = 'coalesce("parcel.acquisition_acres", "parcel.gross_acres")'
+# A profile can ask for the larger of the two instead (acres_basis "either"): a tract counts when the district's legal
+# acreage or its drawn outline reaches the floor. The developer presentation uses it, at the developer's request; the
+# page still shows both figures and says when they disagree. An outline more than half again the roll's figure is not
+# counted: past that it is more often a merged or a neighbour's polygon than the account's own drawing (Gillespie's index
+# carries 3,000-5,000-acre polygons for accounts whose own outlines, and rolls, are 500-1,100 acres).
+ACRES_EITHER = ('greatest(coalesce("parcel.acquisition_acres", 0), case when "parcel.acquisition_acres" is null '
+                'or "parcel.gross_acres" <= 1.5 * "parcel.acquisition_acres" then coalesce("parcel.gross_acres", 0) else 0 end)')
 
 
 def acres_of(rec: dict):
@@ -421,14 +428,17 @@ def terms(p: dict) -> list:
     explain route asks each of them about a single parcel, which is how the portal can say why a
     named tract did not come up. NULL is 'unmeasured' and is excluded by a distance cap (a cap must
     be met, not unknown) but kept by a flood cap (no flood layer reads as 0)."""
+    either = p.get("acres_basis") == "either"
+    A = ACRES_EITHER if either else ACRES
+    on = " (the roll's acreage or the drawn outline's)" if either else ""
     p = _numeric_profile(p)
     t: list = [("the parcel has a location in the index", '"location.lon" is not null', None)]
     if p.get("acres_min"):
-        t.append((f'at least {p["acres_min"]:,.0f} acres', f'{ACRES} >= {p["acres_min"]}', ACRES,
-                  f'{p["acres_min"]} - {ACRES}', "acres", p["acres_min"]))
+        t.append((f'at least {p["acres_min"]:,.0f} acres{on}', f'{A} >= {p["acres_min"]}', A,
+                  f'{p["acres_min"]} - {A}', "acres", p["acres_min"]))
     if p.get("acres_max"):
-        t.append((f'no more than {p["acres_max"]:,.0f} acres', f'{ACRES} <= {p["acres_max"]}', ACRES,
-                  f'{ACRES} - {p["acres_max"]}', "acres", p["acres_max"]))
+        t.append((f'no more than {p["acres_max"]:,.0f} acres{on}', f'{A} <= {p["acres_max"]}', A,
+                  f'{A} - {p["acres_max"]}', "acres", p["acres_max"]))
     if p.get("transmission_max_mi"):
         t.append((f'high-voltage transmission within {p["transmission_max_mi"]:g} miles', f'"parcel.grid_hv_m" <= {p["transmission_max_mi"] * MI}', f'"parcel.grid_hv_m" / {MI}',
                   f'"parcel.grid_hv_m" / {MI} - {p["transmission_max_mi"]}', "miles", p["transmission_max_mi"]))
@@ -713,9 +723,10 @@ def by_county(p: dict, con=None, index_dir: str = INDEX, top: int = 40) -> dict:
     to look, not which parcel to buy."""
     con = con or connect(index_dir)
     where = where_sql(p)
+    A = ACRES_EITHER if p.get("acres_basis") == "either" else ACRES
     rows = con.execute(
-        f'select county, count(*) as n, median({ACRES}) as acres, median("parcel.grid_hv_m") as hv_m, '
-        f'max({ACRES}) as acres_max from parcels where {where} group by county order by n desc, county'
+        f'select county, count(*) as n, median({A}) as acres, median("parcel.grid_hv_m") as hv_m, '
+        f'max({A}) as acres_max from parcels where {where} group by county order by n desc, county'
     ).fetchall()
     out = [{"county": r[0], "matched": int(r[1]), "acres_median": round(r[2], 1) if r[2] is not None else None,
             "transmission_median_mi": round(r[3] / MI, 1) if r[3] is not None else None,

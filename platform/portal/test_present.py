@@ -61,7 +61,23 @@ check(lot is not None and all(k not in lot["products"][0] for k in ("verdict", "
 m = present.lot_scenarios(dict(site, county="Kendall", geometry={"gross_acres": 981.7, "net_developable_acres": 826.7}))
 check(m is not None and m["net_acres"] == 826.7 and [p["lots"] for p in m["products"]] == [147, 76],
       "on a measured outline the lots are worked on the usable-acreage card's net acres, by the engine's own street rule")
-check(m is not None and all(k not in p for p in m["products"] for k in ("verdict", "score", "required_price", "sellout_months")), "still no verdict, score, required price or pace")
+check(m is not None and all(k not in p for p in m["products"] for k in ("verdict", "score", "required_price", "sellout_months", "evidence_low", "evidence_high")),
+      "still no verdict, score, required price, pace or asking-price range")
+g = present.lot_scenarios({"strategy_scores": {"develop_and_sell_lots": {"lots": {"products": [{"product": "5ac", "skipped": "5-acre lots are below the legal minimum 6 ac"}, {"product": "10ac", "lots": 1}]}}},
+                           "geometry": {"gross_acres": 3098.1, "net_developable_acres": 2517.8}})
+check(g is not None and [p["product"] for p in g["products"]] == ["10ac"] and g["left_out"] == ["5-acre lots are below the legal minimum 6 ac"],
+      "a lot size under the county's minimum is left out, and the card says why")
+check(present.clean_text("Electric service request (10 MW) and the distribution or transmission study") == "Electric service request and the distribution or transmission study",
+      "the default target's assumed load leaves the timeline")
+check(present.clean_text("a 10 MW load ordinarily interconnects at 69 kV or above") is None
+      and present.clean_text("Open the load-interconnection conversation with Pedernales Electric Coop, Inc: 10 MW, target energisation year") is None,
+      "a line that rests on the assumed load is dropped")
+check("budget" not in present.scrub_dict({"budget": {"lines": [{"label": "Land acquisition", "low": 1, "high": 2}]}, "acres": 3000}),
+      "the development allowances' dollar ranges leave the property payload")
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+import memo  # noqa: E402
+h = memo.facts_html({"county": "Mason", "apn": "1", "overview": {"acres": 2600}, "budget": {"lines": [{"label": "Land acquisition", "low": 1, "high": 2}]}}, {"name": "w"})
+check("Planning allowances" not in h and "Land acquisition" not in h, "the fact memo carries no allowances section")
 
 print("the records desk")
 check(present.scrub_response({"wells": [1], "laterals": [2], "tract_rings": [[0]]}, "/api/records/tract/Kerr/1/wells") == {"wells": [], "tract_rings": [[0]]},
@@ -85,6 +101,15 @@ check(present.county_at(-98.736, 29.79)[0] == "Kendall", "a point near Boerne is
 r = present.region([{"county": "Bell", "apn": "x", "lon": -98.736, "lat": 29.79}], {"Bell": 54})
 check(len(r["counties"]["features"]) == len(present.REGION) and r["sites"][0]["matches"] is False, "every region county drawn; a site outside its county is flagged")
 check("254" in present.RECORDS_NOTE and "under way" in present.RECORDS_NOTE, "the records statement says the work is in progress")
+
+import criteria as cr  # noqa: E402
+if os.path.isdir(cr.INDEX):                                   # the local index of large tracts, where this host has one
+    print("the region's counts")
+    _p = dict(cr.parse("residential subdivision of 2,500 acres or more in Mason, Blanco and Bell counties"), acres_basis="either")
+    _con = cr.connect()
+    _list, _by = cr.facts_list(_p, _con, limit=10000), cr.by_county(_p, _con)
+    check(sum(c["matched"] for c in _by["counties"]) == _list["matched"],
+          "the county-by-county counts add up to the list, on the same acreage basis (the roll's or the drawn outline's)")
 
 print("all presentation checks passed" if not FAILS else f"{len(FAILS)} FAILED")
 sys.exit(1 if FAILS else 0)

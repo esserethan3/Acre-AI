@@ -46,8 +46,9 @@ SCORE_KEYS = frozenset({
 KEEP_VERDICT = frozenset({"timeline"})
 # fact-line topics that are oil, gas or mineral subjects
 # Blocks built for other kinds of project that the presentation page never draws: industrial tax incentives (abatements,
-# JETI), wholesale power-price economics, and the comparison against the residual land value.
-OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", "against_residual"})
+# JETI), wholesale power-price economics, and the comparison against the residual land value. And the development
+# allowances' dollar ranges, which developers read as a verdict on the tract: they stay off the property screens.
+OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", "against_residual", "budget"})
 OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeline", "rrc", "rrc_wells", "oil_gas", "mix_ercot",
                          "pay_zones", "permits", "laterals", "wells_rrc", "mineral", "minerals", "royalty"})
 OILGAS = re.compile(
@@ -62,7 +63,11 @@ _FRAGMENTS = [re.compile(p, re.I) for p in (
     r",\s*RRC pipelines(?: in service)?", r"RRC pipelines(?: in service)?,\s*", r",\s*RRC wells(?:, laterals)?(?: and pipelines)?",
     r",\s*the Railroad Commission's wells(?:, laterals)?(?: and pipelines)?", r",\s*pipelines", r"\s*and RRC pipelines",
     r",\s*pipeline corridors", r"\s*and the (?:transmission and )?pipeline corridors", r"\s*and pipeline", r",\s*a pipeline(?= or)",
-    r";\s*residual land value[^;]*", r"residual land value[^;]*(?:;\s*|$)")]
+    r";\s*residual land value[^;]*", r"residual land value[^;]*(?:;\s*|$)",
+    r"\s*\(\d+(?:\.\d+)? MW\)")]                                  # the assumed load of the default target, not a fact of the tract
+
+
+_LOAD = re.compile(r"\b\d+(?:\.\d+)? MW\b")       # a load stated in MW is the default target's assumption (10 MW), never a fact of the tract
 
 
 def clean_text(s: str) -> str | None:
@@ -70,7 +75,7 @@ def clean_text(s: str) -> str | None:
     t = s
     for f in _FRAGMENTS:
         t = f.sub("", t)
-    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
+    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t) or _LOAD.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
         return None
     return t
 
@@ -254,7 +259,11 @@ def checklist(site: dict) -> list[dict]:
 # ------------------------------------------------------------------ the region --
 # The counties a presentation is about, in the order the overview lists them (ACRE_PRESENT_REGION, comma list).
 REGION = [c.strip() for c in (os.environ.get("ACRE_PRESENT_REGION") or
-          "Erath,Comanche,Hamilton,Mills,San Saba,Brown,McCulloch,Mason,Menard,Kimble,Kerr,Kendall,Lampasas,Burnet,Blanco,Bell").split(",") if c.strip()]
+          "Erath,Comanche,Hamilton,Mills,San Saba,Brown,McCulloch,Mason,Menard,Kimble,Kerr,Kendall,Lampasas,Burnet,Blanco,Bell,Llano,"
+          "Gillespie").split(",") if c.strip()]
+# The smallest tract the presentation is about (ACRE_PRESENT_MIN_ACRES): a tract counts when the district's legal acreage or
+# its drawn outline reaches it, as the developer asked; the pages show both figures and say when they disagree.
+MIN_ACRES = float(os.environ.get("ACRE_PRESENT_MIN_ACRES") or 2500)
 BOUNDARIES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "boundaries", "tx_counties.geojson")
 _SHAPES: dict | None = None
 
@@ -294,7 +303,7 @@ def region(sites: list[dict], inventory: dict) -> dict:
             continue
         g, gj, fips = sh[c]
         rp = g.representative_point()
-        feats.append({"type": "Feature", "geometry": gj, "properties": {"name": c, "fips": fips, "tracts_500": inventory.get(c),
+        feats.append({"type": "Feature", "geometry": gj, "properties": {"name": c, "fips": fips, "tracts_min": inventory.get(c),
                       "label_lon": round(rp.x, 4), "label_lat": round(rp.y, 4)}})
     placed = []
     for s in sites:
@@ -303,7 +312,7 @@ def region(sites: list[dict], inventory: dict) -> dict:
             continue
         found, edge = county_at(float(s["lon"]), float(s["lat"]))
         placed.append({**s, "found_in": found, "matches": found == s.get("county"), "edge_m": edge})
-    return {"counties": {"type": "FeatureCollection", "features": feats}, "region": REGION, "sites": placed,
+    return {"counties": {"type": "FeatureCollection", "features": feats}, "region": REGION, "min_acres": MIN_ACRES, "sites": placed,
             "source": "US Census TIGERweb county boundaries (data/boundaries/tx_counties.geojson, simplified to 20 m)",
             "note": "Each site's point is tested against the county boundaries; a point within about 20 m of a line is "
                     "inside the simplification band and is checked against the appraisal district's own county."}
@@ -337,27 +346,17 @@ def _lots_on(net: float, lot_ac: float, row_ft: float) -> dict | None:
     return {"lot_acres": lot_ac, "lots": n, "street_row_acres": round(row_ac, 1), "row_width_ft": row_ft, "street_centreline_lf": round(lf)} if n else None
 
 
-def _price_bands(county: str) -> dict:
-    try:
-        from landfinance import LOT_PRICE_EVIDENCE           # the repository root is on the portal's path
-    except Exception:
-        return {}
-    return LOT_PRICE_EVIDENCE.get(county) or {}
-
-
 def lot_scenarios(site: dict) -> dict | None:
     """Lot-yield arithmetic for the tract, without the model's verdict, score or required price: lots by product,
-    street right-of-way and length, and the asking-price evidence the engine holds. The acres are the usable-acreage
+    street right-of-way and length; no prices (asking-price ranges stay off the property screens). The acres are the usable-acreage
     card's own (net developable on the measured outline) wherever that measurement exists, so the page shows one net
     figure; otherwise the engine's lot test is read as it stands. A product the engine set aside (under the county's
     minimum lot size) stays out. None when neither exists."""
     lots = ((site.get("strategy_scores") or {}).get("develop_and_sell_lots") or {}).get("lots") or {}
     prods = lots.get("products") or []
-    keep = ("product", "lot_acres", "lots", "street_row_acres", "row_width_ft", "street_centreline_lf",
-            "evidence_low", "evidence_high", "evidence_note")
+    keep = ("product", "lot_acres", "lots", "street_row_acres", "row_width_ft", "street_centreline_lf")
     note = ("Planning arithmetic on the net developable acres: lots of each size after a street right-of-way. Not a lot "
-            "layout, an appraisal or a pro forma; the prices are asking prices, not closed sales, and how fast lots sell is "
-            "left to a market absorption study.")
+            "layout, an appraisal or a pro forma; prices and how fast lots sell are left to a market study.")
     g = site.get("geometry") or {}
     net, gross = g.get("net_developable_acres"), g.get("gross_acres")
     if not net:
@@ -366,9 +365,8 @@ def lot_scenarios(site: dict) -> dict | None:
             return None
         return {"gross_acres": lots.get("gross_acres"), "net_acres": lots.get("net_acres"), "basis": "the engine's lot test",
                 "products": [{k: p.get(k) for k in keep} for p in made], "note": note}
-    set_aside = {p.get("product") for p in prods if p.get("skipped") and "minimum" in str(p.get("skipped"))}
+    set_aside = {p.get("product"): str(p["skipped"]) for p in prods if p.get("skipped") and "minimum" in str(p.get("skipped"))}
     row_ft = next((float(p["row_width_ft"]) for p in prods if p.get("row_width_ft")), 60.0)
-    bands = _price_bands(str(site.get("county") or ""))
     out = []
     for key, ac in LOT_SIZES:
         if key in set_aside:
@@ -376,11 +374,9 @@ def lot_scenarios(site: dict) -> dict | None:
         r = _lots_on(float(net), ac, row_ft)
         if not r:
             continue
-        b = bands.get(key)
-        r.update(product=key, evidence_low=b[0] if b else None, evidence_high=b[1] if b else None,
-                 evidence_note=(b[3] + " — asking prices, not closed sales") if b else None)
+        r.update(product=key)
         out.append(r)
     if not out:
         return None
     return {"gross_acres": gross, "net_acres": net, "basis": "the measured outline (the usable-acreage card)",
-            "products": out, "note": note}
+            "products": out, "note": note, "left_out": [set_aside[k] for k, _ in LOT_SIZES if k in set_aside]}

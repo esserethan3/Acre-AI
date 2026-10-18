@@ -121,6 +121,11 @@ def main() -> None:
           and any("legal area is 423.0 acres, 60% below the drawn outline" in f and "a survey settles" in f for f in _oj["facts"])
           and not any("may be a neighbour" in f for f in _oj["facts"]),
           "outline.json carries the polygon, its own measured area, and the DISTRICT'S LEGAL AREA as the cross-check — the roll cannot be the check, being this polygon's own GIS_AREA: " + str(_oj["facts"]))
+    _sq2 = lambda x, y, d, cw=True: ([[x, y], [x, y + d], [x + d, y + d], [x + d, y], [x, y]] if cw else [[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]])
+    _one = _ol.drawn_acres([_sq2(-98, 30, 0.01)])
+    check(abs(_ol.drawn_acres([_sq2(-98, 30, 0.01), _sq2(-97.9, 30, 0.01)]) - 2 * _one) < 0.5
+          and abs(_ol.drawn_acres([_sq2(-98, 30, 0.01), _sq2(-97.997, 30.003, 0.004, cw=False)]) - 0.84 * _one) < 0.5,
+          "an outline in two pieces adds both (each outer ring winds clockwise); a hole, wound the other way, is taken out")
     _oc = json.load(open(_ol.paths("Bell", "DEMO-1")))
     check("OWNER_NAME" not in json.dumps(_oc) and "SOMEONE" not in json.dumps(_oc) and "Main" not in json.dumps(_oc) and _oc["prop_id"] == "DEMO-1",
           "the outline cache keeps the id, the areas and the rings — never the owner's name or addresses")

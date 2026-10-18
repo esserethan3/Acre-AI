@@ -1652,7 +1652,6 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
                          (f"<p>{gates['n']} cited rule items for {_esc(county)} County; {gates.get('unverified', 0)} not yet verified.</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"
                           if gates.get("n") else "<p class=mute>No county rule set on file.</p>") + _encumbrances_html(site) + _timeline_html(site)),
                         ("Values and taxes", _values_html(site) or "<p class=mute>No value records on file.</p>"),
-                        ("Planning allowances", _budget_html({**site, "residual": {}})),
                         ("Requests, research and documents", (_verifications_html(site) + _research_html(site) + _dataroom_html(site)) or "<p class=mute>No request, research item or document on file.</p>"),
                         ("Outstanding diligence", "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or []) + "</ol>"),
                         ("Next actions", "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or []) + "</ol>"),

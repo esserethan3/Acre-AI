@@ -32,6 +32,13 @@ def _digits(s) -> str:
     return re.sub(r"[^0-9]", "", str(s or ""))
 
 
+def _is_account(result: dict, want: str) -> bool:
+    """The polygon carries the account's number: as its PROP_ID, or as its GEO_ID, which is the number some
+    districts (Gillespie's "A0511-0023-000000-00") key their roll by."""
+    a = result.get("attributes") or {}
+    return bool(want) and want in (_digits(a.get("PROP_ID")), _digits(a.get("GEO_ID")))
+
+
 def identify(lon: float, lat: float) -> list[dict]:
     """The parcels under the point, attributes and rings, straight from the service."""
     d = 0.002
@@ -63,6 +70,7 @@ def identify_envelope(x0: float, y0: float, x1: float, y1: float) -> list[dict]:
 
 
 IDENTIFY_CAP = 2000
+NEAR_DEG = 0.03                                             # about two miles each way round the roll's point
 
 
 def polygons_in(x0: float, y0: float, x1: float, y1: float, depth: int = 0) -> list[dict]:
@@ -88,13 +96,13 @@ def pick(results: list[dict], apn: str, lon: float, lat: float) -> dict | None:
     """The result whose id matches the account by its digits; else the one
     whose rings hold the centroid; the owner fields never leave here."""
     want = _digits(apn)
-    ranked = sorted(results, key=lambda x: 0 if want and _digits((x.get("attributes") or {}).get("PROP_ID")) == want else 1)
+    ranked = sorted(results, key=lambda x: 0 if _is_account(x, want) else 1)
     for x in ranked:
         rings = (x.get("geometry") or {}).get("rings") or []
         if not rings:
             continue
         a = x.get("attributes") or {}
-        matched = bool(want) and _digits(a.get("PROP_ID")) == want
+        matched = _is_account(x, want)
         if not matched and not inside(rings, lon, lat):
             continue
         gis = _num(a.get("GIS_AREA")); legal = _num(a.get("LEGAL_AREA"))
@@ -105,19 +113,23 @@ def pick(results: list[dict], apn: str, lon: float, lat: float) -> dict | None:
 
 
 def drawn_acres(rings) -> float | None:
-    """The polygon's own geodesic area in acres (outer ring less holes) —
-    measured here, because the service truncates its GIS_AREA field to
-    sixteen characters and a large tract's comes back as '1.76375995002e'."""
+    """The polygon's own geodesic area in acres — measured here, because the
+    service truncates its GIS_AREA field to sixteen characters and a large
+    tract's comes back as '1.76375995002e'. The service's rings say by their
+    winding what they are: an outer ring runs clockwise and a hole counter-
+    clockwise, so a parcel in several pieces adds each piece and takes out each
+    hole (the first ring is not the only outer one)."""
     try:
         from pyproj import Geod
     except ImportError:
         return None
     g = Geod(ellps="WGS84"); total = 0.0
-    for i, ring in enumerate(rings):
+    for ring in rings:
         if len(ring) < 4:
             continue
         area, _ = g.polygon_area_perimeter([c[0] for c in ring], [c[1] for c in ring])
-        total += abs(area) * (-1 if i else 1)
+        total -= area                                   # pyproj's area is positive counter-clockwise: an outer ring adds, a hole takes out
+    total = abs(total)                                  # a source that winds the other way round still has its pieces and holes apart
     return round(total / SQM_PER_ACRE, 2) if total > 0 else None
 
 
@@ -153,7 +165,10 @@ def cached(county: str, apn: str, root: str | None = None) -> dict | None:
     p = paths(county, apn, root)
     if os.path.exists(p):
         with open(p, encoding="utf-8") as fh:
-            return json.load(fh)
+            o = json.load(fh)
+        if o and o.get("rings"):                            # an outline cached before the pieces were added up is read right
+            o["drawn_acres"] = drawn_acres(o["rings"])
+        return o
     return None
 
 
@@ -164,7 +179,17 @@ def fetch(county: str, apn: str, lon: float, lat: float, root: str | None = None
     if hit:
         return hit
     try:
-        o = pick(identify(lon, lat), apn, lon, lat)
+        res = identify(lon, lat)
+        if not any(_is_account(x, _digits(apn)) for x in res):
+            # The roll's point can fall outside the tract (a ranch drawn round a neighbour, a centroid off a long
+            # strip): look a little wider for the polygon that carries the account's own number before settling
+            # for the one under the point.
+            try:
+                near = [x for x in identify_envelope(lon - NEAR_DEG, lat - NEAR_DEG, lon + NEAR_DEG, lat + NEAR_DEG) if _is_account(x, _digits(apn))]
+            except Exception:
+                near = []
+            res = near + res
+        o = pick(res, apn, lon, lat)
     except Exception:
         return None
     if not o:

@@ -4,11 +4,11 @@
  "title": "Acre AI: Central Texas in four minutes",
  "chapters": 4,
  "warm": [
-  "Kendall|1-0166-0174-0133",
   "Lampasas|20598-010-000-00",
-  "Bell|115770",
-  "Kerr|0178-0147-014001",
-  "Burnet|B0584-0000-00002-000"
+  "Bell|532672",
+  "Burnet|B0929-0000-00013-000",
+  "Kimble|19353",
+  "Gillespie|A0511-0023-000000-00"
  ],
  "start": "#/home",
  "order": {
@@ -27,11 +27,11 @@
    "band": "Acre AI \u00b7 Central Texas",
    "lines": [
     {
-     "cap": "Acre AI, recorded live: land for subdivision in sixteen Central Texas counties, from the public record.",
-     "say": "Acre A I, recorded live: land for subdivision in sixteen Central Texas counties, from the public record.",
+     "cap": "Acre AI, recorded live: land for subdivision, tracts of 2,500 acres and more, in eighteen Central Texas counties, from the public record.",
+     "say": "Acre A I, recorded live: land for subdivision, tracts of two thousand five hundred acres and more, in eighteen Central Texas counties, from the public record.",
      "do": [
       {
-       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Land for subdivision in sixteen counties, from the public record</h1>\n<div class=\"flow\"><span>Records: all 254 counties</span><span>The region</span><span>Search</span><span>Three walkthroughs</span><span>Every county</span><span>Compare and monitor</span><span>Memos and exports</span><span>Limits</span></div>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Land for subdivision: tracts of 2,500 acres and more in eighteen Central Texas counties</h1>\n<div class=\"flow\"><span>Records: all 254 counties</span><span>The region</span><span>Search</span><span>Three walkthroughs</span><span>Every county</span><span>Compare and monitor</span><span>Memos and exports</span><span>Limits</span></div>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
       }
      ]
     },
@@ -78,8 +78,8 @@
      "say": "The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county."
     },
     {
-     "cap": "What each clerk can deliver varies, and the sixteen counties in this film are not in the records desk yet.",
-     "say": "What each clerk can deliver varies, and the sixteen counties in this film are not in the records desk yet."
+     "cap": "What each clerk can deliver varies, and the eighteen counties in this film are not in the records desk yet.",
+     "say": "What each clerk can deliver varies, and the eighteen counties in this film are not in the records desk yet."
     }
    ]
   },
@@ -88,7 +88,7 @@
    "chapter": [
     2,
     "The region and the search",
-    "Sixteen counties; a sentence becomes an inventory"
+    "Eighteen counties; tracts of 2,500 acres and more"
    ],
    "tag": [
     "LIVE \u00b7 CENSUS TIGER \u00b7 STRATMAP 2026",
@@ -96,8 +96,8 @@
    ],
    "lines": [
     {
-     "cap": "Sixteen counties on the Census Bureau's boundaries, and one tract followed in each, chosen by facts alone.",
-     "say": "Sixteen counties on the Census Bureau's boundaries, and one tract followed in each, chosen by facts alone.",
+     "cap": "Eighteen counties on the Census Bureau's boundaries, and seven tracts of 2,500 acres or more, one in each county that has one, chosen by facts alone.",
+     "say": "Eighteen counties on the Census Bureau's boundaries, and seven tracts of two thousand five hundred acres or more, one in each county that has one, chosen by facts alone.",
      "do": [
       {
        "unhl": 1
@@ -117,8 +117,21 @@
      ]
     },
     {
-     "cap": "Each point is tested against the county lines; all sixteen fall inside the county the appraisal district names.",
-     "say": "Each point is tested against the county lines; all sixteen fall inside the county the appraisal district names.",
+     "cap": "The other eleven counties have no tract that large, or only ones that carry subjects this film leaves out; the table names each.",
+     "say": "The other eleven counties have no tract that large, or only ones that carry subjects this film leaves out; the table names each.",
+     "then": [
+      {
+       "scroll": ".card|2,500+ ac tracts",
+       "off": 120
+      },
+      {
+       "hl": ".card|2,500+ ac tracts"
+      }
+     ]
+    },
+    {
+     "cap": "Each point is tested against the county lines; all seven fall inside the county the appraisal district names.",
+     "say": "Each point is tested against the county lines; all seven fall inside the county the appraisal district names.",
      "then": [
       {
        "scroll": ".card|County check",
@@ -130,14 +143,14 @@
      ]
     },
     {
-     "cap": "Ask for a residential subdivision of 500 acres or more in those counties, and 2,304 tracts meet it: listed by county and size, never ranked.",
-     "say": "Ask for a residential subdivision of five hundred acres or more in those counties, and two thousand three hundred four tracts meet it: listed by county and size, never ranked.",
+     "cap": "Ask for a residential subdivision of 2,500 acres or more in those counties, and 17 tracts meet it: listed by county and size, never ranked.",
+     "say": "Ask for a residential subdivision of two thousand five hundred acres or more in those counties, and seventeen tracts meet it: listed by county and size, never ranked.",
      "do": [
       {
        "unhl": 1
       },
       {
-       "go": "#/search/residential%20subdivision%20of%20500%20acres%20or%20more%20in%20Erath%2C%20Comanche%2C%20Hamilton%2C%20Mills%2C%20San%20Saba%2C%20Brown%2C%20McCulloch%2C%20Mason%2C%20Menard%2C%20Kimble%2C%20Kerr%2C%20Kendall%2C%20Lampasas%2C%20Burnet%2C%20Blanco%20and%20Bell%20counties",
+       "go": "#/search/residential%20subdivision%20of%202%2C500%20acres%20or%20more%20in%20Erath%2C%20Comanche%2C%20Hamilton%2C%20Mills%2C%20San%20Saba%2C%20Brown%2C%20McCulloch%2C%20Mason%2C%20Menard%2C%20Kimble%2C%20Kerr%2C%20Kendall%2C%20Lampasas%2C%20Burnet%2C%20Blanco%2C%20Bell%2C%20Llano%20and%20Gillespie%20counties",
        "wait": "#factRows table",
        "t": 300
       }
@@ -155,22 +168,22 @@
    "chapter": [
     3,
     "One tract",
-    "Kendall County \u00b7 Boerne's ETJ"
+    "Lampasas County \u00b7 inside a public water service area"
    ],
    "tag": [
-    "LIVE \u00b7 KENDALL COUNTY",
+    "LIVE \u00b7 LAMPASAS COUNTY",
     true
    ],
    "lines": [
     {
-     "cap": "One of them, in Kendall County, in Boerne's extraterritorial jurisdiction: 983 acres, measured on its own outline.",
-     "say": "One of them, in Kendall County, in Boerne's extraterritorial jurisdiction: nine hundred eighty-three acres, measured on its own outline.",
+     "cap": "One of them, in Lampasas County, unincorporated: 3,441 acres on the roll, measured on its own outline.",
+     "say": "One of them, in Lampasas County, unincorporated: three thousand four hundred forty-one acres on the roll, measured on its own outline.",
      "do": [
       {
        "unhl": 1
       },
       {
-       "go": "#/site/Kendall/1-0166-0174-0133",
+       "go": "#/site/Lampasas/20598-010-000-00",
        "wait": "#checkCard",
        "t": 300
       },
@@ -197,8 +210,8 @@
      ]
     },
     {
-     "cap": "Floodplain, wetlands, grade and corridors taken out leave 826.7 net developable acres, before setbacks or streets.",
-     "say": "Floodplain, wetlands, grade and corridors taken out leave eight hundred twenty-six point seven net developable acres, before setbacks or streets.",
+     "cap": "Floodplain, wetlands, grade and corridors taken out leave 3,377.5 net developable acres, before setbacks or streets.",
+     "say": "Floodplain, wetlands, grade and corridors taken out leave three thousand three hundred seventy-seven point five net developable acres, before setbacks or streets.",
      "do": [
       {
        "unhl": 1
@@ -219,8 +232,8 @@
      ]
     },
     {
-     "cap": "Frontage: 6,721 feet on Upper Cibolo Creek Rd and 4,618 feet on IH 10, mapped beside the boundary. Legal access is the title company's question.",
-     "say": "Frontage: six thousand seven hundred twenty-one feet on Upper Cibolo Creek Road and four thousand six hundred eighteen feet on Interstate ten, mapped beside the boundary. Legal access is the title company's question.",
+     "cap": "Frontage: 16,389 feet on FM 580 and 1,344 feet on County Road 1139, mapped beside the boundary. Legal access is the title company's question.",
+     "say": "Frontage: sixteen thousand three hundred eighty-nine feet on Farm to Market Road five eighty and one thousand three hundred forty-four feet on County Road eleven thirty-nine, mapped beside the boundary. Legal access is the title company's question.",
      "then": [
       {
        "hl": "#geomBody li|road frontage"
@@ -246,8 +259,8 @@
      ]
     },
     {
-     "cap": "Water: no certificated provider here; the Trinity aquifer, in the Cow Creek GCD, whose rules and drillers' reports are on the page.",
-     "say": "Water: no certificated provider here; the Trinity aquifer, in the Cow Creek groundwater conservation district, whose rules and drillers' reports are on the page.",
+     "cap": "Water: inside Corix Utilities Texas Inc's service area, which is an obligation to serve the area, not a commitment to this tract; the Trinity aquifer underneath.",
+     "say": "Water: inside Corix Utilities Texas Inc's service area, which is an obligation to serve the area, not a commitment to this tract; the Trinity aquifer underneath.",
      "do": [
       {
        "unhl": 1
@@ -271,7 +284,7 @@
        "unhl": 1
       },
       {
-       "go": "#/records/tract/Kendall/1-0166-0174-0133/water",
+       "go": "#/records/tract/Lampasas/20598-010-000-00/water",
        "wait": "#wtTiles",
        "t": 300
       },
@@ -286,14 +299,14 @@
      ]
     },
     {
-     "cap": "Back on the page: power and internet, schools and services, market and values, lot arithmetic, development allowances and the entitlement timeline.",
-     "say": "Back on the page: power and internet, schools and services, market and values, lot arithmetic, development allowances and the entitlement timeline.",
+     "cap": "Back on the page: power and internet, schools and services, market and values, lot arithmetic and the entitlement timeline.",
+     "say": "Back on the page: power and internet, schools and services, market and values, lot arithmetic and the entitlement timeline.",
      "do": [
       {
        "unhl": 1
       },
       {
-       "go": "#/site/Kendall/1-0166-0174-0133",
+       "go": "#/site/Lampasas/20598-010-000-00",
        "wait": "#checkCard",
        "t": 300
       },
@@ -337,7 +350,7 @@
    "chapter": [
     4,
     "Every county",
-    "The same page for each of the sixteen"
+    "The same page for each of the seven"
    ],
    "tag": [
     "LIVE \u00b7 CENTRAL TEXAS",
@@ -345,14 +358,14 @@
    ],
    "lines": [
     {
-     "cap": "The same page for every tract: Lampasas, inside a public water service area.",
-     "say": "The same page for every tract: Lampasas, inside a public water service area.",
+     "cap": "The same page for every tract. Bell: 4,219 acres, unincorporated.",
+     "say": "The same page for every tract. Bell: four thousand two hundred nineteen acres, unincorporated.",
      "do": [
       {
        "unhl": 1
       },
       {
-       "go": "#/site/Lampasas/20598-010-000-00",
+       "go": "#/site/Bell/532672",
        "wait": "#checkCard",
        "t": 300
       },
@@ -368,11 +381,11 @@
      ]
     },
     {
-     "cap": "Bell, in Killeen's jurisdiction.",
-     "say": "Bell, in Killeen's jurisdiction.",
+     "cap": "Burnet: 3,882 acres, unincorporated.",
+     "say": "Burnet: three thousand eight hundred eighty-two acres, unincorporated.",
      "do": [
       {
-       "go": "#/site/Bell/115770",
+       "go": "#/site/Burnet/B0929-0000-00013-000",
        "wait": "#checkCard",
        "t": 300
       },
@@ -388,11 +401,11 @@
      ]
     },
     {
-     "cap": "Kerr, in Kerrville's jurisdiction, with the City of Kerrville's water service.",
-     "say": "Kerr, in Kerrville's jurisdiction, with the City of Kerrville's water service.",
+     "cap": "Kimble: 3,723 acres, unincorporated.",
+     "say": "Kimble: three thousand seven hundred twenty-three acres, unincorporated.",
      "do": [
       {
-       "go": "#/site/Kerr/0178-0147-014001",
+       "go": "#/site/Kimble/19353",
        "wait": "#checkCard",
        "t": 300
       },
@@ -408,11 +421,11 @@
      ]
     },
     {
-     "cap": "Burnet, inside Kempner's water supply corporation.",
-     "say": "Burnet, inside Kempner's water supply corporation.",
+     "cap": "Gillespie: 3,114 acres, unincorporated.",
+     "say": "Gillespie: three thousand one hundred fourteen acres, unincorporated.",
      "do": [
       {
-       "go": "#/site/Burnet/B0584-0000-00002-000",
+       "go": "#/site/Gillespie/A0511-0023-000000-00",
        "wait": "#checkCard",
        "t": 300
       },
@@ -432,7 +445,7 @@
      "say": "Compare puts any of them side by side, fact for fact, with no ranking.",
      "do": [
       {
-       "js": "localStorage.setItem('acre.compare', \"[{\\\"county\\\": \\\"Kendall\\\", \\\"apn\\\": \\\"1-0166-0174-0133\\\"}, {\\\"county\\\": \\\"Lampasas\\\", \\\"apn\\\": \\\"20598-010-000-00\\\"}, {\\\"county\\\": \\\"Bell\\\", \\\"apn\\\": \\\"115770\\\"}]\")"
+       "js": "localStorage.setItem('acre.compare', \"[{\\\"county\\\": \\\"Lampasas\\\", \\\"apn\\\": \\\"20598-010-000-00\\\"}, {\\\"county\\\": \\\"Bell\\\", \\\"apn\\\": \\\"532672\\\"}, {\\\"county\\\": \\\"Gillespie\\\", \\\"apn\\\": \\\"A0511-0023-000000-00\\\"}]\")"
       },
       {
        "go": "#/compare",
@@ -447,8 +460,8 @@
      ]
     },
     {
-     "cap": "And all sixteen side by side in one project, ready to export with a fact memo for each.",
-     "say": "And all sixteen side by side in one project, ready to export with a fact memo for each.",
+     "cap": "And all seven side by side in one project, ready to export with a fact memo for each.",
+     "say": "And all seven side by side in one project, ready to export with a fact memo for each.",
      "do": [
       {
        "go": "#/project/1",
@@ -481,11 +494,11 @@
      ]
     },
     {
-     "cap": "Sixteen counties today; all 254, back to sovereignty, as the county records arrive.",
-     "say": "Sixteen counties today; all two hundred fifty-four back to sovereignty, as the county records arrive.",
+     "cap": "Eighteen counties today; all 254, back to sovereignty, as the county records arrive.",
+     "say": "Eighteen counties today; all two hundred fifty-four back to sovereignty, as the county records arrive.",
      "do": [
       {
-       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Sixteen counties today. All 254, from sovereignty, as the records arrive.</h1>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Eighteen counties today. All 254, from sovereignty, as the records arrive.</h1>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
       }
      ]
     }

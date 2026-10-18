@@ -1032,6 +1032,8 @@ def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int |
     else:
         with _index_lock:
             # the presentation mode lists the tracts that meet the stated requirements by county and acreage, unranked
+            if present.ON:
+                p["acres_basis"] = "either"             # the roll's acreage or the drawn outline's, whichever is larger (present.MIN_ACRES)
             f = cr.facts_list(p, index_con(), limit=10000, index_dir=INDEX) if present.ON else cr.funnel(p, index_con(), limit=limit, index_dir=INDEX)
         _search_cache[key] = {"at": now(), "f": json.loads(json.dumps(f))}
         if len(_search_cache) > 40:
@@ -1488,6 +1490,8 @@ async def search_counties(request: Request):
     if ar:
         p["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
         p["circle"] = list(ar["circle"]) if ar.get("circle") else None
+    if present.ON:
+        p["acres_basis"] = "either"                     # the same basis as the presentation's list (run_search), so the counts agree
     key = json.dumps({k: v for k, v in p.items() if k not in ("understood", "ignored", "text")}, sort_keys=True)
     hit = _counties_cache.get(key)
     t0 = now()
@@ -2674,8 +2678,7 @@ def present_region(request: Request, project: int | None = None):
         if not path:
             continue
         with _index_lock:
-            inv[c] = (index_con().execute('select count(*) from read_parquet(?) where coalesce(try_cast("parcel.acquisition_acres" as double), '
-                                          'try_cast("parcel.gross_acres" as double)) >= 500', (path,)).fetchone() or (0,))[0]
+            inv[c] = (index_con().execute(f'select count(*) from read_parquet(?) where {cr.ACRES_EITHER} >= ?', (path, present.MIN_ACRES)).fetchone() or (0,))[0]
     sites = []
     if project is not None:
         project_for(u, project)

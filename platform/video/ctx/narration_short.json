@@ -1,0 +1,458 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "title": "Acre AI: Central Texas in four minutes",
+ "chapters": 4,
+ "warm": [
+  "Kendall|1-0166-0174-0133",
+  "Lampasas|20598-010-000-00",
+  "Bell|115770",
+  "Kerr|0178-0147-014001",
+  "Burnet|B0584-0000-00002-000"
+ ],
+ "start": "#/home",
+ "order": {
+  "short": [
+   "s_open",
+   "s_records",
+   "s_region",
+   "s_tract",
+   "s_tour",
+   "s_close"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s_open",
+   "band": "Acre AI \u00b7 Central Texas",
+   "lines": [
+    {
+     "cap": "Acre AI, recorded live: land for subdivision in sixteen Central Texas counties, from the public record.",
+     "say": "Acre A I, recorded live: land for subdivision in sixteen Central Texas counties, from the public record.",
+     "do": [
+      {
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Land for subdivision in sixteen counties, from the public record</h1>\n<div class=\"flow\"><span>Records: all 254 counties</span><span>The region</span><span>Search</span><span>Three walkthroughs</span><span>Every county</span><span>Compare and monitor</span><span>Memos and exports</span><span>Limits</span></div>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
+      }
+     ]
+    },
+    {
+     "cap": "No scores and no recommendations: facts with their sources. Oil, gas and mineral rights are outside this film.",
+     "say": "No scores and no recommendations: facts with their sources. Oil, gas and mineral rights are outside this film."
+    }
+   ]
+  },
+  {
+   "id": "s_records",
+   "chapter": [
+    1,
+    "County records",
+    "All 254 Texas counties, back to sovereignty: in progress"
+   ],
+   "tag": [
+    "THE ACQUISITION \u00b7 IN PROGRESS",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Acre AI is acquiring the official public records of all 254 Texas counties, back to sovereignty for each county.",
+     "say": "Acre A I is acquiring the official public records of all two hundred fifty-four Texas counties, back to sovereignty for each county.",
+     "do": [
+      {
+       "card": null
+      },
+      {
+       "go": "#/home",
+       "wait": ".present-records"
+      },
+      {
+       "scroll": ".present-records",
+       "off": 260
+      },
+      {
+       "hl": ".present-records"
+      }
+     ]
+    },
+    {
+     "cap": "The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county.",
+     "say": "The work is under way: Martin County's archive is in the platform, and the clerks are in the quoting stage. When it is complete, the platform will carry up-to-date records for every county."
+    }
+   ]
+  },
+  {
+   "id": "s_region",
+   "chapter": [
+    2,
+    "The region and the search",
+    "Sixteen counties; a sentence becomes an inventory"
+   ],
+   "tag": [
+    "LIVE \u00b7 CENSUS TIGER \u00b7 STRATMAP 2026",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Sixteen counties on the Census Bureau's boundaries, and one tract followed in each, chosen by facts alone.",
+     "say": "Sixteen counties on the Census Bureau's boundaries, and one tract followed in each, chosen by facts alone.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/map",
+       "wait": "#regionMap canvas"
+      },
+      {
+       "zz": 2.5
+      }
+     ],
+     "then": [
+      {
+       "hl": "#regionMap"
+      }
+     ]
+    },
+    {
+     "cap": "Ask for a residential subdivision of 500 acres or more in those counties, and 2,304 tracts meet it: listed by county and size, never ranked.",
+     "say": "Ask for a residential subdivision of five hundred acres or more in those counties, and two thousand three hundred four tracts meet it: listed by county and size, never ranked.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/search/residential%20subdivision%20of%20500%20acres%20or%20more%20in%20Erath%2C%20Comanche%2C%20Hamilton%2C%20Mills%2C%20San%20Saba%2C%20Brown%2C%20McCulloch%2C%20Mason%2C%20Menard%2C%20Kimble%2C%20Kerr%2C%20Kendall%2C%20Lampasas%2C%20Burnet%2C%20Blanco%20and%20Bell%20counties",
+       "wait": "#factRows table",
+       "t": 300
+      }
+     ],
+     "then": [
+      {
+       "hl": ".funnel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_tract",
+   "chapter": [
+    3,
+    "One tract",
+    "Kendall County \u00b7 Boerne's ETJ"
+   ],
+   "tag": [
+    "LIVE \u00b7 KENDALL COUNTY",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "One of them, in Kendall County, in Boerne's extraterritorial jurisdiction: 983 acres, measured on its own outline.",
+     "say": "One of them, in Kendall County, in Boerne's extraterritorial jurisdiction: nine hundred eighty-three acres, measured on its own outline.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Kendall/1-0166-0174-0133",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#aerialCard"
+      }
+     ]
+    },
+    {
+     "cap": "Floodplain, wetlands, grade and corridors taken out leave 826.7 net developable acres, before setbacks or streets.",
+     "say": "Floodplain, wetlands, grade and corridors taken out leave eight hundred twenty-six point seven net developable acres, before setbacks or streets.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "waitjs": "document.querySelector('#geomBody table')",
+       "t": 240
+      },
+      {
+       "scroll": "#geomCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#geomBody table"
+      }
+     ]
+    },
+    {
+     "cap": "The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.",
+     "say": "The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#checkCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#checkCard"
+      }
+     ]
+    },
+    {
+     "cap": "Water: no certificated provider here; the Trinity aquifer, in the Cow Creek GCD, whose rules and drillers' reports are on the page.",
+     "say": "Water: no certificated provider here; the Trinity aquifer, in the Cow Creek groundwater conservation district, whose rules and drillers' reports are on the page.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "scroll": "#waterCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "hl": "#waterCard"
+      }
+     ]
+    },
+    {
+     "cap": "The water desk adds the drillers' reports around the tract, the aquifer's trend across the county and the State Water Plan's projections, each with its source.",
+     "say": "The water desk adds the drillers' reports around the tract, the aquifer's trend across the county and the State Water Plan's projections, each with its source.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/records/tract/Kendall/1-0166-0174-0133/water",
+       "wait": "#wtTiles",
+       "t": 300
+      },
+      {
+       "zz": 1.2
+      }
+     ],
+     "then": [
+      {
+       "hl": "#wtTiles"
+      }
+     ]
+    },
+    {
+     "cap": "Back on the page: power and internet, schools and services, market and taxes, lot arithmetic, development allowances and the entitlement timeline.",
+     "say": "Back on the page: power and internet, schools and services, market and taxes, lot arithmetic, development allowances and the entitlement timeline.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Kendall/1-0166-0174-0133",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "scroll": "#powerCard",
+       "off": 70
+      }
+     ],
+     "then": [
+      {
+       "at": 3,
+       "scroll": "#lotCard",
+       "off": 70
+      },
+      {
+       "hl": "#lotCard"
+      }
+     ]
+    },
+    {
+     "cap": "And a fact memo that writes it all down, with no score and no recommendation in it.",
+     "say": "And a fact memo that writes it all down, with no score and no recommendation in it.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "top": 1
+      }
+     ],
+     "then": [
+      {
+       "hl": "#btnReport"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_tour",
+   "chapter": [
+    4,
+    "Every county",
+    "The same page for each of the sixteen"
+   ],
+   "tag": [
+    "LIVE \u00b7 CENTRAL TEXAS",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The same page for every tract: Lampasas, inside a public water service area.",
+     "say": "The same page for every tract: Lampasas, inside a public water service area.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "go": "#/site/Lampasas/20598-010-000-00",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      }
+     ]
+    },
+    {
+     "cap": "Bell, in Killeen's jurisdiction.",
+     "say": "Bell, in Killeen's jurisdiction.",
+     "do": [
+      {
+       "go": "#/site/Bell/115770",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      }
+     ]
+    },
+    {
+     "cap": "Kerr, in Kerrville's jurisdiction, with the City of Kerrville's water service.",
+     "say": "Kerr, in Kerrville's jurisdiction, with the City of Kerrville's water service.",
+     "do": [
+      {
+       "go": "#/site/Kerr/0178-0147-014001",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      }
+     ]
+    },
+    {
+     "cap": "Burnet, inside Kempner's water supply corporation.",
+     "say": "Burnet, inside Kempner's water supply corporation.",
+     "do": [
+      {
+       "go": "#/site/Burnet/B0584-0000-00002-000",
+       "wait": "#checkCard",
+       "t": 300
+      },
+      {
+       "waitjs": "document.querySelector('#aerialCard:not([hidden])')",
+       "t": 120
+      },
+      {
+       "scroll": "#aerialCard",
+       "off": 70
+      }
+     ]
+    },
+    {
+     "cap": "Compare puts any of them side by side, fact for fact, with no ranking.",
+     "say": "Compare puts any of them side by side, fact for fact, with no ranking.",
+     "do": [
+      {
+       "js": "localStorage.setItem('acre.compare', \"[{\\\"county\\\": \\\"Kendall\\\", \\\"apn\\\": \\\"1-0166-0174-0133\\\"}, {\\\"county\\\": \\\"Lampasas\\\", \\\"apn\\\": \\\"20598-010-000-00\\\"}, {\\\"county\\\": \\\"Bell\\\", \\\"apn\\\": \\\"115770\\\"}]\")"
+      },
+      {
+       "go": "#/compare",
+       "wait": "#view table",
+       "t": 300
+      }
+     ],
+     "then": [
+      {
+       "hl": "#view table"
+      }
+     ]
+    },
+    {
+     "cap": "And all sixteen side by side in one project, ready to export with a fact memo for each.",
+     "say": "And all sixteen side by side in one project, ready to export with a fact memo for each.",
+     "do": [
+      {
+       "go": "#/project/1",
+       "wait": "#presentSites",
+       "t": 120
+      }
+     ],
+     "then": [
+      {
+       "hl": "#presentSites"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_close",
+   "band": "Close",
+   "lines": [
+    {
+     "cap": "Every figure with its source; every gap named. Title, survey, access and the providers' answers are still to come on every tract.",
+     "say": "Every figure with its source; every gap named. Title, survey, access and the providers' answers are still to come on every tract.",
+     "do": [
+      {
+       "unhl": 1
+      },
+      {
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 WHAT THIS IS, AND IS NOT</div><div class=\"rule\" style=\"margin-top:22px\"></div>\n<h1 style=\"font-size:38px;margin:14px 0 18px\">A screen of the public record, with every source named</h1>\n<div class=\"cols\">\n <div class=\"col\"><b>Shown</b><ul><li>Each tract measured on the appraisal district's drawn outline against FEMA, NWI, USGS, HIFLD, TxDOT, PUC and TWDB layers.</li><li>An evidence checklist of statuses, and drafts of the letters that get answers.</li></ul></div>\n <div class=\"col u\"><b>Still open on every tract</b><ul><li>Title, survey, legal access, will-serve letters, permits and the engineering studies.</li><li>The county's official records, until its acquisition is complete.</li></ul></div>\n <div class=\"col n\"><b>Not claimed</b><ul><li>No score, rank or recommendation; no feasibility finding; no clean-title claim.</li><li>Oil, gas and mineral rights are outside this demonstration.</li></ul></div>\n</div>"
+      }
+     ]
+    },
+    {
+     "cap": "Sixteen counties today; all 254, back to sovereignty, as the county records arrive.",
+     "say": "Sixteen counties today; all two hundred fifty-four back to sovereignty, as the county records arrive.",
+     "do": [
+      {
+       "card": "<div class=\"k\">ACRE <span>AI</span> \u00b7 CENTRAL TEXAS</div><div class=\"rule\" style=\"margin-top:26px\"></div>\n<h1>Sixteen counties today. All 254, from sovereignty, as the records arrive.</h1>\n<div class=\"fine\">Recorded live in the Acre AI portal on 18 October 2026, in its developer presentation mode. Portal responses play at twice their real speed. Every figure is a public record or a measurement with its source; none is a score, a rank or a recommendation.</div>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

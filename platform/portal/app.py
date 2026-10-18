@@ -1036,6 +1036,9 @@ def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int |
         _search_cache[key] = {"at": now(), "f": json.loads(json.dumps(f))}
         if len(_search_cache) > 40:
             _search_cache.pop(next(iter(_search_cache)))
+    if present.ON:                                       # the defaults the screen applied, said in words (the SQL itself stays private)
+        f["defaults"] = [label for col, label in (("floodway_fraction", "under a quarter regulatory floodway"), ("protected_area_kind", "not public protected land"))
+                         if col in (f.get("where") or "")]
     f["where"] = None
     if project_id:
         have = {(s["county"].lower(), s["apn"]): s["stage"]
@@ -5625,7 +5628,7 @@ async def export(request: Request):
     if not rows:
         raise HTTPException(400, "nothing to export")
     try:
-        data, mime, ext = memo_mod.export_rows(rows, fmt)
+        data, mime, ext = memo_mod.export_rows(rows, fmt, facts=present.ON)
     except ValueError as e:
         raise HTTPException(400, str(e))
     db.log(_dbcon, u["workspace_id"], u["id"], f"export: {len(rows)} rows as {fmt}")

@@ -1,6 +1,8 @@
 """The Central Texas demonstration's written deliverables, read from the running portal in the presentation mode.
 
-    python3 platform/video/ctx/deliverables.py <out dir> [--project 1] [--film <film out dir>]
+    python3 platform/video/ctx/deliverables.py <out dir> [--project 1] [--film <film out dir>] [--fresh]
+
+A tract's fact memo already in the workspace is reused (--fresh writes a new one).
 
 Writes, under <out dir>:
   coverage.csv / coverage.md     the 16 counties: inventory, the search's count, the tract followed and what was measured on it
@@ -73,7 +75,8 @@ for t in SEL["tracts"]:
     site = get(f"/api/site/{c}/{a}").json()
     geo = get(f"/api/site/{c}/{a}/geometry.json?fetch=0").json()
     keep(f"{d}/site.json", json.dumps(site, indent=1)); keep(f"{d}/geometry.json", json.dumps(geo, indent=1))
-    rep = post("/api/reports", {"county": c, "apn": a}).json()
+    have = next((x for x in get("/api/reports").json()["reports"] if x["county"] == c and x["apn"] == a and (x.get("title") or "").endswith("property fact memo")), None)
+    rep = {"url": f"/r/{have['token']}", "pdf": get("/api/reports").json().get("pdf")} if have and "--fresh" not in sys.argv else post("/api/reports", {"county": c, "apn": a}).json()
     keep(f"{d}/memo.html", get(rep["url"]).text)
     keep(f"{d}/memo.md", get(rep["url"] + ".md").text)
     if rep.get("pdf"):
@@ -146,9 +149,51 @@ for rel in written:
     if rel.endswith((".xlsx", ".pdf")):
         continue
     txt = open(os.path.join(OUT, rel), encoding="utf-8", errors="replace").read()
+    txt = re.sub(r"<style>.*?</style>", "", txt, flags=re.S)                  # a stylesheet's class names are not content
+    txt = re.sub(r"recommended (?:water management )?(?:strateg\w+|projects?)", "[State Water Plan term]", txt)   # the State Water Plan's own term
     for rx, kind in ((SCORE_RX, "scoring"), (present.OILGAS, "oil/gas/minerals")):
         for m in rx.finditer(txt):
             ctx = txt[max(0, m.start() - 70):m.end() + 70].replace("\n", " ")
             hits.append(f"{rel}\t{kind}\t{m.group(0)}\t…{ctx}…")
 keep("exclusion_check.txt", f"{len(hits)} matches in {len(written)} files (each read in context: a disclaimer that names what is excluded is expected; a figure is not)\n\n" + "\n".join(hits) + "\n")
 print(len(written), "files;", len(hits), "exclusion-word matches to read in exclusion_check.txt")
+
+# ------------------------------------------------------------------ features A to T: where each is shown
+FEATURES = [
+    ("A", "Search, location, parcel identity", ["search", "region", "kend_page"], "shown", "a sentence search over the index of large tracts; each tract's account, acreage basis, coordinates and county check"),
+    ("B", "Aerial and satellite imagery", ["kend_page"], "shown", "USDA NAIP aerials (0.6 m) with the StratMap outline; two NAIP years compared for change"),
+    ("C", "Elevation, LiDAR, slope", ["kend_page"], "partly", "USGS 3DEP 10 m elevation and slope on the outline; no LiDAR point cloud is held on this host"),
+    ("D", "Usable acreage", ["kend_page", "t_erath"], "shown", "net developable acres after floodway, floodplain, wetlands, ground over 15% and corridors, measured on the outline"),
+    ("E", "Flooding, drainage, wetlands", ["kend_page"], "shown", "FEMA NFHL zones and the National Wetlands Inventory on the outline; no drainage study (said on screen)"),
+    ("F", "Public water", ["kend_water", "lamp_water"], "shown", "PUC water service areas (CCN), named; not a commitment to serve (said on screen)"),
+    ("G", "Groundwater and wells", ["kend_water"], "shown", "aquifer, groundwater district and its production rule; TWDB drillers' reports within 2 miles; the county's water-level trend"),
+    ("H", "Regional water supply", ["kend_water"], "shown", "State Water Plan demand and existing supply for the county, 2030 and 2070"),
+    ("I", "Wastewater and septic", ["kend_more"], "shown", "sewer service area; septic and slab ratings of the soil map unit"),
+    ("J", "Power and internet", ["kend_more"], "partly", "electric provider territory and transmission distance; the FCC broadband layer is not on this host, and the page says so"),
+    ("K", "Transportation and access", ["kend_page", "kend_more"], "shown", "road frontage on the outline, highway and interstate distances; legal access left to title (said on screen)"),
+    ("L", "Schools, services, surroundings", ["kend_more"], "shown", "school district, nearest hospital, fire/EMS, towns; TEA letter ratings left out with the scores"),
+    ("M", "Soils, environment, hazards", ["kend_more"], "shown", "SSURGO ratings, FEMA National Risk Index, NOAA severe-weather reports, EPA radon zone"),
+    ("N", "Jurisdiction and evidence checklist", ["kend_water", "lamp_water", "bell_water"], "shown", "city limits / ETJ / county; checklist of statuses with the authority that answers each"),
+    ("O", "Market and taxes", ["kend_econ"], "partly", "Census home values and rents, FHFA prices, USDA farmland values, the roll's assessed value; tax rates and exemptions are not shown"),
+    ("P", "Scenarios and economics without scoring", ["kend_econ"], "shown", "lot arithmetic on net acres, asking-price evidence, development allowances, entitlement timeline; no verdict, no required price, no sell-out pace"),
+    ("Q", "Land records and data room", ["kend_desk"], "partly", "the records desk by survey and abstract; the sixteen counties' clerk records are not loaded yet (the acquisition is in progress); the data room is empty until documents exist"),
+    ("R", "Verification workflow (draft only)", ["kend_desk"], "shown", "a letter to the groundwater district drafted and saved as a draft; nothing sent, no one contacted"),
+    ("S", "Compare, projects, monitoring", ["compare"], "shown", "compare side by side with no ranking; the sixteen tracts in one project; a saved search monitoring the unranked list"),
+    ("T", "Reports and exports", ["kend_memo", "exports", "search"], "shown", "the fact memo (HTML, Markdown, PDF where the host prints); CSV, GeoJSON, KML and Excel exports"),
+]
+times = {}
+if FILM:
+    for fn in os.listdir(FILM):
+        if fn.endswith("_edit.json"):
+            e = json.load(open(os.path.join(FILM, fn)))
+            for sg in e["segments"]:
+                times.setdefault(fn[:-10], {})[sg["scene"]] = sg["out"]
+md = ["# Features A to T", "", "Where each feature appears, and whether it is shown in full, in part (with what is missing), or not available.", ""]
+films = sorted(times)
+md.append("| | Feature | Status | What is shown | Scenes" + "".join(f" | {f}" for f in films) + " |")
+md.append("|---|---|---|---|---" + "|---" * len(films) + "|")
+fmt_t = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+for k_, name, scs, status, what in FEATURES:
+    cells = ["; ".join(fmt_t(times[f][sc]) for sc in scs if sc in times[f]) or "—" for f in films]
+    md.append(f"| {k_} | {name} | {status} | {what} | {', '.join(scs)}" + "".join(f" | {c}" for c in cells) + " |")
+keep("checklist.md", "\n".join(md) + "\n")

@@ -372,7 +372,7 @@ def _geometry_html(site: dict) -> str:
     if p.get("pads"):
         out += ("<h3>Buildable pads</h3><p><span class='tier fact'>Verified fact</span> " + _esc((site.get("pads_facts") or [""])[0]) + "</p>"
                 "<table><tr><th>Pad</th><th>Acres</th><th>Long × short</th><th>Long axis</th><th>Piece</th></tr>"
-                + "".join(f"<tr><th>{x['rank']}</th><td>{x['acres']:,.1f}</td><td>{x['long_ft']:,} × {x['short_ft']:,} ft</td><td>{x['heading_deg']:.0f}° from east</td><td>{x['piece']}</td></tr>" for x in p["pads"])
+                + "".join(f"<tr><th>{x.get('rank', i)}</th><td>{x['acres']:,.1f}</td><td>{x['long_ft']:,} × {x['short_ft']:,} ft</td><td>{x['heading_deg']:.0f}° from east</td><td>{x['piece']}</td></tr>" for i, x in enumerate(p["pads"], 1))
                 + "</table>" + "".join(f"<p class=mute>{_esc(n)}</p>" for n in p.get("notes") or []))
     elif p and not p.get("why_none"):
         out += "<h3>Buildable pads</h3><p>" + _esc((site.get("pads_facts") or ["no pad found"])[0]) + "</p>"
@@ -443,7 +443,7 @@ def _money_range(lo, hi) -> str:
     return f"{m(lo)}–{m(hi)}" if lo != hi else m(lo)
 
 
-def _changes_html(site: dict) -> str:
+def _changes_html(site: dict, clean=None) -> str:
     """The cached year-to-year comparison — three panels, the facts, the
     patches on the tract — embedded so the PDF carries it; nothing is
     fetched here."""
@@ -456,6 +456,8 @@ def _changes_html(site: dict) -> str:
         b64 = base64.b64encode(fh.read()).decode("ascii")
     alt = changes.alt_text(m, county, apn)
     fs = changes.facts(m)
+    if clean:                                              # the presentation's own wording (present.clean_text)
+        fs = [t for t in (clean(x) for x in fs) if t]
     ps = [p for p in m.get("patches") or [] if p.get("on_tract")][:10]
     rows = "".join(f"<tr><th>{_esc(p['label'])}{' (linear)' if p.get('linear') else ''}</th><td>{p['acres']:,.1f}</td><td>{p.get('lat', 0):.5f}, {p.get('lon', 0):.5f}</td></tr>" for p in ps)
     return (f"<h3>What changed, {_esc(m.get('date_from') or '')} to {_esc(m.get('date_to') or '')}</h3>"
@@ -1513,8 +1515,18 @@ def _cell(v):
     return v
 
 
-def export_rows(rows: list, fmt: str) -> tuple[bytes, str, str]:
-    flat = [{k: _cell(v) for k, v in _flat(r).items()} for r in rows]
+def _flat_facts(r: dict) -> dict:
+    """A row as the presentation exports it: its own facts, scalar fields only, lists joined; no score column."""
+    d = {k: r.get(k) for k in ("county", "apn", "acres", "lon", "lat") if k in r}
+    for k, v in r.items():
+        if k in d or isinstance(v, dict):
+            continue
+        d[k] = "; ".join(map(str, v)) if isinstance(v, list) else v
+    return d
+
+
+def export_rows(rows: list, fmt: str, facts: bool = False) -> tuple[bytes, str, str]:
+    flat = [{k: _cell(v) for k, v in (_flat_facts(r) if facts else _flat(r)).items()} for r in rows]
     cols = list(dict.fromkeys(k for d in flat for k in d))
     if fmt == "csv":
         buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=cols); w.writeheader(); w.writerows(flat)
@@ -1529,7 +1541,7 @@ def export_rows(rows: list, fmt: str) -> tuple[bytes, str, str]:
             if d.get("lon") is None:
                 continue
             desc = "<br>".join(f"{k}: {v}" for k, v in d.items() if v not in (None, "") and k not in ("lon", "lat"))
-            pm.append(f"<Placemark><name>{_esc(d['county'])} {_esc(d['apn'])} — {_esc(d.get('verdict') or '')}</name><description><![CDATA[{desc}]]></description>"
+            pm.append(f"<Placemark><name>{_esc(d['county'])} {_esc(d['apn'])}{(' — ' + _esc(d['verdict'])) if d.get('verdict') else ''}</name><description><![CDATA[{desc}]]></description>"
                       f"<Point><coordinates>{d['lon']},{d['lat']},0</coordinates></Point></Placemark>")
         k = ('<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Acre AI sites</name>' + "".join(pm) + "</Document></kml>")
         return k.encode("utf-8"), "application/vnd.google-earth.kml+xml", "kml"
@@ -1615,7 +1627,7 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
              + (f"; <b>{o['acres_discrepancy_pct']:.0f}% apart — a survey settles which acreage is being bought</b>" if (o.get("acres_discrepancy_pct") or 0) >= 10 else "") + "</td></tr>"
              f"<tr><th>Jurisdiction</th><td>{_esc(juris)} · zoning: {_esc(o.get('zoning') or 'none mapped')}</td></tr>"
              f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre) — the appraisal district's assessment, not a price</td></tr></table>",
-             _aerial_figure(raw) + _outline_lines(raw) + _changes_html(raw),
+             _aerial_figure(raw) + _outline_lines(raw) + _changes_html(raw, clean=present.clean_text),
              "<h2>2 · The evidence checklist</h2>" + checklist_html(present.checklist(raw)),
              "<h2>3 · Usable acreage screen</h2>" + (_geometry_html(site) or "<p class=mute>Not measured on the outline yet — the site page measures it on its first look.</p>")]
     n = 3

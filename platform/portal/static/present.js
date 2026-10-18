@@ -34,7 +34,8 @@
   const css = document.createElement('style'); css.textContent = `
     .ctyLabel{font:600 12px/1.1 inherit;color:#123848;background:rgba(255,255,255,.82);padding:2px 5px;border-radius:3px;pointer-events:none;white-space:nowrap}
     .present-records{margin-top:18px;border-left:4px solid #2f6f8f}
-    .present-records h2{font-size:16px}`; document.head.appendChild(css);
+    .present-records h2{font-size:16px}
+    #homeForm{flex-wrap:nowrap} #homeForm .big{flex:1;min-width:0}`; document.head.appendChild(css);
   const RECORDS = n => `<section class="card present-records" aria-labelledby="recH"><h2 id="recH" style="margin:0 0 6px">County records: all 254 counties, in progress</h2><p>${esc(n || '')}</p></section>`;
 
   /* ------------------------------------------------------------ home --- */
@@ -51,7 +52,7 @@
       <div>${EXAMPLES.map(e => `<span class="chip" data-q="${esc(e)}">${esc(e)}</span>`).join('')}</div>
       <div class="grid g3" style="margin-top:24px">
         <div class="card"><div class="up">The region</div><p class="small">${reg ? `${reg.region.length} counties: ${esc(reg.region.join(', '))}.` : ''}</p><p><a href="#/map">Regional map →</a></p></div>
-        <div class="card"><div class="up">Demonstration tracts</div><p class="small">${proj ? `${proj.n_sites ?? (proj.counts ? Object.values(proj.counts).reduce((a, b) => a + b, 0) : '')} tracts, at least one in every county, saved in the project <b>${esc(proj.name)}</b>.` : 'No demonstration project yet.'}</p>${proj ? `<p><a href="#/project/${proj.id}">Open the project →</a></p>` : ''}</div>
+        <div class="card"><div class="up">Demonstration tracts</div><p class="small">${proj ? `${proj.n_sites ?? (proj.counts ? Object.values(proj.counts).reduce((a, b) => a + b, 0) : '')} tracts, one in every county, saved in the project <b>${esc(proj.name)}</b>.` : 'No demonstration project yet.'}</p>${proj ? `<p><a href="#/project/${proj.id}">Open the project →</a></p>` : ''}</div>
         <div class="card"><div class="up">Coverage</div><p class="small">${fmt(ME.index.parcels)} large tracts in ${ME.index.counties} counties in this index, with the public layers measured against each.</p><p><a href="#/data">Data / Exports →</a></p></div>
       </div>
       ${RECORDS(reg && reg.records_note)}
@@ -80,7 +81,7 @@
     <div class="row"><h1 style="margin:0">AI Search</h1><span class="mute small">${f.seconds ?? ''}${f.seconds != null ? 's' : ''}</span><span class="right"></span>
       <select id="expFmt" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="exp">Export the list</button><a href="#/map" class="chip">Regional map</a></div>
     <p style="margin:8px 0 4px"><b>${esc(q)}</b></p>
-    <div>${(p.understood || []).map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${/floodway_fraction/.test(f.where || '') ? '<span class="chip static">by default: under a quarter regulatory floodway</span>' : ''}${/protected_area_kind/.test(f.where || '') ? '<span class="chip static">by default: not public protected land</span>' : ''}${(p.ignored || []).length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
+    <div>${(p.understood || []).map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${(f.defaults || []).map(d => `<span class="chip static">by default: ${esc(d)}</span>`).join('')}${(p.ignored || []).length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}</div>
     <div class="funnel"><div class="step"><span class="up">Large tracts in the index</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the stated requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">Listed below</span><b>${fmt(rows.length)}</b></div></div>
     <p class="small mute">Listed by county, then by acreage, largest first — an inventory of what meets the stated requirements, not a judgment of it. Every figure is the public record's, with its source on the tract's page; a dash is a layer the index has not measured on that tract, which its page measures live.${f.note ? ' ' + esc(f.note) + '.' : ''}</p>
     <details class="card" id="whereCard" style="margin:10px 0" open><summary><b>Where they are</b> <span class="small mute">— the same tracts, county by county</span></summary><div id="whereOut"><p class="mute small">Counting…</p></div></details>
@@ -180,8 +181,8 @@
           <div>School district</div><div>${esc(none(su.school_district, 'none read'))}${su.school ? ` · nearest campus ${esc(su.school)}, ${mi(su.school_m)}` : ''}</div>
           <div>Nearest town of 5,000+</div><div>${su.town_5k ? esc(su.town_5k) + ', ' : ''}${o.drive_town_min != null ? fmt(o.drive_town_min) + ' min drive' : mi(su.town_5k_m ?? o.town_5k_m)}</div>
           <div>City of 50,000+</div><div>${su.city_50k ? esc(su.city_50k) + ', ' : ''}${mi(su.city_50k_m ?? o.city_50k_m)}</div>
-          <div>Hospital</div><div>${su.hospital ? esc(su.hospital) + ', ' + mi(su.hospital_m) : o.drive_hospital_min != null ? fmt(o.drive_hospital_min) + ' min drive' : 'not read for this tract'}</div>
-          <div>Fire and EMS</div><div>${su.fire_station ? esc(su.fire_station) + ', ' + mi(su.fire_station_m) : 'not read for this tract'}</div>
+          <div>Hospital (HIFLD layer)</div><div>${su.hospital ? esc(su.hospital) + ', ' + mi(su.hospital_m) : o.drive_hospital_min != null ? fmt(o.drive_hospital_min) + ' min drive' : 'not read for this tract'}</div>
+          <div>Fire and EMS (HIFLD layer)</div><div>${su.fire_station ? esc(su.fire_station) + ', ' + mi(su.fire_station_m) : 'not read for this tract'}</div>
           ${su.county_pop_2024 ? `<div>County population</div><div>${fmt(su.county_pop_2024)} (2024)${su.county_growth_5yr_pct != null ? `, ${su.county_growth_5yr_pct > 0 ? '+' : ''}${fmt(su.county_growth_5yr_pct, 1)}% over five years` : ''} (Census)</div>` : ''}</div>
           <p class="small mute">Distances are straight-line from the tract's centroid unless a drive time is shown.</p>
           ${(s.change_facts || []).length ? `<ul class="t small">${s.change_facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</section>
@@ -192,7 +193,8 @@
       </div>
       <div class="grid" style="align-content:start;grid-template-columns:minmax(0,1fr)">
         <section class="card" id="lotCard" aria-labelledby="lotH"><h2 id="lotH" style="margin:0 0 6px">Lot scenarios</h2>${lot ? `<p class="small">${fmt(lot.net_acres, 1)} net developable of ${fmt(lot.gross_acres, 1)} acres</p>
-          <div class="tbl"><table class="small"><thead><tr><th>Lot size</th><th class="n">Lots</th><th class="n">Street ROW ac</th><th class="n">Street ft</th><th>Asking-price evidence</th></tr></thead><tbody>${lot.products.map(x => `<tr><td>${fmt(x.lot_acres, x.lot_acres < 1 ? 2 : 0)} ac</td><td class="n">${fmt(x.lots)}</td><td class="n">${fmt(x.street_row_acres, 1)}</td><td class="n">${fmt(x.street_centreline_lf)}</td><td>${x.evidence_low ? `${money(x.evidence_low)}–${money(x.evidence_high)} <span class="mute">${esc(x.evidence_note || '')}</span>` : '<span class="mute">none on file</span>'}</td></tr>`).join('')}</tbody></table></div>
+          <div class="tbl"><table class="small"><thead><tr><th>Lot size</th><th class="n">Lots</th><th class="n">Street ROW ac</th><th class="n">Street ft</th></tr></thead><tbody>${lot.products.map(x => `<tr><td>${fmt(x.lot_acres, x.lot_acres < 1 ? 2 : 0)} ac</td><td class="n">${fmt(x.lots)}</td><td class="n">${fmt(x.street_row_acres, 1)}</td><td class="n">${fmt(x.street_centreline_lf)}</td></tr>`).join('')}</tbody></table></div>
+          <p class="small" id="lotPrices"><b>Asking-price evidence</b>${lot.products.map(x => `<br>${fmt(x.lot_acres, x.lot_acres < 1 ? 2 : 0)}-acre lots: ${x.evidence_low ? `${money(x.evidence_low)}–${money(x.evidence_high)} <span class="mute">(${esc(x.evidence_note || '')})</span>` : '<span class="mute">none on file</span>'}`).join('')}</p>
           <p class="small mute">Lots of each size on the net developable acres after a street right-of-way — planning arithmetic, not a lot layout, an appraisal or a pro forma. The prices are asking prices, not closed sales. How fast lots sell is left out: the engine's pace has no cited source, and a market absorption study is what sets it.</p>` : '<p class="small mute">No lot arithmetic for this tract.</p>'}</section>
         <div class="card" id="budgetCard"><h2 style="margin:0 0 6px">Development allowances</h2>${s.budget && s.budget.lines && s.budget.lines.length ? `<p class="small mute">${fmt(s.budget.developed_acres[0])}–${fmt(s.budget.developed_acres[1])} developed acres of ${fmt(s.budget.acres)} · ${esc(s.budget.label || '')}</p>
           <div class="tbl"><table class="small"><thead><tr><th>Line</th><th class="n">Low</th><th class="n">High</th></tr></thead><tbody>${s.budget.lines.map(x => `<tr title="${esc(x.basis)}"><td>${esc(x.label)}<div class="mute">${esc(x.basis)}</div>${/^(transmission|interconnection)$/.test(x.key) ? `<div class="warn">Sized for the residential profile's ${fmt((s.target || {}).load_mw)} MW single load. Lots are usually served by the cooperative\'s distribution line extension under its tariff; the provider prices that.</div>` : ''}</td><td class="n">${money(x.low)}</td><td class="n">${money(x.high)}</td></tr>`).join('')}
@@ -303,11 +305,13 @@
       document.querySelectorAll('.rec-tabs a').forEach(a => { if (/\/(analysis|zones)$|#\/records\/wells$/.test(a.getAttribute('href') || '')) a.remove(); });
       const sb = $('.rec-head .sub'); if (sb && /wells? on the tract/.test(sb.textContent)) sb.innerHTML = sb.innerHTML.replace(/ · [^·]*wells? on the tract[\s\S]*$/, '');
       const oc = $('#ovCounts'); if (oc) oc.querySelectorAll('.g3 > div').forEach(d => { if (/wells/.test(d.textContent)) d.remove(); });
-      const lg = $('#ovLegend'); if (lg) lg.innerHTML = lg.innerHTML.replace(/<span class="dot" style="background:[^"]*;?"><\/span>(active well|permitted|plugged)[^<]*/g, '');
+      const swap = (el, rx, to) => { if (!el) return; const h = el.innerHTML.replace(rx, to); if (h !== el.innerHTML) el.innerHTML = h; };   // a write only when it changes something, so the observer settles
+      const lg = $('#ovLegend');                        // the survey and the tract stay in the legend; the well, lateral and pipeline keys go
+      if (lg && /active well|lateral|pipeline/.test(lg.textContent)) { const kids = [...lg.childNodes]; const i = kids.findIndex(n => n.nodeType === 3 && /tract/.test(n.textContent)); if (i >= 0) kids.slice(i + 2).forEach(n => n.remove()); }
       document.querySelectorAll('#rcStats .rec-stat').forEach(d => { if (/wells located/.test(d.textContent)) d.remove(); });
-      const sh = $('#rcBody .rec-sample, .rec-sample'); if (sh) sh.innerHTML = sh.innerHTML.replace(/ Surveys, parcels and wells are real\./, ' Surveys and parcels are real.');
+      swap($('.rec-sample'), / Surveys, parcels and wells are real\./, ' Surveys and parcels are real.');
     };
-    const mo = new MutationObserver(tidy); mo.observe($('#view'), {childList: true, subtree: true});
+    const mo = new MutationObserver(() => { mo.disconnect(); tidy(); mo.observe($('#view'), {childList: true, subtree: true}); }); mo.observe($('#view'), {childList: true, subtree: true});
     try { await ORIG.records(sub, ...rest); } finally { tidy(); setTimeout(() => { tidy(); mo.disconnect(); }, 4000); }
   }
 

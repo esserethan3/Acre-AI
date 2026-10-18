@@ -11,7 +11,7 @@ WORDS = [("CCN", "C C N"), ("ETJ", "E T J"), ("GCD", "groundwater conservation d
          ("TxDOT", "Tex dot"), ("TxGIO", "Tex G I O"), ("StratMap", "Strat Map"), ("FEMA", "FEMA"), ("NRI", "National Risk Index"), ("ACS", "A C S"),
          ("FHFA", "F H F A"), ("USDA", "U S D A"), ("EMS", "E M S"), ("GeoJSON", "geo jason"), ("KML", "K M L"), ("CSV", "C S V"), ("NWI", "N W I"),
          ("ISD", "I S D"), ("TCEQ", "T C E Q"), ("NOAA", "NOAA"), ("EPA", "E P A"), ("OSSF", "O S S F"), ("Acre AI", "Acre A I"), ("ROW", "right of way"),
-         ("NFHL", "flood hazard layer"), ("PGMA", "priority groundwater management area"), ("AF/yr", "acre feet a year"), ("ac", "acres")]
+         ("NFHL", "flood hazard layer"), ("Rd", "Road"), ("Ln", "Lane"), ("Dr", "Drive"), ("UWCD", "underground water conservation district"), ("PGMA", "priority groundwater management area"), ("AF/yr", "acre feet a year"), ("ac", "acres")]
 
 
 def _road(m, fmt):

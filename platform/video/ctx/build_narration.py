@@ -61,8 +61,14 @@ def named(v):
     return None if v in (None, "", "NONE") else v
 
 
-def title(v):                                            # "KEMPNER WSC" as a name is read
-    return " ".join(w if w in ("WSC", "SUD", "UWCD", "GCD", "LLC", "TX") else w.capitalize() for w in str(v).split())
+def title(v):                                            # "KEMPNER WSC" as a name is read; "CITY OF KERRVILLE" as City of Kerrville
+    def word(w, first):
+        if w in ("WSC", "SUD", "UWCD", "GCD", "LLC", "TX", "ISD"):
+            return w
+        if not first and w.lower() in ("of", "the", "and"):
+            return w.lower()
+        return "-".join(p.capitalize() for p in w.split("-"))
+    return " ".join(word(w, i == 0) for i, w in enumerate(str(v).split()))
 
 
 def L(cap, do=None, then=None, say=None):
@@ -171,9 +177,10 @@ def walkthrough(n, c, a, label, sub, deep=True):
     lines.append(L(f"{c} County, account {a}, {jur(o)}.", say=f"{c} County, account {spell_id(a)}, {speak(jur(o))}.",
                    do=[{"unhl": 1}, {"go": site_hash(c, a), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 1.0}],
                    then=[{"hl": ".hero"}]))
-    disc = o.get("acres_discrepancy_pct")
-    lines.append(L(f"{ac(roll)} acres by {basis}; the drawn outline measures {n1(g.get('gross_acres') or 0)}."
-                   + (f" The two are {disc:.0f}% apart, and the page says so." if disc and disc >= 10 else " The deed and the map agree.")))
+    gross = g.get("gross_acres") or 0
+    gap = abs(gross - roll) / roll * 100 if roll else 0
+    lines.append(L(f"{ac(roll)} acres by {basis}; the drawn outline measures {n1(gross)}."
+                   + (" The two agree." if gap < 2 else f" The two are {gap:.0f}% apart; the page measures the outline and shows both.")))
     aer = f["aer"]
     if aer:
         lines.append(L(f"The aerial is USDA's NAIP imagery from {aer['date'][:4]}, at {aer['gsd_m']} metres; the cyan line is the outline from the state's StratMap layer.",
@@ -183,7 +190,7 @@ def walkthrough(n, c, a, label, sub, deep=True):
     if deep and chf:
         m = re.search(r"since NAIP (\d{4})-\d\d-\d\d → (\d{4})-\d\d-\d\d: (.+?) — ([\d.,]+) acres", chf[0])
         if m:
-            lines.append(L(f"What changed compares two NAIP years on one grid, {m.group(1)} and {m.group(2)}: about {m.group(4)} acres changed on the tract.",
+            lines.append(L(f"What changed compares two NAIP years on one grid, {m.group(1)} and {m.group(2)}: about {float(m.group(4).replace(',', '')):,.0f} acres changed on the tract.",
                            do=[{"waitjs": "document.querySelector('#changeBody img')", "t": 120}], then=[{"scroll": "#changeCard", "off": 70}, {"hl": "#changeCard"}]))
             lines.append(L("The count is fragile and the page says to read the photographs, not the number.", then=[{"hl": "#changeBody .t"}]))
     # usable acreage
@@ -213,10 +220,11 @@ def walkthrough(n, c, a, label, sub, deep=True):
         docd = [i for i, x in ck.items() if x["status"] == "documented"]
         conf = [i for i, x in ck.items() if x["status"] == "needs confirmation"]
         miss = [i for i, x in ck.items() if x["status"] == "missing"]
-        lines.append(L(f"Documented here: {join([d.lower() for d in docd])}." if docd else "Nothing on this tract is documented beyond the public layers."))
-        lines.append(L(f"Needing confirmation: {join([d.lower() for d in conf])}."))
+        semi = lambda xs: "; ".join(x.lower().replace(" researched", "") for x in xs)
+        lines.append(L(f"Documented here: {semi(docd)}." if docd else "Nothing on this tract is documented beyond the public layers."))
+        lines.append(L(f"Needing confirmation: {semi(conf)}."))
         if miss:
-            lines.append(L(f"Missing: {join([d.lower() for d in miss])}. Nobody has ordered them yet."))
+            lines.append(L(f"Missing: {semi(miss)}. Nobody has ordered them yet."))
     wccn, gcd, aq = named(o.get("water_ccn")), named(o.get("gcd")), named(o.get("aquifer"))
     wl = []
     if wccn:
@@ -280,19 +288,19 @@ def more(c, a, k, full=True):
         sv = hz["severe"]
         lines.append(L(f"Hazards: FEMA's National Risk Index rates the county {hz['nri']['risk'].lower()}; NOAA records {sv['hail_1in']} reports of inch-or-larger hail and {sv['tornado']} tornadoes within {sv['radius_mi']} miles since {sv['since']}."))
     eu = named(o.get("electric_utility"))
-    lines.append(L((f"Electric service: the retail territory of {eu.replace(' / ', ' and ').replace(', Inc', '').replace(' Inc', '').replace(' Coop', ' Cooperative')}. Extending lines to lots is the provider's to price, under its tariff."
+    euname = lambda e: re.sub(r"\bAssn\b", "Association", re.sub(r"\bElec\b", "Electric", re.sub(r"\bCoop\b", "Cooperative", e.replace(" / ", " and ").replace(", Inc", "").replace(" Inc", "").replace(" LLC", ""))))
+    lines.append(L((f"Electric service: the retail territory of {euname(eu)}. Extending lines to lots is the provider's to price, under its tariff."
                     if eu else "Electric service: the provider's territory was not read for this tract."),
                    do=[{"unhl": 1}, {"scroll": "#powerCard", "off": 70}], then=[{"hl": "#powerCard"}]))
     fp = su.get("fiber_provider")
-    lines.append(L(f"Internet: fiber is offered by {fp} {su.get('fiber_m', 0) / 1609.344:.1f} miles away, by the FCC's map." if fp else
-                   "Internet: the FCC broadband layer is not on this host, and the page says it was not read rather than guess."))
+    if full or fp:
+        lines.append(L(f"Internet: fiber is offered by {fp} {su.get('fiber_m', 0) / 1609.344:.1f} miles away, by the FCC's map." if fp else
+                       "Internet: the FCC broadband layer is not on this host, and the page says it was not read rather than guess."))
     if full:
         sd = named(su.get("school_district"))
         bits = []
         if sd:
             bits.append(f"the tract is in {sd}")
-        if su.get("hospital"):
-            bits.append(f"the nearest hospital is {su['hospital_m'] / 1609.344:.1f} miles away")
         if su.get("town_5k"):
             bits.append(f"{su['town_5k'].title()} is {su['town_5k_m'] / 1609.344:.1f} miles")
         if bits:
@@ -354,7 +362,8 @@ def memo(c, a, k):
         L("The fact memo writes the page down: every section with its sources, the checklist, and what is still open.",
           do=[{"unhl": 1}, {"top": 1}, {"click": "#btnReport"}, {"wait": "body h1", "t": 300}, {"zz": 1.5}]),
         L("No score, no rank and no recommendation in it. It closes by saying what it is not: a survey, a title opinion or a feasibility finding.",
-          then=[{"js": "window.scrollTo({top: document.body.scrollHeight * 0.45, behavior: 'smooth'})"}, {"zz": 3}, {"js": "window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})"}]),
+          then=[{"js": "window.scrollTo({top: document.body.scrollHeight * 0.45, behavior: 'smooth'})"}, {"zz": 3}, {"js": "window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})"},
+                {"zz": 2.5}, {"goto": "/#/home", "wait": "#homeQ"}]),
     ]
     scenes.append({"id": f"{k}_memo", "tag": [f"LIVE · {c.upper()} COUNTY · FACT MEMO", True], "lines": lines})
 
@@ -375,12 +384,13 @@ for j, t in enumerate(tour):
     c, a = t["county"], t["apn"]; f = tract(c, a); o, g, cons = f["o"], f["g"], f["cons"]
     warm.append(f"{c}|{a}")
     k = "t_" + c.lower().replace(" ", "")
-    lines = [L(f"{c} County: account {a}, {ac(o.get('acres') or 0)} acres, {jur(o)}.", say=f"{c} County: account {spell_id(a)}, {speak(ac(o.get('acres') or 0))} acres, {speak(jur(o))}.",
+    jt = jur(o).split(",")[0]
+    lines = [L(f"{c} County: account {a}, {ac(o.get('acres') or 0)} acres, {jt}.", say=f"{c} County: account {spell_id(a)}, {speak(ac(o.get('acres') or 0))} acres, {speak(jt)}.",
                do=[{"unhl": 1}, {"go": site_hash(c, a), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 0.6},
                    {"scroll": "#aerialCard", "off": 70}], then=[{"hl": "#aerialCard"}])]
-    disc = o.get("acres_discrepancy_pct")
-    if disc and disc >= 10:
-        lines.append(L(f"The drawn outline measures {n1(g['gross_acres'])} acres, {disc:.0f}% from the roll: the page measures the outline and says which is which."))
+    gap = abs((g.get("gross_acres") or 0) - (o.get("acres") or 0)) / (o.get("acres") or 1) * 100
+    if gap >= 5:
+        lines.append(L(f"The drawn outline measures {n1(g['gross_acres'])} acres, {gap:.0f}% from the roll's figure: the page measures the outline and shows both."))
     t_ = taken(cons)
     lines.append(L(f"Net developable: {n1(g['net_developable_acres'])} of {n1(g['gross_acres'])} acres" + (f", after {join(t_)}." if t_ else ", with nothing mapped against it."),
                    do=[{"unhl": 1}, {"waitjs": "document.querySelector('#geomBody table')", "t": 240}, {"scroll": "#geomCard", "off": 70}], then=[{"hl": "#geomBody table"}]))
@@ -458,17 +468,25 @@ short = [
           do=[{"unhl": 1}, {"waitjs": "document.querySelector('#geomBody table')", "t": 240}, {"scroll": "#geomCard", "off": 70}], then=[{"hl": "#geomBody table"}]),
         L("The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.", do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]),
         L(f"Water: no certificated provider here; the {ko.get('aquifer')} aquifer, in the {ko.get('gcd')}, whose rules and drillers' reports are on the page.",
-          do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}])]},
+          do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]),
+        L("The water desk adds the drillers' reports around the tract, the aquifer's trend across the county and the State Water Plan's projections, each with its source.",
+          do=[{"unhl": 1}, {"go": "#/records/tract/Kendall/1-0166-0174-0133/water", "wait": "#wtTiles", "t": 300}, {"zz": 1.2}], then=[{"hl": "#wtTiles"}]),
+        L("Back on the page: power and internet, schools and services, market and taxes, lot arithmetic, development allowances and the entitlement timeline.",
+          do=[{"unhl": 1}, {"go": site_hash("Kendall", "1-0166-0174-0133"), "wait": SITE_WAIT, "t": 300}, {"scroll": "#powerCard", "off": 70}], then=[{"at": 3, "scroll": "#lotCard", "off": 70}, {"hl": "#lotCard"}]),
+        L("And a fact memo that writes it all down, with no score and no recommendation in it.", do=[{"unhl": 1}, {"top": 1}], then=[{"hl": "#btnReport"}])]},
     {"id": "s_tour", "chapter": [4, "Every county", "The same page for each of the sixteen"], "tag": ["LIVE · CENTRAL TEXAS", True], "lines": [
         L("The same page for every tract: Lampasas, inside a public water service area.",
           do=[{"unhl": 1}, {"go": site_hash("Lampasas", "20598-010-000-00"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"scroll": "#aerialCard", "off": 70}]),
         L("Bell, in Killeen's jurisdiction.", do=[{"go": site_hash("Bell", "115770"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"scroll": "#aerialCard", "off": 70}]),
+        L("Kerr, in Kerrville's jurisdiction, with the City of Kerrville's water service.", do=[{"go": site_hash("Kerr", "0178-0147-014001"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"scroll": "#aerialCard", "off": 70}]),
+        L("Burnet, inside Kempner's water supply corporation.", do=[{"go": site_hash("Burnet", "B0584-0000-00002-000"), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"scroll": "#aerialCard", "off": 70}]),
+        L("Compare puts any of them side by side, fact for fact, with no ranking.", do=[{"js": f"localStorage.setItem('acre.compare', {json.dumps(CMP)})"}, {"go": "#/compare", "wait": "#view table", "t": 300}], then=[{"hl": "#view table"}]),
         L("And all sixteen side by side in one project, ready to export with a fact memo for each.", do=[{"go": f"#/project/{PROJECT}", "wait": "#presentSites", "t": 120}], then=[{"hl": "#presentSites"}])]},
     {"id": "s_close", "band": "Close", "lines": [
         L("Every figure with its source; every gap named. Title, survey, access and the providers' answers are still to come on every tract.", do=[{"unhl": 1}, {"card": LIMITS}]),
         L("Sixteen counties today; all 254, back to sovereignty, as the county records arrive.", do=[{"card": END}])]},
 ]
-json.dump({"voice": "af_heart", "speed": 1.0, "title": "Acre AI: Central Texas in four minutes", "chapters": 4, "warm": ["Kendall|1-0166-0174-0133", "Lampasas|20598-010-000-00", "Bell|115770"],
+json.dump({"voice": "af_heart", "speed": 1.0, "title": "Acre AI: Central Texas in four minutes", "chapters": 4, "warm": ["Kendall|1-0166-0174-0133", "Lampasas|20598-010-000-00", "Bell|115770", "Kerr|0178-0147-014001", "Burnet|B0584-0000-00002-000"],
            "start": "#/home", "order": {"short": [x["id"] for x in short]}, "scenes": short}, open(os.path.join(HERE, "narration_short.json"), "w"), indent=1)
 words = sum(len(l["say"].split()) for x in short for l in x["lines"])
 print("short:", len(short), "scenes,", sum(len(x["lines"]) for x in short), "lines,", words, "words, about", round(words / 2.55 / 60, 1), "min of speech")

@@ -1613,7 +1613,7 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
     juris = f"inside the city limits of {city}" if city else f"in the ETJ of {etj}" if etj else "unincorporated"
     parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre property facts — {_esc(county)} County {_esc(apn)}</title><style>{CSS}</style></head><body><div class=page>",
              f"<div class=head><div><div class=brand>ACRE AI · PROPERTY FACT MEMO</div><h1>{_esc(county)} County, parcel {_esc(apn)}</h1>"
-             f"<div class=mute>{o.get('acres') or 0:,.1f} acres ({_esc(o.get('acres_basis') or 'mapped polygon')}) · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · {_esc(juris)}</div>"
+             f"<div class=mute>{o.get('acres') or 0:,.1f} acres — {_esc(o.get('acres_basis') or 'mapped polygon')} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · {_esc(juris)}</div>"
              + (f"<div class=mute>Project: {_esc(project['name'])}</div>" if project else "") + "</div></div>",
              "<div class=rec>A summary of public records and measurements for one tract, each with its source and tier. It carries no score, rank "
              "or recommendation, and it leaves oil, gas and mineral subjects out. It is not a survey, a title examination, an engineering study, "

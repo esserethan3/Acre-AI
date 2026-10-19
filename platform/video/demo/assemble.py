@@ -8,6 +8,7 @@ dive is its own file), lays each narration line at its time, and writes:
   <basename>.mp4   2560x1440, 30 fps, H.264 + AAC: the portal frame (2560x1290) over a 150 px band that carries
                    the burned-in captions, the chapter and whether the screen shows live data or the sample;
                    a soft caption track and MP4 chapters
+  <basename>-share.mp4   the copy to send: the same picture with a stereo voice track and nothing else
   <basename>.srt / .vtt / .ass   the captions;  <basename>_chapters.txt  the chapter times
 """
 import json, os, re, subprocess, sys
@@ -227,4 +228,10 @@ cmd2 = [FF, "-y", "-hide_banner", "-loglevel", "error", "-i", video_only, "-i", 
         "-t", f"{total:.2f}", "-movflags", "+faststart", mp4]
 subprocess.run(cmd2, check=True)
 os.remove(video_only)
-print("wrote", mp4, round(total, 1), "s;", len(cues2), "caption cues;", len(chap_rows), "chapters")
+# The copy to send: picture and a stereo voice track only. Phone and in-app players have played the master (a mono
+# track beside the caption and chapter streams) with no sound; the captions are burned into the picture.
+share = os.path.join(OUT, BASE + "-share.mp4")
+subprocess.run([FF, "-y", "-hide_banner", "-loglevel", "error", "-i", mp4, "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy",
+                "-af", "pan=stereo|c0=c0|c1=c0", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+                "-sn", "-dn", "-map_chapters", "-1", "-map_metadata", "-1", "-movflags", "+faststart", share], check=True)
+print("wrote", mp4, "and", share, round(total, 1), "s;", len(cues2), "caption cues;", len(chap_rows), "chapters")

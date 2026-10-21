@@ -12,6 +12,9 @@
 #     ACRE_LGS_LINK='<share link>' platform/etl/lgs_bigrun.sh Martin 1 2 4       # 8 processors
 #     ACRE_LGS_LINK='<share link>' platform/etl/lgs_bigrun.sh Martin 0.25 2 2 1  # one quarter-hour round, as a trial
 # ACRE_MACHINE names the machine in its claims (default: the host name).
+# ACRE_LGS_LIGHT=1 skips the archive-wide steps after reading (links, verification scoring, the volume report):
+# each rewrites a whole-archive file, about 8 MB of new history a round together, so most rounds can leave them to a full
+# round every few rounds and at the end. Pages, instruments and index anchors are written every round either way.
 # A fresh machine first builds the instruments file the index anchors need (cad_local, not in the repository)
 # from the index folders of the delivery and the index-book readings in the repository.
 # The body is one function, read whole before it runs, so editing this file during a run is safe.
@@ -104,9 +107,13 @@ $TRAILER" && { sync_branch "$BRANCH" || echo "the claim could not be pushed: ano
     python3 -u platform/etl/lgs_reconcile.py --county "$COUNTY" > /dev/null 2>> cad_local/logs/post.log || echo "index anchors failed this round"
     python3 -u platform/etl/lgs_extract.py --county "$COUNTY" >> cad_local/logs/post.log 2>&1 || echo "extraction failed this round"
     python3 -u platform/etl/lgs_reconcile.py --county "$COUNTY" --summary > /dev/null 2>> cad_local/logs/post.log || echo "reconcile summary failed this round"
-    python3 -u platform/etl/lgs_links.py --county "$COUNTY" > /dev/null 2>> cad_local/logs/post.log || echo "links failed this round"
-    python3 -u platform/etl/lgs_verify.py --county "$COUNTY" > /dev/null 2>> cad_local/logs/post.log || echo "verification scoring failed this round"
-    python3 -u platform/etl/lgs_volumes.py --county "$COUNTY" > /dev/null 2>> cad_local/logs/post.log || echo "volume report failed this round"
+    if [ "${ACRE_LGS_LIGHT:-0}" = 1 ]; then
+      echo "$(date -u +%FT%TZ) light round: links, verification and the volume report wait for a full round"
+    else
+      python3 -u platform/etl/lgs_links.py --county "$COUNTY" > /dev/null 2>> cad_local/logs/post.log || echo "links failed this round"
+      python3 -u platform/etl/lgs_verify.py --county "$COUNTY" > /dev/null 2>> cad_local/logs/post.log || echo "verification scoring failed this round"
+      python3 -u platform/etl/lgs_volumes.py --county "$COUNTY" > /dev/null 2>> cad_local/logs/post.log || echo "volume report failed this round"
+    fi
     python3 -u platform/etl/lgs_ocr.py --county "$COUNTY" --status > /dev/null
     git add "data/records/$LC/pages" "data/records/$LC/docs" "data/records/$LC/reconcile" "data/records/$LC/links" \
             "data/records/$LC/manifest" "data/records/$LC/verification" "data/records/$LC/claims" 2>/dev/null

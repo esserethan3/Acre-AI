@@ -1,5 +1,5 @@
 {
- "built": "2026-10-19 04:20",
+ "built": "2026-10-21 17:08",
  "series": {
   "ACL": {
    "delivered": 11,
@@ -13441,7 +13441,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      1925,
+      2015
+     ]
     },
     "456": {
      "delivered": [
@@ -13452,7 +13455,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      1993,
+      2015
+     ]
     },
     "457": {
      "delivered": [
@@ -13463,7 +13469,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      1992,
+      2018
+     ]
     },
     "458": {
      "delivered": [
@@ -13474,7 +13483,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      1979,
+      2018
+     ]
     },
     "459": {
      "delivered": [
@@ -13485,7 +13497,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      1970,
+      2019
+     ]
     },
     "460": {
      "delivered": [
@@ -13496,7 +13511,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      1972,
+      2018
+     ]
     },
     "461": {
      "delivered": [
@@ -13507,7 +13525,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      2005,
+      2017
+     ]
     },
     "462": {
      "delivered": [
@@ -13518,7 +13539,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      1956,
+      2016
+     ]
     },
     "463": {
      "delivered": [
@@ -13529,7 +13553,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      1987,
+      2018
+     ]
     },
     "464": {
      "delivered": [
@@ -13540,7 +13567,10 @@
       2015,
       2015
      ],
-     "years_read": null
+     "years_read": [
+      1971,
+      2016
+     ]
     },
     "465": {
      "delivered": [

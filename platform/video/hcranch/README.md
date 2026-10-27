@@ -50,7 +50,14 @@ node platform/video/hcranch/record.js http://127.0.0.1:8765/stage.html $ACRE_HC_
 ACRE_VIDEO_AUDIO=$ACRE_HC_BUILD/audio ACRE_VIDEO_NARRATION=$ACRE_HC_BUILD/film/narration.json \
   python3 platform/video/ctx/assemble.py $ACRE_HC_BUILD/take $ACRE_HC_BUILD/out acre-ai-hill-country-ranches main
 python3 platform/video/ctx/transcript.py $ACRE_HC_BUILD/out acre-ai-hill-country-ranches $ACRE_HC_BUILD/film/narration.json
+# the copy to send to a phone: the share copy re-encoded (415 MB at CRF 18 -> 116 MB at CRF 24, still 1080p, stereo)
+ffmpeg -i $ACRE_HC_BUILD/out/acre-ai-hill-country-ranches-share.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset medium -crf 24 \
+  -pix_fmt yuv420p -c:a aac -b:a 128k -ac 2 -movflags +faststart $ACRE_HC_BUILD/out/acre-ai-hill-country-ranches-send.mp4
 ```
+
+Two recorders can split the scenes (`--only`, `--prefix a|b`, `--json frames_a.json|frames_b.json`); merge the two
+frame lists by time into `frames.json` before assembling. The 2026-10-27 take: 8,126 frames in about 33 minutes on
+4 cores, the 3D flyovers about a second a frame in SwiftShader; a still picture is drawn once and held.
 
 The screen asks public services live: TxGIO parcels, TWDB WellReports, USGS NHD and 3DEP, FEMA NFHL, PAD-US,
 HIFLD and TxDOT. The yields, levels and logs come from `data/water/sdr_tech/` (the TWDB SDR full download,

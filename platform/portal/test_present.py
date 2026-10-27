@@ -40,7 +40,11 @@ check(s["facts"] == ["Trinity aquifer under the parcel (TWDB)"], "fact lines los
 check("score" not in s["sections"]["water"] and s["sections"]["water"]["facts"] == ["Cow Creek GCD permits wells here"], "a section keeps its facts and loses its score")
 check([e["label"] for e in s["values"]["entries"]] == ["Assessed land value"], "the residual land value row goes")
 check([e["claim"] for e in s["evidence"]] == ["Trinity aquifer"], "evidence rows about pipelines or the score go whole, not as blanks")
-check([c["label"] for c in s["geometry"]["constraints"]] == ["1% annual chance floodplain (SFHA)"], "the pipeline easement row leaves the constraints")
+check([c["label"] for c in s["geometry"]["constraints"]] == ["Pipeline easements", "1% annual chance floodplain (SFHA)"],
+      "a pipeline crossing the tract stays in the constraints, as the corridor it is on the ground")
+check(present.clean_text("a CRUDE OIL line (WINK TO WEBSTER PIPELINE LLC, 36.0 in) crosses for 13,717 ft; about 15.8 acres at a 50 ft easement") is not None
+      and present.clean_text("nearest pipeline 3.8 km (crude oil)") is None and present.clean_text("3 RRC wells within 2 mi") is None,
+      "a line crossing the tract on its easement is kept; the nearest line off the tract and the oil and gas wells are not")
 check(s["overview"]["water_ccn"] == "KEMPNER WSC", "names and identifiers pass untouched")
 check(site["readiness"] == 71 and "strategy_scores" in site, "the payload it was given is not changed")
 
@@ -72,6 +76,31 @@ check(present.clean_text("Electric service request (10 MW) and the distribution 
 check(present.clean_text("a 10 MW load ordinarily interconnects at 69 kV or above") is None
       and present.clean_text("Open the load-interconnection conversation with Pedernales Electric Coop, Inc: 10 MW, target energisation year") is None,
       "a line that rests on the assumed load is dropped")
+check(present.clean_text("1,500 acre-ft/yr will not come from this aquifer alone — plan on a utility supply or surface water") is None
+      and present.clean_text("aquifer cannot be relied on for the target volume") is None
+      and present.clean_text("the district's per-acre rule supports 1,500 acre-ft/yr on this acreage alone; the permit is still the board's decision") is None,
+      "the default target's water volume is an assumption, not a fact of the tract: its lines go")
+check(present.clean_text("KEMPNER WSC: capacity for 1,500 acre-ft/yr and the connection cost — a will-serve letter")
+      == "KEMPNER WSC: capacity and the connection cost — a will-serve letter", "a will-serve request is asked unsized")
+check(present.clean_text("estimated usable acreage by project: solar 15,312.9 ac (largest contiguous 9,536.1); data center 12,895.1 ac") is None,
+      "the usable-acreage comparison of other kinds of project goes")
+check(present.clean_text("Central Texas Groundwater Conservation District's rules cap an operating permit at the lesser of the board's own determination and "
+                         "1 acre-ft per contiguous controlled acre a year for a well in the Ellenburger-San Saba — a ceiling on a permit, not a grant") is not None,
+      "the district's own cap on the tract stays: it is the rule, not the target")
+check(present.clean_text("mean grade 3.9% over the parcel window, relief 37 m (3DEP at 30 m)") is None,
+      "the index's grade over a window round the centre point leaves the screen; the tract's own grade is on the identity card")
+check(present.clean_text("nearest transmission is 138 kV against a 345 kV need") is None
+      and present.clean_text("15,401 acres is over the 3,000-acre ceiling — a partial take or a larger plan") is None,
+      "the target's voltage need and acreage range are assumptions: their lines go")
+check(present.clean_text("Ask Central Texas GCD about permitted production for 1,500 acre-feet a year and the spacing and export rules that apply")
+      == "Ask Central Texas GCD about permitted production and the spacing and export rules that apply", "the district is asked about the tract, unsized")
+check(present.clean_text("served by Pedernales Electric Coop, Inc / Central Texas Elec Coop, Inc (cooperative) — the interconnection request goes there (HIFLD territories)")
+      == "inside the mapped retail service territory of Pedernales Electric Coop, Inc / Central Texas Elec Coop, Inc (cooperative; HIFLD territories) — "
+         "the utility's answer to a service request confirms who serves the tract", "a mapped territory is not said to serve the tract")
+check(present.lot_rules({"lot_size_rules": [{"water_source": "centralized_groundwater", "sewer_source": "any", "density_formula": "max_lots = min(floor(gross_acres / 3), floor(gross_acres / 4))",
+                                             "note": "Rule reads: lots must be at least 3 acres. Confirm with county.",
+                                             "min_lot_acres": {"value": 3.0, "provenance": {"source_url": "https://example.gov/rule", "as_of": "2026-07-21"}}}]})[0]["passage"] is None,
+      "a reader's paraphrase is never shown as the rule's own words")
 _v = present.scrub_dict({"values": {"entries": [{"kind": "assessed", "label": "Assessed land value", "value": 1}, {"kind": "modeled", "label": "Estimated acquisition (assessed × an assumed factor)", "value": 2}],
                                      "by_kind": {"assessed": [1], "modeled": [2]}, "kinds": ["assessed", "modeled"]},
                           "evidence": [{"key": "value.modeled.1", "claim": "Estimated acquisition (assessed × an assumed factor): $2"}, {"key": "value.assessed.0", "claim": "Assessed land value: $1"}],
@@ -92,6 +121,15 @@ check(present.scrub_response({"wells": [1], "laterals": [2], "tract_rings": [[0]
 h = present.scrub_response({"wells": {"on_tract": 0}, "chips": {"WD": 2, "OIL, GAS AND MINERAL LEASE": 1}, "documents": 3}, "/api/records/tract/Kerr/1")
 check("wells" not in h and h["chips"] == {"WD": 2}, "the tract header drops the well counts and the lease kinds")
 check(present.scrub_response({"zones": [1]}, "/api/records/tract/Kerr/1/analysis") == {"why": "not part of this presentation"}, "the pay-zone analysis is not served")
+_docs = present.scrub_response({"instruments": [{"id": "C1", "type": "ROW", "class": "easement", "chip": "Easements"},
+                                                 {"id": "C2", "type": "OGL", "class": "lease", "chip": "Leases"},
+                                                 {"id": "C3", "type": "RATIF_POOL", "class": "pooling", "chip": "Pooling"},
+                                                 {"id": "C4", "type": "REL_LIEN", "class": "release", "chip": "Releases"}]}, "/api/records/tract/Martin/1/documents")
+check([r["id"] for r in _docs["instruments"]] == ["C1", "C4"], "a tract's leases and pooling leave its document list; its easements and releases stay")
+check(present.scrub_response({"instrument": {"id": "C2", "class": "lease", "chip": "Leases"}}, "/api/records/tract/Martin/1/doc/C2") == {"why": "not part of this presentation"},
+      "an oil and gas lease is not opened in the presentation")
+_hd = present.scrub_response({"documents": 6, "chips": {"Easements": 1, "Leases": 1, "Pooling": 1, "Releases": 1}}, "/api/records/tract/Martin/1")
+check(_hd["chips"] == {"Easements": 1, "Releases": 1} and _hd["documents"] == 4, "the tract header counts the documents it still shows, chip or not")
 check("wells_located" not in present.scrub_response({"counties": 3, "wells_located": 9}, "/api/records/stats"), "the desk's statistics drop the well count")
 check(present.scrub_response({"user": {}, "targets": [1]}, "/api/me").get("presentation") == "developer", "the session says the mode is on")
 
@@ -107,7 +145,48 @@ check(present.county_at(-98.94, 31.62)[0] == "Brown", "a point in Brown County i
 check(present.county_at(-98.736, 29.79)[0] == "Kendall", "a point near Boerne is placed in Kendall")
 r = present.region([{"county": "Bell", "apn": "x", "lon": -98.736, "lat": 29.79}], {"Bell": 54})
 check(len(r["counties"]["features"]) == len(present.REGION) and r["sites"][0]["matches"] is False, "every region county drawn; a site outside its county is flagged")
-check("254" in present.RECORDS_NOTE and "under way" in present.RECORDS_NOTE, "the records statement says the work is in progress")
+check("254" in present.RECORDS_PLAN and "plan" in present.RECORDS_PLAN.lower() and "Coverage varies today" in present.RECORDS_PLAN
+      and "complete" not in present.RECORDS_PLAN.lower(), "the records statement is a plan, says coverage varies, and promises no completion")
+_today = present.records_today()
+check("checked by a person" in _today and "quoted" in _today, "today's coverage is read from the tracker and the archive, apart from the plan")
+
+print("preliminary scenario yield")
+_rules = [{"water": "individual_well", "sewer": "ossf_septic", "path": "individual wells and on-site septic (OSSF)", "min_lot_acres": 6.0, "density_divisor": 8.0},
+          {"water": "public_water_ccn", "sewer": "ossf_septic", "path": "a public water system and on-site septic (OSSF)", "min_lot_acres": 2.0, "density_divisor": 3.0}]
+_site = {"overview": {"acres": 3113.5, "legal_acres": 3113.5, "acres_discrepancy_pct": 0.6, "water_ccn": "NONE"},
+         "geometry": {"gross_acres": 3098.1, "net_developable_acres": 2517.8}, "lot_rules": _rules,
+         "checklist": [{"item": "Access", "status": present.MISSING, "evidence": "no mapped public road measured at the boundary"}]}
+_y = present.lot_scenarios(_site)
+_w = _y["paths"][0]
+check(_w["computed"] and [p["lot_acres"] for p in _w["products"]] == [6.0, 10.0] and _w["below_minimum"],
+      "a path's products start at its own minimum lot, and the sizes under it are named")
+check(_w["products"][0]["density_cap"] == 389 and not _w["products"][0]["cap_binds"] and _w["products"][0]["lots"] == _w["products"][0]["arithmetic_lots"],
+      "the acreage-divided-by-eight cap is carried beside the count; where the area gives fewer lots, the area governs")
+_c = present.lot_scenarios(dict(_site, geometry={"gross_acres": 3098.1, "net_developable_acres": 3050.0}))["paths"][0]["products"][0]
+check(_c["cap_binds"] and _c["lots"] == 389 and _c["arithmetic_lots"] > 389, "where the area would give more, the cap governs and says so")
+check(not _y["paths"][1]["computed"] and "none is certificated" in _y["paths"][1]["why"],
+      "a public-water path is not computed where no provider is on record: an alternative is never assumed")
+check(_y["conditions"] and _y["conditions"][0]["item"] == "Access" and "Preliminary scenario yield" in _y["caveat"],
+      "every count carries the open conditions and the preliminary label")
+_h = present.lot_scenarios(dict(_site, overview={"acres": 2359.5, "legal_acres": 2359.5, "acres_discrepancy_pct": 22.0}, geometry={"gross_acres": 3036.7, "net_developable_acres": 2930.1}))
+check(_h["held"] and not any(p["products"] for p in _h["paths"]) and "22% apart" in (_h["held_why"] or ""),
+      "with the roll and the outline 22% apart no lot count is shown until the acreage is settled")
+
+print("the county's rule items in words")
+_g = {"load_bearing": [{"path": "platting", "value": None, "status": "VERIFIED"},
+                       {"path": "platting.enforcement_hook", "value": "No septic system permit and no development permit shall be issued by the Burnet County "
+                        "Environmental Services Department as to any property in an UNRECORDED SUBDIVISION.\n", "status": "VERIFIED", "as_of": "2026-07-21"},
+                       {"path": "platting.groundwater_cert_required", "value": True, "status": "VERIFIED", "as_of": "2026-07-21"},
+                       {"path": "lot_size_rules[0].min_lot_acres", "value": 8.0, "status": "VERIFIED"},
+                       {"path": "gates[0]", "value": None, "status": "VERIFIED"}]}
+_rr = present.rule_rows(_g, _rules)
+check([r["rule"] for r in _rr] == ["Permits before the plat is recorded", "Groundwater availability certification for the plat",
+                                   "Minimum lot, individual wells and on-site septic (OSSF)", "Minimum lot, a public water system and on-site septic (OSSF)"],
+      "rule items are named in words, a heading without a value is left out, and the lot rules come from lot_rules")
+check(not any("_" in r["rule"] or "[" in r["rule"] for r in _rr), "no rule-file key reaches a reader")
+check(_rr[1]["value"] == "yes" and _rr[2]["value"] == "6 acres; lots no more than the acreage ÷ 8",
+      "a yes-or-no rule reads yes, and a lot rule shows its minimum lot and its divisor apart (not the encoded 8 as a minimum)")
+check(_rr[0]["value"].endswith("…") and len(_rr[0]["value"]) <= 111, "a long rule text is cut at a word and says it was cut")
 
 import criteria as cr  # noqa: E402
 if os.path.isdir(cr.INDEX):                                   # the local index of large tracts, where this host has one

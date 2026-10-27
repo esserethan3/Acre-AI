@@ -262,9 +262,10 @@ def facts(o: dict, roll_acres) -> list:
     is this polygon's own published GIS_AREA, so the test compared the
     shape to itself and could never fire, on any parcel in the state. The
     district's LEGAL_AREA is the one acreage on the record that was not
-    derived from these rings: it comes off the instrument. Where the two
-    disagree the deed and the map disagree, which is worth a sentence
-    every time, not only past a threshold.
+    derived from these rings: the district takes it from the recorded
+    description. Where the two disagree the roll and the map disagree, which
+    is worth a sentence every time, not only past a threshold. The sentence
+    says "the roll", never "the deed": no deed is read here.
     """
     out = []
     if not o:
@@ -277,10 +278,10 @@ def facts(o: dict, roll_acres) -> list:
         if la is not None and ga:
             gap = (la - ga) / ga * 100.0
             if abs(gap) < 1.0:
-                out.append(f"the district's legal area is {la:,.1f} acres — the deed and the map agree")
+                out.append(f"the district's legal area is {la:,.1f} acres — the roll's acreage and the drawn outline agree (the roll's figure; no deed was read)")
             else:
                 out.append(f"the district's legal area is {la:,.1f} acres, {abs(gap):,.0f}% "
-                           f"{'above' if gap > 0 else 'below'} the drawn outline — the deed and the map "
+                           f"{'above' if gap > 0 else 'below'} the drawn outline — the roll's acreage and the map "
                            f"disagree; a survey settles which acreage you are buying")
     fp = o.get("footprints")
     if fp:

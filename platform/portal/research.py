@@ -152,7 +152,9 @@ def unknowns(site: dict) -> list[dict]:
     gates = site.get("gates") or {}
     for g in (gates.get("load_bearing") or []):
         if str(g.get("status") or "").lower() not in ("verified", "ok"):
-            add("gates", f"confirm the county's rule {g.get('path')} = {str(g.get('value'))[:40]} ({g.get('status') or 'unverified'})", method="lookup", request_kind=None, authority=f"{site.get('county')} County (the subdivision regulations and the commissioners court)", how="read the county's current order or ask the county's development office; the gate table cites the source on file")
+            import present                                  # the developer presentation names the rule in words, not by its rule-file key
+            rule = f"— {present.rule_label(g.get('path'))}:" if present.ON else f"{g.get('path')} ="
+            add("gates", f"confirm the county's rule {rule} {str(g.get('value'))[:40]} ({g.get('status') or 'unverified'})", method="lookup", request_kind=None, authority=f"{site.get('county')} County (the subdivision regulations and the commissioners court)", how="read the county's current order or ask the county's development office; the gate table cites the source on file")
     for c in (site.get("encumbrance_facts") or []):
         if "question for the title company" in c or "not located" in c or "disagree" in c:
             add("title", c)

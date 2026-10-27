@@ -730,8 +730,12 @@ def facts(g: dict) -> list[str]:
     if u:
         hard = g.get("hard_excluded_acres") or 0
         cond = g.get("conditional_acres") or 0
+        # the conditional union counts the 0.2% zone, which the screen keeps: say so, so the two figures reconcile
+        kept = cond - max(0.0, (g.get("excluded_acres") or 0) - hard)
+        both = (f" (the screen's {cond - kept:,.1f} and {kept:,.1f} in the 0.2% zone alone, which the screen keeps)"
+                if kept >= 0.05 and "x500" in (g.get("constraint_classes") or {}).get("conditional", []) else "")
         out.append(f"of the {gross:,.1f} acres, {hard:,.1f} are HARD exclusion (the regulatory floodway — 44 CFR 60.3(d)) and "
-                   f"{cond:,.1f} more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. "
+                   f"{cond:,.1f} more carry a CONDITIONAL constraint{both}: a permit, a cost or a design change, not a ban. "
                    f"{g.get('unconstrained_acres', 0):,.1f} acres carry no mapped constraint at all")
         alt = [(n, v) for n, v in u.items() if n != "screening_default"]
         if alt:

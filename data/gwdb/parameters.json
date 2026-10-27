@@ -2,114 +2,114 @@
  "00900": {
   "description": "HARDNESS, TOTAL, CALCULATED (MG/L AS CACO3)",
   "units": {
-   "MG/L AS CACO3": 110437
+   "MG/L AS CACO3": 110483
   },
-  "rows": 110437
+  "rows": 110483
  },
  "00410": {
   "description": "ALKALINITY, TOTAL (MG/L AS CACO3)",
   "units": {
-   "MG/L AS CACO3": 109048
+   "MG/L AS CACO3": 109095
   },
-  "rows": 109048
+  "rows": 109095
  },
  "00440": {
   "description": "BICARBONATE ION, CALCULATED (MG/L AS HCO3)",
   "units": {
-   "mg/L": 108522
+   "mg/L": 108568
   },
-  "rows": 108522
+  "rows": 108568
  },
  "00445": {
   "description": "CARBONATE ION, CALCULATED (MG/L AS CO3)",
   "units": {
-   "mg/L": 108367
+   "mg/L": 108413
   },
-  "rows": 108367
+  "rows": 108413
  },
  "00415": {
   "description": "ALKALINITY, PHENOLPHTHALEIN (MG/L)",
   "units": {
-   "mg/L": 106626
+   "mg/L": 106672
   },
-  "rows": 106626
+  "rows": 106672
  },
  "70301": {
   "description": "TOTAL DISSOLVED SOLIDS , SUM OF CONSTITUENTS (MG/L)",
   "units": {
-   "mg/L": 103526
+   "mg/L": 103572
   },
-  "rows": 103526
+  "rows": 103572
  },
  "00400": {
   "description": "PH (STANDARD UNITS), FIELD",
   "units": {
-   "SU": 100881
+   "SU": 100883
   },
-  "rows": 100881
+  "rows": 100883
  },
  "00931": {
   "description": "SODIUM ADSORPTION RATIO, CALCULATED (SAR)",
   "units": {
-   "": 98942
+   "": 98988
   },
-  "rows": 98942
+  "rows": 98988
  },
  "71860": {
   "description": "RESIDUAL SODIUM CARBONATE, CALCULATED",
   "units": {
-   "": 98913
+   "": 98959
   },
-  "rows": 98913
+  "rows": 98959
  },
  "00932": {
   "description": "SODIUM, CALCULATED, PERCENT",
   "units": {
-   "PCT": 98832
+   "PCT": 98878
   },
-  "rows": 98832
+  "rows": 98878
  },
  "00094": {
   "description": "SPECIFIC CONDUCTANCE, FIELD (UMHOS/CM AT 25C)",
   "units": {
-   "MICR": 98215
+   "MICR": 98221
   },
-  "rows": 98215
+  "rows": 98221
  },
  "71851": {
   "description": "NITRATE NITROGEN, DISSOLVED, CALCULATED (MG/L AS NO3)",
   "units": {
-   "MG/L AS NO3": 96027
+   "MG/L AS NO3": 96073
   },
-  "rows": 96027
+  "rows": 96073
  },
  "00950": {
   "description": "FLUORIDE, DISSOLVED (MG/L AS F)",
   "units": {
-   "mg/L": 93259
+   "mg/L": 93305
   },
-  "rows": 93259
+  "rows": 93305
  },
  "00940": {
   "description": "CHLORIDE, TOTAL (MG/L AS CL)",
   "units": {
-   "mg/L": 89320
+   "mg/L": 89321
   },
-  "rows": 89320
+  "rows": 89321
  },
  "00945": {
   "description": "SULFATE, TOTAL  (MG/L AS SO4)",
   "units": {
-   "MG/L AS SO4": 83622
+   "MG/L AS SO4": 83623
   },
-  "rows": 83622
+  "rows": 83623
  },
  "00955": {
   "description": "SILICA, DISSOLVED (MG/L AS SI02)",
   "units": {
-   "MG/L AS SIO2": 81642
+   "MG/L AS SIO2": 81688
   },
-  "rows": 81642
+  "rows": 81688
  },
  "00910": {
   "description": "CALCIUM (MG/L)",
@@ -128,156 +128,156 @@
  "00929": {
   "description": "SODIUM, TOTAL (MG/L AS NA)",
   "units": {
-   "mg/L": 74220
+   "mg/L": 74221
   },
-  "rows": 74220
+  "rows": 74221
  },
  "00010": {
   "description": "TEMPERATURE, WATER (CELSIUS)",
   "units": {
-   "C": 59576
+   "C": 59583
   },
-  "rows": 59576
+  "rows": 59583
  },
  "00915": {
   "description": "CALCIUM, DISSOLVED (MG/L AS CA)",
   "units": {
-   "mg/L": 27893
+   "mg/L": 27939
   },
-  "rows": 27893
+  "rows": 27939
  },
  "00925": {
   "description": "MAGNESIUM, DISSOLVED (MG/L AS MG)",
   "units": {
-   "mg/L": 27891
+   "mg/L": 27937
   },
-  "rows": 27891
+  "rows": 27937
  },
  "00941": {
   "description": "CHLORIDE, DISSOLVED (MG/L AS CL)",
   "units": {
-   "mg/L": 27888
+   "mg/L": 27934
   },
-  "rows": 27888
+  "rows": 27934
  },
  "01046": {
   "description": "IRON, DISSOLVED (UG/L AS FE)",
   "units": {
-   "ug/L": 27870
+   "ug/L": 27916
   },
-  "rows": 27870
+  "rows": 27916
  },
  "00930": {
   "description": "SODIUM, DISSOLVED (MG/L AS NA)",
   "units": {
-   "mg/L": 27714
+   "mg/L": 27760
   },
-  "rows": 27714
+  "rows": 27760
  },
  "00935": {
   "description": "POTASSIUM, DISSOLVED (MG/L AS K)",
   "units": {
-   "mg/L": 27682
+   "mg/L": 27728
   },
-  "rows": 27682
+  "rows": 27728
  },
  "00946": {
   "description": "SULFATE, DISSOLVED (MG/L AS SO4)",
   "units": {
-   "MG/L AS SO4": 27639
+   "MG/L AS SO4": 27685
   },
-  "rows": 27639
+  "rows": 27685
  },
  "01000": {
   "description": "ARSENIC, DISSOLVED (UG/L AS AS)",
   "units": {
-   "ug/L": 27243
+   "ug/L": 27289
   },
-  "rows": 27243
+  "rows": 27289
  },
  "01020": {
   "description": "BORON, DISSOLVED (UG/L AS B)",
   "units": {
-   "ug/L": 26845
+   "ug/L": 26891
   },
-  "rows": 26845
+  "rows": 26891
  },
  "01005": {
   "description": "BARIUM, DISSOLVED (UG/L AS BA)",
   "units": {
-   "ug/L": 26217
+   "ug/L": 26263
   },
-  "rows": 26217
+  "rows": 26263
  },
  "01056": {
   "description": "MANGANESE, DISSOLVED (UG/L AS MN)",
   "units": {
-   "ug/L": 25787
+   "ug/L": 25833
   },
-  "rows": 25787
+  "rows": 25833
  },
  "01090": {
   "description": "ZINC, DISSOLVED (UG/L AS ZN)",
   "units": {
-   "ug/L": 25715
+   "ug/L": 25761
   },
-  "rows": 25715
+  "rows": 25761
  },
  "01145": {
   "description": "SELENIUM, DISSOLVED (UG/L AS SE)",
   "units": {
-   "ug/L": 25561
+   "ug/L": 25607
   },
-  "rows": 25561
+  "rows": 25607
  },
  "01040": {
   "description": "COPPER, DISSOLVED (UG/L AS CU)",
   "units": {
-   "ug/L": 25440
+   "ug/L": 25486
   },
-  "rows": 25440
+  "rows": 25486
  },
  "01049": {
   "description": "LEAD, DISSOLVED (UG/L AS PB)",
   "units": {
-   "ug/L": 25357
+   "ug/L": 25403
   },
-  "rows": 25357
+  "rows": 25403
  },
  "71870": {
   "description": "BROMIDE, DISSOLVED, (MG/L AS BR)",
   "units": {
-   "mg/L": 24067
+   "mg/L": 24113
   },
-  "rows": 24067
+  "rows": 24113
  },
  "01080": {
   "description": "STRONTIUM, DISSOLVED (UG/L AS SR)",
   "units": {
-   "ug/L": 23662
+   "ug/L": 23708
   },
-  "rows": 23662
+  "rows": 23708
  },
  "01030": {
   "description": "CHROMIUM, DISSOLVED (UG/L AS CR)",
   "units": {
-   "ug/L": 23331
+   "ug/L": 23377
   },
-  "rows": 23331
+  "rows": 23377
  },
  "01130": {
   "description": "LITHIUM, DISSOLVED (UG/L AS LI)",
   "units": {
-   "ug/L": 21966
+   "ug/L": 22012
   },
-  "rows": 21966
+  "rows": 22012
  },
  "01025": {
   "description": "CADMIUM, DISSOLVED (UG/L AS CD)",
   "units": {
-   "ug/L": 21942
+   "ug/L": 21988
   },
-  "rows": 21942
+  "rows": 21988
  },
  "00937": {
   "description": "POTASSIUM, TOTAL (MG/L AS K)",
@@ -289,23 +289,23 @@
  "01106": {
   "description": "ALUMINUM, DISSOLVED (UG/L AS AL)",
   "units": {
-   "ug/L": 21591
+   "ug/L": 21637
   },
-  "rows": 21591
+  "rows": 21637
  },
  "01060": {
   "description": "MOLYBDENUM, DISSOLVED (UG/L AS MO)",
   "units": {
-   "ug/L": 21233
+   "ug/L": 21279
   },
-  "rows": 21233
+  "rows": 21279
  },
  "01085": {
   "description": "VANADIUM, DISSOLVED (UG/L AS V)",
   "units": {
-   "ug/L": 21161
+   "ug/L": 21207
   },
-  "rows": 21161
+  "rows": 21207
  },
  "39086": {
   "description": "ALKALINITY FIELD DISSOLVED AS CACO3",
@@ -317,72 +317,72 @@
  "01045": {
   "description": "IRON, TOTAL (UG/L AS FE)",
   "units": {
-   "ug/L": 20011
+   "ug/L": 20012
   },
-  "rows": 20011
+  "rows": 20012
  },
  "01035": {
   "description": "COBALT, DISSOLVED (UG/L AS CO)",
   "units": {
-   "ug/L": 19828
+   "ug/L": 19874
   },
-  "rows": 19828
+  "rows": 19874
  },
  "01010": {
   "description": "BERYLLIUM, DISSOLVED (UG/L AS BE)",
   "units": {
-   "ug/L": 19819
+   "ug/L": 19865
   },
-  "rows": 19819
+  "rows": 19865
  },
  "01095": {
   "description": "ANTIMONY, DISSOLVED (UG/L AS SB)",
   "units": {
-   "ug/L": 19695
+   "ug/L": 19741
   },
-  "rows": 19695
+  "rows": 19741
  },
  "01057": {
   "description": "THALLIUM, DISSOLVED (UG/L AS TL)",
   "units": {
-   "ug/L": 19506
+   "ug/L": 19552
   },
-  "rows": 19506
+  "rows": 19552
  },
  "00631": {
   "description": "NITRITE PLUS NITRATE, DISSOLVED (MG/L AS N)",
   "units": {
-   "MG/L AS N": 19324
+   "MG/L AS N": 19370
   },
-  "rows": 19324
+  "rows": 19370
  },
  "71890": {
   "description": "MERCURY, DISSOLVED (UG/L AS HG)",
   "units": {
-   "ug/L": 13937
+   "ug/L": 13983
   },
-  "rows": 13937
+  "rows": 13983
  },
  "01075": {
   "description": "SILVER, DISSOLVED (UG/L AS AG)",
   "units": {
-   "ug/L": 11824
+   "ug/L": 11870
   },
-  "rows": 11824
+  "rows": 11870
  },
  "01055": {
   "description": "MANGANESE, TOTAL (UG/L AS MN)",
   "units": {
-   "ug/L": 11166
+   "ug/L": 11167
   },
-  "rows": 11166
+  "rows": 11167
  },
  "01065": {
   "description": "NICKEL, DISSOLVED (UG/L AS NI)",
   "units": {
-   "ug/L": 9940
+   "ug/L": 9986
   },
-  "rows": 9940
+  "rows": 9986
  },
  "00608": {
   "description": "NITROGEN, AMMONIA, DISSOLVED (MG/L AS N)",
@@ -394,23 +394,23 @@
  "00666": {
   "description": "PHOSPHORUS, DISSOLVED (MG/L AS P)",
   "units": {
-   "MG/L AS P": 9325
+   "MG/L AS P": 9371
   },
-  "rows": 9325
+  "rows": 9371
  },
  "01503": {
   "description": "ALPHA, DISSOLVED (PC/L)",
   "units": {
-   "PC/L": 8883
+   "PC/L": 8906
   },
-  "rows": 8883
+  "rows": 8906
  },
  "22703": {
   "description": "URANIUM, NATURAL, DISSOLVED (UG/L AS U)",
   "units": {
-   "ug/L": 8649
+   "ug/L": 8695
   },
-  "rows": 8649
+  "rows": 8695
  },
  "00623": {
   "description": "NITROGEN, KJELDAHL, DISSOLVED (MG/L AS N)",
@@ -422,9 +422,9 @@
  "50938": {
   "description": "ANION/CATION CHG BAL, PERCENT",
   "units": {
-   "PCT": 7277
+   "PCT": 7323
   },
-  "rows": 7277
+  "rows": 7323
  },
  "00090": {
   "description": "OXIDATION REDUCTION POTENTIAL (ORP), MILLIVOLTS",
@@ -457,30 +457,30 @@
  "81366": {
   "description": "RADIUM 228, DISSOLVED (PC/L AS RA-228)",
   "units": {
-   "PC/L": 4018
+   "PC/L": 4039
   },
-  "rows": 4018
+  "rows": 4039
  },
  "00425": {
   "description": "ALKALINITY, BICARBONATE DISSOLVED (MG/L), LAB",
   "units": {
-   "mg/L": 3711
+   "mg/L": 3757
   },
-  "rows": 3711
+  "rows": 3757
  },
  "00430": {
   "description": "ALKALINITY, CARBONATE DISSOLVED (MG/L), LAB",
   "units": {
-   "mg/L": 3703
+   "mg/L": 3749
   },
-  "rows": 3703
+  "rows": 3749
  },
  "00420": {
   "description": "ALKALINITY, HYDROXIDE DISSOLVED (MG/L), LAB",
   "units": {
-   "mg/L": 3700
+   "mg/L": 3746
   },
-  "rows": 3700
+  "rows": 3746
  },
  "01077": {
   "description": "SILVER, TOTAL (UG/L AS AG)",
@@ -520,9 +520,9 @@
  "00095": {
   "description": "SPECIFIC CONDUCTANCE (UMHOS/CM @25C)",
   "units": {
-   "MICR": 2436
+   "MICR": 2437
   },
-  "rows": 2436
+  "rows": 2437
  },
  "01092": {
   "description": "ZINC, TOTAL (UG/L AS ZN)",
@@ -534,9 +534,9 @@
  "01002": {
   "description": "ARSENIC, TOTAL (UG/L AS AS)",
   "units": {
-   "ug/L": 2245
+   "ug/L": 2246
   },
-  "rows": 2245
+  "rows": 2246
  },
  "00671": {
   "description": "PHOSPHORUS, DISSOLVED ORTHOPHOSPHATE (MG/L AS P)",
@@ -548,9 +548,9 @@
  "01042": {
   "description": "COPPER, TOTAL (UG/L AS CU)",
   "units": {
-   "ug/L": 2123
+   "ug/L": 2124
   },
-  "rows": 2123
+  "rows": 2124
  },
  "09511": {
   "description": "RADIUM 226, DISSOLVED, RADON METHOD, PC/L",
@@ -562,16 +562,16 @@
  "09503": {
   "description": "RADIUM 226, DISSOLVED, PC/L",
   "units": {
-   "PC/L": 1998
+   "PC/L": 2019
   },
-  "rows": 1998
+  "rows": 2019
  },
  "01051": {
   "description": "LEAD, TOTAL (UG/L AS PB)",
   "units": {
-   "ug/L": 1977
+   "ug/L": 1978
   },
-  "rows": 1977
+  "rows": 1978
  },
  "01034": {
   "description": "CHROMIUM, TOTAL (UG/L AS CR)",
@@ -618,9 +618,9 @@
  "00620": {
   "description": "NITRATE NITROGEN, TOTAL (MG/L AS N)",
   "units": {
-   "MG/L AS N": 1615
+   "MG/L AS N": 1616
   },
-  "rows": 1615
+  "rows": 1616
  },
  "04241": {
   "description": "GROSS ALPHA RADIATION,TOTAL, PRODUCED WATER(pCi/L)",
@@ -646,9 +646,9 @@
  "50790": {
   "description": "OXYGEN-18, EXPRESSED AS PERMIL VSMOW",
   "units": {
-   "0/00": 1483
+   "0/00": 1493
   },
-  "rows": 1483
+  "rows": 1493
  },
  "00610": {
   "description": "NITROGEN, AMMONIA, TOTAL (MG/L AS N)",
@@ -660,30 +660,30 @@
  "82081": {
   "description": "DELTA CARBON 13 C13/C12 PER MIL",
   "units": {
-   "0/00": 1331
+   "0/00": 1341
   },
-  "rows": 1331
+  "rows": 1341
  },
  "07012": {
   "description": "TRITIUM IN WATER (TRITIUM UNITS)",
   "units": {
-   "TU": 1311
+   "TU": 1313
   },
-  "rows": 1311
+  "rows": 1313
  },
  "82172": {
   "description": "CARBON-14 FRACTION MODERN",
   "units": {
-   "": 1301
+   "": 1311
   },
-  "rows": 1301
+  "rows": 1311
  },
  "50791": {
   "description": "DEUTERIUM, EXPRESSED AS PERMIL VSMOW",
   "units": {
-   "0/00": 1294
+   "0/00": 1304
   },
-  "rows": 1294
+  "rows": 1304
  },
  "00615": {
   "description": "NITRITE NITROGEN, TOTAL (MG/L AS N)",
@@ -695,9 +695,9 @@
  "28004": {
   "description": "CARBON-14 DISS APPARENT AGE (YEARS BP)",
   "units": {
-   "Y-BP": 1162
+   "Y-BP": 1171
   },
-  "rows": 1162
+  "rows": 1171
  },
  "00665": {
   "description": "PHOSPHORUS, TOTAL (MG/L AS P)",
@@ -874,17 +874,17 @@
   },
   "rows": 704
  },
+ "70299": {
+  "description": "SOLIDS, SUSPENDED, RESIDUE ON EVAP AT 180C, MG/L",
+  "units": {
+   "mg/L": 704
+  },
+  "rows": 704
+ },
  "34511": {
   "description": "1,1,2-TRICHLOROETHANE, TOTAL, UG/L",
   "units": {
    "ug/L": 703
-  },
-  "rows": 703
- },
- "70299": {
-  "description": "SOLIDS, SUSPENDED, RESIDUE ON EVAP AT 180C, MG/L",
-  "units": {
-   "mg/L": 703
   },
   "rows": 703
  },
@@ -947,9 +947,9 @@
  "82079": {
   "description": "TURBIDITY, LAB, NEPHELOMETRIC TURBIDITY UNITS, NTU",
   "units": {
-   "NTU": 654
+   "NTU": 655
   },
-  "rows": 654
+  "rows": 655
  },
  "01097": {
   "description": "ANTIMONY, TOTAL (UG/L AS SB)",
@@ -965,19 +965,19 @@
   },
   "rows": 647
  },
+ "00403": {
+  "description": "PH (STANDARD UNITS) LAB",
+  "units": {
+   "SU": 646
+  },
+  "rows": 646
+ },
  "34423": {
   "description": "METHYLENE CHLORIDE, TOTAL, UG/L",
   "units": {
    "ug/L": 646
   },
   "rows": 646
- },
- "00403": {
-  "description": "PH (STANDARD UNITS) LAB",
-  "units": {
-   "SU": 645
-  },
-  "rows": 645
  },
  "01059": {
   "description": "THALLIUM, TOTAL (UG/L AS TL)",
@@ -1017,16 +1017,16 @@
  "00927": {
   "description": "MAGNESIUM, TOTAL (MG/L AS MG)",
   "units": {
-   "mg/L": 574
+   "mg/L": 575
   },
-  "rows": 574
+  "rows": 575
  },
  "00916": {
   "description": "CALCIUM, TOTAL (MG/L AS CA)",
   "units": {
-   "mg/L": 571
+   "mg/L": 572
   },
-  "rows": 571
+  "rows": 572
  },
  "39380": {
   "description": "DIELDRIN, TOTAL, UG/L",
@@ -1094,9 +1094,9 @@
  "00951": {
   "description": "FLUORIDE, TOTAL (MG/L AS F)",
   "units": {
-   "mg/L": 526
+   "mg/L": 527
   },
-  "rows": 526
+  "rows": 527
  },
  "00681": {
   "description": "CARBON, DISSOLVED ORGANIC (MG/L AS C)",
@@ -1273,19 +1273,19 @@
   },
   "rows": 364
  },
+ "11501": {
+  "description": "RADIUM 228, TOTAL, PC/L",
+  "units": {
+   "PC/L": 341
+  },
+  "rows": 341
+ },
  "34414": {
   "description": "METHYL BROMIDE, DISSOLVED UG/L",
   "units": {
    "ug/L": 340
   },
   "rows": 340
- },
- "11501": {
-  "description": "RADIUM 228, TOTAL, PC/L",
-  "units": {
-   "PC/L": 336
-  },
-  "rows": 336
  },
  "39570": {
   "description": "DIAZINON, TOTAL, UG/L",
@@ -2071,6 +2071,13 @@
   },
   "rows": 202
  },
+ "01501": {
+  "description": "ALPHA, TOTAL (PC/L)",
+  "units": {
+   "PC/L": 199
+  },
+  "rows": 199
+ },
  "00452": {
   "description": "CARBONATE, INCR TITRATION, DISSOLVED, FIELD (MG/L)",
   "units": {
@@ -2078,12 +2085,12 @@
   },
   "rows": 197
  },
- "01501": {
-  "description": "ALPHA, TOTAL (PC/L)",
+ "09501": {
+  "description": "RADIUM 226, TOTAL, PC/L",
   "units": {
-   "PC/L": 194
+   "PC/L": 196
   },
-  "rows": 194
+  "rows": 196
  },
  "79132": {
   "description": "CHLOROMETHANE, TOTAL, UG/L",
@@ -2091,13 +2098,6 @@
    "ug/L": 193
   },
   "rows": 193
- },
- "09501": {
-  "description": "RADIUM 226, TOTAL, PC/L",
-  "units": {
-   "PC/L": 191
-  },
-  "rows": 191
  },
  "77093": {
   "description": "CIS-1,2-DICHLOROETHYLENE, TOTAL, UG/L",

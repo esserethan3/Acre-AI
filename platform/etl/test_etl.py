@@ -6453,7 +6453,8 @@ check(_ol.confirmed(dict(_olb, gis_acres=26.9), 26.7790792782) is None
 # THE ACREAGE CROSS-CHECK MUST NOT BE THE ROLL. gross_acres is this polygon's
 # own GIS_AREA, so a roll comparison compares the shape to itself and passes
 # on every parcel in the state, including one whose deed says something else.
-check(any("the deed and the map agree" in f for f in _olf), "26.79 drawn against 26.93 legal is under a percent — they agree")
+check(any("the roll's acreage and the drawn outline agree" in f and "no deed was read" in f for f in _olf),
+      "26.79 drawn against 26.93 legal is under a percent — they agree, and the sentence calls it the roll's figure, not a deed")
 _ol5 = dict(_olb, gis_acres=5.6382316148, drawn_acres=5.64, legal_acres=5.0)
 _ol5f = _ol.facts(_ol5, 5.6382316148)
 check(any("11% below the drawn outline" in f and "a survey settles" in f for f in _ol5f),

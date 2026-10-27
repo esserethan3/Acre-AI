@@ -13,11 +13,12 @@ it was. In the mode:
     probability, the "what decides this" findings — so no screen, memo or export can show one. The front end
     reads the flag from /api/me and leaves out the cards that held them;
   * oil, gas and mineral subjects leave the fact lists and text lines: Railroad Commission wells, laterals and
-    permits, pipelines, injection and disposal wells, mineral sites, leases and royalties. Their mention is
-    taken out of source strings ("..., RRC pipelines, ..."). Groundwater wells, drinking-water systems, aquifers
-    and water supply stay in full, as do surface, water, drainage and electric easements. A demonstration that
-    uses this mode shows tracts with no pipeline crossing and no oil or gas well on them, so leaving the subject
-    out hides no constraint of the tract on screen, and the film says once that the subject is outside it;
+    permits, injection and disposal wells, mineral sites, leases and royalties. Their mention is taken out of
+    source strings ("..., RRC pipelines, ..."). Groundwater wells, drinking-water systems, aquifers and water
+    supply stay in full, as do surface, water, drainage and electric easements. A PIPELINE THAT CROSSES THE
+    TRACT STAYS, as the corridor it is on the ground: the mapped crossing, its length, the line's size and
+    commodity as the Commission maps it, the typical easement width Acre assumes and the acres that takes.
+    Hiding it would hide a constraint of the tract; what stays out is the oil and gas business itself;
   * a search lists the tracts that meet its stated requirements by county and acreage instead of ranking them
     (criteria.facts_list), and the site memo is the fact memo (memo.facts_html).
 
@@ -73,6 +74,14 @@ _FRAGMENTS = [re.compile(p, re.I) for p in (
 
 
 _LOAD = re.compile(r"\b\d+(?:\.\d+)? MW\b")       # a load stated in MW is the default target's assumption (10 MW), never a fact of the tract
+# the rest of the default target's assumptions measured against the tract — its water volume (the master-planned residential
+# profile assumes 1,500 acre-ft/yr) against the aquifer and the district's cap, its voltage need, its acreage range — and the
+# usable-acreage line that compares project profiles built for other kinds of project: assumptions, never facts of the tract
+_TARGET = re.compile(r"\btarget volume\b|\bshort of the target\b|\bthe target needs\b|\bkV need\b|-acre (?:ceiling|floor)\b|"
+                     r"acre-ft/yr (?:will not come from|from groundwater|on this acreage alone)|^estimated usable acreage by project|"
+                     # questions written for a large electrical or industrial load, and the engine's own working notes
+                     r"hosting capacity|spare bay|regional transmission plan|rail spur|the engine reads centroids|the price card lifts|"
+                     r"the pass has not run here", re.I)
 
 
 # the value ledger's own sentences, as they read once Acre's valuations are out of it (see OFF_TOPIC_KEYS)
@@ -80,17 +89,42 @@ _REWRITE = [(re.compile(re.escape(a)), b) for a, b in (
     ("the figures are the roll's and Acre's; a listing or a closed sale is what a bid rests on",
      "the figure is the roll's; a listing or a closed sale is what a price rests on"),
     ("Four kinds of figure, kept apart: the roll's, a listing's, closed sales', and Acre's own — each with its source;",
-     "Each kind of figure kept apart: the roll's, a listing's and closed sales' — each with its source;"))]
+     "Each kind of figure kept apart: the roll's, a listing's and closed sales' — each with its source;"))] + [
+    # a will-serve request sized to the default target's volume asks for capacity, unsized
+    (re.compile(r"capacity for [\d,]+ acre-ft/yr and the connection cost"), "capacity and the connection cost"),
+    # and a question to the groundwater district asked about the tract, not about the target's volume
+    (re.compile(r"about permitted production for [\d,]+ acre-feet a year and"), "about permitted production and"),
+    (re.compile(r"whether about [\d,]+ acre-feet a year is permittable on"), "what production is permittable on"),
+    # a retail territory on a national map says whose area the tract lies in, not that the utility serves it: territories
+    # overlap at county scale, and only the utility's own answer to a service request confirms service
+    (re.compile(r"^served by (.+?) \(([^)]*)\) — the interconnection request goes there \(HIFLD territories\)$"),
+     r"inside the mapped retail service territory of \1 (\2; HIFLD territories) — the utility's answer to a service request confirms who serves the tract")]
+
+
+# The index's grade over a window around the centre point (3DEP at 30 m): the tract's own grade, measured on its outline at
+# 10 m, is on the identity card, and two slope figures by two methods side by side read as a contradiction.
+_WINDOW = re.compile(r"\bover the parcel window\b", re.I)
+
+
+# A sentence that describes a line crossing the tract on its easement: a corridor on the ground, kept whole (see the note).
+_CORRIDOR_FACT = re.compile(r"\bline\b.{0,120}?\bcrosses (?:the tract )?for\b.{0,80}?\beasement\b", re.I)
+
+
+def _corridor_row(v: dict) -> bool:
+    """A geometry or encumbrance row that is a pipeline corridor crossing the tract (kept, as a corridor)."""
+    return v.get("key") == "pipelines" or v.get("kind") in ("pipeline", "pipelines")
 
 
 def clean_text(s: str) -> str | None:
     """A string with its oil and gas fragments taken out; None when the subject is the string itself."""
+    if _CORRIDOR_FACT.search(s):
+        return s
     for rx, b in _REWRITE:
         s = rx.sub(b, s)
     t = s
     for f in _FRAGMENTS:
         t = f.sub("", t)
-    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t) or _LOAD.search(t) or _MODELED.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
+    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t) or _LOAD.search(t) or _MODELED.search(t) or _TARGET.search(t) or _WINDOW.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
         return None
     return t
 
@@ -101,6 +135,9 @@ def scrub(v, key: str | None = None):
         # a row of Acre's own valuation of the tract (the value ledger's "modeled" kind, and its evidence entry)
         if v.get("kind") == "modeled" or str(v.get("key") or "").startswith("value.modeled"):
             return _DROP
+        # a pipeline crossing the tract: a corridor on the ground, kept as it is (its rings and numbers are not text to judge)
+        if _corridor_row(v):
+            return dict(v)
         # a row that is itself an oil or gas measurement (a geometry constraint, an evidence finding), read on its own text
         for name in _ROW_NAMES:
             if isinstance(v.get(name), str) and (OILGAS.search(v[name]) or _RESIDUAL.match(v[name])):
@@ -141,7 +178,7 @@ class _Drop:
 
 _ROW_NAMES = ("kind", "label", "item", "title", "domain", "claim", "use")
 _RESIDUAL = re.compile(r"residual land value", re.I)
-_ROW_TEXT = ("claim", "label", "title", "item", "head")
+_ROW_TEXT = ("claim", "label", "title", "item", "head", "question")
 
 
 _DROP = _Drop()
@@ -175,7 +212,15 @@ def scrub_response(data, path: str):
     if isinstance(data, dict) and _RECORDS_TRACT.match(path):
         data = {k: v for k, v in data.items() if k not in ("wells",)}
         if isinstance(data.get("chips"), dict):   # instrument-kind counts, keyed by the kind's own name
-            data["chips"] = {k: n for k, n in data["chips"].items() if not OILGAS.search(k)}
+            gone = sum(n for k, n in data["chips"].items() if OILGAS.search(k) or k in _OILGAS_CHIPS)
+            data["chips"] = {k: n for k, n in data["chips"].items() if not (OILGAS.search(k) or k in _OILGAS_CHIPS)}
+            if isinstance(data.get("documents"), int):        # the count of what the list will show
+                data["documents"] -= gone
+    if isinstance(data, dict) and _RECORDS_DOCS.match(path) and isinstance(data.get("instruments"), list):
+        # the oil and gas instruments on a tract — leases, their assignments and pooling — leave the list whole
+        data = dict(data, instruments=[r for r in data["instruments"] if not _oilgas_instrument(r)])
+    if isinstance(data, dict) and _RECORDS_DOC.match(path) and _oilgas_instrument(data.get("instrument") or {}):
+        return {"why": "not part of this presentation"}
     if isinstance(data, dict) and path == "/api/records/stats":
         data = {k: v for k, v in data.items() if not k.startswith("wells")}
     out = scrub(data)
@@ -183,6 +228,15 @@ def scrub_response(data, path: str):
 
 
 _RECORDS_WELLS = re.compile(r"^/api/records/tract/[^/]+/[^/]+/wells$")
+_RECORDS_DOCS = re.compile(r"^/api/records/tract/[^/]+/[^/]+/documents$")
+_RECORDS_DOC = re.compile(r"^/api/records/tract/[^/]+/[^/]+/doc/[^/]+$")
+_OILGAS_CHIPS = frozenset({"Leases", "Pooling"})
+
+
+def _oilgas_instrument(r: dict) -> bool:
+    """An instrument row that is an oil or gas subject: a lease, an assignment of one, a pooling or unit designation."""
+    return (r.get("chip") in _OILGAS_CHIPS or r.get("class") in ("lease", "pooling", "assignment")
+            or bool(OILGAS.search(str(r.get("type") or ""))))
 _RECORDS_OILGAS = re.compile(r"^/api/records/(?:tract/[^/]+/[^/]+/analysis|well)$")
 _RECORDS_TRACT = re.compile(r"^/api/records/tract/[^/]+/[^/]+$")
 
@@ -269,6 +323,15 @@ def checklist(site: dict) -> list[dict]:
     add("Title and survey", DOCUMENTED if {"title", "survey"} <= kinds else MISSING,
         "title commitment and survey in the data room" if {"title", "survey"} <= kinds else "no title commitment or survey in the data room",
         "a title company and a surveyor", "Order the title commitment and a boundary and easement survey")
+    rs = site.get("records") or {}
+    if rs:
+        held = rs.get("documents_held")
+        add("County clerk real-property records", CONFIRM if held else MISSING,
+            (rs.get("line") or "") + (" A recorded instrument linked to this tract is a lead with its page and its basis, not a title opinion." if held else
+             " The vesting deed, easements, plats, restrictions and liens are in those records."),
+            f"the {county} County Clerk (Official Public Records); a title company",
+            "Order a title commitment; read the vesting deed, easements, plats and restrictions"
+            + ("" if held else f" — or acquire {county} County's records"))
     add("Studies still needed", MISSING, "geotechnical, drainage, traffic and utility studies are not on file", "the project's engineers",
         "Scope the studies once the concept plan is set")
     add("Plat approval", CONFIRM, f"a subdivision plat goes to {county} County" + (f" and the City of {etj}" if etj else f" and the City of {city}" if city else ""),
@@ -281,6 +344,8 @@ def checklist(site: dict) -> list[dict]:
 REGION = [c.strip() for c in (os.environ.get("ACRE_PRESENT_REGION") or
           "Erath,Comanche,Hamilton,Mills,San Saba,Brown,McCulloch,Mason,Menard,Kimble,Kerr,Kendall,Lampasas,Burnet,Blanco,Bell,Llano,"
           "Gillespie").split(",") if c.strip()]
+# What the region is called on screen (ACRE_PRESENT_LABEL): the overview's heading and the home page's eyebrow.
+REGION_LABEL = (os.environ.get("ACRE_PRESENT_LABEL") or "Central Texas").strip()
 # The smallest tract the presentation is about (ACRE_PRESENT_MIN_ACRES): a tract counts when the district's legal acreage or
 # its drawn outline reaches it, as the developer asked; the pages show both figures and say when they disagree.
 MIN_ACRES = float(os.environ.get("ACRE_PRESENT_MIN_ACRES") or 2500)
@@ -343,11 +408,40 @@ SURROUNDINGS = ("school_district", "school", "school_m", "hospital", "hospital_m
                 "city_50k", "city_50k_m", "county_pop_2024", "county_growth_5yr_pct", "fiber_provider", "fiber_m", "fiber_down_mbps")
 
 
-# The statement the presentation makes about county records, word for word on screen and in the film.
-RECORDS_NOTE = ("Acre AI is acquiring the official public records of all 254 Texas counties, going back to sovereignty for "
-                "each county. That work is under way: Martin County's archive is in the platform and being read now, and "
-                "the county clerks are in the quoting stage. The counties in this demonstration are not in the records "
-                "desk yet. When the acquisition is complete, the platform will carry up-to-date official records for every county.")
+# The statement the presentation makes about county records. Two things kept apart, on screen and in the film: what is held
+# today, read from the request tracker and the archive's own summaries (recordstatus), and the plan, which is a plan — not
+# a coverage claim, a purchase commitment or a completion date.
+import recordstatus  # noqa: E402
+
+RECORDS_PLAN = recordstatus.PLAN
+RECORDS_PLAN_NOTE = recordstatus.PLAN_NOTE
+
+
+def records_today() -> str:
+    """Today's county clerk records coverage in one paragraph, from the tracker and the archive (never a stored figure)."""
+    sw = recordstatus.statewide()
+    by = sw["by_stage"]
+    held = sw["delivered"]
+    m = recordstatus.archive(held[0]) if held else None
+    out = []
+    if m:
+        ix = m.get("index") or {}
+        out.append(f"Acre AI holds one county's clerk real-property records today: {held[0]} County's records as the clerk's vendor "
+                   f"delivered them in October 2026 (described by the county as every document and index from sovereignty through "
+                   f"August 2026) — {ix.get('instruments') or 0:,} recorded instruments indexed, the latest filed in August 2026, "
+                   f"{m['machine_read']['pages']:,} pages machine-read so far of the {m['delivered']['page_occurrences_counted']:,} counted, "
+                   f"and none checked by a person yet.")
+    else:
+        out.append("Acre AI holds no county's clerk real-property records yet.")
+    q = by.get("quoted", 0)
+    out.append(f"Across Texas, the request tracker ({sw['as_of'] or 'undated'}) records {q} counties that have quoted a price, "
+               f"{by.get('ordered', 0)} order and {by.get('purchased', 0)} purchase; the rest are at earlier stages or offer no bulk copy. "
+               "Each tract's page says where its own county stands.")
+    return " ".join(out)
+
+
+# kept for older callers: the plan, never a statement that the records are held
+RECORDS_NOTE = RECORDS_PLAN
 
 
 LOT_SIZES = (("5ac", 5.0), ("10ac", 10.0))   # the products the engine's asking-price bands are about (landfinance.LOT_PRODUCTS)
@@ -398,5 +492,199 @@ def lot_scenarios(site: dict) -> dict | None:
         out.append(r)
     if not out:
         return None
-    return {"gross_acres": gross, "net_acres": net, "basis": "measured on the outline, as on the usable-acreage card",
-            "products": out, "note": note, "left_out": [set_aside[k] for k, _ in LOT_SIZES if k in set_aside]}
+    res = {"gross_acres": gross, "net_acres": net, "basis": "measured on the outline, as on the usable-acreage card",
+           "products": out, "note": note, "left_out": [set_aside[k] for k, _ in LOT_SIZES if k in set_aside]}
+    res.update(scenario_yield(site, float(net), row_ft))
+    return res
+
+
+# ------------------------------------------------------------------ preliminary scenario yield --
+# The lot arithmetic above, worked again under each water and wastewater path the county's own rules name: the rule's
+# minimum lot and, where the rule caps the number of lots by the subdivision's acreage, that cap. A path that needs a
+# provider the record does not show is listed with its rule and left uncomputed: an alternative is never assumed to be
+# available to fill a table. Every count keeps the conditions still open on the tract.
+WATER_LABEL = {"individual_well": "individual wells", "public_water_ccn": "a public water system",
+               "centralized_groundwater": "a central groundwater system"}
+SEWER_LABEL = {"ossf_septic": "on-site septic (OSSF)", "public_sewer": "public sewer", "any": "any wastewater method"}
+SCENARIO_SIZES = (2.0, 5.0, 10.0)
+DISCREPANCY_HOLD_PCT = 10.0            # the roll and the drawn outline this far apart: no lot count until the acreage is settled
+
+
+def _passage(note) -> str | None:
+    """The rule as the note quotes it: the citation and the quoted words, without the reader's own commentary after them.
+    None where the note quotes nothing: a reader's paraphrase or working note is never shown as the rule's own words."""
+    t = " ".join(str(note or "").split())
+    if not t:
+        return None
+    a = t.find('"')
+    b = t.find('"', a + 1) if a >= 0 else -1
+    if a >= 0 and b > a:
+        return t[:b + 1].rstrip(" ,;") + ("." if not t[:b + 1].rstrip().endswith((".", '."')) else "")
+    return None
+
+
+def lot_rules(rules: dict | None) -> list[dict]:
+    """The county's encoded lot rules (county_rules.yaml lot_size_rules), one per water and wastewater path: the stated
+    minimum lot, the density divisor where the rule caps lots at the subdivision's acreage divided by it, the passage and
+    its source as recorded there."""
+    out = []
+    for r in (rules or {}).get("lot_size_rules") or []:
+        m = r.get("min_lot_acres") or {}
+        pv = m.get("provenance") or {}
+        v = m.get("value")
+        if v is None:
+            continue
+        minimum = m.get("stated_min_lot_size") if m.get("stated_min_lot_size") is not None else v
+        divisor = m.get("max_density_divisor")
+        if divisor is None and r.get("density_formula"):            # Travis: a minimum OR a cap, read conservatively as both
+            import re as _re
+            ds = [int(x) for x in _re.findall(r"gross_acres / (\d+)", str(r["density_formula"])) if float(x) != float(minimum)]
+            divisor = max(ds) if ds else None
+        out.append({"water": r.get("water_source"), "sewer": r.get("sewer_source"),
+                    "path": f"{WATER_LABEL.get(r.get('water_source'), str(r.get('water_source')).replace('_', ' '))} and "
+                            f"{SEWER_LABEL.get(r.get('sewer_source'), str(r.get('sewer_source')).replace('_', ' '))}",
+                    "min_lot_acres": float(minimum), "density_divisor": float(divisor) if divisor else None,
+                    "passage": _passage(pv.get("note") or r.get("note")),
+                    "source": pv.get("source_url"), "as_of": pv.get("as_of"), "status": pv.get("status"),
+                    "reading_open": bool(r.get("density_formula") and "Confirm" in str(r.get("note") or ""))})
+    return out
+
+
+# The county's cited rule items as a reader would name them. The rule file's keys (platting.enforcement_hook,
+# lot_size_rules[1].min_lot_acres) are the program's names, not the county's, and a lot rule's encoded value can be its
+# density divisor rather than its minimum lot (Gillespie's 8 is "acreage divided by eight"; its lot minimum is 6 acres),
+# so the lot rules are listed from lot_rules, which keeps the two apart.
+RULE_NAME = {
+    "groundwater_districts": "Groundwater district",
+    "platting.last_amended": "Subdivision rules last amended",
+    "platting.preliminary_plan_required": "Preliminary plat required",
+    "platting.groundwater_cert_required": "Groundwater availability certification for the plat",
+    "platting.road_frontage_min_ft": "Road or street frontage per lot, minimum (feet)",
+    "platting.enforcement_hook": "Permits before the plat is recorded",
+    "platting.version_ambiguity": "Which version of the rules is in force",
+    "platting.water_availability_testing_requirement": "Water availability testing",
+    "impervious_cover_rules.max_pct": "Impervious cover, maximum (%)",
+}
+
+
+def _rule_value(v) -> str:
+    if isinstance(v, bool):
+        return "yes" if v else "no"
+    t = " ".join(str(v).split())
+    if len(t) <= 110:
+        return t
+    cut = t[:110].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return cut + "…"
+
+
+def rule_label(path) -> str:
+    """A rule item's name in words (RULE_NAME, else its last key with the underscores read as spaces)."""
+    key = re.sub(r"\[\d+\]", "", str(path or ""))
+    return RULE_NAME.get(key) or key.split(".")[-1].replace("_", " ").capitalize()
+
+
+def rule_rows(gates: dict | None, lots: list | None) -> list[dict]:
+    """The load-bearing rule items in words: {rule, value, status, as_of}. Items without a value of their own (a heading
+    such as "platting", a screening gate) are left out; the lot rules come from lot_rules, one per water and wastewater path."""
+    rows = []
+    for g in (gates or {}).get("load_bearing") or []:
+        path = str(g.get("path") or "")
+        v = g.get("value")
+        if v is None or path.startswith("lot_size_rules") or path.startswith("gates"):
+            continue
+        rows.append({"rule": rule_label(path), "value": _rule_value(v), "status": g.get("status"), "as_of": g.get("as_of")})
+    for r in lots or []:
+        a = r["min_lot_acres"]
+        val = f"{a:g} acre{'' if a == 1 else 's'}" + (f"; lots no more than the acreage ÷ {r['density_divisor']:g}" if r.get("density_divisor") else "")
+        rows.append({"rule": f"Minimum lot, {r['path']}", "value": val, "status": r.get("status"), "as_of": r.get("as_of")})
+    return rows
+
+
+def _path_open(rule: dict, o: dict) -> tuple[bool, str]:
+    """(computed?, why): a path that needs a provider is computed only where the record names one, and then as a
+    candidate, never a commitment."""
+    w, sw = rule.get("water"), rule.get("sewer")
+    notes = []
+    if w in ("public_water_ccn", "centralized_groundwater"):
+        cc = _named(o.get("water_ccn"))
+        if not cc:
+            return False, "needs a public water system: none is certificated at the tract (PUC CCN), and none is assumed"
+        notes.append(f"{cc} holds the water service area — a candidate, not a commitment to serve")
+    if sw == "public_sewer":
+        sc = _named(o.get("sewer_ccn"))
+        if not sc:
+            return False, "needs public sewer: none is certificated at the tract, and none is assumed"
+        notes.append(f"{sc} holds the sewer service area — capacity and the route to it unconfirmed")
+    if w == "individual_well":
+        gcd = _named(o.get("gcd"))
+        notes.append((f"each lot's well under {gcd}'s rules" if gcd else
+                      "each lot's well with no groundwater district at the tract (the rule of capture: no district permit, and no district limit on a neighbour's pumping)")
+                     + "; the county must certify groundwater availability for the plat")
+    if sw == "ossf_septic":
+        notes.append("each lot's septic system sized to its soils under the county's on-site sewage rules")
+    return True, "; ".join(notes)
+
+
+def scenario_yield(site: dict, net: float, row_ft: float) -> dict:
+    """The preliminary scenario yield block: the acreage walk, each rule path's lots by product, and the open conditions."""
+    o = site.get("overview") or {}
+    g = site.get("geometry") or {}
+    legal, poly = o.get("legal_acres"), g.get("gross_acres") or o.get("polygon_acres")
+    # the difference between the two figures the walk shows, worked from those figures (the index's own percentage is
+    # taken against the pull's polygon, which can differ a little from the outline measured here)
+    disc = (round(100.0 * abs(float(poly) - float(legal)) / max(float(poly), float(legal)), 1) if legal and poly else o.get("acres_discrepancy_pct"))
+    sub_acres = o.get("acres") or legal or poly                            # the subdivision's acreage a density cap divides
+    prof = ((g.get("usable") or {}).get("screening_default") or {})
+    walk = [
+        {"step": "Recorded on the appraisal roll", "acres": legal, "basis": o.get("acres_basis") if legal is not None else "the roll records no legal acreage"},
+        {"step": "Mapped outline (StratMap), measured", "acres": poly, "basis": "the district's drawn boundary, measured by Acre AI"},
+        {"step": "Difference between the two", "pct": disc, "basis": "a survey settles it"},
+        {"step": "Hard exclusion: regulatory floodway", "acres": g.get("hard_excluded_acres"), "basis": "FEMA NFHL; 44 CFR 60.3(d)"},
+        # what the cautious screen takes out beyond the floodway, so the walk adds up (mapped less the floodway less this is
+        # the screened acreage): the conditional constraints it treats as unusable, each acre counted once; the 0.2% zone,
+        # a constraint too, it keeps
+        {"step": "Taken out by the cautious screen", "acres": (round(float(poly) - float(net) - float(g.get("hard_excluded_acres") or 0), 1)
+                                                               if poly and net is not None else g.get("excluded_acres")),
+         "basis": "floodplain, mapped wetland, ground over the grade screen, corridors at typical widths, each acre counted once — permits, costs "
+                  "or design, not bans; the 0.2% flood zone stays in"},
+        {"step": "Screened acreage", "acres": net, "basis": "what the cautious screen leaves; not surveyed, not engineered, not approved"},
+        {"step": "Largest connected piece", "acres": prof.get("largest_contiguous_acres") or g.get("net_largest_piece_acres"),
+         "pieces": prof.get("pieces") or g.get("net_pieces"), "basis": "the screened ground in one piece"},
+    ]
+    held = disc is not None and float(disc) >= DISCREPANCY_HOLD_PCT
+    rules = site.get("lot_rules") or []
+    paths = []
+    for r in rules:
+        ok, why = _path_open(r, o)
+        row = {**r, "computed": bool(ok and not held), "why": why, "products": []}
+        if ok and not held:
+            sizes = sorted({sz for sz in SCENARIO_SIZES if sz >= r["min_lot_acres"]}
+                           | ({r["min_lot_acres"]} if SCENARIO_SIZES[0] < r["min_lot_acres"] < SCENARIO_SIZES[-1] else set()))
+            for sz in sizes:
+                lt = _lots_on(net, sz, row_ft)
+                if not lt:
+                    continue
+                cap = int(float(sub_acres) // r["density_divisor"]) if (r.get("density_divisor") and sub_acres) else None
+                n = min(lt["lots"], cap) if cap is not None else lt["lots"]
+                row["products"].append({"lot_acres": sz, "lots": n, "arithmetic_lots": lt["lots"], "density_cap": cap,
+                                        "cap_binds": cap is not None and cap < lt["lots"], "street_row_acres": lt["street_row_acres"],
+                                        "street_centreline_lf": lt["street_centreline_lf"]})
+            below = [sz for sz in SCENARIO_SIZES if sz < r["min_lot_acres"]]
+            if below:
+                row["below_minimum"] = [f"{sz:g}-acre lots fall below this path's {r['min_lot_acres']:g}-acre minimum" for sz in below]
+        paths.append(row)
+    conditions = [{"item": c["item"], "status": c["status"], "evidence": c["evidence"]} for c in (site.get("checklist") or [])
+                  if c.get("status") in (CONFIRM, MISSING) and c.get("item") in
+                  ("Access", "Water pathway", "Wastewater pathway", "Electric service", "Title and survey", "County clerk real-property records",
+                   "Wetlands", "Plat approval")]
+    return {"label": "Preliminary scenario yield",
+            "walk": walk, "held": held,
+            "held_why": (f"the appraisal roll's {legal:,.1f} acres and the drawn outline's {poly:,.1f} acres are {float(disc):.0f}% apart; no lot "
+                         "count is shown until a survey or the district settles the acreage") if held and legal and poly else None,
+            "paths": paths, "row_width_ft": row_ft,
+            "street_rule": "street centreline of 180 ft times the square root of the acres per lot, per lot, at the right-of-way width shown — "
+                           "a planning rule of thumb, not a layout",
+            "conditions": conditions,
+            "caveat": "Preliminary scenario yield: arithmetic on the screened acreage under the county's encoded rule for each path, "
+                      "not an approved subdivision capacity, a lot layout, an appraisal or a pro forma. Every count holds only if the "
+                      "conditions listed beside it are resolved."}

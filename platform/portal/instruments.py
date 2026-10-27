@@ -62,20 +62,24 @@ ABBREV = [(r"\b(?:PART(?:IAL)? )?REL(?:EASE)?\b|\bRELS?\b", "release"), (r"\bDT\
           (r"\bPROB|PROBATE|MUNIMENT|\bWILL\b|HEIRSHIP|\bEST(?:ATE)? ", "probate"), (r"POOL|DESIGN_POO|UNITIZ|\bUNIT ", "pooling"),
           (r"\bROW\b|R/W|RIGHT[- ]OF[- ]WAY|EASEM?E?N?T|PIPELINE", "easement"), (r"\bPLAT\b", "plat"),
           (r"\bLIEN\b|\bMML\b|\bFTL\b|\bSTL\b|ABSTRACT (?:OF )?JUDG|\bAJ\b|JUDGM|MECHANIC|TAX LIEN|\bUCC\b|FINANC", "lien"),
-          (r"\bWDVL\b|WARRANTY DEED|\bW/?D\b|\bGEN WD\b|SPEC(?:IAL)?_? ?WD|\bSWD\b|MINERAL DEED|\bMD\b|\bMIN(?:ERAL)? ?(?:&|AND) ?ROY|ROYALTY DEED|\bMRC\b|\bMROR|\bDEED\b|CONVE|^CONV\b|GIFT DEED|QUIT ?CLAIM|\bQCD\b|PARTITION", "deed"),
+          (r"\bWDVL\b|WARRANTY DEED|\bW/?D\b|\bW[. ]{1,2}D\b|\bGEN WD\b|SPEC(?:IAL)?_? ?WD|\bSWD\b|MINERAL DEED|\bMD\b|\bMIN(?:ERAL)? ?(?:&|AND) ?ROY|ROYALTY DEED|\bMRC\b|\bMROR|\bDEED\b|CONVE|^CONV\b|GIFT DEED|QUIT ?CLAIM|\bQCD\b|PARTITION", "deed"),
           (r"C/C.?PROB|HRSHP|HEIRSHIP|\bPROB\b", "probate"), (r"MEMO.?OGL|MEMO.*LEASE|\bPEA\b", "oil and gas lease"), (r"\bEASE\b|PL EASE|\bPLE\b", "easement"),
           (r"ABOSCON|\bABOS\b|\bA ?B ?/?S\b", "assignment")]
 
 
 def kind_of(type_text: str | None) -> tuple[str, str]:
-    t = (type_text or "").lower()
+    # the vendor's codes join words with underscores ("REL_LIEN"): read them as words, and a release before the lien it
+    # names, so a release of lien is a release and never a lien
+    t = (type_text or "").lower().replace("_", " ")
+    if re.search(ABBREV[0][0], t.upper()):
+        return KIND["release"]
     for k in ("release of lien", "partial release", "release", "deed of trust", "probate", "assignment", "oil and gas lease", "pooling",
               "right-of-way", "easement", "special warranty deed", "warranty deed", "plat", "lien", "deed"):
         if k in t:
             return KIND[k]
     up = (type_text or "").upper()
     for pat, k in ABBREV:
-        if re.search(pat, up):
+        if re.search(pat, up) or re.search(pat, up.replace("_", " ")):
             return KIND[k]
     return ("other", "Other")
 
@@ -415,7 +419,7 @@ def court_records_for(county: str, chain: set) -> tuple[list[dict], list[dict]]:
 # tract's page opens on it at once. It is served only while it was built from the county's current
 # instrument, probate and court files and the current matcher; otherwise the tract is matched live.
 PROPERTY_FILES = os.path.join(ROOT, "cad_local", "property_files")
-MATCH_VERSION = "pf-3"
+MATCH_VERSION = "pf-4"                 # pf-4: a release of lien coded REL_LIEN is a release, W.D. a deed
 _PF_CACHE: dict = {}
 
 
@@ -574,9 +578,18 @@ def render_sample(inst_id: str) -> list[str]:
 
 
 # ------------------------------------------------------------------- OCR --
+class Unread(list):
+    """A page tesseract could not read in its time: no words, and a reason the reading carries."""
+    why = "not read: the page took longer than the reader allows (a drawing or a dense scan)"
+
+
 def ocr(path: str) -> list[dict]:
-    """tesseract's words with their boxes and confidences."""
-    out = subprocess.run(["tesseract", path, "stdout", "--psm", "3", "-l", "eng", "tsv"], capture_output=True, text=True, timeout=120)
+    """tesseract's words with their boxes and confidences. A page that runs past the time limit (a survey drawing's line
+    work can) comes back Unread, so one page cannot sink the reading of the rest."""
+    try:
+        out = subprocess.run(["tesseract", path, "stdout", "--psm", "3", "-l", "eng", "tsv"], capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        return Unread()
     words = []
     rd = csv.reader(io.StringIO(out.stdout), delimiter="\t", quoting=csv.QUOTE_NONE)
     head = next(rd, None)
@@ -720,14 +733,16 @@ def read(inst: dict, pages: list[str]) -> dict:
                 looks.append({"page": pi + 1, "what": "handwriting — a note in the margin, read with low confidence" if hand else "a line read with low confidence",
                               "text": " ".join(w["t"] for w in ws), "confidence": round(c), "box": [x0, y0, x1 - x0, y1 - y0]})
                 hl[pi].append({"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0, "kind": "look", "key": "look"})
+    looks += [{"page": pi + 1, "what": Unread.why, "text": "", "confidence": None} for pi, ws in enumerate(pw) if isinstance(ws, Unread)]
     allw = [w for ws in pw for w in ws]
     q = round(sum(w["conf"] for w in allw) / len(allw), 1) if allw else None
     out = {"id": inst["id"], "pages": len(pages), "words": len(allw), "quality": q, "fields": fields, "needs_look": looks,
            "highlights": hl, "text": flat.replace("\f", "").strip(), "engine": "tesseract " + _tess_version(), "version": READ_VERSION,
            "read_at": time.strftime("%Y-%m-%d %H:%M"),
            "disclaimer": "Read by software, not a person. Values carry the OCR confidence of the words they came from. Not legal advice and not a title opinion."}
-    with open(cache, "w") as fh:
-        json.dump(out, fh)
+    if not any(isinstance(ws, Unread) for ws in pw):       # a page that ran out of time is tried again on the next look
+        with open(cache, "w") as fh:
+            json.dump(out, fh)
     return out
 
 

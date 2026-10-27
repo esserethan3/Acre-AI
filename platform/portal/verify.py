@@ -55,7 +55,7 @@ def plan(site: dict) -> list[dict]:
     need = _n(t.get("water_afy")) or 0.0
     if need > 0:
         if _named(o.get("gcd")):
-            out.append(_req("water", site, authority=o.get("gcd"), question=f"whether about {need:,.0f} acre-feet a year is permittable on {o.get('acres') or 0:,.0f} acres over the {o.get('aquifer') or 'aquifer'}: permit class, spacing, tract-size rules, export"))
+            out.append(_req("water", site, authority=o.get("gcd"), question=f"whether about {need:,.0f} acre-feet a year is permittable on {o.get('acres') or 0:,.0f} acres over the {_named(o.get('aquifer')) or 'aquifer'}: permit class, spacing, tract-size rules, export"))
         if _named(o.get("water_ccn")):
             out.append(_req("water_ccn", site, authority=o.get("water_ccn"), question=f"a will-serve for {need:,.0f} acre-feet a year ({need * 892.7:,.0f} gallons a day average) and the connection cost"))
         elif not _named(o.get("gcd")):

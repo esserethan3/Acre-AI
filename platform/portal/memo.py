@@ -360,7 +360,8 @@ def _geometry_html(site: dict) -> str:
         return "" if c.get("added_acres") is None else f"{c['added_acres']:,.1f}"
     rows = "".join(f"<tr><th>{_esc(c['label'])}</th><td>{c['acres']:,.1f}</td><td>{_added(c)}</td><td class=mute>{_esc(c['basis'])}</td></tr>"
                    for c in g.get("constraints") or [])
-    out = (f"<h3>Parcel geometry — net developable acres</h3><p><span class='tier fact'>Verified fact</span> <b>{g['net_developable_acres']:,.1f} net developable of {g['gross_acres']:,.1f} acres</b> "
+    # the outline and the layers are measured; what the screen leaves is the screen's estimate, as the tract page tiers it
+    out = (f"<h3>Parcel geometry — net developable acres</h3><p><span class='tier est'>Acre estimate</span> <b>{g['net_developable_acres']:,.1f} net developable of {g['gross_acres']:,.1f} acres</b> "
            f"({(g.get('net_share') or 0) * 100:.0f}%) on the district's outline; {g.get('excluded_acres', 0):,.1f} acres taken out"
            + (f", the developable ground in {g['net_pieces']} pieces (largest {g.get('net_largest_piece_acres', 0):,.1f})" if (g.get("net_pieces") or 1) > 1 else "") + ".</p>"
            f"<table><tr><th>Constraint</th><th>Acres inside</th><th>Added to the exclusion</th><th>Basis</th></tr>{rows}</table>")
@@ -1603,6 +1604,64 @@ def checklist_html(items: list) -> str:
             "answer belongs to the authority named; missing means nothing is held yet.</p>")
 
 
+def _records_html(site: dict) -> str:
+    """Where the county's clerk real-property records stand for this tract (presentation memo)."""
+    r = site.get("records") or {}
+    if not r:
+        return ""
+    return (f"<p>{_esc(r.get('line') or '')}</p><p class=mute>Official Public Records hold the deeds, easements, plats, restrictions, "
+            "liens and releases recorded against land. Until the county's records are acquired and linked, the access, utility, "
+            "restriction and lien questions in this memo stay open for the title company.</p>")
+
+
+def _scenario_html(site: dict) -> str:
+    """The preliminary scenario yield as the tract page shows it: the acreage walk, each rule path, the conditions."""
+    lot = site.get("lot_scenarios") or {}
+    if not lot or not lot.get("walk"):
+        return ""
+    def fig(w):
+        if w.get("pct") is not None:
+            return f"{w['pct']:,.1f}%"
+        return "—" if w.get("acres") is None else f"{w['acres']:,.1f}"
+    walk = "".join(f"<tr><th>{_esc(w['step'])}</th><td class=n>{fig(w)}{(' · ' + format(w['pieces'], ',') + ' pieces') if w.get('pieces') else ''}</td>"
+                   f"<td class=mute>{_esc(w.get('basis') or '')}</td></tr>" for w in lot["walk"])
+    out = [f"<p><span class='tier est'>{_esc(lot.get('label') or 'Preliminary scenario yield')}</span> {_esc(lot.get('caveat') or '')}</p>",
+           f"<table>{walk}</table>"]
+    if lot.get("held"):
+        out.append(f"<p><b>Lot counts held back:</b> {_esc(lot.get('held_why') or '')}.</p>")
+    else:
+        for p in lot.get("paths") or []:
+            head = (f"<h3>{_esc(p['path'])} — minimum lot {p['min_lot_acres']:g} ac"
+                    + (f"; lots no more than the acreage ÷ {p['density_divisor']:g}" if p.get("density_divisor") else "") + "</h3>")
+            said = p.get("passage") or (f"The rule's wording is not quoted on file: read it at {p['source']}" if p.get("source") else "")
+            body = f"<p class=mute>{_esc(said)}{(' (read ' + _esc(p['as_of']) + ')') if p.get('as_of') else ''}</p>"
+            if p.get("computed") and p.get("products"):
+                rows = "".join(f"<tr><td>{x['lot_acres']:g} ac</td><td class=n>{x['lots']:,}</td><td class=n>{x['street_row_acres']:,.1f}</td><td class=n>{x['street_centreline_lf']:,}</td>"
+                               f"<td class=mute>{'capped by the rule' if x.get('cap_binds') else ''}</td></tr>" for x in p["products"])
+                body += (f"<table><tr><th>Lot</th><th>Lots</th><th>Street ROW ac</th><th>Street ft</th><th></th></tr>{rows}</table>"
+                         + "".join(f"<p class=mute>{_esc(b)}.</p>" for b in p.get("below_minimum") or [])
+                         + f"<p>Holds only if: {_esc(p.get('why') or '')}.</p>")
+            else:
+                body += f"<p><span class='tier conf'>Not computed</span> {_esc(p.get('why') or '')}.</p>"
+            out.append(head + body)
+    out.append(f"<p class=mute>{_esc(lot.get('street_rule') or '')}; a {lot.get('row_width_ft') or 60:g}-ft right-of-way.</p>")
+    cond = lot.get("conditions") or []
+    if cond:
+        out.append("<h3>Conditions every count carries</h3><ul>" + "".join(f"<li><b>{_esc(c['item'])}</b> ({_esc(c['status'])}): {_esc(c['evidence'])}</li>" for c in cond) + "</ul>")
+    return "".join(out)
+
+
+def _screened(html: str) -> str:
+    """The cautious screen's result named as the presentation names it: screened acreage, not ground declared developable."""
+    return html.replace("net developable", "screened").replace("Net developable", "Screened")
+
+
+def _measured_outline(site: dict):
+    """The outline's acreage as Acre AI measured it (the lot card's acreage walk), or None where it was not measured."""
+    walk = (site.get("lot_scenarios") or {}).get("walk") or []
+    return next((w.get("acres") for w in walk if str(w.get("step") or "").startswith("Mapped outline") and w.get("acres")), None)
+
+
 def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | None = None) -> str:
     import present
     raw = site
@@ -1623,14 +1682,19 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
              f"<tr><th>Location</th><td>{o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} (centroid)</td></tr>"
              f"<tr><th>Acreage</th><td>{o.get('acres') or 0:,.1f} acres — {_esc(o.get('acres_basis') or 'mapped polygon')}"
              + (f"; district legal {o['legal_acres']:,.1f} ac" if o.get("legal_acres") else "")
-             + (f"; mapped polygon {o['polygon_acres']:,.1f} ac" if o.get("polygon_acres") else "")
+             # the outline measured for this memo (the acreage walk's own figure) where there is one: the parcel index's
+             # polygon is another drawing, and two "mapped" acreages side by side read as a contradiction
+             + (f"; mapped outline (StratMap), measured {_measured_outline(raw):,.1f} ac" if _measured_outline(raw)
+                else f"; mapped polygon {o['polygon_acres']:,.1f} ac" if o.get("polygon_acres") else "")
              + (f"; <b>{o['acres_discrepancy_pct']:.0f}% apart — a survey settles which acreage is being bought</b>" if (o.get("acres_discrepancy_pct") or 0) >= 10 else "") + "</td></tr>"
              f"<tr><th>Jurisdiction</th><td>{_esc(juris)} · zoning: {_esc(o.get('zoning') or 'none mapped')}</td></tr>"
              f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre) — the appraisal district's assessment, not a price</td></tr></table>",
              _aerial_figure(raw) + _outline_lines(raw) + _changes_html(raw, clean=present.clean_text),
-             "<h2>2 · The evidence checklist</h2>" + checklist_html(present.checklist(raw)),
-             "<h2>3 · Usable acreage screen</h2>" + (_geometry_html(site) or "<p class=mute>Not measured on the outline yet — the site page measures it on its first look.</p>")]
-    n = 3
+             "<h2>2 · The evidence checklist</h2>" + checklist_html(raw.get("checklist") or present.checklist(raw)),
+             "<h2>3 · County clerk real-property records</h2>" + (_records_html(raw) or "<p class=mute>Not read for this county.</p>"),
+             "<h2>4 · Usable acreage screen</h2>" + (_screened(_geometry_html(site)) or "<p class=mute>Not measured on the outline yet — the site page measures it on its first look.</p>"),
+             "<h2>5 · Preliminary scenario yield</h2>" + (_scenario_html(raw) or "<p class=mute>No lot arithmetic for this tract.</p>")]
+    n = 5
     for title, comp, keys in FACT_SECTIONS:
         sec = (site.get("sections") or {}).get(comp) or {}
         body = (_fact_tiered(sec) if keys == FACT_SECTIONS[0][2] or comp in ("transportation", "power") else "") + _fact_lines(site, comp, keys)
@@ -1646,11 +1710,13 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
             n += 1
             parts.append(f"<h2>{n} · {title}</h2>{body}")
     gates = site.get("gates") or {}
-    gate_rows = "".join(f"<tr><td><code>{_esc(g.get('path') or '')}</code></td><td>{_esc(str(g.get('value'))[:80])}</td><td>{_esc(g.get('status') or '—')}</td><td>{_esc(g.get('as_of') or '—')}</td></tr>"
-                        for g in gates.get("load_bearing") or [])
-    for title, body in (("County rules, timeline and recorded restrictions",
+    gate_rows = "".join(f"<tr><td>{_esc(g['rule'])}</td><td>{_esc(g['value'])}</td><td>{_esc(g.get('status') or '—')}</td><td>{_esc(g.get('as_of') or '—')}</td></tr>"
+                        for g in raw.get("rule_rows") or present.rule_rows(gates, raw.get("lot_rules")))
+    # The entitlement timeline is left out of the fact memo: its steps are written for a large electrical load (an
+    # interconnection study, a substation), which a lot developer does not carry; on a subdivision it reads as a forecast it is not.
+    for title, body in (("County rules and recorded restrictions",
                          (f"<p>{gates['n']} cited rule items for {_esc(county)} County; {gates.get('unverified', 0)} not yet verified.</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"
-                          if gates.get("n") else "<p class=mute>No county rule set on file.</p>") + _encumbrances_html(site) + _timeline_html(site)),
+                          if gates.get("n") else "<p class=mute>No county rule set on file.</p>") + _encumbrances_html(site)),
                         ("Values and taxes", _values_html(site) or "<p class=mute>No value records on file.</p>"),
                         ("Requests, research and documents", (_verifications_html(site) + _research_html(site) + _dataroom_html(site)) or "<p class=mute>No request, research item or document on file.</p>"),
                         ("Outstanding diligence", "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or []) + "</ol>"),
@@ -1675,7 +1741,29 @@ def facts_markdown(site: dict, ws: dict) -> str:
            f"{o.get('acres') or 0:,.1f} acres — {o.get('acres_basis') or 'mapped polygon'} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}", "",
            "No score, rank or recommendation; oil, gas and mineral subjects are outside this memo. Not a survey, title examination, engineering study or approval.", "",
            "## Evidence checklist", "", "| Item | Status | What the record shows | Who answers | Next step |", "|---|---|---|---|---|"]
-    out += [f"| {x['item']} | {x['status']} | {x['evidence']} | {x['authority']} | {x['next']} |" for x in present.checklist(raw)]
+    out += [f"| {x['item']} | {x['status']} | {x['evidence']} | {x['authority']} | {x['next']} |" for x in (raw.get("checklist") or present.checklist(raw))]
+    rs = raw.get("records") or {}
+    if rs:
+        out += ["", "## County clerk real-property records", "", rs.get("line") or ""]
+    lot = raw.get("lot_scenarios") or {}
+    if lot.get("walk"):
+        out += ["", f"## {lot.get('label') or 'Preliminary scenario yield'}", "", lot.get("caveat") or "", ""]
+        out += [f"- {w['step']}: " + (f"{w['pct']:,.1f}%" if w.get("pct") is not None else ("—" if w.get("acres") is None else f"{w['acres']:,.1f} acres"))
+                + (f" ({w['pieces']:,} pieces)" if w.get("pieces") else "") + f" — {w.get('basis') or ''}" for w in lot["walk"]]
+        if lot.get("held"):
+            out += ["", f"Lot counts held back: {lot.get('held_why') or ''}."]
+        for p in [] if lot.get("held") else lot.get("paths") or []:
+            out += ["", f"### {p['path']} — minimum lot {p['min_lot_acres']:g} ac" + (f"; lots no more than the acreage ÷ {p['density_divisor']:g}" if p.get("density_divisor") else ""), ""]
+            if p.get("passage"):
+                out += [f"> {p['passage']}", ""]
+            if p.get("computed") and p.get("products"):
+                out += ["| Lot | Lots | Street ROW ac | Street ft |", "|---|---|---|---|"]
+                out += [f"| {x['lot_acres']:g} ac | {x['lots']:,}{' (capped by the rule)' if x.get('cap_binds') else ''} | {x['street_row_acres']:,.1f} | {x['street_centreline_lf']:,} |" for x in p["products"]]
+                out += [f"", f"Holds only if: {p.get('why') or ''}."]
+            else:
+                out += [f"Not computed: {p.get('why') or ''}."]
+        if lot.get("conditions"):
+            out += ["", "Conditions every count carries:", ""] + [f"- **{c['item']}** ({c['status']}): {c['evidence']}" for c in lot["conditions"]]
     for title, comp, keys in FACT_SECTIONS:
         sec = (site.get("sections") or {}).get(comp) or {}
         ls = {**(site.get("lines") or {}), **(sec.get("lines") or {})}

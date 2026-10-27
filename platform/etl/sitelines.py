@@ -1016,8 +1016,10 @@ def groundwater_evidence_line(r: dict) -> str | None:
         return None
     vintage = r.get("parcel.gw_source_vintage") or ""
     if r.get("parcel.gw_evidence") in (None, "none") and r.get("parcel.gw_yield_gpm") is None:
-        return ("no TWDB observation well within 2 mi — no public water-level or chemistry evidence here, which is not evidence "
-                f"about the water (TWDB GWDB{' ' + vintage if vintage else ''})")
+        # measured from the centroid: on a large tract an observation well can sit inside the outline and still be farther
+        # than this from its centre, so the line says where it measured from
+        return ("no TWDB observation well within 2 mi of the tract's centre point — no public water-level or chemistry evidence there, "
+                f"which is not evidence about the water (TWDB GWDB{' ' + vintage if vintage else ''})")
     bits = []
     lv = r.get("parcel.gw_level_ft")
     if lv is not None:

@@ -13,6 +13,8 @@
   const EXAMPLES = [REGION_ASK, 'residential subdivision of 2,500 acres or more in Gillespie, Burnet and Bell counties', 'residential subdivision of 3,000 acres or more in Kimble and Lampasas counties'];
   // a layer read with nothing found (NONE) is a fact; a layer never read (null) is not, and says so
   const none = (v, w, unread = 'not read for this tract') => (v == null || String(v).trim() === '') ? unread : v === 'NONE' ? w : v;
+  // a distance measured as the crow flies, said so beside the figure (the drive-time pass has not routed these counties)
+  const sl = v => v === '—' ? v : v + ' straight-line';
   const juris = o => (o.in_city && o.in_city !== 'NONE') ? `inside the City of ${o.in_city}` : (o.etj_of && o.etj_of !== 'NONE') ? `ETJ of ${o.etj_of}` : 'unincorporated';
   const enc = encodeURIComponent;
   const sitePath = (c, a) => `/api/site/${enc(c)}/${enc(a)}`;
@@ -36,16 +38,25 @@
     .present-records{margin-top:18px;border-left:4px solid #2f6f8f}
     .present-records h2{font-size:16px}
     #homeForm{flex-wrap:nowrap} #homeForm .big{flex:1;min-width:0}`; document.head.appendChild(css);
-  const RECORDS = n => `<section class="card present-records" aria-labelledby="recH"><h2 id="recH" style="margin:0 0 6px">County records: all 254 counties, in progress</h2><p>${esc(n || '')}</p></section>`;
+  // County clerk real-property records: what is held today, county by county, and the plan — two blocks, never one claim
+  const STAGE_ORDER = ['requested, no reply recorded', 'replied, a question or form open', 'acknowledged', 'quote pending', 'quoted', 'no bulk copy offered', 'ordered', 'purchased'];
+  const recCounties = rc => { const e = Object.values(rc || {}); return e.length ? `<div class="tbl"><table class="small"><caption class="sr">Clerk records by county</caption><thead><tr><th>County</th><th>Request stage</th><th>Recorded documents in Acre AI</th></tr></thead><tbody>${e.map(c => `<tr><td>${esc(c.county)}</td><td>${esc(c.request_stage)}</td><td>${c.documents_held ? `<b>held</b> — ${fmt(c.archive.machine_read.pages)} pages machine-read, none checked by a person` : 'none yet'}</td></tr>`).join('')}</tbody></table></div><p class="small mute">Request stages as the request tracker records them${e[0] && e[0].tracker_as_of ? ' (' + esc(e[0].tracker_as_of) + ')' : ''}; a quote is not a purchase, and a purchase is not a record read.</p>` : ''; };
+  const RECORDS = (plan, today, rc, note) => `<section class="card present-records" aria-labelledby="recH"><h2 id="recH" style="margin:0 0 6px">County clerk real-property records</h2>
+    <div class="up" style="margin-top:6px">Today</div><p>${esc(today || '')}</p>${recCounties(rc)}
+    <div class="up" style="margin-top:12px">The plan</div><p class="plan">${esc(plan || '')}</p>${note ? `<p class="small mute">${esc(note)}</p>` : ''}</section>`;
+
+  // the demonstration project: the one named for the region, else one whose name says demonstration
+  const projOf = (pl, reg) => { const ps = pl.projects || []; const lab = ((reg && reg.region_label) || 'Central Texas').toLowerCase();
+    return ps.find(p => (p.name || '').toLowerCase().includes(lab)) || ps.find(p => /demonstration/i.test(p.name || '')); };
 
   /* ------------------------------------------------------------ home --- */
   async function homeP() {
     const reg = await api('/api/present/region').catch(() => null);
     const pl = await api('/api/projects').catch(() => ({projects: []}));
-    const proj = (pl.projects || []).find(p => /central texas/i.test(p.name || ''));
+    const proj = projOf(pl, reg);
     $('#view').innerHTML = `
     <div style="max-width:980px;margin:24px auto 0">
-      <div class="up">Central Texas · ${reg ? reg.region.length : 18} counties · land development</div>
+      <div class="up">${esc((reg && reg.region_label) || 'Central Texas')} · ${reg ? reg.region.length : 18} counties · land development</div>
       <h1 style="font-size:28px;margin:4px 0 6px">What land are you looking for?</h1>
       <p class="mute">Describe the ground the way you would to an analyst — the use, the acreage, the counties. Acre lists every tract in its index that meets what you state, with the public record behind each fact.</p>
       <form id="homeForm" class="row" style="margin:14px 0"><input class="big" id="homeQ" placeholder="${esc(EXAMPLES[0])}" aria-label="What land are you looking for"><button class="pri" style="padding:14px 22px">Search</button></form>
@@ -55,7 +66,7 @@
         <div class="card"><div class="up">Demonstration tracts</div><p class="small">${proj ? `${proj.n_sites ?? (proj.counts ? Object.values(proj.counts).reduce((a, b) => a + b, 0) : '')} tracts of ${fmt((reg && reg.min_acres) || 2500)} acres or more, one in each county that has one, saved in the project <b>${esc(proj.name)}</b>.` : 'No demonstration project yet.'}</p>${proj ? `<p><a href="#/project/${proj.id}">Open the project →</a></p>` : ''}</div>
         <div class="card"><div class="up">Coverage</div><p class="small">${fmt(ME.index.parcels)} large tracts in ${ME.index.counties} counties in this index, with the public layers measured against each.</p><p><a href="#/data">Data / Exports →</a></p></div>
       </div>
-      ${RECORDS(reg && reg.records_note)}
+      ${RECORDS(reg && reg.records_note, reg && reg.records_today, reg && reg.records_counties, reg && reg.records_plan_note)}
     </div>`;
     $('#homeForm').onsubmit = e => { e.preventDefault(); const q = $('#homeQ').value.trim() || EXAMPLES[0]; location.hash = '#/search/' + enc(q); };
     document.querySelectorAll('.chip[data-q]').forEach(c => c.onclick = () => location.hash = '#/search/' + enc(c.dataset.q));
@@ -102,16 +113,17 @@
   async function mapP() {
     const v = $('#view');
     const pl = await api('/api/projects').catch(() => ({projects: []}));
-    const proj = (pl.projects || []).find(p => /central texas/i.test(p.name || ''));
+    const reg0 = await api('/api/present/region').catch(() => null);
+    const proj = projOf(pl, reg0);
     const r = await api('/api/present/region' + (proj ? `?project=${proj.id}` : ''));
     const feats = r.counties.features; const sites = r.sites || [];
-    v.innerHTML = `<div class="row"><h1 style="margin:0">Central Texas — ${feats.length} counties</h1><span class="right"></span>${proj ? `<a class="chip" href="#/project/${proj.id}">${esc(proj.name)}</a>` : ''}</div>
+    v.innerHTML = `<div class="row"><h1 style="margin:0">${esc(r.region_label || 'Central Texas')} — ${feats.length} counties</h1><span class="right"></span>${proj ? `<a class="chip" href="#/project/${proj.id}">${esc(proj.name)}</a>` : ''}</div>
       <p class="small mute">County lines: ${esc(r.source)}. ${sites.length ? `Each demonstration tract is placed by its own outline and tested against those lines.` : ''}</p>
       <div id="regionMap" style="height:620px;border:1px solid var(--line);border-radius:6px;margin:10px 0" role="region" aria-label="Map of the ${feats.length} counties with their names and the demonstration tracts; the tables below list the same"></div>
       <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
         <div class="card"><h2 style="margin:0 0 6px">Counties</h2><div class="tbl"><table class="small"><thead><tr><th>County</th><th class="n">${fmt(r.min_acres || 2500)}+ ac tracts</th><th class="n">In the demo</th></tr></thead><tbody>${feats.map(f => `<tr><td>${esc(f.properties.name)}</td><td class="n">${fmt(f.properties.tracts_min)}</td><td class="n">${sites.filter(s => s.county === f.properties.name).length}</td></tr>`).join('')}</tbody></table></div><p class="small mute">Tracts of ${fmt(r.min_acres || 2500)} acres or more in the index, on the appraisal district's legal acreage or the drawn outline, whichever is larger; each tract's page shows both. A dash in the demo column is a county with no such tract clear of the subjects this demonstration leaves out.</p></div>
         <div class="card"><h2 style="margin:0 0 6px">County check</h2>${sites.length ? `<div class="tbl"><table class="small"><thead><tr><th>Tract</th><th>District's county</th><th>Boundary holding its point</th><th class="n">From the line</th></tr></thead><tbody>${sites.map(s => `<tr><td><a class="ul" href="#/site/${enc(s.county)}/${enc(s.apn)}">${esc(s.apn)}</a></td><td>${esc(s.county)}</td><td>${s.matches ? '<span class="tier fact">' + esc(s.found_in) + '</span>' : `<span class="tier pen">${esc(s.found_in || 'none')}</span>`}</td><td class="n">${s.edge_m != null ? fmt(s.edge_m / 1609.344, 1) + ' mi' : '—'}</td></tr>`).join('')}</tbody></table></div><p class="small mute">${esc(r.note)}</p>` : '<p class="small mute">No demonstration project yet.</p>'}</div>
-      </div>${RECORDS(r.records_note)}`;
+      </div>${RECORDS(r.records_note, r.records_today, r.records_counties, r.records_plan_note)}`;
     if (!window.maplibregl) return;
     const m = new maplibregl.Map({container: 'regionMap', style: {version: 8, sources: {base: BASE_SRC}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'base', type: 'raster', source: 'base', paint: {'raster-opacity': 0.55}}]}, center: [-98.6, 31.0], zoom: 7, attributionControl: true});
     MAP = m;
@@ -129,6 +141,30 @@
       const b = new maplibregl.LngLatBounds(); feats.forEach(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).forEach(poly => poly[0].forEach(c => b.extend(c)))); m.fitBounds(b, {padding: 24, duration: 0});
     });
   }
+
+
+  // the tract's county clerk records: where its county stands, and what a recorded document would answer here
+  const tractRecords = s => { const r = s.records; if (!r) return '';
+    return `<section class="card" id="recCard" aria-labelledby="recCardH"><h2 id="recCardH" style="margin:0 0 6px">County clerk real-property records</h2>
+      <p class="small">${esc(r.line || '')}</p>
+      <p class="small mute">Official Public Records hold the deeds, easements, plats, restrictions, liens and releases recorded against land. ${r.documents_held ? 'Each instrument linked to a tract carries its page and the basis of the link — a lead for the title company, not a title opinion.' : 'Until this county is acquired and linked, the access, utility, restriction and lien questions on this page stay open for the title company.'}</p>
+      <p class="small"><a class="ul" href="#/records/tract/${enc(s.county)}/${enc(s.apn)}/documents">Land records desk →</a></p></section>`; };
+  const ac = v => v == null ? '—' : fmt(v, 1);
+  const lotCard = lot => {
+    if (!lot) return '<p class="small mute">No lot arithmetic for this tract.</p>';
+    const walk = (lot.walk || []).map(w => `<tr><td>${esc(w.step)}</td><td class="n">${w.pct != null ? fmt(w.pct, 1) + '%' : ac(w.acres)}${w.pieces ? `<div class="mute">${fmt(w.pieces)} pieces</div>` : ''}</td><td class="mute">${esc(w.basis || '')}</td></tr>`).join('');
+    const paths = (lot.paths || []).map(p => `<div class="path" style="margin-top:10px"><div><b>${esc(p.path)}</b> <span class="mute">— minimum lot ${fmt(p.min_lot_acres, p.min_lot_acres < 1 ? 2 : 0)} ac${p.density_divisor ? `; lots no more than the acreage ÷ ${fmt(p.density_divisor)}` : ''}${p.reading_open ? '; the rule\'s reading is still open' : ''}</span></div>
+        ${p.passage ? `<div class="small mute" style="margin:2px 0 4px">${esc(p.passage)}${p.as_of ? ` <span class="nowrap">(read ${esc(p.as_of)})</span>` : ''}</div>`
+          : p.source ? `<div class="small mute" style="margin:2px 0 4px">The rule's wording is not quoted on file: read it at <a class="ul" href="${esc(p.source)}" target="_blank" rel="noopener">its source</a>${p.as_of ? ` <span class="nowrap">(read ${esc(p.as_of)})</span>` : ''}.</div>` : ''}
+        ${p.computed && (p.products || []).length ? `<div class="tbl"><table class="small"><thead><tr><th>Lot</th><th class="n">Lots</th><th class="n">Street ROW ac</th><th class="n">Street ft</th></tr></thead><tbody>${p.products.map(x => `<tr><td>${fmt(x.lot_acres, 0)} ac</td><td class="n">${fmt(x.lots)}${x.cap_binds ? `<div class="mute">capped by the rule (${fmt(x.arithmetic_lots)} by area)</div>` : ''}</td><td class="n">${fmt(x.street_row_acres, 1)}</td><td class="n">${fmt(x.street_centreline_lf)}</td></tr>`).join('')}</tbody></table></div>${(p.below_minimum || []).map(b => `<div class="small mute">${esc(b)}.</div>`).join('')}<div class="small">Holds only if: ${esc(p.why || '')}.</div>`
+          : `<div class="small"><span class="tier conf">Not computed<span class="sr">: </span></span>${esc(p.why || '')}.</div>`}</div>`).join('');
+    const cond = (lot.conditions || []).map(c => `<li><b>${esc(c.item)}</b> <span class="pill ${CHECK[c.status] || 'stage'}">${esc(c.status)}</span> ${esc(c.evidence)}</li>`).join('');
+    return `<p class="small"><span class="tier est">${esc(lot.label || 'Preliminary scenario yield')}<span class="sr">: </span></span>${esc(lot.caveat || '')}</p>
+      <h3 style="margin:8px 0 4px;font-size:14px">The acreage, step by step</h3><div class="tbl"><table class="small"><tbody>${walk}</tbody></table></div>
+      ${lot.held ? `<p class="small warn"><b>Lot counts held back:</b> ${esc(lot.held_why || '')}.</p>` : `<h3 style="margin:10px 0 0;font-size:14px">By the county's rule for each water and wastewater path</h3>${paths}`}
+      <p class="small mute">${esc(lot.street_rule || '')}; a ${fmt(lot.row_width_ft)}-ft right-of-way.</p>
+      ${cond ? `<h3 style="margin:10px 0 4px;font-size:14px">Conditions every count carries</h3><ul class="t small">${cond}</ul>` : ''}`;
+  };
 
   /* ------------------------------------------------------------ the tract page --- */
   async function siteP(county, apn) {
@@ -154,6 +190,7 @@
         <section class="card" id="changeCard" aria-labelledby="changeH" hidden><h2 id="changeH" style="margin:0 0 6px">What changed</h2><p class="small mute" id="changeStatus">Comparing two NAIP years on this window…</p><div id="changeBody"></div></section>
         <section class="card" id="geomCard" aria-labelledby="geomH" hidden><h2 id="geomH" style="margin:0 0 6px">Usable acreage</h2><p class="small mute" id="geomStatus">Measuring the tract on its outline — flood, wetlands, grade, corridors, frontage…</p><div id="geomBody"></div></section>
         ${checklistCard(s)}
+        ${tractRecords(s)}
         <section class="card" id="locCard"><h2 style="margin:0 0 8px">Location and identity</h2><div class="kv">
           <div>County and account</div><div>${esc(s.county)} County · appraisal account <span class="mono">${esc(s.apn)}</span></div>
           <div>Acreage</div><div>${fmt(o.acres, 1)} acres — ${esc(o.acres_basis || '')}</div>
@@ -194,12 +231,10 @@
         ${evidenceCard(s)}
       </div>
       <div class="grid" style="align-content:start;grid-template-columns:minmax(0,1fr)">
-        <section class="card" id="lotCard" aria-labelledby="lotH"><h2 id="lotH" style="margin:0 0 6px">Lot scenarios</h2>${lot ? `<p class="small">${fmt(lot.net_acres, 1)} net developable of ${fmt(lot.gross_acres, 1)} acres <span class="mute">(${esc(lot.basis || '')})</span></p>
-          <div class="tbl"><table class="small"><thead><tr><th>Lot size</th><th class="n">Lots</th><th class="n">Street ROW ac</th><th class="n">Street ft</th></tr></thead><tbody>${lot.products.map(x => `<tr><td>${fmt(x.lot_acres, x.lot_acres < 1 ? 2 : 0)} ac</td><td class="n">${fmt(x.lots)}</td><td class="n">${fmt(x.street_row_acres, 1)}</td><td class="n">${fmt(x.street_centreline_lf)}</td></tr>`).join('')}</tbody></table></div>${(lot.left_out || []).map(x => `<p class="small">Left out: ${esc(x)}.</p>`).join('')}
-          <p class="small mute">Lots of each size on the net developable acres after a street right-of-way — planning arithmetic, not a lot layout, an appraisal or a pro forma. Prices and how fast lots sell are left to a market study.</p>` : '<p class="small mute">No lot arithmetic for this tract.</p>'}</section>
-        <section class="card" id="tlCard" aria-labelledby="tlH"><h2 id="tlH" style="margin:0 0 6px">Entitlement and permitting timeline</h2>${s.timeline && s.timeline.steps ? `<p class="small"><span class="tier est">Estimate<span class="sr">: </span></span>${esc(s.timeline.verdict || '')}</p>
-          <div class="tbl"><table class="small"><thead><tr><th>Step</th><th>Authority</th><th class="n">Months: best / expected / difficult</th></tr></thead><tbody>${s.timeline.steps.map(x => `<tr><td>${esc(x.label)}<div class="mute">${esc(x.basis)}</div></td><td>${esc(x.authority)}</td><td class="n">${x.months[0]} / ${x.months[1]} / ${x.months[2]}</td></tr>`).join('')}</tbody></table></div>` : `<p class="small mute">${esc((s.timeline && s.timeline.why_none) || 'No timeline.')}</p>`}</section>
-        <div class="card" id="rulesCard"><h2 style="margin:0 0 6px">County subdivision rules on file</h2>${s.gates && s.gates.n ? `<p class="small">${s.gates.n} cited rule items for ${esc(s.county)} County; ${s.gates.unverified} not yet verified against the order.</p><ul class="t small">${(s.gates.load_bearing || []).map(g => `<li><span class="mono">${esc(g.path)}</span> = ${esc(String(g.value ?? '').slice(0, 60))} <span class="mute">(${esc(g.status || '—')}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc((s.gates && s.gates.note) || 'No county rule set on file.')}</p>`}</div>
+        <section class="card" id="lotCard" aria-labelledby="lotH"><h2 id="lotH" style="margin:0 0 6px">Lot scenarios</h2>${lotCard(lot)}</section>
+        <!-- the entitlement timeline is not drawn here: its steps are written for a large electrical load (an interconnection
+             study, a substation), which a lot developer does not carry -->
+        <div class="card" id="rulesCard"><h2 style="margin:0 0 6px">County subdivision rules on file</h2>${s.gates && s.gates.n ? `<p class="small">${s.gates.n} cited rule items for ${esc(s.county)} County; ${s.gates.unverified} not yet verified against the order.</p><ul class="t small">${(s.rule_rows || []).map(g => `<li><b>${esc(g.rule)}</b>: ${esc(g.value)} <span class="mute">(${esc(String(g.status || '—').toLowerCase().replace(/_/g, ' '))}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc((s.gates && s.gates.note) || 'No county rule set on file.')}</p>`}</div>
         <div class="card" id="dilCard"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
         <section class="card" id="verifyCard" aria-labelledby="verifyH"><h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">Loading the requests on file…</p></section>
         <section class="card" id="researchCard" aria-labelledby="researchH"><h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">Reading every open question…</p></section>
@@ -223,7 +258,11 @@
   function retext(el) { if (!el) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) RETEXT.forEach(([a, b]) => { if (a.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(a, b); }); }
 
   const ORIG_GEOM = loadGeometry;
-  loadGeometry = async s => { await ORIG_GEOM(s); if (!on()) return; document.querySelectorAll('#geomBody li').forEach(li => { if (/^estimated usable acreage by project/.test(li.textContent)) li.remove(); }); };
+  // the cautious screen's result is screened acreage, not ground declared developable: the card says so in the presentation
+  const SCREENED = [[/\bNet developable\b/g, 'Screened'], [/\bnet developable\b/g, 'screened']];
+  loadGeometry = async s => { await ORIG_GEOM(s); if (!on()) return; document.querySelectorAll('#geomBody li').forEach(li => { if (/^estimated usable acreage by project/.test(li.textContent)) li.remove(); });
+    const g = $('#geomBody'); if (!g) return; const w = document.createTreeWalker(g, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) SCREENED.forEach(([a, b]) => { if (a.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(a, b); a.lastIndex = 0; }); };
   // the pads table numbers pads by size; the presentation drops the field named "rank", so number them here
   const ORIG_PADS = loadPads;
   loadPads = async s => { if (!on()) return ORIG_PADS(s);
@@ -252,20 +291,35 @@
     v.innerHTML = '<h1>Compare</h1><p class="mute">Reading the tracts…</p>';
     const ss = await Promise.all(l.map(x => api(sitePath(x.county, x.apn)).then(s => ({...s, apn: x.apn})).catch(e => ({county: x.county, apn: x.apn, error: e.message}))));
     const geo = await Promise.all(ss.map(s => s.error ? null : api(`${sitePath(s.county, s.apn)}/geometry.json?fetch=0`).catch(() => null)));
+    // the acreage walk's own figures (recorded, mapped, the gap between them), as the tract's scenario card states them
+    const walk = (s, step) => ((s.lot_scenarios || {}).walk || []).find(w => w.step.startsWith(step)) || {};
+    // the preliminary scenario on its first computed path, with the paths left uncomputed said as such
+    const scen = s => { const l = s.lot_scenarios; if (!l) return 'no lot arithmetic';
+      if (l.held) return 'held: the roll and the outline disagree on the acreage';
+      const ps = l.paths || []; const c = ps.find(p => p.computed && (p.products || []).length);
+      const out = c ? `${c.path}, ${fmt(c.min_lot_acres)} ac minimum: ` + c.products.map(x => `${fmt(x.lot_acres)} ac ${fmt(x.lots)}`).join(' · ') : 'no path computed';
+      const nc = ps.filter(p => !p.computed).length; return out + (nc ? ` (${nc} path${nc > 1 ? 's' : ''} not computed: no provider on record)` : ''); };
     const R = [
       ['Acres', s => fmt((s.overview || {}).acres, 1)],
-      ['Net developable (measured)', (s, g) => g && g.geometry ? `${fmt(g.geometry.net_developable_acres, 1)} (${Math.round((g.geometry.net_share || 0) * 100)}%)` : 'not measured'],
+      ['Acreage basis', s => { const r = walk(s, 'Recorded'), m = walk(s, 'Mapped'), d = walk(s, 'Difference');
+        return r.acres != null && m.acres != null ? `${fmt(r.acres, 1)} on the roll · ${fmt(m.acres, 1)} mapped · ${fmt(d.pct, 1)}% apart` : '—'; }],
+      ['Screened acreage (measured)', (s, g) => g && g.geometry ? `${fmt(g.geometry.net_developable_acres, 1)} (${Math.round((g.geometry.net_share || 0) * 100)}%)` : 'not measured'],
+      ['Largest connected piece', (s, g) => g && g.geometry ? `${fmt(g.geometry.net_largest_piece_acres, 1)} of ${fmt(g.geometry.net_pieces)} pieces` : 'not measured'],
       ['Jurisdiction', s => juris(s.overview || {})],
       ['Water service area', s => none((s.overview || {}).water_ccn, 'none certificated')],
       ['Groundwater district', s => none((s.overview || {}).gcd, 'none')],
       ['Aquifer', s => none((s.overview || {}).aquifer, 'outside every major aquifer')],
       ['Sewer service area', s => none((s.overview || {}).sewer_ccn, 'none certificated')],
       ['In the 1% floodplain', s => (s.overview || {}).sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : '—'],
-      ['Electric provider', s => none((s.overview || {}).electric_utility, 'none read')],
+      ['Electric territory (mapped)', s => { const u = none((s.overview || {}).electric_utility, ''); if (!u) return 'none read';
+        // a mapped territory is not a confirmation: nothing on file says any utility has answered a service request
+        return u.includes(' / ') ? `${u} — territories overlap; not confirmed: a service request settles who serves` : `${u} — the only mapped territory; not confirmed until the utility answers a service request`; }],
       ['Road frontage', s => ((s.geometry_facts || []).find(f => /frontage/.test(f)) || 'not measured').replace(/^road frontage /, '')],
-      ['Highway', s => mi((s.overview || {}).highway_m)],
-      ['Nearest town of 5,000+', s => (s.overview || {}).drive_town_min != null ? fmt(s.overview.drive_town_min) + ' min' : mi((s.overview || {}).town_5k_m)],
+      ['Highway', s => sl(mi((s.overview || {}).highway_m))],
+      ['Nearest town of 5,000+', s => (s.overview || {}).drive_town_min != null ? fmt(s.overview.drive_town_min) + ' min by road' : sl(mi((s.overview || {}).town_5k_m))],
       ['Assessed land value', s => { const e = ((s.values || {}).entries || []).find(x => x.kind === 'assessed'); return e ? `${money(e.value)} (${money(e.per_acre)}/ac)` : '—'; }],
+      ['County clerk records', s => { const r = s.records || {}; return r.documents_held ? 'held and linked' : `${r.request_stage || 'not in the tracker'}; none in Acre AI yet`; }],
+      ['Preliminary scenario yield', s => scen(s)],
       ['Checklist: missing', s => (s.checklist || []).filter(i => i.status === 'missing').map(i => i.item).join(', ') || 'none'],
       ['Checklist: needs confirmation', s => (s.checklist || []).filter(i => i.status === 'needs confirmation').map(i => i.item).join(', ') || 'none'],
     ];

@@ -303,7 +303,15 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 cite = f"{rule.get('source_title')}, as of {rule.get('as_of')}; {rule.get('status')}"
                 if cap and acres > 0:
                     permitted = cap * acres
-                    c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)} ({cite})")
+                    by_aq = rule.get("production_limit_by_aquifer_afy_per_acre") or {}
+                    if by_aq:
+                        # the ceiling depends on the aquifer a well is completed in, which the parcel record does not
+                        # settle: each case is stated, and none is multiplied out into a figure for the tract
+                        c["facts"].append(f"{name}'s rules cap an operating permit at the lesser of the board's own determination and "
+                                          + ", ".join(f"{v:g} acre-ft per contiguous controlled acre a year for a well in the {k}" for k, v in by_aq.items())
+                                          + f" — a ceiling on a permit, not a grant ({cite})")
+                    else:
+                        c["facts"].append(f"{name}'s rules cap production at {cap:g} acre-ft per contiguous acre a year — {permitted:,.0f} acre-ft/yr on this tract's {_acres(acres)} ({cite})")
                     if need > 0:
                         if permitted >= need:
                             s += 8.0
@@ -360,7 +368,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
     if n is not None:
         measured += 1
         s += 6.0 * min(1.0, n / 10.0)
-        c["facts"].append(f"{n:,.0f} supply wells on record within the search radius" + (f", median depth {depth:,.0f} ft" if depth else "") + " (TWDB drillers' reports)")
+        c["facts"].append(f"{n:,.0f} supply wells with a recorded depth within about a mile of the tract's centre point"
+                          + (f", median depth {depth:,.0f} ft" if depth else "") + " (TWDB drillers' reports)")
         if depth and depth > 800:
             c["estimates"].append(f"wells here run {depth:,.0f} ft deep — a production well is a real capital item")
     water = rec.get("parcel.water_ccn")

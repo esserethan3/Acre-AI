@@ -631,8 +631,15 @@ async function recArchive(county = 'Martin', mode, id, ...more) {
   if (L.q || L.kind || L.field) run();
 }
 
+// a page image that will not load (the delivery's share out of reach) is replaced by the note it carries: one listener for
+// the document, in the capture phase (an image's error event does not bubble, and the page's policy allows no inline handlers)
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset && t.dataset.missing && t.parentNode) t.parentNode.innerHTML = t.dataset.missing; }, true);
+
 function archImage(county, pg, boxes, toks, covers = []) {
-  const img = `<img src="${archPage(county, pg.page_id)}.png" alt="page image: ${esc(pg.path || '')}, file page ${esc(String(pg.pos))}" style="width:100%;display:block">`;
+  // the page image comes from the delivery's share a page at a time: when the share is out of reach, say so in place of a
+  // broken image (and drop the highlights, which would float over nothing)
+  const missing = `<div class="small mute" style="border:1px dashed #b9c3c9;border-radius:6px;padding:28px 18px;text-align:center;background:#f7f9fa">The page image is on the county delivery's share drive, which this server could not reach just now. The transcription beside it was read from that scan; the scan, not the transcription, is the record.</div>`;
+  const img = `<img src="${archPage(county, pg.page_id)}.png" alt="page image: ${esc(pg.path || '')}, file page ${esc(String(pg.pos))}" style="width:100%;display:block" data-missing="${esc(missing)}">`;
   const W = pg.ocr_w || 1, H = pg.ocr_h || 1;
   const blur = PRIV && !pg.rotated ? (pg.lines || []).filter((l, i) => pvLine(pg.lines, i, toks)).concat(covers || []).map(l => `<div class="pvbox" style="left:${(l[0] - 6) / W * 100}%;top:${(l[1] - 6) / H * 100}%;width:${(l[2] + 12) / W * 100}%;height:${(l[3] + 12) / H * 100}%"></div>`).join('') : '';   // covers: names placed by hand, where the transcription has no line (a signature)
   const hl = blur + (pg.rotated ? '' : (boxes || []).map(b => `<div class="hl ${b.kind}" style="left:${(b.x - 4) / W * 100}%;top:${(b.y - 4) / H * 100}%;width:${(b.w + 8) / W * 100}%;height:${(b.h + 8) / H * 100}%"></div>`).join(''));

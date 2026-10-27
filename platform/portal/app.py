@@ -92,8 +92,17 @@ from export_industrial_leads import screen_bands                          # noqa
 INDEX = os.environ.get("ACRE_INDEX") or cr.INDEX
 TILES = os.environ.get("ACRE_TILES") or os.path.join(ROOT, "cad_local", "tiles")   # PMTiles built from the index (build_tiles.py); never in git
 REPORTS_DIR = os.environ.get("ACRE_REPORTS") or os.path.join(ROOT, "cad_local", "portal_reports")
-CHROME = next((p for p in ("/opt/pw-browsers/chromium-1194/chrome-linux/chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome")
-               if os.path.exists(p)), None)
+# the browser the memo PDF prints with: ACRE_CHROME, else the Playwright browser this host carries (its build number moves
+# with Playwright, so the directory is found, not named), else a system Chromium or Chrome
+def _find_chrome() -> str | None:
+    import glob as _glob
+    cands = [os.environ.get("ACRE_CHROME") or "", "/opt/pw-browsers/chromium"]
+    cands += sorted(_glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"), reverse=True)
+    cands += ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome"]
+    return next((p for p in cands if p and os.path.exists(p)), None)
+
+
+CHROME = _find_chrome()
 COOKIE = "acre_session"
 SEARCH_LIMIT = int(os.environ.get("ACRE_SEARCH_LIMIT") or 15000)
 DEMO_EMAIL = "demo@acreai.com"
@@ -2633,6 +2642,18 @@ def _f(v):
         return None
 
 
+def _present_extras(out: dict, county: str) -> dict:
+    """The presentation's own blocks on a site payload (the tract page and the fact memo read the same ones): where the
+    county's clerk records stand, the county's lot rules, the evidence checklist and the preliminary scenario yield."""
+    c = out.get("county") or county
+    out["records"] = present.recordstatus.county(c)
+    out["lot_rules"] = present.lot_rules(_county_rules(c))
+    out["rule_rows"] = present.rule_rows(out.get("gates"), out["lot_rules"])
+    out["checklist"] = present.checklist(out)
+    out["lot_scenarios"] = present.lot_scenarios(out)
+    return out
+
+
 @app.get("/api/site/{county}/{apn}")
 def site(request: Request, county: str, apn: str, use: str | None = None, load_mw: float | None = None, water_afy: float | None = None,
          acres_min: float | None = None, acres_max: float | None = None):
@@ -2640,8 +2661,7 @@ def site(request: Request, county: str, apn: str, use: str | None = None, load_m
     target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy, "acres_min": acres_min, "acres_max": acres_max})
     out = site_payload(county, apn, target, u["workspace_id"])
     if present.ON:                      # the evidence checklist and the lot arithmetic, read before the scrub drops the engine's fields
-        out["checklist"] = present.checklist(out)
-        out["lot_scenarios"] = present.lot_scenarios(out)
+        _present_extras(out, county)
         rec_ = index_row(county, apn) or {}               # schools, services and the county's growth, as the passes stamped them
         out["surroundings"] = {k: rec_.get(f"parcel.{k}") for k in present.SURROUNDINGS}
     if not u.get("api"):
@@ -2692,7 +2712,11 @@ def present_region(request: Request, project: int | None = None):
             sites.append({"county": r["county"], "apn": r["apn"], "lon": lon, "lat": lat, "acres": rec.get("parcel.gross_acres"),
                           "point": "outline" if o and o.get("rings") else "roll centroid"})
     out = present.region(sites, inv)
-    out["records_note"] = present.RECORDS_NOTE
+    out["records_note"] = present.RECORDS_PLAN
+    out["records_plan_note"] = present.RECORDS_PLAN_NOTE
+    out["records_today"] = present.records_today()
+    out["records_counties"] = {c: present.recordstatus.county(c) for c in present.REGION}
+    out["region_label"] = present.REGION_LABEL
     return out
 
 
@@ -3226,9 +3250,11 @@ def records_tract(request: Request, county: str, apn: str, sample: int = 0):
     except RuntimeError as e:
         h["wells"], h["wells_error"] = None, str(e)
     chips: dict = {}
-    for r in t["instruments"]:
+    # the presentation leaves a tract's oil and gas instruments out of its list, so its header counts what the list shows
+    rows = [r for r in t["instruments"] if not (present.ON and present._oilgas_instrument(r))]
+    for r in rows:
         chips[r["chip"]] = chips.get(r["chip"], 0) + 1
-    h.update({"documents": len(t["instruments"]), "chips": chips, "source": t["source"], "sample_available": t["sample_available"],
+    h.update({"documents": len(rows), "chips": chips, "source": t["source"], "sample_available": t["sample_available"],
               "clerk_loaded": t["clerk_loaded"], "probate": len(t.get("probate") or []), "court": len(t.get("court") or [])})
     ds = dossier.for_apn(rec["parcel.county"], apn)
     if ds:
@@ -3274,8 +3300,13 @@ def records_doc(request: Request, county: str, apn: str, inst: str, sample: int 
         if f["key"] == "refers_to":
             f["row"] = by.get(f["value"])
     page_id = f"{rec['parcel.county']}-{iid}" if r["source"] == "clerk" else iid
+    # the reading's boxes are in the rendered page's own pixels, so the reader places them on the page's own size: a
+    # legal-size scan renders 1280 x 2100 at 150 dpi, not the letter page's 1275 x 1650
+    from PIL import Image as _Image
+    with _Image.open(pg[0]) as _im:
+        size = list(_im.size)
     return {"instrument": r, "read": {**rd, "needs_look": looks}, "page_urls": [f"/api/records/page/{r['source']}/{page_id}/{i + 1}.png" for i in range(len(pg))],
-            "page_size": [1275, 1650]}
+            "page_size": size}
 
 
 # A county's delivered archive (docarchive.py): every supplied file and page, the page readings and
@@ -4801,6 +4832,7 @@ async def report_create(request: Request):
         out["strategy_context"] = sts.STRATEGY
     rank = d.get("rank"); top_pct = d.get("top_pct"); funnel = d.get("funnel")
     if present.ON:      # the fact memo: no score, verdict, rank or oil, gas and mineral subject (present.py)
+        _present_extras(out, county)
         html = memo_mod.facts_html(out, u["workspace"], author=u.get("name") or u.get("email"), project=project)
     else:
         html = memo_mod.html(out, u["workspace"], author=u.get("name") or u.get("email"), project=project, rank=rank, top_pct=top_pct, funnel=funnel)

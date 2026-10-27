@@ -1,0 +1,77 @@
+{
+ "rule": "Facts only. Every tract of 2,000 acres or more (the roll's legal acreage, or the drawn outline where the roll has none) in the portal's sixteen Hill Country counties, measured on its own outline: not public land or under a conservation easement over a tenth of it (PAD-US 4.1); a named creek or river half a mile or more inside it (USGS NHD); 200 ft or more of relief (USGS 3DEP 10 m, the 0.5th to 99.5th percentile); 1,000 acres or more under 15% grade outside FEMA's 1% floodplain; a supply well within 2 miles whose driller reported 35 gpm or more, and ten or more such reports within 5 miles (TWDB SDR); a transmission line within 2 miles (HIFLD). One tract per county: in each county the tract with the most 35 gpm reports within 2 miles, and the five counties where that count is highest. No score, rank or model output was read.",
+ "counts": {
+  "tracts": 59,
+  "not public land or under a conservation easement": 50,
+  "a named creek or river through them": 38,
+  "200 feet or more of relief": 21,
+  "1,000 acres or more to build on": 21,
+  "strong wells nearby": 20,
+  "a transmission line within 2 miles": 14,
+  "in this film, one per county": 5
+ },
+ "reports_read": 12069,
+ "featured": [
+  "Burnet__B0713-0000-00103-000",
+  "Blanco__26870000001323001",
+  "Gillespie__A0511-0023-000000-00",
+  "Hays__10-0368-0003-00000-8",
+  "Real__A0-53-11-00002"
+ ],
+ "also_passed": [
+  {
+   "county": "Blanco",
+   "apn": "26870000001322001",
+   "acres": 2483.0,
+   "creek": "Cottonwood Creek"
+  },
+  {
+   "county": "Edwards",
+   "apn": "0291E-08-00000",
+   "acres": 2566.74,
+   "creek": "Nueces River"
+  },
+  {
+   "county": "Hays",
+   "apn": "10-0015-0020-00000-2",
+   "acres": 3641.974,
+   "creek": "Onion Creek"
+  },
+  {
+   "county": "Hays",
+   "apn": "10-0147-0002-00000-3",
+   "acres": 3399.325,
+   "creek": "Sink Creek"
+  },
+  {
+   "county": "Hays",
+   "apn": "10-0146-0004-00000-2",
+   "acres": 2065.792,
+   "creek": "Blanco River"
+  },
+  {
+   "county": "Kerr",
+   "apn": "0216-0001-007010",
+   "acres": 2667.3,
+   "creek": "Turtle Creek"
+  },
+  {
+   "county": "Llano",
+   "apn": "20159-000-0010-0",
+   "acres": 2320.001,
+   "creek": "Sandy Creek"
+  },
+  {
+   "county": "Llano",
+   "apn": "20004-000-0040-4",
+   "acres": 2203.1,
+   "creek": "Straight Fork"
+  },
+  {
+   "county": "Travis",
+   "apn": "0501060123",
+   "acres": 2207.983,
+   "creek": "Ada Simond Creek"
+  }
+ ]
+}

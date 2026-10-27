@@ -1,0 +1,640 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "title": "Acre AI: Hill Country ranches with creeks, hills, water and power",
+ "chapters": 8,
+ "order": {
+  "main": [
+   "open",
+   "search",
+   "bur_fly",
+   "bur_land",
+   "bur_water",
+   "bur_power",
+   "bla_fly",
+   "bla_land",
+   "bla_water",
+   "bla_power",
+   "gil_fly",
+   "gil_land",
+   "gil_water",
+   "gil_power",
+   "hay_fly",
+   "hay_land",
+   "hay_water",
+   "hay_power",
+   "rea_fly",
+   "rea_land",
+   "rea_water",
+   "rea_power",
+   "compare",
+   "limits",
+   "close"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "band": "Acre AI \u00b7 Texas Hill Country",
+   "tag": [
+    "PUBLIC RECORDS \u00b7 NO SCORES",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "This is Acre AI: five Hill Country ranches of two thousand acres or more, with creeks, real hills, ground to build on, strong water wells nearby and power close by.",
+     "say": "This is Acre A I: five Hill Country ranches of two thousand acres or more, with creeks, real hills, ground to build on, strong water wells nearby and power close by."
+    },
+    {
+     "cap": "Every figure is a public record or a measurement, with its source. They were found by facts; nothing here says any of them is for sale.",
+     "say": "Every figure is a public record or a measurement, with its source. They were found by facts; nothing here says any of them is for sale."
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "chapter": [
+    1,
+    "The search",
+    "Sixteen counties, 2,000 acres and up, read against the drillers' logs"
+   ],
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The search takes every tract of 2,000 acres or more in sixteen Hill Country counties, 59 in all, and the 12,069 drillers' reports for supply wells within five miles of them.",
+     "say": "The search takes every tract of two thousand acres or more in sixteen Hill Country counties, fifty-nine in all, and the twelve thousand sixty-nine drillers' reports for supply wells within five miles of them."
+    },
+    {
+     "cap": "9 are public land or under an easement. 38 of the rest have a named creek through them; 21 of those rise 200 feet or more, and all 21 keep a thousand acres to build on.",
+     "say": "Nine are public land or under an easement. Thirty-eight of the rest have a named creek through them; twenty-one of those rise two hundred feet or more, and all twenty-one keep a thousand acres to build on."
+    },
+    {
+     "cap": "20 have strong wells nearby: a report of 35 gallons a minute or more within two miles, and ten within five. 14 have a transmission line within two miles.",
+     "say": "Twenty have strong wells nearby: a report of thirty-five gallons a minute or more within two miles, and ten within five. Fourteen have a transmission line within two miles."
+    },
+    {
+     "cap": "One per county, the five with the most strong wells within two miles are the ranches in this film. No score was read: the facts chose them.",
+     "say": "One per county, the five with the most strong wells within two miles are the ranches in this film. No score was read: the facts chose them."
+    }
+   ]
+  },
+  {
+   "id": "bur_fly",
+   "chapter": [
+    2,
+    "Burnet County \u00b7 15,452 acres",
+    "Beaver Creek \u00b7 562 ft of relief \u00b7 13,034 acres to build on"
+   ],
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Property 1, in Burnet County: 15,452 acres on the appraisal roll, 13.2 miles northwest of Burnet, with 11,900 feet of frontage on RM 2341.",
+     "say": "Property one, in Burnet County: fifteen thousand four hundred fifty-two acres on the appraisal roll, thirteen point two miles northwest of Burnet, with eleven thousand nine hundred feet of frontage on Ranch to Market Road twenty-three forty-one."
+    },
+    {
+     "cap": "The ground is USGS 3D elevation, its height stretched 1.6 times, under USDA's aerial photography; the cyan line is the district's outline.",
+     "say": "The ground is U S G S three D elevation, its height stretched one point six times, under U S D A's aerial photography; the cyan line is the district's outline."
+    }
+   ]
+  },
+  {
+   "id": "bur_land",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Beaver Creek runs through it for 5.5 miles, with Lacy Creek, Devils Hollow Creek and Buzzards Roost Creek.",
+     "say": "Beaver Creek runs through it for five point five miles, with Lacy Creek, Devils Hollow Creek and Buzzards Roost Creek."
+    },
+    {
+     "cap": "The ground rises 562 feet, from 1,001 at the low ground to 1,604 on the high.",
+     "say": "The ground rises five hundred sixty-two feet, from one thousand one at the low ground to one thousand six hundred four on the high."
+    },
+    {
+     "cap": "13,034 acres lie under 15% grade and outside FEMA's 1% floodplain.",
+     "say": "Thirteen thousand thirty-four acres lie under fifteen percent grade and outside FEMA's one percent floodplain."
+    },
+    {
+     "cap": "Grade comes from 10-metre cells and the floodplain from FEMA's map: a first measure, not a survey or a flood study.",
+     "say": "Grade comes from ten-metre cells and the floodplain from FEMA's map: a first measure, not a survey or a flood study."
+    }
+   ]
+  },
+  {
+   "id": "bur_water",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Water. The state holds 973 drillers' reports for supply wells within five miles of the boundary, and 505 within two.",
+     "say": "Water. The state holds nine hundred seventy-three drillers' reports for supply wells within five miles of the boundary, and five hundred five within two."
+    },
+    {
+     "cap": "93 of those within two miles report 35 gallons a minute or more; 13 report 100 or more.",
+     "say": "Ninety-three of those within two miles report thirty-five gallons a minute or more; thirteen report a hundred or more."
+    },
+    {
+     "cap": "8 were drilled on the tract itself, 2 of them reporting 35 or more.",
+     "say": "Eight were drilled on the tract itself, two of them reporting thirty-five or more."
+    },
+    {
+     "cap": "Here are three of the drillers' logs, as they were filed.",
+     "say": "Here are three of the drillers' logs, as they were filed."
+    },
+    {
+     "cap": "Well 1, on the tract: a stock well from 2023, 495 feet deep: at least 50 gallons a minute, jetted while drilling.",
+     "say": "Well one, on the tract: a stock well from twenty twenty-three, four hundred ninety-five feet deep: at least fifty gallons a minute, jetted while drilling."
+    },
+    {
+     "cap": "Well 2, 1.5 miles east: a domestic well from 2017, 300 feet deep: 50 gallons a minute, on a pumping test.",
+     "say": "Well two, one point five miles east: a domestic well from twenty seventeen, three hundred feet deep: fifty gallons a minute, on a pumping test."
+    },
+    {
+     "cap": "Well 3, 0.9 miles north: an industrial well from 2005, 500 feet deep: 400 gallons a minute, jetted while drilling.",
+     "say": "Well three, zero point nine miles north: an industrial well from two thousand five, five hundred feet deep: four hundred gallons a minute, jetted while drilling."
+    },
+    {
+     "cap": "A driller's yield is one well on its test day, most often while it was being drilled: not a sustained rate, and not a promise for a new well.",
+     "say": "A driller's yield is one well on its test day, most often while it was being drilled: not a sustained rate, and not a promise for a new well."
+    }
+   ]
+  },
+  {
+   "id": "bur_power",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Power. A 138 kV transmission line runs 0.7 miles from the boundary.",
+     "say": "Power. A one hundred thirty-eight-kilovolt transmission line runs zero point seven miles from the boundary."
+    },
+    {
+     "cap": "The nearest substation is 4.8 miles away, near Bluffton, at 69 kV.",
+     "say": "The nearest substation is four point eight miles away, near Bluffton, at sixty-nine kilovolts."
+    },
+    {
+     "cap": "It lies in Pedernales Electric Cooperative's territory on the federal map; the cooperative confirms service.",
+     "say": "It lies in Pedernales Electric Cooperative's territory on the federal map; the cooperative confirms service."
+    },
+    {
+     "cap": "The distribution lines a subdivision would draw from are not on any public map.",
+     "say": "The distribution lines a subdivision would draw from are not on any public map."
+    }
+   ]
+  },
+  {
+   "id": "bla_fly",
+   "chapter": [
+    3,
+    "Blanco County \u00b7 2,360 acres",
+    "Stribling Creek \u00b7 301 ft of relief \u00b7 2,952 acres to build on"
+   ],
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Property 2, in Blanco County: 2,360 acres on the appraisal roll, 8.9 miles south of Horseshoe Bay, with 2,300 feet of frontage on US 281.",
+     "say": "Property two, in Blanco County: two thousand three hundred sixty acres on the appraisal roll, eight point nine miles south of Horseshoe Bay, with two thousand three hundred feet of frontage on U S two eighty-one."
+    },
+    {
+     "cap": "The roll records 2,360 acres; the district's drawn outline measures 3,034, and the ground here is measured on the outline.",
+     "say": "The roll records two thousand three hundred sixty acres; the district's drawn outline measures three thousand thirty-four, and the ground here is measured on the outline."
+    }
+   ]
+  },
+  {
+   "id": "bla_land",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Stribling Creek runs through it for 2.0 miles, with Cypress Creek.",
+     "say": "Stribling Creek runs through it for two miles, with Cypress Creek."
+    },
+    {
+     "cap": "The ground rises 301 feet, from 1,250 at the low ground to 1,625 on the high.",
+     "say": "The ground rises three hundred one feet, from one thousand two hundred fifty at the low ground to one thousand six hundred twenty-five on the high."
+    },
+    {
+     "cap": "2,952 acres lie under 15% grade and outside FEMA's 1% floodplain.",
+     "say": "Two thousand nine hundred fifty-two acres lie under fifteen percent grade and outside FEMA's one percent floodplain."
+    }
+   ]
+  },
+  {
+   "id": "bla_water",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Water. The state holds 480 drillers' reports for supply wells within five miles of the boundary, and 124 within two.",
+     "say": "Water. The state holds four hundred eighty drillers' reports for supply wells within five miles of the boundary, and one hundred twenty-four within two."
+    },
+    {
+     "cap": "21 of those within two miles report 35 gallons a minute or more; 1 reports 100 or more.",
+     "say": "Twenty-one of those within two miles report thirty-five gallons a minute or more; one reports a hundred or more."
+    },
+    {
+     "cap": "3 were drilled on the tract itself, 2 of them reporting 35 or more.",
+     "say": "Three were drilled on the tract itself, two of them reporting thirty-five or more."
+    },
+    {
+     "cap": "Here are three of the drillers' logs, as they were filed.",
+     "say": "Here are three of the drillers' logs, as they were filed."
+    },
+    {
+     "cap": "Well 1, on the tract: a domestic well from 2019, 827 feet deep: 120 gallons a minute, jetted while drilling.",
+     "say": "Well one, on the tract: a domestic well from twenty nineteen, eight hundred twenty-seven feet deep: one hundred twenty gallons a minute, jetted while drilling."
+    },
+    {
+     "cap": "Well 2, on the tract: a domestic well from 2006, 526 feet deep: 60 gallons a minute, jetted while drilling.",
+     "say": "Well two, on the tract: a domestic well from two thousand six, five hundred twenty-six feet deep: sixty gallons a minute, jetted while drilling."
+    },
+    {
+     "cap": "Well 3, 1.4 miles west: a domestic well from 2011, 405 feet deep: 65 gallons a minute, jetted while drilling.",
+     "say": "Well three, one point four miles west: a domestic well from twenty eleven, four hundred five feet deep: sixty-five gallons a minute, jetted while drilling."
+    }
+   ]
+  },
+  {
+   "id": "bla_power",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Power. A 69 kV transmission line crosses the ranch for 1.1 miles.",
+     "say": "Power. A sixty-nine-kilovolt transmission line crosses the ranch for one point one miles."
+    },
+    {
+     "cap": "The nearest substation is 6.6 miles away, near Johnson City, at 69 kV.",
+     "say": "The nearest substation is six point six miles away, near Johnson City, at sixty-nine kilovolts."
+    },
+    {
+     "cap": "Two electric cooperatives report territory here, Pedernales and Central Texas; the one holding the certificate confirms service.",
+     "say": "Two electric cooperatives report territory here, Pedernales and Central Texas; the one holding the certificate confirms service."
+    }
+   ]
+  },
+  {
+   "id": "gil_fly",
+   "chapter": [
+    4,
+    "Gillespie County \u00b7 3,114 acres",
+    "Fall Branch \u00b7 287 ft of relief \u00b7 2,594 acres to build on"
+   ],
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Property 3, in Gillespie County: 3,114 acres on the appraisal roll, 6.8 miles north of Ingram, with 270 feet of frontage on Duderstadt Road.",
+     "say": "Property three, in Gillespie County: three thousand one hundred fourteen acres on the appraisal roll, six point eight miles north of Ingram, with two hundred seventy feet of frontage on Duderstadt Road."
+    }
+   ]
+  },
+  {
+   "id": "gil_land",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Fall Branch runs through it for 2.2 miles, with Henderson Branch.",
+     "say": "Fall Branch runs through it for two point two miles, with Henderson Branch."
+    },
+    {
+     "cap": "The ground rises 287 feet, from 1,805 at the low ground to 2,125 on the high.",
+     "say": "The ground rises two hundred eighty-seven feet, from one thousand eight hundred five at the low ground to two thousand one hundred twenty-five on the high."
+    },
+    {
+     "cap": "2,594 acres lie under 15% grade and outside FEMA's 1% floodplain.",
+     "say": "Two thousand five hundred ninety-four acres lie under fifteen percent grade and outside FEMA's one percent floodplain."
+    }
+   ]
+  },
+  {
+   "id": "gil_water",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Water. The state holds 636 drillers' reports for supply wells within five miles of the boundary, and 145 within two.",
+     "say": "Water. The state holds six hundred thirty-six drillers' reports for supply wells within five miles of the boundary, and one hundred forty-five within two."
+    },
+    {
+     "cap": "35 of those within two miles report 35 gallons a minute or more; 4 report 100 or more.",
+     "say": "Thirty-five of those within two miles report thirty-five gallons a minute or more; four report a hundred or more."
+    },
+    {
+     "cap": "Here are three of the drillers' logs, as they were filed.",
+     "say": "Here are three of the drillers' logs, as they were filed."
+    },
+    {
+     "cap": "Well 1, 1.5 miles south: a domestic well from 2007, 640 feet deep: 75 gallons a minute, on a pumping test.",
+     "say": "Well one, one point five miles south: a domestic well from two thousand seven, six hundred forty feet deep: seventy-five gallons a minute, on a pumping test."
+    },
+    {
+     "cap": "Well 2, 1.6 miles southwest: an irrigation well from 2006, 560 feet deep: 200 gallons a minute, jetted while drilling.",
+     "say": "Well two, one point six miles southwest: an irrigation well from two thousand six, five hundred sixty feet deep: two hundred gallons a minute, jetted while drilling."
+    },
+    {
+     "cap": "Well 3, 1.3 miles southeast: an irrigation well from 2009, 700 feet deep: 150 gallons a minute, jetted while drilling.",
+     "say": "Well three, one point three miles southeast: an irrigation well from two thousand nine, seven hundred feet deep: one hundred fifty gallons a minute, jetted while drilling."
+    }
+   ]
+  },
+  {
+   "id": "gil_power",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Power. A 345 kV transmission line crosses the ranch for 1.2 miles.",
+     "say": "Power. A three hundred forty-five-kilovolt transmission line crosses the ranch for one point two miles."
+    },
+    {
+     "cap": "The nearest substation is 3.5 miles away, near Ingram, at 138/69 kV.",
+     "say": "The nearest substation is three point five miles away, near Ingram, at one hundred thirty-eight over sixty-nine kilovolts."
+    },
+    {
+     "cap": "Two electric cooperatives report territory here, Pedernales and Central Texas; the one holding the certificate confirms service.",
+     "say": "Two electric cooperatives report territory here, Pedernales and Central Texas; the one holding the certificate confirms service."
+    }
+   ]
+  },
+  {
+   "id": "hay_fly",
+   "chapter": [
+    5,
+    "Hays County \u00b7 4,688 acres",
+    "The Blanco River \u00b7 359 ft of relief \u00b7 3,859 acres to build on"
+   ],
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Property 4, in Hays County: 4,688 acres by its drawn outline, 3.7 miles east of Wimberley. Fulton Ranch Road runs along and through it for about six miles.",
+     "say": "Property four, in Hays County: four thousand six hundred eighty-eight acres by its drawn outline, three point seven miles east of Wimberley. Fulton Ranch Road runs along and through it for about six miles."
+    }
+   ]
+  },
+  {
+   "id": "hay_land",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "The Blanco River runs through it for 2.3 miles, with Sycamore Creek.",
+     "say": "The Blanco River runs through it for two point three miles, with Sycamore Creek."
+    },
+    {
+     "cap": "The ground rises 359 feet, from 738 at the low ground to 1,134 on the high.",
+     "say": "The ground rises three hundred fifty-nine feet, from seven hundred thirty-eight at the low ground to one thousand one hundred thirty-four on the high."
+    },
+    {
+     "cap": "3,859 acres lie under 15% grade and outside FEMA's 1% floodplain.",
+     "say": "Three thousand eight hundred fifty-nine acres lie under fifteen percent grade and outside FEMA's one percent floodplain."
+    }
+   ]
+  },
+  {
+   "id": "hay_water",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Water. The state holds 909 drillers' reports for supply wells within five miles of the boundary, and 387 within two.",
+     "say": "Water. The state holds nine hundred nine drillers' reports for supply wells within five miles of the boundary, and three hundred eighty-seven within two."
+    },
+    {
+     "cap": "115 of those within two miles report 35 gallons a minute or more; 36 report 100 or more.",
+     "say": "One hundred fifteen of those within two miles report thirty-five gallons a minute or more; thirty-six report a hundred or more."
+    },
+    {
+     "cap": "On the tract itself, two irrigation wells were pump-tested at 550 and 400 gallons a minute.",
+     "say": "On the tract itself, two irrigation wells were pump-tested at five hundred fifty and four hundred gallons a minute."
+    },
+    {
+     "cap": "Here are three of the drillers' logs, as they were filed.",
+     "say": "Here are three of the drillers' logs, as they were filed."
+    },
+    {
+     "cap": "Well 1, on the tract: an irrigation well from 2016, 800 feet deep: 550 gallons a minute, on a pumping test.",
+     "say": "Well one, on the tract: an irrigation well from twenty sixteen, eight hundred feet deep: five hundred fifty gallons a minute, on a pumping test."
+    },
+    {
+     "cap": "Well 2, 1.6 miles northwest: a domestic well from 2018, 670 feet deep: at least 50 gallons a minute, on a pumping test.",
+     "say": "Well two, one point six miles northwest: a domestic well from twenty eighteen, six hundred seventy feet deep: at least fifty gallons a minute, on a pumping test."
+    },
+    {
+     "cap": "Well 3, 1.1 miles southwest: a domestic well from 2014, 600 feet deep: at least 200 gallons a minute, jetted while drilling.",
+     "say": "Well three, one point one miles southwest: a domestic well from twenty fourteen, six hundred feet deep: at least two hundred gallons a minute, jetted while drilling."
+    }
+   ]
+  },
+  {
+   "id": "hay_power",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Power. A 138 kV transmission line runs 0.3 miles from the boundary.",
+     "say": "Power. A one hundred thirty-eight-kilovolt transmission line runs zero point three miles from the boundary."
+    },
+    {
+     "cap": "The nearest substation is 1.9 miles away, near Wimberley, at 138/69 kV.",
+     "say": "The nearest substation is one point nine miles away, near Wimberley, at one hundred thirty-eight over sixty-nine kilovolts."
+    },
+    {
+     "cap": "Two electric cooperatives report territory here, Pedernales and Bluebonnet; the one holding the certificate confirms service.",
+     "say": "Two electric cooperatives report territory here, Pedernales and Bluebonnet; the one holding the certificate confirms service."
+    }
+   ]
+  },
+  {
+   "id": "rea_fly",
+   "chapter": [
+    6,
+    "Real County \u00b7 3,406 acres",
+    "Deer Creek \u00b7 663 ft of relief \u00b7 1,542 acres to build on"
+   ],
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Property 5, in Real County: 3,406 acres on the appraisal roll, 6.3 miles southeast of Leakey, with 1,200 feet of frontage on FM 1120.",
+     "say": "Property five, in Real County: three thousand four hundred six acres on the appraisal roll, six point three miles southeast of Leakey, with one thousand two hundred feet of frontage on Farm to Market Road eleven twenty."
+    }
+   ]
+  },
+  {
+   "id": "rea_land",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Deer Creek runs through it for 3.5 miles, with Little Dry Frio Creek.",
+     "say": "Deer Creek runs through it for three point five miles, with Little Dry Frio Creek."
+    },
+    {
+     "cap": "The ground rises 663 feet, from 1,489 at the low ground to 2,242 on the high.",
+     "say": "The ground rises six hundred sixty-three feet, from one thousand four hundred eighty-nine at the low ground to two thousand two hundred forty-two on the high."
+    },
+    {
+     "cap": "1,542 acres lie under 15% grade and outside FEMA's 1% floodplain.",
+     "say": "One thousand five hundred forty-two acres lie under fifteen percent grade and outside FEMA's one percent floodplain."
+    }
+   ]
+  },
+  {
+   "id": "rea_water",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Water. The state holds 309 drillers' reports for supply wells within five miles of the boundary, and 124 within two.",
+     "say": "Water. The state holds three hundred nine drillers' reports for supply wells within five miles of the boundary, and one hundred twenty-four within two."
+    },
+    {
+     "cap": "32 of those within two miles report 35 gallons a minute or more; 8 report 100 or more.",
+     "say": "Thirty-two of those within two miles report thirty-five gallons a minute or more; eight report a hundred or more."
+    },
+    {
+     "cap": "Here are three of the drillers' logs, as they were filed.",
+     "say": "Here are three of the drillers' logs, as they were filed."
+    },
+    {
+     "cap": "Well 1, 1.1 miles north: a domestic well from 2008, 648 feet deep: 100 gallons a minute, jetted while drilling.",
+     "say": "Well one, one point one miles north: a domestic well from two thousand eight, six hundred forty-eight feet deep: one hundred gallons a minute, jetted while drilling."
+    },
+    {
+     "cap": "Well 2, 1.1 miles south: a domestic well from 2022, 808 feet deep: 100 gallons a minute, jetted while drilling.",
+     "say": "Well two, one point one miles south: a domestic well from twenty twenty-two, eight hundred eight feet deep: one hundred gallons a minute, jetted while drilling."
+    },
+    {
+     "cap": "Well 3, 1.2 miles southwest: a domestic well from 2008, 808 feet deep: 100 gallons a minute, jetted while drilling.",
+     "say": "Well three, one point two miles southwest: a domestic well from two thousand eight, eight hundred eight feet deep: one hundred gallons a minute, jetted while drilling."
+    }
+   ]
+  },
+  {
+   "id": "rea_power",
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Power. A 69 kV transmission line runs 1.2 miles from the boundary.",
+     "say": "Power. A sixty-nine-kilovolt transmission line runs one point two miles from the boundary."
+    },
+    {
+     "cap": "The nearest substation is 1.2 miles away, near Rio Frio.",
+     "say": "The nearest substation is one point two miles away, near Rio Frio."
+    },
+    {
+     "cap": "Four electric cooperatives report territory here, Bandera, Medina, Pedernales and Central Texas; the one holding the certificate confirms service.",
+     "say": "Four electric cooperatives report territory here, Bandera, Medina, Pedernales and Central Texas; the one holding the certificate confirms service."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "chapter": [
+    7,
+    "Side by side",
+    "The same facts in the same order, and the tracts that also passed"
+   ],
+   "tag": [
+    "LIVE PUBLIC DATA",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "Side by side: the same facts, in the same order, for all five. There is no ranking.",
+     "say": "Side by side: the same facts, in the same order, for all five. There is no ranking."
+    },
+    {
+     "cap": "Below them, the 9 other tracts that passed every step of the search.",
+     "say": "Below them, the nine other tracts that passed every step of the search."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "chapter": [
+    8,
+    "What it is",
+    "What the film shows, and what it does not claim"
+   ],
+   "tag": [
+    "SOURCES ON EVERY FIGURE",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "This is the public record, measured, with its sources. It is not a listing, a price, a survey, a title search, or a promise about water or power.",
+     "say": "This is the public record, measured, with its sources. It is not a listing, a price, a survey, a title search, or a promise about water or power."
+    },
+    {
+     "cap": "Before relying on any of it: title, survey and legal access, a test well with a hydrogeologist, and a will-serve letter from the cooperative.",
+     "say": "Before relying on any of it: title, survey and legal access, a test well with a hydrogeologist, and a will-serve letter from the cooperative."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "band": "Acre AI",
+   "tag": [
+    "PUBLIC RECORDS \u00b7 NO SCORES",
+    true
+   ],
+   "lines": [
+    {
+     "cap": "That is Acre AI: any Texas tract, read against the public record and measured on its own outline. Thank you for watching.",
+     "say": "That is Acre A I: any Texas tract, read against the public record and measured on its own outline. Thank you for watching."
+    }
+   ]
+  }
+ ]
+}

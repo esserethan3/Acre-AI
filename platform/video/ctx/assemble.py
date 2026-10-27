@@ -14,15 +14,18 @@ dive is its own file), lays each narration line at its time, and writes:
   <basename>-share.mp4   the copy to send: the same picture with a stereo voice track and nothing else
   <basename>.srt / .vtt / .ass   the captions;  <basename>_chapters.txt  the chapter times
 """
-import json, os, re, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 import numpy as np, soundfile as sf
-import imageio_ffmpeg
 
 TAKE, OUT, BASE = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys.argv[3]
 PART = sys.argv[4] if len(sys.argv) > 4 else "main"
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.environ.get("ACRE_VIDEO_AUDIO", os.path.join(HERE, "audio"))
-FF = imageio_ffmpeg.get_ffmpeg_exe()
+try:
+    import imageio_ffmpeg
+    FF = imageio_ffmpeg.get_ffmpeg_exe()
+except ImportError:                    # the host's own ffmpeg (it needs libx264 and libass) where the wheel is not installed
+    FF = shutil.which("ffmpeg") or sys.exit("no ffmpeg: pip install imageio-ffmpeg")
 CRF = os.environ.get("ACRE_CRF", "18")
 NARR = json.load(open(os.environ.get("ACRE_VIDEO_NARRATION", os.path.join(HERE, "narration.json"))))
 ORDER = NARR["order"][PART]

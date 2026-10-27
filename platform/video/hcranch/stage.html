@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hill Country ranches: the film stage</title>
+<style>
+@font-face{font-family:'IBM Plex Sans';font-weight:400;src:url(fonts/plex-sans-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:500;src:url(fonts/plex-sans-500.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:600;src:url(fonts/plex-sans-600.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:700;src:url(fonts/plex-sans-700.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(fonts/plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url(fonts/plex-mono-500.woff2) format('woff2')}
+:root{--ink:#e9f1f3;--mute:#8fa4ad;--soft:#b9c9d0;--amber:#e3a21a;--amber2:#ffb648;--teal:#6fb3bf;--green:#3fb37f;--cyan:#5fd3e6;--blue:#4dc3ff;
+  --bg:#0b141a;--panel:rgba(12,22,28,.88);--line:#26414b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);overflow:hidden}
+#stage{position:relative;width:1600px;height:810px;overflow:hidden;background:radial-gradient(130% 120% at 30% 0%,#1c3b45 0%,#0f1b23 55%,#0b141a 100%);
+  font-family:"IBM Plex Sans",sans-serif;color:var(--ink)}
+canvas{position:absolute;left:0;top:0;width:1600px;height:810px}
+#ui{position:absolute;inset:0;pointer-events:none}
+.layer{position:absolute;inset:0;opacity:0}
+/* the title card */
+#card{display:flex;flex-direction:column;justify-content:center;padding:0 120px;background:radial-gradient(120% 120% at 20% 10%,#1c3b45 0%,#0f1b23 55%,#0b141a 100%)}
+#card .k{letter-spacing:.32em;font-weight:700;font-size:19px;color:#fff}#card .k span{color:var(--teal)}
+#card h1{font-size:52px;line-height:1.08;margin:22px 0 16px;font-weight:600;letter-spacing:-.01em;color:#fff;max-width:1240px;text-wrap:balance}
+#card .rule{width:120px;height:4px;background:var(--amber);margin:8px 0 22px;border-radius:2px}
+#card p{font-size:22px;color:var(--soft);margin:0 0 12px;max-width:1240px;line-height:1.42}
+#card .fine{font-size:15.5px;color:var(--mute);margin-top:22px;max-width:1300px;line-height:1.5}
+#card .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 46px;margin:6px 0 0;max-width:1340px}
+#card .col{border-top:3px solid var(--green);padding:12px 0 0}#card .col.u{border-top-color:var(--amber)}
+#card .col b{display:block;font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:9px}
+#card .col li{font-size:17.5px;color:#c9d6db;margin:0 0 7px;line-height:1.4}#card .col ul{margin:0;padding-left:20px}
+/* the lower third that opens a chapter */
+#sec{position:absolute;left:0;right:0;top:auto;bottom:0;height:320px;background:linear-gradient(to top,rgba(5,9,12,.96) 0%,rgba(5,9,12,.84) 46%,rgba(5,9,12,0) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 50px 80px}
+#sec .n{font:600 17px/1 "IBM Plex Mono",monospace;letter-spacing:.24em;color:var(--amber2)}
+#sec h2{font-size:46px;line-height:1.05;margin:12px 0 12px;font-weight:600;letter-spacing:-.01em;color:#fff}
+#sec .rule{width:110px;height:4px;background:var(--amber);border-radius:2px;margin-bottom:14px}
+#sec p{font-size:21px;color:#c7d3d9;margin:0;max-width:1240px}
+/* the fact panel */
+#panel{left:auto;right:34px;top:34px;bottom:auto;width:452px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:8px;
+  padding:20px 22px 12px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+#panel .ph{font:600 12.5px/1 "IBM Plex Mono",monospace;letter-spacing:.18em;color:var(--amber2);margin-bottom:6px}
+#panel .pt{font-size:23px;font-weight:600;color:#fff;margin:0 0 12px;line-height:1.2}
+#panel .it{border-top:1px solid #1f343c;padding:10px 0 10px;opacity:0}
+#panel .it .l{font:500 11.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#panel .it .v{font-size:25px;font-weight:600;color:#fff;margin-top:4px;line-height:1.15}
+#panel .it .v small{font-size:15px;font-weight:500;color:var(--soft)}
+#panel .it .s{font-size:14px;color:var(--soft);margin-top:4px;line-height:1.38}
+#panel .src{font:400 11.5px/1.4 "IBM Plex Mono",monospace;color:#6f8790;margin-top:6px;padding-top:8px;border-top:1px solid #1f343c}
+/* map legend and labels */
+#legend{left:34px;top:auto;bottom:30px;right:auto;width:auto;background:rgba(10,18,23,.82);border:1px solid var(--line);border-radius:6px;padding:10px 14px;
+  font:500 13px/1.6 "IBM Plex Sans",sans-serif;color:#c9d6db}
+#legend .row{display:flex;align-items:center;gap:9px;white-space:nowrap}
+#legend i{display:inline-block;width:16px;height:16px;border-radius:3px}
+#legend i.dot{border-radius:50%}
+#legend i.ln{height:4px;border-radius:2px}
+#labels .lb{position:absolute;transform:translate(-50%,-100%);font:600 15px/1.2 "IBM Plex Sans",sans-serif;color:#fff;white-space:nowrap;
+  text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7);padding-bottom:6px}
+#labels .lb.creek{color:#9fe0ff}
+#labels .lb.pt::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.5)}
+#labels .lb small{display:block;font:500 12.5px/1.2 "IBM Plex Mono",monospace;color:#d6e2e6;letter-spacing:.04em}
+#tag{left:auto;right:24px;top:22px;bottom:auto;width:auto;font:600 12.5px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;color:#7fe0b0;
+  background:rgba(10,18,23,.78);border:1px solid #2b4a40;border-radius:4px;padding:8px 11px}
+/* the driller's logs */
+#logs{display:flex;gap:22px;justify-content:center;align-items:flex-start;padding:60px 30px 0}
+.log{width:480px;background:rgba(11,20,26,.94);border:1px solid var(--line);border-top:4px solid var(--amber2);border-radius:8px;padding:14px 16px 12px;opacity:0;
+  box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.log .h{display:flex;justify-content:space-between;align-items:baseline;font:600 12.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--amber2)}
+.log .h b{font-size:24px;color:#fff;letter-spacing:0;font-family:"IBM Plex Sans",sans-serif}
+.log .sub{font-size:14.5px;color:var(--soft);margin:6px 0 10px;line-height:1.4}
+.log .yl{display:flex;gap:14px;align-items:center;margin:0 0 8px}
+.log .yl .g{font-size:38px;font-weight:700;color:#fff;line-height:1}
+.log .yl .g small{font-size:17px;font-weight:600;color:var(--soft)}
+.log .yl .t{font:500 12.5px/1.35 "IBM Plex Mono",monospace;color:var(--amber2)}
+.log svg{display:block}
+.log .f{font:400 11.5px/1.4 "IBM Plex Mono",monospace;color:#6f8790;margin-top:6px}
+/* the side-by-side table */
+#cmp{padding:34px 54px}
+#cmp h2{font-size:34px;font-weight:600;margin:0 0 6px;color:#fff}
+#cmp .rule{width:110px;height:4px;background:var(--amber);border-radius:2px;margin:10px 0 18px}
+#cmp table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#cmp th,#cmp td{text-align:left;padding:7px 12px;border-bottom:1px solid #1f343c;vertical-align:top}
+#cmp th{font:600 12.5px/1.25 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber2)}
+#cmp td{font-size:16px;color:#e3ecef;line-height:1.28}
+#cmp td small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}
+#cmp td:first-child{font:500 12.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);width:210px}
+#cmp td:first-child small{text-transform:none;letter-spacing:0;font:400 12px/1.3 "IBM Plex Sans",sans-serif}
+#cmp tr{opacity:0}
+#cmp .fine{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.45}
+/* the search funnel */
+#funnel{left:auto;right:34px;top:34px;bottom:auto;width:572px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:8px;padding:18px 20px 8px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+#funnel .big{font-size:15px;color:var(--soft);margin-bottom:16px;line-height:1.45}
+#funnel .big b{color:#fff;font-size:34px;display:block;font-weight:600;line-height:1.1}
+#funnel .st{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid #1f343c;opacity:0}
+#funnel .st .c{font-size:30px;font-weight:600;color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+#funnel .st .d{font-size:16.5px;color:#d3dee2;line-height:1.35}
+#funnel .st .d small{display:block;font:400 12px/1.4 "IBM Plex Mono",monospace;color:#7f949c;margin-top:3px}
+#funnel .st.last .c{color:var(--amber2)}
+#fade{position:absolute;inset:0;background:#0f1b23;opacity:0}
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="972"></canvas>
+  <canvas id="map" width="1920" height="972"></canvas>
+  <div id="ui">
+    <div id="labels" class="layer"></div>
+    <div id="legend" class="layer"></div>
+    <div id="panel" class="layer"></div>
+    <div id="funnel" class="layer"></div>
+    <div id="logs" class="layer"></div>
+    <div id="cmp" class="layer"></div>
+    <div id="tag" class="layer"></div>
+    <div id="sec" class="layer"></div>
+    <div id="card" class="layer"></div>
+    <div id="fade" class="layer"></div>
+  </div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="stage.js"></script>
+</body></html>

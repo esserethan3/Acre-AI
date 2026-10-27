@@ -36,7 +36,7 @@ const fs = require('fs'), path = require('path');
     for (const [id, t] of atList) {
       const sc = tl.scenes.find((s) => s.scene === id);
       const ls = lines[id] || [];
-      await page.evaluate(([id, t, c, T, d]) => window.seek(id, t, c, T, d).sig, [id, t, ls.map((l) => l.rel - sc.start), sc.end - sc.start, ls.map((l) => l.dur)]);
+      await page.evaluate(async ([id, t, c, T, d]) => (await window.seek(id, t, c, T, d)).sig, [id, t, ls.map((l) => l.rel - sc.start), sc.end - sc.start, ls.map((l) => l.dur)]);
       const f = path.join(take, 'frames', `${id}_${t.toFixed(1)}.jpg`);
       await shot(f); console.log('wrote', f);
     }

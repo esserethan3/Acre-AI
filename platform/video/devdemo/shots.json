@@ -1,0 +1,1252 @@
+[
+ {
+  "name": "home_records",
+  "route": "/home",
+  "wait": "The plan",
+  "selector": "section.present-records",
+  "settle": 2500,
+  "marks": [
+   {
+    "k": "card",
+    "text": "County clerk real-property records",
+    "up": "section"
+   },
+   {
+    "k": "today",
+    "text": "Acre AI holds one county"
+   },
+   {
+    "k": "tbl",
+    "text": "REQUEST STAGE",
+    "up": "table",
+    "ci": true
+   },
+   {
+    "k": "plan",
+    "text": "Our plan is to build"
+   },
+   {
+    "k": "note",
+    "text": "A plan, not a coverage claim"
+   }
+  ]
+ },
+ {
+  "name": "b_head",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "wait": "Conditions every count carries",
+  "selector": "#view .hero",
+  "settle": 12000,
+  "width": 2100,
+  "marks": [
+   {
+    "k": "title",
+    "text": "Tract B0713-0000-00103-000"
+   },
+   {
+    "k": "acres",
+    "text": "15,452.0 acres"
+   },
+   {
+    "k": "memo",
+    "text": "Fact memo"
+   },
+   {
+    "k": "land",
+    "text": "Land records"
+   }
+  ]
+ },
+ {
+  "name": "b_aerial",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "selector": "#aerialCard",
+  "settle": 1500,
+  "width": 2100
+ },
+ {
+  "name": "b_lot",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "card": "Lot scenarios",
+  "settle": 500,
+  "width": 2100,
+  "marks": [
+   {
+    "k": "walk_head",
+    "text": "The acreage, step by step",
+    "ci": true
+   },
+   {
+    "k": "row_recorded",
+    "text": "Recorded on the appraisal roll",
+    "up": "tr"
+   },
+   {
+    "k": "row_mapped",
+    "text": "Mapped outline (StratMap), measured",
+    "up": "tr"
+   },
+   {
+    "k": "row_diff",
+    "text": "Difference between the two",
+    "up": "tr"
+   },
+   {
+    "k": "row_floodway",
+    "text": "Hard exclusion: regulatory floodway",
+    "up": "tr"
+   },
+   {
+    "k": "row_taken",
+    "text": "Taken out by the cautious screen",
+    "up": "tr"
+   },
+   {
+    "k": "row_screened",
+    "text": "what the cautious screen leaves",
+    "up": "tr"
+   },
+   {
+    "k": "row_largest",
+    "text": "Largest connected piece",
+    "up": "tr"
+   },
+   {
+    "k": "paths_head",
+    "text": "by the county's rule for each water and wastewater path",
+    "ci": true
+   },
+   {
+    "k": "path_pub",
+    "text": "a public water system and on-site septic (OSSF)"
+   },
+   {
+    "k": "path_pub_why",
+    "text": "needs a public water system: none is certificated"
+   },
+   {
+    "k": "path_well",
+    "text": "individual wells and on-site septic (OSSF)"
+   },
+   {
+    "k": "tbl",
+    "text": "5,317",
+    "up": "table"
+   },
+   {
+    "k": "tbl_2",
+    "text": "5,317",
+    "up": "tr"
+   },
+   {
+    "k": "tbl_5",
+    "text": "2,293",
+    "up": "tr"
+   },
+   {
+    "k": "tbl_10",
+    "text": "1,188",
+    "up": "tr"
+   },
+   {
+    "k": "holds",
+    "text": "Holds only if"
+   },
+   {
+    "k": "thumb",
+    "text": "a planning rule of thumb"
+   },
+   {
+    "k": "cond_head",
+    "text": "Conditions every count carries",
+    "ci": true
+   },
+   {
+    "k": "cond_access",
+    "text": "road frontage 11,315 ft on RM 2341"
+   },
+   {
+    "k": "cond_water",
+    "text": "no certificated water service area at the tract"
+   },
+   {
+    "k": "cond_ww",
+    "text": "no certificated sewer service area at the tract"
+   },
+   {
+    "k": "cond_elec",
+    "text": "retail service territory of Pedernales"
+   },
+   {
+    "k": "cond_title",
+    "text": "no title commitment or survey in the data room"
+   },
+   {
+    "k": "cond_rec",
+    "text": "No recorded deed, easement, restriction"
+   },
+   {
+    "k": "cond_plat",
+    "text": "a subdivision plat goes to Burnet County"
+   },
+   {
+    "k": "label",
+    "text": "Preliminary scenario yield: arithmetic"
+   }
+  ]
+ },
+ {
+  "name": "b_geom",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "card": "Usable acreage",
+  "settle": 4000,
+  "width": 2100,
+  "clipHeight": 2600,
+  "marks": [
+   {
+    "k": "head",
+    "text": "Usable acreage"
+   },
+   {
+    "k": "summary",
+    "text": "screened of 15,461.5 acres"
+   },
+   {
+    "k": "tbl",
+    "text": "Regulatory floodway",
+    "up": "table"
+   },
+   {
+    "k": "r_floodway",
+    "text": "Regulatory floodway",
+    "up": "tr"
+   },
+   {
+    "k": "r_sfha",
+    "text": "1% annual chance floodplain",
+    "up": "tr"
+   },
+   {
+    "k": "r_x500",
+    "text": "0.2% annual chance zone",
+    "up": "tr"
+   },
+   {
+    "k": "r_wet",
+    "text": "Mapped wetlands",
+    "up": "tr"
+   },
+   {
+    "k": "r_steep",
+    "text": "Ground over 15% grade",
+    "up": "tr"
+   },
+   {
+    "k": "r_trans",
+    "text": "Transmission easements",
+    "up": "tr"
+   },
+   {
+    "k": "r_pipe",
+    "text": "Pipeline easements",
+    "up": "tr"
+   },
+   {
+    "k": "r_screened",
+    "text": "in a local azimuthal equidistant projection",
+    "up": "tr"
+   },
+   {
+    "k": "line_cond",
+    "text": "HARD exclusion"
+   },
+   {
+    "k": "line_grade",
+    "text": "grade on the tract: mean 8.9%"
+   },
+   {
+    "k": "notes",
+    "text": "Not a survey, a delineation, a flood study or a title search"
+   }
+  ]
+ },
+ {
+  "name": "b_check",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "card": "Evidence checklist",
+  "settle": 500,
+  "width": 2100,
+  "clipHeight": 4000,
+  "marks": [
+   {
+    "k": "r_juris",
+    "text": "Jurisdiction",
+    "up": "tr"
+   },
+   {
+    "k": "r_rules",
+    "text": "Subdivision and platting rules researched",
+    "up": "tr"
+   },
+   {
+    "k": "r_access",
+    "text": "road frontage 11,315 ft on RM 2341",
+    "up": "tr"
+   },
+   {
+    "k": "r_water",
+    "text": "Water pathway",
+    "up": "tr"
+   },
+   {
+    "k": "r_ww",
+    "text": "Wastewater pathway",
+    "up": "tr"
+   },
+   {
+    "k": "r_elec",
+    "text": "Electric service",
+    "up": "tr"
+   },
+   {
+    "k": "r_flood",
+    "text": "Floodplain and drainage",
+    "up": "tr"
+   },
+   {
+    "k": "r_wet",
+    "text": "Wetlands",
+    "up": "tr"
+   },
+   {
+    "k": "r_env",
+    "text": "Environmental records",
+    "up": "tr"
+   },
+   {
+    "k": "r_title",
+    "text": "Title and survey",
+    "up": "tr"
+   },
+   {
+    "k": "r_rec",
+    "text": "County clerk real-property records",
+    "up": "tr"
+   },
+   {
+    "k": "r_studies",
+    "text": "Studies still needed",
+    "up": "tr"
+   },
+   {
+    "k": "r_plat",
+    "text": "Plat approval",
+    "up": "tr"
+   }
+  ]
+ },
+ {
+  "name": "b_rec",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "selector": "#recCard",
+  "settle": 500,
+  "width": 2100,
+  "marks": [
+   {
+    "k": "line",
+    "text": "a price is quoted; nothing is purchased"
+   },
+   {
+    "k": "note",
+    "text": "Official Public Records hold the deeds"
+   }
+  ]
+ },
+ {
+  "name": "b_ident",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "card": "Location and identity",
+  "settle": 500,
+  "width": 2100,
+  "marks": [
+   {
+    "k": "acre",
+    "text": "district legal acreage (StratMap LEGAL_AREA, 2026 roll)"
+   },
+   {
+    "k": "owner",
+    "text": "an entity"
+   },
+   {
+    "k": "juris",
+    "text": "unincorporated",
+    "within": ".kv"
+   },
+   {
+    "k": "terrain",
+    "text": "grade on the tract: mean 8.9%"
+   }
+  ]
+ },
+ {
+  "name": "b_water",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "card": "Water: public supply, groundwater and the region",
+  "settle": 500,
+  "width": 2100,
+  "marks": [
+   {
+    "k": "ccn",
+    "text": "no certificated water provider (PUC CCN)"
+   },
+   {
+    "k": "aq",
+    "text": "outside every major aquifer (TWDB)"
+   },
+   {
+    "k": "gcd",
+    "text": "Central Texas GCD permits wells here"
+   },
+   {
+    "k": "cap",
+    "text": "rules cap an operating permit"
+   },
+   {
+    "k": "near",
+    "text": "2 supply wells with a recorded depth"
+   },
+   {
+    "k": "sw",
+    "text": "a surface-water right diverts"
+   },
+   {
+    "k": "hydro",
+    "text": "a hydrogeologist's yield estimate"
+   },
+   {
+    "k": "noutil",
+    "text": "no utility water"
+   }
+  ]
+ },
+ {
+  "name": "b_ww",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "card": "Wastewater, flooding, soils and hazards",
+  "settle": 500,
+  "width": 2100,
+  "marks": [
+   {
+    "k": "sewer",
+    "text": "no certificated sewer provider"
+   },
+   {
+    "k": "slab",
+    "text": "SSURGO rates dwellings on slab"
+   },
+   {
+    "k": "etj",
+    "text": "unincorporated and outside every ETJ"
+   },
+   {
+    "k": "survey",
+    "text": "a survey for easements, a title commitment"
+   }
+  ]
+ },
+ {
+  "name": "b_power",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "card": "Power, internet and access",
+  "settle": 500,
+  "width": 2100,
+  "marks": [
+   {
+    "k": "prov",
+    "text": "Pedernales Electric Coop, Inc"
+   },
+   {
+    "k": "trans",
+    "text": "138 kV line 4.8 mi away"
+   },
+   {
+    "k": "inet",
+    "text": "not read for this tract"
+   },
+   {
+    "k": "roads",
+    "text": "highway 7.5 mi"
+   },
+   {
+    "k": "sl",
+    "text": "miles are straight-line"
+   },
+   {
+    "k": "legal",
+    "text": "legal access is a title question"
+   },
+   {
+    "k": "terr",
+    "text": "inside the mapped retail service territory"
+   }
+  ]
+ },
+ {
+  "name": "b_svc",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "card": "Schools, services and surroundings",
+  "settle": 500,
+  "width": 2100,
+  "marks": [
+   {
+    "k": "isd",
+    "text": "Burnet CISD"
+   },
+   {
+    "k": "town",
+    "text": "Burnet, 10.5 mi"
+   },
+   {
+    "k": "city",
+    "text": "Leander, 33.6 mi"
+   },
+   {
+    "k": "hosp",
+    "text": "Seton Highland Lakes Hospital, 14.6 mi"
+   },
+   {
+    "k": "fire",
+    "text": "East Lake Buchanan Fire Department, 3.1 mi"
+   },
+   {
+    "k": "sl",
+    "text": "Distances are straight-line"
+   }
+  ]
+ },
+ {
+  "name": "b_rules",
+  "route": "/site/Burnet/B0713-0000-00103-000",
+  "reload": false,
+  "card": "County subdivision rules on file",
+  "settle": 500,
+  "width": 2100,
+  "marks": [
+   {
+    "k": "gcert",
+    "text": "platting.groundwater_cert_required"
+   },
+   {
+    "k": "hook",
+    "text": "platting.enforcement_hook"
+   },
+   {
+    "k": "lot05",
+    "text": "lot_size_rules[0].min_lot_acres"
+   },
+   {
+    "k": "lot1",
+    "text": "lot_size_rules[1].min_lot_acres"
+   },
+   {
+    "k": "front",
+    "text": "platting.road_frontage_min_ft"
+   }
+  ]
+ },
+ {
+  "name": "b_recover",
+  "route": "/records/tract/Burnet/B0713-0000-00103-000",
+  "wait": "Abstracts on this tract",
+  "settle": 8000,
+  "maxHeight": 1400,
+  "marks": [
+   {
+    "k": "abstracts",
+    "text": "Abstracts on this tract",
+    "up": ".card",
+    "ci": true
+   },
+   {
+    "k": "a1012",
+    "text": "A-1012",
+    "up": "div"
+   },
+   {
+    "k": "title",
+    "text": "No. 1105, WOLF, E N Survey, A-1012"
+   }
+  ]
+ },
+ {
+  "name": "b_recdesk",
+  "route": "/records/tract/Burnet/B0713-0000-00103-000/documents",
+  "wait": "Documents",
+  "settle": 6000,
+  "marks": [
+   {
+    "k": "msg",
+    "text": "No clerk records are loaded for Burnet County yet"
+   }
+  ]
+ },
+ {
+  "name": "b_waterdesk",
+  "route": "/records/tract/Burnet/B0713-0000-00103-000/water",
+  "wait": "Water",
+  "settle": 15000,
+  "maxHeight": 5200,
+  "marks": [
+   {
+    "k": "t_water",
+    "text": "Water provider",
+    "up": ".tile"
+   },
+   {
+    "k": "t_sewer",
+    "text": "Sewer provider",
+    "up": ".tile"
+   },
+   {
+    "k": "t_wells",
+    "text": "Supply wells within 2 mi",
+    "up": ".tile"
+   },
+   {
+    "k": "t_found",
+    "text": "Water found at (median)",
+    "up": ".tile"
+   },
+   {
+    "k": "t_depth",
+    "text": "Well depth (median)",
+    "up": ".tile"
+   },
+   {
+    "k": "t_yield",
+    "text": "Yield reported (median)",
+    "up": ".tile"
+   },
+   {
+    "k": "legend",
+    "text": "Domestic 507"
+   },
+   {
+    "k": "chart",
+    "text": "What drillers found",
+    "up": ".card"
+   },
+   {
+    "k": "avail",
+    "text": "Water availability"
+   },
+   {
+    "k": "table",
+    "text": "Water wells on and around the tract",
+    "up": ".card"
+   },
+   {
+    "k": "r650304",
+    "text": "650304",
+    "up": "tr"
+   },
+   {
+    "k": "basis",
+    "text": "What backs this view"
+   }
+  ]
+ },
+ {
+  "name": "m_over",
+  "route": "/records/tract/Martin/00390-01001-00100-000000",
+  "wait": "Abstracts on this tract",
+  "settle": 8000,
+  "maxHeight": 1000,
+  "marks": [
+   {
+    "k": "title",
+    "text": "Section 1, Block 39 T1S, T&P RR CO Survey, A-314"
+   },
+   {
+    "k": "acct",
+    "text": "00390-01001-00100-000000"
+   },
+   {
+    "k": "abstracts",
+    "text": "Abstracts on this tract",
+    "up": ".card",
+    "ci": true
+   },
+   {
+    "k": "docs",
+    "text": "132",
+    "within": ".card"
+   },
+   {
+    "k": "chips",
+    "text": "Recorded instruments",
+    "up": ".card",
+    "ci": true
+   }
+  ]
+ },
+ {
+  "name": "m_docs",
+  "route": "/records/tract/Martin/00390-01001-00100-000000/documents",
+  "wait": "Preview",
+  "settle": 6000,
+  "maxHeight": 2400,
+  "marks": [
+   {
+    "k": "chips",
+    "text": "All 132"
+   },
+   {
+    "k": "legend",
+    "text": "How these were matched",
+    "up": ".card",
+    "ci": true
+   },
+   {
+    "k": "r1",
+    "text": "DR Vol 22 Pg 135",
+    "up": "tr"
+   },
+   {
+    "k": "r5",
+    "text": "DR Vol 11 Pg 299",
+    "up": "tr"
+   },
+   {
+    "k": "hide",
+    "text": "Hide the 103 name-only rows"
+   }
+  ]
+ },
+ {
+  "name": "m_docs_ease",
+  "route": "/records/tract/Martin/00390-01001-00100-000000/documents",
+  "reload": false,
+  "wait": "Preview",
+  "settle": 500,
+  "actions": [
+   {
+    "click": "#rdChips .chip[data-k='Easements']",
+    "wait": 1200
+   }
+  ],
+  "maxHeight": 1400,
+  "marks": [
+   {
+    "k": "chip",
+    "text": "Easements 9"
+   },
+   {
+    "k": "r47",
+    "text": "DR Vol 36 Pg 116",
+    "up": "tr"
+   },
+   {
+    "k": "r76",
+    "text": "DR Vol 56 Pg 343",
+    "up": "tr"
+   },
+   {
+    "k": "r77",
+    "text": "DR Vol 56 Pg 349",
+    "up": "tr"
+   },
+   {
+    "k": "r78",
+    "text": "DR Vol 56 Pg 354",
+    "up": "tr"
+   },
+   {
+    "k": "r170",
+    "text": "Vol 434 Pg 370",
+    "up": "tr"
+   },
+   {
+    "k": "r173",
+    "text": "Vol 482 Pg 321",
+    "up": "tr"
+   },
+   {
+    "k": "r192",
+    "text": "Vol 905 Pg 335",
+    "up": "tr"
+   },
+   {
+    "k": "tbl",
+    "text": "Vol 482 Pg 321",
+    "up": "table"
+   },
+   {
+    "k": "legend",
+    "text": "How these were matched",
+    "up": ".card",
+    "ci": true
+   }
+  ]
+ },
+ {
+  "name": "m_docs_liens",
+  "route": "/records/tract/Martin/00390-01001-00100-000000/documents",
+  "reload": false,
+  "settle": 500,
+  "actions": [
+   {
+    "click": "#rdChips .chip[data-k='Liens']",
+    "wait": 1200
+   }
+  ],
+  "maxHeight": 1400,
+  "marks": [
+   {
+    "k": "chip",
+    "text": "Liens 5"
+   },
+   {
+    "k": "tbl",
+    "text": "Vol 437 Pg 241",
+    "up": "table"
+   },
+   {
+    "k": "r171",
+    "text": "Vol 437 Pg 241",
+    "up": "tr"
+   },
+   {
+    "k": "r99",
+    "text": "DR Vol 96 Pg 89",
+    "up": "tr"
+   }
+  ]
+ },
+ {
+  "name": "m_docs_rel",
+  "route": "/records/tract/Martin/00390-01001-00100-000000/documents",
+  "reload": false,
+  "settle": 500,
+  "actions": [
+   {
+    "click": "#rdChips .chip[data-k='Releases']",
+    "wait": 1200
+   }
+  ],
+  "maxHeight": 1700,
+  "wait": "Preview",
+  "marks": [
+   {
+    "k": "chip",
+    "text": "Releases 16"
+   },
+   {
+    "k": "tbl",
+    "text": "Vol 482 Pg 315",
+    "up": "table"
+   },
+   {
+    "k": "r172",
+    "text": "Vol 482 Pg 315",
+    "up": "tr"
+   },
+   {
+    "k": "r188",
+    "text": "Vol 822 Pg 378",
+    "up": "tr"
+   }
+  ]
+ },
+ {
+  "name": "m_doc_p1",
+  "route": "/records/doc/Martin/00390-01001-00100-000000/C155075",
+  "wait": "Machine-read summary",
+  "settle": 6000,
+  "maxHeight": 2600,
+  "reader": 321,
+  "marks": [
+   {
+    "k": "head",
+    "text": "ROW, Vol 482 Pg 321"
+   },
+   {
+    "k": "sub",
+    "text": "filed 2015-12-30"
+   },
+   {
+    "k": "pages",
+    "text": "Page 6",
+    "up": "div"
+   },
+   {
+    "k": "scan",
+    "sel": "#rdPage"
+   },
+   {
+    "k": "summary",
+    "text": "Machine-read summary",
+    "up": ".card",
+    "ci": true
+   },
+   {
+    "k": "ref311",
+    "text": "Vol 311 Pg 34"
+   },
+   {
+    "k": "ref56",
+    "text": "Vol 56 Pg 343"
+   },
+   {
+    "k": "needs",
+    "text": "Needs a human look",
+    "ci": true
+   }
+  ]
+ },
+ {
+  "name": "m_doc_p2",
+  "route": "/records/doc/Martin/00390-01001-00100-000000/C155075",
+  "reload": false,
+  "settle": 500,
+  "actions": [
+   {
+    "click": ".rdPg[data-n='1']",
+    "wait": 2500
+   }
+  ],
+  "maxHeight": 2600,
+  "reader": 321
+ },
+ {
+  "name": "m_doc_p4",
+  "route": "/records/doc/Martin/00390-01001-00100-000000/C155075",
+  "reload": false,
+  "settle": 500,
+  "actions": [
+   {
+    "click": ".rdPg[data-n='3']",
+    "wait": 2500
+   }
+  ],
+  "maxHeight": 2600,
+  "reader": 321
+ },
+ {
+  "name": "m_rel_doc",
+  "route": "/records/doc/Martin/00390-01001-00100-000000/C155074",
+  "wait": "Machine-read summary",
+  "settle": 6000,
+  "maxHeight": 2600,
+  "reader": 315,
+  "marks": [
+   {
+    "k": "head",
+    "text": "PARTIAL RELEASE OF LIEN, Vol 482 Pg 315"
+   },
+   {
+    "k": "scan",
+    "sel": "#rdPage"
+   },
+   {
+    "k": "summary",
+    "text": "Machine-read summary",
+    "up": ".card",
+    "ci": true
+   }
+  ]
+ },
+ {
+  "name": "compare",
+  "route": "/compare",
+  "wait": "Preliminary scenario yield",
+  "settle": 4000,
+  "maxHeight": 3000,
+  "marks": [
+   {
+    "k": "head",
+    "text": "Compare"
+   },
+   {
+    "k": "r_acres",
+    "text": "Acres",
+    "up": "tr"
+   },
+   {
+    "k": "r_basis",
+    "text": "Acreage basis",
+    "up": "tr"
+   },
+   {
+    "k": "r_screen",
+    "text": "Screened acreage (measured)",
+    "up": "tr"
+   },
+   {
+    "k": "r_piece",
+    "text": "Largest connected piece",
+    "up": "tr"
+   },
+   {
+    "k": "r_juris",
+    "text": "Jurisdiction",
+    "up": "tr"
+   },
+   {
+    "k": "r_wsa",
+    "text": "Water service area",
+    "up": "tr"
+   },
+   {
+    "k": "r_gcd",
+    "text": "Groundwater district",
+    "up": "tr"
+   },
+   {
+    "k": "r_aq",
+    "text": "Aquifer",
+    "up": "tr"
+   },
+   {
+    "k": "r_ssa",
+    "text": "Sewer service area",
+    "up": "tr"
+   },
+   {
+    "k": "r_flood",
+    "text": "In the 1% floodplain",
+    "up": "tr"
+   },
+   {
+    "k": "r_elec",
+    "text": "Electric territory (mapped)",
+    "up": "tr"
+   },
+   {
+    "k": "r_front",
+    "text": "Road frontage",
+    "up": "tr"
+   },
+   {
+    "k": "r_hwy",
+    "text": "7.5 mi straight-line",
+    "up": "tr"
+   },
+   {
+    "k": "r_town",
+    "text": "Nearest town of 5,000+",
+    "up": "tr"
+   },
+   {
+    "k": "r_val",
+    "text": "Assessed land value",
+    "up": "tr"
+   },
+   {
+    "k": "r_rec",
+    "text": "County clerk records",
+    "up": "tr"
+   },
+   {
+    "k": "r_yield",
+    "text": "Preliminary scenario yield",
+    "up": "tr"
+   },
+   {
+    "k": "r_miss",
+    "text": "Checklist: missing",
+    "up": "tr"
+   },
+   {
+    "k": "r_conf",
+    "text": "Checklist: needs confirmation",
+    "up": "tr"
+   },
+   {
+    "k": "c_gil_yield",
+    "text": "6 ac minimum: 6 ac 377"
+   },
+   {
+    "k": "c_bla_yield",
+    "text": "held: the roll and the outline disagree"
+   },
+   {
+    "k": "c_bla_basis",
+    "text": "22.3% apart"
+   },
+   {
+    "k": "c_real_screen",
+    "text": "1,507.9 (44%)"
+   },
+   {
+    "k": "c_tra_screen",
+    "text": "1,421.0 (64%)"
+   },
+   {
+    "k": "r_head",
+    "text": "B0713-0000-00103-000",
+    "up": "tr"
+   }
+  ]
+ },
+ {
+  "name": "m_rowdeed",
+  "route": "/records/archive/Martin/doc/S015275986b3f:d0274",
+  "wait": "RIGHT-OF-WAY",
+  "settle": 8000,
+  "maxHeight": 7000,
+  "actions": [
+   {
+    "eval": "(() => { const t = document.getElementById('arTx'); if (t) { t.style.maxHeight = 'none'; t.style.height = 'auto'; t.style.overflow = 'visible'; } })()",
+    "wait": 800
+   }
+  ],
+  "marks": [
+   {
+    "k": "head",
+    "text": "RIGHT-OF-WAY DEED"
+   },
+   {
+    "k": "sub",
+    "text": "file pages 343–344"
+   },
+   {
+    "k": "warn",
+    "text": "not reviewed",
+    "up": "div"
+   },
+   {
+    "k": "ph",
+    "text": "The page image is on the county delivery"
+   },
+   {
+    "k": "txh",
+    "text": "Machine transcription of file page 343",
+    "ci": true
+   },
+   {
+    "k": "tx_title",
+    "text": "RIGHT-OF-WAY DEED ."
+   },
+   {
+    "k": "tx_shc",
+    "text": "State Highway Commission"
+   },
+   {
+    "k": "tx_sec",
+    "text": "being a part of Section 1, Blk. 39"
+   },
+   {
+    "k": "tx_vol33",
+    "text": "Volume 33, Page 102-105"
+   },
+   {
+    "k": "index",
+    "text": "County index",
+    "up": ".card",
+    "ci": true
+   },
+   {
+    "k": "cand",
+    "text": "candidate",
+    "up": ".rec-look"
+   },
+   {
+    "k": "cites",
+    "text": "cites it as",
+    "up": "div"
+   },
+   {
+    "k": "f_date",
+    "text": "5 day of December 1929",
+    "within": ".rec-fieldrow",
+    "up": ".rec-fieldrow"
+   },
+   {
+    "k": "f_money",
+    "text": "$ 15",
+    "within": ".rec-fieldrow",
+    "up": ".rec-fieldrow"
+   },
+   {
+    "k": "f_541",
+    "text": "5.41 acres, more or less",
+    "within": ".rec-fieldrow",
+    "up": ".rec-fieldrow"
+   },
+   {
+    "k": "f_1005",
+    "text": "10.05 acres, more or less",
+    "within": ".rec-fieldrow",
+    "up": ".rec-fieldrow"
+   }
+  ]
+ },
+ {
+  "name": "m_rowdeed2",
+  "route": "/records/archive/Martin/doc/S015275986b3f:d0274",
+  "reload": false,
+  "settle": 500,
+  "actions": [
+   {
+    "clickText": "p344",
+    "exact": true,
+    "wait": 2500
+   },
+   {
+    "eval": "(() => { const t = document.getElementById('arTx'); if (t) { t.style.maxHeight = 'none'; t.style.height = 'auto'; t.style.overflow = 'visible'; } })()",
+    "wait": 800
+   }
+  ],
+  "maxHeight": 7000,
+  "marks": [
+   {
+    "k": "txh",
+    "text": "Machine transcription of file page 344",
+    "ci": true
+   },
+   {
+    "k": "l_begin",
+    "text": "Beginning at the -S.W. corner of Sec. 1"
+   },
+   {
+    "k": "l_west",
+    "text": "5291.0 feet along the west"
+   },
+   {
+    "k": "l_par",
+    "text": "parallel to and 60 feet from the center line"
+   },
+   {
+    "k": "l_proposed",
+    "text": "of proposéd highway. to a point in the"
+   },
+   {
+    "k": "l_541",
+    "text": "beginning, containing 5.41 acres, more or less, all in the present road"
+   },
+   {
+    "k": "l_tract2",
+    "text": "Tract No. 2"
+   },
+   {
+    "k": "l_1005",
+    "text": "Tract No. 1 and Tract No. 2, contain 10.05 acres"
+   },
+   {
+    "k": "l_hold",
+    "text": "TO HAVE AND TO HOLD"
+   }
+  ]
+ }
+]

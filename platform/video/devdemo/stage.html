@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Acre AI developer demonstration: the film stage</title>
+<style>
+@font-face{font-family:'IBM Plex Sans';font-weight:400;src:url(fonts/plex-sans-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:500;src:url(fonts/plex-sans-500.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:600;src:url(fonts/plex-sans-600.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:700;src:url(fonts/plex-sans-700.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(fonts/plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url(fonts/plex-mono-500.woff2) format('woff2')}
+:root{--ink:#e9f1f3;--mute:#8fa4ad;--soft:#b9c9d0;--amber:#e3a21a;--amber2:#ffb648;--teal:#6fb3bf;--green:#3fb37f;--cyan:#5fd3e6;--blue:#4dc3ff;
+  --red:#ff6b5d;--bg:#0b141a;--panel:rgba(12,22,28,.9);--line:#26414b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);overflow:hidden}
+#stage{position:relative;width:1600px;height:810px;overflow:hidden;background:radial-gradient(130% 120% at 30% 0%,#1c3b45 0%,#0f1b23 55%,#0b141a 100%);
+  font-family:"IBM Plex Sans",sans-serif;color:var(--ink)}
+canvas{position:absolute;left:0;top:0;width:1600px;height:810px}
+#ui{position:absolute;inset:0;pointer-events:none}
+.layer{position:absolute;inset:0;opacity:0}
+/* full-screen cards: the title, a chapter question, the plan, a list */
+#card{display:flex;flex-direction:column;justify-content:center;padding:0 120px;background:radial-gradient(120% 120% at 20% 10%,#1c3b45 0%,#0f1b23 55%,#0b141a 100%)}
+#card .k{letter-spacing:.32em;font-weight:700;font-size:19px;color:#fff}#card .k span{color:var(--teal)}
+#card .eyebrow{font:600 15px/1 "IBM Plex Mono",monospace;letter-spacing:.24em;color:var(--amber2);text-transform:uppercase}
+#card h1{font-size:50px;line-height:1.1;margin:20px 0 14px;font-weight:600;letter-spacing:-.01em;color:#fff;max-width:1280px;text-wrap:balance}
+#card h2{font-size:38px;line-height:1.12;margin:16px 0 12px;font-weight:600;color:#fff;max-width:1300px;text-wrap:balance}
+#card .rule{width:120px;height:4px;background:var(--amber);margin:8px 0 22px;border-radius:2px}
+#card p{font-size:23px;color:var(--soft);margin:0 0 14px;max-width:1260px;line-height:1.45}
+#card p.q{font-size:28px;color:#fff;line-height:1.38;margin:0 0 12px}
+#card .fine{font-size:16px;color:var(--mute);margin-top:18px;max-width:1300px;line-height:1.5}
+#card blockquote{margin:6px 0 16px;padding:18px 26px;border-left:5px solid var(--teal);background:rgba(111,179,191,.08);font-size:25px;line-height:1.5;color:#fff;max-width:1300px}
+#card ol,#card ul{margin:4px 0 0;padding-left:30px;max-width:1340px}
+#card li{font-size:21.5px;color:#dbe6ea;margin:0 0 12px;line-height:1.42}
+#card li b{color:#fff}
+#card .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;max-width:1340px;margin-top:8px}
+#card .cell{border-top:3px solid var(--teal);padding:12px 0 0}
+#card .cell b{display:block;font:600 14px/1.3 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amber2);margin-bottom:8px}
+#card .cell span{font-size:20px;color:#e3ecef;line-height:1.42;display:block}
+#card table{border-collapse:collapse;max-width:1360px;width:100%;font-variant-numeric:tabular-nums}
+#card th,#card td{text-align:left;padding:9px 14px;border-bottom:1px solid #1f343c;vertical-align:top;font-size:19.5px;color:#e3ecef;line-height:1.35}
+#card th{font:600 13px/1.3 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber2)}
+#card td.n{text-align:right;white-space:nowrap}
+#card td small{display:block;font-size:14px;color:var(--mute)}
+/* the lower third that opens a chapter */
+#sec{position:absolute;left:0;right:0;top:auto;bottom:0;height:300px;background:linear-gradient(to top,rgba(5,9,12,.97) 0%,rgba(5,9,12,.86) 48%,rgba(5,9,12,0) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 46px 80px}
+#sec .n{font:600 17px/1 "IBM Plex Mono",monospace;letter-spacing:.24em;color:var(--amber2)}
+#sec h2{font-size:46px;line-height:1.05;margin:12px 0 12px;font-weight:600;letter-spacing:-.01em;color:#fff}
+#sec .rule{width:110px;height:4px;background:var(--amber);border-radius:2px;margin-bottom:14px}
+#sec p{font-size:22px;color:#c7d3d9;margin:0;max-width:1300px}
+/* what the picture is: top right; where it comes from: bottom */
+#tag{left:auto;right:22px;top:18px;bottom:auto;width:auto;font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#7fe0b0;
+  background:rgba(10,18,23,.86);border:1px solid #2b4a40;border-radius:4px;padding:8px 11px}
+#tag.doc{color:#ffc56b;border-color:#5a4423}#tag.rule{color:#8fd1ff;border-color:#244a63}#tag.drawn{color:#c9d6db;border-color:#3a4a52}
+#tag.sep{color:#ff9e8f;border-color:#6a3029}#tag.plan{color:#d6b4ff;border-color:#4a3866}
+#src{left:22px;right:auto;top:auto;bottom:14px;width:auto;max-width:1230px;font:500 13px/1.4 "IBM Plex Mono",monospace;color:#a9bcc4;
+  background:rgba(10,18,23,.88);border:1px solid var(--line);border-radius:4px;padding:7px 11px}
+#note{left:22px;top:18px;right:auto;bottom:auto;width:auto;max-width:900px;background:rgba(10,18,23,.9);border:1px solid var(--line);border-left:4px solid var(--amber);
+  border-radius:5px;padding:9px 14px;font-size:17px;color:#fff;line-height:1.35}
+#note small{display:block;font:500 12.5px/1.4 "IBM Plex Mono",monospace;color:var(--mute);letter-spacing:.06em;margin-top:2px}
+/* callouts on a picture: a short line beside the box it explains */
+#calls .c{position:absolute;max-width:430px;background:rgba(10,18,23,.94);border:1px solid #5a4423;border-left:4px solid var(--amber2);border-radius:5px;
+  padding:9px 13px;font-size:17.5px;line-height:1.36;color:#fff;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+#calls .c small{display:block;font:500 12.5px/1.4 "IBM Plex Mono",monospace;color:var(--amber2);letter-spacing:.06em;margin-bottom:3px}
+#calls .c.q{border-left-color:var(--cyan);border-color:#244a63}#calls .c.q small{color:var(--cyan)}
+#calls .c.w{border-left-color:var(--red);border-color:#6a3029}#calls .c.w small{color:#ff9e8f}
+/* maps and charts drawn as SVG */
+#svgwrap{opacity:0}
+#svgwrap svg{position:absolute;left:0;top:0;width:1600px;height:810px}
+#legend{left:22px;top:auto;bottom:56px;right:auto;width:auto;background:rgba(10,18,23,.88);border:1px solid var(--line);border-radius:6px;padding:10px 14px;
+  font:500 14.5px/1.65 "IBM Plex Sans",sans-serif;color:#d3dee2}
+#legend .row{display:flex;align-items:center;gap:10px;white-space:nowrap;opacity:0}
+#legend i{display:inline-block;width:17px;height:17px;border-radius:3px;flex:none}
+#legend i.dot{border-radius:50%;width:13px;height:13px}
+#legend i.ln{height:4px;border-radius:2px}
+#legend b{font-weight:600;color:#fff}
+/* the records pattern for one instrument: finding, document, passage, basis, implication, open question */
+#pat{background:rgba(7,13,17,.988);display:flex;align-items:center;justify-content:center;padding:34px 90px 76px}
+#pat .box{width:100%;max-width:1420px}
+#pat .eyebrow{font:600 13.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.2em;color:#ff9e8f;text-transform:uppercase}
+#pat h3{font-size:29px;line-height:1.18;margin:10px 0 16px;font-weight:600;color:#fff;text-wrap:balance}
+#pat .r{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;padding:10px 0 11px;border-top:1px solid #23404a;opacity:0}
+#pat .r b{position:relative;font:600 13.5px/1.5 "IBM Plex Mono",monospace;letter-spacing:.13em;color:var(--amber2);text-transform:uppercase;padding-top:4px}
+#pat .r b i{position:absolute;left:-12px;top:-3px;right:6px;bottom:-5px;border:2px solid var(--cyan);border-radius:5px;opacity:0}
+#pat .r.mean b{color:#7fe0b0}#pat .r.open b{color:var(--cyan)}
+#pat .r span{font-size:19.5px;line-height:1.42;color:#e8f0f2}
+#pat .r span q{color:#fff;font-style:italic}
+#pat .r span small{display:block;font:500 13px/1.5 "IBM Plex Mono",monospace;color:var(--mute);margin-top:3px;letter-spacing:.02em}
+#fade{position:absolute;inset:0;background:#0b141a;opacity:0}
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="972"></canvas>
+  <canvas id="cv" width="1920" height="972"></canvas>
+  <div id="svgwrap" class="layer"></div>
+  <div id="ui">
+    <div id="calls" class="layer"></div>
+    <div id="legend" class="layer"></div>
+    <div id="note" class="layer"></div>
+    <div id="pat" class="layer"></div>
+    <div id="src" class="layer"></div>
+    <div id="tag" class="layer"></div>
+    <div id="sec" class="layer"></div>
+    <div id="card" class="layer"></div>
+    <div id="fade" class="layer"></div>
+  </div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="stage.js"></script>
+</body></html>

@@ -213,6 +213,12 @@ function pill(x, y, text, col = '#ffb648', op = 1, align = 'left') {
   mx.restore();
 }
 
+function pillBox(x, y, text, align = 'left') {
+  mx.save(); mx.font = '600 14px "IBM Plex Mono"'; const w = mx.measureText(text).width + 16; mx.restore();
+  return { x0: align === 'left' ? x : align === 'right' ? x - w : x - w / 2, y0: y - 13, w, h: 26 };
+}
+const hit = (a, b) => !!(a && b) && a.x0 < b.x0 + b.w + 6 && b.x0 < a.x0 + a.w + 6 && a.y0 < b.y0 + b.h + 6 && b.y0 < a.y0 + a.h + 6;
+
 function edge(x) {                      // the map's right edge fades into the stage behind the panel
   const g = mx.createLinearGradient(x - 90, 0, x + 30, 0);
   g.addColorStop(0, 'rgba(11,20,26,0)'); g.addColorStop(1, 'rgba(11,20,26,1)');
@@ -438,12 +444,15 @@ const SCENES = {
       mx.fillStyle = '#fff'; mx.strokeStyle = '#0b141a'; mx.lineWidth = 2; mx.beginPath(); mx.rect(x - 6, y - 6, 12, 12); mx.fill(); mx.stroke();
       mx.globalAlpha = 1;
     }
+    let lineBox = null;
     const nl = fadeIn(t, at(cues, sc.lineAt), .5);
     if (nl > 0 && pw.nearest_line && pw.nearest_line.dist_mi > 0.02) {
       mx.globalAlpha = nl; mx.setLineDash([6, 5]); mx.lineWidth = 2;
       pathOf(V, [pw.nearest_line.from, pw.nearest_line.to]); mx.strokeStyle = '#fff'; mx.stroke(); mx.setLineDash([]); mx.globalAlpha = 1;
       const mxp = (pw.nearest_line.from[0] + pw.nearest_line.to[0]) / 2, myp = (pw.nearest_line.from[1] + pw.nearest_line.to[1]) / 2;
-      pill(V.x(mxp) + 10, V.y(myp), `${fmt(pw.nearest_line.dist_mi, 1)} mi · ${pw.nearest_line.kv ? pw.nearest_line.kv + ' kV' : 'line'}`, KV_COL(pw.nearest_line.kv), nl);
+      const txt = `${fmt(pw.nearest_line.dist_mi, 1)} mi · ${pw.nearest_line.kv ? pw.nearest_line.kv + ' kV' : 'line'}`;
+      lineBox = pillBox(V.x(mxp) + 10, V.y(myp), txt);
+      pill(V.x(mxp) + 10, V.y(myp), txt, KV_COL(pw.nearest_line.kv), nl);
     }
     const ns = fadeIn(t, at(cues, sc.subAt), .5);
     if (ns > 0 && pw.nearest_sub) {
@@ -451,7 +460,11 @@ const SCENES = {
       mx.globalAlpha = ns; mx.setLineDash([6, 5]); mx.lineWidth = 2;
       pathOf(V, [s.from, [s.x, s.y]]); mx.strokeStyle = '#fff'; mx.stroke(); mx.setLineDash([]); mx.globalAlpha = 1;
       mx.beginPath(); mx.arc(V.x(s.x), V.y(s.y), 13, 0, Math.PI * 2); mx.lineWidth = 2.5; mx.strokeStyle = `rgba(255,255,255,${ns})`; mx.stroke();
-      pill(V.x(s.x) + 16, V.y(s.y) - 16, `substation · ${fmt(s.dist_mi, 1)} mi${s.max_kv ? ' · ' + s.max_kv + (s.min_kv && s.min_kv !== s.max_kv ? '/' + s.min_kv : '') + ' kV' : ''}`, '#ffffff', ns);
+      // HIFLD writes -999999 where it has no voltage: no voltage is shown then, and the panel says it is not recorded
+      const txt = `substation · ${fmt(s.dist_mi, 1)} mi${s.max_kv > 0 ? ' · ' + s.max_kv + (s.min_kv > 0 && s.min_kv !== s.max_kv ? '/' + s.min_kv : '') + ' kV' : ''}`;
+      let px = V.x(s.x) + 16, py = V.y(s.y) - 16;
+      if (hit(pillBox(px, py, txt), lineBox)) py = lineBox.y0 + lineBox.h + 21;     // under the line's label, not on it
+      pill(px, py, txt, '#ffffff', ns);
     }
     mx.restore(); edge(rect.w);
     const kvs = [...new Set(pw.lines.map((l) => l.kv))].sort((a, b) => (b ?? 0) - (a ?? 0));

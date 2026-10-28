@@ -231,9 +231,12 @@ cmd2 = [FF, "-y", "-hide_banner", "-loglevel", "error", "-i", video_only, "-i", 
 subprocess.run(cmd2, check=True)
 os.remove(video_only)
 # The copy to send: picture and a stereo voice track only. Phone and in-app players have played the master (a mono
-# track beside the caption and chapter streams) with no sound; the captions are burned into the picture.
+# track beside the caption and chapter streams) with no sound; the captions are burned into the picture. The voice goes
+# to both channels 3 dB down, so the stereo copy measures the master's -16 LUFS and keeps its peak headroom (at full
+# level in both it measured -13 LUFS and peaked at -0.6 dBTP after the AAC encode). Intensity stereo and noise
+# substitution are off: on a voice that is the same in both channels they put a +1.6 dB spike in one channel only.
 share = os.path.join(OUT, BASE + "-share.mp4")
 subprocess.run([FF, "-y", "-hide_banner", "-loglevel", "error", "-i", mp4, "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy",
-                "-af", "pan=stereo|c0=c0|c1=c0", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+                "-af", "pan=stereo|c0=0.7071*c0|c1=0.7071*c0", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-aac_is", "0", "-aac_pns", "0",
                 "-sn", "-dn", "-map_chapters", "-1", "-map_metadata", "-1", "-movflags", "+faststart", share], check=True)
 print("wrote", mp4, "and", share, round(total, 1), "s;", len(cues2), "caption cues;", len(chap_rows), "chapters")

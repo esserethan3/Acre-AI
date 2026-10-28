@@ -44,11 +44,11 @@ through the product:
    index places on the section.
 5. **Water:** reports placed and counted by the driller's coordinates; one report opened as filed; test methods (jetted,
    estimated, pump) and how each figure was written (the desk's 39 "pumping tests" are the 44 pump tests less the 5
-   written as "at least", a range or zero), with pump-test durations and drawdown; older against newer reports; aquifers and formations;
-   observation-well levels and the county trend; modeled available groundwater as a county total; water quality with
-   dates and a non-detect read as a non-detect; the district's exemptions, permit by rule, spacing and caps; Burnet's
-   Appendix G certification; the four things not to confuse (reported production, authorized use, sustainable supply,
-   a service commitment); creeks, a water right and the drought record.
+   written as "at least", a range or zero), with pump-test durations and drawdown; older against newer reports;
+   aquifers and formations; observation-well levels and the county trend; modeled available groundwater as a county
+   total; water quality with dates and a non-detect read as a non-detect; the district's exemptions, permit by rule,
+   spacing and caps; Burnet's Appendix G certification; the four things not to confuse (reported production,
+   authorized use, sustainable supply, a service commitment); creeks, a water right and the drought record.
 6. **Wastewater, power and services:** no sewer provider and no outfall within five miles; the mapped soil; county lot
    rules and the LCRA septic zone; permits only after the plat; the electric territory as a candidate, not a commitment;
    straight-line distances labelled; broadband stated as not read.
@@ -141,6 +141,34 @@ through the product:
   of 2026-10-27). The tract page itself shows the nearest-well line.
 * 28 drillers' reports filed in 2025–2026 are on TWDB's map service but not yet in its full download, so their test
   details are not read.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `acre-ai-developer-demonstration-1080p.mp4` (167 MB) | **The copy to send.** 1920×1080, 30 fps, H.264, captions burned in, stereo voice, 33:36. |
+| `acre-ai-developer-demonstration-master-1080p.mp4` (302 MB) | The master: the same picture at a higher bit rate, with a soft English caption track and chapter markers (an opening and the 11 chapters). Its voice is a mono track; some phone and in-app players have played files like it with no sound, so send the copy above. |
+| `acre-ai-developer-demonstration.srt`, `.vtt` | The captions as files: 329 cues, timed from the final narration. |
+| `acre-ai-developer-demonstration_transcript.md` | Every spoken line with its time, by chapter (5,022 words). |
+| `acre-ai-developer-demonstration_chapters.txt` | Chapter start times. |
+| `acre-ai-fact-memo-burnet-B0713-0000-00103-000.pdf`, `.html`, `.md` | The fact memo exported from the portal and shown in chapter 11 (31 pages). |
+| `SOURCES_AND_COVERAGE.md` | Sources and vintages by chapter, and county clerk records coverage stage by stage. |
+| `COVERAGE_CHECKLIST.md` | The internal checklist of Acre AI's features against the Burnet tract and the film. |
+
+## Final checks on the delivered files
+
+* Every figure the narration states is asserted at build time against the portal payloads saved on recording day; a
+  changed payload stops the build.
+* One frame per narration line (183) was reviewed across the whole film. The review found a camera that ran past its
+  capture, a person's name in a deed transcription, the clerk's printed name on a certificate, rule-book crops and
+  camera edges that cut through a line of type, a pump-test summary that left out the 3 tests with no time given, and
+  callouts, labels and legends that arrived early, sat over a highlighted row or were missing when their figure was
+  spoken. Each was fixed at its source and the affected scenes were recorded again.
+* Captions: 329 cues, no overlaps, at most 122 characters and 19 characters a second. Measured from each finished
+  file's own audio, the voice begins within 0.06 s of all 183 captions that start a spoken line. The SRT, VTT, burned
+  captions and transcript carry the same words.
+* Audio: the voice is normalised to −16 LUFS (master −16.2, send copy −16.3), with true peaks of −1.3 and −4.2 dBTP.
+* Both MP4 files decode end to end without an error.
 
 Nothing was purchased, no records request or email was sent, nothing was published externally, and no Martin archive
 processing was resumed. Originals and the earlier film's assets are unchanged.

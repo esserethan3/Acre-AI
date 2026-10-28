@@ -111,6 +111,10 @@ hours = Counter(t.get("hours") for t in pump)
 fact("pump_tests", {"n": len(pump), "hours": {str(k): v for k, v in hours.items()}, "zero_drawdown": sum(1 for t in pump if t.get("drawdown_ft") == 0)},
      "SDR full download: the pump test on each report")
 assert len(pump) == 44 and max(h for h in hours if h) == 3.0 and min(h for h in hours if h) == 0.5 and FACTS["pump_tests"]["value"]["zero_drawdown"] == 35
+PUMP_HOURS = ", ".join(f"{hours[h]} {w}" for h, w in ((1.0, "ran one hour"), (2.0, "two"), (0.5, "half an hour"), (3.0, "three"), (None, "no time given")) if hours[h])
+assert sum(hours.values()) == len(pump) and PUMP_HOURS == "19 ran one hour, 14 two, 7 half an hour, 1 three, 3 no time given"
+# the desk's "pumping tests" are the pump tests the driller wrote as one number; the yields chart shows how all 44 were written
+assert sum(1 for w in wells if w["test"] == "Pump" and hc_forms.get(str(w["report"])) == "number") == ws["pump_tests"] == 39
 strata = Counter()
 for w in det:
     txt = " ".join((s.get("water") or "") for s in (sdr.get(w["report"]) or {}).get("strata") or []).lower()
@@ -236,6 +240,15 @@ def pane(img, rect, cams=None, hls=None, show=None, hide=None, style=None, borde
     if dx:                                          # capture pixels onto the picture cut on its left
         cams = [dict(c, r=[c["r"][0] - dx, *c["r"][1:]]) for c in cams or [{"r": [dx, 0, IMAGES[img]["w"], IMAGES[img]["h"]]}]]
         hls = [dict(h, rects=[[r[0] - dx, r[1], r[2] - dx, r[3]] for r in h["rects"]]) for h in hls or []]
+    W, H = IMAGES[img]["w"], IMAGES[img]["h"]       # a camera or a highlight off the picture shows the wrong thing, or nothing
+    for c in cams or []:
+        x, y, w, h = c["r"]
+        if x < -80 or y < -80 or x + w > W + 80 or y + h > H + 80:
+            raise SystemExit(f"{img}: camera {c['r']} runs off the {W}x{H} picture")
+    for h in hls or []:
+        for r in h["rects"]:
+            if r[0] < -4 or r[1] < -4 or r[2] > W + 4 or r[3] > H + 4:
+                raise SystemExit(f"{img}: highlight {r} lies off the {W}x{H} picture")
     if cams:
         p["cams"] = cams
     if hls:
@@ -365,7 +378,9 @@ scene("c1_page", "img", [
 ], btag=BURNET, tag=PORTAL,
     panes=[pane("b_head", [40, 70, 1520, 230], cams=[{"r": [0, 28, 1700, 258]}], hls=[hl(MK("b_head", "acres"), 0, .25)]),
            pane("b_ident", [40, 326, 1520, 246], hls=[hl(MK("b_ident", "acre"), 1, .1), hl(MK("b_ident", "owner"), 2, .1)])],
-    calls=[{"at": [60, 598], "w": 720, "k": 3, "f": .05, "small": "ACRE AI SITE LINE · STRATMAP PARCEL VINTAGES",
+    calls=[{"at": [60, 598], "w": 720, "k": 1, "f": .3, "until": {"k": 3}, "small": "ACRE AI · THE DISTRICT'S OUTLINE, MEASURED",
+            "text": "15,461.5 ac mapped against 15,452.0 ac on the roll: 0.1% apart — a survey settles it"},
+           {"at": [60, 598], "w": 720, "k": 3, "f": .05, "small": "ACRE AI SITE LINE · STRATMAP PARCEL VINTAGES",
             "text": "since the 2024-02 roll: was 11,500.7 ac — StratMap vintages, not sales"},
            {"at": [820, 598], "w": 700, "k": 2, "f": .5, "cls": "q", "small": "SOURCE AND DATE",
             "text": "Burnet Appraisal District roll, tax year 2026, via TxGIO StratMap — a tax record, not a title search"}],
@@ -385,7 +400,7 @@ scene("c1_rec", "img", [
 ], btag=BURNET, tag=PORTAL,
     panes=[pane("b_rec", [40, 120, 1520, 217], hls=[hl(MK("b_rec", "line"), 1, .15)], hide={"k": 2}),
            pane("b_recover", FULL, show={"k": 2}, hide={"k": 3, "f": .55},
-                cams=[cam(full("b_recover")), cam(U(MK("b_recover", "title"), MK("b_recover", "abstracts")), 2, 0, 10)],
+                cams=[cam(full("b_recover")), cam([MK("b_recover", "title")[0], 456, MK("b_recover", "abstracts")[2], 1530], 2, 0, 10)],   # the map and the list's head: the list itself runs past the cut
                 hls=[hl([1659, 468, 2508, 520], 2, .4)]),
            pane("b_recdesk", FULL, show={"k": 3, "f": .5}, cams=[cam([480, 120, 2520, 700])], hls=[hl(MK("b_recdesk", "msg"), 3, .7)])],
     src=[{"t": "Acre AI tract page · county clerk real-property records card"},
@@ -444,8 +459,15 @@ scene("c2_more", "svg", [
 P0, P1, P2 = pieces
 fr = T.frontage()
 fx0, fy0, fx1, fy1 = fr.bounds
+FA = V.Frame(T.bbox, (520, 18, 1060, 772))         # the access map's own frame: a label for the zoomed view sits beside the frontage
+FMX, FMY = FA.x((fx0 + fx1) / 2), FA.y((fy0 + fy1) / 2)
+ZOOM = [380, 380, 760, 385]
+assert ZOOM[0] + 210 < FMX - 30 < ZOOM[0] + ZOOM[2] and ZOOM[1] + 20 < FMY - 60 < ZOOM[1] + ZOOM[3]
 SVGS["map_access"] = V.map_tract(T, f"data/{KEY}/naip.jpg", {"front": 0, "pieces": 2}, box=(520, 18, 1060, 772),
-                                 labels=[{"cue": {"k": 1}, "x": 400, "y": 560, "text": "RM 2341 · 11,315 ft of boundary", "sub": "both sides of the road · centreline within 20 m",
+                                 labels=[{"cue": {"k": 1, "f": .05, "uk": 2}, "x": FMX - 30, "y": FMY - 60, "text": "RM 2341 · 11,315 ft of boundary",
+                                          "sub": "both sides of the road · centreline within 20 m", "to": ((fx0 + fx1) / 2, (fy0 + fy1) / 2), "anchor": "end",
+                                          "border": "#ffe066", "size": 8.5},
+                                         {"cue": {"k": 2}, "x": 400, "y": 560, "text": "RM 2341 · 11,315 ft of boundary", "sub": "both sides of the road · centreline within 20 m",
                                           "to": ((fx0 + fx1) / 2, (fy0 + fy1) / 2), "anchor": "end", "border": "#ffe066"},
                                          {"cue": {"k": 2}, "x": 1180, "y": 470, "text": f"about {round(P0['acres'], -1):,.0f} acres", "sub": "the main body",
                                           "to": T.pieces[0].representative_point().coords[0], "border": "#ffffff"},
@@ -462,7 +484,7 @@ scene("c3_access", "svg", [
     "A road on a map is not legal access. A state-road connection takes TxDOT's driveway permit, and reaching the inner pieces depends on rights only "
     "recorded documents show: easements, dedications, plats or road agreements.",
 ], chapter=[3, "Access", "Mapped roads, frontage, and what a map does not prove"], btag=BURNET,
-    svg="map_access", cams=[{"r": [0, 0, 1600, 810]}, {"k": 0, "f": .2, "r": [380, 380, 760, 385], "d": 2.2}, {"k": 2, "r": [0, 0, 1600, 810], "d": 2.2}],
+    svg="map_access", cams=[{"r": [0, 0, 1600, 810]}, {"k": 0, "f": .2, "r": ZOOM, "d": 2.2}, {"k": 2, "r": [0, 0, 1600, 810], "d": 2.2}],
     sec=sec("03 · ACCESS", "How would you get in?", "Mapped roads, frontage, and what a map does not prove"),
     tag="DRAWN BY ACRE AI FROM PUBLIC DATA", tagCls="drawn",
     src="Outline: TxGIO StratMap, Burnet AD 2026 (three polygons) · roads: TxDOT roadway inventory · frontage: boundary within 20 m of a centreline")
@@ -473,7 +495,7 @@ scene("c3_roads", "img", [
     "The county counts ten one-way trips a day for a lot limited by plat note to one home. The five-acre scenario's 2,293 lots would make about 22,900, "
     "so the main roads would rise into the collector and arterial classes; a traffic study settles how.",
 ], btag=BURNET, tag="PUBLISHED RULE · BURNET COUNTY", tagCls="rule",
-    panes=[pane("bu_roads", FULL, style="paper", cams=[cam(full("bu_roads"), p=10), cam([0, 100, 1323, 450], 0, .3, p=10), cam(full("bu_roads"), 1, .05, p=10)],
+    panes=[pane("bu_roads", FULL, style="paper", cams=[cam(full("bu_roads"), p=10), cam([0, 125, 1323, 720], 0, .3, p=0), cam(full("bu_roads"), 1, .05, p=10)],
                 hls=[dochl("bu_roads", 2, 0, .35, until={"k": 1}), dochl("bu_roads", 0, 1, .15), dochl("bu_roads", 1, 1, .2), hl([0, 125, 1323, 255], 1, .6, kind="cyan")])],
     src=src_doc("bu_roads"))
 
@@ -535,7 +557,7 @@ scene("c4_rowdeed", "img", [
                 hls=[hl(MK("m_rowdeed", "head"), 0, .4, until={"k": 1}), hl(MK("m_rowdeed", "ph"), 1, .3, kind="cyan", until={"k": 2}),
                      hl(MK("m_rowdeed", "warn"), 1, .55, kind="red", until={"k": 2}),
                      hl(MK("m_rowdeed", "tx_title"), 2, .05), hl(MK("m_rowdeed", "tx_shc"), 2, .35), hl(MK("m_rowdeed", "tx_sec"), 2, .7)]),
-           pane("m_rowdeed2", FULL, show={"k": 3}, hide={"k": 4}, cams=[cam([1540, 880, 2520, 1810])],
+           pane("m_rowdeed2", [441, 66, 718, 684], show={"k": 3}, hide={"k": 4}, cams=[cam([1540, 880, 2520, 1810])],   # the transcription column alone
                 hls=[hl(MK("m_rowdeed2", "l_west"), 3, .15), hl(U(MK("m_rowdeed2", "l_par"), MK("m_rowdeed2", "l_proposed")), 3, .45),
                      hl(MK("m_rowdeed2", "l_541"), 3, .75)]),
            pane("m_rowdeed", FULL, show={"k": 4}, cams=[cam(U(MK("m_rowdeed", "index"), MK("m_rowdeed", "cand")), p=30),
@@ -619,7 +641,7 @@ scene("c4_liens", "img", [
            pane("m_rel_doc", FULL, show={"k": 2}, hide={"k": 3}, cams=[cam([480, 150, 2520, 1300])], hls=[hl(MK("m_rel_doc", "head"), 2, .4)]),
            pane("m_315", FULL, show={"k": 3}, hide={"k": 4}, style="paper", cams=[cam([150, 120, 2450, 760]), cam([150, 1100, 2450, 1340], 3, .45, 40)],
                 hls=[dochl("m_315", 0, 3, .05), dochl("m_315", 1, 3, .3), dochl("m_315", 2, 3, .55), dochl("m_315", 3, 3, .8)]),
-           pane("m_docs_rel", FULL, show={"k": 4}, cams=[cam(U(MK("m_docs_rel", "r172"), MK("m_docs_rel", "r188")), p=60)],
+           pane("m_docs_rel", FULL, show={"k": 4}, cams=[cam([462, MK("m_docs_rel", "r188")[3] + 44 - 797, 2233, MK("m_docs_rel", "r188")[3] + 44], p=0)],   # the releases down to the list's end, above the copy-request bar
                 hls=[hl(MK("m_docs_rel", "r172"), 4, .1), hl(MK("m_docs_rel", "r188"), 4, .35, kind="cyan")])],
     pattern=pattern("2015 deed of trust and its partial release · Martin County OPR vol. 437, p. 241 and vol. 482, p. 315", [
         "The index lists 5 liens and 16 releases against this tract; one deed of trust, filed in 2015, names this section.",
@@ -689,7 +711,7 @@ scene("c5_yields", "svg", [
     "Even the pump tests are short: half an hour to three hours, and 35 of the 44 record no drawdown at all.",
 ], btag=BURNET, svg="chart_yields", tag="DRAWN BY ACRE AI FROM PUBLIC DATA", tagCls="drawn",
     calls=[{"at": [1195, 392], "w": 345, "k": 2, "f": .1, "cls": "q", "small": "SDR · THE 44 PUMP TESTS",
-            "text": "19 ran one hour, 14 two, 7 half an hour, 1 three; 35 record a drawdown of zero"}],
+            "text": PUMP_HOURS + f"; {FACTS['pump_tests']['value']['zero_drawdown']} record a drawdown of zero"}],
     src="TWDB Submitted Drillers' Reports within 2 mi of the outline: the first yield figure on each report, by the test the driller named (SDR full download)")
 
 svg_period, period_stats = V.chart_period(wells, {"depth_ft0": 0, "depth_ft1": 0, "depth_ft2": (0, .45), "level_ft0": 1, "level_ft1": 1, "level_ft2": (1, .4)})
@@ -785,7 +807,7 @@ scene("c5_plat", "img", [
     panes=[pane("bu_gw", FULL, style="paper", hide={"k": 1}, cams=[cam(full("bu_gw"), p=8)],
                 hls=[dochl("bu_gw", 0, 0, .15), dochl("bu_gw", 3, 0, .6), dochl("bu_gw", 4, 0, .7)]),
            pane("bu_apxg", FULL, style="paper", show={"k": 1}, hide={"k": 2}, cams=[cam(full("bu_apxg"), p=8)], hls=[dochl("bu_apxg", 0, 1, .4), dochl("bu_apxg", 1, 1, .5)]),
-           pane("bu_230b", FULL, style="paper", show={"k": 2}, hide={"k": 3}, cams=[cam([0, 0, 1314, 300], p=8), cam([0, 560, 1314, 1140], 2, .35, 8)],
+           pane("bu_230b", FULL, style="paper", show={"k": 2}, hide={"k": 3}, cams=[cam([0, -45, 1314, 546], p=0), cam([0, 531, 1314, 1150], 2, .35, 0)],   # §230.8 to (b), then (c) to the crop's end: each edge between two lines
                 hls=[dochl("bu_230b", 0, 2, .05), dochl("bu_230b", 1, 2, .15), dochl("bu_230b", 2, 2, .5), dochl("bu_230b", 3, 2, .6), dochl("bu_230b", 4, 2, .8), dochl("bu_230b", 5, 2, .85)]),
            pane("bu_230c", FULL, style="paper", show={"k": 3}, hide={"k": 4}, cams=[cam(full("bu_230c"), p=8)], hls=[dochl("bu_230c", 0, 3, .2), dochl("bu_230c", 1, 3, .6)]),
            pane("bu_230a", FULL, style="paper", show={"k": 4}, cams=[cam(full("bu_230a"), p=8)], hls=[dochl("bu_230a", 0, 4, .2), dochl("bu_230a", 1, 4, .45)])],
@@ -877,7 +899,7 @@ scene("c7_power", "img", [
            pane("b_svc", FULL, show={"k": 3}, cams=[cam(full("b_svc"), p=10)],
                 hls=[hl(MK("b_svc", "fire"), 3, .2), hl(MK("b_svc", "hosp"), 3, .45), hl(MK("b_svc", "town"), 3, .7), hl(MK("b_svc", "sl"), 3, .85, kind="cyan"),
                      hl(MK("b_svc", "isd"), 4, .1)])],
-    calls=[{"at": [60, 640], "w": 760, "k": 2, "f": .1, "cls": "q", "small": "EVIDENCE CHECKLIST · ELECTRIC SERVICE", "text": "needs confirmation · Pedernales Electric Coop · next: a line-extension and capacity request with cost and schedule"},
+    calls=[{"at": [1110, 266], "w": 410, "k": 2, "f": .1, "until": {"k": 3}, "cls": "q", "small": "EVIDENCE CHECKLIST · ELECTRIC SERVICE", "text": "needs confirmation · Pedernales Electric Coop · next: a line-extension and capacity request with cost and schedule"},
            {"at": [860, 640], "w": 660, "k": 5, "f": .05, "small": "ACRE AI SITE LINE · CENSUS PEP", "text": "county +12.6% 2020–24 — not a demand forecast"}],
     src=[{"t": "Acre AI tract page · Power, internet and access · HIFLD territories, lines and substations · straight-line miles"},
          {"t": "Acre AI tract page · Schools, services and surroundings · TEA 2024-25 · HIFLD · straight-line miles", "k": 3}])
@@ -901,7 +923,7 @@ scene("c8_lot", "img", [
     sec=sec("08 · LOT SCENARIOS", "What could be built here, and on what conditions?", "Preliminary scenario yield: arithmetic, not an approved plan", 7.0),
     panes=[pane("b_lot", [520, 66, 1040, 684],
                 cams=[cam([0, 0, 1212, 1130], p=10), cam(U(MK("b_lot", "paths_head"), MK("b_lot", "holds")), 2, 0, 20),
-                      cam(U(MK("b_lot", "label"), MK("b_lot", "row_largest")), 6, 0, 20), cam(U(MK("b_lot", "tbl"), MK("b_lot", "holds")), 7, 0, 20),
+                      cam([18, 1510, 1194, 2283], 5, 0, 0), cam(U(MK("b_lot", "label"), MK("b_lot", "row_largest")), 6, 0, 20), cam([18, 1510, 1194, 2283], 7, 0, 0),
                       cam(U(MK("b_lot", "cond_head"), MK("b_lot", "cond_plat")), 8, 0, 20)],
                 hls=[hl(MK("b_lot", "walk_head"), 0, .4, until={"k": 1})]
                 + [hl(MK("b_lot", r), 1, .1 + .13 * i, until={"k": 2}) for i, r in enumerate(WALKROWS)]
@@ -974,7 +996,7 @@ scene("c9_gil", "img", [
 ], btag=["FIVE COUNTIES · PUBLIC RECORDS", True], tag="PUBLISHED RULE · GILLESPIE COUNTY", tagCls="rule",
     panes=[pane("gi_amend", FULL, style="paper", cams=[cam(full("gi_amend"), p=8)],
                 hls=[dochl("gi_amend", 2, 0, .1), dochl("gi_amend", 0, 0, .45), dochl("gi_amend", 1, 0, .6)])],
-    calls=[{"at": [1046, 84], "w": 480, "k": 1, "f": .05, "small": "ACRE AI LOT CARD · GILLESPIE A0511-0023-000000-00",
+    calls=[{"at": [1046, 84], "w": 430, "k": 1, "f": .05, "small": "ACRE AI LOT CARD · A0511-0023-000000-00",
             "text": "6 ac: 377 lots · 10 ac: 232 · the acreage-÷-8 cap: 389, which does not bind"}],
     src=src_doc("gi_amend"))
 

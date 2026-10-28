@@ -21,11 +21,20 @@ const DOCS = process.env.ACRE_DOCS_META ? JSON.parse(fs.readFileSync(process.env
 const PAGE_COVERS = {};
 for (const m of Object.values(DOCS)) if (m.volume_page && m.covers_frac) PAGE_COVERS[m.volume_page] = m.covers_frac;
 
+// a needs-a-look line read off a signature, notary or contact block is withheld: the block's own words, a person written
+// with a middle initial however the machine spelled it, a phone or a box number. The names the reader's scans carry are
+// kept beside the private document covers (the git-ignored local file), never in this script.
+const LOOK_RX = /· page [36]\b|notary|\b(?:by|its|title|name)\s*[:_]|vice\s+pres|tel:|fax:|phone|e-?mail|\bP\.?\s?O\.?\s+Box|DUNAWAY|Big Spring/i;
+const INITIAL_RX = /\b[A-Za-z]+\s[A-Z]\.\s?[A-Za-z]/;
+const COVERS_FILE = process.env.ACRE_DD_COVERS || path.join(__dirname, '..', '..', '..', 'cad_local', 'devdemo_covers.json');
+const LOOK_NAMES = (() => { try { return JSON.parse(fs.readFileSync(COVERS_FILE, 'utf8')).look_withhold || null; } catch (e) { return null; } })();
+
 async function coverReader(page, firstPage) {
+  if (!LOOK_NAMES) throw new Error(`${COVERS_FILE}: no look_withhold list; the reader's needs-a-look lines would show names`);
   const covers = PAGE_COVERS;
   // the records desk's reader: the page on screen is firstPage + the selected page's index; its covers go on as boxes over
   // the image, and needs-a-look lines read off a signature, notary or contact block are withheld
-  await page.evaluate(([covers, first]) => {
+  await page.evaluate(([covers, first, lookRx, initialRx, names]) => {
     const sel = [...document.querySelectorAll('.rdPg')].findIndex(b => b.classList.contains('pri'));
     const box = document.getElementById('rdPage'); if (!box) return;
     box.style.position = 'relative';
@@ -35,12 +44,14 @@ async function coverReader(page, firstPage) {
       Object.assign(d.style, {position: 'absolute', left: c[0] * 100 + '%', top: c[1] * 100 + '%', width: (c[2] - c[0]) * 100 + '%', height: (c[3] - c[1]) * 100 + '%',
         background: '#2b3338', zIndex: 5}); box.appendChild(d);
     }
+    const look = new RegExp(lookRx, 'i'), initial = new RegExp(initialRx);
+    const named = names.length ? new RegExp('\\b(' + names.join('|') + ')\\b', 'i') : null;
     document.querySelectorAll('.rec-look').forEach(l => {
-      if (/· page [36]\b|Bryant|Terry|Lavelett|Lucas|Hannifin|Notary|DUNAWAY|Big Spring|Tel:|Fax:|BY:/i.test(l.textContent)) {
-        const m = l.querySelector('.mono'); if (m) m.textContent = 'text withheld in this film: a name, signature or contact line';
-      }
+      const m = l.querySelector('.mono'); if (!m) return;
+      const t = m.textContent;
+      if (look.test(l.textContent) || initial.test(t) || (named && named.test(t))) m.textContent = 'text withheld in this film: a name, signature or contact line';
     });
-  }, [covers, firstPage]);
+  }, [covers, firstPage, LOOK_RX.source, INITIAL_RX.source, LOOK_NAMES]);
 }
 
 async function cover(page) {

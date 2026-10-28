@@ -43,7 +43,8 @@ through the product:
    (its volume is delivered but unread) and no later release or final route for the dedication among the instruments the
    index places on the section.
 5. **Water:** reports placed and counted by the driller's coordinates; one report opened as filed; test methods (jetted,
-   estimated, pump) with pump-test durations and drawdown; older against newer reports; aquifers and formations;
+   estimated, pump) and how each figure was written (the desk's 39 "pumping tests" are the 44 pump tests less the 5
+   written as "at least", a range or zero), with pump-test durations and drawdown; older against newer reports; aquifers and formations;
    observation-well levels and the county trend; modeled available groundwater as a county total; water quality with
    dates and a non-detect read as a non-detect; the district's exemptions, permit by rule, spacing and caps; Burnet's
    Appendix G certification; the four things not to confuse (reported production, authorized use, sustainable supply,
@@ -83,6 +84,8 @@ through the product:
 * **Hill Country tracts:** none has recorded documents in Acre AI. The stages shown: Burnet quoted; Travis and Blanco
   quote pending; Real acknowledged; Gillespie requested with no reply recorded. All five are from the request tracker
   as of 2026-10-17.
+* **Disclosure:** party names, addresses, amounts, signatures and the clerk's printed name are covered on the scans;
+  the reader's machine readings of signature, notary and contact blocks are withheld; public bodies stay visible.
 * **Martin County** is the one delivered archive. It holds 52,155 files and an index of 316,486 instruments through
   August 2026. So far 1,496,730 pages are counted, with 49,347 files still to count; 302,353 pages are machine-read;
   links are built for 460 tracts; and 0 have been checked by a person. On the example tract the film shows the index
@@ -118,6 +121,9 @@ through the product:
   reworded; road and town distances are labelled straight-line; a missing page image shows a placeholder.
 * The groundwater-evidence line now says it is measured from the tract's centre point: on this tract two observation
   wells lie inside the outline but more than 2 miles from the centre.
+* In privacy mode the records desk's transcription view also blurs a line that names a person by initials and surname
+  when the index does not name them (a prior grantor a deed cites); compass bearings and original-survey names stay
+  readable.
 * The fact-memo PDF finds the host's browser. The records-desk header counts only the instruments its list shows, and
   the reader places highlight boxes on legal-size pages.
 

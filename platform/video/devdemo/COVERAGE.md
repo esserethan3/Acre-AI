@@ -64,7 +64,7 @@ Status words: **implemented** (on a portal screen), **held** (in Acre AI's data 
 | Water and sewer CCN | implemented | water and wastewater cards; compare | PUC CCN layers | none at the tract | will-serve | c5_desk, c6_ww |
 | Drillers' reports within 2 mi | implemented | records desk Water tab | TWDB WellReports map service; SDR full download | 533 reports, 9 inside; 505 with test details | 28 newest not in the download | c5_desk, c5_map |
 | Report as filed | external source opened | TWDB report viewer | TWDB, report 650304 (2023) | stock well inside | — | c5_report |
-| Yield by test; pump-test duration and drawdown | implemented (desk) + film summary of the SDR download | Water tab | SDR full download | 244 jetted, 176 estimated, 44 pump (0.5–3 h; 35 zero drawdown) | aquifer test | c5_yields |
+| Yield by test; pump-test duration and drawdown | implemented (desk) + film summary of the SDR download | Water tab | SDR full download | 244 jetted, 176 estimated, 44 pump (39 written as one number: the desk's "pumping tests"; 0.5–3 h, 3 with no time; 35 zero drawdown) | aquifer test | c5_yields |
 | Depth and level by period | film summary of desk rows | Water tab | SDR | 200 → 300 ft; 50 → 210 ft | — | c5_period |
 | Aquifers and formations | implemented | water card | TWDB aquifers; SDR strata | outside major aquifers; Ellenburger-San Saba, Hickory | — | c5_aquifer |
 | Groundwater district rules | implemented (fact) + rule book | water card | CTGCD Rules as revised 2026-08-25 | exemptions, permit by rule, spacing, caps | district answers | c5_rules |

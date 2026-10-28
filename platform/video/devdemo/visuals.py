@@ -9,6 +9,7 @@ Layers carry data-k (and data-f) attributes: the stage reveals each layer on the
 """
 from __future__ import annotations
 import json, math, os
+from collections import Counter
 import numpy as np
 import shapely
 from shapely.geometry import shape, Polygon, Point, LineString
@@ -336,8 +337,16 @@ def chart_yields(wells: list, forms: dict, layers: dict) -> str:
         med = float(np.median([w["yield_gpm"] for w in figs])) if figs else None
         col = TEST_COL.get(key if key != "other" else "Other")
         sub = f"{len(sel)} reports · {len(figs)} with a figure" + (f", {zero} of them zero" if zero else "")
+        # how the figures were written: the records desk counts a pumping test only where the driller wrote one number
+        fc = Counter(forms.get(w["report"]) or "not read" for w in figs)
+        how = " · ".join(b for b in (f"{fc['number']} as one number" if fc["number"] else "",
+                                     f'{fc["at least"]} "at least"' if fc["at least"] else "",
+                                     f"{fc['range']} a range" if fc["range"] else "",
+                                     f"{sum(fc.values()) - fc['number'] - fc['at least'] - fc['range']} other" if sum(fc.values()) - fc["number"] - fc["at least"] - fc["range"] else "") if b)
         g = [f'<text x="80" y="{y - 6}" font-size="22" font-weight="600" fill="#fff">{esc(desc)}</text>',
              f'<text x="80" y="{y + 21}" font-size="15" fill="#9fb3bb" font-family="IBM Plex Mono, monospace">{esc(sub)}</text>']
+        if how and key != "other":
+            g.append(f'<text x="80" y="{y + 41}" font-size="13.5" fill="#7f969f" font-family="IBM Plex Mono, monospace">{esc(how)}</text>')
         for w in figs:
             if not w["yield_gpm"]:
                 continue

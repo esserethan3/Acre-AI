@@ -221,7 +221,8 @@ function overlays(sc, t, T) {
     e.querySelectorAll('.c').forEach((el) => { const c = sc.calls[+el.dataset.i]; el.style.opacity = fadeWin(t, at(c.k, c.f), c.until ? atS(c.until) : null, .45); });
   }
   if (sc.legend) {
-    const e = layer('legend', fadeIn(t, .3, .5));
+    const first = Math.min(...sc.legend.map((r) => (r.k == null ? .3 : at(r.k, r.f))));   // the box arrives with its first row, never empty
+    const e = layer('legend', fadeIn(t, first, .45));
     if (sc.legendPos) Object.assign(e.style, sc.legendPos);
     once('legend', () => { e.innerHTML = sc.legend.map((r, i) => `<div class="row" data-i="${i}"><i class="${r.cls || ''}" style="background:${r.col}${r.border ? ';border:2px solid ' + r.border : ''}"></i>${r.t}</div>`).join(''); });
     e.querySelectorAll('.row').forEach((el) => { const r = sc.legend[+el.dataset.i]; el.style.opacity = r.k == null ? 1 : fadeIn(t, at(r.k, r.f), .45); });

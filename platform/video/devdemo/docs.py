@@ -27,7 +27,8 @@ import instruments                                                           # n
 
 COVER = (43, 51, 56)
 # The private parties' names and addresses to cover on a recorded scan are kept out of git, in cad_local (never committed):
-# {"covers": {crop name: [phrase, ...]}}. A scan marked covers_local whose phrases are not there is not rendered at all.
+# {"covers": {crop name: [phrase, ...]}, "look_withhold": [name, ...] (capture.js)}. A scan marked covers_local whose
+# phrases are not there is not rendered at all.
 COVERS_FILE = os.environ.get("ACRE_DD_COVERS") or os.path.join(ROOT, "cad_local", "devdemo_covers.json")
 FONT = next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
              if os.path.exists(f)), None)
@@ -49,6 +50,17 @@ def cover(im: Image.Image, boxes: list, label: str = "covered") -> None:
 
 
 # ------------------------------------------------------------------------------------------------ rule books (PDF text)
+def _lines(rects: list) -> list:
+    """A phrase's boxes, one per printed line: justified type sets each word of a line apart, and the film marks the line."""
+    out = []
+    for r in sorted(rects, key=lambda r: (r.y0, r.x0)):
+        if out and abs((r.y0 + r.y1) - (out[-1].y0 + out[-1].y1)) / 2 < (r.y1 - r.y0) / 2:
+            out[-1] = out[-1] | r
+        else:
+            out.append(pymupdf.Rect(r))
+    return out
+
+
 def pdf_crop(pdf: str, page: int, phrases: list[str], clip=None, dpi: int = 200, rows: list | None = None) -> tuple[Image.Image, list, dict]:
     """A page of a text PDF at dpi, cropped to clip (points; None = the text block holding the phrases, padded), and the
     box of each phrase in the crop's pixels. A phrase that is not found is an error: the film never highlights a guess."""
@@ -72,7 +84,10 @@ def pdf_crop(pdf: str, page: int, phrases: list[str], clip=None, dpi: int = 200,
     im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     k = dpi / 72.0
     boxes = [{"phrase": ph, "rects": [[round((r.x0 - cr.x0) * k), round((r.y0 - cr.y0) * k), round((r.x1 - cr.x0) * k), round((r.y1 - cr.y0) * k)]
-                                       for r in rs]} for ph, rs in found]
+                                       for r in _lines(rs) if r.intersects(cr)]} for ph, rs in found]   # an occurrence outside the crop is not on screen
+    for b in boxes:
+        if not b["rects"]:
+            raise SystemExit(f"{os.path.basename(pdf)} p.{page}: phrase outside the crop: {b['phrase']!r}")
     return im, boxes, {"page": page, "clip_pt": [round(v, 1) for v in clip], "dpi": dpi}
 
 
@@ -151,9 +166,10 @@ def scan_doc(spec: dict, out_dir: str) -> dict:
         if not occ:
             raise SystemExit(f"{spec['name']}: cover phrase not found: {ph!r}")
         covers += [[x0 - 10, y0 - 8, x1 + 10, y1 + 8] for bx in occ for x0, y0, x1, y1 in bx]
+    regions = []
     for frac in spec.get("cover_regions") or []:            # placed by eye on the scan (a signature, a seal), as page fractions
         W, H = im.size
-        covers.append([int(frac[0] * W), int(frac[1] * H), int(frac[2] * W), int(frac[3] * H)])
+        regions.append([int(frac[0] * W), int(frac[1] * H), int(frac[2] * W), int(frac[3] * H)])
     hl = []
     for ph in spec.get("highlight") or []:
         bx = find_phrase(words, ph)
@@ -164,8 +180,10 @@ def scan_doc(spec: dict, out_dir: str) -> dict:
     for i, frac in enumerate(spec.get("highlight_regions") or []):  # handwritten entries tesseract cannot spell, placed by eye
         hl.append({"phrase": f"region {i + 1}", "rects": [[int(frac[0] * W), int(frac[1] * H), int(frac[2] * W), int(frac[3] * H)]]})
     W0, H0 = im.size
-    covers_frac = [[round(c[0] / W0, 4), round(c[1] / H0, 4), round(c[2] / W0, 4), round(c[3] / H0, 4)] for c in covers]
+    covers_frac = [[round(c[0] / W0, 4), round(c[1] / H0, 4), round(c[2] / W0, 4), round(c[3] / H0, 4)] for c in covers + regions]
     cover(im, covers, spec.get("cover_label", "name covered"))
+    cover(im, regions, spec.get("region_label", spec.get("cover_label", "name covered")))   # a signature is labelled as one
+    covers = covers + regions
     if spec.get("crop"):
         W, H = im.size
         c = spec["crop"]

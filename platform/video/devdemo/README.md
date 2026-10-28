@@ -11,7 +11,9 @@ The film mixes three kinds of picture, and labels each on screen:
   with the marks (`shots.json`) located on the page at capture time, so a highlight sits on the words it explains;
 * **documents**, cut from their own sources (`docs.json`): rule books from the publishers' PDFs, the state well report as
   TWDB's viewer serves it, and recorded scans as the Martin County clerk's vendor delivered them, with private names,
-  signatures and amounts covered in the picture itself;
+  signatures and amounts covered in the picture itself. The names themselves are kept out of git, in
+  `cad_local/devdemo_covers.json` (the scans' cover phrases, and the names the records desk's needs-a-look lines can
+  carry); `docs.py` and the reader captures in `capture.js` refuse to run without it;
 * **drawings** made from the same data the portal reads (`visuals.py`): the screen map, the access map, the well map, the
   yield, depth and water-level charts, the region and the Texas coverage map.
 

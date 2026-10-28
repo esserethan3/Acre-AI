@@ -34,7 +34,8 @@ function cleanTitle(t) {          // a machine title ends at its last instrument
   while ((m = TITLE_END.exec(t))) end = m.index + m[0].length;
   return (end > 0 ? t.slice(0, end) : t).replace(/[\s\-–—:;,.|]+$/, '');
 }
-const pvLine = (lines, i, toks) => hasToken((lines[i] || [])[5], toks) || [0, 1, 2].some(k => NOTARY_RX.test((lines[i + k] || [])[5] || ''));   // a notary signs on the line of, or just above, "Notary Public"
+const INITIALS_RX = /\b(?![NSEW]\.\s?[NSEW]\.)[A-Z]\.\s?[A-Z]\.\s?[A-Z][a-z]{2,}\b(?!\s+(?:Survey|Sur\b|Abst))/;   // a person written as initials and a surname, named in the text but not the index ("conveyed by J. K. Name"); not a bearing, not an original survey's name
+const pvLine = (lines, i, toks) => hasToken((lines[i] || [])[5], toks) || INITIALS_RX.test((lines[i] || [])[5] || '') || [0, 1, 2].some(k => NOTARY_RX.test((lines[i + k] || [])[5] || ''));   // a notary signs on the line of, or just above, "Notary Public"
 const hasToken = (text, toks) => { if (!toks || !toks.size) return false; const T = String(text || '').toUpperCase(); for (const t of toks) if (new RegExp('\\b' + t + '\\b').test(T)) return true; return false; };
 const parties = r => `<span class="parties">${(r.grantors || []).map(n => pv(nameCase(n))).join('; ') || '—'}<span class="arr">→</span>${(r.grantees || []).map(n => pv(nameCase(n))).join('; ') || '—'}</span>`;
 let RECMAP = null;

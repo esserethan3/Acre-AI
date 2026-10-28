@@ -5,10 +5,17 @@ separate example of recorded county documents. 1920×1080, 33.6 minutes, 11 chap
 captions plus SRT/VTT caption files, and a complete spoken transcript. Product screens were captured from the running
 portal on 2026-10-27 in developer presentation mode; the voice is synthesized (Kokoro, `af_heart`).
 
-The picture is genuinely rendered at 1920×1080: the stage is drawn at 1600×810 CSS px with a device-pixel ratio of 1.2
-(1920×972) and the assembler adds a 108 px caption band. Portal screens were captured at twice their on-screen size and
-rule books rendered from their PDFs at 200 dpi; the largest enlargement anywhere in the film is about 1.4 output pixels per
-captured pixel. The supplied *hill-country-ranches-720p* reference file is 910×512.
+The picture is captured at 1920×1080: the stage is drawn at 1600×810 CSS px with a device-pixel ratio of 1.2, each frame
+is captured at that resolution (1920×972), and the assembler adds a 108 px caption band. Portal screens were captured at
+twice their on-screen size and rule books rendered from their PDFs at 200 dpi; the largest enlargement anywhere in the
+film is about 1.4 output pixels per captured pixel. The supplied *hill-country-ranches-720p* reference file is 910×512.
+
+**Correction, October 28.** The copy first delivered (00:59 UTC on October 28) did not meet that. Its frames came out of
+the recorder at 1600×810, because the capture call it used returned CSS pixels, and the assembler scaled them up to
+1920×972. The recorder now captures device pixels and stops if a frame comes out any other size. The whole film was
+recorded again from the same scenes, narration and timing; the new take matches the reviewed one frame for frame (the
+same 10,499 frames at the same times, every narrated line within 3 levels in 255 of the old picture once scaled to its
+size). Every file listed below replaces its earlier copy.
 
 ## Properties
 
@@ -146,8 +153,9 @@ through the product:
 
 | File | What it is |
 |---|---|
-| `acre-ai-developer-demonstration-1080p.mp4` (167 MB) | **The copy to send.** 1920×1080, 30 fps, H.264, captions burned in, stereo voice, 33:36. |
-| `acre-ai-developer-demonstration-master-1080p.mp4` (302 MB) | The master: the same picture at a higher bit rate, with a soft English caption track and chapter markers (an opening and the 11 chapters). Its voice is a mono track; some phone and in-app players have played files like it with no sound, so send the copy above. |
+| The player page: https://claude.ai/artifact/RW6edxHwTN2mFWrKH2D4ZQ | **The film to share as a link.** The film in 15 parts played as one, with one seek bar, the chapters and the transcript; `#chapter-5` on the link starts at a chapter. Private until shared from the page's Share menu. |
+| `acre-ai-developer-demonstration-1080p.mp4` (183 MB) | **The copy to send as a file.** 1920×1080, 30 fps, H.264, captions burned in, stereo voice, 33:36. The page's parts are cut from it. |
+| `acre-ai-developer-demonstration-master-1080p.mp4` (310 MB) | The master: the same picture at a higher bit rate, with a soft English caption track and chapter markers (an opening and the 11 chapters). Its voice is a mono track; some phone and in-app players have played files like it with no sound, so send the copy above. |
 | `acre-ai-developer-demonstration.srt`, `.vtt` | The captions as files: 329 cues, timed from the final narration. |
 | `acre-ai-developer-demonstration_transcript.md` | Every spoken line with its time, by chapter (5,022 words). |
 | `acre-ai-developer-demonstration_chapters.txt` | Chapter start times. |
@@ -167,8 +175,11 @@ through the product:
 * Captions: 329 cues, no overlaps, at most 122 characters and 19 characters a second. Measured from each finished
   file's own audio, the voice begins within 0.06 s of all 183 captions that start a spoken line. The SRT, VTT, burned
   captions and transcript carry the same words.
-* Audio: the voice is normalised to −16 LUFS (master −16.2, send copy −16.3), with true peaks of −1.3 and −4.2 dBTP.
+* Audio: the voice is normalised to −16 LUFS (master −16.2, the copy to send −16.3), with true peaks of −1.3 and −3.8 dBTP.
 * Both MP4 files decode end to end without an error.
+* The player page was played locally from its own 15 parts: across a part boundary without a stop, to a chapter in the
+  middle of a part, and to the end. A server that will not answer byte ranges gets the part fetched whole; that path was
+  tested too.
 
 Nothing was purchased, no records request or email was sent, nothing was published externally, and no Martin archive
 processing was resumed. Originals and the earlier film's assets are unchanged.

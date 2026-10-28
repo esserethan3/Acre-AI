@@ -1,0 +1,489 @@
+<title>Acre AI Developer Demonstration</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one centred column in the film's own stage colours; the film first, then its chapters and every spoken line.
+   A single dark look by choice: the page is a screening room for a dark film. */
+:root {
+  --ground: #071116;
+  --panel: #0c1b22;
+  --rule: #1c313a;
+  --ink: #e8eff1;
+  --muted: #92a7af;
+  --amber: #ffb648;
+  --amber-soft: rgba(255, 182, 72, .14);
+  --cyan: #5fd3e6;
+  --black: #000;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+header { display: grid; gap: 10px; max-width: 70ch; }
+.eyebrow { font: 500 12.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+h1 { margin: 0; font: 600 clamp(28px, 4.2vw, 44px)/1.12 var(--sans); letter-spacing: -.01em; text-wrap: balance; }
+.lede { margin: 0; color: var(--ink); font-size: 17px; text-wrap: pretty; }
+.meta { margin: 0; color: var(--muted); font: 400 13px/1.5 var(--mono); }
+
+/* ---- the player */
+/* the picture, and under it the control bar: the film's captions are part of its picture, so nothing is laid over it */
+.player { display: flex; flex-direction: column; width: 100%; max-width: 100%; background: var(--panel); border-radius: 6px; overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5); outline: 1px solid var(--rule); user-select: none; -webkit-user-select: none; }
+.screen { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: var(--black); }
+.screen video, .screen .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--black); }
+.screen video { opacity: 0; }
+.screen video.on { opacity: 1; }
+.screen .poster { object-fit: cover; z-index: 1; }
+.player.started .poster { display: none; }
+.big { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; align-content: center; gap: 12px;
+  background: linear-gradient(to top, rgba(4, 10, 13, .55), rgba(4, 10, 13, .05) 60%); border: 0; color: var(--ink); cursor: pointer; font: inherit; }
+.big .disc { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: rgba(7, 17, 22, .72);
+  border: 2px solid var(--amber); transition: transform .15s ease; }
+.big:hover .disc, .big:focus-visible .disc { transform: scale(1.06); }
+.big .disc svg { width: 30px; height: 30px; margin-left: 5px; fill: var(--amber); }
+.big .label { font: 500 13px/1.3 var(--mono); letter-spacing: .06em; background: rgba(7, 17, 22, .72); padding: 5px 10px; border-radius: 4px; }
+.player.started .big { display: none; }
+.spin { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; z-index: 3; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .18); border-top-color: var(--amber); animation: turn .9s linear infinite; pointer-events: none; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.notice { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; max-width: min(420px, 86%); text-align: center;
+  background: rgba(7, 17, 22, .92); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: grid; gap: 10px; }
+.notice p { margin: 0; }
+
+.controls { padding: 4px 10px 6px; background: var(--panel); border-top: 1px solid var(--rule); }
+.player:fullscreen { width: 100%; height: 100%; border-radius: 0; outline: 0; }
+.player:fullscreen .screen { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
+.player:-webkit-full-screen { width: 100%; height: 100%; border-radius: 0; outline: 0; }
+.player:-webkit-full-screen .screen { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
+.row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.btn { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 4px; background: transparent;
+  color: var(--ink); cursor: pointer; padding: 0; }
+.btn:hover { background: rgba(255, 255, 255, .08); }
+.btn svg { width: 22px; height: 22px; fill: currentColor; }
+.time { flex: none; font: 500 13px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); padding: 0 6px; white-space: nowrap; }
+.time span { color: var(--muted); }
+.chap { flex: 1 1 auto; min-width: 0; font: 400 13px/1.2 var(--sans); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
+.vol { flex: none; width: 84px; accent-color: var(--amber); }
+
+/* the seek bar: one bar for the whole film, a gap where each chapter starts */
+.seek { position: relative; height: 22px; display: flex; align-items: center; cursor: pointer; touch-action: none; margin: 0 4px 4px; }
+.seek .track { position: relative; width: 100%; height: 4px; background: rgba(255, 255, 255, .16); border-radius: 2px; transition: height .12s ease; }
+.seek:hover .track, .seek.drag .track, .seek:focus-visible .track { height: 6px; }
+.seek .buf, .seek .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+.seek .buf { background: rgba(255, 255, 255, .28); }
+.seek .fill { background: var(--amber); }
+.seek .tick { position: absolute; top: -1px; bottom: -1px; width: 3px; margin-left: -1px; background: var(--panel); }
+.seek .thumb { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--amber);
+  box-shadow: 0 0 0 3px rgba(255, 182, 72, .25); transform: scale(0); transition: transform .12s ease; }
+.seek:hover .thumb, .seek.drag .thumb, .seek:focus-visible .thumb { transform: scale(1); }
+.seek .tip { position: absolute; bottom: 24px; z-index: 5; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  font: 500 12.5px/1.3 var(--mono); background: rgba(7, 17, 22, .95); border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; }
+.seek:focus-visible { outline: none; }
+.seek:focus-visible .track { box-shadow: 0 0 0 2px var(--cyan); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ---- chapters and transcript */
+.below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: start; }
+h2 { margin: 0 0 12px; font: 500 12.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.chapters { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--rule); }
+.chapters button { width: 100%; display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 2px 12px; text-align: left; border: 0;
+  border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); padding: 11px 8px; cursor: pointer; font: inherit; }
+.chapters button:hover { background: rgba(255, 255, 255, .04); }
+.chapters .t { grid-row: span 2; font: 500 13.5px/1.6 var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.chapters .n { font-weight: 600; font-size: 15.5px; line-height: 1.35; }
+.chapters .s { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.chapters button[aria-current="true"] { background: var(--amber-soft); }
+.chapters button[aria-current="true"] .t { color: var(--amber); }
+
+.transcript summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; }
+.transcript summary::-webkit-details-marker { display: none; }
+.transcript summary h2 { margin: 0; display: inline; }
+.transcript summary .hint { color: var(--muted); font-size: 14px; }
+.transcript summary::after { content: "Show"; margin-left: auto; font: 500 12.5px/1 var(--mono); color: var(--amber); }
+.transcript[open] summary::after { content: "Hide"; }
+.transcript .body { margin-top: 12px; border-top: 1px solid var(--rule); max-height: 70vh; overflow-y: auto; padding-right: 4px; }
+.transcript h3 { margin: 18px 0 6px; font: 600 15px/1.3 var(--sans); }
+.line { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 10px; padding: 5px 6px; border-radius: 4px; }
+.line.now { background: var(--amber-soft); }
+.line button { border: 0; background: transparent; color: var(--muted); font: 500 12.5px/1.75 var(--mono); font-variant-numeric: tabular-nums;
+  text-align: left; padding: 0; cursor: pointer; }
+.line button:hover { color: var(--amber); }
+.line p { margin: 0; font-size: 15px; line-height: 1.55; max-width: 68ch; }
+.fine { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; max-width: 90ch; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 860px) { .below { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .vol, .chap { display: none; }
+  .row { justify-content: space-between; }
+  .controls { padding: 2px 4px 4px; }
+  .btn { width: 34px; height: 34px; }
+  .big .disc { width: 64px; height: 64px; }
+  .big .disc svg { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } .big .disc, .seek .track, .seek .thumb { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Acre AI · Developer demonstration</div>
+    <h1>What could we develop here?</h1>
+    <p class="lede">One Burnet County ranch taken through the questions a residential developer asks before buying or committing to engineering, then set beside four other Hill Country tracts. Every figure carries its source. There are no scores, rankings or asking prices.</p>
+    <p class="meta">33 min · 1920 × 1080 · captions in the picture · recorded from the running Acre AI portal on October 27, 2026</p>
+  </header>
+
+  <div class="player" id="player">
+   <div class="screen" id="screen">
+    <video id="vA" class="on" playsinline preload="none"></video>
+    <video id="vB" playsinline preload="none"></video>
+    <img class="poster" src="poster.jpg" alt="The film's opening frame: an aerial view of the Burnet County ranch with its outline drawn">
+    <button class="big" id="big" type="button" aria-label="Play the film">
+      <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="label" id="bigLabel">Play · 33 min</span>
+    </button>
+    <div class="spin" id="spin" hidden></div>
+    <div class="notice" id="notice" hidden>
+      <p id="noticeText">This part of the film did not load.</p>
+      <button class="btn" id="retry" type="button" style="width:auto;padding:0 14px;border:1px solid var(--rule)">Try again</button>
+    </div>
+   </div>
+    <div class="controls" id="controls">
+      <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="2017" aria-valuenow="0">
+        <div class="track" id="track"><div class="buf" id="buf"></div><div class="fill" id="fill"></div></div>
+        <div class="thumb" id="thumb"></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <div class="time" id="time">0:00 <span>/ 33:36</span></div>
+        <div class="chap" id="chap"></div>
+        <button class="btn" id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="muteIcon" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+        <input class="vol" id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <button class="btn" id="fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsIcon" d="M4 9V4h5v2H6v3H4zm10-5h6v5h-2V6h-4V4zM6 15v3h3v2H4v-5h2zm12 0h2v5h-5v-2h3v-3z"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="below">
+    <section aria-labelledby="chapHead">
+      <h2 id="chapHead">Chapters</h2>
+      <ol class="chapters" id="chapters"></ol>
+    </section>
+    <section>
+      <details class="transcript" id="transcript">
+        <summary><h2>Transcript</h2><span class="hint">every spoken line; select a time to play from there</span></summary>
+        <div class="body" id="lines"></div>
+      </details>
+    </section>
+  </div>
+
+  <p class="fine">Product screens were recorded from the running Acre AI portal on October 27, 2026. Public records and recorded documents are shown with their sources. The recorded documents in chapter 4 belong to a separate Martin County tract: they show how clerk records enter the work, and none of them concerns the Burnet ranch or any other Hill Country tract. Nothing here is a listing, an appraisal, a survey, a title opinion or legal advice.</p>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const PARTS = D.parts, TOTAL = D.total, CH = D.chapters, LINES = D.lines;
+  const $ = (id) => document.getElementById(id);
+  const player = $('player'), vids = [$('vA'), $('vB')];
+  const fmt = (s) => { s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60), r = s % 60; return `${m}:${String(r).padStart(2, '0')}`; };
+  const chapterAt = (t) => { let c = null; for (const x of CH) if (t >= x.t - 0.05) c = x; return c; };
+  const partAt = (t) => { for (let i = PARTS.length - 1; i > 0; i--) if (t >= PARTS[i].t - 0.001) return i; return 0; };
+
+  // ---- playback. The film is in parts, each a short file of its own. Two video elements take turns: the next part
+  // loads while this one plays, and the change falls in a pause between spoken lines.
+  let act = 0, cur = -1, wanted = false, startAt = 0, primed = false, dragT = null, err = null;
+  const A = () => vids[act], B = () => vids[1 - act];
+  // A server that cannot answer a byte range leaves the browser unable to seek inside a file. A part found that way is
+  // fetched whole once and played from memory (two kept at most); if the page may not play from memory either, the part
+  // plays from its start.
+  const whole = new Map(), pending = new Map();
+  let fromMemoryBlocked = false, ranges = null;              // ranges: does the server answer a byte range? (null: not asked yet)
+  function askRanges() {
+    if (ranges !== null) return;
+    ranges = true;                                            // until it answers otherwise
+    fetch(PARTS[0].src, { headers: { Range: 'bytes=0-1' } }).then((r) => { ranges = r.status === 206; try { r.body && r.body.cancel(); } catch (e) {} }).catch(() => {});
+  }
+  const srcOf = (i) => (!fromMemoryBlocked && whole.get(i)) || PARTS[i].src;
+  const load = (el, i) => { if (el.dataset.part !== String(i)) { el.dataset.part = String(i); el.preload = 'auto'; el.src = srcOf(i); } };
+  const canSeek = (el) => el.seekable && el.seekable.length > 0 && el.seekable.end(el.seekable.length - 1) > 1;
+  function fetchWhole(i) {
+    if (whole.has(i)) return Promise.resolve(whole.get(i));
+    if (pending.has(i)) return pending.get(i);
+    const p = fetch(PARTS[i].src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).then((b) => {
+      const u = URL.createObjectURL(b); whole.set(i, u);
+      for (const k of [...whole.keys()]) if (Math.abs(k - i) > 1 && !vids.some((v) => v.dataset.part === String(k))) { URL.revokeObjectURL(whole.get(k)); whole.delete(k); }
+      return u;
+    });
+    pending.set(i, p); p.finally(() => pending.delete(i)).catch(() => {});
+    return p;
+  }
+  function inMemory(el, i, off) {                             // play part i from memory, from off
+    $('spin').hidden = false;
+    fetchWhole(i).then((u) => {
+      if (el.dataset.part !== String(i)) return;
+      el.addEventListener('loadedmetadata', () => { try { el.currentTime = off; } catch (e) {} if (el === A() && wanted) { const p = el.play(); if (p) p.catch(onPlayError); } }, { once: true });
+      el.src = u;
+    }).catch(() => { $('spin').hidden = true; if (el === A() && wanted) { const p = el.play(); if (p) p.catch(onPlayError); } });
+  }
+  function at(el, off) {                                      // set a time once the element knows its media
+    const go = () => {
+      const i = +el.dataset.part;
+      const fromFile = !fromMemoryBlocked && !el.currentSrc.startsWith('blob:');
+      if (off > 0.5 && fromFile && (ranges === false || !canSeek(el))) { inMemory(el, i, off); return; }
+      el.dataset.want = String(off);                          // checked when the seek lands
+      try { el.currentTime = off; } catch (e) {}
+    };
+    if (el.readyState >= 1) go(); else el.addEventListener('loadedmetadata', go, { once: true });
+  }
+  const now = () => (cur < 0 ? startAt : PARTS[cur].t + A().currentTime);
+  const isPlaying = () => wanted && cur >= 0 && !A().paused;
+  const show = (el) => { vids.forEach((v) => v.classList.toggle('on', v === el)); };
+  function play() {
+    wanted = true; player.classList.add('started'); askRanges();
+    if (cur < 0) { seek(startAt, true); return; }
+    if (now() >= TOTAL - 0.6) { seek(0, true); return; }        // after the end, play starts the film again
+    const p = A().play(); if (p) p.catch(onPlayError);
+    if (!primed) prime();
+    keepAwake(true); paint();
+  }
+  function pause() { wanted = false; vids.forEach((v) => v.pause()); keepAwake(false); paint(); }
+  const toggle = () => (isPlaying() ? pause() : play());
+  function prime() {                                         // a phone lets each video element play sound only after a tap
+    primed = true;
+    const n = cur + 1; if (n >= PARTS.length) return;
+    const b = B(); load(b, n);
+    const p = b.play(); b.pause(); if (p) p.catch(() => {});
+  }
+  function seek(t, go = wanted) {
+    askRanges();
+    t = Math.max(0, Math.min(TOTAL - 0.2, t));
+    const i = partAt(t), off = t - PARTS[i].t;
+    hideNotice();
+    if (i !== cur) {
+      const old = A();
+      if (B().dataset.part === String(i)) { act = 1 - act; old.pause(); }
+      else { old.pause(); load(old, i); }
+      cur = i; show(A());
+    }
+    at(A(), off);
+    if (go) {
+      wanted = true; player.classList.add('started');
+      const p = A().play(); if (p) p.catch(onPlayError);
+      if (!primed) prime();
+      keepAwake(true);
+    }
+    paint();
+  }
+  function advance() {
+    if (cur + 1 >= PARTS.length) { pause(); return; }
+    const old = A(), nx = B();
+    load(nx, cur + 1);
+    if (nx.currentTime > 0.01) { try { nx.currentTime = 0; } catch (e) {} }
+    nx.muted = old.muted; nx.volume = old.volume;
+    act = 1 - act; cur += 1;
+    const flip = () => { show(nx); old.pause(); };
+    if (nx.readyState >= 2) flip(); else nx.addEventListener('playing', flip, { once: true });
+    if (wanted) { const p = nx.play(); if (p) p.catch(onPlayError); }
+  }
+  function onPlayError(e) {
+    if (e && e.name === 'AbortError') return;                // a pause or a new source cut it short: not a failure
+    if (e && e.name === 'NotAllowedError') { wanted = false; player.classList.remove('started'); paint(); }
+  }
+  vids.forEach((v) => {
+    v.addEventListener('ended', () => { if (v === A()) advance(); });
+    v.addEventListener('waiting', () => { if (v === A()) $('spin').hidden = false; });
+    v.addEventListener('playing', () => { if (v === A()) $('spin').hidden = true; });
+    v.addEventListener('seeked', () => {
+      const want = v.dataset.want === undefined || v.dataset.want === '' ? null : +v.dataset.want; v.dataset.want = '';
+      // a seek that landed far from where it was sent: the server would not give the bytes, so play this part from memory
+      if (want !== null && want > 0.5 && Math.abs(v.currentTime - want) > 1.5 && !fromMemoryBlocked && !v.currentSrc.startsWith('blob:')) { ranges = false; inMemory(v, +v.dataset.part, want); return; }
+      if (v === A() && v.readyState >= 3) $('spin').hidden = true;
+    });
+    v.addEventListener('canplay', () => { if (v === A()) $('spin').hidden = true; });
+    v.addEventListener('error', () => {
+      if (!v.dataset.part) return;
+      const i = +v.dataset.part;
+      if (v.currentSrc.startsWith('blob:')) {                  // this page may not play from memory: back to the file's address
+        fromMemoryBlocked = true; for (const u of whole.values()) URL.revokeObjectURL(u); whole.clear();
+        v.dataset.part = ''; load(v, i);
+        if (v === A() && wanted) { const p = v.play(); if (p) p.catch(onPlayError); }
+        return;
+      }
+      if (v === A()) { err = now(); $('spin').hidden = true; showNotice('This part of the film did not load. Check the connection, then try again.'); }
+    });
+  });
+  function showNotice(t) { $('noticeText').textContent = t; $('notice').hidden = false; }
+  function hideNotice() { $('notice').hidden = true; }
+  $('retry').addEventListener('click', () => {
+    const t = err ?? now(); err = null;
+    vids.forEach((v) => { v.removeAttribute('src'); v.dataset.part = ''; v.load(); });
+    cur = -1; startAt = t; seek(t, true);
+  });
+
+  // each frame: change parts on time, and start loading the next part half a minute before it is needed
+  function tick() {
+    if (cur >= 0) {
+      const el = A(), p = PARTS[cur];
+      if (wanted && !el.paused && (el.ended || el.currentTime >= p.d - 0.04)) advance();
+      else if (el.currentTime > p.d - 30 && cur + 1 < PARTS.length) load(B(), cur + 1);
+    }
+    paint();
+    requestAnimationFrame(tick);
+  }
+
+  // ---- what the viewer sees
+  const seekEl = $('seek'), track = $('track');
+  CH.forEach((c) => { if (c.t > 0) { const k = document.createElement('div'); k.className = 'tick'; k.style.left = (c.t / TOTAL * 100) + '%'; track.appendChild(k); } });
+  let lastChap, lastLine = -1, lastSec = -1, lastPlaying = null;
+  function paint() {
+    const t = dragT ?? now(), f = Math.min(1, t / TOTAL) * 100, c = chapterAt(t);
+    $('fill').style.width = f + '%'; $('thumb').style.left = f + '%';
+    if (Math.floor(t) !== lastSec) {
+      lastSec = Math.floor(t);
+      $('time').innerHTML = `${fmt(t)} <span>/ ${fmt(TOTAL)}</span>`;
+      seekEl.setAttribute('aria-valuenow', String(lastSec));
+      seekEl.setAttribute('aria-valuetext', `${fmt(t)}${c ? ', ' + c.label : ''}`);
+    }
+    if (cur >= 0) {
+      const el = A(); let end = 0;
+      for (let i = 0; i < el.buffered.length; i++) if (el.buffered.start(i) <= el.currentTime + 0.5) end = Math.max(end, el.buffered.end(i));
+      $('buf').style.width = Math.min(100, (PARTS[cur].t + end) / TOTAL * 100) + '%';
+    }
+    const playing = isPlaying();
+    if (playing !== lastPlaying) {
+      lastPlaying = playing;
+      $('playIcon').setAttribute('d', playing ? 'M6.5 5h4v14h-4zM13.5 5h4v14h-4z' : 'M7 4.5v15l12.5-7.5z');
+      $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    }
+    if (c !== lastChap) {
+      lastChap = c; $('chap').textContent = c ? c.label : '';
+      document.querySelectorAll('.chapters button').forEach((b) => b.setAttribute('aria-current', String(!!c && b.dataset.t === String(c.t))));
+    }
+    if (cur >= 0) {
+      let li = -1; for (let i = 0; i < LINES.length; i++) if (LINES[i].t <= t + 0.05) li = i;
+      if (li !== lastLine) {
+        const a = document.getElementById('L' + lastLine); if (a) a.classList.remove('now');
+        const b = document.getElementById('L' + li); if (b) b.classList.add('now');
+        lastLine = li;
+      }
+    }
+  }
+  function paintMute() {
+    const muted = vids[0].muted || vids[0].volume === 0;
+    $('muteIcon').setAttribute('d', muted ? 'M4 9v6h4l5 4V5L8 9H4zm11.6.2 1.4-1.4 2.2 2.2 2.2-2.2 1.4 1.4-2.2 2.2 2.2 2.2-1.4 1.4-2.2-2.2-2.2 2.2-1.4-1.4 2.2-2.2z'
+      : 'M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z');
+    $('mute').setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+  }
+
+  // the seek bar: drag or select anywhere; the label shows the time and chapter under the pointer
+  const fracAt = (x) => { const r = track.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); };
+  const tipAt = (x) => {
+    const fr = fracAt(x), t = fr * TOTAL, c = chapterAt(t), tip = $('tip');
+    tip.hidden = false; tip.textContent = `${fmt(t)}${c ? ' · ' + c.short : ''}`;
+    const r = track.getBoundingClientRect(), w = tip.offsetWidth / 2; tip.style.left = Math.min(r.width - w, Math.max(w, fr * r.width)) + 'px';
+  };
+  seekEl.addEventListener('pointermove', (e) => { tipAt(e.clientX); if (dragT !== null) { dragT = fracAt(e.clientX) * TOTAL; paint(); } });
+  seekEl.addEventListener('pointerleave', () => { if (dragT === null) $('tip').hidden = true; });
+  seekEl.addEventListener('pointerdown', (e) => { seekEl.setPointerCapture(e.pointerId); seekEl.classList.add('drag'); dragT = fracAt(e.clientX) * TOTAL; tipAt(e.clientX); paint(); });
+  seekEl.addEventListener('pointerup', () => { if (dragT === null) return; const t = dragT; dragT = null; seekEl.classList.remove('drag'); $('tip').hidden = true; seek(t, wanted || cur < 0); });
+  seekEl.addEventListener('pointercancel', () => { dragT = null; seekEl.classList.remove('drag'); $('tip').hidden = true; paint(); });
+  seekEl.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -5, ArrowRight: 5, PageDown: -60, PageUp: 60 }[e.key];
+    if (step) { e.preventDefault(); seek(now() + step); }
+    else if (e.key === 'Home') { e.preventDefault(); seek(0); }
+    else if (e.key === 'End') { e.preventDefault(); seek(TOTAL - 1); }
+  });
+
+  $('big').addEventListener('click', play);
+  $('play').addEventListener('click', toggle);
+  $('screen').addEventListener('click', (e) => { if (e.target.tagName === 'VIDEO') toggle(); });   // a tap on the picture plays or pauses
+  $('mute').addEventListener('click', () => {
+    const m = !vids[0].muted; vids.forEach((v) => { v.muted = m; });
+    if (!m && vids[0].volume === 0) { vids.forEach((v) => { v.volume = 1; }); $('vol').value = '1'; }
+    paintMute();
+  });
+  $('vol').addEventListener('input', (e) => { const v = +e.target.value; vids.forEach((x) => { x.volume = v; x.muted = v === 0; }); paintMute(); });
+  const isFs = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (!(player.requestFullscreen || player.webkitRequestFullscreen) || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) $('fs').hidden = true;
+  $('fs').addEventListener('click', () => {
+    try {
+      if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else { const r = (player.requestFullscreen || player.webkitRequestFullscreen).call(player); if (r && r.catch) r.catch(() => {}); }
+    } catch (e) {}
+  });
+  const fsPaint = () => {
+    $('fsIcon').setAttribute('d', isFs() ? 'M9 4v5H4V7h3V4h2zm6 0h2v3h3v2h-5V4zM4 15h5v5H7v-3H4v-2zm11 0h5v2h-3v3h-2v-5z'
+      : 'M4 9V4h5v2H6v3H4zm10-5h6v5h-2V6h-4V4zM6 15v3h3v2H4v-5h2zm12 0h2v5h-5v-2h3v-3z');
+    $('fs').setAttribute('aria-label', isFs() ? 'Leave full screen' : 'Full screen');
+  };
+  document.addEventListener('fullscreenchange', fsPaint); document.addEventListener('webkitfullscreenchange', fsPaint);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target === seekEl && /Arrow|Page|Home|End/.test(e.key)) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ' || k === 'k') { if (k === ' ' && e.target.closest('button, summary')) return; e.preventDefault(); toggle(); }
+    else if (k === 'arrowleft' || k === 'j') { if (cur >= 0) { e.preventDefault(); seek(now() - (k === 'j' ? 10 : 5)); } }
+    else if (k === 'arrowright' || k === 'l') { if (cur >= 0) { e.preventDefault(); seek(now() + (k === 'l' ? 10 : 5)); } }
+    else if (k === 'm') $('mute').click();
+    else if (k === 'f' && !$('fs').hidden) $('fs').click();
+  });
+
+  // the screen stays awake while the film plays, where the browser allows it
+  let lock = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !lock && navigator.wakeLock && document.visibilityState === 'visible') { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+      else if (!on && lock) { await lock.release(); lock = null; }
+    } catch (e) { lock = null; }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isPlaying()) keepAwake(true); });
+
+  // ---- chapters and transcript
+  const list = $('chapters');
+  CH.forEach((c) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.dataset.t = String(c.t);
+    b.innerHTML = '<span class="t"></span><span class="n"></span><span class="s"></span>';
+    b.querySelector('.t').textContent = fmt(c.t); b.querySelector('.n').textContent = c.label; b.querySelector('.s').textContent = c.sub;
+    b.addEventListener('click', () => {
+      if (c.n) { try { history.replaceState(null, '', '#chapter-' + c.n); } catch (e) {} }
+      seek(c.t, true); player.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    li.appendChild(b); list.appendChild(li);
+  });
+  const box = $('lines'); let sec;
+  LINES.forEach((x, i) => {
+    const c = chapterAt(x.t);
+    if (c !== sec) { sec = c; const h = document.createElement('h3'); h.textContent = c ? c.label : ''; box.appendChild(h); }
+    const row = document.createElement('div'); row.className = 'line'; row.id = 'L' + i;
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = fmt(x.t); b.setAttribute('aria-label', `Play from ${fmt(x.t)}`);
+    b.addEventListener('click', () => { seek(x.t, true); player.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+    const p = document.createElement('p'); p.textContent = x.text;
+    row.append(b, p); box.appendChild(row);
+  });
+
+  // a link that names a chapter (#chapter-5) starts the film there
+  function fromHash() {
+    const m = /^#chapter-(\d{1,2})$/.exec(location.hash), c = m && CH.find((x) => x.n === +m[1]);
+    if (!c) return;
+    if (cur < 0) { startAt = c.t; $('bigLabel').textContent = `Play from ${c.short} · ${fmt(c.t)}`; paint(); }
+    else seek(c.t);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash(); paintMute();
+  requestAnimationFrame(tick);
+})();
+</script>

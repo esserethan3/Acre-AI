@@ -29,9 +29,13 @@ the film's own summary of the instruments just shown, and say so; they are not a
 | `stage.html`, `stage.js` | The stage: `seek(scene, t, cues, T, durs)` draws a scene at an exact time (panes with moving cameras and highlights, cards, drawings, the 3D flyover from the earlier film). A new drawing waits for its rasters before the frame is taken. |
 | `voice.py` | Kokoro (`af_heart`), one wav a line; a line whose spoken text is unchanged keeps its audio. |
 | `timeline.py` | Lays the lines on the clock from the voice's durations: a lead, a gap between lines, a tail. |
+| `share/share.py` | The copy to send (CRF 24, a keyframe in every pause between spoken lines) and, cut from it without encoding again, the parts for the player page: each part under 13.5 MB, each opening on a pause. |
+| `share/build_page.py`, `share/page.template.html` | The player page: the parts played as one film (two video elements take turns; one seek bar with the chapters marked), the chapters and the transcript, a `#chapter-N` link that starts at a chapter. A server that will not answer byte ranges gets the part fetched whole. |
 
 The recorder (`../hcranch/record.js`), the assembler (`../ctx/assemble.py`, 1920×1080 with the caption band, soft
-captions and MP4 chapters) and the transcript (`../ctx/transcript.py`) are shared with the earlier films.
+captions and MP4 chapters) and the transcript (`../ctx/transcript.py`) are shared with the earlier films. The recorder
+captures device pixels (Playwright's screenshot: 1920×972 for the 1600×810 stage at 1.2) and stops if a probe frame comes
+out any other size; CDP's own capture call returned the CSS size here, which the assembler would have scaled up.
 
 ## Reproduce
 
@@ -49,6 +53,9 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory $S/build &
 node ../hcranch/record.js http://127.0.0.1:8765/stage.html $S/take/timeline.json $S/take
 ACRE_VIDEO_AUDIO=$S/audio ACRE_VIDEO_NARRATION=$S/build/narration.json python3 ../ctx/assemble.py $S/take $S/out acre-ai-developer-demonstration main
 python3 ../ctx/transcript.py $S/out acre-ai-developer-demonstration $S/build/narration.json
+python3 share/share.py $S/out acre-ai-developer-demonstration $S/out/narration.wav $S/share
+python3 share/build_page.py $S/share $S/out --poster $S/take 40
+# publish $S/share/index.html as an Artifact with poster.jpg and v/p*.mp4 as its files (15 MB a file, 64 MB a publish)
 ```
 
 `$S/api` holds the portal payloads the film reads (the Burnet site and water desk, the geometry and encumbrances, the

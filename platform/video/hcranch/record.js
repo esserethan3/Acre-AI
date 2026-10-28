@@ -23,11 +23,19 @@ const fs = require('fs'), path = require('path');
   await page.waitForFunction(() => window.__ready || window.__error, null, { timeout: 180000 });
   const err = await page.evaluate(() => window.__error);
   if (err) { console.error('stage failed:', err); process.exit(1); }
-  const cdp = await ctx.newCDPSession(page);
-  const shot = async (file) => {
-    const r = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92, fromSurface: true, captureBeyondViewport: false });
-    fs.writeFileSync(file, Buffer.from(r.data, 'base64'));
-  };
+  // Playwright's screenshot keeps the device pixels: 1920x972 for the 1600x810 stage at 1.2. CDP's
+  // Page.captureScreenshot returned the CSS size (1600x810) here, which the assembler then had to scale up.
+  const shot = async (file) => { await page.screenshot({ path: file, type: 'jpeg', quality: 92 }); };
+  const W = Math.round(1600 * 1.2), H = Math.round(810 * 1.2);
+  const probe = await page.screenshot({ type: 'jpeg', quality: 50 });
+  let pw = 0, ph = 0;                                         // the JPEG's own frame size, from its SOF marker
+  for (let i = 2; i < probe.length - 9;) {
+    if (probe[i] !== 0xFF) { i++; continue; }
+    const m = probe[i + 1];
+    if (m >= 0xC0 && m <= 0xC3) { ph = probe.readUInt16BE(i + 5); pw = probe.readUInt16BE(i + 7); break; }
+    i += 2 + probe.readUInt16BE(i + 2);
+  }
+  if (pw !== W || ph !== H) { console.error(`screenshots come out ${pw}x${ph}, not ${W}x${H}: the film would be scaled up`); process.exit(1); }
   const lines = {};
   for (const l of tl.lines) (lines[l.scene] = lines[l.scene] || []).push(l);
   const frames = [];

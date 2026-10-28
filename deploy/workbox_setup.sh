@@ -52,7 +52,7 @@ echo "python $(python3 -V 2>&1 | cut -d' ' -f2) · tesseract $(tesseract --versi
 cat <<EOF
 
 Set up. Next, in this window:
-  cd $REPO && claude                      # sign in to your Claude account when it asks, then type /exit
+  source ~/.bashrc; cd $REPO && claude    # sign in to your Claude account when it asks, then type /exit
   tmux new -s claude -c $REPO 'claude remote-control'
 Then press Ctrl-b and then d to leave it running, and close the window. A Claude session can now ask to use the
 folder "$(basename "$REPO")" on this machine (you approve each request in the Claude app). After a restart of the

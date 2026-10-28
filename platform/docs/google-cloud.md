@@ -38,7 +38,7 @@ sudo apt-get update -qq && sudo apt-get install -y -qq gh
 gh auth login          # GitHub.com, HTTPS, log in with a web browser: enter the code it shows at github.com/login/device
 gh repo clone esserethan3/Acre-AI -- --branch claude/real-estate-scoring-platform-ncahlg
 bash ~/Acre-AI/deploy/workbox_setup.sh
-cd ~/Acre-AI && claude                                  # sign in to Claude, then /exit
+source ~/.bashrc; cd ~/Acre-AI && claude                # sign in to Claude, then /exit
 tmux new -s claude -c ~/Acre-AI 'claude remote-control'  # Ctrl-b then d leaves it running
 ```
 

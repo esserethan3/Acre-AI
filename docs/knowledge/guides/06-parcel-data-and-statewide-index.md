@@ -1,0 +1,124 @@
+# Parcels: where the 12 million records come from, how they are kept, and the statewide index
+
+Every product in Acre AI starts from the parcel roll — one record per appraisal account, with a location, acreage,
+values and ownership class. Sources: `README.md`, `platform/docs/free-parcel-data.md`, `platform/docs/texas-data-sources.md`,
+`docs/data-licensing.md`, and the docstrings of `txgio_pull.py`, `platform/bulk/{statewide_pull,cad_service_pull,cadio,
+counties,county_audit,county_repair,acres_repair,deficit_repair,parcel_recover,roll_diff,enrichment_snapshot,build_index,
+build_tiles,large_tracts,rings_bulk,zonal_slope_bulk}.py` and `platform/etl/{stratmap_convert,county_inventory,
+county_reconcile,load_cad_local}.py`.
+
+## The source: TxGIO StratMap Land Parcels (free, statewide)
+
+TxGIO (formerly TNRIS) publishes StratMap "Land Parcels" as free per-county downloads: the appraisal districts' rolls
+joined to geometry in one common schema. The live map service is query-disabled, but the bulk download is open.
+- 41 columns, including `Prop_ID` (the key — `GEO_ID` is only 71.7% filled), `OWNER_NAME` (97.0%), `LEGAL_AREA`,
+  `GIS_AREA`, `LEGAL_DESC` (86.8%), `LAND_VALUE`/`IMP_VALUE`/`MKT_VALUE` (100%), `SITUS_ADDR` (99.2%), `MAIL_*`,
+  `DATE_ACQ`, `FIPS`, `COUNTY`, `TAX_YEAR`, `YEAR_BUILT` (44.5%).
+- Merged statewide once: 13,342,667 rows from 252 county ZIPs (11.2 GB as GeoPackage); Delta County failed on repeated
+  connection resets at that time.
+- Licence: TxGIO calls its downloadable data public domain; the county appraisal rolls are the underlying public
+  record. Raw owner names, mailing addresses and legal descriptions are **never redistributed** — they stay in the
+  gitignored county files, and everything served (index, tiles, portal, films) carries ownership *flags* only.
+
+## The county files (`cad_local/<County>.json`, gitignored)
+
+`txgio_pull.py <County>` (needs fiona/GDAL) or `platform/bulk/statewide_pull.py --all` (pure Python through
+`platform/etl/stratmap_convert.py`, because GDAL has no wheels on the operator's Python 3.14 machine) downloads a county,
+converts it, deletes the ZIP and moves on (~9.4 GB of ZIPs for the state). Records are keyed by APN in a **dotted field
+format** the engine reads directly:
+
+- `parcel.*` — acreage (`parcel.gross_acres`), centroid, land value, every field the intake passes stamp (see
+  `07-intake-passes.md`).
+- `ownership.*` — derived flags: entity, out-of-state, owner-occupied, public owner, owner on record, holding class,
+  tenure (years held, with its basis and bounds).
+- `location.lat` / `location.lon`.
+- `_owner`, `_situs`, `_legal` — the raw private fields, which never leave the file.
+
+**Never overwrite an enriched county.** A county file carries hours of public-source work that is not in StratMap
+(flood shares, slope, wells, roads, boundaries…). `statewide_pull` skips existing files unless `--force` names them.
+`cadio.py` is the only way the tools write: temp file + fsync + atomic `os.replace`, and it refuses a write when the
+file changed underneath (two passes on one county lose nothing; a collision costs a re-run). `counties.py` holds the
+254-county roster and checks what is actually on disk (it caught a ledger file being screened as a "county" and Donley
+missing from every `--all` run).
+
+Other parcel sources, written **beside** the StratMap file and never merged silently:
+- `platform/bulk/cad_service_pull.py` — an appraisal district's own published ArcGIS service where one exists
+  (current, complete, land/improvement split: Gillespie CAD publishes 32,429 records against 11,954 in the StratMap
+  copy) → `<County>.cad_service.json`. This is the district's own public API, not scraping.
+- Appraisal districts' certified roll exports (`platform/etl/taxroll_import.py`) → `<County>.taxroll.json` — exemptions,
+  homestead, open-space (1-d-1) appraisal; see `14-tax-roll-and-delinquency.md`.
+- `platform/etl/regrid_pull.py` — the converter for a purchased Regrid county export. **The Regrid subscription was
+  cancelled and every Regrid-derived file (Burnet) was destroyed on 2026-10-09** (uploads found later were destroyed on
+  2026-10-12); Burnet is out of the index until rebuilt from StratMap.
+
+## Repairs that were measured, not assumed
+
+| Problem found | Tool | What it does |
+|---|---|---|
+| 51 of 254 counties publish `GIS_AREA` in Web Mercator, overstating acreage 30% (Rio Grande) to 53% (Panhandle) | `acres_repair.py` | Multiplies by cos²(latitude) locally — median 1.0001× true area on 4,622 Karnes parcels (vs 1.3047× before) |
+| The first converter kept only the last row per key (`out[apn] = row`): Comanche lost 16.5% of its parcels | `deficit_repair.py`, `parcel_recover.py` | Re-converts into a scratch file and **adds** the missing keys without touching stamped parcels |
+| Parcels filed under a county that does not contain them | `county_shapes.py`, `county_audit.py`, `county_repair.py` | Containment against `data/boundaries/tx_counties.geojson` (built by `build_county_bounds.py` at containment resolution) with slack for the layer's simplification and bbox-midpoint centroids; stamps `parcel.county_offset_m`, `parcel.county_geom` and quarantines geometry-only shells — never concludes a stray "belongs" to another county |
+| A county's acreage does not add up to the county | `acreage_audit.py` | Sums parcel acreage against the county's area |
+| Two parcel sources disagree | `platform/etl/county_inventory.py`, `county_reconcile.py`, `candidate_dispositions.py` | One inventory per county with every acreage measure kept side by side; records in one source and not the other matched by polygon |
+
+## Changes in the roll over time (`roll_diff.py`)
+
+Texas does not disclose sale prices, so the roll's own changes are among the few observable market signals. The pass
+downloads an older StratMap vintage (2024) into a scratch directory and stamps, on the current roll: `parcel.roll_prev`,
+`roll_new` (a split, plat or renumbering), `roll_owner_changed` (owner names normalised for case, punctuation, ET UX /
+ET AL / TRUSTEE / JR and word order), `roll_acres_prev` (where acreage moved), plus new accounts and turnover within a
+mile. `roll_map.py` / `roll_page.py` aggregate it into "Where the Roll Is Moving" — a map nobody can read a parcel off.
+
+## Boundaries (polygons)
+
+Most work runs on centroids; polygons are recovered where the product needs them: `rings_bulk.py` (StratMap boundaries
+for parcels that need them), `geom_bulk.py` (boundaries for value-screen leads), `large_tracts.py` (every Texas tract
+of 500+ acres with its boundary — 92,026 tracts by any acreage measure, `data/inventory/statewide_large_tracts.csv.gz`),
+`platform/portal/outline.py` (one parcel's polygon on demand from TxGIO's statewide layer) and `outline_bulk.py` (a list
+of parcels measured on their own outlines with the portal's geometry module). `zonal_slope_bulk.py` takes the 3DEP slope
+inside each polygon (model dsl-2).
+
+## The statewide index (`cad_local/index/<County>.parquet`)
+
+`platform/bulk/build_index.py` copies every parcel's engine fields into one Parquet file per county so a statewide
+screen reads only the columns it names (DuckDB) instead of walking 253 county files: **12,122,481 parcels in 253
+counties, 248 engine fields each** (README; before the Burnet purge). Columns: apn, county, lon, lat, the ownership
+flags and every `parcel.*` field the passes stamped, plus the develop-lots score columns (`score.dsl*`, from
+`strategyscore.index_fields`) so the search ranks on exactly the number the site page shows. Owner names, addresses and
+legal descriptions are **not** in the index. `--stale` rebuilds only the counties whose file is newer than their index
+entry; `.meta.json` records the column set, type rule, counts and when each county was indexed. A half-rebuilt index
+is never read as a whole one.
+
+Downstream of the index:
+- `criteria.py` — the plain-language funnel (about a second statewide).
+- the portal's search, site pages and monitor (`11-portal.md`).
+- `build_tiles.py` → `cad_local/tiles/parcels.pmtiles`: every parcel of an acre or more as points with compact popup
+  fields (acres, city/ETJ, tenure, special appraisal, nearest HV line and kV, floodplain and floodway shares, freeway
+  exit and rail miles, land value per acre, water and sewer CCN, protected-area kind), zooms 5–13 by tippecanoe, read by
+  byte range with no tile server.
+
+The system of record stays the county files; the PostGIS path (`platform/etl/load_cad_local.py` → `parcels`,
+`score_to_db.py` → `parcel_scores`, `export_scored.py` → the map) loads a county at a time and is the older route
+(`platform/RUN.md`).
+
+## Headline numbers and their dates
+
+| Figure | As of | Source |
+|---|---|---|
+| 12,122,481 parcels, 253 counties, 248 fields in the index | 2026-09 (before the 2026-10-09 Burnet purge) | README, platform/README |
+| 12,122,482 parcels in `cad_local/`, 254 counties | 2026-09-02 | data-intake-plan.md |
+| 12,461,694 parcels in the local index after the deficit repairs | 2026-09-21 | data/deeds/coverage.json |
+| 63.8% of parcels inside a water CCN, 42.7% inside a sewer CCN (12,121,440 measured) | 2026-09-02 | data-intake-plan.md |
+| Assessed land value on 72% of parcels | 2026-09-02 | data-intake-plan.md |
+
+## Commands
+
+```bash
+python3 txgio_pull.py Comal                                  # one county → cad_local/Comal.json (fiona)
+python3 platform/bulk/statewide_pull.py --all                # every county, pure Python, never overwrites an enriched file
+python3 platform/bulk/build_index.py --stale                 # refresh the index after any pass
+python3 platform/bulk/build_index.py --status
+python3 platform/bulk/county_audit.py --classes              # misfiled parcels, segmented by evidence
+python3 platform/bulk/roll_diff.py --county Llano            # roll changes since the 2024 vintage
+python3 platform/bulk/build_tiles.py                         # the PMTiles archive for the portal map
+```

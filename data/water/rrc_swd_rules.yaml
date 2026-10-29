@@ -22,6 +22,31 @@ documents:
     date: "undated web page; the area shapefiles it links are dated December 2022 (NCR, Gardendale) and January 2022 (Stanton)"
     url: "https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/injection-storage-permits/oil-and-gas-waste-disposal/injection-disposal-permit-procedures/seismicity-review/seismicity-response/"
     read_on: "2026-10-29"
+  ncr_olrp_2022_12_09:
+    title: "Northern Culberson-Reeves Seismic Response Area — Operator-Led Response Plan (revised)"
+    date: "2022-12-09"
+    url: "https://www.rrc.texas.gov/media/isrdwzb5/ncr_sra_olrp_20221212.pdf"
+    sha256: "f735ee8dc7adcbf666bf7abd2c333710efbd5f41c39292b6495945af3dcf3b0c"
+    read_on: "2026-10-29"
+  stanton_olrp_2022_05_15:
+    title: "Stanton Seismic Response Area — Operator-Led Response Plan (final v2)"
+    date: "2022-05-15"
+    url: "https://www.rrc.texas.gov/media/wujdkr20/stanton-olrp_final_v2.pdf"
+    sha256: "c5a8755ff15fb4c95667a8f963ec1afa8f9a64c1645adc3e4b8f97b97e07e04f"
+    read_on: "2026-10-29"
+    note: "the page also links a Stanton map dated 2024-04-17 and titled an OLRP update, and 2024 lists of deep and shallow wells; no 2024 plan text was found there, so this is the plan read"
+  gardendale_orp_2023_08_18:
+    title: "Gardendale Seismic Response Area — Range Hill Extension Operator Response Plan (revised)"
+    date: "2023-08-18"
+    url: "https://www.rrc.texas.gov/media/mijltmkn/gardendale-operator-led-response-plan-revised.pdf"
+    sha256: "1dc83b4b2d15ca563be5b40912fe43355762b54f69f2ba8add12e01fef497827"
+    read_on: "2026-10-29"
+  rrc_response_plan_2022_01_31:
+    title: "Response Plan to Seismic Events in Texas (RRC staff operating guideline)"
+    date: "2022-01-31"
+    url: "https://www.rrc.texas.gov/media/buhgzt0o/2022-01-31_seismic_response_sog_final.pdf"
+    sha256: "676179160e5687eda4be21a970e8edef7e0010d1c9e95e584d41bd5963bed9e3"
+    read_on: "2026-10-29"
 rules:
   effective:
     value: "2025-06-01"
@@ -93,8 +118,114 @@ rules:
     quote: "the Seismicity Response page names these three areas and links their shapefiles and operator-led response plans"
     document: seismicity_response_page
     geometry: "data/overlays/sra.geojson (build_sra.py)"
+seismic_response_area_plans:
+  # What each area's response plan does, quoted. Operators the plans name are not carried. A plan's ring limits apply
+  # to the wells it lists or to new applications as it says; the screen reports them, never applies them to a parcel.
+  general:
+    document: rrc_response_plan_2022_01_31
+    significant_event:
+      value: "an earthquake of M3.5 or more, by USGS or TexNet"
+      quote: "an SES is defined as a seismic event of magnitude (M) greater than or equal to 3.5, as determined by the USGS and/or TexNet."
+    operators_reply_days:
+      value: 90
+      quote: "Operators will have 90 days to offer alternative solutions to the curtailment plans."
+  "Northern Culberson-Reeves":
+    document: ncr_olrp_2022_12_09
+    shallow_or_deep:
+      value: "shallow above the base of the Wolfcamp Formation, deep below it"
+      quote: "Shallow SWD well: A disposal well permitted and completed above the base of the Wolfcamp Formation."
+    new_deep_permits:
+      value: "not approved administratively"
+      quote: "RRC staff will not administratively approve new deep disposal permit applications in the NCR SRA."
+    new_shallow_permits_within_4_5_km:
+      value: "considered under current guidelines since January 1, 2023"
+      quote: "After January 1, 2023, RRC staff will consider new shallow SWD permit applications that are less than 4.5 km. of an actionable earthquake catalog event in a manner that is consistent with current RRC permitting guidelines."
+    existing_shallow_schedule:
+      value: [[4.5, 10000], [9.08, 20000]]
+      units: "km from the nearest actionable M3.5+ event, bbl/day"
+      quote: "Operators will limit existing SWD permits that are located within 4.5 km of a 3.5M+ earthquake as of 10/22/2021 to 10,000 bbl/day before September 1, 2022. ... Operators will limit existing SWD permits more than 4.5 km and less than 9.08 km of a 3.5M+ earthquake as of 10/22/2021 to 20,000 bbl/day before September 1, 2022. ... SWD permits in the SRA and more than 9.08 km from a M3.5+ earthquake are not limited by this schedule; existing permit conditions apply."
+    after_a_future_m4_5_shallow:
+      value: "shallow wells within 4.5 km of it cut to half their base volume for 18 months"
+      quote: "operators of shallow SWD wells within 4.5 km of the 4.5M+ earthquake will reduce the individual well injection rate to 50% of the shallow SWD base volume as of the time of the 4.5M+ earthquake."
+    after_a_future_m4_5_deep:
+      value: "deep wells inside the 9 km boundary shut in for 24 months"
+      quote: "Should a future 4.5M+ event occur within the 9 km. boundary identified on December 9, 2022, deep wells within the 9 km. boundary will shut in for 24-months from the date of the event."
+    deep_community_target_bbl_day:
+      value: 210000
+      quote: "Participating Deep SWD operators agree to achieve an SRA Community Volume Target of at least 210,000 bbl/day 03/31/2023, which is a decrease from 504,000 BWPD in August 2020."
+    actionable_catalog:
+      note: "the plan's Table 1, the TexNet M3.5+ events its shallow schedules measure from: [event id, date, magnitude, latitude, longitude (WGS84)]"
+      events:
+      - [texnet2021uklz, "2021-10-18", 3.5, 31.5578, -104.1535]
+      - [texnet2021twgf, "2021-10-10", 3.8, 31.6053, -104.5013]
+      - [texnet2021tiop, "2021-10-03", 4.0, 31.7056, -104.0239]
+      - [texnet2021tibk, "2021-10-02", 3.6, 31.7094, -104.0007]
+      - [texnet2021tbrx, "2021-09-29", 4.2, 31.6726, -104.3795]
+      - [texnet2021sqtx, "2021-09-23", 4.3, 31.5931, -104.0034]
+      - [texnet2021sitf, "2021-09-18", 4.1, 31.5968, -104.0008]
+      - [texnet2021rxcl, "2021-09-12", 3.8, 31.6127, -104.2348]
+      - [texnet2021rqlj, "2021-09-08", 4.3, 31.6717, -104.3774]
+      - [texnet2021rgbn, "2021-09-03", 4.3, 31.6653, -104.4002]
+      - [texnet2021rbeo, "2021-08-31", 3.5, 31.6712, -104.4105]
+      - [texnet2021pklq, "2021-08-08", 3.5, 31.6509, -104.2822]
+      - [texnet2021orfg, "2021-07-28", 4.3, 31.6087, -104.2582]
+      - [texnet2021milw, "2021-06-25", 4.4, 31.6639, -104.3709]
+      - [texnet2021mhkx, "2021-06-24", 3.6, 31.6775, -104.3669]
+      - [texnet2021mevv, "2021-06-23", 3.6, 31.6733, -104.4075]
+      - [texnet2021jxtg, "2021-05-22", 3.5, 31.6875, -104.2976]
+      - [texnet2021ifye, "2021-04-28", 3.5, 31.7254, -104.5739]
+      - [texnet2021iflj, "2021-04-27", 4.0, 31.6625, -104.3703]
+      - [texnet2021gjyn, "2021-04-01", 3.9, 31.6785, -104.3871]
+      - [texnet2021fqka, "2021-03-22", 3.9, 31.6779, -104.4038]
+      - [texnet2021fkpc, "2021-03-18", 3.5, 31.6734, -104.3995]
+      - [texnet2021fhjh, "2021-03-17", 4.5, 31.6543, -104.3573]
+      - [texnet2021ctzd, "2021-02-09", 4.0, 31.6649, -104.2729]
+      - [texnet2021csmp, "2021-02-08", 3.9, 31.6669, -104.376]
+      - [texnet2021csgf, "2021-02-08", 3.9, 31.7213, -104.3345]
+      - [texnet2021cfve, "2021-02-01", 3.7, 31.6752, -104.3989]
+      - [texnet2021cbrt, "2021-01-30", 3.5, 31.6758, -104.3839]
+      - [texnet2020vfxf, "2020-10-29", 4.0, 31.6682, -104.3125]
+      - [texnet2020vfaj, "2020-10-28", 3.9, 31.7022, -104.1297]
+      - [texnet2020svpi, "2020-09-24", 3.5, 31.6698, -104.3768]
+      - [texnet2020sknm, "2020-09-18", 3.7, 31.7038, -104.1337]
+      - [texnet2020jjxk, "2020-05-13", 3.6, 31.6461, -104.3059]
+      - [texnet2020gexe, "2020-03-29", 3.6, 31.7027, -104.0664]
+      - [texnet2020gcua, "2020-03-27", 3.5, 31.6978, -104.0747]
+      - [texnet2020galz, "2020-03-26", 4.9, 31.7025, -104.0521]
+      - [texnet2020fzzi, "2020-03-26", 4.1, 31.7099, -104.0414]
+      - [texnet2020dksu, "2020-02-18", 4.1, 31.708, -104.0511]
+      - [texnet2020cdbx, "2020-01-31", 3.8, 31.7035, -104.0338]
+      - [texnet2020cdby, "2020-01-31", 3.7, 31.7077, -104.0258]
+      - [texnet2019yqik, "2019-12-17", 3.5, 31.6237, -104.2013]
+      - [texnet2019vusa, "2019-11-07", 3.8, 31.659, -104.3049]
+  Stanton:
+    document: stanton_olrp_2022_05_15
+    rings_around:
+      value: "a seismogenic fault the plan draws only in its Figure 2, at 2, 4.54 and 9.08 km"
+      quote: "Inner OLRP boundary (Figure 2): A 2 km radius around the seismogenic fault ... Intermediate OLRP boundary (Figure 2): A 4.54 km radius around the seismogenic fault ... Outer OLRP boundary (Figure 2): A 9.08 km radius around the seismogenic fault"
+      not_placed: "the fault's line is not published as data, so which ring a place falls in is not computed here"
+    deep_by_ring:
+      value: "none within 2 km of the fault; 10,000 bbl/day a well to 4.54 km; 20,000 bbl/day to 9.08 km; unchanged beyond"
+      quote: "Deep disposal will be eliminated within the inner OLRP boundary by 11/15/2022 ... Deep disposal will be reduced to a volume ceiling of 10,000 bbl/day in all wells between the inner and intermediate OLRP boundaries by 11/15/2022 ... Deep disposal will be reduced to a volume ceiling of 20,000 bbl/day in all wells between the intermediate and outer OLRP boundaries by 11/15/2022"
+    deep_not_in_service:
+      value: "permitted deep wells not in service stay out of service"
+      quote: "Participating operators of existing deep SWD wells that have been permitted but are not in service (not drilled or not completed for or currently capable of injection) will not begin or return to fluid injection."
+    shallow:
+      value: "30,000 bbl/day or the permit, whichever is less, inside the plan's boundary"
+      quote: "Disposal volumes of all shallow SWD wells within the OLRP boundary will be limited to 30,000 bbl/day or to their maximum permitted disposal volume, whichever is the lesser of the two, by 11/15/2022"
+  Gardendale:
+    document: gardendale_orp_2023_08_18
+    range_hill_extension:
+      value: "the area grew by a 9.08 km radius around the M5.2 of December 16, 2022"
+      quote: "The Gardendale SRA was expanded to include a 9.08km radius around the 12/16/2022 seismic event"
+    deep:
+      value: "all deep disposal shut in"
+      quote: "Shut-in all deep SWD disposal."
+    shallow:
+      value: "curtailment lifted on August 4, 2023; permitted rates apply"
+      quote: "On August 4th the RRC lifted the volume curtailment of shallow SWD wells within the Gardendale SRA. Daily injection rates for shallow SWDs may return to the levels specified in their permits."
 not_read_here:
-  - "each Seismic Response Area's operator-led response plan, so no area's ring limits are encoded"
+  - "a 2024 Stanton plan text, if one exists: the page links a 2024 map titled an OLRP update but no plan text"
   - "the seismic guidelines the Permian review page links for areas of seismic concern"
   - "the February 2023 notice on bottomhole pressure monitoring and its December 2023 revision, and the December 2023 notice on daily reporting through TexNet, which the plan cites; the review page's own special conditions carry the TexNet reporting for permits granted under this review"
   - "the table of reservoir-pressure scores and daily volumes (MDIV) on the review page"

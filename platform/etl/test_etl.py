@@ -24743,7 +24743,7 @@ check(_swr["rules"]["permian_districts"]["value"] == ["7C", "8", "8A"] and _swr[
       and _swr["rules"]["seismic_review_km"]["value"] == [9.08, 25],
       "  the scope, the start date, the pressure ceiling and the seismic-review band are the documents' own")
 check("not_read" in _swr["rules"]["mdiv_method"] and _swr.get("not_read_here"),
-      "  and what was not read — the volume score table, the area plans — is said, not filled in")
+      "  and what was not read — the volume score table, any 2024 Stanton plan — is said, not filled in")
 check(_swd.district_of("Reeves") == "8" and _swd.district_of("Midland County") == "8",
       "a county's RRC district comes from the Commission's own UIC records")
 _swl = _slg.LINES["swd_screen"]({"location.lat": 31.64, "location.lon": -104.0, "parcel.county": "Reeves"})
@@ -24758,6 +24758,21 @@ check(_slg.LINES["swd_screen"]({"location.lat": 30.27, "location.lon": -98.40, "
       "  and is silent outside Districts 7C, 8 and 8A, or with no county to place it")
 check("swd_screen" in _pso.OILGAS_KEYS and _pso.clean_text(_swl) is None,
       "  and leaves the developer presentation, by key and by sentence")
+_swp = _swr.get("seismic_response_area_plans") or {}
+check(set(_swp) >= {"Northern Culberson-Reeves", "Stanton", "Gardendale"}
+      and all((_swr["documents"].get(v.get("document")) or {}).get("sha256") for v in _swp.values())
+      and all(r.get("quote") for v in _swp.values() for r in v.values() if isinstance(r, dict) and "value" in r),
+      "each Seismic Response Area's response plan is encoded from its own document, hashed, every value quoted")
+_swpt = json.dumps(_swp)
+check(not _re.search(r"(?i)chevron|coterra|cimarex|\bngl\b|\bbpx\b|diamondback|\bxto\b|crownquest|occidental|fasken", _swpt)
+      and len(_swp["Northern Culberson-Reeves"]["actionable_catalog"]["events"]) == 42,
+      "  no operator the plans name is carried, and the 42 earthquakes the NCR plan measures from are")
+check("approve no new deep disposal well administratively" in _swl and "from the nearest listed event" in _swl
+      and "its plan is not encoded here" not in _swl,
+      "  the screen says what the area's plan does for a new well, and how far the place is from the plan's listed events")
+check("is not placed here" in _swd.plan_text("Stanton", 0.0, 0.0) and "shut in all deep disposal" in _swd.plan_text("Gardendale", 0.0, 0.0)
+      and _swd.plan_text("Nowhere", 0.0, 0.0) == "",
+      "  a plan whose rings are drawn round a fault it only pictures says so rather than placing anyone in them")
 
 # ---------------------------------------------------------------- the districts' own rules on oilfield water
 # platform/docs/oilfield-water-from-held-data.md item 4: oilfield: blocks hand-encoded in district_rules.yaml, each answer

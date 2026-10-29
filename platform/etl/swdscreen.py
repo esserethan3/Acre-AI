@@ -5,7 +5,8 @@ meet under the Railroad Commission's 2025 Permian guidelines, read at render tim
                 Permian Basin Disposal Well Review page, each value with the words it rests on
     district    the county's RRC district, from the Commission's own UIC records (uic_wells.json.gz's meta, built from
                 each well's district code and its API county code); the guidelines reach Districts 7C, 8 and 8A only
-    seismic     inside a Seismic Response Area and which ring (data/overlays/sra.geojson), and the earthquakes within
+    seismic     inside a Seismic Response Area and which ring (data/overlays/sra.geojson), what that area's response plan
+                does (rrc_swd_rules.yaml's seismic_response_area_plans, quoted from each plan), and the earthquakes within
                 25 km (data/water/seismicity.json.gz) — the guidelines send an application within 9.08 to 25 km of
                 historical seismic events to seismic review
     disposal    what the disposal wells within 5 mi reported injecting (uic.py) — how heavily the formations around are
@@ -70,6 +71,40 @@ def split_of(county) -> dict:
     return next((v for n, v in table.items() if re.sub(r"[^a-z]", "", n.lower()) == k), {}) if k else {}
 
 
+def _km(lat, lon, la, lo) -> float:
+    import math
+    p1, p2 = math.radians(lat), math.radians(la)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lo - lon) / 2) ** 2
+    return 2 * 6371.0088 * math.asin(math.sqrt(a))
+
+
+def plan_text(area: str, lat, lon) -> str:
+    """What the area's response plan does, in the plan's terms; '' for an area with no plan encoded."""
+    plans = rules().get("seismic_response_area_plans") or {}
+    pl = plans.get(area) or {}
+    doc = (rules().get("documents") or {}).get(pl.get("document")) or {}
+    when = doc.get("date") or "undated"
+    if area == "Northern Culberson-Reeves" and pl:
+        ev = ((pl.get("actionable_catalog") or {}).get("events")) or []
+        near = min((_km(lat, lon, e[3], e[4]) for e in ev), default=None)
+        sched = (pl.get("existing_shallow_schedule") or {}).get("value") or [[4.5, 10000], [9.08, 20000]]
+        return (f"its response plan ({when}) has RRC staff approve no new deep disposal well administratively and weigh a "
+                f"new shallow one within {sched[0][0]:g} km of the plan's {len(ev)} listed M3.5+ earthquakes under current "
+                f"guidelines; existing shallow wells are held to {sched[0][1]:,} bbl/day within {sched[0][0]:g} km of one and "
+                f"{sched[1][1]:,} within {sched[1][0]:g} km"
+                + (f" — the centroid is {near:.1f} km from the nearest listed event" if near is not None else "")
+                + "; a future M4.5 or more inside the area's 9 km boundary shuts the deep wells there in for 24 months")
+    if area == "Stanton" and pl:
+        return (f"its response plan ({when}) ended deep disposal within 2 km of the seismogenic fault it maps and capped deep "
+                "wells at 10,000 and 20,000 bbl/day out to 4.54 and 9.08 km, and holds shallow wells inside it to 30,000 "
+                "bbl/day or their permit, whichever is less — the fault is drawn only in the plan's figure, so which of its "
+                "rings this place falls in is not placed here")
+    if area == "Gardendale" and pl:
+        return (f"its response plan (revised {when}) shut in all deep disposal in the area, and RRC lifted the shallow "
+                "curtailment on August 4, 2023, so shallow wells may inject at their permitted rates")
+    return ""
+
+
 def clause(lat, lon, county=None) -> str | None:
     if lat is None or lon is None or not rules():
         return None
@@ -91,9 +126,10 @@ def clause(lat, lon, county=None) -> str | None:
                     + " — a well's district is its field's, so whether a site here falls under the Permian guidelines "
                     "depends on the field")
     areas = seismicity.areas_at(lat, lon)
-    if areas:
-        bits.append("inside the " + "; and ".join(f"{a} Seismic Response Area's {rs[0]['ring_km']:g} km ring" for a, rs in sorted(areas.items()))
-                    + ", so the area's response plan applies on top of the review (its limits are not encoded here)")
+    for a, rs in sorted((areas or {}).items()):
+        pt = plan_text(a, lat, lon)
+        bits.append(f"inside the {a} Seismic Response Area's {rs[0]['ring_km']:g} km ring, where the area's response plan "
+                    "applies on top of the review" + (f": {pt}" if pt else " (its plan is not encoded here)"))
     s = seismicity.nearby(lat, lon)
     km = _rule("seismic_review_km").get("value") or [9.08, 25]
     if s and s["n"]:

@@ -561,6 +561,17 @@ stores:
     basis_note: "the portal recorded rows updated 2026-10-22 (bottom location) and in late October 2026 (plugging and casing) when read on 2026-10-29"
     recheck_days: 90
     builder: "python3 platform/bulk/build_rrc_wellbores.py"
+  surface_casing.json.gz:
+    source: Railroad Commission of Texas — RRC-Wellbore Casing on the Texas Open Data Portal, with the Horiz/Dir Surface Locations layer of the RRC GIS viewer's public map service
+    source_cadence: "the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled"
+    basis: observed
+    basis_note: "the portal recorded rows updated 2026-10-20 for RRC-Wellbore Casing when read on 2026-10-29, and the GIS layer held 172,223 surface locations"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_surface_casing.py"
+    note: >-
+      Places vertical wells at their bottom spot from rrc_wellbores.json.gz, so
+      rebuild that store first. New completions add wells; a shoe already read
+      does not move unless the operator files a corrected record.
   produced_water_chem.json.gz:
     source: USGS National Produced Waters Geochemical Database v3.0 (ScienceBase data release, DOI 10.5066/P9DSRCZJ)
     source_cadence: "a new version every one to five years"

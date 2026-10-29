@@ -138,6 +138,9 @@ DATASETS = (   # key, label, store file, how the county is found
      "number", "rrc_wellbores.json.gz", "the county code the API number carries"),
     ("rrc_wellbores_no_record", "of those, with neither a W-3 plugging record nor casing on file in the digital tables",
      "rrc_wellbores.json.gz", "the county code the API number carries"),
+    ("surface_casing_wells", "oil and gas wells completed since 2014 whose casing record shows a surface string, placed at "
+     "their surface hole (the usable-water bound reads their shoes)", "surface_casing.json.gz",
+     "the county code the API number carries"),
     ("earthquakes_located", "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
      "seismicity.json.gz", "point"),
     ("earthquakes_m3", "of those, of magnitude 3 or more", "seismicity.json.gz", "point"),
@@ -684,6 +687,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("rrc_wellbores_no_record", n)
     else:
         notes["rrc_wellbores"] = "store absent"
+    # The surface-casing shoes by the county code in the API number; every well in the store carries one.
+    d = _load("surface_casing.json.gz")
+    if d:
+        for a in d.get("api") or []:
+            add("surface_casing_wells", cs.by_code.get(f"{a // 100000:03d}"))
+    else:
+        notes["surface_casing_wells"] = "store absent"
     d = _load("seismicity.json.gz")
     for e in (d or {}).get("events", []):
         n = cs.at(e[2], e[3])

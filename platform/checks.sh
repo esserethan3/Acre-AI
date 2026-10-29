@@ -31,6 +31,7 @@ run "syntax of every module" \
         landtax.py landbacktest.py
 run "ETL transform suite"     python3 platform/etl/test_etl.py
 run "map build suite"         python3 platform/bulk/test_tx_map.py
+run "presentation suite"      python3 platform/portal/test_present.py
 run "app smoke"               python3 platform/bulk/smoke_app.py
 run "engine regression suite" python3 landbacktest.py
 run "develop-score dsl-2 suite" python3 platform/etl/test_dsl2.py

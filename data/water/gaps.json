@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-10-29",
-  "datasets": 130,
+  "datasets": 131,
   "by_state": {
-   "NOT_APPLICABLE": 46,
+   "NOT_APPLICABLE": 47,
    "MEASURE": 43,
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 133,
+  "stores_on_disk": 134,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1201,6 +1201,25 @@
     "sitelines.py",
     "swdscreen.py",
     "wellbores.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "surface_casing_wells",
+   "label": "oil and gas wells completed since 2014 whose casing record shows a surface string, placed at their surface hole (the usable-water bound reads their shoes)",
+   "store": "surface_casing.json.gz",
+   "counties": 213,
+   "records": 126458,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "126,462 oil and gas wells completed since 2014 whose casing record shows a surface string, placed at their surface hole (75,355 from the RRC GIS viewer's horizontal and directional surface locations, 51,107 at a vertical well's bottom spot), in 213 counties by the county code in their API number and 4 offshore; Midland 9,038, Martin 7,791, Reeves 5,935, Howard 5,073 and Andrews 4,954 lead. Casing records follow drilling: a county with no well completed since 2014 has none, and the usable-water bound is silent there. Of the 139,783 wells read, 13,311 are left out because no surface string could be read from the record (one string only 5,390, shallowest string deeper than 5,000 ft 4,863, shallowest no wider than the next 2,010, cement reported topping out below the surface 1,017, at or below total depth 31), 2 because the completion date lies after the reading date and 8 because neither a surface point nor a bottom spot places them, so a county's count is the wells read, not the wells drilled. Closes the usable-water bound line (surfacecasing.py)",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "surfacecasing.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

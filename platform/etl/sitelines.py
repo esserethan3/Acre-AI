@@ -70,6 +70,7 @@ import producedwaterpermits                                               # noqa
 import seismicity                                                         # noqa: E402
 import uic                                                                # noqa: E402
 import wellbores                                                          # noqa: E402
+import surfacecasing                                                      # noqa: E402
 import swdscreen                                                          # noqa: E402
 import sso as _sso
 import npdes                                                               # noqa: E402
@@ -3209,6 +3210,18 @@ def oil_gas_wellbores_line(r: dict) -> str | None:
     return wellbores.clause(r.get("location.lat"), r.get("location.lon"))
 
 
+def usable_water_bound_line(r: dict) -> str | None:
+    """A bound on the protection depth near the centroid from the surface
+    casing of the oil and gas wells completed since 2014 within 2 mi
+    (surfacecasing.py over data/water/surface_casing.json.gz, read at render
+    time from location.lat, location.lon): how many and when, their median
+    shoe and spread, the nearest, and what Statewide Rule 13 makes of a shoe —
+    the protection depth between shoe − 200 ft and the shoe where the well
+    stands. A bound from the rule, not a Groundwater Advisory Unit
+    determination. Silent where no such well lies within 2 mi."""
+    return surfacecasing.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def produced_water_permits_line(r: dict) -> str | None:
     """Pending applications to discharge treated produced water near the
     centroid (producedwaterpermits.py over data/water/produced_water_permits.json,
@@ -3638,6 +3651,7 @@ LINES = {
     "seismic_response_area": seismic_response_area_line,
     "swd_screen": swd_screen_line,
     "oil_gas_wellbores": oil_gas_wellbores_line,
+    "usable_water_bound": usable_water_bound_line,
     "groundwater_model": gam_line,
     "streams": streams_line,
     "habitat": habitat_line,

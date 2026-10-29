@@ -633,6 +633,16 @@ stores:
     basis_note: "ComCat is the USGS real-time and reviewed earthquake catalogue; an event's status moves from automatic to reviewed"
     recheck_days: 30
     builder: "python3 platform/bulk/build_seismicity.py"
+  texnet_injection.json.gz:
+    source: TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission), its public map service
+    source_cadence: "monthly: operators report each month's daily rows through the tool"
+    basis: observed
+    basis_note: "read 2026-10-29, the wells' last daily rows ran to 2026-09-30 and the rows carry the date each was added"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_texnet_injection.py"
+    note: >-
+      The store is the last twelve full calendar months before the month it is
+      built in, summarized on TexNet's server; a rebuild moves the window.
   oilfield_supply_wells.json.gz:
     source: TWDB Submitted Driller's Reports — Public/WellReports, ProposedUse Rig Supply and Fracking Supply
     source_cadence: "continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it"

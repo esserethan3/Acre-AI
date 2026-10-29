@@ -68,6 +68,7 @@ import oilfieldquality                                                    # noqa
 import brackishband                                                       # noqa: E402
 import producedwater                                                      # noqa: E402
 import producedwaterpermits                                               # noqa: E402
+import texnetinjection                                                    # noqa: E402
 import seismicity                                                         # noqa: E402
 import uic                                                                # noqa: E402
 import wellbores                                                          # noqa: E402
@@ -2818,6 +2819,21 @@ def disposal_wells_line(r: dict) -> str | None:
             + "; nearness is not a finding about the parcel's groundwater")
 
 
+def daily_injection_line(r: dict) -> str | None:
+    """The disposal wells near the centroid that report daily volume and
+    pressure to the Railroad Commission through TexNet (texnetinjection.py
+    over data/water/texnet_injection.json.gz, read at render time from
+    location.lat, location.lon): how many lie within 5 mi, how many reported
+    in the last twelve full months and with a volume, the barrels in all; the
+    nearest one's days, barrels, median and largest daily volume, daily
+    maximum pressure and how its median moved from the first half of the
+    window to the second, summarized on TexNet's server. What operators
+    reported, which TexNet does not verify — not a capacity or a permit, and
+    only the wells RRC's December 2023 notice brings in report there. Silent
+    where none lies within 5 mi."""
+    return texnetinjection.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def pws_sources_line(r: dict) -> str | None:
     """TCEQ-mapped public water system sources near the centroid
     (pwssources.py, read at render time from location.lat, location.lon;
@@ -3680,6 +3696,7 @@ LINES = {
     "design_storm": design_storm_line,
     "evaporation": evaporation_line,
     "disposal_wells": disposal_wells_line,
+    "daily_injection": daily_injection_line,
     "pws_sources": pws_sources_line,
     "source_water_protection": source_water_protection_line,
     "water_quality_monitoring": water_quality_monitoring_line,

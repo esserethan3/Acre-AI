@@ -17,6 +17,7 @@ holder or operator is carried; Acre never promises water. Nothing here feeds the
 | oilfield water quality (`oilfield_water_quality`) | `platform/etl/oilfieldquality.py` | groundwater contamination cases the Railroad Commission reported within 1 and 2 mi, counted by the brine and hydrocarbon words in what was found; TCEQ-mapped outfalls within 5 mi whose ICIS-NPDES record carries an oil and gas SIC code (1311, 1381, 1382, 1389) | neither is near and the county holds neither |
 | brackish band (`brackish_band`) | `platform/etl/brackishband.py` | TWDB's slightly and moderately saline classes (1,000–9,999 mg/L): the band in the zone ladders within 5 mi with its depth and unit, the nearest laboratory analysis and log-interpreted TDS in it (kept apart by name), and a designated BGPZ under the centroid | BRACS holds nothing within 5 mi |
 | disposal wells (`disposal_wells`, extended) | `platform/etl/uic.py` | the Commission's UIC records for the disposal wells within 5 mi: how many W-14 and H-1, how many active and reporting, the barrels reported in the H-10 window, and the nearest active well's permitted bbl/day, psi and interval beside what it reported — the ratio named a report against a permit, never spare capacity; and the pressure and fracture gradients those wells' latest bottom-hole pressure and step-rate tests measured | no disposal well within 5 mi |
+| daily injection (`daily_injection`) | `platform/etl/texnetinjection.py` | the disposal wells within 5 mi that report daily volume and pressure to the Railroad Commission through TexNet (`data/water/texnet_injection.json.gz`, `build_texnet_injection.py`): how many reported in the last twelve full months and with a volume, the barrels in all; the nearest one's days, barrels, median and largest daily volume, its daily maximum pressure and how that median moved between the window's halves — what operators reported, which TexNet does not verify, and only the wells RRC's December 2023 notice brings in | no TexNet well within 5 mi |
 | earthquakes (`seismicity`) | `platform/etl/seismicity.py` | earthquakes ComCat locates within 25 km (TexNet among its contributors): how many, how many since 2017, the largest and latest, how many of M3 or more, the nearest M3+ within 100 km; an absence is said | no point |
 | oil and gas wellbores (`oil_gas_wellbores`) | `platform/etl/wellbores.py` | the Commission's mapped bottom spots within ½ and 1 mi, how many carry a W-3 plugging record, casing on file (and a top of cement) or neither, how many were mapped with no API number, and the nearest one's total depth | none within 1 mi |
 | usable-water bound (`usable_water_bound`) | `platform/etl/surfacecasing.py` | the surface-casing shoes of the oil and gas wells completed since 2014 within 2 mi (`data/water/surface_casing.json.gz`): how many and when, the median shoe with the middle 80% and the range, the nearest, and Statewide Rule 13's reading — the protection depth between shoe − 200 ft and the shoe for the median well, no deeper than the shallowest shoe where it stands, and a note when the shoes span more than the rule's 200 ft; worded as "a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination" | no well completed since 2014 with a readable surface string lies within 2 mi |
@@ -27,7 +28,7 @@ holder or operator is carried; Acre never promises water. Nothing here feeds the
 
 Each reaches the map popup (`platform/app/index.html`), the leads export (`export_leads.py`) and the portal's water
 section (`portal/app.py`). The developer presentation (`portal/present.py`) drops the oilfield rows — supply wells,
-demand, frac jobs, water quality, produced-water chemistry, produced-water discharge applications, oil and gas wellbores, the
+demand, frac jobs, daily injection, water quality, produced-water chemistry, produced-water discharge applications, oil and gas wellbores, the
 usable-water bound — and the seismic response area and disposal-site screen, by key and by sentence ("oilfield" is now an oil and gas word
 there), and keeps the brackish band and the earthquake catalogue, which name no oil or gas subject; the band is also
 on the water desk and in the fact memo.
@@ -72,7 +73,7 @@ Three more, found while working the next steps:
 | § | Source | Status |
 |---|---|---|
 | 1 | RRC injection and wellbore datasets | **built for the UIC well location and H-10 tables** — `build_uic.py` → `data/water/uic_wells.json.gz` (126,780 UIC numbers; the H-10 window chosen from the data, August 2024 to July 2025 as read) — **and for the bottom-location, plugging and casing tables** — `build_rrc_wellbores.py` → `data/water/rrc_wellbores.json.gz` (1,380,544 mapped wellbores, 362,997 with no API number kept as such; 422,026 with a W-3, 646,250 with casing, 575,452 with neither), which gives the disposal-site screen its half-mile and two-mile counts and §7's wellbores within ½ and 1 mile. And for the pressure tests — `build_uic_tests.py` → `data/water/uic_tests.json` (581 bottom-hole pressure and 337 step-rate reports for 488 wells), which the disposal-wells row and the Permian screen read |
-| 2 | TexNet Injection Volume Reporting Tool | **reachable, not yet built** (diagnosed 2026-10-29): the TLS failure was this image's trust store, not the host or the proxy. TexNet's certificates chain to emSign Root CA - G1, which is in Mozilla's root list (certifi 2026.10.23) but not in the image's Ubuntu ca-certificates 20260816. With a bundle of the proxy's CA and Mozilla's roots, verification on, `injection.texnet.beg.utexas.edu` and `catalog.texnet.beg.utexas.edu` both answer, and the tool's public export API (`api/Export`, documented in its own `assets/APIExamples/ExportPOST.py.txt`, no key) is open. Its example turns verification off; the build will not |
+| 2 | TexNet Injection Volume Reporting Tool | **built** — `build_texnet_injection.py` → `data/water/texnet_injection.json.gz` (64 KB), read by `texnetinjection.py` on the `daily_injection` row. The export is public with no account, as the plan asked to confirm: the tool says it exists "for stakeholders, including scientists, regulators and the public, to get access to those data", from operators' reports it cannot verify, "as is". The build reads the tool's public map service rather than its daily export: the wells layer, and the daily table summarized per well on TexNet's server (counts, sums, medians and maxima), so no daily row is downloaded. Read 2026-10-29 for October 2025 to September 2026: 1,097 wells, 833 reporting, 739 with a volume, 1,772,422,675 bbl. The TLS failure diagnosed earlier was this image's trust store: TexNet's certificates chain to emSign Root CA - G1, in Mozilla's roots (certifi) but not the image's, so the build verifies against the proxy's CA bundle joined to certifi's roots, and never turns verification off. The server's figures were recomputed for three golden parcels' nearest wells from the tool's own export of the daily rows, and agree to the barrel and the psig. The server answers a statistics column named `max` with a bare 400, so every output is named. No operator, lease or well name is read |
 | 3 | Earthquakes | **built** from USGS ComCat (TexNet's catalogue among its contributors) — `build_seismicity.py` → `data/water/seismicity.json.gz` (42,520 events within 25 km of Texas) |
 | 4 | Seismic Response Areas | **built** from RRC's own shapefiles for all three areas — `build_sra.py` → `data/overlays/sra.geojson` — **with each area's response plan encoded** in `rrc_swd_rules.yaml` (`seismic_response_area_plans`, every value quoted, each plan hashed, no operator carried): Northern Culberson-Reeves (December 2022: no new deep well approved administratively; existing shallow wells capped by distance to the plan's 42 listed M3.5+ events, which the screen measures), Stanton (May 2022: deep disposal ended within 2 km of its seismogenic fault and capped beyond — the fault is only pictured, so no place is assigned a ring) and Gardendale (August 2023: all deep disposal shut in, the shallow curtailment lifted) |
 | 5 | 2025 Permian disposal-well rules | **encoded** in `data/water/rrc_swd_rules.yaml` from the May 15, 2025 notice to operators and the Permian Basin Disposal Well Review page, each value quoted; the volume score table, the area response plans and the 2023 monitoring notices are listed as not read. The `swd_screen` row reads it; each county's RRC district comes from the Commission's own UIC records |
@@ -134,7 +135,7 @@ Three more, found while working the next steps:
 
 ## Golden parcels (checked 2026-10-29)
 
-Five parcel records hold the twelve oilfield rows as they were read by hand against their source records. Each record is a
+Five parcel records hold the thirteen oilfield rows as they were read by hand against their source records. Each record is a
 point with the county and groundwater district a parcel there carries, and nothing of an owner. They live in
 `platform/etl/golden/oilfield_parcels.json` with `platform/etl/goldenparcels.py`. The ETL suite renders them in a process of
 their own. While a row's stores are byte for byte the ones it was checked against, it must be the checked text exactly. Once
@@ -148,6 +149,8 @@ districts' own rules and the export fee are held whatever a refresh brings.
 | Pecos County, Fort Stockton (30.89, −102.88) | under Middle Pecos GCD, beyond every area's reach | UIC 000108268 (119,745 bbl in twelve months); TWDB report 365847; ComCat's two events; USGS sample 101041 |
 | McMullen County, Tilden (28.46, −98.55) | the export fee McMullen GCD's rules state | Rule 20(l): $0.025 per thousand gallons transported; UIC 000104698; APIs 42-311-35240 and 42-311-35782; TWDB report 286703; USGS sample 93801 |
 | Martin County, Stanton (32.13, −101.79) | between the Gardendale and Stanton areas, under Permian Basin UWCD (this test only: Martin County work stays paused) | UIC 000102607 (519,336 bbl); APIs 42-317-32597 and 42-317-40011; TWDB report 250378; WQ0005505000 (25.7 mi); ComCat's M4.6 of 2021-12-28; USGS samples 95253, 95496, 95590 and 191; both areas' rings |
+
+The thirteenth row, daily injection, came with TexNet's store. At Orla, Gardendale and Tilden it was checked against TexNet's own export of the daily rows for the nearest reporting well (UIC 000124914, 000126970 and 000097720), recomputed apart from the summary TexNet's server returns. Days, barrels, medians, maxima, both half-window pressure medians and the last day all agree. At Stanton the row is rendered and held to its text but not read by hand, since Martin County work is paused beyond this test; at Fort Stockton no TexNet well lies within 5 mi.
 
 The sources were the Railroad Commission's UIC, H-10, wellbore, plugging and casing tables on the Texas Open Data Portal,
 TWDB's well-report service, TCEQ's pending-applications page (unchanged since the store's read, by its hash) and the
@@ -177,7 +180,7 @@ rows into three parts. Each part is a set of dated facts with their reach.
 |---|---|---|
 | Supply | water an oilfield draws near here, and the rules on drawing it | oilfield supply wells (with the district's own rules and export charge), the brackish band; the groundwater district itself where the supply row does not say it, or that there is none |
 | Demand | water oilfield work takes near here | frac jobs (FracFocus, once the download is placed), oilfield demand (TWDB's mining water for the county) |
-| Disposal | where produced water goes near here, and what bounds putting it there | disposal wells, the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, the usable-water bound, produced-water chemistry, produced-water discharge applications, oilfield water quality |
+| Disposal | where produced water goes near here, and what bounds putting it there | disposal wells, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, the usable-water bound, produced-water chemistry, produced-water discharge applications, oilfield water quality |
 
 **What a fact is.** Each fact is the row's own sentence, so the lens and the rows never say different things. It carries:
 - the reach the row measures over;
@@ -187,14 +190,13 @@ rows into three parts. Each part is a set of dated facts with their reach.
 A silent row is said as an absence within its reach. A row whose store is not built yet says so: today that is the frac
 row, until FracFocus is downloaded. Each part also names what it would hold and does not yet:
 - drilling permits and spud dates (§7);
-- daily injection volumes (§2);
 - the protection depth well by well (§9).
 
 The lens's only facts of its own are about the groundwater district:
 - which district the parcel's point lies in, from TWDB's district map where the record carries no stamp;
 - that district's own rules, where the supply row is silent.
 
-**Rendered at the five golden parcels.** The lens has three parts and 66 facts across the five parcels. Every golden row
+**Rendered at the five golden parcels.** The lens has three parts and 71 facts across the five parcels (66 before the daily-injection row joined it). Every golden row
 still as checked by hand reads the same in the lens. Each row is dated by every store its golden trace read. At
 Gardendale, whose record carries no district, the centroid is tested against TWDB's map and the absence is said.
 
@@ -228,8 +230,7 @@ absence of score keys, the lead with the lens, and the memo.
   County, Northern Trinity, Guadalupe County, San Patricio, Refugio, Kenedy County and Prairielands, whose rules are
   held, and Brush Country and Garza County, whose rules are not. The 32 frac-water letters and Duval's are drafts; a
   person decides whether each is sent.
-- **New sources** (`oilfield-water-new-sources.md`): TexNet's daily injection volumes through the tool's public export
-  API, reachable from here once the trust store is fixed for that host; RRC's permits and spud dates (§7) for the
+- **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
   forward look at demand, and its bulk files, through RRC's GoAnywhere web client, which a build must drive — the Full
   Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); FracFocus
   once its zip is downloaded in a browser or on the VM and `build_fracfocus.py` is run; TCEQ's land-application permits once its SB 1145 rules take

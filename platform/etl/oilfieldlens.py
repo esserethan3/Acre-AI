@@ -69,6 +69,9 @@ PARTS = (
         ("disposal_wells", "within 5 mi of the centroid",
          ("data/water/disposal_wells.json", "data/water/uic_wells.json.gz", "data/water/uic_tests.json"),
          "no disposal well within 5 mi"),
+        ("daily_injection", "within 5 mi of the centroid",
+         ("data/water/texnet_injection.json.gz",),
+         "no well within 5 mi reports daily injection to TexNet"),
         ("swd_screen", "the county's RRC district, the half-mile and two-mile review areas, and 25 km",
          ("data/water/rrc_swd_rules.yaml", "data/overlays/sra.geojson", "data/water/seismicity.json.gz",
           "data/water/uic_wells.json.gz", "data/water/uic_tests.json", "data/water/rrc_wellbores.json.gz"),
@@ -100,9 +103,8 @@ PARTS = (
 NOT_HELD = {
     "demand": ("drilling permits and spud dates (the forward look at frac demand): not yet held — RRC's bulk files sit on a "
                "server a build has to drive (oilfield-water-new-sources.md §7)",),
-    "disposal": ("daily injection volumes and pressures: not yet held — TexNet's reporting tool (§2)",
-                 "the Groundwater Advisory Unit's protection depth well by well: not yet held — the Full Wellbore file's "
-                 "WBFRESH segment (§9); the usable-water bound above is a bound from Statewide Rule 13"),
+    "disposal": ("the Groundwater Advisory Unit's protection depth well by well: not yet held — the Full Wellbore file's "
+                 "WBFRESH segment (§9); the usable-water bound above is a bound from Statewide Rule 13",),
 }
 IS_NOT = ("facts on record with their dates and reach — not water available to anyone, not a permit or the chance of one, "
           "not a buyer, a price or a contract, and no part of the Readiness Water score")

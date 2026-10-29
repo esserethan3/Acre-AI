@@ -25326,6 +25326,84 @@ else:
     print("  note: data/water/fracfocus_tx.json.gz is not built yet — FracFocusCSV.zip has to be downloaded in a browser or on "
           "the VM and placed under data/water/raw/fracfocus/")
 
+# ---------------------------------------------------------------- TexNet's daily injection reports, summarized on TexNet's server
+# platform/docs/oilfield-water-new-sources.md §2: the tool's export is public; the build reads its map service, the wells and
+# the daily table summarized per well on the server, so no daily row comes down. The builder is held here to a fake service.
+print("TexNet daily injection")
+import texnetinjection as _tni                                            # noqa: E402
+import datetime as _tndt                                                   # noqa: E402  (_dt is rebound earlier in the file)
+_tnm = _tni.meta()
+_tnw = _tni._load()[1]
+check(_tnm.get("version") == "texnet-injection-1" and _tnm.get("wells") == len(_tnw) > 1000 and len(_tnm.get("window") or []) == 2
+      and 0 < _tnm.get("wells_injecting_in_window", 0) <= _tnm.get("wells_reporting_in_window", 0) <= len(_tnw),
+      f"the store holds TexNet's {len(_tnw):,} wells, {_tnm.get('wells_reporting_in_window')} reporting in {_tnm.get('window')}")
+check({"LeaseName", "LeaseNumber", "WellNumber", "OperatorId"} <= set(_tnm.get("not_read") or [])
+      and not ({"operator", "lease", "lease_name", "well_number"} & set(_tnm.get("fields") or []))
+      and "provided entirely by third-party well operators" in _tnm.get("says", "") and "as is" in _tnm.get("says", ""),
+      "  no operator, lease or well name is read, and the store carries what the tool says of its data")
+_btn_spec = _ilu4.spec_from_file_location("btn", os.path.join(_REPO, "platform", "bulk", "build_texnet_injection.py"))
+_btn = _ilu4.module_from_spec(_btn_spec)
+_btn_spec.loader.exec_module(_btn)
+_tnsql = {"max", "min", "sum", "count", "avg", "date", "order", "group", "select"}
+_tnasked = []
+
+
+def _tnfake(layer, ctx, **p):
+    """TexNet's map service as two wells and their daily table; a statistics output named for an SQL word is a 400 there."""
+    _tnasked.append((layer, p.get("where", ""), p.get("outStatistics", "")))
+    if layer == 0:
+        return {"features": [
+            {"attributes": {"Id": 7, "UICNumber": "000126970", "APINumber": "13540441", "UICType": "1", "CountyName": "ECTOR",
+                            "RRCDistrict": "08", "SurfaceLatitude": 32.016884, "SurfaceLongitude": -102.390491, "MSIP": None,
+                            "TotalBPDMax": 20000, "FormationName": "SAN ANDRES        ", "InjectionTopInterval": 5042,
+                            "InjectionBottomInterval": 5234, "FirstInjection": 1735707600000, "LastInjection": 1790744400000,
+                            "InjectionCount": 600, "LeaseName": "SOME LEASE 12", "OperatorId": 217012}},
+            {"attributes": {"Id": 9, "UICNumber": "000099999", "APINumber": "38912345", "CountyName": "REEVES",
+                            "SurfaceLatitude": 32.02, "SurfaceLongitude": -102.37, "LeaseName": "OTHER LEASE"}}]}
+    names = {s["outStatisticFieldName"] for s in json.loads(p["outStatistics"])}
+    if names & _tnsql:
+        raise RuntimeError("layer 1: {'code': 400, 'message': 'Unable to complete operation.'}")
+    if "VolumeInjectedBBL > 0" in p["where"]:
+        return {"features": [{"attributes": {"WellId": 7, "days": 157, "bbl": 214953.0, "bbl_median": 1377.0, "bbl_max": 2236.0}}]}
+    if "InjectionPressureMaxPSIG > 0" in p["where"]:
+        half = p["where"].startswith("InjectionDate >= DATE '2026-04-01'")
+        first = p["where"].startswith("InjectionDate >= DATE '2025-10-01'") and "< DATE '2026-04-01'" in p["where"]
+        med = 450.0 if half else 1040.5 if first else 1000.0
+        return {"features": [{"attributes": {"WellId": 7, "psi_median": med, **({} if (half or first) else {"psi_max": 1180.0})}}]}
+    return {"features": [{"attributes": {"WellId": 7, "days": 365, "last_day": 1790744400000}}]}
+
+
+_tnq = _btn._query
+_btn._query = _tnfake
+try:
+    _tnd = _btn.build(12, today=_tndt.date(2026, 10, 29))
+finally:
+    _btn._query = _tnq
+_tnb = {r[0]: dict(zip(_tnd["meta"]["fields"], r)) for r in _tnd["wells"]}
+check(_tnd["meta"]["window"] == ["2025-10-01", "2026-09-30"] and _tnd["meta"]["half_split"] == "2026-04-01"
+      and _tnb[7]["api10"] == "4213540441" and _tnb[7]["uic"] == "000126970" and _tnb[7]["formation"] == "SAN ANDRES"
+      and _tnb[7]["window_last_day"] == "2026-09-30" and _tnb[7]["first_day"] == "2025-01-01",
+      "the builder's window is the last twelve full months, the API number gains Texas's 42, a day stored at local midnight is its own day")
+check(_tnb[7]["days"] == 365 and _tnb[7]["days_with_volume"] == 157 and _tnb[7]["bbl"] == 214953.0 and _tnb[7]["bbl_median"] == 1377.0
+      and _tnb[7]["psi_max"] == 1180.0 and _tnb[7]["psi_median_first_half"] == 1040.5 and _tnb[7]["psi_median_last_half"] == 450.0
+      and _tnb[9]["days"] == 0 and _tnb[9]["bbl"] == 0.0 and _tnb[9]["bbl_median"] is None,
+      "  each well carries the server's summary for the window, and a well with no rows in it carries zeros and no medians")
+check(_tnb[7]["off_county_mi"] == 0.0 and _tnb[9]["off_county_mi"] > 1 and _tnd["meta"]["placement"].get("outside_by_more_than_a_mile") == 1,
+      "  a well whose point lies outside the county TexNet gives it is kept and flagged")
+check(all(q[2] == "" or not ({s["outStatisticFieldName"] for s in json.loads(q[2])} & _tnsql) for q in _tnasked)
+      and "SOME LEASE" not in json.dumps(_tnd) and "217012" not in json.dumps(_tnd),
+      "  no statistics output is named for an SQL word, and no lease or operator reaches the store")
+_tnl = _slg.LINES["daily_injection"]({"location.lat": 31.82, "location.lon": -103.93, "parcel.county": "Reeves"}) or ""
+check(_tnl.startswith("daily injection (TexNet): ") and "report daily volume and pressure to the Railroad Commission through TexNet" in _tnl
+      and "the nearest, UIC " in _tnl and "which TexNet does not verify: not a capacity or a permit" in _tnl
+      and "December 2023 notice" in _tnl,
+      "the line counts the reporting wells within 5 mi, names the nearest with its figures, and says what a report is not")
+check(_slg.LINES["daily_injection"]({"location.lat": 30.89, "location.lon": -102.88, "parcel.county": "Pecos"}) is None
+      and _slg.LINES["daily_injection"]({}) is None,
+      "  and is silent where no TexNet well lies within 5 mi")
+check("daily_injection" in _pso.OILGAS_KEYS and _pso.clean_text(_tnl) is None,
+      "  and leaves the developer presentation, by key and by sentence")
+
 # ---------------------------------------------------------------- golden parcels: the oilfield rows at five places, checked by hand
 # Next-steps step 8: five parcel records whose twelve oilfield rows were read against their source records by hand
 # (platform/etl/golden/oilfield_parcels.json, platform/etl/goldenparcels.py). They render in a process of their own, so no
@@ -25395,7 +25473,7 @@ check(_olr["reeves_orla"]["district"] == "Reeves County GGD" and _olr["reeves_or
       and not any(f["row"] == "groundwater_district" for pt in _olr["reeves_orla"]["parts"] for f in pt["facts"]),
       "  and where the supply row already carries the district's own rules, they are not said twice")
 check(all(any("not yet held" in n for n in pt["not_held"]) for lz in _olr.values() for pt in lz["parts"] if pt["part"] in ("demand", "disposal")),
-      "  what the lens would hold and does not yet — permits and spuds, daily injection, the protection depth well by well — is named")
+      "  what the lens would hold and does not yet — permits and spuds, the protection depth well by well — is named")
 # None of it touches the Readiness Water score: no score key in the lens, the lens leaves the record it reads unchanged, and
 # the readiness engines' own imports, followed through the repository, never reach the lens or an oilfield reader.
 _olkeys = set()

@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""TexNet's Injection Volume Reporting Tool → data/water/texnet_injection.json.gz: the disposal wells that report daily
+volume and pressure to the Railroad Commission through TexNet, each with its last twelve full months summarized.
+
+    python3 platform/bulk/build_texnet_injection.py [--months 12]
+
+SOURCE. The tool (injection.texnet.beg.utexas.edu, run by the Bureau of Economic Geology's TexNet for the Railroad
+Commission) holds the daily volume and surface pressure operators report under RRC's notice of December 19, 2023: new and
+amended Permian disposal permits, and existing Permian disposal wells permitted at 5,000 bbl/day or more. Its public map
+service (maps.texnet.beg.utexas.edu/arcgis/rest/services/injection/Injection/MapServer) serves the wells (layer 0) and the
+daily rows (table 1) with no account. The rows are summarized per well on the server — counts, sums, medians, maxima — so
+no daily row is downloaded. The tool says it "exists to allow well operators in Texas to share information regarding
+injection ... and for stakeholders, including scientists, regulators and the public, to get access to those data", that
+its data are "provided entirely by third-party well operators" and that TexNet "is unable to verify the accuracy" of
+them; it gives them "as is".
+
+TLS. TexNet's certificates chain to emSign Root CA - G1, which is in Mozilla's root list but not this image's trust store,
+so requests verify against the proxy's CA bundle joined to certifi's Mozilla roots. Verification is never turned off.
+
+WHAT IS KEPT, per well: TexNet's well id, the UIC number, the API number (written with Texas's 42), the UIC type, county,
+RRC district, the surface point, the injection interval, MSIP and TotalBPDMax as TexNet carries them (TotalBPDMax kept by
+TexNet's own name and never called a permit: the layer does not say what it is), the most recent injection interval and
+formation, the first and last day it holds and how many daily rows; and for the
+window: the days reported, the days with a volume, the barrels in all, the median and largest daily volume on the days
+with one, the median and largest daily maximum pressure, the median daily maximum pressure in each half of the window,
+and the last day reported. Not read: operator, lease name, lease number, well number. A well whose point lies more than
+a mile outside the county TexNet gives it is kept and flagged, and never measured from.
+
+WHAT IT IS NOT. What operators reported injecting on those days: not a capacity, not a permit, and not verified by TexNet.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import gzip
+import json
+import os
+import ssl
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "data", "water", "texnet_injection.json.gz")
+SERVICE = "https://maps.texnet.beg.utexas.edu/arcgis/rest/services/injection/Injection/MapServer"
+TOOL = "https://injection.texnet.beg.utexas.edu/"
+PROXY_CA = "/root/.ccr/ca-bundle.crt"
+PAGE = 2000
+CONFLICT_MI = 1.0
+MILE_M = 1609.344
+WELL_FIELDS = ("Id", "UICNumber", "APINumber", "UICType", "InjectionTopInterval", "InjectionBottomInterval", "MSIP",
+               "TotalBPDMax", "SurfaceLatitude", "SurfaceLongitude", "CountyName", "RRCDistrict", "FormationName",
+               "InjectionCount", "FirstInjection", "LastInjection", "MostRecentInjectionIntervalTop",
+               "MostRecentInjectionIntervalBottom")
+NOT_READ = ("LeaseName", "LeaseNumber", "WellNumber", "OperatorId")
+FIELDS = ["well_id", "uic", "api10", "uic_type", "county", "district", "lat", "lon", "top_ft", "base_ft", "msip_psig",
+          "total_bpd_max", "formation", "recent_top_ft", "recent_base_ft", "first_day", "last_day", "rows",
+          "days", "days_with_volume", "bbl", "bbl_median", "bbl_max", "psi_median", "psi_max", "psi_median_first_half",
+          "psi_median_last_half", "window_last_day", "off_county_mi"]
+
+
+def _context() -> ssl.SSLContext:
+    """Verification on: the proxy's CA bundle and certifi's Mozilla roots, which hold TexNet's emSign root."""
+    import certifi
+    ctx = ssl.create_default_context(cafile=certifi.where())
+    if os.path.exists(PROXY_CA):
+        ctx.load_verify_locations(cafile=PROXY_CA)
+    return ctx
+
+
+def _query(layer: int, ctx, **params) -> dict:
+    data = urllib.parse.urlencode({**params, "f": "json"}).encode()
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(f"{SERVICE}/{layer}/query", data=data, method="POST")
+            with urllib.request.urlopen(req, context=ctx, timeout=300) as r:
+                out = json.load(r)
+            if "error" in out:
+                raise RuntimeError(f"layer {layer}: {out['error']}")
+            return out
+        except (OSError, RuntimeError):
+            if attempt == 3:
+                raise
+            time.sleep(2 ** (attempt + 1))
+    raise RuntimeError("unreachable")
+
+
+def _pages(layer: int, ctx, **params) -> list[dict]:
+    rows, offset = [], 0
+    while True:
+        r = _query(layer, ctx, resultOffset=offset, resultRecordCount=PAGE, **params)
+        got = [f["attributes"] for f in r.get("features") or []]
+        rows += got
+        if len(got) < PAGE and not r.get("exceededTransferLimit"):
+            return rows
+        offset += len(got)
+
+
+def _day(ms) -> str | None:
+    """A date field (epoch milliseconds, stored at midnight UTC or at midnight Central) as its calendar day."""
+    if ms is None:
+        return None
+    return _dt.datetime.fromtimestamp(ms / 1000, _dt.timezone.utc).date().isoformat()
+
+
+def _api10(v) -> str | None:
+    d = "".join(c for c in str(v or "") if c.isdigit())
+    if len(d) == 8:                                    # the tool's API numbers omit Texas's state code
+        return "42" + d
+    return d[:10] if len(d) >= 10 and d.startswith("42") else None
+
+
+def _num(v):
+    return None if v is None else float(v)
+
+
+def window(today: _dt.date, months: int) -> tuple[_dt.date, _dt.date]:
+    """[first day, day after the last] of the last `months` full calendar months before today's month."""
+    end = today.replace(day=1)
+    y, m = end.year, end.month - months
+    while m < 1:
+        y, m = y - 1, m + 12
+    return _dt.date(y, m, 1), end
+
+
+def _where(a: _dt.date, b: _dt.date, extra: str = "") -> str:
+    return f"InjectionDate >= DATE '{a.isoformat()}' AND InjectionDate < DATE '{b.isoformat()}'" + (f" AND {extra}" if extra else "")
+
+
+def _stats(ctx, where: str, stats: list[tuple]) -> dict[int, dict]:
+    """{WellId: {name: value}} — one grouped statistics query, paged. An output name must not be an SQL word: the server
+    refuses "max" with a bare 400."""
+    out_stats = []
+    for kind, field, name in stats:
+        s = {"statisticType": kind, "onStatisticField": field, "outStatisticFieldName": name}
+        if kind == "PERCENTILE_CONT":
+            s["statisticParameters"] = {"value": 0.5}
+        out_stats.append(s)
+    rows = _pages(1, ctx, where=where, groupByFieldsForStatistics="WellId", outStatistics=json.dumps(out_stats),
+                  orderByFields="WellId")
+    return {int(r["WellId"]): r for r in rows if r.get("WellId") is not None}
+
+
+def place(wells: list[dict]) -> dict:
+    """Each well's miles outside the county TexNet names (0.0 inside); None where the county or point is unknown."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import county_shapes                                                   # noqa: E402  (platform/bulk)
+    names = {n.lower(): n for n in county_shapes.shapes()}
+    counts = {"placed": 0, "outside_by_more_than_a_mile": 0, "not_tested": 0}
+    for w in wells:
+        n = names.get(str(w.get("county") or "").strip().lower())
+        if n is None or w.get("lat") is None or w.get("lon") is None:
+            w["off_county_mi"] = None
+            counts["not_tested"] += 1
+            continue
+        w["county"] = n
+        w["off_county_mi"] = round(county_shapes.distance_m(n, w["lon"], w["lat"]) / MILE_M, 2)
+        counts["outside_by_more_than_a_mile" if w["off_county_mi"] > CONFLICT_MI else "placed"] += 1
+    return counts
+
+
+def build(months: int = 12, today: _dt.date | None = None) -> dict:
+    ctx = _context()
+    today = today or _dt.date.today()
+    a, b = window(today, months)
+    mid = window(b, months // 2)[0] if months >= 2 else a
+    wells_raw = _pages(0, ctx, where="1=1", outFields=",".join(WELL_FIELDS), returnGeometry="false", orderByFields="Id")
+    w_all = _stats(ctx, _where(a, b), [("count", "Id", "days"), ("max", "InjectionDate", "last_day")])
+    w_vol = _stats(ctx, _where(a, b, "VolumeInjectedBBL > 0"),
+                   [("count", "Id", "days"), ("sum", "VolumeInjectedBBL", "bbl"), ("PERCENTILE_CONT", "VolumeInjectedBBL", "bbl_median"),
+                    ("max", "VolumeInjectedBBL", "bbl_max")])
+    w_psi = _stats(ctx, _where(a, b, "InjectionPressureMaxPSIG > 0"),
+                   [("PERCENTILE_CONT", "InjectionPressureMaxPSIG", "psi_median"), ("max", "InjectionPressureMaxPSIG", "psi_max")])
+    w_p1 = _stats(ctx, _where(a, mid, "InjectionPressureMaxPSIG > 0"), [("PERCENTILE_CONT", "InjectionPressureMaxPSIG", "psi_median")])
+    w_p2 = _stats(ctx, _where(mid, b, "InjectionPressureMaxPSIG > 0"), [("PERCENTILE_CONT", "InjectionPressureMaxPSIG", "psi_median")])
+    wells = []
+    for r in wells_raw:
+        i = int(r["Id"])
+        lat, lon = _num(r.get("SurfaceLatitude")), _num(r.get("SurfaceLongitude"))
+        al, vo, ps = w_all.get(i) or {}, w_vol.get(i) or {}, w_psi.get(i) or {}
+        wells.append({
+            "well_id": i, "uic": str(r.get("UICNumber") or "").strip() or None, "api10": _api10(r.get("APINumber")),
+            "uic_type": r.get("UICType"), "county": (r.get("CountyName") or "").strip().title() or None,
+            "district": (str(r.get("RRCDistrict") or "").strip() or None),
+            "lat": round(lat, 6) if lat is not None else None, "lon": round(lon, 6) if lon is not None else None,
+            "top_ft": _num(r.get("InjectionTopInterval")), "base_ft": _num(r.get("InjectionBottomInterval")),
+            "msip_psig": _num(r.get("MSIP")), "total_bpd_max": _num(r.get("TotalBPDMax")),
+            "formation": str(r.get("FormationName") or "").strip() or None,
+            "recent_top_ft": _num(r.get("MostRecentInjectionIntervalTop")),
+            "recent_base_ft": _num(r.get("MostRecentInjectionIntervalBottom")),
+            "first_day": _day(r.get("FirstInjection")), "last_day": _day(r.get("LastInjection")), "rows": r.get("InjectionCount"),
+            "days": al.get("days") or 0, "days_with_volume": vo.get("days") or 0, "bbl": _num(vo.get("bbl")) or 0.0,
+            "bbl_median": _num(vo.get("bbl_median")), "bbl_max": _num(vo.get("bbl_max")),
+            "psi_median": _num(ps.get("psi_median")), "psi_max": _num(ps.get("psi_max")),
+            "psi_median_first_half": _num((w_p1.get(i) or {}).get("psi_median")),
+            "psi_median_last_half": _num((w_p2.get(i) or {}).get("psi_median")),
+            "window_last_day": _day(al.get("last_day"))})
+    placed = place(wells)
+    unmatched = sorted(set(w_all) - {w["well_id"] for w in wells})
+    meta = {
+        "version": "texnet-injection-1",
+        "source": "TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission)",
+        "tool": TOOL, "service": SERVICE,
+        "retrieved": today.isoformat(), "built": _dt.date.today().isoformat(),
+        "window": [a.isoformat(), (b - _dt.timedelta(days=1)).isoformat()], "window_months": months,
+        "half_split": mid.isoformat(),
+        "wells": len(wells), "wells_reporting_in_window": sum(1 for w in wells if w["days"]),
+        "wells_injecting_in_window": sum(1 for w in wells if w["days_with_volume"]),
+        "bbl_in_window": round(sum(w["bbl"] for w in wells)),
+        "rows_for_unlisted_wells": len(unmatched), "placement": placed,
+        "statistics": ("summarized per well on TexNet's server: days reported, days with a volume above zero, barrels in "
+                       "all, the median (PERCENTILE_CONT 0.5) and largest daily volume on the days with one; the median and "
+                       "largest daily maximum pressure on days with one above zero, and that median in each half of the window"),
+        "says": ("the tool exists 'for stakeholders, including scientists, regulators and the public, to get access to those "
+                 "data'; its data are 'provided entirely by third-party well operators', TexNet 'is unable to verify the "
+                 "accuracy' of them, and it gives them 'as is'"),
+        "tls": "verified against the proxy's CA bundle joined to certifi's Mozilla roots (TexNet chains to emSign Root CA - G1)",
+        "not_read": list(NOT_READ),
+        "placement_rule": f"a well more than {CONFLICT_MI:g} mi outside the county TexNet gives it is kept, flagged and not measured from",
+        "is_not": "what operators reported injecting on those days: not a capacity, not a permit, and not verified by TexNet",
+        "fields": FIELDS}
+    rows = sorted(wells, key=lambda w: (w["county"] or "", w["uic"] or "", w["well_id"]))
+    return {"meta": meta, "wells": [[w.get(f) for f in FIELDS] for w in rows]}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--months", type=int, default=12)
+    ap.add_argument("--out", default=OUT)
+    a = ap.parse_args(argv)
+    doc = build(a.months)
+    tmp = a.out + ".tmp"
+    with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=9) as fh:
+        json.dump(doc, fh, separators=(",", ":"), ensure_ascii=False)
+    os.replace(tmp, a.out)
+    m = doc["meta"]
+    print(f"{m['wells']:,} TexNet wells; {m['wells_reporting_in_window']:,} reported in {m['window'][0]} to {m['window'][1]}, "
+          f"{m['wells_injecting_in_window']:,} with a volume, {m['bbl_in_window']:,} bbl in all; placement {m['placement']} → "
+          f"{os.path.relpath(a.out, ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

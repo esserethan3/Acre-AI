@@ -1,12 +1,12 @@
-"""Golden parcels for the oilfield rows: five parcel records whose twelve oilfield rows were read by hand against their
+"""Golden parcels for the oilfield rows: five parcel records whose thirteen oilfield rows were read by hand against their
 source records, kept in platform/etl/golden/oilfield_parcels.json and checked by the ETL suite.
 
     python3 platform/etl/goldenparcels.py --check      # every row against the text that was checked by hand
     python3 platform/etl/goldenparcels.py --write      # after a re-check by hand: the rows and their stores' hashes
 
 WHAT. Each parcel record is a point with the county and groundwater district a parcel there carries (no owner, account or
-address), one in each place the oilfield-water next-steps plan named for its spot check (step 8). For each of the twelve
-rows the file keeps the text as rendered, the data files the row read while rendering (sha256, first 16 hex), the facts
+address), one in each place the oilfield-water next-steps plan named for its spot check (step 8). For each of the
+thirteen rows the file keeps the text as rendered, the data files the row read while rendering (sha256, first 16 hex), the facts
 that were checked against a source by hand — API, UIC and permit numbers, distances and dates, each with the source record
 it was checked against — the facts that hold whatever a refresh brings (a ring the parcel lies in, its RRC district), and
 the rows that must stay silent there.
@@ -33,7 +33,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 FIXTURE = os.path.join(HERE, "golden", "oilfield_parcels.json")
 KEYS = ("oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality", "brackish_band", "disposal_wells", "seismicity",
         "oil_gas_wellbores", "usable_water_bound", "produced_water_chemistry", "produced_water_permits",
-        "seismic_response_area", "swd_screen")
+        "seismic_response_area", "swd_screen", "daily_injection")
 
 
 def sha16(rel: str) -> str | None:

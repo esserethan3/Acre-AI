@@ -24743,6 +24743,63 @@ check(_slg.LINES["swd_screen"]({"location.lat": 30.27, "location.lon": -98.40, "
 check("swd_screen" in _pso.OILGAS_KEYS and _pso.clean_text(_swl) is None,
       "  and leaves the developer presentation, by key and by sentence")
 
+# ---------------------------------------------------------------- the districts' own rules on oilfield water
+# platform/docs/oilfield-water-from-held-data.md item 4: oilfield: blocks hand-encoded in district_rules.yaml, each answer
+# with its rule number and the words it rests on. SILENT is not NO, and a question nobody read is left out.
+print("district rules on oilfield water")
+import districtoilfield as _dof                                           # noqa: E402
+_dob = _dof.blocks()
+check(len(_dob) >= 19, f"{len(_dob)} districts carry an oilfield block")
+_dbad = [f"{k} / {q}" for k, b in _dob.items() for q, a in b.items()
+         if q in _dof.VALUES and q != "term_or_temporary_permit"
+         and str((a or {}).get("value") or "").upper() not in _dof.VALUES[q]]
+check(not _dbad, f"  every answer is one of its question's values ({_dbad[:3]})")
+_dnr = [f"{k} / {q}" for k, b in _dob.items() for q, a in b.items()
+        if q in _dof.VALUES and str((a or {}).get("value") or "").upper() != "SILENT" and not (a or {}).get("rule")]
+check(not _dnr, f"  and every answer that is not SILENT names its rule ({_dnr[:3]})")
+check(all(b.get("read_from") and b.get("source_url") and b.get("read_on")
+          and _re.fullmatch(r"[0-9a-f]{64}", str(b.get("source_sha256") or "")) for b in _dob.values()),
+      "  each block names the document it was read from, its URL and hash, and the date it was read")
+check(not [1 for b in _dob.values() for a in b.values() if isinstance(a, dict) and ";" in str(a.get("note") or "")],
+      "  and no note carries a semicolon, which the line spends between answers")
+_ddir = {d.get("rules_key") for d in json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"),
+                                                    encoding="utf-8"))["districts"]}
+check(set(_dob) <= _ddir, "every encoded district is one the district directory lists under its rules key")
+_dshort = {}
+for _f in json.load(open(os.path.join(_REPO, "data", "overlays", "gcd.geojson"), encoding="utf-8"))["features"]:
+    _sn = (_f.get("properties") or {}).get("SHORTNAM")
+    _r = _dof.record(_sn) if _sn else None
+    if _r:
+        _dshort.setdefault(_r[0], set()).add(_sn)
+check(set(_dshort) == set(_dob) and all(len(v) == 1 for v in _dshort.values()),
+      "  and each is reached from the GCD layer's short name a parcel carries, one to one")
+_dre = _dof.clause(next(iter(_dshort.get("Reeves County Groundwater Conservation District") or {""})))
+check("water for hydraulic fracturing needs no permit (Rule 15.A.2.b)" in _dre and "read by hand 2026-10-29" in _dre
+      and _dre.endswith("the board decides each application"),
+      "Reeves County's rules put frac water inside the rig-supply exemption, and the clause says so with the rule")
+_djd = _dof.clause("Jeff Davis County UWCD")
+check("silent on a well supplying a drilling rig" in _djd and "which is not an exemption" in _djd and "§36.117(b)(2)" in _djd,
+      "  a district silent on the rig-supply well is called silent, not exempt, and the statute's own exemption is named")
+_dst = _dof.clause("Starr County GCD")
+check("water for hydraulic fracturing needs a permit (Rule 3.2(E)(4))" in _dst and "metering" not in _dst
+      and "silent" not in _dst,
+      "  Starr's frac water is permitted water, and a question its reading did not cover is left out, not called silent")
+_dsil = [k for k, b in _dob.items() if str((b.get("frac_supply_requires_permit") or {}).get("value")).upper() == "SILENT"]
+check(_dsil and all("water for hydraulic fracturing needs" not in _dof.clause(next(iter(_dshort[k]))) for k in _dsil),
+      f"  a district SILENT on frac water ({len(_dsil)} of them) is never rendered as answering it")
+check(_dof.clause("Blanco-Pedernales GCD") == "" and _dof.clause(None) == "" and _dof.clause("NONE") == "",
+      "  a district with no block, or no district, adds nothing")
+_dol = _slg.LINES["oilfield_supply_wells"]({"location.lat": 31.42, "location.lon": -103.49, "parcel.county": "Reeves",
+                                             "parcel.gcd": "Reeves County GCD"})
+check(bool(_dol) and "Reeves County Groundwater Conservation District's own rules on oilfield water" in _dol
+      and _dol.index("own rules on oilfield water") < _dol.index("(TWDB Submitted Drillers' Reports"),
+      "the oilfield supply wells line closes on the district's own rules, before its source note")
+check(_pso.clean_text(_dol) is None, "  and the line still leaves the developer presentation")
+_dps = json.load(open(os.path.join(_REPO, "data", "water", "district_oilfield_passages.json"), encoding="utf-8"))
+check(_dps["meta"]["version"] == "district-oilfield-passages-1" and _dps["meta"]["districts"] == len(_dps["districts"])
+      and "silent_is_not_no" in _dps["meta"] and "nothing_is_encoded_here" in _dps["meta"],
+      "the passages store counts what it holds and says a passage is a candidate for a person, never an answer")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -12,6 +12,9 @@
                 (data/water/district_fees.json, charged_on EXPORT_OR_TRANSPORT or BOTH_APPEAR). Water sold for a frac
                 job usually leaves the tract and often the district, so the export charge, not the production rate,
                 is the one that reaches it
+    own rules   what the district's own rules say about oilfield water — the rig-supply exemption, frac and production
+                water, registration, metering, export and short-term permits, each with its rule number
+                (districtoilfield.py over the hand-encoded oilfield: blocks in district_rules.yaml); SILENT is not NO
 
 WHY A LINE OF ITS OWN. Rig Supply and Fracking Supply sit inside the supply uses the wells pass and the water desk count
 (TwdbWellConnector.SUPPLY_USES, waterdesk.SUPPLY_USES), pooled with domestic, irrigation and stock, so no line said
@@ -35,6 +38,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import districtfees                                                        # noqa: E402
+import districtoilfield                                                    # noqa: E402
 import gcdnames                                                            # noqa: E402
 import sdrwell                                                             # noqa: E402
 from pointgrid import MILE_M, grid, within                                 # noqa: E402
@@ -298,6 +302,9 @@ def clause(lat, lon, county=None, district=None) -> str | None:
     exp = export_clause(district)
     if exp:
         bits.append(exp)
+    own = districtoilfield.clause(district)
+    if own:
+        bits.append(own)
     return ("oilfield supply wells: " + "; ".join(bits)
             + f" (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read {m.get('retrieved') or 'undated'}) — "
             "a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, "

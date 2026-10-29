@@ -281,7 +281,35 @@ datasets:
   soil_units_water_table_60cm:   {state: MEASURE, why: "184 counties hold one within 60 cm of the surface"}
   district_fee_finding:          {state: MEASURE, why: "206 counties have a district for which a fee finding exists — including 'this district charges no such fee', which is a finding"}
 
+  district_frac_water_answered:
+    state: MEASURE
+    why: >
+      5 of the 19 districts read for oilfield water answer frac water in their own words, reaching 21 counties: Reeves
+      County puts fracturing inside the rig-supply exemption (Rule 15.A.2.b); Starr (Rule 3.2(E)(4)), Post Oak Savannah
+      (Rule 7.18) and McMullen (Rules 5(a) and 15(b)(2)) put it under permit; Panola County permits it only where the
+      water leaves the district or the well is not the Railroad Commission permit holder's (Rule 3.5(b)). The other 14
+      are SILENT: the statute's rig-supply exemption is all their rules offer, and whether a frac-supply well fits it is
+      for the board to decide. The count is the finding, not a gap to close
   # ---- partial: real work remains ----------------------------------------
+  district_oilfield_rules_read:
+    state: PARTIAL
+    gap: parsing
+    why: >
+      19 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
+      reaching 65 counties: the Permian districts the plan named (Middle Pecos, Reeves County, Culberson County, Jeff
+      Davis County, Crockett County, Glasscock, South Plains) with Santa Rita, Irion County and Mesa; the Eagle Ford's
+      Wintergarden, Evergreen, McMullen and Bee, with Starr from its earlier reading; and Panola County, Pineywoods, Post
+      Oak Savannah and Southeast Texas, where drillers' reports for rig and frac supply since 2016 are densest outside
+      the Permian. Seven questions each: rig supply, frac water, production water, registration, metering or reporting,
+      export, short-term permits. Every quote was found verbatim in the document's text before it was written, and
+      each block carries the document's URL, hash and the date it was read. SILENT is not NO, and a question not read
+      is left out rather than called silent. Rendered on the oilfield supply wells line (districtoilfield.py)
+    next: >
+      Read the next districts by rig and frac supply reports since 2016 from read_oilfield_rules.py's passages:
+      Mid-East Texas, Brazos Valley (its document is flagged a draft), Pecan Valley, Rusk County, Neches and Trinity
+      Valleys, Lost Pines, Fayette County, Live Oak. Permian Basin UWCD (Howard and Martin counties) is deferred for
+      now. Sandy Land's rules returned 403 and Gonzales County's are a Dropbox page with no readable text, so a person
+      opens each once.
   oilfield_register_wells:
     state: PARTIAL
     gap: source_absence
@@ -1483,6 +1511,12 @@ stores_without_a_coverage_row:
     state: NOT_APPLICABLE
     why: "the 2022 State Water Plan is kept beside the 2027 cycle for comparison only, and carries no matrix rows of its own: giving it rows would invite a reader to add two planning cycles together. It IS read — waterplan.py opens it as f\"swp_{cycle}.json\", which the first version of this scan could not see, and this file briefly claimed nothing read it. The scan now recognises a constructed name."
     rendered: true
+  district_oilfield_passages.json:
+    state: NOT_APPLICABLE
+    reaches_readers_through: district_rules.yaml
+    why: "the candidate passages read_oilfield_rules.py pulls from each district's own rules for seven oilfield questions (rig supply, frac water, other oil and gas water, registration, metering, export, short-term permits), each with its page and the numbered heading above it, and how often each question's words occur — the reading list the oilfield: blocks in district_rules.yaml were encoded from by hand. Nothing renders it and nothing should: a passage is a candidate, never an answer, and no value moves from it to the rules file except by a person quoting the rule."
+    rendered: false
+    note: "a reading list, read through the hand encoding it supports"
   gaps.json:
     state: NOT_APPLICABLE
     why: "this inventory's own machine-readable form. A report cannot be evidence in the report it is. It was caught by this builder's own unread-store guard on its second run, which is the guard working rather than a problem with it."

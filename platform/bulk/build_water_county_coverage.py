@@ -134,6 +134,11 @@ DATASETS = (   # key, label, store file, how the county is found
     ("uic_disposal_wells", "disposal wells in the Commission's UIC records (type 1, W-14 into a nonproductive zone; type 2, H-1 "
      "into a productive zone)", "uic_wells.json.gz", "point"),
     ("uic_disposal_reporting", "of those, reporting on Form H-10 in the store's twelve-month window", "uic_wells.json.gz", "point"),
+    ("district_oilfield_rules_read", "counties under a district whose own rules on oilfield water were read by hand into an "
+     "oilfield: block (rig supply, frac and production water, registration, metering, export, short-term permits)",
+     "district_rules.yaml", "the counties the district directory records for the district"),
+    ("district_frac_water_answered", "of those, under a district whose rules answer whether frac water needs a permit, "
+     "rather than staying silent", "district_rules.yaml", "the counties the district directory records for the district"),
     ("disposal_wells", "RRC disposal wells", "disposal_wells.json", "point"),
     ("dfc", "adopted DFC records naming the county", "dfc_2021.json", "county keys"),
     ("dfc_via_district", "counties reached only through the district crosswalk", "dfc_2021.json", "county keys"),
@@ -611,6 +616,30 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("uic_disposal_reporting", n)
     if not d:
         notes["uic_disposal_wells"] = "store absent"
+    # THE DISTRICTS' OWN RULES ON OILFIELD WATER, read by hand into district_rules.yaml's oilfield: blocks
+    # (districtoilfield.py). Counties come from the district directory's mapped boundary, joined on the directory's own
+    # rules_key, as for the management plans. A county under a district whose rules were not read for oilfield water is
+    # blank, and blank is unread — never that the district has no rule. SILENT on frac water is a reading, not an
+    # answer, so it is not counted in the second column.
+    rules_path = os.path.join(W, "district_rules.yaml")
+    if os.path.exists(rules_path):
+        import yaml
+        with open(rules_path, encoding="utf-8") as fh:
+            ruled = (yaml.safe_load(fh) or {}).get("districts") or {}
+        for dd in (_load("gcd_directory.json") or {}).get("districts") or []:
+            o = (ruled.get(dd.get("rules_key")) or {}).get("oilfield")
+            if not isinstance(o, dict):
+                continue
+            frac = str((o.get("frac_supply_requires_permit") or {}).get("value") or "SILENT").upper()
+            for c in (dd.get("overlay") or {}).get("counties") or []:
+                n = cs.named(c)
+                if not n:
+                    continue
+                add("district_oilfield_rules_read", n)
+                if frac != "SILENT":
+                    add("district_frac_water_answered", n)
+    else:
+        notes["district_oilfield_rules_read"] = "store absent"
     d = _load("seismicity.json.gz")
     for e in (d or {}).get("events", []):
         n = cs.at(e[2], e[3])

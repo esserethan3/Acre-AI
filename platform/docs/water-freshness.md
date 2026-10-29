@@ -10,7 +10,7 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 124 declarations naming 135 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 125 declarations naming 136 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
@@ -18,7 +18,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | DUE | 6 | past its recheck interval, under twice it |
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 31 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 69 | rechecked inside its interval |
+| FRESH | 70 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 2 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -116,6 +116,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-10-29 | 0 | 90 |
 | `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-09-30 | 29 | 30 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 38 | 365 |
+| `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-10-29 | 0 | 365 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 29 | 120 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 41 | 120 |
 | `pws/pws.meta.json` | FRESH | quarterly | source states | — | 2026-09-09 | 50 | 120 |
@@ -164,7 +165,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-33 of 124. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+33 of 125. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -301,6 +302,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `oilfield_supply_wells.json.gz` | `python3 platform/bulk/build_oilfield_supply_wells.py` |
 | `plan_reviews.json` | `python3 platform/bulk/build_plan_reviews.py` |
 | `prism_normals.json` | `python3 platform/bulk/build_prism_normals.py --fetch` |
+| `produced_water_chem.json.gz` | `python3 platform/bulk/build_produced_water_chem.py` |
 | `provider_costs.json` | `python3 platform/bulk/build_provider_costs.py` |
 | `pws/facilities.json` | `python3 platform/bulk/build_pws_facilities.py --force` |
 | `pws/pws.meta.json` | `python3 platform/bulk/build_pws.py` |

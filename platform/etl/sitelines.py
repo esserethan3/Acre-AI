@@ -65,6 +65,7 @@ import oilfieldsupply                                                     # noqa
 import oilfielddemand                                                     # noqa: E402
 import oilfieldquality                                                    # noqa: E402
 import brackishband                                                       # noqa: E402
+import producedwater                                                      # noqa: E402
 import seismicity                                                         # noqa: E402
 import uic                                                                # noqa: E402
 import swdscreen                                                          # noqa: E402
@@ -3179,6 +3180,21 @@ def brackish_band_line(r: dict) -> str | None:
     return brackishband.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
 
 
+def produced_water_chemistry_line(r: dict) -> str | None:
+    """The chemistry of water produced with oil or gas near the centroid —
+    the USGS National Produced Waters Geochemical Database v3.0
+    (producedwater.py over data/water/produced_water_chem.json.gz, read at
+    render time from location.lat, location.lon; the county from
+    parcel.county): samples within 10 mi by formation, each formation's median
+    TDS and chloride as published and its sampled interval, the years sampled,
+    the nearest sample, and the county's samples USGS placed only at its
+    centroid, counted and never measured from. One sample from one well and
+    formation on one date, mostly decades old — never this parcel's produced
+    water or a treatment design. Silent where nothing is held near or in the
+    county."""
+    return producedwater.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
+
+
 def seismicity_line(r: dict) -> str | None:
     """Earthquakes USGS ComCat locates near the centroid — TexNet's catalogue
     among its contributors (seismicity.py over data/water/seismicity.json.gz,
@@ -3589,6 +3605,7 @@ LINES = {
     "oilfield_demand": oilfield_demand_line,
     "oilfield_water_quality": oilfield_water_quality_line,
     "brackish_band": brackish_band_line,
+    "produced_water_chemistry": produced_water_chemistry_line,
     "seismicity": seismicity_line,
     "seismic_response_area": seismic_response_area_line,
     "swd_screen": swd_screen_line,

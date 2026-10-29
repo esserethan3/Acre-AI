@@ -128,6 +128,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "(slightly or moderately saline)", "bracs.json", "county field, else point"),
     ("brackish_band_tds_wells", "BRACS GIS wells with a measured or log-interpreted TDS in the 1,000–9,999 mg/L band",
      "bracs_geology.json", "county field, else point"),
+    ("produced_water_samples", "samples of water produced with oil or gas in USGS's compilation (National Produced Waters "
+     "Geochemical Database v3.0), however USGS placed them", "produced_water_chem.json.gz", "the county USGS gives the sample"),
+    ("produced_water_samples_measurable", "of those, measured from on the produced-water line: their own coordinate, inside "
+     "or within a mile of that county", "produced_water_chem.json.gz", "the county USGS gives the sample"),
     ("earthquakes_located", "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
      "seismicity.json.gz", "point"),
     ("earthquakes_m3", "of those, of magnitude 3 or more", "seismicity.json.gz", "point"),
@@ -640,6 +644,19 @@ def count(cs: Counties) -> tuple[dict, dict]:
                     add("district_frac_water_answered", n)
     else:
         notes["district_oilfield_rules_read"] = "store absent"
+    # PRODUCED-WATER CHEMISTRY by the county USGS gives each sample. The second column is what the line measures from:
+    # a centroid is not a well, and a point more than a mile outside its own county disagrees with its record.
+    d = _load("produced_water_chem.json.gz")
+    if d:
+        pf = {n: i for i, n in enumerate((d.get("meta") or {}).get("fields") or [])}
+        for s in d.get("samples") or []:
+            n = cs.named(s[pf["county"]])
+            add("produced_water_samples", n)
+            off = s[pf["off_county_mi"]]
+            if s[pf["located"]] in ("exact", "approx") and off is not None and off <= 1.0:
+                add("produced_water_samples_measurable", n)
+    else:
+        notes["produced_water_samples"] = "store absent"
     d = _load("seismicity.json.gz")
     for e in (d or {}).get("events", []):
         n = cs.at(e[2], e[3])

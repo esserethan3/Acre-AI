@@ -57,8 +57,8 @@ OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", 
 _MODELED = re.compile(r"\bestimated acquisition\b|raw-dirt floor|comparable implied value", re.I)
 OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeline", "rrc", "rrc_wells", "oil_gas", "mix_ercot",
                          "pay_zones", "permits", "laterals", "wells_rrc", "mineral", "minerals", "royalty",
-                         # the oilfield water rows (oilfieldsupply, oilfielddemand, oilfieldquality); the brackish band stays
-                         "oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality",
+                         # the oilfield water rows (oilfieldsupply, oilfielddemand, oilfieldquality, producedwater); the brackish band stays
+                         "oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality", "produced_water_chemistry",
                          # the Commission's seismic response areas manage disposal wells; the earthquake catalogue stays
                          "seismic_response_area", "swd_screen"})
 OILGAS = re.compile(

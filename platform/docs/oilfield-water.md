@@ -17,13 +17,15 @@ holder or operator is carried; Acre never promises water. Nothing here feeds the
 | brackish band (`brackish_band`) | `platform/etl/brackishband.py` | TWDB's slightly and moderately saline classes (1,000–9,999 mg/L): the band in the zone ladders within 5 mi with its depth and unit, the nearest laboratory analysis and log-interpreted TDS in it (kept apart by name), and a designated BGPZ under the centroid | BRACS holds nothing within 5 mi |
 | disposal wells (`disposal_wells`, extended) | `platform/etl/uic.py` | the Commission's UIC records for the disposal wells within 5 mi: how many W-14 and H-1, how many active and reporting, the barrels reported in the H-10 window, and the nearest active well's permitted bbl/day, psi and interval beside what it reported — the ratio named a report against a permit, never spare capacity | no disposal well within 5 mi |
 | earthquakes (`seismicity`) | `platform/etl/seismicity.py` | earthquakes ComCat locates within 25 km (TexNet among its contributors): how many, how many since 2017, the largest and latest, how many of M3 or more, the nearest M3+ within 100 km; an absence is said | no point |
+| produced-water chemistry (`produced_water_chemistry`) | `platform/etl/producedwater.py` | the USGS produced-water samples within 10 mi by formation: count, median TDS and chloride as published, the sampled interval, the years sampled (mostly decades ago), how many fall in the 1,000–9,999 mg/L band; the nearest sample's formation, interval, TDS and how the TDS was obtained; the county's samples USGS placed only at its centroid, counted and not measured from | nothing measurable within 10 mi and none at the county's centroid |
 | seismic response area (`seismic_response_area`) | `platform/etl/seismicity.py` | inside which of RRC's three Seismic Response Areas and which ring, or how far outside the nearest one's outermost ring | more than 25 km outside every area |
 | disposal-site screen (`swd_screen`) | `platform/etl/swdscreen.py` | what review a new disposal well here would meet under RRC's 2025 Permian guidelines (`data/water/rrc_swd_rules.yaml`): the county's RRC district, a Seismic Response Area ring, the earthquakes within 25 km against the guidelines' 9.08–25 km seismic-review band, what nearby disposal wells reported, and the half-mile wellbore review it cannot yet answer | outside RRC Districts 7C, 8 and 8A |
 
 Each reaches the map popup (`platform/app/index.html`), the leads export (`export_leads.py`) and the portal's water
-section (`portal/app.py`). The developer presentation (`portal/present.py`) drops the three oilfield rows by key and
-by sentence ("oilfield" is now an oil and gas word there) and keeps the brackish band, which names no oil or gas
-subject; the band is also on the water desk and in the fact memo.
+section (`portal/app.py`). The developer presentation (`portal/present.py`) drops the oilfield rows — supply wells,
+demand, water quality, produced-water chemistry — and the seismic response area and disposal-site screen, by key and
+by sentence ("oilfield" is now an oil and gas word there), and keeps the brackish band and the earthquake catalogue,
+which name no oil or gas subject; the band is also on the water desk and in the fact memo.
 
 ## The plan's items
 
@@ -55,6 +57,7 @@ districts, all 25 schedule districts and the one recorded order now resolve, one
 | 2 | TexNet Injection Volume Reporting Tool | **blocked here**: the host fails TLS verification from this environment and verification is not turned off; try from the `acre-work` VM |
 | 3 | Earthquakes | **built** from USGS ComCat (TexNet's catalogue among its contributors) — `build_seismicity.py` → `data/water/seismicity.json.gz` (42,520 events within 25 km of Texas) |
 | 4 | Seismic Response Areas | **built** from RRC's own shapefiles for all three areas — `build_sra.py` → `data/overlays/sra.geojson` |
+| 8 | Produced-water chemistry (USGS PWGD v3.0) | **built** — `build_produced_water_chem.py` → `data/water/produced_water_chem.json.gz`: 18,844 Texas samples from the ScienceBase workbook (no query service). Each sample with its own coordinate is tested against the county USGS gives it, in EPSG:3083; 1,640 lie more than a mile outside it (a median 23.8 mi, nearly all marked approximate) and, like the 2,797 centroid placements, are kept and counted but never measured from — 14,402 are. The release carries no censoring flag in these columns, so values are kept as published. Rendered on the `produced_water_chemistry` row |
 | 5 | 2025 Permian disposal-well rules | **encoded** in `data/water/rrc_swd_rules.yaml` from the May 15, 2025 notice to operators and the Permian Basin Disposal Well Review page, each value quoted; the volume score table, the area response plans and the 2023 monitoring notices are listed as not read. The `swd_screen` row reads it; each county's RRC district comes from the Commission's own UIC records |
 
 ## Still to do
@@ -64,8 +67,8 @@ districts, all 25 schedule districts and the one recorded order now resolve, one
   Permian Basin UWCD when it is taken up; a person opens Sandy Land's and Gonzales County's rules once.
 - **New sources** (`oilfield-water-new-sources.md`): RRC casing, plugging and bottom-location tables and the
   pressure-test results — and with RRC's well records (§7), the half-mile old-wellbore count the disposal-site screen
-  cannot yet give; each Seismic Response Area's response plan, so the screen can say what a ring limits; FracFocus (its terms read and recorded first); RRC bulk wells and permits; USGS
-  produced-water chemistry; the TCEQ produced-water permit watch list. The large pulls suit the `acre-work` VM
+  cannot yet give; each Seismic Response Area's response plan, so the screen can say what a ring limits; FracFocus (its terms read and recorded first); RRC bulk wells and permits
+  (RRC's download server resets the connection from here); the TCEQ produced-water permit watch list. The large pulls suit the `acre-work` VM
   (`platform/docs/google-cloud.md`) once it is connected.
 - **The oilfield lens** proposed at the end of the new-sources plan, which would combine these rows; it stays out of
   the Readiness Water score.

@@ -24800,6 +24800,36 @@ check(_dps["meta"]["version"] == "district-oilfield-passages-1" and _dps["meta"]
       and "silent_is_not_no" in _dps["meta"] and "nothing_is_encoded_here" in _dps["meta"],
       "the passages store counts what it holds and says a passage is a candidate for a person, never an answer")
 
+# ---------------------------------------------------------------- produced-water chemistry (USGS PWGD v3.0)
+# platform/docs/oilfield-water-new-sources.md §8: the samples by formation within 10 mi, measured only from a sample's own
+# coordinate where it agrees with its county; one sample from one well on one date, never this parcel's produced water.
+print("produced-water chemistry")
+import producedwater as _pwc                                              # noqa: E402
+_pwm, _pwall, _pwplaced, _pwg = _pwc._load()
+check(_pwm.get("version") == "produced-water-chem-1" and _pwm.get("samples") == len(_pwall) > 18000
+      and _pwm.get("release_revised") == "2023-12-27" and _re.fullmatch(r"[0-9a-f]{64}", _pwm.get("workbook_sha256") or ""),
+      f"the store holds {len(_pwall):,} Texas samples from v3.0 (revised {_pwm.get('release_revised')}), with the workbook's hash")
+check({"OPERATOR", "WELLNAME", "PERMIT"} <= set(_pwm.get("not_read") or [])
+      and not ({"operator", "well_name", "permit_holder"} & set(_pwm.get("fields") or [])),
+      "  no operator, well name or permit holder is read")
+check(all(s["located"] in ("exact", "approx") and s["off_county_mi"] is not None and s["off_county_mi"] <= 1.0 for s in _pwplaced)
+      and len(_pwplaced) == _pwm.get("placed"),
+      f"  only a sample's own coordinate inside, or within a mile of, its county is measured from ({len(_pwplaced):,})")
+_pwx = next(s for s in _pwall if s["off_county_mi"] and s["off_county_mi"] > 5)
+_pwn = _pwc.nearby(_pwx["lat"], _pwx["lon"], 100.0)
+check(_pwn is not None and all(_pwplaced[i]["id"] != _pwx["id"] for i, _d in _pwc.within(_pwplaced, _pwg, _pwx["lat"], _pwx["lon"], 100.0)),
+      f"  a sample {_pwx['off_county_mi']} mi outside its own county is kept and never measured from")
+_pwe = _slg.LINES["produced_water_chemistry"]({"location.lat": 31.90, "location.lon": -102.30, "parcel.county": "Ector"})
+check(bool(_pwe) and _pwe.startswith("produced-water chemistry: ") and "within 10 mi of the centroid" in _pwe
+      and "median TDS" in _pwe and "sampled 19" in _pwe and "placed only at the county's centroid and not measured from" in _pwe
+      and "not this parcel's produced water" in _pwe and "USGS National Produced Waters Geochemical Database v3.0" in _pwe,
+      "the line counts the samples by formation with their published TDS and dates, and says what a sample is not")
+check(_slg.LINES["produced_water_chemistry"]({"location.lat": 30.27, "location.lon": -98.40, "parcel.county": "Blanco"}) is None
+      and _slg.LINES["produced_water_chemistry"]({}) is None,
+      "  and is silent where nothing is held near or in the county, or with no record")
+check("produced_water_chemistry" in _pso.OILGAS_KEYS and _pso.clean_text(_pwe) is None,
+      "  and leaves the developer presentation, by key and by sentence")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

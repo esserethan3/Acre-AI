@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-10-29",
-  "datasets": 126,
+  "datasets": 127,
   "by_state": {
    "NOT_APPLICABLE": 45,
-   "MEASURE": 40,
+   "MEASURE": 41,
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 130,
+  "stores_on_disk": 131,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1127,7 +1127,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "produced_water_samples_measurable",
@@ -1141,6 +1141,25 @@
    "next": null,
    "rendered_by": [
     "producedwater.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "produced_water_discharge_applications",
+   "label": "pending TPDES applications to discharge treated produced water, confirmed from each application's own notice package (TCEQ's pending list)",
+   "store": "produced_water_permits.json",
+   "counties": 4,
+   "records": 7,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "7 pending TPDES applications to discharge treated produced water, in 4 counties (Reeves 4, Culberson, Midland, Maverick), of the 1,314 on TCEQ's pending list: 313 are industrial, 91 of those are candidates (west of the 98th meridian, where 40 CFR 435 Subpart E allows the discharge, or named with an oilfield word), and 7 are confirmed by their own notice packages. A desalination plant whose package calls desalinated seawater 'produced water' is not. The count is the finding \u2014 how few such applications there are \u2014 not coverage. Rendered on the produced-water discharge applications line (producedwaterpermits.py)",
+   "next": null,
+   "rendered_by": [
+    "producedwaterpermits.py",
     "sitelines.py"
    ],
    "stamped_by": null,

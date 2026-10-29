@@ -558,6 +558,16 @@ stores:
       Most Texas samples are decades old (median sampling year 1961); a new
       version adds datasets rather than resampling old wells, so the store's
       age and the samples' age are different things.
+  produced_water_permits.json:
+    source: TCEQ Pending TPDES Applications page, with each confirmed application's notice packages
+    source_cadence: "the page changes as applications are filed and move through notice; it carries its own modified date"
+    basis: observed
+    basis_note: "the page printed Modified 2026-10-21 when read on 2026-10-29"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_produced_water_permits.py"
+    note: >-
+      A pending list: an application leaves it when TCEQ issues or denies the
+      permit, and the store then loses the row, which is the list working.
   seismicity.json.gz:
     source: USGS ComCat FDSN event service (TexNet contributes as catalog tx)
     source_cadence: "continuous: events are added within minutes and revised as they are reviewed"

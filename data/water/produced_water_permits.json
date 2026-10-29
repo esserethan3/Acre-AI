@@ -1,0 +1,198 @@
+{
+ "meta": {
+  "version": "produced-water-permits-1",
+  "source": "TCEQ, Pending TPDES Applications (the page's one table), and each confirmed application's notice packages",
+  "source_url": "https://www.tceq.texas.gov/permitting/wastewater/pending-permits/tpdes-applications",
+  "retrieved": "2026-10-29",
+  "page_sha256": "bb7d789ee879fc51b86f98c85f62d5d06c1527d2c6ee109a163f4ca93b8e14f0",
+  "page_modified": "2026-10-21",
+  "applications_listed": 1314,
+  "industrial": 313,
+  "candidates": 91,
+  "candidate_rule": "an industrial (WQ000…) application whose county's centre lies west of 98°W, where 40 CFR Part 435 Subpart E allows produced-water discharge, or whose applicant or facility name carries an oilfield word",
+  "packages_read": 92,
+  "unreadable": [],
+  "confirmed": 7,
+  "confirm_rule": "the application's own package says 'produced water' or 'produced wastewater' within 300 characters of an oil and gas word, a disposal word or 40 CFR Part 435, and not of 'seawater'",
+  "status_dates": "first_notice is TCEQ's administrative completeness, second_notice its technical completeness, as the page prints them",
+  "not_kept": "the applicant, the facility name and every address: no operator is carried",
+  "is_not": "an application is not a permit, a pending permit is not a discharge, and neither is a volume of water available to anyone; issued oil and gas discharge permits reach the oilfield water quality line through the O&G-coded outfalls"
+ },
+ "permits": {
+  "WQ0005372000": {
+   "county": "Maverick",
+   "first_notice": "2023-07-20",
+   "second_notice": "2025-09-22",
+   "public_meeting": null,
+   "documents": [
+    {
+     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005372000-cmrenergylp-cmrenergycomancheranch-maverick-tpeds-technicalpackage.pdf",
+     "bytes": 5327929,
+     "sha256": "9b478a0e17236e4ed752188c8147d1d18fc475d1b8d81e2d37c6a4556ad3e66c"
+    }
+   ],
+   "confirmed_by": "produced wastewater from [named], a crude oil production facility (SIC 1311) located approximately 15 miles southeast of the intersection of State Highway Loop 480 and East U.S. Highway 277, near the C",
+   "outfalls": [
+    [
+     "001",
+     28.610861,
+     -100.176383
+    ],
+    [
+     "002",
+     28.578881,
+     -100.224794
+    ],
+    [
+     "003",
+     28.606967,
+     -100.218869
+    ],
+    [
+     "004",
+     28.616389,
+     -100.2275
+    ],
+    [
+     "005",
+     28.5076,
+     -100.158981
+    ],
+    [
+     "005-Alternate",
+     28.569808,
+     -100.12705
+    ],
+    [
+     "006",
+     28.554444,
+     -100.131944
+    ],
+    [
+     "007",
+     28.604444,
+     -100.2325
+    ],
+    [
+     "008",
+     28.576944,
+     -100.248056
+    ]
+   ],
+   "route": "via Outfalls 001, 002, 003, 004, and 007 to an unnamed tributary, thence to Comanche Creek, thence to Nueces River Above Holland Dam; via Outfalls 005 and 006 to Comanche Creek, thence to a reservoir, thence to Comanche Creek, thence to Nueces River Above Holland Dam, or via Outfall 005-Alternate to a reservoir, thence to Comanche Creek, thence to Nueces River Above Holland Dam; and via Outfall 008 to an unnamed tributary, thence to Cuevas Creek, thence to Saus Creek, thence to Rio Grande Below Amistad Reservoir",
+   "received": "2023-06-20"
+  },
+  "WQ0005445000": {
+   "county": "Reeves",
+   "first_notice": "2023-12-12",
+   "second_notice": null,
+   "public_meeting": null,
+   "documents": [
+    {
+     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/nglwatersolutionspermianllc-nglredbluffswdfacility-wq0005445000-adminpackage.pdf",
+     "bytes": 314553,
+     "sha256": "549893ce2788ee67a9be197fd2d69aa8a0c3d946d66dd2af66cf1612db71aefe"
+    }
+   ],
+   "confirmed_by": "produced water treatment facility that can generate treated effluent for either beneficial reuse or discharge to surface water. The facility is located approximately 0.84 miles southeast of the intersection of U.S.",
+   "route": "from the plant site via pipe directly to Red Bluff Reservoir",
+   "received": "2023-10-26"
+  },
+  "WQ0005454000": {
+   "county": "Reeves",
+   "first_notice": "2024-04-22",
+   "second_notice": null,
+   "public_meeting": null,
+   "documents": [
+    {
+     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005454000-texaspacificwaterresourcesllc-twsreeves1-reeves-tpdes-adminpackage.pdf",
+     "bytes": 705078,
+     "sha256": "917df016df976eca20568f97ffc2a591332a5ed2d20200b6078f89d16bfad72d"
+    }
+   ],
+   "confirmed_by": "produced water treatment facility that can generate treated effluent for discharge to surface water. The facility will be located approximately 2.10 miles north of the intersection of County Road 446 and Farm-to-Ma",
+   "route": "from the plant site via pipe to a tributary of Salt Creek; thence to Salt Creek; thence to Upper Pecos River",
+   "received": "2024-02-16"
+  },
+  "WQ0005471000": {
+   "county": "Reeves",
+   "first_notice": "2024-12-11",
+   "second_notice": null,
+   "public_meeting": null,
+   "documents": [
+    {
+     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005471000-solariswatermidstreamllc-redbluffproducedwatertreatmentfacility-reeves-tpdes-adminpackage.pdf",
+     "bytes": 19865079,
+     "sha256": "52028fca813732f8abf410ed1197b9b856cff8d8e0bc280b2a0144487b32dc7e"
+    }
+   ],
+   "confirmed_by": "produced water from multiple oil and gas exploration and production facilities, has applied to the Texas Commission on Environmental Quality (TCEQ) for proposed Texas Pollutant Discharge Elimination System (TPDES)",
+   "site": [
+    31.992286,
+    -104.002289
+   ],
+   "route": "from the plant site directly to Red Bluff Reservoir",
+   "received": "2024-11-22"
+  },
+  "WQ0005474000": {
+   "county": "Culberson",
+   "first_notice": "2025-01-17",
+   "second_notice": null,
+   "public_meeting": null,
+   "documents": [
+    {
+     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005474000-solariswatermidstreamllc-redbluffproducedwatertreatmentfacility2-culberson-tpdes-adminpackage.pdf",
+     "bytes": 18560204,
+     "sha256": "6f79202d0243fd8a78582c257b6f855a443b11a83e5159ecbab9bae0ccd43ed1"
+    }
+   ],
+   "confirmed_by": "produced water from multiple oil and gas exploration and production facilities, has applied to the Texas Commission on Environmental Quality (TCEQ) for proposed Texas Pollutant Discharge Elimination System (TPDES)",
+   "site": [
+    31.985078,
+    -104.057078
+   ],
+   "route": "from the plant site directly to Red Bluff Reservoir",
+   "received": "2024-12-23"
+  },
+  "WQ0005495000": {
+   "county": "Reeves",
+   "first_notice": "2025-07-22",
+   "second_notice": null,
+   "public_meeting": null,
+   "documents": [
+    {
+     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005495000-selectwatersolutionsllc-orlakesslerswd1-reeves-tpdes-adminpackage.pdf",
+     "bytes": 28340696,
+     "sha256": "274c983fd920db1590135ac4e2da38d17f8ac4a28be21ac3d21363924cbb0394"
+    }
+   ],
+   "confirmed_by": "produced water from multiple oil and gas exploration and production facilities, has applied to the Texas Commission on Environmental Quality (TCEQ) for proposed Texas Pollutant Discharge Elimination System (TPDES)",
+   "site": [
+    31.86416,
+    -103.930667
+   ],
+   "route": "from the plant site to an unnamed tributary of Salt Creek; thence to Salt Creek; thence to Upper Pecos River",
+   "received": "2025-07-14"
+  },
+  "WQ0005505000": {
+   "county": "Midland",
+   "first_notice": "2026-01-26",
+   "second_notice": null,
+   "public_meeting": null,
+   "documents": [
+    {
+     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005505000-pioneerwatermanagementllc-huttranchdesalinationfacility-midland-tpdes-adminpackage.pdf",
+     "bytes": 68142626,
+     "sha256": "00d0738b73c34f15f2b9d604e8dddd538114b73fbfc3b5a15fc1aaac1ce3c96f"
+    }
+   ],
+   "confirmed_by": "produced water treatment facility that can generate treated effluent for beneficial use discharge to surface water supporting the surrounding wildlife. The facility will be located at the Hutt Ranch, located approx",
+   "site": [
+    31.783869,
+    -101.950844
+   ],
+   "route": "from the plant site to Johnson Draw; thence to Mustang Draw; thence to Beals Creek; thence to Colorado River Below Lake J. B. Thomas",
+   "received": "2025-11-21"
+  }
+ }
+}

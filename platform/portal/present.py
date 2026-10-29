@@ -57,13 +57,15 @@ OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", 
 _MODELED = re.compile(r"\bestimated acquisition\b|raw-dirt floor|comparable implied value", re.I)
 OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeline", "rrc", "rrc_wells", "oil_gas", "mix_ercot",
                          "pay_zones", "permits", "laterals", "wells_rrc", "mineral", "minerals", "royalty",
-                         # the oilfield water rows (oilfieldsupply, oilfielddemand, oilfieldquality, producedwater); the brackish band stays
+                         # the oilfield water rows (oilfieldsupply, oilfielddemand, oilfieldquality, producedwater, producedwaterpermits); the brackish band stays
                          "oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality", "produced_water_chemistry",
+                         "produced_water_permits",
                          # the Commission's seismic response areas manage disposal wells; the earthquake catalogue stays
                          "seismic_response_area", "swd_screen"})
 OILGAS = re.compile(
     r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
-    r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b",
+    r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b|"
+    r"\bproduced[- ]waters?\b",
     re.I)
 SCOREWORDS = re.compile(r"\bscore[ds]?\b|\breadiness\b|\bverdict\b|\btier 1\b|\branked\b|\bweighted\b|\bweak:|"
                         r"\bheuristic range\b|\bimputed placeholder\b", re.I)

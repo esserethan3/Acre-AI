@@ -66,6 +66,7 @@ import oilfielddemand                                                     # noqa
 import oilfieldquality                                                    # noqa: E402
 import brackishband                                                       # noqa: E402
 import producedwater                                                      # noqa: E402
+import producedwaterpermits                                               # noqa: E402
 import seismicity                                                         # noqa: E402
 import uic                                                                # noqa: E402
 import swdscreen                                                          # noqa: E402
@@ -3195,6 +3196,19 @@ def produced_water_chemistry_line(r: dict) -> str | None:
     return producedwater.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
 
 
+def produced_water_permits_line(r: dict) -> str | None:
+    """Pending applications to discharge treated produced water near the
+    centroid (producedwaterpermits.py over data/water/produced_water_permits.json,
+    read at render time from location.lat, location.lon; the county from
+    parcel.county): the TPDES applications on TCEQ's pending list whose own
+    notice packages describe oil and gas produced water, within 50 mi, nearest
+    first, with each one's status dates and the discharge route in the notice's
+    words; an application stating no coordinate is counted in its county. An
+    application is not a permit and never a volume of water available. Silent
+    where none is near or in the county."""
+    return producedwaterpermits.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
+
+
 def seismicity_line(r: dict) -> str | None:
     """Earthquakes USGS ComCat locates near the centroid — TexNet's catalogue
     among its contributors (seismicity.py over data/water/seismicity.json.gz,
@@ -3606,6 +3620,7 @@ LINES = {
     "oilfield_water_quality": oilfield_water_quality_line,
     "brackish_band": brackish_band_line,
     "produced_water_chemistry": produced_water_chemistry_line,
+    "produced_water_permits": produced_water_permits_line,
     "seismicity": seismicity_line,
     "seismic_response_area": seismic_response_area_line,
     "swd_screen": swd_screen_line,

@@ -24830,6 +24830,37 @@ check(_slg.LINES["produced_water_chemistry"]({"location.lat": 30.27, "location.l
 check("produced_water_chemistry" in _pso.OILGAS_KEYS and _pso.clean_text(_pwe) is None,
       "  and leaves the developer presentation, by key and by sentence")
 
+# ---------------------------------------------------------------- pending produced-water discharge applications (TCEQ)
+# platform/docs/oilfield-water-new-sources.md §10: a watch list keyed by authorization number, each application confirmed
+# by its own notice package; no applicant or facility name; an application is never a volume of water available.
+print("produced-water discharge applications")
+import producedwaterpermits as _pwp                                       # noqa: E402
+_ppm, _ppp = _pwp.meta(), _pwp.permits()
+check(_ppm.get("version") == "produced-water-permits-1" and _ppm.get("confirmed") == len(_ppp) >= 7
+      and _ppm.get("applications_listed", 0) > 1000 and _ppm.get("candidates", 0) >= len(_ppp),
+      f"{len(_ppp)} of {_ppm.get('applications_listed', 0):,} pending applications are confirmed as produced water "
+      f"from {_ppm.get('candidates')} candidates")
+check(all(_re.fullmatch(r"WQ\d{10}", k) and _re.search(r"(?i)produced\s+(?:waste)?water", v.get("confirmed_by") or "")
+          for k, v in _ppp.items()),
+      "  each is keyed by its authorization number and carries the words of its own package that confirmed it")
+check(not any(_re.search(r"(?i)\b(?:llc|l\.p\.|inc\.?|corporation)\b|\b(?:CN|RN)\s?\d{9}\b", v.get("confirmed_by") or "")
+              for v in _ppp.values())
+      and not ({"applicant", "facility", "facility_name"} & {f for v in _ppp.values() for f in v}),
+      "  and no applicant, facility name or TCEQ customer number travels with it")
+check("WQ0005488000" not in _ppp and "WQ0005474000" in _ppp,
+      "  a desalination plant whose 'produced water' is seawater is not one; the plan's unnamed second Solaris facility is")
+_ppl = _slg.LINES["produced_water_permits"]({"location.lat": 31.95, "location.lon": -103.95, "parcel.county": "Reeves"})
+check(bool(_ppl) and _ppl.startswith("produced-water discharge applications: ") and "within 50 mi" in _ppl
+      and "administratively complete" in _ppl and "in the notice's words" in _ppl
+      and "state no coordinate in their application and are counted, not measured from" in _ppl
+      and "an application is not a permit" in _ppl and "never a volume of water available" in _ppl,
+      "the line names the nearest application with its status and route, and counts the ones that state no location")
+check(_slg.LINES["produced_water_permits"]({"location.lat": 30.27, "location.lon": -98.40, "parcel.county": "Blanco"}) is None
+      and _slg.LINES["produced_water_permits"]({}) is None,
+      "  and is silent where none is near or in the county")
+check("produced_water_permits" in _pso.OILGAS_KEYS and _pso.clean_text(_ppl) is None,
+      "  and leaves the developer presentation, by key and by sentence ('produced water' is an oil and gas word there)")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

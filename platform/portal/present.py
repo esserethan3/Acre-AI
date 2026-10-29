@@ -64,7 +64,9 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          "seismic_response_area", "swd_screen",
                          # the Commission's mapped wellbores, plugging and casing records, and the usable-water bound
                          # read from those wells' surface casing
-                         "oil_gas_wellbores", "usable_water_bound"})
+                         "oil_gas_wellbores", "usable_water_bound",
+                         # the frac jobs operators disclosed to FracFocus
+                         "frac_activity"})
 OILGAS = re.compile(
     r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
     r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b|"

@@ -63,6 +63,7 @@ import gwcontam
 import outfalls
 import oilfieldsupply                                                     # noqa: E402
 import oilfielddemand                                                     # noqa: E402
+import fracfocus                                                          # noqa: E402
 import oilfieldquality                                                    # noqa: E402
 import brackishband                                                       # noqa: E402
 import producedwater                                                      # noqa: E402
@@ -3188,6 +3189,20 @@ def oilfield_demand_line(r: dict) -> str | None:
     return oilfielddemand.clause(r.get("parcel.county"))
 
 
+def frac_activity_line(r: dict) -> str | None:
+    """Hydraulic fracturing jobs disclosed to FracFocus near the centroid
+    (fracfocus.py over data/water/fracfocus_tx.json.gz, read at render time
+    from location.lat, location.lon; the county from parcel.county): jobs
+    within 5 and 10 mi, by year of the job's end, the base water they
+    disclosed in acre-feet and the median a job, and the latest job, from
+    Texas jobs built out of FracFocus's download (kept unaltered as the source
+    of record) and credited to FracFocus, a job disclosed more than once
+    counted once. A disclosure is what an operator reported pumping into one
+    well — not water available, not where it came from. Silent where no job
+    lies within 10 mi, or before the download is placed."""
+    return fracfocus.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
+
+
 def oilfield_water_quality_line(r: dict) -> str | None:
     """The oilfield reading of the contamination and discharge stores near the
     centroid (oilfieldquality.py, read at render time from location.lat,
@@ -3673,6 +3688,7 @@ LINES = {
     "gw_contamination": gw_contamination_line,
     "oilfield_supply_wells": oilfield_supply_wells_line,
     "oilfield_demand": oilfield_demand_line,
+    "frac_activity": frac_activity_line,
     "oilfield_water_quality": oilfield_water_quality_line,
     "brackish_band": brackish_band_line,
     "produced_water_chemistry": produced_water_chemistry_line,

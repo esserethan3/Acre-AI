@@ -614,6 +614,18 @@ stores:
     note: >-
       A pending list: an application leaves it when TCEQ issues or denies the
       permit, and the store then loses the row, which is the list working.
+  fracfocus_tx.json.gz:
+    source: FracFocus Chemical Disclosure Registry (GWPC and IOGCC) — the CSV download FracFocusCSV.zip, kept unaltered under data/water/raw/fracfocus/ as the source of record
+    source_cadence: "five days a week"
+    basis: source states
+    basis_note: "the data-download page, read 2026-10-29: 'This download will be updated 5 days a week with the latest disclosures submitted.'"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_fracfocus.py"
+    note: >-
+      MISSING until a person downloads the zip in a browser (the click accepts
+      FracFocus's terms, accepted by Ethan on 2026-10-29) or on the acre-work
+      VM: the file host closes every plain request from this environment. The
+      store is dated by the download, not the build.
   seismicity.json.gz:
     source: USGS ComCat FDSN event service (TexNet contributes as catalog tx)
     source_cadence: "continuous: events are added within minutes and revised as they are reviewed"

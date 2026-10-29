@@ -24763,6 +24763,14 @@ _sro = _slg.LINES["seismic_response_area"]({"location.lat": 32.5, "location.lon"
 check(bool(_sro) and " outside the Railroad Commission's Gardendale" in _sro
       and _slg.LINES["seismic_response_area"]({"location.lat": 30.27, "location.lon": -98.40}) is None,
       "  says how far outside within 25 km, and is silent farther away")
+_srst = _slg.LINES["seismic_response_area"]({"location.lat": 32.13, "location.lon": -101.79}) or ""
+check("4.0 km outside the Railroad Commission's Gardendale Seismic Response Area (its outermost, 25 km ring), and 6.6 km "
+      "outside its Stanton Seismic Response Area (its outermost, 9 km ring)" in _srst,
+      "  a place within reach of two areas hears of both, nearest first: Stanton lies 4.0 km outside Gardendale's 25 km ring "
+      "and 6.6 km outside its own area's 9 km ring, which naming only the nearest left out")
+_sr_in = _sei.outside_areas(32.02, -102.37)
+check(all(p.get("area") != "Gardendale" for p, _d in _sr_in) and [p.get("area") for p, _d in _sei.outside_areas(32.13, -101.79)][:2] == ["Gardendale", "Stanton"],
+      "  and an area the point is inside is never also reported as one it lies outside")
 check("seismic_response_area" in _pso.OILGAS_KEYS and "seismicity" not in _pso.OILGAS_KEYS
       and _pso.clean_text(_sql) == _sql and _pso.clean_text(_srl) is None,
       "presentation: the earthquakes stay, word for word; the Commission's response area leaves")
@@ -25113,6 +25121,19 @@ check(bool(_pwe) and _pwe.startswith("produced-water chemistry: ") and "within 1
 check(_slg.LINES["produced_water_chemistry"]({"location.lat": 30.27, "location.lon": -98.40, "parcel.county": "Blanco"}) is None
       and _slg.LINES["produced_water_chemistry"]({}) is None,
       "  and is silent where nothing is held near or in the county, or with no record")
+# Step 8's golden-parcel check at Stanton: a formation's depth range took its base only from samples with an interval, so
+# the single-depth Spraberry sample at 8,160 ft — the nearest — sat outside the 7,178–7,247 ft printed for its formation.
+_pws = _pwc.nearby(32.13, -101.79)
+_pwsf = {f["name"]: f for f in (_pws or {}).get("formations") or []}
+_pwsn = (_pws or {}).get("nearest") or {}
+check(_pwsf.get("Spraberry") and _pwsn.get("formation") == "Spraberry" and _pwsn.get("base_ft") is None
+      and _pwsf["Spraberry"]["top_ft"] <= _pwsn["top_ft"] <= _pwsf["Spraberry"]["base_ft"],
+      f"  a sample taken at one depth bounds its formation's range too: Spraberry near Stanton spans "
+      f"{_pwsf.get('Spraberry', {}).get('top_ft')}–{_pwsf.get('Spraberry', {}).get('base_ft')} ft, the nearest sample at {_pwsn.get('top_ft')} ft inside it")
+_pwfs = _slg.LINES["produced_water_chemistry"]({"location.lat": 30.89, "location.lon": -102.88, "parcel.county": "Pecos"}) or ""
+_pwfn = (_pwc.nearby(30.89, -102.88) or {}).get("nearest") or {}
+check(_pwfn.get("sampled") is None and ", with no sample date in the database" in _pwfs,
+      "  and a nearest sample the database prints no date for is said to be undated, never left to look like a dropped date")
 check("produced_water_chemistry" in _pso.OILGAS_KEYS and _pso.clean_text(_pwe) is None,
       "  and leaves the developer presentation, by key and by sentence")
 
@@ -25133,6 +25154,21 @@ check(not any(_re.search(r"(?i)\b(?:llc|l\.p\.|inc\.?|corporation)\b|\b(?:CN|RN)
               for v in _ppp.values())
       and not ({"applicant", "facility", "facility_name"} & {f for v in _ppp.values() for f in v}),
       "  and no applicant, facility name or TCEQ customer number travels with it")
+# TCEQ names a package file after its applicant and facility, so a package is kept by its kind, bytes and hash, never its URL
+# (step 8's golden-parcel check found the URLs carrying both names).
+_ppd = [doc for v in _ppp.values() for doc in v.get("documents") or []]
+check(_ppd and not any("url" in doc for doc in _ppd) and not any("url" in u for u in _ppm.get("unreadable") or [])
+      and all(doc.get("package") and doc.get("bytes") and _re.fullmatch(r"[0-9a-f]{64}", doc.get("sha256") or "") for doc in _ppd)
+      and "file name carries" in _ppm.get("documents_kept_as", ""),
+      "  nor a package's URL, whose file name carries both: each package is kept by its kind, bytes and sha256")
+_bpw_spec = _ilu4.spec_from_file_location("bpw", os.path.join(_REPO, "platform", "bulk", "build_produced_water_permits.py"))
+_bpw = _ilu4.module_from_spec(_bpw_spec)
+_bpw_spec.loader.exec_module(_bpw)
+_bpw_doc = _bpw.document({"url": "https://www.tceq.texas.gov/downloads/x/wq0001234000-someapplicantllc-somefacility-reeves-tpdes-adminpackage.pdf",
+                          "bytes": 10, "sha256": "0" * 64})
+check(_bpw_doc == {"package": "adminpackage", "bytes": 10, "sha256": "0" * 64}
+      and _bpw.package_kind("https://x/y/abc-technicalpackage.pdf?v=2") == "technicalpackage",
+      "  and the builder drops the URL the same way, keeping the package's kind from the last word of its file name")
 check("WQ0005488000" not in _ppp and "WQ0005474000" in _ppp,
       "  a desalination plant whose 'produced water' is seawater is not one; the plan's unnamed second Solaris facility is")
 _ppl = _slg.LINES["produced_water_permits"]({"location.lat": 31.95, "location.lon": -103.95, "parcel.county": "Reeves"})
@@ -25146,6 +25182,32 @@ check(_slg.LINES["produced_water_permits"]({"location.lat": 30.27, "location.lon
       "  and is silent where none is near or in the county")
 check("produced_water_permits" in _pso.OILGAS_KEYS and _pso.clean_text(_ppl) is None,
       "  and leaves the developer presentation, by key and by sentence ('produced water' is an oil and gas word there)")
+
+# ---------------------------------------------------------------- golden parcels: the oilfield rows at five places, checked by hand
+# Next-steps step 8: five parcel records whose twelve oilfield rows were read against their source records by hand
+# (platform/etl/golden/oilfield_parcels.json, platform/etl/goldenparcels.py). They render in a process of their own, so no
+# fixture an earlier block swapped into a module can reach them.
+print("golden parcels: the oilfield rows at five places, checked by hand against their sources")
+_gpr = subprocess.run([sys.executable, os.path.join(_REPO, "platform", "etl", "goldenparcels.py"), "--check", "--json"],
+                      capture_output=True, text=True, cwd=_REPO, timeout=1800)
+_gp = json.loads(_gpr.stdout.strip().splitlines()[-1]) if _gpr.stdout.strip() else {}
+check(bool(_gp) and not _gp["differs"],
+      f"every golden row whose stores are unchanged is the text checked by hand ({len(_gp.get('match', []))} as checked; "
+      f"different: {_gp.get('differs', [])[:3]}){'' if _gp else ' — ' + _gpr.stderr[-300:]}")
+if _gp.get("stale"):
+    print(f"  note: {len(_gp['stale'])} golden rows read a store refreshed since they were checked — re-read them against "
+          f"their sources, then python3 platform/etl/goldenparcels.py --write ({', '.join(_gp['stale'][:4])})")
+check(bool(_gp) and not _gp["lasting_missing"] and not _gp["not_silent"],
+      "  and what holds whatever a refresh brings still holds: the rings, the RRC districts, the districts' own rules and "
+      f"the export fee, and the rows that must stay silent ({_gp.get('lasting_missing', [])[:2]}{_gp.get('not_silent', [])[:2]})")
+_gpf = json.load(open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8"))
+import goldenparcels as _gpm                                                  # noqa: E402
+check(len(_gpf["parcels"]) == 5
+      and all(set(p["lines"]) == set(_gpm.KEYS) == set(p["stores"]) for p in _gpf["parcels"].values())
+      and all(set(p["record"]) <= {"location.lat", "location.lon", "parcel.county", "parcel.gcd"} for p in _gpf["parcels"].values())
+      and all(c.get("text") and c.get("source") for p in _gpf["parcels"].values() for cs in p["checked"].values() for c in cs),
+      "  five parcel records, each a point with its county and district and nothing of an owner, each row with its stores "
+      "and every hand-checked fact with the source it was checked against")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

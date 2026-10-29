@@ -159,23 +159,36 @@ def areas_at(lat, lon) -> dict:
     return {a: sorted(v, key=lambda r: r.get("ring_km") or 0) for a, v in out.items()}
 
 
-def nearest_area(lat, lon) -> tuple[dict, float] | None:
-    """(outermost ring's properties, metres to it) for the nearest area the point lies outside of."""
+def outside_areas(lat, lon) -> list[tuple[dict, float]]:
+    """[(outermost ring's properties, metres to it)] for every area the point lies outside of, nearest first."""
     _m, rings, fwd = _sra()
     if not rings:
-        return None
+        return []
     from shapely.geometry import Point
     try:
         p = Point(*fwd.transform(float(lon), float(lat)))
     except (TypeError, ValueError):
-        return None
+        return []
     outer: dict = {}
-    for props, g, _pg in rings:
+    for props, g, pg in rings:
         a = props.get("area")
         if a not in outer or (props.get("ring_km") or 0) > (outer[a][0].get("ring_km") or 0):
-            outer[a] = (props, g)
-    best = min(((props, g.distance(p)) for props, g in outer.values()), key=lambda t: t[1], default=None)
-    return best
+            outer[a] = (props, g, pg)
+    return sorted(((props, g.distance(p)) for props, g, pg in outer.values() if not pg.contains(p)), key=lambda t: t[1])
+
+
+def nearest_area(lat, lon) -> tuple[dict, float] | None:
+    """(outermost ring's properties, metres to it) for the nearest area the point lies outside of."""
+    got = outside_areas(lat, lon)
+    return got[0] if got else None
+
+
+def _outside(near: list[tuple[dict, float]]) -> str:
+    """'4.0 km outside the Railroad Commission's Gardendale Seismic Response Area (its outermost, 25 km ring), and 6.6 km
+    outside its Stanton ...' — every area within reach, nearest first."""
+    said = [f"{_km(d)} outside {'the Railroad Commission' + chr(39) + 's' if i == 0 else 'its'} {props['area']} Seismic "
+            f"Response Area (its outermost, {props['ring_km']:g} km ring)" for i, (props, d) in enumerate(near)]
+    return said[0] if len(said) == 1 else ", ".join(said[:-1]) + ", and " + said[-1]
 
 
 def sra_clause(lat, lon) -> str | None:
@@ -198,10 +211,14 @@ def sra_clause(lat, lon) -> str | None:
             parts.append(f"{area} Seismic Response Area, inside its {inner['ring_km']:g} km ring"
                          + (f" (the {inner['kind']})" if inner.get("kind") == "investigation region" else "")
                          + f" — the area's rings are {', '.join(f'{k:g}' for k in all_km)} km")
-        return "seismic response area: the centroid lies inside the Railroad Commission's " + "; and ".join(parts) + " " + src
-    near = nearest_area(lat, lon)
-    if not near or near[1] > NEAR_M:
+    near = [(props, d) for props, d in outside_areas(lat, lon) if d <= NEAR_M]
+    if hit:
+        s = "seismic response area: the centroid lies inside the Railroad Commission's " + "; and ".join(parts)
+        if near:
+            s += "; it lies " + _outside(near).replace("outside the Railroad Commission's", "outside the", 1)
+        return s + " " + src
+    if not near:
         return None
-    props, d = near
-    return (f"seismic response area: the centroid lies {_km(d)} outside the Railroad Commission's {props['area']} Seismic "
-            f"Response Area (its outermost, {props['ring_km']:g} km ring) {src}")
+    # Every area within reach is named, nearest first: Stanton lies just outside Gardendale's 25 km ring and a few
+    # kilometres outside its own area's 9 km ring, and naming only the nearest dropped the area the town is named for.
+    return f"seismic response area: the centroid lies {_outside(near)} {src}"

@@ -95,12 +95,16 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     for name, ss in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         tds = [s["tds"] for s in ss if s.get("tds") is not None]
         cl = [s["Cl"] for s in ss if s.get("Cl") is not None]
-        tops = [s["top_ft"] for s in ss if s.get("top_ft") is not None]
-        bases = [s["base_ft"] for s in ss if s.get("base_ft") is not None] or tops
+        # A sample taken at one depth has no base; its depth still bounds the formation's range at both ends, or a
+        # single-depth sample deeper than every interval falls outside the range the line prints for it.
+        spans = [(s.get("top_ft") if s.get("top_ft") is not None else s.get("base_ft"),
+                  s.get("base_ft") if s.get("base_ft") is not None else s.get("top_ft")) for s in ss]
+        spans = [(t, b) for t, b in spans if t is not None]
         out["formations"].append({"name": name, "n": len(ss),
                                   "median_tds": statistics.median(tds) if tds else None,
                                   "median_cl": statistics.median(cl) if cl else None,
-                                  "top_ft": min(tops) if tops else None, "base_ft": max(bases) if bases else None})
+                                  "top_ft": min(t for t, _b in spans) if spans else None,
+                                  "base_ft": max(b for _t, b in spans) if spans else None})
     years = [y for y in (_year(placed[i]) for i, _d in hits) if y]
     if years:
         out["first_year"], out["last_year"] = min(years), max(years)
@@ -171,8 +175,8 @@ def clause(lat, lon, county=None) -> str | None:
             nb += f" at {iv}"
         if w.get("tds") is not None:
             nb += f", TDS {_n(w['tds'])} mg/L" + (f" ({OBTAINED[w['tds_obtained']]})" if w.get("tds_obtained") in OBTAINED else "")
-        if w.get("sampled"):
-            nb += f", sampled {w['sampled']}"
+        # The database prints no date for some samples; say so rather than leave the reader to assume one was dropped.
+        nb += f", sampled {w['sampled']}" if w.get("sampled") else ", with no sample date in the database"
         bits.append(nb)
     elif s is not None:
         bits.append("none of USGS's compiled samples with its own location lies within 10 mi of the centroid")

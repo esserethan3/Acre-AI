@@ -16,7 +16,8 @@
   "confirm_rule": "the application's own package says 'produced water' or 'produced wastewater' within 300 characters of an oil and gas word, a disposal word or 40 CFR Part 435, and not of 'seawater'",
   "status_dates": "first_notice is TCEQ's administrative completeness, second_notice its technical completeness, as the page prints them",
   "not_kept": "the applicant, the facility name and every address: no operator is carried",
-  "is_not": "an application is not a permit, a pending permit is not a discharge, and neither is a volume of water available to anyone; issued oil and gas discharge permits reach the oilfield water quality line through the O&G-coded outfalls"
+  "is_not": "an application is not a permit, a pending permit is not a discharge, and neither is a volume of water available to anyone; issued oil and gas discharge permits reach the oilfield water quality line through the O&G-coded outfalls",
+  "documents_kept_as": "each package by its kind, bytes and sha256; it is found again beside its authorization number on the pending-applications page, and its URL is not kept because TCEQ's file name carries the applicant's and facility's names"
  },
  "permits": {
   "WQ0005372000": {
@@ -26,7 +27,7 @@
    "public_meeting": null,
    "documents": [
     {
-     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005372000-cmrenergylp-cmrenergycomancheranch-maverick-tpeds-technicalpackage.pdf",
+     "package": "technicalpackage",
      "bytes": 5327929,
      "sha256": "9b478a0e17236e4ed752188c8147d1d18fc475d1b8d81e2d37c6a4556ad3e66c"
     }
@@ -89,7 +90,7 @@
    "public_meeting": null,
    "documents": [
     {
-     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/nglwatersolutionspermianllc-nglredbluffswdfacility-wq0005445000-adminpackage.pdf",
+     "package": "adminpackage",
      "bytes": 314553,
      "sha256": "549893ce2788ee67a9be197fd2d69aa8a0c3d946d66dd2af66cf1612db71aefe"
     }
@@ -105,7 +106,7 @@
    "public_meeting": null,
    "documents": [
     {
-     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005454000-texaspacificwaterresourcesllc-twsreeves1-reeves-tpdes-adminpackage.pdf",
+     "package": "adminpackage",
      "bytes": 705078,
      "sha256": "917df016df976eca20568f97ffc2a591332a5ed2d20200b6078f89d16bfad72d"
     }
@@ -121,7 +122,7 @@
    "public_meeting": null,
    "documents": [
     {
-     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005471000-solariswatermidstreamllc-redbluffproducedwatertreatmentfacility-reeves-tpdes-adminpackage.pdf",
+     "package": "adminpackage",
      "bytes": 19865079,
      "sha256": "52028fca813732f8abf410ed1197b9b856cff8d8e0bc280b2a0144487b32dc7e"
     }
@@ -141,7 +142,7 @@
    "public_meeting": null,
    "documents": [
     {
-     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005474000-solariswatermidstreamllc-redbluffproducedwatertreatmentfacility2-culberson-tpdes-adminpackage.pdf",
+     "package": "adminpackage",
      "bytes": 18560204,
      "sha256": "6f79202d0243fd8a78582c257b6f855a443b11a83e5159ecbab9bae0ccd43ed1"
     }
@@ -161,7 +162,7 @@
    "public_meeting": null,
    "documents": [
     {
-     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005495000-selectwatersolutionsllc-orlakesslerswd1-reeves-tpdes-adminpackage.pdf",
+     "package": "adminpackage",
      "bytes": 28340696,
      "sha256": "274c983fd920db1590135ac4e2da38d17f8ac4a28be21ac3d21363924cbb0394"
     }
@@ -181,7 +182,7 @@
    "public_meeting": null,
    "documents": [
     {
-     "url": "https://www.tceq.texas.gov/downloads/permitting/wastewater/title-iv/tpdes/wq0005505000-pioneerwatermanagementllc-huttranchdesalinationfacility-midland-tpdes-adminpackage.pdf",
+     "package": "adminpackage",
      "bytes": 68142626,
      "sha256": "00d0738b73c34f15f2b9d604e8dddd538114b73fbfc3b5a15fc1aaac1ce3c96f"
     }

@@ -129,6 +129,42 @@ Three more, found while working the next steps:
    not kept. Among them are 66 Rig Supply and 11 Fracking Supply wells, and the supply row now says so beside the 2 Rig
    Supply wells the carried rows hold. No confidential row, id or position is carried.
 
+## Golden parcels (checked 2026-10-29)
+
+Five parcel records hold the twelve oilfield rows as they were read by hand against their source records. Each record is a
+point with the county and groundwater district a parcel there carries, and nothing of an owner. They live in
+`platform/etl/golden/oilfield_parcels.json` with `platform/etl/goldenparcels.py`. The ETL suite renders them in a process of
+their own. While a row's stores are byte for byte the ones it was checked against, it must be the checked text exactly. Once
+a store is refreshed the row is reported stale, to be re-read and rewritten with `--write`. The rings, RRC districts, the
+districts' own rules and the export fee are held whatever a refresh brings.
+
+| Parcel | Stands for | Checked against |
+|---|---|---|
+| Reeves County, Orla (31.82, −103.93) | inside the Northern Culberson-Reeves area's 15 km ring; nearest the pending TCEQ produced-water applications | UIC 000118458 and its twelve zero H-10 months; API 42-389-00102 (bottom spot, W-3 of 2020-02-20) and 42-389-34347 (871 ft surface string, 2014-08-12); TWDB report 513920; WQ0005495000's own package (31.864160 N, −103.930667 W) and TCEQ's page for its date and its two neighbours'; ComCat's M5.4 of 2022-11-16; BRACS wells 55958 and 64971; USGS sample 84633; the area's rings closed by a separate reader |
+| Ector County, Gardendale (32.02, −102.37) | inside the Gardendale area's 9 km ring, under no groundwater district | UIC 000126970 (six H-10 months, 460,459 bbl); API 42-135-42608; TWDB report 222978; WQ0005505000 (29.5 mi, administratively complete 2026-01-26); ComCat; USGS sample 196 |
+| Pecos County, Fort Stockton (30.89, −102.88) | under Middle Pecos GCD, beyond every area's reach | UIC 000108268 (119,745 bbl in twelve months); TWDB report 365847; ComCat's two events; USGS sample 101041 |
+| McMullen County, Tilden (28.46, −98.55) | the export fee McMullen GCD's rules state | Rule 20(l): $0.025 per thousand gallons transported; UIC 000104698; APIs 42-311-35240 and 42-311-35782; TWDB report 286703; USGS sample 93801 |
+| Martin County, Stanton (32.13, −101.79) | between the Gardendale and Stanton areas, under Permian Basin UWCD (this test only: Martin County work stays paused) | UIC 000102607 (519,336 bbl); APIs 42-317-32597 and 42-317-40011; TWDB report 250378; WQ0005505000 (25.7 mi); ComCat's M4.6 of 2021-12-28; USGS samples 95253, 95496, 95590 and 191; both areas' rings |
+
+The sources were the Railroad Commission's UIC, H-10, wellbore, plugging and casing tables on the Texas Open Data Portal,
+TWDB's well-report service, TCEQ's pending-applications page (unchanged since the store's read, by its hash) and the
+applications' packages, USGS ComCat, RRC's ring shapefiles, McMullen's rulebook, TWDB's BRACS GIS layers and the USGS
+produced-water release. ComCat's totals today ran one to four events above the store's morning pull; every largest,
+latest and nearest event matched. Four defects were found and fixed:
+
+- **The area row named only the nearest area.** Stanton lies 4.0 km outside Gardendale's 25 km ring and 6.6 km outside
+  its own area's 9 km ring, and the row named Gardendale alone. It now names every area within 25 km, nearest first.
+- **A formation's depth range dropped single-depth samples.** The base came only from samples with an interval, so the
+  Spraberry near Stanton read 7,178–7,247 ft while its nearest sample sat at 8,160 ft. The range is now 7,178–8,160 ft.
+- **Applicant names in the produced-water store.** TCEQ names each package file after its applicant and facility, and the
+  store kept the URLs. It now keeps each package's kind, bytes and sha256, which find it again beside its authorization
+  number on TCEQ's page.
+- **An undated sample.** Fort Stockton's nearest USGS sample has no date in the database. The row left the date out
+  silently; it now says the sample is undated.
+
+Read against the held store only, not a source: oilfield demand (TWDB's estimates as built), oilfield water quality (the
+groundwater-protection case list and the ICIS-NPDES codes) and the brackish band at Fort Stockton and Tilden.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -142,6 +178,10 @@ Three more, found while working the next steps:
   Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); FracFocus
   once its zip is downloaded in a browser or on the VM; TCEQ's land-application permits once its SB 1145 rules take
   effect. The large pulls suit the `acre-work` VM (`platform/docs/google-cloud.md`) once it is connected.
+- **BRACS dates.** The Access database is labelled by the date in its file name (01272025), while the file TWDB serves
+  was last modified 2026-01-27; TWDB's page states neither. TWDB re-issued the BRACS GIS layers on 2026-10-28, after the
+  store's read of 2026-09-21 (the two records the golden check read are unchanged), so `bracs_geology.json` is due a
+  re-read.
 - **The oilfield lens** proposed at the end of the new-sources plan, which would combine these rows; it stays out of
   the Readiness Water score.
 

@@ -99,6 +99,19 @@ def _date(cell: str) -> str | None:
     return f"{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else None
 
 
+def package_kind(url: str) -> str:
+    """'adminpackage', 'techpackage' or the like: the last word of TCEQ's file name, which leads with the applicant's and
+    facility's names and so is not kept."""
+    m = re.search(r"-([a-z]+)\.pdf$", os.path.basename(url.split("?")[0]).lower())
+    return m.group(1) if m else "package"
+
+
+def document(info: dict) -> dict:
+    """A package as the store keeps it: its kind, bytes and sha256 — found again beside its authorization number on the
+    pending-applications page; the URL is dropped because TCEQ's file name carries the applicant's and facility's names."""
+    return {"package": package_kind(info["url"]), "bytes": info["bytes"], "sha256": info["sha256"]}
+
+
 def package_text(url: str, pause: float) -> tuple[str, dict]:
     """(the package's text, {url, bytes, sha256}); the PDF is dropped once read, its text kept beside its name."""
     os.makedirs(PKG, exist_ok=True)
@@ -184,11 +197,11 @@ def build(pause: float = 0.5, out_path: str = OUT) -> dict:
             try:
                 t, info = package_text(u, pause)
             except Exception as e:                               # a package that will not download is said, not skipped
-                unreadable.append({"authorization": c[2], "url": u, "why": f"{type(e).__name__}: {e}"[:200]})
+                unreadable.append({"authorization": c[2], "package": package_kind(u), "why": f"{type(e).__name__}: {e}"[:200]})
                 continue
             read_docs += 1
             texts.append(t)
-            docs.append(info)
+            docs.append(document(info))
         text = "\n".join(texts)
         ev = confirming(text, (c[0], c[1]))
         if not ev:

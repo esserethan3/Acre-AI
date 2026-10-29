@@ -2066,7 +2066,7 @@
    "basis":"observed",
    "basis_note":"the page printed Modified 2026-10-21 when read on 2026-10-29",
    "builder":"python3 platform/bulk/build_produced_water_permits.py",
-   "bytes":8421,
+   "bytes":7624,
    "derived":false,
    "failures":{},
    "note":"A pending list: an application leaves it when TCEQ issues or denies the permit, and the store then loses the row, which is the list working.",

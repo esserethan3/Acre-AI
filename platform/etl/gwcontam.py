@@ -39,6 +39,20 @@ def meta() -> dict:
     return _load()[0]
 
 
+def within_radius(lat, lon, radius_m: float = RADIUS_M) -> list | None:
+    """Every case within the radius as (case, metres), nearest first; None without the store or a usable point.
+    nearby() answers the line beside it; the oilfield line (oilfieldquality.py) asks the same file which cases the
+    Railroad Commission reported, from this one index."""
+    _m, pts, g = _load()
+    if not pts or lat is None or lon is None:
+        return None
+    try:
+        float(lat), float(lon)
+    except (TypeError, ValueError):
+        return None
+    return [(pts[i], d) for i, d in within(pts, g, lat, lon, radius_m)]
+
+
 def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     m, pts, g = _load()
     if not pts or lat is None or lon is None:

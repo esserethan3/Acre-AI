@@ -24502,6 +24502,147 @@ check("## Example" in _md and "| individual_well | ossf_septic | 5 ac | 6.0 |" i
       and "**UNREAD:** refused" in _md and "Candidate rows:** 1" in _md,
       "order_reader: the review sheet shows each rule with its quote checks, and says which reads failed")
 
+# ---------------------------------------------------------------- oilfield water from held data
+# platform/docs/oilfield-water-from-held-data.md: where oilfield water was sought (drillers' reports filed for rig and
+# fracking supply), who else draws on the water (mining), the band operators buy, the export charge on water that
+# leaves the district, and the oil and gas reading of the contamination and discharge stores. Every row keeps the
+# platform's rules: a report is not a well producing today, a rule is not a bill, a code is not a finding.
+print("oilfield water from held data")
+import gzip as _gz_of                                                     # noqa: E402
+import gcdnames as _gcn                                                   # noqa: E402
+import districtfees as _dfo                                               # noqa: E402
+import districtorders as _dor                                             # noqa: E402
+import providercosts as _pco                                              # noqa: E402
+import oilfieldsupply as _ofs                                             # noqa: E402
+import oilfielddemand as _ofd                                             # noqa: E402
+import oilfieldquality as _ofq                                            # noqa: E402
+import brackishband as _bbd                                               # noqa: E402
+import waterplan as _wpo                                                  # noqa: E402
+import gwcontam as _gwo                                                   # noqa: E402
+import build_oilfield_supply_wells as _bosw                               # noqa: E402
+import npdes as _npo                                                      # noqa: E402
+
+# THE DISTRICT NAME JOIN. A parcel carries the GCD layer's SHORTNAM; the district stores the district's own name.
+check(_gcn.names("McMullen GCD")[:2] == ["McMullen GCD", "MCMULLEN GROUNDWATER CONSERVATION DISTRICT"],
+      "gcdnames: a parcel's short district name pairs with the layer's full name for the same row")
+check(_gcn.names("Barton Springs/Edwards Aquifer CD")[1] == "BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT",
+      "  a slash inside one district's name does not split it into two districts")
+check(_gcn.names("Bee GCD / McMullen GCD")[1:4:2] == ["Bee GCD", "McMullen GCD"] and _gcn.names("NONE") == [] and _gcn.names(None) == [],
+      "  a two-district stamp yields each district in turn, and NONE yields nothing")
+check(_gcn.match("Panola County GCD", ["Panola County Groundwater Conservation District"]) == "Panola County Groundwater Conservation District"
+      and _gcn.match("Neches & Trinity Valleys GCD", ["Neches and Trinity Valleys Groundwater Conservation District"]) is not None,
+      "  the suffixes SHORTNAM abbreviates are written out, and & reads as and")
+check(_gcn.match("Panola County GCD", ["Rusk County Groundwater Conservation District"]) is None
+      and _gcn.match("Panola", ["Panola County Groundwater Conservation District"]) is None,
+      "  and nothing else is loosened: a different district, or a name missing a word, pairs with nothing")
+_gfe = json.load(open(os.path.join(_REPO, "data", "water", "district_fees.json"), encoding="utf-8"))["districts"]
+_gsh = [f["properties"]["SHORTNAM"] for f in json.load(open(os.path.join(_REPO, "data", "overlays", "gcd.geojson"), encoding="utf-8"))["features"]]
+_greach = [_gcn.match(_n, _gfe) for _n in _gsh]
+check(set(filter(None, _greach)) == set(_gfe) and len(list(filter(None, _greach))) == len(set(filter(None, _greach))),
+      f"  every one of the {len(_gfe)} rules districts is reached from the layer's short names, one to one")
+check(_dfo.clause("Barton Springs/Edwards Aquifer CD") == _dfo.clause("BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT") != "",
+      "the fee-schedule clause now reaches a parcel carrying the short name (it matched nothing before)")
+check(_dor.clause("Barton Springs/Edwards Aquifer CD") == _dor.clause("Barton Springs/Edwards Aquifer Conservation District") != ""
+      and _dor.clause("Some District That Does Not Exist") == "",
+      "  so does the board order, and an unknown district still matches nothing")
+check(_pco.provider_for("district", "Barton Springs/Edwards Aquifer CD") is _pco.provider_for("district", "Barton Springs/Edwards Aquifer Conservation District") is not None
+      and _pco.provider_for("district", "Nowhere GCD") is None,
+      "  and the verified fee schedule by the same pairing")
+
+# THE STORE. Counts reconcile; no owner field exists to leak.
+_osm = _ofs.meta()
+_osw = json.load(_gz_of.open(_ofs.PATH, "rt", encoding="utf-8"))["wells"]
+check(_osm.get("reports") == len(_osw) == _osm["counts"]["rig"] + _osm["counts"]["frac"] and len(_osw) > 30000,
+      f"oilfield supply store: the meta's counts are the rows ({len(_osw):,} reports)")
+check(all(len(_w) == 8 for _w in _osw) and {"WellOwner", "WellStreet", "WellCity", "WellZipCode"} <= set(_osm["withheld"])
+      and not set(_osm["withheld"]) & set(_bosw.FIELDS),
+      "  each row is the eight declared fields, and the owner and address fields are never requested")
+check(_bosw.register_kind("Environmental Soil Boring") is None and _bosw.register_kind("Rig Supply") == "rig"
+      and _bosw.register_kind("Frac Pond") == "frac" and _bosw.register_kind("Mining Oil and Gas") == "oil and gas",
+      "  a register's word is read with word boundaries: 'Soil Boring' holds 'oil' and is not an oilfield use")
+check(_bosw.county_key("De Witt") == _bosw.county_key("DeWitt") and "De Witt" not in _osm["registers"]
+      and len(_ofs.registers("De Witt")) == len(_ofs.registers("DeWitt")) >= 2,
+      "  one county's two spellings in the registers fold into one roll-up, found under either spelling")
+check(_ofs._money("$0.025) per thousand (1000) gallons") == "$0.025 per thousand gallons"
+      and _ofs._money("$0.17) per thousand (1,000) gallons") == "$0.17 per thousand gallons",
+      "  a statute's repeated numerals come out of a rule's figure and nothing else does")
+
+# THE SUPPLY LINE.
+_ofl = _slg.LINES["oilfield_supply_wells"]({"location.lat": 31.42, "location.lon": -103.49, "parcel.county": "Reeves",
+                                             "parcel.gcd": "Reeves County GCD"})
+check(bool(_ofl) and _ofl.startswith("oilfield supply wells: ") and "rig supply" in _ofl and "within 5 mi" in _ofl
+      and "not a well producing today" in _ofl and "the digitised record effectively begins in 2000" in _ofl,
+      "the oilfield supply line counts the reports near the centroid and says what a report is not")
+check("join the SDR" not in _ofl and "the SDR technical tables hold" in _ofl and "never a sustained rate" in _ofl
+      and "registered wells" in _ofl and "no row is carried" in _ofl,
+      "  with the SDR detail by tracking number, yields caveated, and the districts' registers counted, not carried")
+check(_slg.LINES["oilfield_supply_wells"]({"location.lat": 30.27, "location.lon": -98.40, "parcel.county": "Blanco",
+                                           "parcel.gcd": "Blanco-Pedernales GCD"}) is None
+      and _slg.LINES["oilfield_supply_wells"]({}) is None,
+      "  and is silent where nothing oilfield is held for the place (Blanco), or with no record")
+_ofx = _ofs.export_clause
+check("McMullen Groundwater Conservation District's rules charge $0.025 per thousand gallons on water transported out of the district" in _ofx("McMullen GCD")
+      and "a rule, not a bill" in _ofx("McMullen GCD"),
+      "the export charge: a rate the rules adopt on transported water is named as the rules' and as not a bill")
+check("published fee schedule (effective" in _ofx("Panola County GCD") and "$0.20 per 1000 gallons on water taken out of the district" in _ofx("Panola County GCD"),
+      "  a published schedule's export rate comes first, with its effective date")
+check(_ofx("Kinney County GCD").startswith("Kinney County Groundwater Conservation District's rules cap a fee at") and "a rule, not a bill" not in _ofx("Kinney County GCD")
+      and "read as neither a rate nor a cap" in _ofx("Live Oak UWCD") and "$" not in _ofx("Live Oak UWCD"),
+      "  a cap is a cap, and an unclassified figure is not printed at all")
+check("MAY assess it" in _ofx("Lipan-Kickapoo WCD") and "rules print $0.17" in _ofx("Lipan-Kickapoo WCD"),
+      "  a discretionary rate is printed with the rules' own MAY, never as charged")
+check(_ofx("Permian Basin UWCD") == "" and _ofx("NONE") == "" and _ofx(None) == "",
+      "  and a district charging nothing on export, or no district, adds nothing")
+
+# THE DEMAND LINE.
+_odl = _slg.LINES["oilfield_demand"]({"parcel.county": "Reeves"})
+check(bool(_odl) and "TWDB estimates mining pumped" in _odl and "reuse" in _odl and "Mining, Reeves" in _odl
+      and "Pecos Valley" in _odl and "frac sand, sand, gravel and quarrying" in _odl and "not an allocation" in _odl,
+      "the oilfield demand line: mining pumpage by aquifer, its source split, the plan's mining group and the MAG, with the category caveat")
+check(_slg.LINES["oilfield_demand"]({"parcel.county": "Blanco"}) is None and _slg.LINES["oilfield_demand"]({"parcel.county": "Nowhere"}) is None
+      and _slg.LINES["oilfield_demand"]({}) is None,
+      "  silent where no oilfield supply report names the county — Blanco's mining is quarrying — and with no county")
+check(_wpo.type_in_county("Reeves", "Mining")["groups"] == ["Mining, Reeves"] and _wpo.type_in_county("Nowhere", "Mining") is None,
+      "  the plan's mining group is the county's own split of the group")
+
+# THE WATER-QUALITY LINE.
+_gwc = json.load(open(os.path.join(_REPO, "data", "water", "gw_contamination.json"), encoding="utf-8"))["cases"]
+_rrc = next(_c for _c in _gwc if _c["agency"] == "RRC" and _c.get("contamination"))
+_oql = _slg.LINES["oilfield_water_quality"]({"location.lat": _rrc["lat"], "location.lon": _rrc["lon"], "parcel.county": _rrc["county"]})
+check(bool(_oql) and "the Railroad Commission reported within 2 mi" in _oql and "not a finding" in _oql
+      and (_rrc.get("site") or "~~") not in _oql,
+      "the oilfield water quality line names the Commission's cases near the point, counted not concluded, and never the site's name")
+_wr = _gwo.within_radius(_rrc["lat"], _rrc["lon"])
+check(_wr and [d for _c, d in _wr] == sorted(d for _c, d in _wr) and _gwo.within_radius(None, None) is None,
+      "  from the contamination store's own index, nearest first")
+_ogo = [o for o in json.load(open(os.path.join(_REPO, "data", "water", "outfalls.json"), encoding="utf-8"))["outfalls"]
+        if _npo.npdes_id(o.get("npdes")) in _ofq._sics()[1]]
+if _ogo:
+    _oq2 = _ofq.clause(_ogo[0]["lat"], _ogo[0]["lon"], _ogo[0]["county"])
+    check("oil and gas industry code" in _oq2 and "SIC 1" in _oq2 and "not a finding that it discharges produced water" in _oq2
+          and (_ogo[0].get("permittee") or "~~") not in _oq2,
+          "  an outfall whose permit carries an oil and gas SIC code is named by NPDES id and code, never by permittee")
+_cases_by, _perms_by = _ofq._counties()
+_quiet = next(_n for _n in ("Kendall", "Gillespie", "Kerr", "Llano", "Bandera", "Real") if _n not in _cases_by and _n not in _perms_by)
+check(_ofq.clause(30.0, -98.9, _quiet) is None or "Railroad Commission reported within" in _ofq.clause(30.0, -98.9, _quiet),
+      f"  and an absence is said only where the county holds the subject ({_quiet} holds neither)")
+
+# THE BRACKISH BAND.
+_bbl = _slg.LINES["brackish_band"]({"location.lat": 30.89, "location.lon": -102.88, "parcel.county": "Pecos"})
+check(bool(_bbl) and _bbl.startswith("brackish band (TWDB's slightly saline 1,000–2,999 mg/L and moderately saline 3,000–9,999 mg/L classes)")
+      and "interpreted from a geophysical log, not a sample" in _bbl and "not water under this parcel" in _bbl,
+      "the brackish band line finds the 1,000–9,999 mg/L interval near the centroid and keeps measured and interpreted apart")
+check(_slg.LINES["brackish_band"]({"location.lat": 29.42, "location.lon": -98.49, "parcel.county": "Bexar"}) is None
+      and _slg.LINES["brackish_band"]({}) is None,
+      "  and is silent where BRACS holds nothing within 5 mi")
+
+# THE PRESENTATION. The oilfield rows leave it whole; the brackish band, which names no oil or gas subject, stays.
+import present as _pso                                                    # noqa: E402
+check({"oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality"} <= _pso.OILGAS_KEYS and "brackish_band" not in _pso.OILGAS_KEYS,
+      "presentation: the three oilfield rows are oil and gas subjects; the brackish band is not")
+check(_pso.clean_text(_bbl) == _bbl and _pso.clean_text(_ofl) is None and _pso.clean_text(_odl) is None,
+      "  and the scrub agrees: it keeps the band's sentence whole and drops the oilfield sentences")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

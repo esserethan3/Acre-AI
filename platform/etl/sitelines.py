@@ -61,6 +61,10 @@ import pwsenforcement                                                      # noq
 import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
+import oilfieldsupply                                                     # noqa: E402
+import oilfielddemand                                                     # noqa: E402
+import oilfieldquality                                                    # noqa: E402
+import brackishband                                                       # noqa: E402
 import sso as _sso
 import npdes                                                               # noqa: E402
 import dmrflow                                                             # noqa: E402
@@ -3114,6 +3118,60 @@ def gw_contamination_line(r: dict) -> str | None:
             f"{hit['active_1mi']} active and {hit['inactive_1mi']} inactive within 1 mi, {hit['active']} active and {hit['inactive']} inactive within {radius:,.0f} mi {tail}")
 
 
+def oilfield_supply_wells_line(r: dict) -> str | None:
+    """Drillers' reports filed for oilfield water — TWDB's ProposedUse Rig
+    Supply and Fracking Supply — near the centroid (oilfieldsupply.py over
+    data/water/oilfield_supply_wells.json.gz, read at render time from
+    location.lat, location.lon): how many within 1, 2 and 5 mi, of which use,
+    in which years, how deep, and the depth to water and yield figures the SDR
+    technical tables hold for them; the county's total and the wells the
+    districts' own registers list under an oilfield use (parcel.county); and
+    what the district charges on water taken out of it (parcel.gcd).
+
+    Rig and frac supply sit inside the pooled supply uses everywhere else, so
+    no other row says "oilfield". A report says someone drilled for that use on
+    that date — not a well producing today, a sale, a contract or water
+    available to the parcel."""
+    return oilfieldsupply.clause(r.get("location.lat"), r.get("location.lon"),
+                                 county=r.get("parcel.county"), district=r.get("parcel.gcd"))
+
+
+def oilfield_demand_line(r: dict) -> str | None:
+    """The county's mining water — TWDB's category for oil and gas, frac sand
+    and quarrying — read at render time from parcel.county (oilfielddemand.py):
+    mining pumpage by aquifer and its trend, mining use split into
+    groundwater, surface water and reuse, the 2027 plan's mining demand and
+    need, and the MAG of the aquifers mining drew from. Silent where TWDB holds
+    no driller's report filed for oilfield supply in the county. Estimates and
+    projections — never an allocation or water available to the parcel."""
+    return oilfielddemand.clause(r.get("parcel.county"))
+
+
+def oilfield_water_quality_line(r: dict) -> str | None:
+    """The oilfield reading of the contamination and discharge stores near the
+    centroid (oilfieldquality.py, read at render time from location.lat,
+    location.lon; the county from parcel.county): groundwater contamination
+    cases the Railroad Commission reported within 2 mi, counted by the brine
+    and hydrocarbon words in what was found, and TCEQ-mapped outfalls within
+    5 mi whose ICIS-NPDES record carries an oil and gas SIC code. Its own row so
+    the developer presentation can leave it out without the contamination and
+    outfall rows beside it. A case is a file about a site; a SIC code is a
+    class of facility, not a finding that it discharges produced water."""
+    return oilfieldquality.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
+
+
+def brackish_band_line(r: dict) -> str | None:
+    """Where TWDB's slightly and moderately saline classes (1,000–9,999 mg/L)
+    sit near the centroid (brackishband.py over bracs.json and
+    bracs_geology.json, read at render time from location.lat, location.lon;
+    the county named from parcel.county): the band in the zone ladders within
+    5 mi, the nearest laboratory analysis and log-interpreted TDS in it, and
+    whether the centroid lies in a designated BGPZ. Evidence and
+    interpretation at those wells — never water under the parcel, a yield or a
+    supply. Silent where BRACS holds nothing within 5 mi."""
+    return brackishband.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
+
+
 def gam_line(r: dict) -> str | None:
     """TWDB's groundwater availability model area holding the centroid
     (data/overlays/gam_boundaries, read at render time from location.lat,
@@ -3486,6 +3544,10 @@ LINES = {
     "wastewater_capacity": wastewater_capacity_line,
     "outfalls": outfalls_line,
     "gw_contamination": gw_contamination_line,
+    "oilfield_supply_wells": oilfield_supply_wells_line,
+    "oilfield_demand": oilfield_demand_line,
+    "oilfield_water_quality": oilfield_water_quality_line,
+    "brackish_band": brackish_band_line,
     "groundwater_model": gam_line,
     "streams": streams_line,
     "habitat": habitat_line,

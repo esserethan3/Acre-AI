@@ -523,6 +523,24 @@ stores:
     basis: observed
     recheck_days: 180
     builder: "python3 platform/bulk/build_gcd_directory.py --build"
+  npdes_sics.json:
+    source: EPA ECHO ICIS-NPDES downloads — NPDES_SICS.csv inside npdes_downloads.zip, read by HTTP range requests
+    source_cadence: "the downloads are rebuilt on EPA's own schedule"
+    basis: undeclared
+    basis_note: "ECHO's data downloads page (read 2026-10-29) states a weekly refresh for the DMR datasets and none for the ICIS-NPDES national dataset this table is in; the SIC table changes only as permits are issued or reclassified"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_npdes_sics.py"
+  oilfield_supply_wells.json.gz:
+    source: TWDB Submitted Driller's Reports — Public/WellReports, ProposedUse Rig Supply and Fracking Supply
+    source_cadence: "continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it"
+    basis: observed
+    basis_note: "the layer's completion dates run to the month it was read; TWDB states no publication schedule for the service"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_oilfield_supply_wells.py"
+    note: >-
+      WellOwner, WellStreet, WellCity and WellZipCode are never requested. The
+      districts' registers rolled up beside the reports come from
+      district_well_registers.json.gz and age with it.
   outfalls.json:
     source: TCEQ outfalls viewer
     source_cadence: undeclared

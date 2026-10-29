@@ -90,6 +90,12 @@ def reload() -> None:
     _shard.cache_clear()
 
 
+def record(county, tracking) -> dict | None:
+    """One report's technical record by its WellReportTrackingNumber, from the shard of the county the report names;
+    None where the shard holds no technical detail for it."""
+    return (_shard(county)[2] or {}).get(str(tracking or "").strip()) or None
+
+
 def meta() -> dict:
     return _index().get("meta") or {}
 

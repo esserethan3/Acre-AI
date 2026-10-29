@@ -37,6 +37,10 @@ import functools
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gcdnames                                                             # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "district_fee_schedules.json")
@@ -71,20 +75,20 @@ def _norm(s) -> str:
 
 def record_for(district):
     """This district's fee-schedule record, matched on the district NAME exactly
-    as the fee store spells it, after removing punctuation and case.
+    as the fee store spells it, after removing punctuation and case — under the
+    name given or the other name TWDB's GCD layer gives the same district
+    (gcdnames.py: a parcel carries the layer's short name, "McMullen GCD", and
+    the store the district's own, "McMullen Groundwater Conservation District").
 
     NEVER a partial or fuzzy match. Two districts whose names merely resemble
     each other are two districts, and attaching one's published rate to the
     other would put a price on the wrong water.
     """
     ds = _load().get("districts") or {}
-    want = _norm(district)
-    if not want:
+    if not _norm(district):
         return None
-    for name, rec in ds.items():
-        if _norm(name) == want:
-            return rec
-    return None
+    k = gcdnames.match(district, ds)
+    return ds.get(k) if k else None
 
 
 # A schedule writes its unit however it likes -- "per 1,000 gallons", "Per
@@ -109,6 +113,33 @@ def _sort_key(a: str):
         return float(a.replace("$", "").replace(",", ""))
     except ValueError:
         return 0.0
+
+
+def _when(doc: dict) -> str:
+    """", effective 2024-09-01 until 2025-08-31" from the dates the document states, or that it states none."""
+    for d in (doc.get("stated_dates") or []):
+        if d.get("word") in ("effective", "adopted", "approved"):
+            return f", {d['word']} {d['date']}" + (f" until {d['until']}" if d.get("until") else "")
+    return " with no effective date printed on it"
+
+
+def export_rates(district) -> dict | None:
+    """What the published schedule charges on water taken OUT of the district — or, where none is stated on export
+    alone, on production and export together, which the passage does not separate — as the schedule prints the
+    figures: {"district", "basis", "figures", "when"}, or None. Ceilings and penalties are never counted, as in clause().
+    Water sold off a tract for use elsewhere pays this one, which is why the oilfield supply line asks for it apart."""
+    ds = _load().get("districts") or {}
+    name = gcdnames.match(district, ds) if _norm(district) else None
+    rec = ds.get(name) if name else None
+    if not rec or rec.get("finding") != "SCHEDULE_STATES_RATES":
+        return None
+    doc = (rec.get("documents") or [{}])[0]
+    rates = [r for r in (doc.get("rates") or []) if not r.get("is_a_ceiling") and not r.get("is_a_penalty")]
+    for basis in ("EXPORT_OR_TRANSPORT", "BOTH_APPEAR"):
+        figs = sorted({r["figure"] for r in rates if r.get("basis") == basis}, key=lambda f: _sort_key(_amount(f)))
+        if figs:
+            return {"district": name, "basis": basis, "figures": figs, "when": _when(doc)}
+    return None
 
 
 def clause(district) -> str:
@@ -156,11 +187,7 @@ def clause(district) -> str:
     if not parts:
         return ""
 
-    when = " with no effective date printed on it"
-    for d in (doc.get("stated_dates") or []):
-        if d.get("word") in ("effective", "adopted", "approved"):
-            when = f", {d['word']} {d['date']}" + (f" until {d['until']}" if d.get("until") else "")
-            break
+    when = _when(doc)
     pens = [r for r in (doc.get("rates") or []) if r.get("is_a_penalty") and not r.get("is_a_ceiling")]
     extra = ""
     if pens:

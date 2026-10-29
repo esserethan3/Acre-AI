@@ -1571,7 +1571,7 @@ def export_rows(rows: list, fmt: str, facts: bool = False) -> tuple[bytes, str, 
 # adds the evidence checklist — development readiness as statuses, never as a number.
 FACT_SECTIONS = (("Water", "water", ("water_system", "pws_sources", "ccn_release", "source_water_protection", "drillers_reports", "groundwater",
                                      "aquifer_condition", "groundwater_planning", "desired_future_conditions", "groundwater_pumpage", "usgs_groundwater",
-                                     "groundwater_model", "brackish_evidence", "recoverable_storage", "water_plan", "water_planning_area", "water_use",
+                                     "groundwater_model", "brackish_evidence", "brackish_band", "recoverable_storage", "water_plan", "water_planning_area", "water_use",
                                      "entity_pumpage", "watermaster")),
                  ("Wastewater", "water", ("wastewater_capacity", "outfalls")),
                  ("Flooding, drainage and surface water", "water", ("watershed", "gauge", "reservoir", "springs", "impaired", "water_quality_monitoring",

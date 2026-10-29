@@ -246,6 +246,10 @@ datasets:
   sso_reported:          {state: NOT_APPLICABLE, why: "a sanitary sewer overflow is reported where one happened; 39 counties reported none, which is the finding"}
   sso_capacity_related:  {state: NOT_APPLICABLE, why: "of the overflows reported, these are the ones TCEQ attributes to capacity"}
   gw_contamination:      {state: NOT_APPLICABLE, why: "a contamination case exists where one was opened; 25 counties have none on TCEQ's list"}
+  rrc_contamination_cases: {state: NOT_APPLICABLE, why: "the Railroad Commission opens a case where oil and gas activity left one: 860 cases in 138 counties; a county without one has no Commission case on the Committee's list, which is the answer. Rendered on the oilfield water quality line (oilfieldquality.py), counted by the brine and hydrocarbon words in what was found, never as a finding"}
+  mining_pumpage_aquifers: {state: NOT_APPLICABLE, why: "TWDB estimates mining pumpage for every county; 134 show an aquifer with mining pumpage in 2024 and in the rest TWDB estimated none that year. The category is oil and gas with frac sand, sand, gravel and quarrying. Rendered on the oilfield demand line, which is shown only where the county holds a driller's report filed for oilfield supply"}
+  brackish_band_zone_wells: {state: NOT_APPLICABLE, why: "TWDB draws salinity zone ladders at wells in the brackish aquifers BRACS has studied: 3,037 wells in 148 counties, 2,457 of them (124 counties) with an interval in the 1,000–9,999 mg/L band. Outside the studied aquifers there is no ladder to hold one, and the brackish band line is silent there"}
+  brackish_band_tds_wells: {state: NOT_APPLICABLE, why: "a measured or log-interpreted TDS exists where TWDB gathered a sample or read a log: 3,849 BRACS GIS wells in 168 counties carry one in the band. Elsewhere the record holds none, which says where BRACS has looked, not where the band is absent"}
   swqm:                  {state: NOT_APPLICABLE, why: "TCEQ's surface-water monitoring stations sit on monitored water bodies"}
   usgs_gw_sites:         {state: NOT_APPLICABLE, why: "the USGS groundwater network is a sample, not a census; TWDB's own GWDB is the statewide layer and reaches all 254"}
   watershed_plans:       {state: NOT_APPLICABLE, why: "a watershed protection plan exists where a watershed group wrote one"}
@@ -266,12 +270,26 @@ datasets:
   # ---- measures: the number is a finding, not a coverage deficiency -------
   drought_D2_quarter_of_weeks:   {state: MEASURE, why: "95 counties spent a quarter of the record in severe drought or worse. That is the RESULT. The other 159 are drier-record counties, not missing ones"}
   gauges_trend_fitted:           {state: MEASURE, why: "a gauge earns a slope only with enough years; 152 counties have one that does"}
+  oilfield_supply_reports:       {state: MEASURE, why: "40,978 drillers' reports in 206 counties say where water was sought for rigs and fracs (TWDB ProposedUse Rig Supply and Fracking Supply), 2000 on. The count is the finding — where oilfield water was drawn — not coverage: a county without one had no such well reported, and the digitised record begins in 2000. Rendered on the oilfield supply wells line (oilfieldsupply.py)"}
+  og_coded_outfalls:             {state: MEASURE, why: "38 TCEQ-mapped outfalls under 14 permits in 9 counties carry one of the four oil and gas SIC codes on their ICIS-NPDES record. The number is the finding — how few mapped discharge permits are classed as oil and gas facilities — not a gap: most produced water in Texas is injected or recycled rather than discharged, which the disposal-well and water-use rows carry. Rendered on the oilfield water quality line"}
   gauges_trend_detectable:       {state: MEASURE, why: "17 counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 237 as a gap would recast a null result as missing data"}
   soil_units_with_water_table:   {state: MEASURE, why: "214 counties hold a map unit with a seasonal water table inside the described profile; in the others SSURGO records none, which is a soil fact"}
   soil_units_water_table_60cm:   {state: MEASURE, why: "184 counties hold one within 60 cm of the surface"}
   district_fee_finding:          {state: MEASURE, why: "206 counties have a district for which a fee finding exists — including 'this district charges no such fee', which is a finding"}
 
   # ---- partial: real work remains ----------------------------------------
+  oilfield_register_wells:
+    state: PARTIAL
+    gap: source_absence
+    why: >
+      9,095 wells in 51 counties are listed under an oilfield use (the district's own word: rig, frac, oil and gas)
+      on the registers the districts publish — 25 districts. Most districts publish no register, so a county's
+      absence here is usually the absence of a published register, not of oilfield wells. Counted from the
+      registers' county roll-ups; no row is carried.
+    next: >
+      Read the registers of the priority oilfield districts in platform/docs/oilfield-water-from-held-data.md §4
+      wherever they publish one as a public layer (build_district_well_registers.py); a district that publishes
+      none is a request to make, not a pull.
   dfc_via_district:
     state: MEASURE
     why: >

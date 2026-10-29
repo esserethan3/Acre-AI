@@ -112,6 +112,22 @@ DATASETS = (   # key, label, store file, how the county is found
     ("swqm", "TCEQ SWQM stations", "swqm_stations.json", "county field"),
     ("reservoirs", "monitored reservoirs", "reservoirs.json", "point"),
     ("gw_contamination", "groundwater contamination cases", "gw_contamination.json", "county field"),
+    ("rrc_contamination_cases", "of those, cases the Railroad Commission reported", "gw_contamination.json", "county field"),
+    # OILFIELD WATER (platform/docs/oilfield-water-from-held-data.md): where oilfield water was sought, who else draws
+    # on the water, the band operators buy, and the oil and gas reading of the contamination and discharge stores.
+    ("oilfield_supply_reports", "drillers' reports filed for oilfield water (TWDB ProposedUse Rig Supply or Fracking Supply, "
+     "the digitised record from 2000)", "oilfield_supply_wells.json.gz", "the county the report names, else point"),
+    ("oilfield_register_wells", "wells a district's own register lists under an oilfield use, in the district's own word "
+     "(rig, frac, oil and gas) — counts from the registers' county roll-ups, no row carried",
+     "oilfield_supply_wells.json.gz via meta.registers", "the roll-up's county"),
+    ("og_coded_outfalls", "TCEQ-mapped outfalls whose ICIS-NPDES record carries an oil and gas SIC code (1311, 1381, 1382, "
+     "1389 — the codes EPA named for its review of produced-water discharges)", "npdes_sics.json via outfalls", "county field"),
+    ("mining_pumpage_aquifers", "aquifers TWDB estimates MINING pumped groundwater from in the latest year (its mining "
+     "category: oil and gas with frac sand, sand, gravel and quarrying)", "gw_pumpage.json", "county field"),
+    ("brackish_band_zone_wells", "BRACS wells whose TWDB zone ladder shows an interval in the 1,000–9,999 mg/L band "
+     "(slightly or moderately saline)", "bracs.json", "county field, else point"),
+    ("brackish_band_tds_wells", "BRACS GIS wells with a measured or log-interpreted TDS in the 1,000–9,999 mg/L band",
+     "bracs_geology.json", "county field, else point"),
     ("disposal_wells", "RRC disposal wells", "disposal_wells.json", "point"),
     ("dfc", "adopted DFC records naming the county", "dfc_2021.json", "county keys"),
     ("dfc_via_district", "counties reached only through the district crosswalk", "dfc_2021.json", "county keys"),
@@ -536,7 +552,50 @@ def count(cs: Counties) -> tuple[dict, dict]:
         add("reservoirs", cs.at(r.get("lat"), r.get("lon")))
     d = _load("gw_contamination.json")
     for c in (d or {}).get("cases", []):
-        add("gw_contamination", cs.named(c.get("county")) or cs.at(c.get("lat"), c.get("lon")))
+        n = cs.named(c.get("county")) or cs.at(c.get("lat"), c.get("lon"))
+        add("gw_contamination", n)
+        if c.get("agency") == "RRC":
+            add("rrc_contamination_cases", n)
+    # OILFIELD WATER. Reports where they say they are; register wells by the roll-up's county; coded outfalls by the
+    # county TCEQ records on the outfall, joined to the SIC table on the NPDES id alone.
+    d = _load("oilfield_supply_wells.json.gz")
+    for w in (d or {}).get("wells", []):
+        add("oilfield_supply_reports", cs.named(w[4]) or cs.at(w[2], w[3]))
+    for cty, by in (((d or {}).get("meta") or {}).get("registers") or {}).items():
+        add("oilfield_register_wells", cs.named(cty),
+            sum(int(v.get(k) or 0) for v in by.values() for k in ("rig", "frac", "oil and gas")))
+    if not d:
+        notes["oilfield_supply_reports"] = "store absent"
+    sic = _load("npdes_sics.json") or {}
+    og_codes = set(((sic.get("meta") or {}).get("oil_and_gas_codes") or {}))
+    og_permits = {pid for pid, v in (sic.get("permits") or {}).items() if any(c[0] in og_codes for c in v)}
+    for o in (_load("outfalls.json") or {}).get("outfalls", []):
+        raw = "".join(ch for ch in str(o.get("npdes") or "") if ch.isalnum()).upper()
+        pid = raw if raw.startswith("TX") else ("TX" + raw.zfill(7) if raw else "")
+        if pid in og_permits:
+            add("og_coded_outfalls", cs.named(o.get("county")) or cs.at(o.get("lat"), o.get("lon")))
+    if not sic:
+        notes["og_coded_outfalls"] = "store absent"
+    d = _load("gw_pumpage.json")
+    if d:
+        latest = str(max(int(y) for c in (d.get("counties") or {}).values() for h in c.values() for y in h))
+        for cty, aqs in (d.get("counties") or {}).items():
+            add("mining_pumpage_aquifers", cs.named(cty),
+                sum(1 for h in aqs.values() if len(h.get(latest) or []) > 2 and h[latest][2] > 0))
+    band = ("Slightly Saline", "Moderately Saline")
+    d = _load("bracs.json")
+    for w in (d or {}).get("wells", []):
+        if any(z[2] in band for z in w.get("zones") or []):
+            add("brackish_band_zone_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
+    d = _load("bracs_geology.json")
+    if d:
+        fields = d.get("well_fields") or []
+        wells = {r[0]: dict(zip(fields, r)) for r in d.get("wells") or []} if fields else {}
+        hit = {r["id"] for r in d.get("measured") or [] if r.get("tds") is not None and 1000 <= r["tds"] <= 9999}
+        hit |= {r[0] for r in d.get("calc_tds") or [] if r[4] is not None and 1000 <= r[4] <= 9999}
+        for i in hit:
+            w = wells.get(i) or {}
+            add("brackish_band_tds_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
     d = _load("disposal_wells.json")
     for w in (d or {}).get("wells", []):
         add("disposal_wells", cs.at(w.get("lat"), w.get("lon")))
@@ -1014,13 +1073,21 @@ def build(out_json: str = OUT_JSON, out_md: str = OUT_MD) -> dict:
              "## Datasets", "", "| dataset | store | county by | counties with a record | records |", "|---|---|---|---|---|"]
     for k, l, s, h in DATASETS:
         lines.append(f"| {l} | `{s}` | {h} | {per_ds[k]['counties']} of 254 | {per_ds[k]['records']:,} |")
+    # The thinnest counties are mostly oil counties: thin on surface water, not on oilfield water, and the paragraph
+    # below says so from the matrix itself rather than from a list written down once.
+    thin = sorted(cs.names, key=lambda n: (covered[n], n))[:10]
+    oily = [n for n in thin if tally[n].get("oilfield_supply_reports")]
+    oil_sentence = (f"{len(oily)} of the ten thinnest ({', '.join(oily)}) hold drillers' reports filed for oilfield water: they are thin "
+                    "on surface water, not on oilfield water, which the oilfield columns record — the supply reports, the districts' "
+                    "registers, the Railroad Commission's cases, mining pumpage and the brackish band "
+                    "(`platform/docs/oilfield-water-from-held-data.md`). " if oily else "")
     lines += ["", "Statewide by construction: " + "; ".join(STATEWIDE) + ".", "",
               "Not counted: water rights (no location in the store; joined by basin and watermaster area at render time), impaired segments (basin-scoped geometry), "
               "capture-zone and service-area polygons beyond the system count above.", "",
               "## Reading the gaps", "",
               "The counties with the fewest datasets are largely High Plains and Trans-Pecos counties with no gauged perennial stream, no monitored "
               "reservoir and few permitted dischargers: an absence of records that mostly reflects an absence of the thing recorded, not a gap "
-              "in acquisition. The DFC column counts only statements that name the county; district-scoped and GMA-wide statements reach every "
+              "in acquisition. " + oil_sentence + "The DFC column counts only statements that name the county; district-scoped and GMA-wide statements reach every "
               "county in the district or area at render time through `dfc.for_parcel`, so a dash there is not an absent DFC. Restrictions are a "
               "self-reported list. The acquisition queue in `water-coverage.md` is what remains to pull; this page is where a pull would land.", "",
               "## Counties with the fewest datasets", ""]

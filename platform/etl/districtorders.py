@@ -30,6 +30,10 @@ import functools
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gcdnames                                                             # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "district_orders.json")
@@ -57,12 +61,15 @@ def _norm(s) -> str:
 
 def orders_for(district) -> list:
     """Every recorded order for this district, matched on the district NAME as
-    the directory spells it. Never a partial or fuzzy match: a district the
-    store does not carry returns nothing."""
-    want = _norm(district)
-    if not want:
+    the directory spells it, under the name given or the other name TWDB's GCD
+    layer gives the same district (gcdnames.py — the parcel carries the short
+    one). Never a partial or fuzzy match: a district the store does not carry
+    returns nothing."""
+    if not _norm(district):
         return []
-    return [o for o in (_load().get("orders") or []) if _norm(o.get("district")) == want]
+    orders = _load().get("orders") or []
+    k = gcdnames.match(district, {o.get("district") for o in orders if o.get("district")})
+    return [o for o in orders if k and o.get("district") == k]
 
 
 def clause(district) -> str:

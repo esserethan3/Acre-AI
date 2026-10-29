@@ -17,6 +17,10 @@ from __future__ import annotations
 import functools
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gcdnames                                                             # noqa: E402
 
 RENDERABLE = ("VERIFIED", "VERIFIED_VISUAL")
 
@@ -71,7 +75,14 @@ def provider(key) -> dict | None:
 def provider_for(kind: str, ident) -> dict | None:
     if ident is None:
         return None
-    k = _index().get((kind, _norm(ident) if kind == "district" else str(ident).strip().upper() if kind == "pws" else str(ident).strip()))
+    if kind == "district":
+        # a parcel carries the GCD layer's short name ("Barton Springs/Edwards Aquifer CD"); the provider record the
+        # district's own ("Barton Springs/Edwards Aquifer Conservation District"). gcdnames pairs the two exactly.
+        names = {n for (kd, n) in _index() if kd == "district"}
+        hit = gcdnames.match(ident, names)
+        k = _index().get(("district", hit)) if hit else None
+        return provider(k) if k else None
+    k = _index().get((kind, str(ident).strip().upper() if kind == "pws" else str(ident).strip()))
     return provider(k) if k else None
 
 

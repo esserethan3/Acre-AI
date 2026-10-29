@@ -56,9 +56,11 @@ OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", 
                             "modeled"})
 _MODELED = re.compile(r"\bestimated acquisition\b|raw-dirt floor|comparable implied value", re.I)
 OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeline", "rrc", "rrc_wells", "oil_gas", "mix_ercot",
-                         "pay_zones", "permits", "laterals", "wells_rrc", "mineral", "minerals", "royalty"})
+                         "pay_zones", "permits", "laterals", "wells_rrc", "mineral", "minerals", "royalty",
+                         # the oilfield water rows (oilfieldsupply, oilfielddemand, oilfieldquality); the brackish band stays
+                         "oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality"})
 OILGAS = re.compile(
-    r"\boil\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
+    r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
     r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b",
     re.I)
 SCOREWORDS = re.compile(r"\bscore[ds]?\b|\breadiness\b|\bverdict\b|\btier 1\b|\branked\b|\bweighted\b|\bweak:|"

@@ -135,6 +135,29 @@ def wug(rwp_id, cycle: str = "2027") -> dict | None:
     return (_cycle_store(cycle).get("wugs") or {}).get(str(rwp_id))
 
 
+def type_in_county(name, wug_type: str, cycle: str = "2027") -> dict | None:
+    """One kind of water user group in a county ("Mining", "Manufacturing" ...): the part of every group of that type
+    the workbook places in the county — its county splits, summed by decade — as {"groups": [names], "demand",
+    "existing_supply", "need"}; None where the workbook has no group of that type there. A group that spans counties
+    is counted only for its split in this one."""
+    k = _key(name)
+    if not k:
+        return None
+    out = {"groups": [], "demand": {}, "existing_supply": {}, "need": {}}
+    for w in (_cycle_store(cycle).get("wugs") or {}).values():
+        if str(w.get("type") or "").lower() != str(wug_type).lower():
+            continue
+        splits = [sp for sp in (w.get("splits") or []) if _key(sp.get("county")) == k]
+        if not splits:
+            continue
+        out["groups"].append(w.get("name"))
+        for sp in splits:
+            for f in ("demand", "existing_supply", "need"):
+                for d, v in (sp.get(f) or {}).items():
+                    out[f][d] = out[f].get(d, 0.0) + float(v or 0.0)
+    return out if out["groups"] else None
+
+
 def project(project_id, cycle: str = "2027") -> dict | None:
     if project_id is None:
         return None

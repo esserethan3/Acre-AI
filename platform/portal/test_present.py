@@ -197,5 +197,21 @@ if os.path.isdir(cr.INDEX):                                   # the local index 
     check(sum(c["matched"] for c in _by["counties"]) == _list["matched"],
           "the county-by-county counts add up to the list, on the same acreage basis (the roll's or the drawn outline's)")
 
+print("the oilfield water rows")
+# The three oilfield rows are oil and gas subjects and leave the presentation whole, by key and by sentence; the
+# brackish band names no oil or gas subject and stays, so the band a desalination plant draws on is still shown.
+check({"oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality"} <= present.OILGAS_KEYS
+      and "brackish_band" not in present.OILGAS_KEYS, "the oilfield rows are dropped by key; the brackish band is not")
+_ofrow = {"oilfield_supply_wells": "oilfield supply wells: 12 driller's reports filed for oilfield water within 5 mi (rig supply 12)",
+          "oilfield_demand": "oilfield demand, Reeves County: TWDB estimates mining pumped 9,680 acre-ft",
+          "oilfield_water_quality": "oilfield water quality: 2 groundwater contamination cases the Railroad Commission reported within 2 mi",
+          "brackish_band": "brackish band (TWDB's slightly saline 1,000–2,999 mg/L and moderately saline 3,000–9,999 mg/L classes): "
+                           "the nearest laboratory analysis in the band 788 m: 2,326 mg/L on 1943-03-01"}
+_ofout = present.scrub({"lines": dict(_ofrow)})
+check(set((_ofout or {}).get("lines") or {}) == {"brackish_band"} and _ofout["lines"]["brackish_band"] == _ofrow["brackish_band"],
+      "a site's lines keep the brackish band word for word and lose the three oilfield rows")
+check(all(present.clean_text(v) is None for k, v in _ofrow.items() if k != "brackish_band"),
+      "and each oilfield sentence is an oil and gas subject on its own text, wherever it appears")
+
 print("all presentation checks passed" if not FAILS else f"{len(FAILS)} FAILED")
 sys.exit(1 if FAILS else 0)

@@ -1,15 +1,15 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-09-22",
-  "datasets": 111,
+  "built": "2026-10-29",
+  "datasets": 118,
   "by_state": {
-   "NOT_APPLICABLE": 39,
-   "MEASURE": 33,
+   "NOT_APPLICABLE": 43,
+   "MEASURE": 35,
    "COMPLETE": 23,
-   "PARTIAL": 16
+   "PARTIAL": 17
   },
-  "stores_on_disk": 119,
+  "stores_on_disk": 124,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -29,20 +29,23 @@
   },
   "rendered_is_measured_not_claimed": "A store reaches a reader when its filename appears in a module: under platform/etl or platform/portal it is read at RENDER time and put on a line; under platform/bulk it is read by a pass that STAMPS parcel fields the render modules then read, which is one step further back but still reaches a person. Only neither is a gap. 'We built it' and 'a reader can see it' are different claims and only the second puts a number in front of somebody. The first cut of this scanned the render directories alone and reported gwdb_wells \u2014 the spine of the groundwater layer \u2014 as read by nothing, which is the very error this page exists to prevent, made by this page's own builder.",
   "datasets_reaching_no_reader": [],
-  "water_data_outside_data_water": 11,
+  "water_data_outside_data_water": 10,
   "declared_but_not_on_disk": {
-   "stores": [],
-   "overlays": []
+   "stores": [
+    "wells/wells.json"
+   ],
+   "overlays": [
+    "districts",
+    "protected_areas",
+    "zoning"
+   ]
   },
   "absence_here_is_not_rot": "Most of this estate is gitignored on purpose \u2014 the GWDB parquet, the 191 MB well register and three of the overlays \u2014 so a checkout without the data legitimately holds four of the ten files and thirty of the thirty-three overlays. A declaration whose file is not present is therefore recorded rather than refused; refusing on it made this builder unrunnable wherever the data does not live. What still refuses is the direction that can hide something: a file PRESENT with no declaration, and an overlay PRESENT that is classified neither way. This list is empty in the committed gaps.json, which is built where the whole estate is on disk, and that is what shows nothing has rotted.",
   "water_overlays": 23,
   "overlays_not_water": 11,
   "the_scope_of_this_page": "Every water dataset held, wherever it lives. The datasets table is the county coverage matrix, whose stores are data/water/*.json. Water data also sits in data/mag/ (the modeled available groundwater, a CSV), data/gwdb/ (the observation store, parquet), data/wells/, data/pws/ and the shared overlay directory, and those are enumerated separately below. The first version of this page had only the matrix and so published a dataset count that silently excluded the modeled available groundwater \u2014 acquired, parsed and rendered on the groundwater-planning line the whole time. Nothing in the page disclosed the limit, which is what made it a defect rather than a scope. Each of those directories is now read off disk and every file in it must be declared.",
   "overlay_reach_is_not_measured": "Overlays.where(lat, lon) returns hits from every layer in the directory without naming any of them, so a layer can be read by a module whose source never mentions it; and the layer names are ordinary words, so searching for the name finds text that is not a read. Both errors point the same way \u2014 towards claiming reach that was not established \u2014 so overlay reach is left unmeasured and said to be, rather than guessed.",
-  "the_builder_refuses": "This builder writes nothing if a dataset in the county matrix has no declaration, if a declaration names a dataset the matrix no longer has, if a PARTIAL lacks a gap type or a next action, or if a store on disk is read by no module and is not declared as deliberately so.",
-  "amendments": [
-   "2026-09-29: overlay `wug_2027` row added from gaps.yaml without a rebuild \u2014 the machine that added the layer did not hold the whole estate, and a rebuild there would have dropped the rows for the stores it lacks; the rest of the inventory is as built on 2026-09-22"
-  ]
+  "the_builder_refuses": "This builder writes nothing if a dataset in the county matrix has no declaration, if a declaration names a dataset the matrix no longer has, if a PARTIAL lacks a gap type or a next action, or if a store on disk is read by no module and is not declared as deliberately so."
  },
  "datasets": [
   {
@@ -50,7 +53,7 @@
    "label": "GWDB observation wells",
    "store": "gwdb/wells.parquet",
    "counties": 254,
-   "records": 143249,
+   "records": 143290,
    "state": "COMPLETE",
    "gap": null,
    "why": "TWDB assigns every inventoried well a county; all 254 carry some",
@@ -68,7 +71,7 @@
    "label": "GWDB wells with chemistry",
    "store": "gwdb/wells.parquet",
    "counties": 254,
-   "records": 58650,
+   "records": 58653,
    "state": "COMPLETE",
    "gap": null,
    "why": "sampled wells in all 254",
@@ -257,6 +260,7 @@
    "why": "submitted drillers reports in all 254",
    "next": null,
    "rendered_by": [
+    "evidence.py",
     "sdrwell.py"
    ],
    "stamped_by": null,
@@ -372,7 +376,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "STALE"
   },
   {
    "key": "spring_flow_sites",
@@ -587,6 +591,7 @@
    "why": "BRACS studied the aquifers with brackish potential; a county outside every studied aquifer has no BRACS well, and its fresh-water evidence is in GWDB",
    "next": null,
    "rendered_by": [
+    "brackishband.py",
     "bracs.py",
     "sitelines.py"
    ],
@@ -629,7 +634,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "STALE"
   },
   {
    "key": "water_loss",
@@ -719,6 +724,7 @@
    "why": "a permitted flow limit exists on the outfalls that have one",
    "next": null,
    "rendered_by": [
+    "import_provider_links.py",
     "npdes.py",
     "wwcapacity.py"
    ],
@@ -942,7 +948,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "STALE"
   },
   {
    "key": "gw_contamination",
@@ -955,7 +961,143 @@
    "why": "a contamination case exists where one was opened; 25 counties have none on TCEQ's list",
    "next": null,
    "rendered_by": [
-    "gwcontam.py"
+    "gwcontam.py",
+    "oilfieldquality.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "rrc_contamination_cases",
+   "label": "of those, cases the Railroad Commission reported",
+   "store": "gw_contamination.json",
+   "counties": 138,
+   "records": 860,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "the Railroad Commission opens a case where oil and gas activity left one: 860 cases in 138 counties; a county without one has no Commission case on the Committee's list, which is the answer. Rendered on the oilfield water quality line (oilfieldquality.py), counted by the brine and hydrocarbon words in what was found, never as a finding",
+   "next": null,
+   "rendered_by": [
+    "gwcontam.py",
+    "oilfieldquality.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "oilfield_supply_reports",
+   "label": "drillers' reports filed for oilfield water (TWDB ProposedUse Rig Supply or Fracking Supply, the digitised record from 2000)",
+   "store": "oilfield_supply_wells.json.gz",
+   "counties": 206,
+   "records": 40978,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "40,978 drillers' reports in 206 counties say where water was sought for rigs and fracs (TWDB ProposedUse Rig Supply and Fracking Supply), 2000 on. The count is the finding \u2014 where oilfield water was drawn \u2014 not coverage: a county without one had no such well reported, and the digitised record begins in 2000. Rendered on the oilfield supply wells line (oilfieldsupply.py)",
+   "next": null,
+   "rendered_by": [
+    "oilfieldsupply.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "oilfield_register_wells",
+   "label": "wells a district's own register lists under an oilfield use, in the district's own word (rig, frac, oil and gas) \u2014 counts from the registers' county roll-ups, no row carried",
+   "store": "oilfield_supply_wells.json.gz via meta.registers",
+   "counties": 51,
+   "records": 9095,
+   "state": "PARTIAL",
+   "gap": "source_absence",
+   "why": "9,095 wells in 51 counties are listed under an oilfield use (the district's own word: rig, frac, oil and gas) on the registers the districts publish \u2014 25 districts. Most districts publish no register, so a county's absence here is usually the absence of a published register, not of oilfield wells. Counted from the registers' county roll-ups; no row is carried.\n",
+   "next": "Read the registers of the priority oilfield districts in platform/docs/oilfield-water-from-held-data.md \u00a74 wherever they publish one as a public layer (build_district_well_registers.py); a district that publishes none is a request to make, not a pull.\n",
+   "rendered_by": [
+    "oilfieldsupply.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "og_coded_outfalls",
+   "label": "TCEQ-mapped outfalls whose ICIS-NPDES record carries an oil and gas SIC code (1311, 1381, 1382, 1389 \u2014 the codes EPA named for its review of produced-water discharges)",
+   "store": "npdes_sics.json via outfalls",
+   "counties": 9,
+   "records": 38,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "38 TCEQ-mapped outfalls under 14 permits in 9 counties carry one of the four oil and gas SIC codes on their ICIS-NPDES record. The number is the finding \u2014 how few mapped discharge permits are classed as oil and gas facilities \u2014 not a gap: most produced water in Texas is injected or recycled rather than discharged, which the disposal-well and water-use rows carry. Rendered on the oilfield water quality line",
+   "next": null,
+   "rendered_by": [
+    "oilfieldquality.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "mining_pumpage_aquifers",
+   "label": "aquifers TWDB estimates MINING pumped groundwater from in the latest year (its mining category: oil and gas with frac sand, sand, gravel and quarrying)",
+   "store": "gw_pumpage.json",
+   "counties": 134,
+   "records": 170,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "TWDB estimates mining pumpage for every county; 134 show an aquifer with mining pumpage in 2024 and in the rest TWDB estimated none that year. The category is oil and gas with frac sand, sand, gravel and quarrying. Rendered on the oilfield demand line, which is shown only where the county holds a driller's report filed for oilfield supply",
+   "next": null,
+   "rendered_by": [
+    "gwpumpage.py",
+    "oilfielddemand.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "brackish_band_zone_wells",
+   "label": "BRACS wells whose TWDB zone ladder shows an interval in the 1,000\u20139,999 mg/L band (slightly or moderately saline)",
+   "store": "bracs.json",
+   "counties": 124,
+   "records": 2457,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "TWDB draws salinity zone ladders at wells in the brackish aquifers BRACS has studied: 3,037 wells in 148 counties, 2,457 of them (124 counties) with an interval in the 1,000\u20139,999 mg/L band. Outside the studied aquifers there is no ladder to hold one, and the brackish band line is silent there",
+   "next": null,
+   "rendered_by": [
+    "brackishband.py",
+    "bracs.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "brackish_band_tds_wells",
+   "label": "BRACS GIS wells with a measured or log-interpreted TDS in the 1,000\u20139,999 mg/L band",
+   "store": "bracs_geology.json",
+   "counties": 168,
+   "records": 3849,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a measured or log-interpreted TDS exists where TWDB gathered a sample or read a log: 3,849 BRACS GIS wells in 168 counties carry one in the band. Elsewhere the record holds none, which says where BRACS has looked, not where the band is absent",
+   "next": null,
+   "rendered_by": [
+    "aquifergeology.py",
+    "brackishband.py",
+    "sitelines.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -993,6 +1135,7 @@
    "rendered_by": [
     "dfc.py",
     "dfctracking.py",
+    "evidence.py",
     "sitelines.py"
    ],
    "stamped_by": [
@@ -1015,6 +1158,7 @@
    "rendered_by": [
     "dfc.py",
     "dfctracking.py",
+    "evidence.py",
     "sitelines.py"
    ],
    "stamped_by": [
@@ -1199,6 +1343,7 @@
    "next": null,
    "rendered_by": [
     "ccnprovider.py",
+    "import_provider_links.py",
     "waterinfra.py"
    ],
    "stamped_by": null,
@@ -1216,7 +1361,10 @@
    "gap": null,
    "why": "206 counties have a district for which a fee finding exists \u2014 including 'this district charges no such fee', which is a finding",
    "next": null,
-   "rendered_by": null,
+   "rendered_by": [
+    "gcdnames.py",
+    "oilfieldsupply.py"
+   ],
    "stamped_by": [
     "district_fee_requests.py",
     "fetch_district_fee_docs.py",
@@ -1236,7 +1384,10 @@
    "gap": "source_absence",
    "why": "THE DENOMINATOR IS NOT 254 AND THE RATE IS NOT IN THE RULES BY DESIGN. Counted where the work is done \u2014 districts, not counties \u2014 71 of the 101 authorities have a readable rules document and all 71 were read. Only FOUR settle a production rate outright (Cow Creek, Guadalupe County, Neches and Trinity Valleys, Rusk County). THIRTY-NINE provide for a fee and name no figure, because the board sets the rate by a separately adopted schedule or order; SEVEN state only a ceiling; THIRTEEN do not address a fee; four carry a figure under wording that classifies as neither and is left unread. The 20 counties here are those reached by a district whose RULES state a charge on production. Reading more rulebooks cannot raise it, and that is a finding about how districts write rules rather than a deficiency: the rate lives in another document, and district_fee_rate_in_schedule is where it was read.\n",
    "next": null,
-   "rendered_by": null,
+   "rendered_by": [
+    "gcdnames.py",
+    "oilfieldsupply.py"
+   ],
    "stamped_by": [
     "district_fee_requests.py",
     "fetch_district_fee_docs.py",
@@ -1256,7 +1407,10 @@
    "gap": null,
    "why": "THIS IS THE OTHER BRANCH, NOT A SHORTFALL, and the earlier entry read it as one. The column is defined as \"of those, whose stated rate is on EXPORTED water INSTEAD\", and the two sets are disjoint: of the counties whose district's rules were read, 20 are reached by a district charging on production or withdrawal and 13 by a district charging on export or transport, and the intersection is EMPTY. At district level that is 10 charging on production, 5 on export, 4 where both kinds of language appear, and 52 with no figure to charge on at all. A district charging on export instead of production has not failed to publish something \u2014 it has made a different choice, and one that matters more to a project intending to move water off the land than a production rate would.\n",
    "next": null,
-   "rendered_by": null,
+   "rendered_by": [
+    "gcdnames.py",
+    "oilfieldsupply.py"
+   ],
    "stamped_by": [
     "district_fee_requests.py",
     "fetch_district_fee_docs.py",
@@ -1277,7 +1431,8 @@
    "why": "85 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by read_district_fee_docs.py \u2014 41 documents across 25 districts. Counting 85 as a deficiency against 254 would imply the other 169 counties are missing something: 48 of them have no groundwater district at all and therefore no district fee, and the rest sit under a district that publishes no such document, which is the district's choice and not a gap in this work. Records requests are prepared for those 42 districts in data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.\n",
    "next": null,
    "rendered_by": [
-    "districtfees.py"
+    "districtfees.py",
+    "gcdnames.py"
    ],
    "stamped_by": [
     "read_district_fee_docs.py"
@@ -1297,7 +1452,8 @@
    "why": "41 counties are reached by a district whose published schedule states a rate priced by VOLUME of water \u2014 11 districts and 54 such figures, each kept with the clause it applies to and the words leading into it. Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a flat permit-application fee is a real charge and is not the price of water. Ceilings are marked and excluded, and so is the charge for producing beyond a permit \u2014 Medina County's schedule states $500.00 per acre-foot withdrawn IN EXCESS of what an operating permit authorises, and reading that as its production rate would tell a buyer that permitted water costs five hundred dollars an acre-foot.\n",
    "next": "THE SCANNED SCHEDULES HAVE NOW BEEN READ. Twelve documents across eight districts \u2014 Calhoun, Clearwater, Colorado, Hemphill, Kinney, Refugio, Texana and Victoria \u2014 went through the same page-at-a-time path ocr_mgmt_plans.py uses, and 22 volume-priced figures came out. NONE of them is published as a rate: they sit in rates_seen_in_the_ocr_text under the finding SCHEDULE_SCAN_READ_BY_OCR, are counted in their own matrix column, and never reach the site line, because a decimal point tesseract misread would be a wrong price for water under a district''s name. A person reads the page; this says which page. Note what those figures are: Calhoun, Refugio, Texana and Victoria each publish a structurally identical resolution \u2014 four different files under four domains with four different hashes, each headed with its own district''s initials \u2014 stating $20, $100 and $500 an acre-foot on production IN EXCESS OF an annual limit, and $67.12 an acre-foot on water transferred out. Those are surcharges and an export fee, not the price of permitted water, and the words that say so follow the figure rather than leading into it. Fayette County publishes its schedule as a WORD 97 DOCUMENT, and it is valid \u2014 file(1) reads its own property stream as \"DEPOSITS AND FEE SCHEDULE\", two pages, 378 words \u2014 but LibreOffice is installed in this environment without its Writer component (pdfimport.xcd and no writer.xcd in the registry; libreoffice-writer not among the installed packages), so it cannot open one. The document is retained and a person can read it; nothing scrapes the binary instead, because a garbled digit in a fee schedule is a wrong price for water. Six more schedules carry no volume-priced figure at all, which may be correct \u2014 a district can charge only flat permit fees \u2014 and needs a person to confirm rather than a wider pattern.\n",
    "rendered_by": [
-    "districtfees.py"
+    "districtfees.py",
+    "gcdnames.py"
    ],
    "stamped_by": [
     "read_district_fee_docs.py"
@@ -1317,7 +1473,8 @@
    "why": "Counties whose district publishes a fee schedule that is a SCAN \u2014 no text layer at all, zero characters over one to four pages \u2014 read by tesseract 5.3.4 at 300 dpi. Twelve documents across eight districts, 22 volume-priced figures recovered. This is counted apart from district_fee_rate_in_schedule and is deliberately weaker evidence: a figure a machine read off a picture has not been read, and none of these reaches the groundwater site line.\n",
    "next": null,
    "rendered_by": [
-    "districtfees.py"
+    "districtfees.py",
+    "gcdnames.py"
    ],
    "stamped_by": [
     "read_district_fee_docs.py"
@@ -1607,7 +1764,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "district_rainfall_tables",
@@ -1643,7 +1800,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "nclimdiv_county",
@@ -1661,7 +1818,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "ghcn_cocorahs_gauges",
@@ -1679,7 +1836,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "dfc_non_relevant_via_district",
@@ -2122,6 +2279,38 @@
   }
  ],
  "stores_without_a_coverage_row": {
+  "provider_costs.json": {
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "Documented charges (build_provider_costs.py from the curated provider_costs.yaml): SAWS; New Braunfels Utilities; Kerrville, Kyle and San Marcos; Fredericksburg from its codified fee schedule (Code of Ordinances Appendix A, Art. 16.000 as amended by Ord. No. 2025-29), with its collected and maximum impact fees kept apart; SJWTX, Inc. dba The Texas Water Company's PUC-approved tariff (Tariff Control No. 58457) \u2014 the general Canyon Lake schedule and the Kendall West schedule, read from the rendered pages of the stamped filing because the PUC's copy is a scan with an OCR text layer; Green Valley SUD's 2026 fee notice, joined through TCEQ's district record; and the pilot districts' fee schedules \u2014 339 figures, 316 re-found in born-digital text and 23 read from rendered scan pages tied to the file's sha256. Six pilot counties only. Not read, each with its reason in the store's meta: SJWTX's seven other area schedules and its sewer tariff, Boerne, Crystal Clear SUD, GBRA, Goforth, East Central and County Line SUDs, and five districts. A tariff is not a will-serve and no main-extension cost is here.\n",
+   "next": "read SJWTX's remaining area schedules (Deer Creek per Tariff Control No. 59040) and its sewer tariff (CCN 20877); a person opens the Cloudflare-fronted district and SUD sites once and finds Boerne's fee ordinance; rerun build_provider_costs.py; re-read the SJWTX tariff when Dockets 60060 or 58739 are decided",
+   "rendered": true,
+   "note": "read at render time by providercosts.py on the water-system (by PWS id), utilities (by water CCN, and by sewer CCN for a provider whose wastewater charges join there) and groundwater (by district) lines; a CCN whose tariff carries several schedules prints none"
+  },
+  "plan_reviews.json": {
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "TCEQ water-system plan reviews (build_plan_reviews.py from TCEQ's Water District Database) for the public water systems of the providers with curated charges plus the City of Boerne \u2014 sixteen systems in the pilot counties, not statewide. Each document keeps its log number, TCEQ's description of the project, its reference log numbers (resubmissions and completion reports are joined into one chain), the review type and status codes as TCEQ prints them, and the received, letterhead and final-action dates; the PTR report adds the plans waiting for review. A size is kept only where a description states one, as the size of a submitted design. The database lists documents by site name, so a plan filed under another name for the same system is missed; TCEQ does not publish the legend of its status and type codes; and nothing here is a capacity figure \u2014 the system's own capacity statement is held by the utility.\n",
+   "next": "widen the target list to every PWS in the pilot counties (and then statewide) by name from the TWDB service-area layer; ask TCEQ Plan and Technical Review for the legend of the WDD status and review-type codes; the capacity record itself is the SDWIS/State facility extract already requested in records_requests/water/ (prepared, NOT sent)",
+   "rendered": true,
+   "note": "read at render time by planreviews.py on the water-system line, by PWS id"
+  },
+  "district_registry.json": {
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "TCEQ's Water Districts Database, district by district (build_district_registry.py): for every active or inactive district TCEQ lists in Bexar, Comal, Gillespie, Hays, Kendall and Kerr \u2014 126 records, the same number as TCEQ's own District Count Report for each county \u2014 the public water systems each district operates with their CCN, the district's own certificates, its type, functions and counties. Every link is judged on identifiers: a PWS id against SDWIS's Texas inventory, a CCN against the PUC's water and sewer layers (which also type it water or sewer). Unresolved rows keep their reason \u2014 a CCN neither PUC layer holds, a PWS SDWIS no longer lists, or a water system paired with a certificate the PUC holds only as sewer. Pilot counties only; TCEQ's boundary layer is a cross-check, and its transposed or unknown numbers are listed. A registry row says who holds what, not that a tract is served.\n",
+   "next": "run build_district_registry.py for the remaining counties (its county list and count report take any county code); the unresolved CCNs wait on a refreshed PUC CCN layer",
+   "rendered": true,
+   "note": "its accepted rows become VERIFIED links in provider_links.json; providerlinks.district_clause says them on the utilities (by water and sewer CCN) and water-system (by PWS id) lines"
+  },
+  "provider_links.json": {
+   "state": "PARTIAL",
+   "gap": "linkage",
+   "why": "The provider relationship table (build_provider_links.py): every link held between a CCN, a public water system and a 2027-plan water user group, with its evidence and its status. VERIFIED where an authoritative record names both identifiers (the PUC's register under the CCN number the CCN layer carries); CANDIDATE where two agencies' boundaries overlap, with each area's share of the other, the shape of the overlap and whether the names agree carried as a witness. For districts, TCEQ's Water Districts Database records now verify the link (district_registry.json): in the six pilot counties 15 CCN-to-system, 28 district-to-system, 10 district-to-water-CCN and 7 district-to-sewer-CCN rows, each judged on identifiers. For every other CCN \u2014 the cities and the investor-owned utilities, which have no district record \u2014 the CCN-to-PWS link is still unresolved: the PUC publishes CCNs with no PWS id, and EPA's SDWIS carries no CCN. Wastewater permits carry a permittee name and no CCN or PWS id, and the district records name no permit, so no permit is linked to anything.\n",
+   "next": "extend build_district_registry.py past the pilot counties; send the prepared PUCT request for the utility registry's CCN-to-PWS identifiers (records_requests/water/puct_ccn_pws_identifiers_request.txt) for the non-district utilities and import the response with platform/etl/import_provider_links.py",
+   "rendered": true,
+   "note": "read at render time by providerlinks.py on the utilities, water-system and planning-area lines; derived from the held layers and registers, rebuilt with them"
+  },
   "county_coverage.json": {
    "state": "NOT_APPLICABLE",
    "why": "the coverage matrix itself. A report is not evidence in the report it is, and nothing on a site line should read it.",
@@ -2262,7 +2451,8 @@
    "why": "The modeled available groundwater: 986 county-aquifer rows from TWDB's 16 per-GMA 2021 joint-planning summaries, each carrying its GAM Run number (the model version), its regional water planning area, its river basin and one value per decade. The decade span is the GMA's, not ours \u2014 GMA 1 publishes 2030\u20132080 and GMA 12 publishes 2030\u20132070 \u2014 so the store keeps each row's own first and last year rather than forcing a common horizon. 229 of 254 counties carry at least one row and platform/etl/mag.py renders them on the groundwater-planning line, which states in every rendering that a county planning quantity is not an allocation to the parcel, not a permit ceiling and not a measurement. OF THE 26 COUNTIES WITH NO ROW, 19 LIE IN NO GROUNDWATER CONSERVATION DISTRICT, so there is no joint planning under Water Code \u00a736.108 and nothing to publish \u2014 including El Paso, whose GMA 5 publishes no summary at all because no district lies in it. The other 7 \u2014 Bastrop, Brazos, DeWitt, Mitchell, Nolan, Runnels and Tom Green \u2014 ARE inside a district and are absent anyway. That absence is TWDB's, not the parse's: \"Bastrop\" appears in none of the 16 MAG summaries as published, while GMA 12's DFC summary does carry Lost Pines Groundwater Conservation District's adopted conditions for the same county.\n",
    "next": "For the 7 in-district counties, read that GMA's own DFC explanatory report (held in data/water/raw/dfc_reports/, already parsed to data/water/dfc_reports.json) for a modeled available groundwater statement the by-county summary omits, and record what is found per county \u2014 including \"the report does not state one\", which is a finding. Do not derive a county figure by apportioning a district or aquifer total: a planning quantity for one geography is not a planning quantity for another, and the whole point of this row is that the published table does not carry these counties.\n",
    "rendered_by": [
-    "mag.py"
+    "mag.py",
+    "oilfielddemand.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true
@@ -2307,22 +2497,11 @@
    "why": "The public water system service-area table behind the pws_areas overlay, keyed by PWS id and read at render time by platform/etl/pwsarea.py. A service-area polygon is not a statement that a connection can be had at a given volume, and the line that renders it says so.\n",
    "next": null,
    "rendered_by": [
+    "evidence.py",
+    "import_provider_links.py",
     "pwsarea.py"
    ],
    "stamped_by": null,
-   "reaches_a_reader": true
-  },
-  {
-   "path": "data/wells/wells.json",
-   "in_the_county_matrix_as": null,
-   "state": "NOT_APPLICABLE",
-   "gap": null,
-   "why": "TWDB's Submitted Driller's Reports: 837,503 wells (pulled 2026-09-18), of which 588,336 carry a well report with no plugging report, 122,093 carry both and 127,074 are plugging reports with no matching well report. Completion dates run 1901 to 2026 and 127,074 records carry none. A driller's report is evidence that somebody drilled to a stated depth for a stated use on a stated date \u2014 not that a well exists on the ground today or still produces. wellstatus_bulk.py reads it to stamp the parcel; owner name and street address are withheld at ingestion. It is keyed by well, not by county.\n",
-   "next": null,
-   "rendered_by": null,
-   "stamped_by": [
-    "wellstatus_bulk.py"
-   ],
    "reaches_a_reader": true
   }
  ],

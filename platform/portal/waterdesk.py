@@ -45,7 +45,7 @@ TTL = 30 * 86400
 GROUPS = [
     ("service", "Who serves it", ["ccn_release", "water_system", "wastewater_capacity", "pws_sources", "source_water_protection"]),
     ("groundwater", "What the aquifer allows", ["groundwater_planning", "desired_future_conditions", "aquifer_condition", "groundwater_pumpage",
-                                                 "entity_pumpage", "recoverable_storage", "brackish_evidence", "aquifer_geology", "groundwater_model",
+                                                 "entity_pumpage", "recoverable_storage", "brackish_evidence", "brackish_band", "aquifer_geology", "groundwater_model",
                                                  "usgs_groundwater"]),
     ("plan", "What the region plans", ["water_plan", "water_planning_area", "water_use"]),
     ("now", "Conditions now", ["drought", "reservoir", "springs", "gauge", "rainfall", "evaporation"]),

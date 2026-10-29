@@ -24780,7 +24780,7 @@ check("is not placed here" in _swd.plan_text("Stanton", 0.0, 0.0) and "shut in a
 print("district rules on oilfield water")
 import districtoilfield as _dof                                           # noqa: E402
 _dob = _dof.blocks()
-check(len(_dob) >= 19, f"{len(_dob)} districts carry an oilfield block")
+check(len(_dob) >= 27, f"{len(_dob)} districts carry an oilfield block")
 _dbad = [f"{k} / {q}" for k, b in _dob.items() for q, a in b.items()
          if q in _dof.VALUES and q != "term_or_temporary_permit"
          and str((a or {}).get("value") or "").upper() not in _dof.VALUES[q]]
@@ -24830,6 +24830,34 @@ _dps = json.load(open(os.path.join(_REPO, "data", "water", "district_oilfield_pa
 check(_dps["meta"]["version"] == "district-oilfield-passages-1" and _dps["meta"]["districts"] == len(_dps["districts"])
       and "silent_is_not_no" in _dps["meta"] and "nothing_is_encoded_here" in _dps["meta"],
       "the passages store counts what it holds and says a passage is a candidate for a person, never an answer")
+_dlo = _dof.clause("Live Oak UWCD")
+check("water for hydraulic fracturing needs a permit (Rule 5(a); Rule 15(b)(2))" in _dlo
+      and "hydraulic fracturing wells among those that need a permit" in _dlo,
+      "Live Oak's rules name frac wells among the wells that need a permit, and the clause says so with the rule")
+_dbv = _dob["Brazos Valley GCD"]
+check("as amended through July 15, 2026" in _dbv["read_from"] and "8-8-24" in str(_dbv.get("date_note"))
+      and str(_dbv["rig_supply_exempt"].get("value")).upper() == "SILENT"
+      and "§36.117(b)(2)" in _dof.clause("Brazos Valley GCD"),
+      "  Brazos Valley is read from its adopted rules, not the hearing draft, and their silence on the rig-supply well "
+      "names the statute's exemption")
+_dfy = _dob["Fayette County Groundwater Conservation District"]
+check("last revised May 4, 2026" in _dfy["read_from"] and "summary" in str(_dfy.get("date_note"))
+      and str(_dfy["frac_supply_requires_permit"].get("value")) == "YES",
+      "  Fayette County is read from its full rules, not the four-page summary the passages store holds")
+_dlp = _dob["Lost Pines GCD"]
+check("3.1.B" in str(_dlp.get("numbering_note")) and _dlp["rig_supply_exempt"]["rule"] == "Rule 3.1.C",
+      "  Lost Pines' rig-supply reporting rule cites the wrong subsection, which the block records, and the exemption is "
+      "cited where it is")
+_dfa = [k for k, b in _dob.items() if str((b.get("frac_supply_requires_permit") or {}).get("value")).upper() != "SILENT"]
+check(len(_dfa) >= 9, f"  {len(_dfa)} districts answer frac water in their own words")
+_dtm = {k: str((b.get("term_or_temporary_permit") or {}).get("value") or "") for k, b in _dob.items()}
+check(all(_dtm[k].startswith("a temporary permit of up to four months") for k in (
+          "Pineywoods GCD", "McMullen Groundwater Conservation District", "Mesa Underground Water Conservation District"))
+      and "short-term permits: a temporary permit of up to four months while a contested case is completed (Rule 16.4(d))"
+      in _dof.clause("Pineywoods GCD")
+      and _dtm["Jeff Davis County UWCD"].startswith("a temporary permit for a well unable to make more than 25,000"),
+      "a short-term permit the rules provide, such as the four-month permit while a contested case is completed, is "
+      "read, never called silent")
 
 # ---------------------------------------------------------------- the Commission's mapped wellbores with their plugging and casing records
 # platform/docs/oilfield-water-new-sources.md §1 and §7: bottom spots joined to W-3 and G-1/W-2 by API number; a well

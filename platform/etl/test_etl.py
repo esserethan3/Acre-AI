@@ -11665,6 +11665,16 @@ if os.path.exists(_drp):
           and len(_mp) + _drs["mpgcd"]["confidential_rows_counted_not_carried"] == _drs["mpgcd"]["service_count"] == _drs["mpgcd"]["rows_read"] >= 3800
           and len(_pr) == _drs["prairielands"]["service_count"] == 105 and len(_kc) == _drs["kinney"]["service_count"] == 111,
           f"{len(_mp):,} Middle Pecos wells carried + {_drs['mpgcd']['confidential_rows_counted_not_carried']} confidential rows counted = the service's {_drs['mpgcd']['service_count']:,}; Prairielands 105 and Kinney 111 equal their services' counts")
+    # The next-steps plan's reconciliation 6: the rows Middle Pecos flags Confidential are counted by county and by the
+    # District's own use word into the register roll-up — counts only, no row, id or position carried.
+    _mpc = _drs["mpgcd"].get("confidential_by_county_and_use") or {}
+    _mpr = next((r for r in _drd["rollups"] if r["district"].startswith("Middle Pecos") and r["scope"] == "county" and r["name"] == "Pecos"), {})
+    check(sum(n for v in _mpc.values() for n in v.values()) == _drs["mpgcd"]["confidential_rows_counted_not_carried"]
+          and (_mpr.get("confidential_by_use") or {}).get("Rig Supply", 0) > 0 and "Fracking Supply" in (_mpr.get("confidential_by_use") or {})
+          and _mpr.get("wells") == sum(1 for w in _mp if w.get("county") == "Pecos"),
+          f"  the {_drs['mpgcd']['confidential_rows_counted_not_carried']} confidential rows are counted by county and use into the Pecos "
+          f"roll-up ({ {k: v for k, v in (_mpr.get('confidential_by_use') or {}).items() if 'Supply' in k} }), beside the carried rows, "
+          "never added to them")
     _cw = _drs["mpgcd"]["code_words"]
     check(_cw["status"]["11"] == "Capped" and _cw["status"]["1"] == "Active" and _cw["aquifer"]["6"] == "Edwards-Trinity" and _cw["aquifer"]["29"] == "Rustler"
           and _cw["use"]["4"] == "Domestic and Livestock" and _cw["exempt"]["1"] == "Yes" and _cw["pump_type"]["14"] == "Windmill"
@@ -11723,7 +11733,7 @@ if os.path.exists(_drp):
         with _tf.TemporaryDirectory() as _td:
             _bdr.OUT = os.path.join(_td, "r.json")
             with open(_bdr.OUT, "w", encoding="utf-8") as _fh:
-                json.dump({"meta": {"sources": {"mpgcd": {"service_count": 2}, "kinney": {"service_count": 1}}},
+                json.dump({"meta": {"sources": {"mpgcd": {"service_count": 2, "retrieved": "2026-01-02"}, "kinney": {"service_count": 1}}},
                            "wells": [{"district": "Middle Pecos Groundwater Conservation District", "kind": "registered well", "county": "Pecos", "lat": 30.9, "lon": -102.9},
                                      {"district": "Middle Pecos Groundwater Conservation District", "kind": "registered well", "county": "Pecos", "lat": 30.91, "lon": -102.9},
                                      {"district": "Kinney County Groundwater Conservation District", "kind": "rain gauge", "monitoring_type": "Rain Gauge", "county": "Kinney", "lat": 29.3, "lon": -100.4}]}, _fh)
@@ -11734,11 +11744,13 @@ if os.path.exists(_drp):
             check(sum(1 for w in _dr9["wells"] if w["district"].startswith("Middle Pecos")) == 2 and len(_dr9k) == 1
                   and _dr9k[0]["kind"] == "monitoring point" and _dr9["meta"]["sources"]["mpgcd"]["service_count"] == 2 and _dr9["meta"]["sources"]["kinney"]["service_count"] == 1,
                   "  rebuilding one district replaces that district's rows and source record and keeps the other districts' as they were")
+            check(_dr9["meta"]["retrieved"] == "2026-01-02" and _dr9["meta"]["sources"]["kinney"]["retrieved"] == _dr9["meta"]["built"] != "2026-01-02",
+                  "  and the store is dated by its oldest district's read, so a refresh of one does not re-date the others")
     finally:
         _bdr.OUT, _bdr.READERS = _keep_out, _keep_readers
         _bdr.READERS.clear()
         _bdr.READERS.update(_keep_readers)
-    check("Confidential are counted and not carried" in _drm["retention"] and "no permitted volume and no pumping" in _drm["is_not"] and "a refresh of one district keeps the others" in _drm["access"],
+    check("flags Confidential are counted by county and use and not carried" in _drm["retention"] and "no permitted volume and no pumping" in _drm["is_not"] and "a refresh of one district keeps the others" in _drm["access"],
           "the store says what was dropped, what a register is not, and that a refresh keeps the other districts")
 
     # Batch 10: the Halff GMS server's district registers — read only with public evidence, counted against each service, identity dropped.
@@ -15214,6 +15226,12 @@ if os.path.exists(_fresh_decl):
     check("as_of" not in _wf.DATE_KEYS and "as_of" in _wf.PUB_KEYS,
           "a source's as_of counts as its publication date, never as our retrieval")
     _frs, _fmeta = _wf.rows()
+    # A rebuild from held pulls is a refresh: a store that says when it was pulled is dated by that, not by its build.
+    _fdw = next((r for r in _frs if r["store"] == "district_well_registers.json.gz" and r["present"]), None)
+    if _fdw:
+        _fdwm = _wf._meta(os.path.join(_REPO, "data", "water", "district_well_registers.json.gz"))
+        check(_fdw["retrieved"] == _wf._day(_fdwm.get("retrieved")) and _fdw["refreshed"] == _wf._day(_fdwm.get("built")),
+              f"a store's stated pull dates its retrieval and its build dates its refresh (registers: retrieved {_fdw['retrieved']}, refreshed {_fdw['refreshed']})")
     _decl = set(_yml5.safe_load(open(_fresh_decl, encoding="utf-8"))["stores"])
     _on_disk = {os.path.basename(_p) for _p in _glob5.glob(os.path.join(_REPO, "data", "water", "*.json"))}
     _on_disk -= {"freshness.json"}
@@ -24606,6 +24624,14 @@ check(bool(_ofl) and _ofl.startswith("oilfield supply wells: ") and "rig supply"
 check("join the SDR" not in _ofl and "the SDR technical tables hold" in _ofl and "never a sustained rate" in _ofl
       and "registered wells" in _ofl and "no row is carried" in _ofl,
       "  with the SDR detail by tracking number, yields caveated, and the districts' registers counted, not carried")
+_ofp = _slg.LINES["oilfield_supply_wells"]({"location.lat": 30.89, "location.lon": -102.88, "parcel.county": "Pecos",
+                                             "parcel.gcd": "Middle Pecos GCD"}) or ""
+_ofpm = (_osm["registers"].get("Pecos") or {}).get("Middle Pecos Groundwater Conservation District", {})
+_ofpc = _ofpm.get("confidential") or {}
+check(_ofpc.get("Rig Supply", 0) > 0 and "among the rows it flags Confidential, counted and not carried, Rig Supply "
+      f"{_ofpc['Rig Supply']:,}" in _ofp and f"Rig Supply {(_ofpm.get('labels') or {}).get('Rig Supply', 0):,} of" in _ofp,
+      f"  in Pecos County the line adds the Rig Supply and Fracking Supply wells Middle Pecos flags Confidential ({_ofpc}), "
+      "counted and not carried, beside the rows its register carries")
 check(_slg.LINES["oilfield_supply_wells"]({"location.lat": 30.27, "location.lon": -98.40, "parcel.county": "Blanco",
                                            "parcel.gcd": "Blanco-Pedernales GCD"}) is None
       and _slg.LINES["oilfield_supply_wells"]({}) is None,
@@ -24772,6 +24798,13 @@ check(_swr["rules"]["permian_districts"]["value"] == ["7C", "8", "8A"] and _swr[
       and _swr["rules"]["msip_administrative_ceiling_psi_per_ft"]["value"] == 0.50
       and _swr["rules"]["seismic_review_km"]["value"] == [9.08, 25],
       "  the scope, the start date, the pressure ceiling and the seismic-review band are the documents' own")
+_swl2 = _swr["rules"].get("area_of_review_two_mile_list") or {}
+check(_swr["rules"]["area_of_review_half_mile"]["value_mi"] == 0.5 and _swr["rules"]["area_of_review_two_miles"]["value_mi"] == 2
+      and _swl2.get("value_mi") == 2 and "listed in order of distance (nearest to furthest)" in _swl2.get("quote", "")
+      and (_swr["documents"].get(_swl2.get("workbook_document")) or {}).get("sha256")
+      and "Columns A-O completed for 2-mile AOR" in _swl2.get("columns_quote", ""),
+      "  both review areas are recorded as the page states them, and the workbook's two-mile well list, nearest first, with its "
+      "columns, from the hashed workbook")
 check("not_read" in _swr["rules"]["mdiv_method"] and _swr.get("not_read_here"),
       "  and what was not read — the volume score table, any 2024 Stanton plan — is said, not filled in")
 check(_swd.district_of("Reeves") == "8" and _swd.district_of("Midland County") == "8",

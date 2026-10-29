@@ -68,6 +68,54 @@ districts, all 25 schedule districts and the one recorded order now resolve, one
 | 9 | Groundwater protection depths | **partly built (bound)** — `build_surface_casing.py` → `data/water/surface_casing.json.gz`, read by `surfacecasing.py` on the `usable_water_bound` row. 16 TAC §3.13, read 2026-10-29 as Cornell LII publishes it: surface casing must "protect all usable-quality water strata, as defined by the Groundwater Advisory Unit", and "In no case, however, is surface casing to be set deeper than 200 feet below the specified depth without prior approval from the district director" ((b)(1)(B)(i)). **The rule names no 25-ft margin**: the plan's 25 ft is cited to a Natural Gas Intelligence article, not the rule, so a shoe puts the protection depth between shoe − 200 ft and the shoe, not shoe − 25 ft. The district director can approve more casing for well control by field or area and less only well by well ((b)(1)(H)(i)), and the protection depth "may include zones that contain brackish or saltwater" tied to usable-quality water ((a)(2)(C)); the line says so and calls itself a bound. The casing table names no string's purpose, so the surface string is read as the shallowest string set 100 ft or deeper that is wider than the next, not reported with cement topping out more than 50 ft down, above total depth and no deeper than 5,000 ft; wells completed since 2014 stand in for wells spudded since then (the rule's start), since the table holds no spud date. Each well left out is counted by reason in the store's meta, and each shoe is placed at the surface hole from layer 9 of the RRC GIS viewer (horizontal and directional wells) or at a vertical well's bottom spot. Near Stanton and Gardendale the shoes fall in two groups (about 300–550 ft and 1,300–1,800 ft), which the line reports as a spread wider than the rule's 200 ft rather than as one depth. **The determination itself is not yet read**: WBA091, the Full Wellbore manual (last updated May 20, 2019), still lists segment 11, WBFRESH, "Well Bore Usable Quality Water Protection" — the protection letter's date, a field-rules flag, and the top and bottom of each interval where usable-quality water is found, per API number — and the plugging and H-15 segments carry a base of usable water too. The Full Wellbore file (ASCII or EBCDIC, weekly) is on RRC's GoAnywhere server, the client the permits build must drive; once read, it replaces the bound wherever a well has a letter. The Surface Casing Estimator is interactive only |
 | 10 | Produced-water discharge and land-application permits | **built for pending discharge applications** — `build_produced_water_permits.py` → `data/water/produced_water_permits.json`: of TCEQ's 1,314 pending TPDES applications, the 91 industrial ones west of the 98th meridian or named with an oilfield word had their notice packages read, and 7 are confirmed as produced water by their own words: the four in Reeves the plan named, a second Solaris facility in Culberson (WQ0005474000) the plan did not, Pioneer Water Management's Hutt Ranch desalination plant in Midland County (WQ0005505000), and CMR Energy's Comanche Ranch in Maverick County (WQ0005372000, technically complete, its outfalls under 40 CFR 435 Subpart E). Harbor Island's desalination plant was a candidate and is not: its 'produced water' is desalinated seawater. No applicant or facility name is kept. Land application (moving to TCEQ under SB 1145, rules targeted for 2027) has no list to read yet; issued oil and gas discharge permits reach the water-quality row through the O&G-coded outfalls |
 
+## Reconciliations (checked 2026-10-29)
+
+1. **Supply wells: 40,978 here against the plan's 46,771.** The plan summed the drillers' reports in the 185 per-county
+   caches (`cad_local/.twdb_wells_<County>.json`, 39,591 Rig Supply and 7,180 Fracking Supply). `twdb_wells_bulk.py`
+   pulls each cache by the county's bounding box, which is wider than the county and overlaps its neighbours' boxes, so
+   a report near a county line sits in every cache whose box holds it and the sum counts it more than once. The store is
+   one statewide pull of TWDB's Public/WellReports layer with the two uses as its only filter: 40,978 reports, the
+   layer's own count, each once (35,147 rig supply, 5,831 fracking supply; every one located and dated). Martin shows
+   the effect: its box cache holds 2,608 Rig Supply and 576 Fracking Supply reports, while the store places 2,360 and
+   541 inside the county. Only six caches are in this working copy, so the full split by county set cannot be
+   recomputed here, and the caches carry no county or tracking number to de-duplicate them by; the snapshot dates differ
+   too. 40,978 stands: it is the layer's own count, not a sum of overlapping boxes.
+2. **TCEQ produced-water applications: 7 confirmed, 5 of them in the Pecos watershed.** From TCEQ's pending list as
+   published 2026-10-21, by permit number: WQ0005445000 (Reeves, to Red Bluff Reservoir), WQ0005454000 (Reeves, Salt
+   Creek to the Upper Pecos), WQ0005471000 (Reeves, Red Bluff), WQ0005474000 (Culberson, Red Bluff), WQ0005495000
+   (Reeves, Salt Creek to the Upper Pecos); outside the watershed, WQ0005505000 (Midland, Johnson Draw to Beals Creek
+   and the Colorado) and WQ0005372000 (Maverick, Comanche Creek to the Nueces above Holland Dam). The Sierra Club's
+   letter of 2026-09-02 says "TCEQ is currently reviewing eight permit applications for discharges of treated produced
+   water in this watershed" and names none. Every pending industrial application west of 98°W had its notice package
+   read; the two that name the Pecos and did not confirm are a regional municipal treatment plant in Ector County
+   (WQ0003776000) and a waste-disposal facility in Andrews County discharging toward Monument Draw (WQ0004857000),
+   neither produced water. The other three are not on the list read: an application not yet declared administratively
+   complete, or one issued or withdrawn since September, would not appear there. **Eagle Ford**: the issued Atascosa
+   permit the plan names (TCEQ 05400-000, NPDES TX0140153, SIC 1311) is not a pending application, so the applications
+   store does not hold it; its six outfalls reach the oilfield water-quality row as oil-and-gas-coded outfalls (6 of the
+   38 statewide). CMR Energy's Comanche Ranch application (WQ0005372000) is pending and in the store.
+3. **Open-data host and dataset copies.** The host is data.texas.gov; data.austintexas.gov, where data.gov's harvest
+   lists the items, only redirects. The older unprefixed copies the plan mentions (`t9ai-tqhm`, `8nns-qz94`) answer
+   404 on both hosts, so the "RRC-" prefixed copies are the only ones and each store records the ids it read with the
+   portal's rows-updated date: `uic_wells` givw-z9t4 (2026-10-27) and qq2j-f2zm (2026-10-20); `uic_tests` qxfy-wcfs
+   (2026-10-20) and h54t-xnbi (2026-10-01); `rrc_wellbores` uumf-5r4y (2026-10-22), wfzn-9fje (2026-10-20) and
+   u9m4-xnh6 (2026-10-20); `surface_casing` u9m4-xnh6 (2026-10-20).
+4. **Gardendale and Stanton boundaries: RRC's own shapefiles**, linked from the Seismicity Response page — Northern
+   Culberson-Reeves and Gardendale of December 2022 (4.5, 9, 15 and 25 km rings), Stanton of January 2022 (4.5 and 9 km
+   only, older than its 2024 plan update, whose map is a PDF). Nothing was digitised.
+5. **The ½-mile review and the two-mile list.** `rrc_swd_rules.yaml` records both review areas as the Permian Basin
+   Disposal Well Review page states them (½ mile: zonal isolation of every penetrating well; 2 miles: unknown or
+   orphaned wells, a 0.05 psi/ft deduction if unremedied). It now also records the template's two-mile well list: the
+   UIC Permian Pressure Review V1.3 workbook's AOR Template, where "All wells within the 2-mile AOR should be identified
+   and listed in order of distance (nearest to furthest) from the proposed disposal well", columns A–AD for the
+   ½-mile wells and A–O for the two-mile ones.
+6. **Middle Pecos's confidential rows.** The register store counted the 547 rows the District flags Confidential and
+   carried none, but did not count them by use. They are now counted by county and by the District's own use word
+   (`confidential_by_county_and_use` in the store's meta, carried into the county roll-up as `confidential_by_use`):
+   all 547 fall in Pecos County, 16 by the row's county code and the rest by its point, which is used for the count and
+   not kept. Among them are 66 Rig Supply and 11 Fracking Supply wells, and the supply row now says so beside the 2 Rig
+   Supply wells the carried rows hold. No confidential row, id or position is carried.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once its posted 2026 rules carry an effective date; Lone Wolf

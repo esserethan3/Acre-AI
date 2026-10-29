@@ -64,7 +64,9 @@ as years, TWDB state well numbers (public keys) and SDR report numbers. The
 District's own well ids, well names, owner, land-owner, operator, driller,
 installer and plugger identities, addresses, parcel ids, property areas,
 comment and construction-note fields are dropped at the row. Middle Pecos
-flags 547 rows Confidential: those rows are COUNTED and not carried. Units
+flags 547 rows Confidential: those rows are COUNTED and not carried — by
+county (the row's county code, else its point, which is not kept) and by the
+District's own use word, into the county roll-up as confidential_by_use. Units
 are not stated by any of the three services; the field names imply feet for
 depths and levels, inches for casing and gallons per minute for capacities,
 and the store says so rather than asserting it.
@@ -352,11 +354,16 @@ def mpgcd(spec: dict) -> tuple[list[dict], dict]:
         if a.get("Exempt") is not None and w.get("Exempt") is not None:
             exempt_map.setdefault(a["Exempt"], w["Exempt"])
     rows, confidential, undecoded = [], 0, Counter()
+    confidential_by = Counter()    # (county, the District's use word) of the rows it flags Confidential: counted, never carried
     swn_notes = Counter()
     for f in feats:
         a, g = f["attributes"], f.get("geometry") or {}
         if a.get("Confidential") == 1:
             confidential += 1
+            cty = counties.get(a["CountyId"]) if a.get("CountyId") is not None else None
+            if cty is None and g.get("x") is not None and g.get("y") is not None:
+                cty = _county_of(g["x"], g["y"])     # placed by its point for the count only; the point is not kept
+            confidential_by[(cty or "(no county)", use_map.get(a["WellUseId"]) if a.get("WellUseId") is not None else None)] += 1
             continue
         swn, note = _swn(a.get("TwdbSwn"))
         if note:
@@ -390,6 +397,8 @@ def mpgcd(spec: dict) -> tuple[list[dict], dict]:
     meta = {"layer": spec["layer"], "companion_layers": spec["companions"], "publisher": spec["publisher"], "meaning": spec["meaning"],
             "service_count": expected, "rows_read": len(feats), "wells_carried": len(rows),
             "confidential_rows_counted_not_carried": confidential,
+            "confidential_by_county_and_use": {c: {(u or "(not stated)"): n for (cc, u), n in sorted(confidential_by.items(), key=lambda kv: (-kv[1], str(kv[0][1])))
+                                                   if cc == c} for c in sorted({cc for cc, _u in confidential_by}, key=str)},
             "codes_decoded_from": "the District's own companion layers: use and exempt words for every row from 'Wells by Exempt Status'; status, aquifer, county and pump-type words from the 141 rows of 'Monitor Wells', for every code that occurs on a monitor well; the county code checked against the alphabetical Texas county index",
             "code_words": {"use": {str(k): v for k, v in sorted(use_map.items())}, "exempt": {str(k): v for k, v in sorted(exempt_map.items())},
                            "status": {str(k): v for k, v in sorted(learned["WellStatus"].items())}, "aquifer": {str(k): v for k, v in sorted(learned["Aquifer"].items())},
@@ -869,6 +878,26 @@ def rollups(rows: list[dict]) -> list[dict]:
     return out
 
 
+def confidential_into(roll: list[dict], sources: dict) -> None:
+    """Add each source's Confidential rows, counted by county and the District's use word, to that district's county
+    roll-up as confidential_by_use (counts only; the rows themselves are never carried). A county whose only rows are
+    Confidential gets a roll-up of its own with no carried wells."""
+    for m in sources.values():
+        by = m.get("confidential_by_county_and_use") or {}
+        for county, uses in by.items():
+            if county in (None, "None", "(no county)"):
+                continue
+            g = next((r for r in roll if r["district"] == m.get("district") and r["kind"] == "register" and r["scope"] == "county"
+                      and r["name"] == county), None)
+            if g is None:
+                g = {"district": m.get("district"), "kind": "register", "scope": "county", "name": county, "wells": 0, "by_use": {},
+                     "by_status": {}, "by_exempt": {}, "wells_with_depth": 0, "median_depth_ft": None, "wells_with_static_level": 0,
+                     "median_static_level_ft": None}
+                roll.append(g)
+            g["confidential_by_use"] = {str(u if u is not None else "(not stated)"): int(n) for u, n in uses.items()}
+    roll.sort(key=lambda g: (g["district"], g["kind"], g["scope"], g["name"]))
+
+
 def load_store(path: str) -> dict:
     """The store as written (gzip where the name ends .gz, plain JSON otherwise)."""
     opener = (lambda: gzip.open(path, "rt", encoding="utf-8")) if path.endswith(".gz") else (lambda: open(path, encoding="utf-8"))
@@ -907,14 +936,17 @@ def build(only: str | None = None) -> dict:
         print(f"{spec['district']}: {len(got):,} rows carried of {m['service_count']:,} served (edited {m.get('data_last_edited')})", flush=True)
     rows.sort(key=lambda r: (r["district"], r.get("county") or "", r.get("state_well_number") or "", r.get("lat") or 0, r.get("lon") or 0))
     roll = rollups(rows)
-    doc = {"meta": {"version": "district-well-registers-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
+    confidential_into(roll, sources)
+    # The store is as fresh as its oldest district: a refresh of one does not re-date the others.
+    oldest = min((v.get("retrieved") for v in sources.values() if v.get("retrieved")), default=_dt.date.today().isoformat())
+    doc = {"meta": {"version": "district-well-registers-1", "built": _dt.date.today().isoformat(), "retrieved": oldest,
                     "districts": sorted({r["district"] for r in rows}), "wells": sum(1 for r in rows if r["kind"] != "rain gauge"),
                     "rain_gauges": sum(1 for r in rows if r["kind"] == "rain gauge"), "rows": len(rows), "rollups": len(roll),
                     "kinds": dict(Counter(r["kind"] for r in rows).most_common()),
                     "sources": sources, "not_read": NOT_READ,
                     "is_not": "a register says WHICH wells and WHAT FOR: it carries no permitted volume and no pumping; a static level on a register row is a figure filed at completion or copied from a report, not a measurement dated here; a count of registered wells is not an allocation, a capacity or a yield; a consultant-published subset is not the District's register; a monitoring point is not a permit and carries no reading; nothing here is water under any parcel",
-                    "retention": "the District's own well ids, well names, owner, land-owner, operator, driller, installer and plugger identities, addresses, parcel ids, property areas, comment and construction-note fields are dropped at the row; Middle Pecos rows the District flags Confidential are counted and not carried; TWDB state well numbers and SDR report numbers are public keys and are kept",
-                    "access": "public ArcGIS services read without login; every layer's rows checked against its own count and a short read refused; a refresh of one district keeps the others"},
+                    "retention": "the District's own well ids, well names, owner, land-owner, operator, driller, installer and plugger identities, addresses, parcel ids, property areas, comment and construction-note fields are dropped at the row; Middle Pecos rows the District flags Confidential are counted by county and use and not carried; TWDB state well numbers and SDR report numbers are public keys and are kept",
+                    "access": "public ArcGIS services read without login; every layer's rows checked against its own count and a short read refused; a refresh of one district keeps the others, and the store is dated by its oldest district's read"},
            "wells": rows, "rollups": roll}
     return doc
 

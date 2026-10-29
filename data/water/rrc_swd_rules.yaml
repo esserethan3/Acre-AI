@@ -17,6 +17,12 @@ documents:
     date: "undated web page; read as published"
     url: "https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/injection-storage-permits/oil-and-gas-waste-disposal/injection-disposal-permit-procedures/pb-disposal-review/"
     read_on: "2026-10-29"
+  uic_permian_review_workbook_v1_3:
+    title: "UIC Permian Pressure Review V1.3 Workbook (the Excel workbook an application submits: Well Template, AOR Template, MSIP & MDIV)"
+    date: "undated; version 1.3 as linked from the Permian Basin Disposal Well Review page"
+    url: "https://www.rrc.texas.gov/media/daydzomf/uic-permian-review-v13.xlsx"
+    sha256: "3e3a7f5f75a31a1143154c148ef5df7a10d7747f8f8e7ad7a250792558b42137"
+    read_on: "2026-10-29"
   seismicity_response_page:
     title: "Seismicity Response (Seismicity Review)"
     date: "undated web page; the area shapefiles it links are dated December 2022 (NCR, Gardendale) and January 2022 (Stanton)"
@@ -74,6 +80,15 @@ rules:
     value: "unknown or orphaned wells; present and unremedied, they cut the permitted surface pressure rather than deny the application outright"
     quote: "The 2-mile AOR will focus on unknown (i.e., no well data available) or orphaned wells. If present, these wells will result in a deduction of the permit's MSIP but will not necessarily be cause for denial of the application, unless conditions exist which the Commission cannot find injectate will be confined to the permitted interval."
     document: pb_review_page
+  area_of_review_two_mile_list:
+    value_mi: 2
+    value: "every well within 2 miles listed nearest first: map index, distance, API number, NAD83 position, orphan or unknown status, lease, well number, type, UIC permit, operator, field, total depth and plug date (the AOR Template's columns A–O); the wells inside ½ mile add casing, hole sizes, cement tops, plugs, the record's source and whether cement isolates the injection interval and protects usable water (columns P–AD)"
+    quote: "All wells within the 2-mile AOR should be identified and listed in order of distance (nearest to furthest) from the proposed disposal well."
+    document: pb_review_page
+    workbook_quote: "1) ORDER AOR WELLS, BY DISTANCE, FROM CLOSEST TO FARTHEST FROM SUBJECT WELL AT CENTER OF AOR SEARCH."
+    workbook_document: uic_permian_review_workbook_v1_3
+    columns_quote: "‘AOR Template’ Worksheet Columns A-AD completed for ½-mile AOR Columns A-O completed for 2-mile AOR"
+    note: "the screen counts the wellbores in both rings from the Commission's own records (wellbores.py); it does not fill the template, which needs operator, lease and well identities this platform does not keep"
   msip_deduction_psi_per_ft:
     value: 0.05
     quote: "If unknown wells, unplugged and inactive wells, or orphaned wells exist in the 2-mile AOR (but outside the 1/2-mile AOR) and are not remedied, then a 0.05 psi/ft penalty is deducted from the output of the MSIP gradient calculation."

@@ -66,7 +66,9 @@ RAW = os.path.join(WATER, "raw")
 # an `as_of` is the SOURCE's vintage, never our retrieval — it belongs on the
 # published side of the table, and putting it on the other would let an old
 # dataset stamped with a recent vintage read as recently fetched.
-DATE_KEYS = ("retrieved", "built", "fetched")
+# A store that says when it was pulled is dated by that: a rebuild from held pulls is a refresh, and `built` dates the
+# retrieval only where the store states nothing else.
+DATE_KEYS = ("retrieved", "fetched", "built")
 PUB_KEYS = ("published", "source_date", "vintage", "report_executed", "source_as_of", "as_of")
 ORDER = ("STALE", "DUE", "NO_DATE", "UNDECLARED", "FRESH", "ONE_OFF", "DERIVED")
 
@@ -221,7 +223,7 @@ def rows(today: _dt.date | None = None) -> tuple[list[dict], dict]:
                 else os.path.join(WATER, name))
         present = os.path.exists(path)
         m = _meta(path) if present else {}
-        retrieved = max((_day(m.get(k)) for k in DATE_KEYS), default="") or ""
+        retrieved = (max((_day(m.get(k)) for k in DATE_KEYS[:-1]), default="") or _day(m.get(DATE_KEYS[-1])) or "")
         published = max((_day(m.get(k)) for k in PUB_KEYS), default="") or ""
         refreshed = _day(m.get("built")) or retrieved
         days = None

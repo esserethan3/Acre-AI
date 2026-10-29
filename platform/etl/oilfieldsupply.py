@@ -6,7 +6,8 @@
                 technical store (sdrwell.record) — the depth to water the driller recorded and the yield figures with
                 the kind of test behind each; then the county's total
     registers   the wells the districts' own registers list under an oilfield use in the county, by the district's own
-                word for the use (the store's meta.registers; counts only, no row, id or owner)
+                word for the use (the store's meta.registers; counts only, no row, id or owner), and apart from them the
+                rows a district flags Confidential under an oilfield use (Middle Pecos), counted and never carried
     export      what the parcel's groundwater district charges on water taken out of it: the published fee schedule's
                 rate where one is held (districtfees.export_rates), else what the district's own rules say
                 (data/water/district_fees.json, charged_on EXPORT_OR_TRANSPORT or BOTH_APPEAR). Water sold for a frac
@@ -296,7 +297,12 @@ def clause(lat, lon, county=None, district=None) -> str | None:
         parts = []
         for dist, v in sorted(regs.items()):
             labels = ", ".join(f"{k} {n:,}" for k, n in sorted((v.get("labels") or {}).items(), key=lambda kv: (-kv[1], kv[0])))
-            parts.append(f"{dist} — {labels} of {v.get('register_wells', 0):,} registered wells")
+            conf = ", ".join(f"{k} {n:,}" for k, n in sorted((v.get("confidential") or {}).items(), key=lambda kv: (-kv[1], kv[0])))
+            if labels:
+                parts.append(f"{dist} — {labels} of {v.get('register_wells', 0):,} registered wells"
+                             + (f", and among the rows it flags Confidential, counted and not carried, {conf}" if conf else ""))
+            elif conf:
+                parts.append(f"{dist} — among the rows it flags Confidential, counted and not carried, {conf}")
         bits.append(f"the districts' own registers list oilfield uses in {cty} County: " + "; ".join(parts)
                     + " (the district's own words, counted; no row is carried)")
     exp = export_clause(district)

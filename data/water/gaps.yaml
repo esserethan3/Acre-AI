@@ -338,7 +338,9 @@ datasets:
     why: >
       9,095 wells in 51 counties are listed under an oilfield use (the district's own word: rig, frac, oil and gas)
       on the registers the districts publish — 25 districts. Most districts publish no register, so a county's
-      absence here is usually the absence of a published register, not of oilfield wells. Counted from the
+      absence here is usually the absence of a published register, not of oilfield wells. Middle Pecos's rows it flags
+      Confidential are counted apart and not in this number: all 547 in Pecos County, 66 Rig Supply and 11 Fracking
+      Supply among them (counts only, no row carried). Counted from the
       registers' county roll-ups; no row is carried.
     next: >
       Read the registers of the priority oilfield districts in platform/docs/oilfield-water-from-held-data.md §4

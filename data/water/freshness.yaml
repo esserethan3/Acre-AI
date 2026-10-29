@@ -769,7 +769,8 @@ stores:
     builder: "python3 platform/bulk/build_district_well_registers.py"
     note: >-
       Rows checked against each service's own count; Middle Pecos rows the
-      District flags Confidential are counted and not carried; owners,
+      District flags Confidential are counted by county and use and not
+      carried; owners,
       addresses, parcel ids and district well ids dropped at the row. The
       Prairielands and Kinney items are not the districts' own accounts and
       the store says so.

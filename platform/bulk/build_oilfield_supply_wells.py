@@ -15,7 +15,8 @@ water while drilling, yield tests and strata), the use, the county the report na
 completion date, the borehole depth, and whether a plugging report exists. WellOwner, WellStreet, WellCity and
 WellZipCode are never requested (build_wells.py's rule). Beside the reports, the districts' own registers
 (data/water/district_well_registers.json.gz, already held) are rolled up: the wells each district lists under an
-oilfield use, by county and by the district's own word for the use, as counts only.
+oilfield use, by county and by the district's own word for the use, as counts only, with the rows a district flags
+Confidential under an oilfield use counted apart (Middle Pecos: its roll-up's confidential_by_use).
 
 WHAT A RECORD IS NOT. A driller's report says someone drilled for that use on that date. It is not a well producing
 today, a sale, a contract, or water available to any parcel; a report that names Rig Supply is evidence of where
@@ -114,6 +115,11 @@ def registers(path: str = REGISTERS) -> dict:
             if k and n:
                 row[k] = row.get(k, 0) + int(n)
                 row.setdefault("labels", {})[label] = int(n)
+        # Rows a district flags Confidential are counted by use in the roll-up and never carried; the oilfield ones are
+        # kept apart here, by the district's own word, so the line can say they exist without adding them to the rows.
+        for label, n in (r.get("confidential_by_use") or {}).items():
+            if register_kind(label) and n:
+                row.setdefault("confidential", {})[label] = int(n)
         if row:
             out[str(r.get("name"))][r["district"]] = {**row, "register_wells": int(r.get("wells") or 0)}
     return dict(out)

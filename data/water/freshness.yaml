@@ -547,6 +547,13 @@ stores:
       The H-10 window is the twelve months ending with the latest complete month
       at the time of reading; a re-run moves it. Operator, lease and field are
       not read.
+  rrc_wellbores.json.gz:
+    source: Railroad Commission of Texas on the Texas Open Data Portal — RRC-Well Bottom Location, RRC-Wellbore Plugging and RRC-Wellbore Casing
+    source_cadence: "the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading"
+    basis: observed
+    basis_note: "the portal recorded rows updated 2026-10-22 (bottom location) and in late October 2026 (plugging and casing) when read on 2026-10-29"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_rrc_wellbores.py"
   produced_water_chem.json.gz:
     source: USGS National Produced Waters Geochemical Database v3.0 (ScienceBase data release, DOI 10.5066/P9DSRCZJ)
     source_cadence: "a new version every one to five years"

@@ -582,6 +582,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["seismicity"] = LINES["seismicity"](site)
         props["seismic_response_area"] = LINES["seismic_response_area"](site)
         props["swd_screen"] = LINES["swd_screen"](site)
+        props["oil_gas_wellbores"] = LINES["oil_gas_wellbores"](site)
         props["groundwater_model"] = LINES["groundwater_model"](site)
         props["streams"] = LINES["streams"](site)
         props["road"] = LINES["road"](site)

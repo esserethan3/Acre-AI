@@ -134,6 +134,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "or within a mile of that county", "produced_water_chem.json.gz", "the county USGS gives the sample"),
     ("produced_water_discharge_applications", "pending TPDES applications to discharge treated produced water, confirmed "
      "from each application's own notice package (TCEQ's pending list)", "produced_water_permits.json", "the county TCEQ lists"),
+    ("rrc_wellbores", "oil and gas wellbores the Railroad Commission maps (its GIS bottom spots), with or without an API "
+     "number", "rrc_wellbores.json.gz", "the county code the API number carries"),
+    ("rrc_wellbores_no_record", "of those, with neither a W-3 plugging record nor casing on file in the digital tables",
+     "rrc_wellbores.json.gz", "the county code the API number carries"),
     ("earthquakes_located", "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
      "seismicity.json.gz", "point"),
     ("earthquakes_m3", "of those, of magnitude 3 or more", "seismicity.json.gz", "point"),
@@ -664,6 +668,17 @@ def count(cs: Counties) -> tuple[dict, dict]:
         add("produced_water_discharge_applications", cs.named(p.get("county")))
     if not d:
         notes["produced_water_discharge_applications"] = "store absent"
+    # The Commission's mapped wellbores by the county code in their API number (a Texas FIPS county code), which a
+    # well mapped with no API number still carries.
+    d = _load("rrc_wellbores.json.gz")
+    if d:
+        for a, w3, csg in zip(d.get("api") or [], d.get("w3") or [], d.get("csg") or []):
+            n = cs.by_code.get(f"{(a // 100000) if a > 0 else -a:03d}")
+            add("rrc_wellbores", n)
+            if not w3 and not csg:
+                add("rrc_wellbores_no_record", n)
+    else:
+        notes["rrc_wellbores"] = "store absent"
     d = _load("seismicity.json.gz")
     for e in (d or {}).get("events", []):
         n = cs.at(e[2], e[3])

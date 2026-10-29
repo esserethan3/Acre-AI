@@ -24734,9 +24734,11 @@ check(_swd.district_of("Reeves") == "8" and _swd.district_of("Midland County") =
       "a county's RRC district comes from the Commission's own UIC records")
 _swl = _slg.LINES["swd_screen"]({"location.lat": 31.64, "location.lon": -104.0, "parcel.county": "Reeves"})
 check(bool(_swl) and "RRC District 8" in _swl and "since 2025-06-01" in _swl and "Seismic Response Area" in _swl
-      and "9.08 km to 25 km" in _swl and "cannot be answered from what is held" in _swl
+      and "9.08 km to 25 km" in _swl and "the half-mile review reads casing, cement and plugs for every penetration" in _swl
+      and "the 2-mile ring, which looks for unknown and orphaned wells, holds" in _swl
+      and "whether any penetrates the injection interval, or its cement is competent, is not answered here" in _swl
       and "never whether a permit would be granted" in _swl,
-      "the screen says what an application in the Permian would meet, including the review it cannot answer")
+      "the screen says what an application in the Permian would meet, with the wellbores its review rings hold and what it cannot answer")
 check(_slg.LINES["swd_screen"]({"location.lat": 30.27, "location.lon": -98.40, "parcel.county": "Blanco"}) is None
       and _slg.LINES["swd_screen"]({"location.lat": 31.64, "location.lon": -104.0}) is None,
       "  and is silent outside Districts 7C, 8 and 8A, or with no county to place it")
@@ -24799,6 +24801,33 @@ _dps = json.load(open(os.path.join(_REPO, "data", "water", "district_oilfield_pa
 check(_dps["meta"]["version"] == "district-oilfield-passages-1" and _dps["meta"]["districts"] == len(_dps["districts"])
       and "silent_is_not_no" in _dps["meta"] and "nothing_is_encoded_here" in _dps["meta"],
       "the passages store counts what it holds and says a passage is a candidate for a person, never an answer")
+
+# ---------------------------------------------------------------- the Commission's mapped wellbores with their plugging and casing records
+# platform/docs/oilfield-water-new-sources.md §1 and §7: bottom spots joined to W-3 and G-1/W-2 by API number; a well
+# mapped with no API number kept as such; counted within ½ and 1 mi on the line, and ½ and 2 mi in the screen.
+print("oil and gas wellbores")
+import wellbores as _wlb                                                  # noqa: E402
+_wbm, _wbc = _wlb._load()
+check(_wbm.get("version") == "rrc-wellbores-1" and _wbm.get("wellbores") == len(_wbc["api"]) > 1_000_000
+      and _wbm.get("with_no_api_number") == int((_wbc["api"] < 0).sum()) > 100_000,
+      f"{len(_wbc['api']):,} mapped wellbores, {_wbm.get('with_no_api_number'):,} of them kept with no API number")
+check(_wbm.get("with_neither") == int(((_wbc["w3"] == 0) & (_wbc["csg"] == 0)).sum())
+      and not (((_wbc["api"] < 0) & ((_wbc["w3"] > 0) | (_wbc["csg"] > 0))).any()),
+      "  the record counts match the columns, and nothing joins to a well with no API number")
+_wbr = _wlb.rings(31.90, -102.30)
+check(_wbr and _wbr["outer"]["n"] >= _wbr["inner"]["n"] > 0
+      and _wbr["outer"]["neither"] <= _wbr["outer"]["n"] and _wbr["nearest"]["m"] < 0.5 * 1609.344,
+      "  the half-mile ring sits inside the mile, and the nearest is reported")
+_wbl = _slg.LINES["oil_gas_wellbores"]({"location.lat": 31.90, "location.lon": -102.30})
+check(bool(_wbl) and _wbl.startswith("oil and gas wellbores: ") and "within ½ mi of the centroid" in _wbl
+      and "with a W-3 plugging record" in _wbl and "a bottom spot is where a hole ends" in _wbl
+      and "not plugs found sound" in _wbl,
+      "the line counts the wellbores near the centroid with their records on file, and says what a record is not")
+check(_slg.LINES["oil_gas_wellbores"]({"location.lat": 30.27, "location.lon": -98.40}) is None
+      and _slg.LINES["oil_gas_wellbores"]({}) is None,
+      "  and is silent where none lies within a mile, or with no point")
+check("oil_gas_wellbores" in _pso.OILGAS_KEYS and _pso.clean_text(_wbl) is None,
+      "  and leaves the developer presentation, by key and by sentence")
 
 # ---------------------------------------------------------------- produced-water chemistry (USGS PWGD v3.0)
 # platform/docs/oilfield-water-new-sources.md §8: the samples by formation within 10 mi, measured only from a sample's own

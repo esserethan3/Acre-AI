@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-10-29",
-  "datasets": 127,
+  "datasets": 129,
   "by_state": {
-   "NOT_APPLICABLE": 45,
-   "MEASURE": 41,
+   "NOT_APPLICABLE": 46,
+   "MEASURE": 42,
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 131,
+  "stores_on_disk": 132,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1161,6 +1161,46 @@
    "rendered_by": [
     "producedwaterpermits.py",
     "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "rrc_wellbores",
+   "label": "oil and gas wellbores the Railroad Commission maps (its GIS bottom spots), with or without an API number",
+   "store": "rrc_wellbores.json.gz",
+   "counties": 254,
+   "records": 1378212,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "1,380,544 wellbores the Railroad Commission maps (its GIS bottom spots), 362,997 of them with no API number of their own; 1,378,212 fall in the 254 counties by the county code in their API number and 2,332 carry an offshore area code (600\u2013715). Wichita 47,132, Archer 40,123, Young 30,245, Andrews 27,710 and Ector 24,089 lead. Every county has some, so a count is context, not coverage. Rendered on the oil and gas wellbores line and in the disposal-site screen's half-mile and two-mile review (wellbores.py)",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "swdscreen.py",
+    "wellbores.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "rrc_wellbores_no_record",
+   "label": "of those, with neither a W-3 plugging record nor casing on file in the digital tables",
+   "store": "rrc_wellbores.json.gz",
+   "counties": 253,
+   "records": 574046,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "574,046 of them, in 253 counties, have neither a W-3 plugging record nor casing on file in the Commission's digital tables \u2014 the 362,997 mapped with no API number among them, since nothing can join to those. The count is the finding: these are the wells the Permian review's two-mile ring looks for as unknown, and the absence of a digital record is not proof of an unplugged hole, since much of the paper predates the digital file",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "swdscreen.py",
+    "wellbores.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

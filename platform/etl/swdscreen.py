@@ -10,8 +10,10 @@ meet under the Railroad Commission's 2025 Permian guidelines, read at render tim
                 historical seismic events to seismic review
     disposal    what the disposal wells within 5 mi reported injecting (uic.py) — how heavily the formations around are
                 already used, as reported, never spare capacity
-    wellbores   the half-mile review of old wellbores (casing, cement and plugs for every penetration) cannot be answered
-                from what is held: the Commission's wellbore records are not yet pulled, and the line says so
+    wellbores   the Commission's mapped bottom spots within the review's half mile and two miles, with whether each has a
+                W-3 plugging record or casing on file (wellbores.py over rrc_wellbores.json.gz) — the documents the review
+                reads, counted; whether a well penetrates the injection interval, or its cement is competent, is not
+                answered
 
 WHAT IT IS NOT. A screen says what an application would face, never whether a permit would be granted, what volume or
 pressure it would carry, or that a site is suitable. Silent outside Districts 7C, 8 and 8A. Nothing is stamped.
@@ -26,6 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seismicity                                                          # noqa: E402
 import uic                                                                 # noqa: E402
+import wellbores                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RULES = os.path.join(ROOT, "data", "water", "rrc_swd_rules.yaml")
@@ -109,11 +112,23 @@ def clause(lat, lon, county=None) -> str | None:
                     "are already used, as reported, not spare capacity")
     elif d is not None:
         bits.append("no disposal well within 5 mi in the Commission's UIC records")
-    half = _rule("area_of_review_half_mile")
-    mi = half.get("value_mi", 0.5)
-    bits.append(f"the {'half' if mi == 0.5 else format(mi, 'g')}-mile review of old wellbores (casing, cement and plugs for every penetration; "
-                f"an undocumented well is not compliant) cannot be answered from what is held — the Commission's wellbore "
-                "records are not yet pulled")
+    mi = _rule("area_of_review_half_mile").get("value_mi", 0.5)
+    two = _rule("area_of_review_two_miles").get("value_mi", 2)
+    r = wellbores.rings(lat, lon, mi, two)
+    ring = "half" if mi == 0.5 else format(mi, "g")
+    if r is None:
+        bits.append(f"the {ring}-mile review of old wellbores (casing, cement and plugs for every penetration; an "
+                    "undocumented well is not compliant) cannot be answered from what is held — the Commission's wellbore "
+                    "records are not on this machine")
+    else:
+        i, o = r["inner"], r["outer"]
+        bits.append(f"the {ring}-mile review reads casing, cement and plugs for every penetration and treats an undocumented "
+                    f"well as not compliant: {i['n'] or 'no'} mapped bottom spot{'s' if i['n'] != 1 else ''} lie within it"
+                    + (f" — {wellbores.records_text(i)}" if i["n"] else "")
+                    + f"; the {two:g}-mile ring, which looks for unknown and orphaned wells, holds {o['n']:,}, of which "
+                    f"{o['neither']:,} have no plugging or casing record in the digital files"
+                    + (f" ({o['no_api']:,} mapped with no API number)" if o["no_api"] else "")
+                    + " — whether any penetrates the injection interval, or its cement is competent, is not answered here")
     ceiling = _rule("msip_administrative_ceiling_psi_per_ft").get("value")
     return ("disposal-site screen: " + "; ".join(bits)
             + (f"; no surface-pressure gradient above {ceiling:.2f} psi/ft is granted administratively" if ceiling else "")

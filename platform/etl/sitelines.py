@@ -69,6 +69,7 @@ import producedwater                                                      # noqa
 import producedwaterpermits                                               # noqa: E402
 import seismicity                                                         # noqa: E402
 import uic                                                                # noqa: E402
+import wellbores                                                          # noqa: E402
 import swdscreen                                                          # noqa: E402
 import sso as _sso
 import npdes                                                               # noqa: E402
@@ -3196,6 +3197,18 @@ def produced_water_chemistry_line(r: dict) -> str | None:
     return producedwater.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
 
 
+def oil_gas_wellbores_line(r: dict) -> str | None:
+    """Oil and gas wellbores near the centroid — every bottom spot on the
+    Railroad Commission's GIS map within ½ and 1 mi (wellbores.py over
+    data/water/rrc_wellbores.json.gz, read at render time from location.lat,
+    location.lon), with how many carry a W-3 plugging record, casing on file
+    and neither, and how many were mapped with no API number; the nearest one's
+    total depth. A bottom spot is where a hole ends; a record on file is a
+    report filed, not plugs or cement found sound. Silent where none lies
+    within 1 mi."""
+    return wellbores.clause(r.get("location.lat"), r.get("location.lon"))
+
+
 def produced_water_permits_line(r: dict) -> str | None:
     """Pending applications to discharge treated produced water near the
     centroid (producedwaterpermits.py over data/water/produced_water_permits.json,
@@ -3624,6 +3637,7 @@ LINES = {
     "seismicity": seismicity_line,
     "seismic_response_area": seismic_response_area_line,
     "swd_screen": swd_screen_line,
+    "oil_gas_wellbores": oil_gas_wellbores_line,
     "groundwater_model": gam_line,
     "streams": streams_line,
     "habitat": habitat_line,

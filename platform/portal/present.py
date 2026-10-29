@@ -61,7 +61,9 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          "oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality", "produced_water_chemistry",
                          "produced_water_permits",
                          # the Commission's seismic response areas manage disposal wells; the earthquake catalogue stays
-                         "seismic_response_area", "swd_screen"})
+                         "seismic_response_area", "swd_screen",
+                         # the Commission's mapped wellbores, plugging and casing records
+                         "oil_gas_wellbores"})
 OILGAS = re.compile(
     r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
     r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b|"

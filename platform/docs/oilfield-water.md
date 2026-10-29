@@ -7,6 +7,17 @@ it lives, and what is still open. It is the place to update; the plans are not.
 Every row keeps the platform's rules: measured, estimated and confirm-only stay apart; permitted is not pumped; no
 holder or operator is carried; Acre never promises water. Nothing here feeds the Readiness Water score.
 
+## Decisions (Ethan, 2026-10-29)
+
+The four decisions the next-steps plan asked for (its section 4), as answered:
+
+| Question | Decision | Where it shows |
+|---|---|---|
+| FracFocus's "may not be altered" terms | **Option A: accept the terms.** The download is kept byte for byte with its sha256 as the source of record, and Texas-only, de-duplicated figures are built from it as a separate dataset credited to FracFocus; no filtered row is presented as FracFocus's own | `data-rights.md`; `build_fracfocus.py`; new sources §6 below |
+| CI minutes | **Trim the workflows now, a self-hosted runner on the `acre-work` VM later.** The trimmed workflows were committed after their diff was shown | next-steps step 2 |
+| The oilfield lens | **Build it after steps 5–8**, kept out of the Readiness Water score | the lens section below |
+| Martin County | **Resumed for the step 8 golden-parcel test at Stanton only.** All other Martin County work, Permian Basin UWCD's rules and the title tracer stay paused | the golden parcels and §12 below |
+
 ## The rows a site now carries
 
 | Row (`sitelines.LINES` key) | Reader | What it says | Silent when |

@@ -547,6 +547,13 @@ stores:
       The H-10 window is the twelve months ending with the latest complete month
       at the time of reading; a re-run moves it. Operator, lease and field are
       not read.
+  uic_tests.json:
+    source: Railroad Commission of Texas on the Texas Open Data Portal — RRC-UIC Bottom Hole Pressure Test Results and RRC-UIC Step Rate Test Results
+    source_cadence: "the portal's copies are refreshed as the UIC section receives reports; both were updated in October 2026"
+    basis: observed
+    basis_note: "the portal recorded rows updated 2026-10-20 (bottom-hole pressure) and 2026-10-01 (step-rate) when read on 2026-10-29"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_uic_tests.py"
   rrc_wellbores.json.gz:
     source: Railroad Commission of Texas on the Texas Open Data Portal — RRC-Well Bottom Location, RRC-Wellbore Plugging and RRC-Wellbore Casing
     source_cadence: "the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading"

@@ -144,6 +144,8 @@ DATASETS = (   # key, label, store file, how the county is found
     ("uic_disposal_wells", "disposal wells in the Commission's UIC records (type 1, W-14 into a nonproductive zone; type 2, H-1 "
      "into a productive zone)", "uic_wells.json.gz", "point"),
     ("uic_disposal_reporting", "of those, reporting on Form H-10 in the store's twelve-month window", "uic_wells.json.gz", "point"),
+    ("uic_disposal_pressure_tested", "of those, having filed a bottom-hole pressure or step-rate test with the Commission's UIC "
+     "section", "uic_tests.json", "the disposal well's point"),
     ("district_oilfield_rules_read", "counties under a district whose own rules on oilfield water were read by hand into an "
      "oilfield: block (rig supply, frac and production water, registration, metering, export, short-term permits)",
      "district_rules.yaml", "the counties the district directory records for the district"),
@@ -618,12 +620,15 @@ def count(cs: Counties) -> tuple[dict, dict]:
             w = wells.get(i) or {}
             add("brackish_band_tds_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
     d = _load("uic_wells.json.gz")
+    tested = set(((_load("uic_tests.json") or {}).get("wells") or {}))
     for w in (d or {}).get("wells", []):
         if w[2] in (1, 2):
             n = cs.at(w[12], w[13]) if w[12] is not None else None
             add("uic_disposal_wells", n)
             if w[15]:
                 add("uic_disposal_reporting", n)
+            if w[0] in tested:
+                add("uic_disposal_pressure_tested", n)
     if not d:
         notes["uic_disposal_wells"] = "store absent"
     # THE DISTRICTS' OWN RULES ON OILFIELD WATER, read by hand into district_rules.yaml's oilfield: blocks

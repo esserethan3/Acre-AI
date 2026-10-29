@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-10-29",
-  "datasets": 129,
+  "datasets": 130,
   "by_state": {
    "NOT_APPLICABLE": 46,
-   "MEASURE": 42,
+   "MEASURE": 43,
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 132,
+  "stores_on_disk": 133,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1185,7 +1185,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "rrc_wellbores_no_record",
@@ -1205,7 +1205,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "earthquakes_located",
@@ -1284,6 +1284,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "uic_disposal_pressure_tested",
+   "label": "of those, having filed a bottom-hole pressure or step-rate test with the Commission's UIC section",
+   "store": "uic_tests.json",
+   "counties": 43,
+   "records": 477,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "477 disposal wells have filed a bottom-hole pressure or step-rate test with the UIC section (581 bottom-hole reports since 2012, 337 step-rate since 2003, as the portal holds them), most in RRC Districts 8 and 6. The count is the finding: the Commission asks these tests of particular permits, so most disposal wells have none, and none is not an untested formation. Rendered on the disposal-wells line and in the disposal-site screen",
+   "next": null,
+   "rendered_by": [
+    "uic.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "district_oilfield_rules_read",

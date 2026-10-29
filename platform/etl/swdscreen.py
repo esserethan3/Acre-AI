@@ -105,6 +105,11 @@ def clause(lat, lon, county=None) -> str | None:
     elif s is not None:
         bits.append("no earthquake located within 25 km in the catalogue held")
     d = uic.nearby(lat, lon)
+    tt = uic.tests_near(lat, lon) if d and d["n"] else None
+    if tt and tt["bhp_wells"]:
+        g = [x[0] for x in tt["bhp"]]
+        bits.append(f"the review scores a new well's daily volume from the reservoir pressure where it is: {tt['bhp_wells']:,} of the "
+                    f"disposal wells within 5 mi have measured theirs, the latest at {uic._span(g)} — at those wells, not here")
     if d and d["n"]:
         rep = (f"{d['reporting']:,} reporting {d['bbl']:,.0f} bbl on Form H-10 for {uic.window_text()}" if d["reporting"]
                else f"none reporting on Form H-10 for {uic.window_text()}")

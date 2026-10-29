@@ -24714,6 +24714,20 @@ check("no H-10 month reported" in _uic.describe(_z2, 2000.0) and "March 2019" in
 check(_uic.clause(30.27, -98.40) == "" and _slg.LINES["disposal_wells"]({"location.lat": 30.27, "location.lon": -98.40,
                                                                           "parcel.county": "Blanco"}).startswith("disposal wells: no RRC-mapped"),
       "  where there is no disposal well the line is the map's absence alone")
+_utm = json.load(open(os.path.join(_REPO, "data", "water", "uic_tests.json"), encoding="utf-8"))
+check(_utm["meta"]["version"] == "uic-tests-1" and _utm["meta"]["wells"] == len(_utm["wells"]) > 400
+      and "comments" in _utm["meta"]["not_read"],
+      f"the pressure tests: {_utm['meta']['bhp_reports']:,} bottom-hole and {_utm['meta']['srt_reports']:,} step-rate reports, "
+      "the step-rate comments not read")
+_utt = _uic.tests_near(32.20, -94.30)
+_utx = _uic.tests_text(_utt)
+check(_utt and _utt["bhp_wells"] >= 1 and "filed a bottom-hole pressure test" in _utx and "0.433 psi/ft for a column of fresh water" in _utx
+      and "measured " in _utx and "pressures measured at those wells on those dates" in _uic.clause(32.20, -94.30),
+      "  a nearby well's latest gradients are given as a range with their years, beside a freshwater column, and never as here")
+check(_uic.tests_text({"bhp_wells": 1, "bhp": [(0.49, "2022-01-27")], "srt_wells": 0, "srt": []}).startswith(
+          "1 has filed a bottom-hole pressure test, its latest pressure gradient 0.49 psi/ft (measured 2022)")
+      and _uic.tests_text({"bhp_wells": 0, "bhp": [], "srt_wells": 0, "srt": []}) == "",
+      "  one well reads in the singular, and none adds nothing")
 
 # ---------------------------------------------------------------- the disposal-site screen under the Commission's 2025 Permian guidelines
 # platform/docs/oilfield-water-new-sources.md §5: the guidelines hand-encoded with the words they rest on, and a screen

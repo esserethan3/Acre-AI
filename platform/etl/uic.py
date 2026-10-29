@@ -6,7 +6,9 @@ else. Its UIC records give the rest: what kind of injection the permit allows, w
 maximum daily volume and pressure, the permitted interval, and what the well reported injecting month by month.
 For the disposal wells within 5 mi — types 1 (W-14, into a nonproductive zone) and 2 (H-1, into a productive zone) —
 this says how many there are and how many are active and reporting, what they reported in all over the store's
-twelve-month window, and, for the nearest active one, its permit beside its reports.
+twelve-month window, and, for the nearest active one, its permit beside its reports. Where any of them has filed a
+bottom-hole pressure or step-rate test (data/water/uic_tests.json, build_uic_tests.py), the latest of each well's
+measured gradients are given as a range with the years they were measured — pressures at those wells on those dates.
 
 WHAT IT IS NOT. Permitted is not injected. A reported volume set against a permitted one is a ratio of a report to a
 permit, never spare capacity: what a formation will still take depends on its pressure, the operator and the
@@ -26,6 +28,8 @@ from pointgrid import MILE_M, grid, within                                 # noq
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "uic_wells.json.gz")
+TESTS = os.path.join(ROOT, "data", "water", "uic_tests.json")
+FRESH_PSI_FT = 0.433                    # the pressure gradient of a column of fresh water, for scale
 RADIUS_M = 5 * MILE_M
 DISPOSAL = (1, 2)
 KEYS = ("uic", "api", "type", "active", "w14", "h1", "plugged", "canceled", "permit_bbl_day", "permit_psi", "top_ft",
@@ -126,6 +130,68 @@ def describe(w: dict, m: float) -> str:
     return s
 
 
+@functools.lru_cache(maxsize=1)
+def _tests() -> dict:
+    if not os.path.exists(TESTS):
+        return {}
+    with open(TESTS, encoding="utf-8") as fh:
+        return (json.load(fh) or {}).get("wells") or {}
+
+
+def tests_near(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
+    """The pressure tests the disposal wells within the radius have filed, each well's latest:
+    {bhp_wells, bhp: [(gradient psi/ft, date)], srt_wells, srt: [(fracture gradient psi/ft, date)]}; None without either store."""
+    m, rows, g = _load()
+    tests = _tests()
+    if not rows or not tests:
+        return None
+    try:
+        float(lat), float(lon)
+    except (TypeError, ValueError):
+        return None
+    bhp, srt = [], []
+    for i, _d in within(rows, g, lat, lon, radius_m):
+        w = rows[i]
+        t = tests.get(w["uic"]) if w["type"] in DISPOSAL else None
+        if not t:
+            continue
+        b = [x for x in t.get("bhp") or [] if x[3]]
+        if b:
+            bhp.append((b[-1][3], b[-1][0]))
+        sr = [x for x in t.get("srt") or [] if x[7]]
+        if sr:
+            srt.append((sr[-1][7], sr[-1][0]))
+    return {"bhp_wells": len(bhp), "bhp": bhp, "srt_wells": len(srt), "srt": srt}
+
+
+def _span(vals) -> str:
+    lo, hi = min(vals), max(vals)
+    return f"{lo:.2f} psi/ft" if round(lo, 2) == round(hi, 2) else f"{lo:.2f}–{hi:.2f} psi/ft"
+
+
+def _years(dates) -> str:
+    ys = sorted({d[:4] for d in dates if d})
+    return "" if not ys else (f"measured {ys[0]}" if ys[0] == ys[-1] else f"measured {ys[0]}–{ys[-1]}")
+
+
+def tests_text(t: dict) -> str:
+    """'3 have filed a bottom-hole pressure test, the latest of each at ... ; 1 has filed a step-rate test, ...' or ''."""
+    if not t or not (t["bhp_wells"] or t["srt_wells"]):
+        return ""
+    bits = []
+    for key, test, what in (("bhp", "a bottom-hole pressure test", "pressure gradient"),
+                            ("srt", "a step-rate test", "fracture gradient")):
+        n = t[f"{key}_wells"]
+        if not n:
+            continue
+        g = [x[0] for x in t[key]]
+        yrs = _years([x[1] for x in t[key]])
+        latest = f"its latest {what} {_span(g)}" if n == 1 else f"the latest {what} of each {_span(g)}"
+        bits.append(f"{n:,} {'has' if n == 1 else 'have'} filed {test}, {latest}" + (f" ({yrs})" if yrs else "")
+                    + (f", against {FRESH_PSI_FT} psi/ft for a column of fresh water" if key == "bhp" else ""))
+    return "; ".join(bits)
+
+
 def clause(lat, lon) -> str:
     """'; the Commission's UIC records ...' for the disposal-wells line, or '' without the store or a usable point."""
     s = nearby(lat, lon)
@@ -145,6 +211,9 @@ def clause(lat, lon) -> str:
         b += f", {s['commercial']:,} marked commercial"
     w, m = s["nearest"]
     b += f"; the nearest{' active' if w['active'] and not w['plugged'] else ''} is {describe(w, m)}"
+    tt = tests_text(tests_near(lat, lon))
+    if tt:
+        b += f"; of these disposal wells, {tt} — pressures measured at those wells on those dates"
     meta_ = meta()
     return b + (f" (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read {meta_.get('retrieved') or 'undated'}) — "
                 "permitted is not injected, and a month not reported is not a zero")

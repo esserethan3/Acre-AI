@@ -1179,19 +1179,35 @@ def build(out_json: str = OUT_JSON, out_md: str = OUT_MD) -> dict:
              "## Datasets", "", "| dataset | store | county by | counties with a record | records |", "|---|---|---|---|---|"]
     for k, l, s, h in DATASETS:
         lines.append(f"| {l} | `{s}` | {h} | {per_ds[k]['counties']} of 254 | {per_ds[k]['records']:,} |")
-    # The thinnest counties are mostly oil counties: thin on surface water, not on oilfield water, and the paragraph
-    # below says so from the matrix itself rather than from a list written down once.
+    # Some of the thinnest counties are oil counties: thin on surface water, not on oilfield water, and the paragraph
+    # below says so from the matrix itself rather than from a list written down once. A county counts as one here when
+    # it holds OIL_FLOOR or more of any of the three: wells completed since 2014 with a surface-casing shoe, disposal
+    # wells in the Commission's UIC records, drillers' reports filed for rig or frac water; a county with a stray well
+    # or two is not called an oil county.
+    OIL_FLOOR = 25
+    oil_cols = (("surface_casing_wells", "wells completed since 2014 with a surface-casing shoe"),
+                ("uic_disposal_wells", "disposal wells in the Commission's UIC records"),
+                ("oilfield_supply_reports", "drillers' reports filed for rig or frac water"))
     thin = sorted(cs.names, key=lambda n: (covered[n], n))[:10]
-    oily = [n for n in thin if tally[n].get("oilfield_supply_reports")]
-    oil_sentence = (f"{len(oily)} of the ten thinnest ({', '.join(oily)}) hold drillers' reports filed for oilfield water: they are thin "
-                    "on surface water, not on oilfield water, which the oilfield columns record — the supply reports, the districts' "
-                    "registers, the Railroad Commission's cases, mining pumpage and the brackish band "
-                    "(`platform/docs/oilfield-water-from-held-data.md`). " if oily else "")
+    oily = [n for n in thin if any((tally[n].get(k) or 0) >= OIL_FLOOR for k, _ in oil_cols)]
+
+    def _held(n: str) -> str:
+        items = [f"{tally[n].get(k) or 0:,} {label}" for k, label in oil_cols if tally[n].get(k)]
+        return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+    word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "all ten"}
+    oil_sentence = ((f"{', '.join(oily[:-1]) + ' and ' + oily[-1] if len(oily) > 1 else oily[0]}, "
+                     f"{word[len(oily)]} of the ten thinnest, {'are oil counties' if len(oily) > 1 else 'is an oil county'} — "
+                     + "; ".join(f"{n} holds {_held(n)}" for n in oily)
+                     + f" — and {'they are' if len(oily) > 1 else 'it is'} thin on surface water, not on oilfield water, which the "
+                     "oilfield columns record: the supply reports and the districts' registers, the Commission's wellbores, casing "
+                     "shoes, disposal wells and cases, produced-water samples, mining pumpage and the brackish band "
+                     "(`platform/docs/oilfield-water.md`). ") if oily else "")
     lines += ["", "Statewide by construction: " + "; ".join(STATEWIDE) + ".", "",
               "Not counted: water rights (no location in the store; joined by basin and watermaster area at render time), impaired segments (basin-scoped geometry), "
               "capture-zone and service-area polygons beyond the system count above.", "",
               "## Reading the gaps", "",
-              "The counties with the fewest datasets are largely High Plains and Trans-Pecos counties with no gauged perennial stream, no monitored "
+              "The counties with the fewest datasets are mostly dry or small counties with no gauged perennial stream, no monitored "
               "reservoir and few permitted dischargers: an absence of records that mostly reflects an absence of the thing recorded, not a gap "
               "in acquisition. " + oil_sentence + "The DFC column counts only statements that name the county; district-scoped and GMA-wide statements reach every "
               "county in the district or area at render time through `dfc.for_parcel`, so a dash there is not an absent DFC. Restrictions are a "

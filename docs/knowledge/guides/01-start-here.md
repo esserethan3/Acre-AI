@@ -39,7 +39,7 @@ by `docs/knowledge/build_pack.py`; numbers carry the dates of the documents they
 | `30-county-status-matrix.md` | **all 254 counties, one row each**: lot rules, min lot on a well and on public water, tax roll, delinquency, deed references, clerk request stage and quote, water records |
 | `31-clerk-records-campaign.md` | every county's answer and quote in the clerk bulk-records campaign |
 | `32-data-inventory.md` | what the repository holds, folder by folder |
-| `ref-site-fields.md` | every `parcel.*` field the passes stamp, with its meaning (generated field dictionary) |
+| `ref-site-fields.md` | every `parcel.*` field the passes stamp, with its meaning, and every site line written at render time, with what it says (generated field dictionary) |
 | `ref-clerk-email-rules.md` | the county clerk email rules, verbatim |
 
 **extended/** — for questions the guides do not answer.

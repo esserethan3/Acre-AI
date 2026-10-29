@@ -50,7 +50,10 @@ GAUGES = os.path.join(ROOT, "data", "water", "gauges.json")
 FLOW_STATS = os.path.join(ROOT, "data", "water", "flow_stats.json")
 API = "https://api.waterdata.usgs.gov/ogcapi/v0/collections"
 STAT_URL = "https://waterservices.usgs.gov/nwis/stat/"
-WY_START = "2025-10-01"                                   # the current water year's first day; a rebuild after September 30 moves it
+# The current water year's first day: the latest 1 October, worked out from the build date. It was written down by hand,
+# and a rebuild on 2026-10-29 still read the water year from 1 October 2025, a year and four weeks long.
+_BUILT = dt.date.today()
+WY_START = f"{_BUILT.year if _BUILT.month >= 10 else _BUILT.year - 1}-10-01"
 PARAM, STAT_MEAN = "00060", "00003"
 PCTS = ("p05", "p10", "p25", "p50", "p75", "p95")   # the daily-statistics service publishes NO 90th percentile (its p90 column is empty for every day at every Texas site), so none is asked for
 STAT_TYPES = ",".join(PCTS + ("mean",))
@@ -223,8 +226,9 @@ def fold_daily(features: list[dict]) -> dict[str, dict]:
     return out
 
 
-def summarise(no: str, daily: dict | None, table: dict | None, as_of: str) -> dict:
-    """The facts for one site: the latest day against its date's percentiles, the last WINDOW_DAYS days, the water year to date."""
+def summarise(no: str, daily: dict | None, table: dict | None, as_of: str, wy_start: str = WY_START) -> dict:
+    """The facts for one site: the latest day against its date's percentiles, the last WINDOW_DAYS days, the water year to date
+    (from wy_start, the build's own water year unless a caller names another)."""
     facts: dict = {"latest": None, "window": None, "water_year": None}
     if not daily or not daily["dates"]:
         return facts
@@ -249,9 +253,9 @@ def summarise(no: str, daily: dict | None, table: dict | None, as_of: str) -> di
                            "days_below_p10": sum(1 for (d, v, a), p in zip(win, p10s) if p is not None and v < p), "days_above_p90": sum(1 for (d, v, a), p in zip(win, p90s) if p is not None and v > p),
                            "days_compared": sum(1 for p in p10s if p is not None), "zero_days": sum(1 for _, v, _ in win if v == 0),
                            "low": {"cfs": lo[1], "date": lo[0]}, "high": {"cfs": hi[1], "date": hi[0]}, "provisional_days": sum(1 for _, _, a in win if a == "P")}
-    wy = [(d, v, a) for d, v, a in vals if d >= WY_START]
+    wy = [(d, v, a) for d, v, a in vals if d >= wy_start]
     if wy:
-        facts["water_year"] = {"from": WY_START, "to": ld, "days_with_a_value": len(wy), "days_elapsed": (dt.date.fromisoformat(ld) - dt.date.fromisoformat(WY_START)).days + 1,
+        facts["water_year"] = {"from": wy_start, "to": ld, "days_with_a_value": len(wy), "days_elapsed": (dt.date.fromisoformat(ld) - dt.date.fromisoformat(wy_start)).days + 1,
                                "mean_cfs": round(statistics.fmean(v for _, v, _ in wy), 3), "zero_days": sum(1 for _, v, _ in wy if v == 0),
                                "low": {"cfs": min(v for _, v, _ in wy), "date": min(wy, key=lambda t: (t[1], t[0]))[0]}, "high": {"cfs": max(v for _, v, _ in wy), "date": max(wy, key=lambda t: (t[1], t[0]))[0]}}
     return facts

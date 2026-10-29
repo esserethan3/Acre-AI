@@ -1,7 +1,7 @@
 {
 "meta": {
 "version": "pws-restrictions-1",
-"retrieved": "2026-09-16",
+"retrieved": "2026-10-29",
 "source_url": "https://www.tceq.texas.gov/drinkingwater/trot/droughtw.html",
 "stage_dictionary_url": "https://www.tceq.texas.gov/drinkingwater/trot/droughtdic.html",
 "columns_as_printed": [
@@ -13,7 +13,7 @@
 "Priority",
 "Population"
 ],
-"systems": 165,
+"systems": 178,
 "since": "self-reported since 2025-01-01 (the page's own statement)",
 "stages": [
 "M1",
@@ -1543,6 +1543,16 @@
 "population": 499
 },
 {
+"sdwis_id": "TX2270316",
+"name": "Senna Hills MUD",
+"county": "Travis",
+"notified": "2026-08-24",
+"notified_as_printed": "8/24/2026",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 1215
+},
+{
 "sdwis_id": "TX2370170",
 "name": "Waller County MUD 34A",
 "county": "Waller",
@@ -1681,6 +1691,126 @@
 "stage": "M1",
 "priority": "Greater than 180-day supply",
 "population": 24
+},
+{
+"sdwis_id": "TX1050002",
+"name": "City of Kyle",
+"county": "Hays",
+"notified": "2026-09-01",
+"notified_as_printed": "9/1/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 52000
+},
+{
+"sdwis_id": "TX1700133",
+"name": "Spring Creek Utility District",
+"county": "Montgomery",
+"notified": "2026-09-01",
+"notified_as_printed": "9/1/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 8919
+},
+{
+"sdwis_id": "TX1700717",
+"name": "Montgomery County MUD 89",
+"county": "Montgomery",
+"notified": "2026-09-01",
+"notified_as_printed": "9/1/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 4761
+},
+{
+"sdwis_id": "TX1700776",
+"name": "Montgomery County MUD 88",
+"county": "Montgomery",
+"notified": "2026-09-01",
+"notified_as_printed": "9/1/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 3183
+},
+{
+"sdwis_id": "TX1690002",
+"name": "City Of Nocona",
+"county": "Montague",
+"notified": "2026-09-03",
+"notified_as_printed": "9/3/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 3170
+},
+{
+"sdwis_id": "TX1011996",
+"name": "Grant Road Estates Mobile Home Sub",
+"county": "Harris",
+"notified": "2026-09-04",
+"notified_as_printed": "9/4/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 99
+},
+{
+"sdwis_id": "TX1090035",
+"name": "Files Valley WSC",
+"county": "Hill",
+"notified": "2026-09-08",
+"notified_as_printed": "9/8/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 4776
+},
+{
+"sdwis_id": "TX2370170",
+"name": "Waller County MUD 34A",
+"county": "Waller",
+"notified": "2026-09-10",
+"notified_as_printed": "9/10/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 24
+},
+{
+"sdwis_id": "TX1010916",
+"name": "Red Oak Terrace",
+"county": "Harris",
+"notified": "2026-09-11",
+"notified_as_printed": "9/11/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 159
+},
+{
+"sdwis_id": "TX0610020",
+"name": "Cross Timbers Water Supply Corporation",
+"county": "Denton",
+"notified": "2026-09-15",
+"notified_as_printed": "9/15/2026",
+"stage": "M3",
+"priority": "Less than 45-day supply",
+"population": 8751
+},
+{
+"sdwis_id": "TX0610020",
+"name": "Cross Timbers Water Supply Corporation",
+"county": "Denton",
+"notified": "2026-09-15",
+"notified_as_printed": "9/15/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 8751
+},
+{
+"sdwis_id": "TX2440001",
+"name": "City of Vernon",
+"county": "Wilbarger",
+"notified": "2026-09-15",
+"notified_as_printed": "9/15/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 11002
 }
 ]
 }

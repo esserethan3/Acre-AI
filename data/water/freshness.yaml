@@ -561,6 +561,27 @@ stores:
     basis_note: "the portal recorded rows updated 2026-10-22 (bottom location) and in late October 2026 (plugging and casing) when read on 2026-10-29"
     recheck_days: 90
     builder: "python3 platform/bulk/build_rrc_wellbores.py"
+  npdes_sics.json:
+    source: US EPA ECHO — NPDES_SICS.csv inside npdes_downloads.zip (the ICIS-NPDES national dataset), Texas rows
+    source_cadence: weekly
+    basis: source states
+    basis_note: "ECHO's Data Downloads page (last updated 2026-09-16): \"The datasets below are updated weekly as part of the ECHO data refresh\"; the zip answered Last-Modified 2026-10-25 when checked on 2026-10-29"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_npdes_sics.py"
+    note: >-
+      A permit's SIC classification changes rarely, so the weekly refresh is
+      re-read monthly; the four oil and gas codes are what the oilfield
+      water-quality row keys on.
+  npdes_permits.json:
+    source: US EPA ECHO — ICIS-NPDES permits extract (ICIS_PERMITS.csv inside npdes_downloads.zip), Texas rows
+    source_cadence: weekly
+    basis: source states
+    basis_note: "ECHO's Data Downloads page (last updated 2026-09-16): \"The datasets below are updated weekly as part of the ECHO data refresh\"; the zip answered Last-Modified 2026-10-25 when checked on 2026-10-29"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_npdes_permits.py"
+    note: >-
+      Design and actual flows move only when a permit is reissued or a monitoring
+      period closes, so the weekly refresh is re-read monthly.
   surface_casing.json.gz:
     source: Railroad Commission of Texas — RRC-Wellbore Casing on the Texas Open Data Portal, with the Horiz/Dir Surface Locations layer of the RRC GIS viewer's public map service
     source_cadence: "the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled"

@@ -7955,6 +7955,14 @@ check(_committed == _text,
       f"platform/docs/site-fields.md is what field_dictionary.py would write today "
       f"({_total} fields, {_mods} modules, {_in_site} in the site document) — "
       f"re-run it after adding a pass")
+# The page also lists every site line, the render-time rows no pass stamps (the oilfield rows among them), from each line
+# function's own docstring — so a line added to the registry without a sentence saying what it says is caught here.
+_fdlines = _fdict.site_lines()
+import sitelines as _slfd                                        # noqa: E402
+check(len(_fdlines) == len(_slfd.LINES) and all(d for _k, _f, d in _fdlines)
+      and all(f"| `{_k}` | `{_f}` |" in _committed for _k, _f, _d in _fdlines),
+      f"site-fields.md lists all {len(_fdlines)} site lines, each with its function's own docstring "
+      f"(the oilfield rows among them, usable_water_bound included: {'usable_water_bound' in dict((k, 1) for k, _f, _d in _fdlines)})")
 
 # gates.md is the same shape and the more expensive one to let drift: it is the
 # citation table for every provenance node in county_rules.yaml, and that file
@@ -11131,42 +11139,43 @@ if os.path.exists(_dlh):
     _gcflow = {g["no"] for g in json.load(open(os.path.join(_REPO, "data", "water", "gauges.json"), encoding="utf-8"))["gauges"] if g.get("flow")}
     _gcfs = json.load(open(os.path.join(_REPO, "data", "water", "flow_stats.json"), encoding="utf-8"))["sites"]
     check(_gcc["gauges"] == len(_gcS) == len(_gcR) == 549 and {x["no"] for x in _gcS} == _gcflow and [x["no"] for x in _gcS] == sorted(_gcflow) and [x["no"] for x in _gcR] == [x["no"] for x in _gcS]
-          and _gcc["with_a_daily_value_this_water_year"] == sum(1 for x in _gcS if x["latest"]) == 519 and _gcc["latest_within_7_days"] == sum(1 for x in _gcS if x["latest"] and x["latest"]["days_before_retrieval"] <= 7) == 501
-          and _gcc["with_a_percentile_table"] == sum(1 for x in _gcS if x["percentile_series"]) == 549 and _gcc["classed"] == sum(1 for x in _gcS if x["latest"] and x["latest"].get("class")) == 515
-          and _gcc["by_class"] == {"much below normal": 56, "below normal": 117, "normal": 303, "above normal": 39} and sum(_gcc["by_class"].values()) == _gcc["classed"]
-          and _gcc["latest_provisional"] == 515 and _gcc["latest_zero"] == sum(1 for x in _gcS if x["latest"] and x["latest"]["cfs"] == 0) == 156
-          and _gcc["daily_values"] == sum(len(r["daily"]["dates"]) for r in _gcR if r["daily"]) == 180847 and _gcc["percentile_days"] == sum(len(r["percentiles_by_day"]) for r in _gcR if r["percentiles_by_day"]) == 200932
-          and _gcm["latest_dates"] == ["2025-12-07", "2026-09-22"] and _gcm["water_year_start"] == "2025-10-01" and _gcm["window_days"] == 30 and _gcm["retention"].startswith("none needed") and "not a forecast" in _gcm["is_not"],
+          and _gcc["with_a_daily_value_this_water_year"] == sum(1 for x in _gcS if x["latest"]) == 512 and _gcc["latest_within_7_days"] == sum(1 for x in _gcS if x["latest"] and x["latest"]["days_before_retrieval"] <= 7) == 510
+          and _gcc["with_a_percentile_table"] == sum(1 for x in _gcS if x["percentile_series"]) == 549 and _gcc["classed"] == sum(1 for x in _gcS if x["latest"] and x["latest"].get("class")) == 509
+          and _gcc["by_class"] == {"much below normal": 51, "below normal": 125, "normal": 301, "above normal": 32} and sum(_gcc["by_class"].values()) == _gcc["classed"]
+          and _gcc["latest_provisional"] == 512 and _gcc["latest_zero"] == sum(1 for x in _gcS if x["latest"] and x["latest"]["cfs"] == 0) == 115
+          and _gcc["daily_values"] == sum(len(r["daily"]["dates"]) for r in _gcR if r["daily"]) == 14257 and _gcc["percentile_days"] == sum(len(r["percentiles_by_day"]) for r in _gcR if r["percentiles_by_day"]) == 200932
+          and _gcm["latest_dates"] == ["2026-10-05", "2026-10-29"] and _gcm["water_year_start"] == "2026-10-01" and _gcm["window_days"] == 30 and _gcm["retention"].startswith("none needed") and "not a forecast" in _gcm["is_not"],
           f"the gauge-conditions store: the gauge store's {_gcc['gauges']} flow sites, {_gcc['with_a_daily_value_this_water_year']} with a daily mean since the water year began ({_gcc['latest_within_7_days']} within a week of the read), {_gcc['classed']} classed for their latest day — {_gcc['by_class']['much below normal']} much below normal, {_gcc['by_class']['below normal']} below, {_gcc['by_class']['normal']} normal, {_gcc['by_class']['above normal']} above; {_gcc['daily_values']:,} daily values, {_gcc['percentile_days']:,} percentile-days; the facts and rows files on the same sites in the same order")
     _gck = _gcm["checks"]
-    check(_gck["latest_collection_agrees"] == 519 and _gck["latest_collection_later_than_pull"] == 0 and _gck["latest_collection_absent"] == 1 and _gck["no_daily_value_this_water_year"] == 30 and _gck["no_percentile_table"] == 0
+    check(_gck["latest_collection_agrees"] == 512 and _gck["latest_collection_later_than_pull"] == 0 and _gck["latest_collection_absent"] == 1 and _gck["no_daily_value_this_water_year"] == 37 and _gck["no_percentile_table"] == 0
           and _gck["percentile_series_matches_flow_stats"] == 549 and _gck["percentile_series_differs_from_flow_stats"] == 0 and all(x["percentile_series"]["series_kept"] == _gcfs[x["no"]]["series_kept"] for x in _gcS)
-          and sum(1 for x in _gcS if not x["latest"]) == 30 and sum(1 for x in _gcS if not x["latest"] and "latest_before_water_year" in x) == 29 and [x["no"] for x in _gcS if not x["latest"] and "latest_before_water_year" not in x] == ["08097000"] and all("latest_check" not in x for x in _gcS)
-          and all(r["daily"] is None or r["daily"]["dates"] == sorted(set(r["daily"]["dates"])) for r in _gcR) and all(r["daily"] is None or r["daily"]["dates"][0] >= "2025-10-01" for r in _gcR)
+          and sum(1 for x in _gcS if not x["latest"]) == 37 and sum(1 for x in _gcS if not x["latest"] and "latest_before_water_year" in x) == 36 and [x["no"] for x in _gcS if not x["latest"] and "latest_before_water_year" not in x] == ["08097000"] and all("latest_check" not in x for x in _gcS)
+          and all(r["daily"] is None or r["daily"]["dates"] == sorted(set(r["daily"]["dates"])) for r in _gcR) and all(r["daily"] is None or r["daily"]["dates"][0] >= _gcm["water_year_start"] for r in _gcR)
           and all(r["daily"] is None or len(r["daily"]["dates"]) == len(r["daily"]["cfs"]) == len(r["daily"]["approval"]) for r in _gcR) and all(len(r["percentiles_by_day"]) in (365, 366) for r in _gcR) and sum(1 for r in _gcR if len(r["percentiles_by_day"]) == 366) > 500
           and all(x["latest"] is None or x["latest"]["percentiles"] is None or "p90" not in x["latest"]["percentiles"] for x in _gcS) and "no 90th" in _gcm["classes"]["source"]
           and all(x["latest"] is None or not x["latest"].get("class") or (x["latest"]["between"][0] in (None, "p10", "p25", "p75") and x["latest"]["between"][1] in (None, "p10", "p25", "p75")) for x in _gcS),
-          "  every site's latest day agrees with the latest-daily collection (the one absent from it named), 29 of the 30 silent gauges carry their last value from before the water year (the thirtieth, 08097000, is the one the latest-daily collection lacks), dates sorted and unique from the water year's first day, arrays aligned, every percentile table 365 or 366 days (a site without a February 29 row publishes 365) on flow_stats' own series, no 90th percentile anywhere and the classes bounded by the 10th, 25th and 75th")
+          "  every site's latest day agrees with the latest-daily collection (the one absent from it named), 36 of the 37 silent gauges carry their last value from before the water year (the thirty-seventh, 08097000, is the one the latest-daily collection lacks), dates sorted and unique from the water year's first day, arrays aligned, every percentile table 365 or 366 days (a site without a February 29 row publishes 365) on flow_stats' own series, no 90th percentile anywhere and the classes bounded by the 10th, 25th and 75th")
     _gkv, _gau = _gcby["08166200"], _gcby["08158000"]
-    check(_gkv["name"].startswith("Guadalupe Rv at Kerrville") and _gkv["latest"]["date"] == "2026-09-21" and _gkv["latest"]["cfs"] == 47.0 and _gkv["latest"]["approval"] == "P" and _gkv["latest"]["class"] == "normal" and _gkv["latest"]["between"] == ["p25", "p75"]
-          and _gkv["latest"]["percentiles"]["p25"] == 38.0 and _gkv["latest"]["percentiles"]["p50"] == 67.0 and _gkv["latest"]["percentiles"]["p75"] == 97.0 and _gkv["latest"]["years_behind_the_day"] == 40 and _gkv["latest"]["days_before_retrieval"] == 1
-          and _gkv["window"]["days_with_a_value"] == 30 and _gkv["window"]["days_compared"] == 30 and _gkv["window"]["days_below_p10"] == 0 and round(_gkv["window"]["mean_cfs"], 1) == 48.7 and round(_gkv["window"]["typical_mean_of_daily_medians_cfs"], 1) == 60.6
-          and _gkv["water_year"]["days_with_a_value"] == _gkv["water_year"]["days_elapsed"] == 356 and round(_gkv["water_year"]["mean_cfs"]) == 195 and _gkv["water_year"]["low"] == {"cfs": 18.3, "date": "2026-07-07"} and _gkv["water_year"]["high"] == {"cfs": 29400.0, "date": "2026-07-16"}
-          and _gau["latest"]["cfs"] == 767.0 and _gau["latest"]["class"] == "normal" and _gau["latest"]["percentiles"] == {"p05": 201.0, "p10": 268.0, "p25": 513.0, "p50": 1020.0, "p75": 1450.0, "p95": 6410.0} and _gau["latest"]["years_behind_the_day"] == 128
-          and round(_gau["window"]["mean_cfs"]) == 745 and round(_gau["water_year"]["mean_cfs"]) == 650 and _gau["water_year"]["low"] == {"cfs": 50.4, "date": "2025-12-11"} and _gau["water_year"]["high"] == {"cfs": 15200.0, "date": "2026-07-19"},
-          "  the Guadalupe at Kerrville: 47 cfs on 2026-09-21, normal for the date between the 25th (38) and 75th (97) percentiles over 40 years, the 30 days averaging 48.7 against 60.6 for the same dates' medians, the water year's 356 days averaging 195 with its July flood of 29,400 cfs; the Colorado at Austin 767 cfs, normal, 128 years behind the day")
+    check(_gkv["name"].startswith("Guadalupe Rv at Kerrville") and _gkv["latest"]["date"] == "2026-10-28" and _gkv["latest"]["cfs"] == 33.6 and _gkv["latest"]["approval"] == "P" and _gkv["latest"]["class"] == "below normal" and _gkv["latest"]["between"] == ["p10", "p25"]
+          and _gkv["latest"]["percentiles"]["p10"] == 30.0 and _gkv["latest"]["percentiles"]["p25"] == 40.0 and _gkv["latest"]["percentiles"]["p50"] == 74.0 and _gkv["latest"]["years_behind_the_day"] == 40 and _gkv["latest"]["days_before_retrieval"] == 1
+          and _gkv["window"]["days_with_a_value"] == 28 and _gkv["window"]["days_compared"] == 28 and _gkv["window"]["days_below_p10"] == 0 and round(_gkv["window"]["mean_cfs"], 1) == 78.9 and round(_gkv["window"]["typical_mean_of_daily_medians_cfs"], 1) == 64.2
+          and _gkv["water_year"]["days_with_a_value"] == _gkv["water_year"]["days_elapsed"] == 28 and round(_gkv["water_year"]["mean_cfs"]) == 79 and _gkv["water_year"]["low"] == {"cfs": 30.5, "date": "2026-10-18"} and _gkv["water_year"]["high"] == {"cfs": 387.0, "date": "2026-10-01"}
+          and _gau["latest"]["cfs"] == 267.0 and _gau["latest"]["class"] == "normal" and _gau["latest"]["percentiles"] == {"p05": 46.0, "p10": 79.0, "p25": 172.0, "p50": 381.0, "p75": 1600.0, "p95": 6820.0} and _gau["latest"]["years_behind_the_day"] == 128
+          and round(_gau["window"]["mean_cfs"]) == 386 and round(_gau["water_year"]["mean_cfs"]) == 386 and _gau["water_year"]["low"] == {"cfs": 230.0, "date": "2026-10-18"} and _gau["water_year"]["high"] == {"cfs": 1110.0, "date": "2026-10-01"},
+          "  the Guadalupe at Kerrville: 33.6 cfs on 2026-10-28, below normal for the date between the 10th (30) and 25th (40) percentiles over 40 years, the 28 days since the water year began averaging 78.9 against 64.2 for the same dates' medians, the water year's 28 days peaking at 387 cfs on 1 October; the Colorado at Austin 267 cfs, normal, 128 years behind the day")
     _gcrd = _gcm.get("retrieved") or "undated"
     _gckc = _gcd.clause("08166200")
-    check(_gckc.startswith("; the latest daily mean at the gauge 47 cfs on 21 September 2026 (provisional): normal for the date by USGS WaterWatch's classes — between the 25th (38 cfs) and 75th (97 cfs) percentiles, the median for the date 67 cfs (USGS's percentiles for 21 September over 40 years); the 30 days to 21 September averaged 48.7 cfs against 60.6 cfs for the same dates' medians; 0 of 30 below the date's 10th percentile; the water year since 1 October 2025 (356 of 356 days with a value) averaged 195 cfs, lowest 18.3 cfs (7 July 2026) and highest 29,400 cfs (16 July 2026) — the measured flow at the gauge on those days, provisional values open to USGS's revision, a class against the site's own record and not a forecast, and not water available to this parcel")
+    check(_gckc.startswith("; the latest daily mean at the gauge 33.6 cfs on 28 October 2026 (provisional): below normal for the date by USGS WaterWatch's classes — between the 10th (30 cfs) and 25th (40 cfs) percentiles, the median for the date 74 cfs (USGS's percentiles for 28 October over 40 years); the 28 days to 28 October averaged 78.9 cfs against 64.2 cfs for the same dates' medians; 0 of 28 below the date's 10th percentile; the water year since 1 October 2026 (28 of 28 days with a value) averaged 78.9 cfs, lowest 30.5 cfs (18 October 2026) and highest 387 cfs (1 October 2026) — the measured flow at the gauge on those days, provisional values open to USGS's revision, a class against the site's own record and not a forecast, and not water available to this parcel")
           and _gckc.endswith(f"(USGS daily values and day-of-year statistics, read {_gcrd})")
-          and _gcd.clause(next(x["no"] for x in _gcS if not x["latest"])).startswith("; no daily mean published at this gauge since the water year began on 1 October 2025 — its last daily value ")
-          and "much below normal for the date by USGS WaterWatch's classes — below the 10th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("class") == "much below normal"))
+          and _gcd.clause(next(x["no"] for x in _gcS if not x["latest"])).startswith("; no daily mean published at this gauge since the water year began on 1 October 2026 — its last daily value ")
+          and "much below normal for the date by USGS WaterWatch's classes — below the 10th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("class") == "much below normal" and not x["latest"].get("below_p05")))
+          and "much below normal for the date by USGS WaterWatch's classes — below the 5th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("below_p05")))
           and "(no 10th percentile is published for the date, so 'much below normal' cannot be told apart) — below the 25th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("p10_unpublished")))
           and "above normal for the date by USGS WaterWatch's classes — above the 75th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("class") == "above normal" and not x["latest"].get("above_p95")))
           and _gcd.clause("00000000") == "" and _gcd.clause(None) == "",
-          "  the clause: Kerrville's latest day, class, percentiles, 30-day and water-year figures in the line's words; a silent gauge's last value; a much-below-normal day under the 10th; a day whose 10th percentile USGS never published says so; above normal above the 75th; an unknown site is silent")
+          "  the clause: Kerrville's latest day, class, percentiles, 30-day and water-year figures in the line's words; a silent gauge's last value; a much-below-normal day under the 10th, and one under the 5th; a day whose 10th percentile USGS never published says so; above normal above the 75th; an unknown site is silent")
     _gcgl = _slg.LINES["gauge"]({"location.lat": 30.05, "location.lon": -99.15, "parcel.stream_name": "Guadalupe River"}) or ""
-    check("day-of-year discharge statistics for the gauge" in _gcgl and _gcgl.index("day-of-year discharge statistics") < _gcgl.index("; the latest daily mean at the gauge 47 cfs on 21 September 2026") < _gcgl.index("(USGS NWIS, read ") < _gcgl.index("NWS flood stages"),
+    check("day-of-year discharge statistics for the gauge" in _gcgl and _gcgl.index("day-of-year discharge statistics") < _gcgl.index("; the latest daily mean at the gauge 33.6 cfs on 28 October 2026") < _gcgl.index("(USGS NWIS, read ") < _gcgl.index("NWS flood stages"),
           "  the gauge line: the latest day follows the day-of-year statistics and precedes the line's own source note and the NWS stages")
     # Batch 33 fixtures: WaterWatch's classes at the boundaries and with an unpublished 10th, the percentile table's series choice, a daily fold with a repeated date and a second series, a refused unit, the summary on synthetic days.
     _gcday = {"p05": 1.0, "p10": 2.0, "p25": 4.0, "p50": 6.0, "p75": 8.0, "p95": 20.0}
@@ -11197,7 +11206,7 @@ if os.path.exists(_dlh):
     except ValueError:
         _gcerr = True
     _gctab = {"09-21": {"p05": 0.5, "p10": 5.0, "p25": 10.0, "p50": 20.0, "p75": 40.0, "p95": 100.0, "mean": 25.0, "years": 30}}
-    _gcsum = _bgc.summarise("1", {"dates": ["2025-10-01", "2026-09-20", "2026-09-21"], "cfs": [0.0, 3.0, 4.0], "approval": ["A", "P", "P"], "qualifier": [None, None, None]}, _gctab, "2026-09-22")
+    _gcsum = _bgc.summarise("1", {"dates": ["2025-10-01", "2026-09-20", "2026-09-21"], "cfs": [0.0, 3.0, 4.0], "approval": ["A", "P", "P"], "qualifier": [None, None, None]}, _gctab, "2026-09-22", "2025-10-01")
     check(_gcerr and _gcsum["latest"] == {"date": "2026-09-21", "cfs": 4.0, "approval": "P", "days_before_retrieval": 1, "percentiles": {"p05": 0.5, "p10": 5.0, "p25": 10.0, "p50": 20.0, "p75": 40.0, "p95": 100.0}, "years_behind_the_day": 30, "class": "much below normal", "between": [None, "p10"]}
           and _gcsum["window"] == {"from": "2026-08-23", "to": "2026-09-21", "days_with_a_value": 2, "mean_cfs": 3.5, "typical_mean_of_daily_medians_cfs": 20.0, "days_below_p10": 1, "days_above_p90": 0, "days_compared": 1, "zero_days": 0,
                                    "low": {"cfs": 3.0, "date": "2026-09-20"}, "high": {"cfs": 4.0, "date": "2026-09-21"}, "provisional_days": 2}
@@ -13364,6 +13373,16 @@ if os.path.exists(_bwc.OUT_JSON):
     check(len(_cc["counties"]) == 254 and _pd["gwdb_wells"]["counties"] == 254 and _pd["ters"]["counties"] >= 240 and _cc["counties"]["Travis"]["gwdb_wells"] > 0
           and all("datasets_with_records" in v for v in _cc["counties"].values()) and "never a finding" in _cc["meta"]["note"],
           f"the committed matrix covers 254 counties and says a zero is not a finding ({ {k: v['counties'] for k, v in _pd.items()} })")
+    # The "Reading the gaps" paragraph (next-steps step 5): a thin county that is an oil county reads as thin on surface water,
+    # not on oilfield water, and it is named from the matrix — 25 or more casing shoes, disposal wells or supply reports.
+    _ccn = _cc["counties"]
+    _thin = sorted(_ccn, key=lambda n: (_ccn[n]["datasets_with_records"], n))[:10]
+    _oily = [n for n in _thin if any((_ccn[n].get(k) or 0) >= 25 for k in ("surface_casing_wells", "uic_disposal_wells", "oilfield_supply_reports"))]
+    _rg = open(_bwc.OUT_MD, encoding="utf-8").read().split("## Reading the gaps", 1)[-1].split("\n## ", 1)[0]
+    check(_oily and all(f"{n} holds " in _rg for n in _oily) and "thin on surface water, not on oilfield water" in _rg
+          and not any(f"{n} holds " in _rg for n in _thin if n not in _oily) and "Trans-Pecos" not in _rg,
+          f"the gaps paragraph names the thin oil counties from the matrix ({_oily} of {_thin}) as thin on surface water, not on "
+          "oilfield water, and no county with a stray well")
 
 # ---------------------------------------------------------------- water loss audits: the utility's own balance, said as its own and not a capacity
 print("build_water_loss / waterloss: TWDB audits keyed by PWS id, clause on the water-system line")

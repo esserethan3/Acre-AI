@@ -432,6 +432,11 @@ def road_line(r: dict) -> str | None:
 
 
 def highway_line(r: dict) -> str | None:
+    """The nearest state highway and interstate by centreline distance, and
+    the nearest freeway exit with its drive time where one is mapped
+    (highway_bulk: parcel.highway_m, parcel.highway_name, parcel.interstate_m,
+    parcel.interchange_m, parcel.interchange). A centreline distance is not
+    access. Silent where the pass has not run."""
     hwy, ih = _num(r.get("parcel.highway_m")), _num(r.get("parcel.interstate_m"))
     if hwy is None and ih is None:
         return None
@@ -618,6 +623,10 @@ def exemption_clause(r: dict) -> str | None:
 
 
 def city_line(r: dict) -> str | None:
+    """Whether the parcel lies inside a city, in a city's ETJ (and how far from
+    its limits) or in neither, and what that means for platting and zoning
+    (parcel.in_city, parcel.etj_of, parcel.etj_city_m), with the market
+    clause. Silent where the pass has not run."""
     city, etj = r.get("parcel.in_city"), r.get("parcel.etj_of")
     if city is None and etj is None:
         return None
@@ -652,6 +661,11 @@ def market_clause(r: dict) -> str:
 
 
 def soil_line(r: dict) -> str | None:
+    """The SSURGO dominant component at the centroid: map unit, septic
+    absorption-field rating, hydrologic group, drainage class, map-unit slope,
+    restrictive depth, slab-dwelling rating and farmland class, with the
+    seasonal water table from soilwater.py. Not a site evaluation. Silent
+    where no soil was stamped."""
     sept = r.get("parcel.septic_suitability")
     hyd = r.get("parcel.hydrologic_group")
     unit = r.get("parcel.soil_unit")
@@ -809,6 +823,9 @@ def floodzones_line(r: dict) -> str | None:
     return (" · ".join(bits) + " — FEMA NFHL, inside FEMA's mapped area") + (f" · {extra}" if extra else "")
 
 def project_line(r: dict) -> str | None:
+    """The nearest TxDOT project and how far away it lies
+    (parcel.txdot_project, parcel.txdot_project_m). Silent where none was
+    stamped."""
     m = _num(r.get("parcel.txdot_project_m"))
     if m is None:
         return None
@@ -817,6 +834,11 @@ def project_line(r: dict) -> str | None:
 
 
 def growth_line(r: dict) -> str | None:
+    """Growth around the parcel: homes permitted per 1,000 people in the
+    county, lots under 2 ac within a mile and how many sold lately, the
+    county's population change 2020–24, jobs per square mile in the tract,
+    area income, the growth score and the roll clause. Census PEP and LODES,
+    not a demand forecast. Silent where none was stamped."""
     g = _num(r.get("parcel.growth_score"))
     g5 = _num(r.get("parcel.county_growth_5yr_pct"))
     jobs = _num(r.get("parcel.tract_jobs_per_sqmi"))
@@ -1514,6 +1536,10 @@ def rail_line(r: dict) -> str | None:
 
 
 def airport_line(r: dict) -> str | None:
+    """The nearest public-use airport TxDOT carries, with its FAA id, a
+    customs port, whether the parcel is on airport property or inside a
+    military installation; past the search distance, a measured absence where
+    the facilities pass ran. No runway length. Silent where it has not run."""
     m = _num(r.get("parcel.airport_m"))
     if m is None:
         # facilities_bulk drops the field past AIRPORT_FAR_M, so a missing
@@ -2756,8 +2782,12 @@ def disposal_wells_line(r: dict) -> str | None:
     (disposal.py, read at render time from location.lat, location.lon; the
     county named from parcel.county): the nearest point and its API number,
     how many lie within a mile and two, and the nearest commercial disposal
-    point. The Commission's map carries the API number and location only;
-    nearness is never a finding about the parcel's groundwater."""
+    point; then what the Commission's UIC records say of the disposal wells
+    within 5 mi (uic.py over data/water/uic_wells.json.gz and uic_tests.json):
+    how many are permitted and active, what they reported on Form H-10, the
+    nearest active well's permit beside its reports, and the pressure tests
+    filed. A report against a permit, never spare capacity; nearness is never
+    a finding about the parcel's groundwater."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None

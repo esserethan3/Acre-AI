@@ -370,11 +370,11 @@
    "key": "gauge_conditions",
    "label": "gauges with a daily mean this water year set against USGS's day-of-year percentiles (current conditions \u2014 the record is gauges.json, the climatology flow_stats.json)",
    "store": "gauge_conditions.json.gz",
-   "counties": 175,
-   "records": 516,
+   "counties": 174,
+   "records": 509,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "the gauge store's 549 flow sites (active stream gauges with a complete water year of daily flow), 519 of them with a daily mean since the water year began and 515 classed against USGS's percentiles for the date; a county without one has no such gauge, which the gauges row already says \u2014 the class is a reading of the day against the site's own record, not coverage of the county",
+   "why": "the gauge store's 549 flow sites (active stream gauges with a complete water year of daily flow), 512 of them with a daily mean since the water year began on 2026-10-01 and 509 classed against USGS's percentiles for the date; a county without one has no such gauge, which the gauges row already says \u2014 the class is a reading of the day against the site's own record, not coverage of the county",
    "next": null,
    "rendered_by": [
     "gaugeconditions.py"
@@ -382,7 +382,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "STALE"
+   "freshness": "FRESH"
   },
   {
    "key": "spring_flow_sites",
@@ -628,8 +628,8 @@
    "key": "pws_restrictions",
    "label": "systems reporting restrictions",
    "store": "pws_restrictions.json",
-   "counties": 57,
-   "records": 168,
+   "counties": 59,
+   "records": 181,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a drought restriction is in force where a system declared one; this is a snapshot of who is restricting now, and it moves",
@@ -640,7 +640,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "STALE"
+   "freshness": "FRESH"
   },
   {
    "key": "water_loss",
@@ -737,7 +737,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "DUE"
   },
   {
    "key": "drought_history_weeks",
@@ -954,7 +954,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "STALE"
+   "freshness": "FRESH"
   },
   {
    "key": "gw_contamination",
@@ -1048,7 +1048,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "UNDECLARED"
+   "freshness": "FRESH"
   },
   {
    "key": "mining_pumpage_aquifers",
@@ -1277,6 +1277,7 @@
    "why": "34,996 located disposal wells (W-14 into a nonproductive zone, H-1 into a productive one) in the Commission's UIC records, in 215 counties; disposal follows oil and gas activity, and a county without production has none. Closes the disposal-wells line (uic.py)",
    "next": null,
    "rendered_by": [
+    "sitelines.py",
     "swdscreen.py",
     "uic.py"
    ],
@@ -1296,6 +1297,7 @@
    "why": "10,599 of them reported on Form H-10 in the store's twelve-month window, in 202 counties; a disposal well not reporting is plugged, inactive or late, which the line says per well, and no report is never a zero",
    "next": null,
    "rendered_by": [
+    "sitelines.py",
     "swdscreen.py",
     "uic.py"
    ],
@@ -1315,6 +1317,7 @@
    "why": "477 disposal wells have filed a bottom-hole pressure or step-rate test with the UIC section (581 bottom-hole reports since 2012, 337 step-rate since 2003, as the portal holds them), most in RRC Districts 8 and 6. The count is the finding: the Commission asks these tests of particular permits, so most disposal wells have none, and none is not an untested formation. Rendered on the disposal-wells line and in the disposal-site screen",
    "next": null,
    "rendered_by": [
+    "sitelines.py",
     "uic.py"
    ],
    "stamped_by": null,

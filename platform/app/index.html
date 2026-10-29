@@ -353,6 +353,8 @@ function openPopup(lngLat, p) {
         ${row('oilfield demand', p.oilfield_demand)}
         ${row('oilfield water quality', p.oilfield_water_quality)}
         ${row('brackish band (1,000–9,999 mg/L)', p.brackish_band)}
+        ${row('seismic response area (RRC)', p.seismic_response_area)}
+        ${row('disposal-site screen (RRC Permian)', p.swd_screen)}
         ${row('groundwater model', p.groundwater_model)}
         ${row('subsidence', p.subsidence)}
         ${row("drillers' reports", p.drillers_reports)}
@@ -379,6 +381,7 @@ function openPopup(lngLat, p) {
         ${row('wildfire fuels', p.wildfire)}
         ${row('severe weather', p.severe_weather)}
         ${row('hazard index (FEMA NRI)', p.hazard_index)}
+        ${row('earthquakes (USGS ComCat)', p.seismicity)}
         ${row('levees (USACE NLD)', p.levees)}
         ${row('sea-level rise (NOAA)', p.sea_level)}
         ${row('radon zone (EPA)', p.radon)}

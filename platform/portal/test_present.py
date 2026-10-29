@@ -213,5 +213,11 @@ check(set((_ofout or {}).get("lines") or {}) == {"brackish_band"} and _ofout["li
 check(all(present.clean_text(v) is None for k, v in _ofrow.items() if k != "brackish_band"),
       "and each oilfield sentence is an oil and gas subject on its own text, wherever it appears")
 
+check("seismic_response_area" in present.OILGAS_KEYS and "seismicity" not in present.OILGAS_KEYS
+      and present.clean_text("earthquakes: 657 earthquakes located within 25 km of the centroid; 8 of M3 or more") is not None
+      and present.clean_text("seismic response area: the centroid lies inside the Railroad Commission's Gardendale Seismic "
+                             "Response Area — where the Commission manages disposal-well injection") is None,
+      "the earthquake catalogue is a hazard fact and stays; the Commission's response area is an oil and gas subject and leaves")
+
 print("all presentation checks passed" if not FAILS else f"{len(FAILS)} FAILED")
 sys.exit(1 if FAILS else 0)

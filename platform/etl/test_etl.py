@@ -24643,6 +24643,106 @@ check({"oilfield_supply_wells", "oilfield_demand", "oilfield_water_quality"} <= 
 check(_pso.clean_text(_bbl) == _bbl and _pso.clean_text(_ofl) is None and _pso.clean_text(_odl) is None,
       "  and the scrub agrees: it keeps the band's sentence whole and drops the oilfield sentences")
 
+# ---------------------------------------------------------------- earthquakes and the Commission's seismic response areas
+# platform/docs/oilfield-water-new-sources.md §3 and §4: located earthquakes from ComCat (TexNet among its
+# contributors) and RRC's three response areas from its own shapefiles. Two rows, so the developer presentation can
+# keep the earthquakes and leave out the Commission's management of disposal wells.
+print("earthquakes and seismic response areas")
+import seismicity as _sei                                                 # noqa: E402
+import build_sra as _bsra                                                 # noqa: E402
+_sm = _sei.meta()
+_sev = json.load(_gz_of.open(_sei.EVENTS, "rt", encoding="utf-8"))["events"]
+check(_sm.get("events") == len(_sev) > 30000 and all(len(_e) == 9 for _e in _sev)
+      and _sm["by_network"].get("tx", 0) > _sm["events"] / 2,
+      f"the earthquake store holds what its meta says ({len(_sev):,}), nine fields an event, most of them TexNet's")
+check(all(_sev[_i][1] <= _sev[_i + 1][1] for _i in range(len(_sev) - 1)) and _sm["is_not"].startswith("a hazard rating"),
+      "  in time order, and it says what a catalogue is not")
+_sql = _slg.LINES["seismicity"]({"location.lat": 31.64, "location.lon": -104.0, "parcel.county": "Reeves"})
+check(bool(_sql) and _sql.startswith("earthquakes: ") and "within 25 km" in _sql and "of M3 or more" in _sql
+      and "not a hazard rating" in _sql and "before 2017 it holds mostly the larger events" in _sql,
+      "the earthquakes line counts located events near the centroid, with the catalogue's caveats")
+_sbl = _slg.LINES["seismicity"]({"location.lat": 30.27, "location.lon": -98.40, "parcel.county": "Blanco"})
+check(bool(_sbl) and ("one earthquake" in _sbl or "no earthquake" in _sbl) and "the largest" not in _sbl,
+      "  a quiet place gets its own small count, not a superlative over one event")
+check(_slg.LINES["seismicity"]({}) is None, "  and no point is no line")
+check(_bsra.RING.search("NCR_SRA_15_km_revised_boundary").group(1) == "15" and _bsra.RING.search("SRA_Stanton_4_5km").group(1) == "4_5"
+      and _bsra.RING.search("Seismic_Investigation_25km_Gardendale").group(1) == "25",
+      "the SRA builder reads each ring's radius from RRC's own file names")
+_sraf = json.load(open(_sei.SRA, encoding="utf-8"))["features"]
+check(sorted({_f["properties"]["area"] for _f in _sraf}) == ["Gardendale", "Northern Culberson-Reeves", "Stanton"]
+      and len(_sraf) == 10 and all(_f["properties"]["closing_gap_m"] <= 1000 for _f in _sraf),
+      "  three areas, ten rings, each closed across a gap the build measured and allowed")
+_srl = _slg.LINES["seismic_response_area"]({"location.lat": 32.0, "location.lon": -102.1})
+check(bool(_srl) and "inside the Railroad Commission's Gardendale Seismic Response Area" in _srl and "ring" in _srl
+      and "operating limits are not encoded" in _srl,
+      "the seismic response area line names the area and the ring the centroid is in")
+_sro = _slg.LINES["seismic_response_area"]({"location.lat": 32.5, "location.lon": -102.5})
+check(bool(_sro) and " outside the Railroad Commission's Gardendale" in _sro
+      and _slg.LINES["seismic_response_area"]({"location.lat": 30.27, "location.lon": -98.40}) is None,
+      "  says how far outside within 25 km, and is silent farther away")
+check("seismic_response_area" in _pso.OILGAS_KEYS and "seismicity" not in _pso.OILGAS_KEYS
+      and _pso.clean_text(_sql) == _sql and _pso.clean_text(_srl) is None,
+      "presentation: the earthquakes stay, word for word; the Commission's response area leaves")
+
+# ---------------------------------------------------------------- the Commission's UIC records on the disposal-wells line
+# platform/docs/oilfield-water-new-sources.md §1: what the map leaves out — permit type, permitted volume, pressure and
+# interval, and what each well reported on Form H-10 — read from the Texas Open Data Portal by API number.
+print("UIC records on the disposal-wells line")
+import uic as _uic                                                        # noqa: E402
+import build_uic as _buic                                                 # noqa: E402
+_um = _uic.meta()
+_uw = json.load(_gz_of.open(_uic.PATH, "rt", encoding="utf-8"))["wells"]
+check(_um.get("wells") == len(_uw) > 100000 and all(len(_r) == 19 for _r in _uw)
+      and not set(_buic.NOT_READ) & set(_buic.WELL_FIELDS),
+      f"the UIC store holds what its meta says ({len(_uw):,} UIC numbers, 19 fields each) and never asks for an operator or lease")
+check(_um["type_codes"]["1"].startswith("disposal into a nonproductive zone") and _um["type_codes"]["2"].startswith("disposal into a productive zone")
+      and "8" not in _um["type_codes"] and "uia010" in _um["type_codes_source"],
+      "  the type codes are RRC's manual's, and type 8, which the manual does not list, is not given a meaning")
+_hw = _um["h10_window"]
+check(_hw["first"] < _hw["last"] and "95%" in _hw["rule"],
+      f"  the H-10 window is twelve complete months chosen by the stated rule ({_hw['first']} to {_hw['last']})")
+_dwl = _slg.LINES["disposal_wells"]({"location.lat": 32.0, "location.lon": -102.1, "parcel.county": "Midland"})
+check(bool(_dwl) and "the Commission's UIC records hold" in _dwl and "Form H-10" in _dwl and "bbl/day" in _dwl
+      and "not spare capacity" in _dwl and "permitted is not injected" in _dwl,
+      "the disposal-wells line closes with the UIC records: permits, H-10 reports, and the ratio named for what it is")
+_z = dict(zip(_uic.KEYS, ["000000001", "12345678", 1, 1, "2010-01-01", None, None, None, 10000, 2000, 5000, 6000, 31.0, -103.0, 1, 12, 0, 0, "2025-07"]))
+check("reported zero barrels in each of the 12 months" in _uic.describe(_z, 2000.0) and "0%" not in _uic.describe(_z, 2000.0),
+      "  a well that reported zero every month is said to have reported zeros, not given an average of nothing")
+_z2 = dict(_z, months=0, bbl=None, latest="2019-03")
+check("no H-10 month reported" in _uic.describe(_z2, 2000.0) and "March 2019" in _uic.describe(_z2, 2000.0),
+      "  and one that filed nothing in the window is not called a zero; its latest filing is named")
+check(_uic.clause(30.27, -98.40) == "" and _slg.LINES["disposal_wells"]({"location.lat": 30.27, "location.lon": -98.40,
+                                                                          "parcel.county": "Blanco"}).startswith("disposal wells: no RRC-mapped"),
+      "  where there is no disposal well the line is the map's absence alone")
+
+# ---------------------------------------------------------------- the disposal-site screen under the Commission's 2025 Permian guidelines
+# platform/docs/oilfield-water-new-sources.md §5: the guidelines hand-encoded with the words they rest on, and a screen
+# that says what review an application would meet — never whether it would be granted.
+print("disposal-site screen")
+import swdscreen as _swd                                                  # noqa: E402
+_swr = _swd.rules()
+_swdocs = set((_swr.get("documents") or {}))
+check(_swr and all(v.get("quote") and v.get("document") in _swdocs for v in (_swr.get("rules") or {}).values()),
+      f"every encoded guideline carries its quote and names a document the file lists ({len(_swr.get('rules') or {})} rules)")
+check(_swr["rules"]["permian_districts"]["value"] == ["7C", "8", "8A"] and _swr["rules"]["effective"]["value"] == "2025-06-01"
+      and _swr["rules"]["msip_administrative_ceiling_psi_per_ft"]["value"] == 0.50
+      and _swr["rules"]["seismic_review_km"]["value"] == [9.08, 25],
+      "  the scope, the start date, the pressure ceiling and the seismic-review band are the documents' own")
+check("not_read" in _swr["rules"]["mdiv_method"] and _swr.get("not_read_here"),
+      "  and what was not read — the volume score table, the area plans — is said, not filled in")
+check(_swd.district_of("Reeves") == "8" and _swd.district_of("Midland County") == "8",
+      "a county's RRC district comes from the Commission's own UIC records")
+_swl = _slg.LINES["swd_screen"]({"location.lat": 31.64, "location.lon": -104.0, "parcel.county": "Reeves"})
+check(bool(_swl) and "RRC District 8" in _swl and "since 2025-06-01" in _swl and "Seismic Response Area" in _swl
+      and "9.08 km to 25 km" in _swl and "cannot be answered from what is held" in _swl
+      and "never whether a permit would be granted" in _swl,
+      "the screen says what an application in the Permian would meet, including the review it cannot answer")
+check(_slg.LINES["swd_screen"]({"location.lat": 30.27, "location.lon": -98.40, "parcel.county": "Blanco"}) is None
+      and _slg.LINES["swd_screen"]({"location.lat": 31.64, "location.lon": -104.0}) is None,
+      "  and is silent outside Districts 7C, 8 and 8A, or with no county to place it")
+check("swd_screen" in _pso.OILGAS_KEYS and _pso.clean_text(_swl) is None,
+      "  and leaves the developer presentation, by key and by sentence")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

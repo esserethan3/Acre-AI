@@ -530,6 +530,24 @@ stores:
     basis_note: "ECHO's data downloads page (read 2026-10-29) states a weekly refresh for the DMR datasets and none for the ICIS-NPDES national dataset this table is in; the SIC table changes only as permits are issued or reclassified"
     recheck_days: 180
     builder: "python3 platform/bulk/build_npdes_sics.py"
+  uic_wells.json.gz:
+    source: Railroad Commission of Texas on the Texas Open Data Portal — RRC-UIC well location and RRC-UIC H10 Injection Monitoring
+    source_cadence: "the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year"
+    basis: observed
+    basis_note: "the portal recorded rows updated 2026-10-27 (well location) and 2026-10-20 (H-10) when read on 2026-10-29"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_uic.py"
+    note: >-
+      The H-10 window is the twelve months ending with the latest complete month
+      at the time of reading; a re-run moves it. Operator, lease and field are
+      not read.
+  seismicity.json.gz:
+    source: USGS ComCat FDSN event service (TexNet contributes as catalog tx)
+    source_cadence: "continuous: events are added within minutes and revised as they are reviewed"
+    basis: source states
+    basis_note: "ComCat is the USGS real-time and reviewed earthquake catalogue; an event's status moves from automatic to reviewed"
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_seismicity.py"
   oilfield_supply_wells.json.gz:
     source: TWDB Submitted Driller's Reports — Public/WellReports, ProposedUse Rig Supply and Fracking Supply
     source_cadence: "continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it"

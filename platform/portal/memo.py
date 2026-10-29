@@ -1576,7 +1576,7 @@ FACT_SECTIONS = (("Water", "water", ("water_system", "pws_sources", "ccn_release
                  ("Wastewater", "water", ("wastewater_capacity", "outfalls")),
                  ("Flooding, drainage and surface water", "water", ("watershed", "gauge", "reservoir", "springs", "impaired", "water_quality_monitoring",
                                                                     "rainfall", "design_storm", "evaporation", "drought")),
-                 ("Soils, ground and hazards", "development", ("floodzones", "soil", "severe_weather", "hazard_index", "levees", "radon", "historic", "air")),
+                 ("Soils, ground and hazards", "development", ("floodzones", "soil", "severe_weather", "hazard_index", "seismicity", "levees", "radon", "historic", "air")),
                  ("Access and transportation", "transportation", ("road", "highway", "evacuation")),
                  ("Market, taxes and the area", "commercial", ("housing_market", "tax", "city", "agriculture", "cropland", "incentive_geography")),
                  ("Power", "power", ("utilities", "power")))

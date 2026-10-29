@@ -10,7 +10,7 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 121 declarations naming 132 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 123 declarations naming 134 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
@@ -18,7 +18,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | DUE | 6 | past its recheck interval, under twice it |
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 31 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 66 | rechecked inside its interval |
+| FRESH | 68 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 2 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -124,11 +124,13 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_lcr.json` | FRESH | quarterly | source states | — | 2026-09-18 | 41 | 120 |
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 41 | 120 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-09-16 | 43 | 90 |
+| `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-10-29 | 0 | 30 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-09-22 | 37 | 90 |
 | `sso.json` | FRESH | undeclared | incident start date | — | 2026-09-17 | 42 | 90 |
 | `subsidence.json` | FRESH | the GNSS rate layer is republished as each measurement period closes; the regulatory areas change by district order | observed | — | 2026-09-16 | 43 | 180 |
 | `subsidence_wells.json` | FRESH | edited as permits are filed; each layer's own data-last-edited date is read from the service (HGSD 2026-04-24, FBSD 2025-08-07 at the first pull) | observed | — | 2026-09-22 | 37 | 180 |
 | `swp_2027.json` | FRESH | five-year planning cycle, revised within the cycle as regional plans are adopted | source states | — | 2026-09-29 | 30 | 120 |
+| `uic_wells.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year | observed | — | 2026-10-29 | 0 | 90 |
 | `usgs_aquifer_codes.json` | FRESH | a code list; changes rarely | observed | — | 2026-09-16 | 43 | 365 |
 | `usgs_gwlevels.json` | FRESH | continuous for recorder sites, per visit for field measurements | source states | — | 2026-09-16 | 43 | 90 |
 | `usgs_spring_measurements.json.gz` | FRESH | per visit; a reading is added when USGS processes it and provisional readings are revised on approval | observed | — | 2026-09-22 | 37 | 90 |
@@ -161,7 +163,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-33 of 121. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+33 of 123. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -306,11 +308,13 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `pws_lcr.json` | `python3 platform/bulk/build_pws_lcr.py --force` |
 | `pws_site_visits.json` | `python3 platform/bulk/build_pws_site_visits.py --force` |
 | `sdr_tech.json` | `curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py` |
+| `seismicity.json.gz` | `python3 platform/bulk/build_seismicity.py` |
 | `spring_flow.json.gz` | `python3 platform/bulk/build_spring_flow.py` |
 | `sso.json` | `python3 platform/bulk/build_sso.py` |
 | `subsidence.json` | `python3 platform/bulk/build_subsidence.py` |
 | `subsidence_wells.json` | `python3 platform/bulk/build_subsidence_wells.py` |
 | `swp_2027.json` | `python3 platform/bulk/build_swp_workbook.py --cycle 2027` |
+| `uic_wells.json.gz` | `python3 platform/bulk/build_uic.py` |
 | `usgs_aquifer_codes.json` | `python3 platform/bulk/build_usgs_aquifer_codes.py` |
 | `usgs_gwlevels.json` | `python3 platform/bulk/build_usgs_gwlevels.py` |
 | `usgs_spring_measurements.json.gz` | `python3 platform/bulk/build_usgs_spring_measurements.py` |

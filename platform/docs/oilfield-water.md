@@ -15,6 +15,10 @@ holder or operator is carried; Acre never promises water. Nothing here feeds the
 | oilfield demand (`oilfield_demand`) | `platform/etl/oilfielddemand.py` | TWDB's mining pumpage by aquifer (latest year, ten years earlier, peak), mining use split into groundwater, surface water and reuse with its share of the county's use, the 2027 plan's mining group demand and need, the MAG of the aquifers mining drew from | no driller's report filed for oilfield supply names the county (there TWDB's mining category is quarrying, and "oilfield" would misname it) |
 | oilfield water quality (`oilfield_water_quality`) | `platform/etl/oilfieldquality.py` | groundwater contamination cases the Railroad Commission reported within 1 and 2 mi, counted by the brine and hydrocarbon words in what was found; TCEQ-mapped outfalls within 5 mi whose ICIS-NPDES record carries an oil and gas SIC code (1311, 1381, 1382, 1389) | neither is near and the county holds neither |
 | brackish band (`brackish_band`) | `platform/etl/brackishband.py` | TWDB's slightly and moderately saline classes (1,000–9,999 mg/L): the band in the zone ladders within 5 mi with its depth and unit, the nearest laboratory analysis and log-interpreted TDS in it (kept apart by name), and a designated BGPZ under the centroid | BRACS holds nothing within 5 mi |
+| disposal wells (`disposal_wells`, extended) | `platform/etl/uic.py` | the Commission's UIC records for the disposal wells within 5 mi: how many W-14 and H-1, how many active and reporting, the barrels reported in the H-10 window, and the nearest active well's permitted bbl/day, psi and interval beside what it reported — the ratio named a report against a permit, never spare capacity | no disposal well within 5 mi |
+| earthquakes (`seismicity`) | `platform/etl/seismicity.py` | earthquakes ComCat locates within 25 km (TexNet among its contributors): how many, how many since 2017, the largest and latest, how many of M3 or more, the nearest M3+ within 100 km; an absence is said | no point |
+| seismic response area (`seismic_response_area`) | `platform/etl/seismicity.py` | inside which of RRC's three Seismic Response Areas and which ring, or how far outside the nearest one's outermost ring | more than 25 km outside every area |
+| disposal-site screen (`swd_screen`) | `platform/etl/swdscreen.py` | what review a new disposal well here would meet under RRC's 2025 Permian guidelines (`data/water/rrc_swd_rules.yaml`): the county's RRC district, a Seismic Response Area ring, the earthquakes within 25 km against the guidelines' 9.08–25 km seismic-review band, what nearby disposal wells reported, and the half-mile wellbore review it cannot yet answer | outside RRC Districts 7C, 8 and 8A |
 
 Each reaches the map popup (`platform/app/index.html`), the leads export (`export_leads.py`) and the portal's water
 section (`portal/app.py`). The developer presentation (`portal/present.py`) drops the three oilfield rows by key and
@@ -43,18 +47,28 @@ schedule or Barton Springs/Edwards Aquifer CD's interim permitting order. `platf
 by the layer's own row (SHORTNAM and DISTNAME) and by writing out the suffixes SHORTNAM abbreviates; all 71 rules
 districts, all 25 schedule districts and the one recorded order now resolve, one to one. No partial match was added.
 
+## New sources built (oilfield-water-new-sources.md)
+
+| § | Source | Status |
+|---|---|---|
+| 1 | RRC injection and wellbore datasets | **built for the UIC well location and H-10 tables** — `build_uic.py` → `data/water/uic_wells.json.gz` (126,780 UIC numbers; the H-10 window chosen from the data, August 2024 to July 2025 as read). Casing, plugging, bottom location and the pressure-test tables are still to pull |
+| 2 | TexNet Injection Volume Reporting Tool | **blocked here**: the host fails TLS verification from this environment and verification is not turned off; try from the `acre-work` VM |
+| 3 | Earthquakes | **built** from USGS ComCat (TexNet's catalogue among its contributors) — `build_seismicity.py` → `data/water/seismicity.json.gz` (42,520 events within 25 km of Texas) |
+| 4 | Seismic Response Areas | **built** from RRC's own shapefiles for all three areas — `build_sra.py` → `data/overlays/sra.geojson` |
+| 5 | 2025 Permian disposal-well rules | **encoded** in `data/water/rrc_swd_rules.yaml` from the May 15, 2025 notice to operators and the Permian Basin Disposal Well Review page, each value quoted; the volume score table, the area response plans and the 2023 monitoring notices are listed as not read. The `swd_screen` row reads it; each county's RRC district comes from the Commission's own UIC records |
+
 ## Still to do
 
 - **Held-data item 4**: the district rules' oilfield provisions (above).
-- **New sources** (`oilfield-water-new-sources.md`): RRC UIC, H-10, casing and plugging through the Texas Open Data
-  Portal; TexNet seismicity and the Seismic Response Areas; the 2025 Permian disposal rules as a screen; FracFocus
-  (its terms read and recorded first); RRC bulk wells and permits; USGS produced-water chemistry; the TCEQ
-  produced-water permit watch list. The large pulls suit the `acre-work` VM (`platform/docs/google-cloud.md`) once it
-  is connected.
+- **New sources** (`oilfield-water-new-sources.md`): RRC casing, plugging and bottom-location tables and the
+  pressure-test results — and with RRC's well records (§7), the half-mile old-wellbore count the disposal-site screen
+  cannot yet give; each Seismic Response Area's response plan, so the screen can say what a ring limits; FracFocus (its terms read and recorded first); RRC bulk wells and permits; USGS
+  produced-water chemistry; the TCEQ produced-water permit watch list. The large pulls suit the `acre-work` VM
+  (`platform/docs/google-cloud.md`) once it is connected.
 - **The oilfield lens** proposed at the end of the new-sources plan, which would combine these rows; it stays out of
   the Readiness Water score.
 
-## What the new-sources routes look like (checked 2026-10-29, nothing pulled yet)
+## What the new-sources routes look like (checked 2026-10-29; the UIC tables, earthquakes and SRAs since built, above)
 
 - **RRC datasets: the host is data.texas.gov.** The ids in data.gov's harvest answer there (`/api/views/<id>.json`, SODA
   at `/resource/<id>.json`, no login); data.austintexas.gov only redirects. The older copies (`t9ai-tqhm`,

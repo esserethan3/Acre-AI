@@ -49,6 +49,8 @@ datasets:
   desal_plants:          {state: NOT_APPLICABLE, why: "59 plants exist in Texas and the other 211 counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement."}
   desal_plants_operating: {state: NOT_APPLICABLE, why: "52 of the 59 are operating; the rest are idle and the clause names the status, because it is what decides whether a plant is evidence of anything"}
   disposal_wells:        {state: NOT_APPLICABLE, why: "injection wells follow oil and gas activity; a county without production has none"}
+  uic_disposal_wells:    {state: NOT_APPLICABLE, why: "34,996 located disposal wells (W-14 into a nonproductive zone, H-1 into a productive one) in the Commission's UIC records, in 215 counties; disposal follows oil and gas activity, and a county without production has none. Closes the disposal-wells line (uic.py)"}
+  uic_disposal_reporting: {state: NOT_APPLICABLE, why: "10,599 of them reported on Form H-10 in the store's twelve-month window, in 202 counties; a disposal well not reporting is plugged, inactive or late, which the line says per well, and no report is never a zero"}
   district_atlas_contours:
     state: PARTIAL
     gap: acquisition
@@ -271,6 +273,8 @@ datasets:
   drought_D2_quarter_of_weeks:   {state: MEASURE, why: "95 counties spent a quarter of the record in severe drought or worse. That is the RESULT. The other 159 are drier-record counties, not missing ones"}
   gauges_trend_fitted:           {state: MEASURE, why: "a gauge earns a slope only with enough years; 152 counties have one that does"}
   oilfield_supply_reports:       {state: MEASURE, why: "40,978 drillers' reports in 206 counties say where water was sought for rigs and fracs (TWDB ProposedUse Rig Supply and Fracking Supply), 2000 on. The count is the finding — where oilfield water was drawn — not coverage: a county without one had no such well reported, and the digitised record begins in 2000. Rendered on the oilfield supply wells line (oilfieldsupply.py)"}
+  earthquakes_located:           {state: MEASURE, why: "41,441 earthquakes located inside Texas counties (42,520 within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding — Culberson 16,820, Reeves 5,586 and Martin 5,292, then Frio, Karnes and Howard — not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)"}
+  earthquakes_m3:                {state: MEASURE, why: "1,367 of them of M3 or more, in 69 counties; a county without one had none that size located. A count, not a hazard rating"}
   og_coded_outfalls:             {state: MEASURE, why: "38 TCEQ-mapped outfalls under 14 permits in 9 counties carry one of the four oil and gas SIC codes on their ICIS-NPDES record. The number is the finding — how few mapped discharge permits are classed as oil and gas facilities — not a gap: most produced water in Texas is injected or recycled rather than discharged, which the disposal-well and water-use rows carry. Rendered on the oilfield water quality line"}
   gauges_trend_detectable:       {state: MEASURE, why: "17 counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 237 as a gap would recast a null result as missing data"}
   soil_units_with_water_table:   {state: MEASURE, why: "214 counties hold a map unit with a seasonal water table inside the described profile; in the others SSURGO records none, which is a soil fact"}
@@ -1609,6 +1613,9 @@ overlays:
     - school_districts
     - zoning
   water:
+    sra:
+      state: NOT_APPLICABLE
+      why: "The Railroad Commission's three Seismic Response Areas, where it manages disposal-well injection after earthquakes — Northern Culberson-Reeves, Gardendale and Stanton. A point outside them has nothing to record; within 25 km of one the line says how far outside it lies."
     aquifers:
       state: COMPLETE
       why: "TWDB's major-aquifer delineation, 134 polygons. Which major aquifer, if any, lies under a point."

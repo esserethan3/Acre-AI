@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-10-29",
-  "datasets": 118,
+  "datasets": 122,
   "by_state": {
-   "NOT_APPLICABLE": 43,
-   "MEASURE": 35,
+   "NOT_APPLICABLE": 45,
+   "MEASURE": 37,
    "COMPLETE": 23,
    "PARTIAL": 17
   },
-  "stores_on_disk": 124,
+  "stores_on_disk": 127,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -29,8 +29,13 @@
   },
   "rendered_is_measured_not_claimed": "A store reaches a reader when its filename appears in a module: under platform/etl or platform/portal it is read at RENDER time and put on a line; under platform/bulk it is read by a pass that STAMPS parcel fields the render modules then read, which is one step further back but still reaches a person. Only neither is a gap. 'We built it' and 'a reader can see it' are different claims and only the second puts a number in front of somebody. The first cut of this scanned the render directories alone and reported gwdb_wells \u2014 the spine of the groundwater layer \u2014 as read by nothing, which is the very error this page exists to prevent, made by this page's own builder.",
   "datasets_reaching_no_reader": [],
-  "water_data_outside_data_water": 10,
+  "water_data_outside_data_water": 11,
   "declared_but_not_on_disk": {
+   "stores": [],
+   "overlays": []
+  },
+  "carried_from_a_full_build": {
+   "inventory_built": "2026-09-22",
    "stores": [
     "wells/wells.json"
    ],
@@ -38,10 +43,11 @@
     "districts",
     "protected_areas",
     "zoning"
-   ]
+   ],
+   "how": "built on a checkout that lacks these gitignored files; each estate row was written from its declaration and from the code that reads it, as a full build writes it, and the last full build listed every one as present"
   },
   "absence_here_is_not_rot": "Most of this estate is gitignored on purpose \u2014 the GWDB parquet, the 191 MB well register and three of the overlays \u2014 so a checkout without the data legitimately holds four of the ten files and thirty of the thirty-three overlays. A declaration whose file is not present is therefore recorded rather than refused; refusing on it made this builder unrunnable wherever the data does not live. What still refuses is the direction that can hide something: a file PRESENT with no declaration, and an overlay PRESENT that is classified neither way. This list is empty in the committed gaps.json, which is built where the whole estate is on disk, and that is what shows nothing has rotted.",
-  "water_overlays": 23,
+  "water_overlays": 24,
   "overlays_not_water": 11,
   "the_scope_of_this_page": "Every water dataset held, wherever it lives. The datasets table is the county coverage matrix, whose stores are data/water/*.json. Water data also sits in data/mag/ (the modeled available groundwater, a CSV), data/gwdb/ (the observation store, parquet), data/wells/, data/pws/ and the shared overlay directory, and those are enumerated separately below. The first version of this page had only the matrix and so published a dataset count that silently excluded the modeled available groundwater \u2014 acquired, parsed and rendered on the groundwater-planning line the whole time. Nothing in the page disclosed the limit, which is what made it a defect rather than a scope. Each of those directories is now read off disk and every file in it must be declared.",
   "overlay_reach_is_not_measured": "Overlays.where(lat, lon) returns hits from every layer in the directory without naming any of them, so a layer can be read by a module whose source never mentions it; and the layer names are ordinary words, so searching for the name finds text that is not a read. Both errors point the same way \u2014 towards claiming reach that was not established \u2014 so overlay reach is left unmeasured and said to be, rather than guessed.",
@@ -1098,6 +1104,84 @@
     "aquifergeology.py",
     "brackishband.py",
     "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "earthquakes_located",
+   "label": "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
+   "store": "seismicity.json.gz",
+   "counties": 110,
+   "records": 41441,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "41,441 earthquakes located inside Texas counties (42,520 within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding \u2014 Culberson 16,820, Reeves 5,586 and Martin 5,292, then Frio, Karnes and Howard \u2014 not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)",
+   "next": null,
+   "rendered_by": [
+    "seismicity.py",
+    "sitelines.py",
+    "swdscreen.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "earthquakes_m3",
+   "label": "of those, of magnitude 3 or more",
+   "store": "seismicity.json.gz",
+   "counties": 69,
+   "records": 1367,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "1,367 of them of M3 or more, in 69 counties; a county without one had none that size located. A count, not a hazard rating",
+   "next": null,
+   "rendered_by": [
+    "seismicity.py",
+    "sitelines.py",
+    "swdscreen.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "uic_disposal_wells",
+   "label": "disposal wells in the Commission's UIC records (type 1, W-14 into a nonproductive zone; type 2, H-1 into a productive zone)",
+   "store": "uic_wells.json.gz",
+   "counties": 215,
+   "records": 34996,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "34,996 located disposal wells (W-14 into a nonproductive zone, H-1 into a productive one) in the Commission's UIC records, in 215 counties; disposal follows oil and gas activity, and a county without production has none. Closes the disposal-wells line (uic.py)",
+   "next": null,
+   "rendered_by": [
+    "swdscreen.py",
+    "uic.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "uic_disposal_reporting",
+   "label": "of those, reporting on Form H-10 in the store's twelve-month window",
+   "store": "uic_wells.json.gz",
+   "counties": 202,
+   "records": 10599,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "10,599 of them reported on Form H-10 in the store's twelve-month window, in 202 counties; a disposal well not reporting is plugged, inactive or late, which the line says per well, and no report is never a zero",
+   "next": null,
+   "rendered_by": [
+    "swdscreen.py",
+    "uic.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -2503,6 +2587,19 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true
+  },
+  {
+   "path": "data/wells/wells.json",
+   "in_the_county_matrix_as": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "TWDB's Submitted Driller's Reports: 837,503 wells (pulled 2026-09-18), of which 588,336 carry a well report with no plugging report, 122,093 carry both and 127,074 are plugging reports with no matching well report. Completion dates run 1901 to 2026 and 127,074 records carry none. A driller's report is evidence that somebody drilled to a stated depth for a stated use on a stated date \u2014 not that a well exists on the ground today or still produces. wellstatus_bulk.py reads it to stamp the parcel; owner name and street address are withheld at ingestion. It is keyed by well, not by county.\n",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "wellstatus_bulk.py"
+   ],
+   "reaches_a_reader": true
   }
  ],
  "water_overlays": [
@@ -2637,6 +2734,13 @@
    "state": "COMPLETE",
    "gap": null,
    "why": "The 16 regional water planning areas. The state water plan's demands, needs, strategies and projects are organised by this unit.",
+   "next": null
+  },
+  {
+   "layer": "sra",
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "The Railroad Commission's three Seismic Response Areas, where it manages disposal-well injection after earthquakes \u2014 Northern Culberson-Reeves, Gardendale and Stanton. A point outside them has nothing to record; within 25 km of one the line says how far outside it lies.",
    "next": null
   },
   {

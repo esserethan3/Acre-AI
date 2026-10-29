@@ -1,0 +1,59 @@
+{
+ "version": "rrc-sra-1",
+ "source": "Railroad Commission of Texas \u2014 Seismicity Response page, Seismic Response Area shapefiles",
+ "source_page": "https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/injection-storage-permits/oil-and-gas-waste-disposal/injection-disposal-permit-procedures/seismicity-review/seismicity-response/",
+ "retrieved": "2026-10-29",
+ "features": 10,
+ "areas": [
+  {
+   "area": "Northern Culberson-Reeves",
+   "url": "https://www.rrc.texas.gov/media/nahnjcrr/shapefiles-of-the-ncr-sra-dec-2022.zip",
+   "label": "Shapefiles of the NCR SRA (revised boundaries, December 2022)",
+   "bytes": 12755,
+   "sha256": "3fec492f395534a5a37863c034966d97b3621af3d50d0e679fa858ee593474d7",
+   "rings_km": [
+    4.5,
+    9.0,
+    15.0,
+    25.0
+   ]
+  },
+  {
+   "area": "Gardendale",
+   "url": "https://www.rrc.texas.gov/media/qkqpeuhi/shapefiles-gardendale-sra-12-18-2022.zip",
+   "label": "Shapefile of the Gardendale SRA (December 18, 2022)",
+   "bytes": 11456,
+   "sha256": "341f19db887d3bca3a3f861f7428ad0773041944d34b569b621ee32ab1c6a6f8",
+   "rings_km": [
+    4.5,
+    9.0,
+    15.0,
+    25.0
+   ]
+  },
+  {
+   "area": "Stanton",
+   "url": "https://www.rrc.texas.gov/media/3yqfeprv/stanton-sra-shapefiles.zip",
+   "label": "Shapefiles of the Stanton SRA (January 2022; the 2024 plan update is published only as a map)",
+   "bytes": 16359,
+   "sha256": "f7322ff51d20275c04d6dc107563e9642e7a9b6d7b143f1cd723dddc3ad80849",
+   "rings_km": [
+    4.5,
+    9.0
+   ]
+  }
+ ],
+ "crs_in_source": [
+  "NAD27 / Shackleford"
+ ],
+ "transformation": {
+  "NAD27 / Shackleford": "Inverse of Shackleford + NAD27 to WGS 84 (6) + axis order change (2D) (stated accuracy 7 m)"
+ },
+ "kinds": {
+  "response area": "a ring the Commission's response plan names as part of the Seismic Response Area",
+  "investigation region": "Gardendale's 15 and 25 km rings, which its files label a Seismic Investigation Region"
+ },
+ "labels_verbatim": "each ring's label is RRC's own text, typing slips included (INVESTIGARION, JAN 2222)",
+ "stanton_vintage": "Stanton's shapefile is the January 2022 one (4.5 and 9 km rings); the April 2024 update to its operator-led response plan is published as a map, not a shapefile",
+ "note": "where the Commission's seismic response reaches, ring by ring; not a hazard rating, an attribution of any earthquake to injection, or anything measured at a parcel. The rings' operating limits live in the response plans and are not encoded here. Read at render time by seismicarea.py"
+}

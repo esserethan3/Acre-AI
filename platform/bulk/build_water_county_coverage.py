@@ -128,6 +128,12 @@ DATASETS = (   # key, label, store file, how the county is found
      "(slightly or moderately saline)", "bracs.json", "county field, else point"),
     ("brackish_band_tds_wells", "BRACS GIS wells with a measured or log-interpreted TDS in the 1,000–9,999 mg/L band",
      "bracs_geology.json", "county field, else point"),
+    ("earthquakes_located", "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
+     "seismicity.json.gz", "point"),
+    ("earthquakes_m3", "of those, of magnitude 3 or more", "seismicity.json.gz", "point"),
+    ("uic_disposal_wells", "disposal wells in the Commission's UIC records (type 1, W-14 into a nonproductive zone; type 2, H-1 "
+     "into a productive zone)", "uic_wells.json.gz", "point"),
+    ("uic_disposal_reporting", "of those, reporting on Form H-10 in the store's twelve-month window", "uic_wells.json.gz", "point"),
     ("disposal_wells", "RRC disposal wells", "disposal_wells.json", "point"),
     ("dfc", "adopted DFC records naming the county", "dfc_2021.json", "county keys"),
     ("dfc_via_district", "counties reached only through the district crosswalk", "dfc_2021.json", "county keys"),
@@ -596,6 +602,23 @@ def count(cs: Counties) -> tuple[dict, dict]:
         for i in hit:
             w = wells.get(i) or {}
             add("brackish_band_tds_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
+    d = _load("uic_wells.json.gz")
+    for w in (d or {}).get("wells", []):
+        if w[2] in (1, 2):
+            n = cs.at(w[12], w[13]) if w[12] is not None else None
+            add("uic_disposal_wells", n)
+            if w[15]:
+                add("uic_disposal_reporting", n)
+    if not d:
+        notes["uic_disposal_wells"] = "store absent"
+    d = _load("seismicity.json.gz")
+    for e in (d or {}).get("events", []):
+        n = cs.at(e[2], e[3])
+        add("earthquakes_located", n)
+        if (e[5] or 0) >= 3.0:
+            add("earthquakes_m3", n)
+    if not d:
+        notes["earthquakes_located"] = "store absent"
     d = _load("disposal_wells.json")
     for w in (d or {}).get("wells", []):
         add("disposal_wells", cs.at(w.get("lat"), w.get("lon")))

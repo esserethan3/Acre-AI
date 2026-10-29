@@ -195,7 +195,7 @@ def overlay_names() -> list:
     return sorted(n[:-len(".geojson")] for n in os.listdir(OVERLAYS) if n.endswith(".geojson"))
 
 
-def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
+def build(out_md: str = OUT_MD, out_json: str = OUT_JSON, carry_from: str | None = None) -> dict:
     import yaml
     with open(DECL, encoding="utf-8") as fh:
         decl = yaml.safe_load(fh) or {}
@@ -254,6 +254,22 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
     # instead, and the committed gaps.json -- built where the data does live --
     # is what carries the empty list that proves nothing has rotted.
     estate_absent = sorted(k for k in estate if k not in set(on_disk))
+    # A PARTIAL CHECKOUT CAN STILL WRITE THE FULL INVENTORY'S ROWS. An estate row is built from the file's
+    # declaration and from the code that reads it — never from the file's contents — so a machine that lacks a
+    # gitignored file can write the row a full build would. --carry-absent-from names the last inventory built where
+    # the whole estate WAS on disk; a file it held and this machine lacks is written as a full build would write it,
+    # and the meta says which files were carried and from which build, instead of listing them as missing. A prior
+    # inventory that was itself built on a partial estate is refused, so absence cannot launder itself forward.
+    carried_paths, carried_from_built = [], None
+    if carry_from:
+        prior = _load(carry_from)
+        pdna = (prior.get("meta") or {}).get("declared_but_not_on_disk") or {}
+        if pdna.get("stores") or pdna.get("overlays"):
+            raise SystemExit(f"{carry_from} was itself built without the whole estate ({pdna}); carry only from a full build")
+        prior_paths = {e["path"] for e in prior.get("water_data_outside_data_water") or []}
+        carried_paths = [k for k in estate_absent if "data/" + k in prior_paths]
+        estate_absent = [k for k in estate_absent if k not in carried_paths]
+        carried_from_built = (prior.get("meta") or {}).get("built")
     for k, d in estate.items():
         if d.get("state") not in STATES:
             raise SystemExit(f"{k}: state {d.get('state')!r} is not one of {STATES}")
@@ -277,6 +293,8 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
             "not say whether they are water layers. Put each under overlays.water with a state, "
             f"or name it under overlays.not_water — {', '.join(unclassified)}")
     overlays_absent = sorted(n for n in list(ov_water) + list(ov_not) if n not in ov_disk)
+    carried_overlays = overlays_absent if carry_from else []      # a full build held every one; their rows are declarations
+    overlays_absent = [] if carry_from else overlays_absent
     for k, d in ov_water.items():
         if d.get("state") not in STATES:
             raise SystemExit(f"overlay {k}: state {d.get('state')!r} is not one of {STATES}")
@@ -298,7 +316,7 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
     names = set(water_store_names())
     for r in rows:
         names.add((r.get("store") or "").split(" via ")[0].split("/")[-1])
-    for f in on_disk:
+    for f in list(on_disk) + carried_paths:
         names.add(f.split("/")[-1])              # modules name the file, not its directory
     names.discard("")
     rend = readers_of(sorted(names))
@@ -369,7 +387,7 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
     # The estate outside data/water/, measured the same way as everything else:
     # reach by filename, state by declaration.
     estate_rows = []
-    for f in sorted(set(on_disk)):
+    for f in sorted(set(on_disk) | set(carried_paths)):
         base = f.split("/")[-1]
         rd = rend.get(base, {"render": [], "stamp": []})
         d = estate.get(f)
@@ -427,6 +445,11 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
         "datasets_reaching_no_reader": sorted(r["key"] for r in out_rows if not r["reaches_a_reader"]),
         "water_data_outside_data_water": len(estate_rows),
         "declared_but_not_on_disk": {"stores": estate_absent, "overlays": overlays_absent},
+        **({"carried_from_a_full_build": {
+            "inventory_built": carried_from_built, "stores": carried_paths, "overlays": carried_overlays,
+            "how": ("built on a checkout that lacks these gitignored files; each estate row was written from its "
+                    "declaration and from the code that reads it, as a full build writes it, and the last full "
+                    "build listed every one as present")}} if carry_from else {}),
         "absence_here_is_not_rot": (
             "Most of this estate is gitignored on purpose — the GWDB parquet, the 191 MB well register and "
             "three of the overlays — so a checkout without the data legitimately holds four of the ten files "
@@ -518,6 +541,10 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
         reach = rb or (f"{sb} (stamps the parcel)" if sb else "**nothing reads it**")
         L.append(f"| `{e['path']}` | {e['state']} | {via} | {reach} | {_cell(e['why'])} |")
     L.append("")
+    cf = m.get("carried_from_a_full_build")
+    if cf:
+        L.append(f"Built on a checkout without {', '.join(f'`{x}`' for x in cf['stores'] + cf['overlays'])}: "
+                 f"{_cell(cf['how'])} (the last full build: {cf['inventory_built']}).\n")
     L.append("## The water overlays\n")
     L.append(_cell(m["overlay_reach_is_not_measured"]) + "\n")
     L.append("| layer | state | what it is |")
@@ -605,12 +632,14 @@ def main() -> None:
     ap.add_argument("--out-md", default=OUT_MD)
     ap.add_argument("--out-json", default=OUT_JSON)
     ap.add_argument("--amend-overlay", metavar="LAYER", help="add one declared overlay's row to the committed inventory without rebuilding it")
+    ap.add_argument("--carry-absent-from", metavar="GAPS_JSON",
+                    help="the last gaps.json built on the whole estate: rows for declared files this checkout lacks are written as a full build would")
     a = ap.parse_args()
     if a.amend_overlay:
         r = amend_overlay(a.amend_overlay, a.out_md, a.out_json)
         print(f"amended {a.out_json} and {a.out_md}: overlay {r['layer']} {r['state']}")
         return
-    build(a.out_md, a.out_json)
+    build(a.out_md, a.out_json, carry_from=a.carry_absent_from)
 
 
 if __name__ == "__main__":

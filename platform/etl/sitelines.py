@@ -65,6 +65,9 @@ import oilfieldsupply                                                     # noqa
 import oilfielddemand                                                     # noqa: E402
 import oilfieldquality                                                    # noqa: E402
 import brackishband                                                       # noqa: E402
+import seismicity                                                         # noqa: E402
+import uic                                                                # noqa: E402
+import swdscreen                                                          # noqa: E402
 import sso as _sso
 import npdes                                                               # noqa: E402
 import dmrflow                                                             # noqa: E402
@@ -2771,9 +2774,13 @@ def disposal_wells_line(r: dict) -> str | None:
     extra = ""
     if com and com["well"] is not w:
         extra = f"; nearest commercial disposal facility point {_dist(com['m'])}"
+    # And what the Commission's UIC records say about the disposal wells among them (uic.py: permit type, permitted
+    # volume, pressure and interval, and what each reported on Form H-10) — the record the map leaves out.
+    rec = uic.clause(lat, lon)
     return (f"disposal wells: nearest RRC-mapped {kind} point {_dist(m)}{where} (API {disposal.api_text(w.get('api'))}; {counts}){extra} "
-            f"(RRC public viewer, read {vint}) — the Commission's map carries the API number and location only, not status, interval or volumes; "
-            "the UIC permit record says those, and nearness is not a finding about the parcel's groundwater")
+            f"(RRC public viewer, read {vint}) — the Commission's map carries the API number and location only, not status, interval or volumes"
+            + (rec if rec else "; the UIC permit record says those")
+            + "; nearness is not a finding about the parcel's groundwater")
 
 
 def pws_sources_line(r: dict) -> str | None:
@@ -3172,6 +3179,40 @@ def brackish_band_line(r: dict) -> str | None:
     return brackishband.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
 
 
+def seismicity_line(r: dict) -> str | None:
+    """Earthquakes USGS ComCat locates near the centroid — TexNet's catalogue
+    among its contributors (seismicity.py over data/water/seismicity.json.gz,
+    read at render time from location.lat, location.lon; the county named
+    from parcel.county): how many within 25 km, the largest and the latest,
+    how many of M3 or more, and the nearest M3+ within 100 km. A measured
+    absence is said too. A catalogue of located events — not a hazard
+    rating, a ground-motion estimate or an attribution of any event to a
+    cause; before 2017 it holds mostly the larger events."""
+    return seismicity.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
+
+
+def seismic_response_area_line(r: dict) -> str | None:
+    """Whether the centroid lies inside one of the Railroad Commission's
+    three Seismic Response Areas, and inside which of its rings
+    (seismicity.sra_clause over data/overlays/sra.geojson, read at render time
+    from location.lat, location.lon), or how far outside the nearest one's
+    outermost ring it lies, within 25 km. Where the Commission manages
+    disposal-well injection after earthquakes; silent farther away."""
+    return seismicity.sra_clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def swd_screen_line(r: dict) -> str | None:
+    """The disposal-site screen (swdscreen.py, read at render time from
+    location.lat, location.lon and parcel.county): what review a new
+    saltwater disposal well here would meet under the Railroad Commission's
+    2025 Permian guidelines (rrc_swd_rules.yaml) — the county's RRC district,
+    a Seismic Response Area and the earthquakes within 25 km, what the
+    disposal wells within 5 mi reported, and the half-mile wellbore review it
+    cannot yet answer. Silent outside Districts 7C, 8 and 8A; never whether a
+    permit would be granted."""
+    return swdscreen.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
+
+
 def gam_line(r: dict) -> str | None:
     """TWDB's groundwater availability model area holding the centroid
     (data/overlays/gam_boundaries, read at render time from location.lat,
@@ -3548,6 +3589,9 @@ LINES = {
     "oilfield_demand": oilfield_demand_line,
     "oilfield_water_quality": oilfield_water_quality_line,
     "brackish_band": brackish_band_line,
+    "seismicity": seismicity_line,
+    "seismic_response_area": seismic_response_area_line,
+    "swd_screen": swd_screen_line,
     "groundwater_model": gam_line,
     "streams": streams_line,
     "habitat": habitat_line,

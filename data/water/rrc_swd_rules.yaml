@@ -1,0 +1,101 @@
+# The Railroad Commission's guidelines for permitting saltwater disposal wells in the Permian Basin, encoded by hand
+# from the Commission's own documents. Read by platform/etl/swdscreen.py for the disposal-site screen.
+#
+# Every value carries the words it rests on (quote), the document they are in, and the date that document was read.
+# Nothing here is a permit decision or a prediction of one: the guidelines say what an application is reviewed
+# against, and the Commission decides each application on its own record. A value whose source was not read here is
+# not encoded; it is listed under not_read_here.
+as_of: "2026-10-29"
+documents:
+  nto_2025_05_15:
+    title: "Notice to Operators — New Guidelines for Permitting Saltwater Disposal Wells in the Permian Basin"
+    date: "2025-05-15"
+    url: "https://rrc.texas.gov/media/a5rlopdp/051525-nto-permian-swd-guidelines.pdf"
+    read_on: "2026-10-29"
+  pb_review_page:
+    title: "Permian Basin Disposal Well Review (Injection-Disposal Permit Procedures)"
+    date: "undated web page; read as published"
+    url: "https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/injection-storage-permits/oil-and-gas-waste-disposal/injection-disposal-permit-procedures/pb-disposal-review/"
+    read_on: "2026-10-29"
+  seismicity_response_page:
+    title: "Seismicity Response (Seismicity Review)"
+    date: "undated web page; the area shapefiles it links are dated December 2022 (NCR, Gardendale) and January 2022 (Stanton)"
+    url: "https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/injection-storage-permits/oil-and-gas-waste-disposal/injection-disposal-permit-procedures/seismicity-review/seismicity-response/"
+    read_on: "2026-10-29"
+rules:
+  effective:
+    value: "2025-06-01"
+    quote: "Beginning June 1, 2025, applications for new and amended saltwater disposal well permits in the Permian Basin will be evaluated based on new guidelines for permitting disposal wells."
+    document: nto_2025_05_15
+  permian_districts:
+    value: ["7C", "8", "8A"]
+    quote: "The Permian Basin includes all counties in Railroad Commission Districts 7C, 8, and 8A."
+    document: nto_2025_05_15
+  applies_to:
+    value: "every disposal well application in Districts 7C, 8A and 08, into productive and non-productive formations alike; not waterflood, other enhanced recovery, pressure maintenance or storage wells"
+    quote: "All disposal well applications in Districts 7C, 8A, and 08 will undergo a Permian Basin Disposal Well Review. Injection wells that are not for oil and gas waste disposal, for example, injections wells for waterflood, other enhanced recovery, pressure maintenance, or storage are not part of this review."
+    document: pb_review_page
+  why:
+    value: "large historical and current disposal, raised reservoir pressure in disposal formations, and dense historical drilling through them"
+    quote: "Such conditions exist in the Permian Basin from (1) large historical and current rates of saltwater disposal; (2) increased reservoir pressure in disposal formations; and (3) dense historical oil and gas development with numerous wellbore penetrations of active disposal formations."
+    document: nto_2025_05_15
+  area_of_review_half_mile:
+    value_mi: 0.5
+    value: "zonal isolation: casing and cementing for every well penetrating the ½ mile; competent cement across the injection interval in each; annular cement and plugs in every inactive well; a well without documentation is not compliant"
+    quote: "The ½-mile review will focus on zonal isolation via wellbore penetrations. For all penetrating wells in the ½-mile radius, casing and cementing information are required to assist the Commission in determining that fluids will not escape the injection interval. Competent cement is required across the injection interval in all wells within ½ mile from the proposed disposal well. All inactive wells require annular cement, and wellbore plugs to prevent fluids from reaching the Base of Usable Quality Water (BUQW). Wells without proper documentation are considered 'not compliant' with the isolation requirements of this ½-mile portion of the AOR."
+    document: pb_review_page
+  area_of_review_two_miles:
+    value_mi: 2
+    value: "unknown or orphaned wells; present and unremedied, they cut the permitted surface pressure rather than deny the application outright"
+    quote: "The 2-mile AOR will focus on unknown (i.e., no well data available) or orphaned wells. If present, these wells will result in a deduction of the permit's MSIP but will not necessarily be cause for denial of the application, unless conditions exist which the Commission cannot find injectate will be confined to the permitted interval."
+    document: pb_review_page
+  msip_deduction_psi_per_ft:
+    value: 0.05
+    quote: "If unknown wells, unplugged and inactive wells, or orphaned wells exist in the 2-mile AOR (but outside the 1/2-mile AOR) and are not remedied, then a 0.05 psi/ft penalty is deducted from the output of the MSIP gradient calculation."
+    document: pb_review_page
+  msip_administrative_ceiling_psi_per_ft:
+    value: 0.50
+    quote: "No MSIP gradients greater than 0.50 psi/ft will be granted administratively."
+    document: pb_review_page
+  msip_method:
+    value: "from the least principal stresses (fracture gradients) of the confining intervals and the injection interval"
+    quote: "The MSIP gradient (psi/ft) is determined by using the least of the differences of the upper and lower closure pressure minus the hydraulic pressure (psi) divided by the upper confinement depth (ft)."
+    document: pb_review_page
+  mdiv_method:
+    value: "scored from the initial average reservoir pressure of the proposed location"
+    quote: "Maximum daily injection volume is determined by scoring the initial average reservoir pressure of the proposed location."
+    document: pb_review_page
+    not_read: "the page's table of scores and the daily volumes they give is not in the page's text and was not read here"
+  maximum_injection_rate:
+    value: "the maximum daily volume divided by 1,440 minutes, as an instantaneous limit in barrels per minute"
+    quote: "MDIV divided by 1,440 minutes/day will result in an MIR in barrels/per minute (bbl/min.) that must not be exceeded."
+    document: pb_review_page
+  confining_interval_minimum_ft:
+    value: 25
+    quote: "Confining intervals, above or below, must have a minimum 25 ft of thickness in addition to adequate mechanical properties to be considered confining."
+    document: pb_review_page
+  seismic_review_km:
+    value: [9.08, 25]
+    quote: "Applications within 9.08 km to 25 km of historical seismic events will undergo a seismic review. ... In areas of seismic concern, the permit conditions will be determined according to seismic guidelines, which may include limits on permitted injection volumes."
+    document: pb_review_page
+  special_conditions:
+    value:
+      - "bottomhole pressure measured initially and every year (with an instantaneous shut-in pressure), reported to the TexNet Injection & Pressure Reporting Tool and to UIC"
+      - "daily injection volumes and surface injection pressures, reported monthly to the TexNet tool"
+      - "fracture gradients of the confining and injection intervals, once, before injection"
+      - "a cement bond log on the long string"
+      - "a well log with at least gamma ray, resistivity, porosity and full-waveform acoustic tracks"
+      - "the maximum daily volume as an instantaneous rate limit"
+    quote: "Permits granted after a complete Permian Basin Disposal Well Review will be subject to (but are not limited to) the following special permit conditions"
+    document: pb_review_page
+  seismic_response_areas:
+    value: ["Northern Culberson-Reeves", "Gardendale", "Stanton"]
+    quote: "the Seismicity Response page names these three areas and links their shapefiles and operator-led response plans"
+    document: seismicity_response_page
+    geometry: "data/overlays/sra.geojson (build_sra.py)"
+not_read_here:
+  - "each Seismic Response Area's operator-led response plan, so no area's ring limits are encoded"
+  - "the seismic guidelines the Permian review page links for areas of seismic concern"
+  - "the February 2023 notice on bottomhole pressure monitoring and its December 2023 revision, and the December 2023 notice on daily reporting through TexNet, which the plan cites; the review page's own special conditions carry the TexNet reporting for permits granted under this review"
+  - "the table of reservoir-pressure scores and daily volumes (MDIV) on the review page"
+what_this_is_not: "a permit decision or a forecast of one. The screen built on this file says what review an application at a place would meet, never whether a permit would be granted"

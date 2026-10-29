@@ -76,6 +76,17 @@ def _day(v):
     return None
 
 
+def _same_zip_meta(zip_path: str, out: str) -> dict:
+    """The previous meta, when it describes this very zip (same sha256); {} otherwise."""
+    prev_path = os.path.join(out, "gwdb.meta.json")
+    try:
+        with open(prev_path, encoding="utf-8") as fh:
+            prev = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    return prev if prev.get("zip_sha256") and prev["zip_sha256"] == sha256(zip_path) else {}
+
+
 def _retrieved(zip_path: str, out: str, fetched: dict | None) -> str:
     """When the snapshot being parsed was FETCHED, not when it was re-parsed.
 
@@ -141,6 +152,19 @@ def _rows(z: zipfile.ZipFile, table: str):
             yield r
 
 
+def _data_lines(z: zipfile.ZipFile, *tables: str) -> int:
+    """Non-blank physical lines after the header, summed over the members, counted from the bytes alone.
+
+    Counted without the csv module on purpose: it is the figure the parsed row count must equal, so a reader
+    that swallowed lines (the gwdb-1 fault) shows up as a mismatch on whatever download is current, not
+    against a count frozen from an older night's file."""
+    n = 0
+    for table in tables:
+        with z.open(f"GWDBDownload/{table}.txt") as fh:
+            n += sum(1 for line in fh if line.strip(b"\r\n")) - 1
+    return n
+
+
 def download(dest: str = RAW) -> dict:
     """Fetch the nightly zip with a browser signature; returns what was fetched."""
     import urllib.request
@@ -203,7 +227,8 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
     meta: dict = {"source": "Texas Water Development Board — Groundwater Database (GWDB), Full GWDB Database Download",
                   "source_url": URL, "source_page": PAGE, "update_cadence": "nightly (the page's own statement)",
                   "retrieved": _retrieved(zip_path, out, fetched),
-                  "zip_last_modified": (fetched or {}).get("last_modified"),
+                  "zip_last_modified": ((fetched or {}).get("last_modified") if fetched is not None
+                                        else _same_zip_meta(zip_path, out).get("zip_last_modified")),
                   "zip_sha256": sha256(zip_path), "zip_bytes": os.path.getsize(zip_path),
                   "transformation_version": VERSION,
                   "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
@@ -233,7 +258,8 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
                    "current_quality_well": (r.get("CurrentWaterQualityWell", "").strip().upper() in ("Y", "YES", "TRUE", "1")),
                    "pws_id": r.get("TCEQSourceId", "").strip() or None, "usgs_site": r.get("USGSSiteNumber", "").strip() or None,
                    "drilled": _day(r.get("DrillingEndDate"))})
-    meta["tables"]["wells"] = {"rows": wells.close(), "aquifers": dict(sorted(aquifers.items(), key=lambda kv: -kv[1]))}
+    meta["tables"]["wells"] = {"rows": wells.close(), "source_lines": _data_lines(z, "WellMain"),
+                               "aquifers": dict(sorted(aquifers.items(), key=lambda kv: -kv[1]))}
     print(f"  wells   {meta['tables']['wells']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
 
     # ---- water levels -------------------------------------------------------
@@ -258,7 +284,8 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
                         "publishable": st.lower() == "publishable", "status": st or None,
                         "method": (r.get("MethodOfMeasurement") or "").strip() or None,
                         "questionable": bool((r.get("Remarks") or "").strip()), "agency": (r.get("MeasuringAgency") or "").strip() or None})
-    meta["tables"]["levels"] = {"rows": levels.close(), "date_min": lo, "date_max": hi, "status": statuses,
+    meta["tables"]["levels"] = {"rows": levels.close(), "source_lines": _data_lines(z, *LEVEL_TABLES),
+                                "date_min": lo, "date_max": hi, "status": statuses,
                                 "depth_reference": "DepthFromLSD: feet below land surface; WaterElevation: feet above sea level from LandElevation (method stated per row)",
                                 "questionable": "true where the source's Remarks column explains a reading that may not be the static level"}
     print(f"  levels  {meta['tables']['levels']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
@@ -290,7 +317,8 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
                          "sample_no": (r.get("SampleNumber") or "").strip() or None, "reliability": (r.get("Reliability") or "").strip()[:60] or None,
                          "code": code, "unit": u or None, "flag": fl or None, "value": _f(r.get("ParameterValue")),
                          "plus_minus": _f(r.get("ParameterValuePlusMinus"))})
-    meta["tables"]["quality"] = {"rows": quality.close(), "date_min": lo, "date_max": hi, "parameters": len(params), "flags": flags,
+    meta["tables"]["quality"] = {"rows": quality.close(), "source_lines": _data_lines(z, *QUALITY_TABLES),
+                                 "date_min": lo, "date_max": hi, "parameters": len(params), "flags": flags,
                                  "flag_meaning": "as published: < less than the value (a detection limit, not a concentration), > greater than, estimated, not detected, calculated"}
     with open(os.path.join(out, "parameters.json"), "w", encoding="utf-8") as fh:
         json.dump(dict(sorted(params.items(), key=lambda kv: -kv[1]["rows"])), fh, indent=1)
@@ -310,7 +338,8 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
                    "test_type": (r.get("TestType") or "").strip() or None,
                    "yield_gpm": _f(raw.rstrip("+")), "yield_at_least": raw.endswith("+"),
                    "drawdown_ft": _f(r.get("Drawdown")), "hours": _f(r.get("Hours"))})
-    meta["tables"]["tests"] = {"rows": tests.close(), "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"}
+    meta["tables"]["tests"] = {"rows": tests.close(), "source_lines": _data_lines(z, "WellTest"),
+                               "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"}
     print(f"  tests   {meta['tables']['tests']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
     meta["seconds"] = round(time.time() - t0)
     with open(os.path.join(out, "gwdb.meta.json"), "w", encoding="utf-8") as fh:

@@ -21645,10 +21645,14 @@ check("more fields than the header names" in _raised,
 _gm = json.load(open(os.path.join(_REPO, "data", "gwdb", "gwdb.meta.json"), encoding="utf-8"))
 check(_gm["transformation_version"] == "gwdb-2",
       "  the store carries the bumped transformation version, so a stale parse is visible")
-check(_gm["tables"]["levels"]["rows"] == 2_387_050
-      and _gm["tables"]["wells"]["rows"] == 143_249,
-      f"  levels {_gm['tables']['levels']['rows']:,} and wells {_gm['tables']['wells']['rows']:,} "
-      f"match the source's physical line counts")
+# The line counts are taken from the zip's bytes by the builder itself (build_gwdb._data_lines), so the check holds
+# for whichever night's download is current; it once compared against counts frozen from an older file and failed on
+# every refresh, which hid any new failure behind an expected one.
+_gml = {t: (v.get("rows"), v.get("source_lines")) for t, v in _gm["tables"].items()}
+check(set(_gml) == {"wells", "levels", "quality", "tests"} and all(s and r == s for r, s in _gml.values()),
+      "  every table's row count equals the non-blank data lines of its members in the download parsed "
+      f"(wells {_gml['wells'][0]:,}, levels {_gml['levels'][0]:,}, quality {_gml['quality'][0]:,}, "
+      f"tests {_gml['tests'][0]:,})")
 
 # ---------------------------------------------------------------- a district's own plan settles what the polygon and the publisher's count disagree about
 # Six districts sat unresolved because our boundary intersect and TWDB's own

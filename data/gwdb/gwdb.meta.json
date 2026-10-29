@@ -20,6 +20,7 @@
  "tables": {
   "wells": {
    "rows": 143290,
+   "source_lines": 143290,
    "aquifers": {
     "Gulf Coast": 25324,
     "Ogallala": 21095,
@@ -102,6 +103,7 @@
   },
   "levels": {
    "rows": 2395671,
+   "source_lines": 2395671,
    "date_min": "1895-01-01",
    "date_max": "2026-12-08",
    "status": {
@@ -114,6 +116,7 @@
   },
   "quality": {
    "rows": 2911347,
+   "source_lines": 2911347,
    "date_min": "1896-03-14",
    "date_max": "2026-10-21",
    "parameters": 688,
@@ -130,8 +133,9 @@
   },
   "tests": {
    "rows": 7863,
+   "source_lines": 7863,
    "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"
   }
  },
- "seconds": 42
+ "seconds": 71
 }

@@ -648,10 +648,19 @@ check(_m["parcels_researched"] >= _m["parcels_machine_readable"] >= _m["parcels_
 # passing locally, which is a test asserting about data its environment does
 # not have. It refuses to claim instead, loudly: a note is visible in the run
 # and is not a pass.
+# A working copy can also hold a SAMPLE of the index — a few counties loaded for one piece of work — and then the
+# parcel figures are real numbers that describe the sample, not the state: six counties' 1,508 parcels made
+# machine-readable coverage 4.6% of "parcels" here against 28.4% statewide. The statewide index holds 253 of the
+# 254 counties (parcel_counts), so anything far short of that is noted, not asserted on.
+_m_indexed = sum(1 for v in R.parcel_counts().values() if v)
 if not _m["parcels_measured"]:
     note("parcel weighting not measured here — the parquet index holds licensed parcel data "
          "and is not in the repository, so every parcel figure is zero. The county-weighted "
          "checks above still ran.")
+elif _m_indexed < 250:
+    note(f"parcel weighting not measured here — the parquet index in this working copy holds parcels for "
+         f"{_m_indexed} counties ({_m['acre_parcels']:,} parcels), a sample rather than the statewide index, so "
+         f"its parcel shares describe the sample. The county-weighted checks above still ran.")
 else:
     # This asserted parcels_researched_pct STRICTLY ahead of research_complete_pct,
     # and it failed the moment research completeness reached 254/254 — because

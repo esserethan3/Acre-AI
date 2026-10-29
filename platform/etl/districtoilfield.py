@@ -15,6 +15,7 @@ where the answer carries conditions, a short note in our words:
     YES / NO / REQUIRED / NOT_REQUIRED  the rules answer in their own words
     CONDITIONAL                         they answer, on conditions the note gives
     WITHIN_PERMIT                       export is set inside the district's ordinary permit, not by a permit of its own
+    PROHIBITED                          the rules forbid moving the water out at all (the Edwards Aquifer Authority)
     SILENT                              the rules do not address it in their own words
 
 SILENT IS NOT NO. A question the rules do not address is SILENT: the rules say nothing either way, which is not an
@@ -50,7 +51,8 @@ QUESTIONS = (
      {"REQUIRED": "is required", "NOT_REQUIRED": "is not required", "CONDITIONAL": "is required in the cases the rules name"}),
     ("export_permit_required", "moving the water out of the district",
      {"YES": "needs a permit", "NO": "needs no permit", "CONDITIONAL": "needs a permit, outside the cases the rules except",
-      "WITHIN_PERMIT": "is set inside the district's ordinary permit, not by a permit of its own"}),
+      "WITHIN_PERMIT": "is set inside the district's ordinary permit, not by a permit of its own",
+      "PROHIBITED": "is prohibited by the rules"}),
     ("term_or_temporary_permit", "a short-term permit class", {}),
 )
 WORDS = {k: label for k, label, _v in QUESTIONS}

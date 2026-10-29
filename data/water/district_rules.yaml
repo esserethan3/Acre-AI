@@ -175,8 +175,6 @@ districts:
     exempt_gpm: 17.36
     the_districts_own_conversion: "Rule 3(a) and Rule 6(d) both write the threshold as '25,000 gallons of water per day (17.36 GPM)'. Garza writes 17.36 where Guadalupe and Sandy Land write 17.5 for the same statutory threshold; each district's own figure is kept"
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     counties: "Garza, per the district's TWDB boundary"
     source_title: "Rules of the Garza County Underground Water Conservation District (Rule 6 amended January 25, 2001)"
     source_url: "https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf"
@@ -197,8 +195,6 @@ districts:
     exempt_requires_both: "Rule 8.1(1)(A): a domestic or livestock/poultry well is exempt from permitting only if it is BOTH on a tract larger than 10 acres AND drilled, completed or equipped so as to be incapable of producing more than 25,000 gallons a day. Either limb alone does not exempt"
     min_tract_acres: 10
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     counties_the_rules_name: "Childress, Cottle, Foard, Hardeman, King and Motley — the six on the rulebook's own cover page. The TWDB directory records thirteen counties for this district; the two lists are not reconciled here and the cover page is what the rules themselves say"
     source_title: "Gateway Groundwater Conservation District, District Rules, adopted July 1, 2003, amended September 4, 2025"
     source_url: "http://gatewaygroundwater.com/rules.html"
@@ -216,8 +212,6 @@ districts:
     permits_are_subject_to_the_dfc: "Rule 11(c)-(e): all production permits are issued subject to future changes in the GMA 16 desired future conditions and the modeled available groundwater. The cap is what the rules state today, not a guarantee for the life of a project"
     exempt_gpd: "not read in this pass"
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Rules of the Live Oak Underground Water Conservation District (notice published November 16 and 30, 2011)"
     source_url: "http://louwcd.org/approved-rules.html"
     as_of: "2011-11-30"
@@ -275,8 +269,6 @@ districts:
     spacing: "Rule 12 governs spacing and production together; the spacing distances were not extracted in this pass"
     exempt_gpd: "not read in this pass"
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     the_file_name_is_not_the_document: "the district links this rulebook as 'District Rules revised 11282023', but the document's own adoption history ends at September 13, 2016 (originally adopted November 28, 1994; amended 1998, 2000, 2002, 2009, 2010 and 2016). The as_of below is the document's own latest amendment, not the file name's date"
     source_title: "Rules of the Uvalde County Underground Water Conservation District, adopted November 28, 1994, amended through September 13, 2016"
     source_url: "https://www.uvaldecountyuwcd.org/downloads"
@@ -293,6 +285,31 @@ districts:
     source_url: "https://www.hpwd.org/rules"
     as_of: "2023-11-14"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the High Plains UWCD No. 1, adopted November 14, 2023, effective December 1, 2023
+      source_url: https://www.hpwd.org/files/5fa25ede6/Amended+Rules+by+HB+2443+-+Rules+-+11%7B2%7D15%7B2%7D2023+%28ID+49614%29.pdf
+      source_sha256: d7e2c3cdeba2593eaf4a83b20f5696b69c365425e9f7f249bdd47dcf4e3d060a
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 4.1(b)(2)
+        quote: Drilling a groundwater Well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the Person holding the permit is responsible for drilling and operating the groundwater Well and the Well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, the owner telling the district within 30 days of a change that may end the exemption (4.1(c))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: NOT_REQUIRED
+        rule: Rule 4.2(b)
+        quote: A new Well exempt from permitting may be registered with the District.
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: SILENT
+      term_or_temporary_permit:
+        value: SILENT
   "Sandy Land UWCD":
     production_limit_afy_per_acre: 4.00
     basis: "Rule 6.0(c): 'no well shall be operated such that the total annual production exceeds the following, which are all equivalent: (1) four (4) acre-feet of water per year per contiguous acre owned; (2) 31,033 barrels of water per year per contiguous acre owned; or (3) 1,303,404 gallons of water per year per contiguous acre owned'"
@@ -309,8 +326,6 @@ districts:
     exempt_gpd: 25000
     the_districts_own_conversion: "Rule 3.1 writes the domestic and livestock threshold as 'incapable of producing more than 17.5 gallons per minute or 25,000 gallons of groundwater a day'. Sandy Land writes 17.5 gpm where North Texas writes 17.36 for the same statutory threshold; each district's own figure is kept rather than one recomputed for both"
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     counties: "Yoakum, per the district's TWDB boundary"
     source_title: "Rules of the Sandy Land Underground Water Conservation District, January 1991, amended August 29 2003; December 13 2006; February 8 2007; and December 14 2022"
     source_url: "http://www.sandylandwater.com/wp-content/uploads/2022/12/ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-_FINAL-12-14-22.pdf"
@@ -318,6 +333,38 @@ districts:
     adopted: "1991-01-01"
     as_of: "2022-12-14"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Sandy Land UWCD as amended December 14, 2022, the file the District's resources page links
+      date_note: 'the District moved its files: the address the rules store holds now redirects to a page that answers 404 (it answered 403 when first tried), and the same rules answer at the address the District''s resources page now links'
+      source_url: https://www.sandylandwater.com/hubfs/sandy-land-migration/files/2022/12/ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-_FINAL-12-14-22.pdf?hsLang=en
+      source_sha256: 6d4882ff4a6f18e6c141e72823f5d8a55e03f6fc937111f1af00243f9f3642cc
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.1(a)(2)
+        quote: a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, and lost once the well is used for anything else (3.1(c))
+      frac_supply_requires_permit:
+        value: 'YES'
+        rule: Rule 3.1(b); Rule 5.0(a)
+        quote: A well exempt under Subsection (a)(2) from permitting requirements does not include a well used to supply water for hydraulic fracturing purposes.
+        note: the rig-supply exemption stops short of fracturing, and every well that is not exempt needs a permit (5.0(a))
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.1(d)(1)
+        quote: registered in accordance with these rules
+        note: an exempt well is registered, and its driller files the State Well Report (3.1(e))
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: SILENT
+      term_or_temporary_permit:
+        value: a temporary drilling permit, the signed application itself, good for 90 days, under which the well may produce once its State Well Report is filed until the Board acts on the permit
+        rule: Rule 5.0(d)(1); Rule 7.0(e); Rule 8.0(a)
+        quote: which copy shall serve as the applicant's temporary permit from the District office to drill the well.
   "San Patricio County GCD":
     production_limit_afy_per_acre: 1.25
     basis: "Rule 12(b): 'In no event may a well or well system be operated such that the total annual production exceeds one and one fourth (1.25) acre foot of water per acre owned or operated based on ownership of continguous acres of the surface estate or the contiguous acres of the service area of a Retail Public Utility.' Read against the rendered page image (PDF page 11, printed page 10); the misspelling is the district's"
@@ -329,8 +376,6 @@ districts:
     permits_are_subject_to_the_mag: "Rule 12(c): all production permits are issued subject to future changes mandated by a TWDB determination of the modeled available groundwater in the District"
     exempt_gpd: "not read in this pass"
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "San Patricio County Groundwater Conservation District Rules, December 2016, amended 2026"
     source_url: "http://www.spcgcd.org/rules.html"
     as_of: "2026-01-01"
@@ -362,6 +407,35 @@ districts:
     adopted: "1999-11-09"
     as_of: "2020-02-05"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Lone Wolf GCD District Rules, adopted November 9, 1999 and amended through February 5, 2020, the scan the District's site links
+      date_note: the posted file is a scan with no text layer, read here by local OCR (tesseract 5.3.4), and every quote is checked against that reading
+      source_url: https://lonewolfgwcd.org/wp-content/uploads/2023/10/District-Rules.pdf
+      source_sha256: 54fe8715ca313c4d5f67b755be4ac4505e99ac525143da6e06d01c9355870549
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 5.1(b)
+        quote: The drilling of a water well used solely to supply water for a drilling rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas, provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, and the district may require a permit once the water no longer supplies the rig only
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 5.2
+        quote: Registration is required for all exempt wells (as listed in Rule 5.1) and grandfathered wells in the District, even if these wells do not require a permit.
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 16.1; Rule 16.2
+        quote: the District shall require a permit for the transfer of groundwater out of the District
+        note: for a transfer begun or enlarged after the rule took effect, with an export fee of up to 2.5 cents per thousand gallons or the district's tax-rate equivalent
+      term_or_temporary_permit:
+        value: SILENT
   "North Texas GCD":
     production_limit_afy_per_acre: null
     basis: "Rule 6.1: 'The District shall designate the maximum quantity of groundwater authorized to be produced on an annual basis under each Historic Use Permit and Production Permit issued by the District' under the District Act, Chapter 36, and the Desired Future Conditions established by GMA 8. The quantity is designated PER PERMIT; the rules state no formula from acreage"
@@ -381,6 +455,37 @@ districts:
     adopted: "2010-10-19"
     as_of: "2026-07-14"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the North Texas GCD, as amended on July 14, 2026
+      source_url: https://nebula.wsimg.com/8b2aad400154b430374dd86bb66b9de2?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1
+      source_sha256: ca4d9be765dba0d2ebb50c71608eaa7d1cd6fbd639d928d586b9dc03a53004b4
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.7(a)(4)
+        quote: Wells used for certain limited oil and gas operations as specifically exempted from permitting only under Section 36.117(b) of the Texas Water Code.
+        note: on the statute's terms, exempt from the permit only
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.1
+        quote: Except as otherwise provided in this Section 3.1, all water wells must be registered with the District.
+        note: a new exempt well needs the district's Notice to Proceed before it is drilled
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 3.7(b)
+        quote: Wells exempt from the permitting requirements under Subsection (a)(4) shall meter, report and pay production fees based on groundwater produced from the well in accordance with the District Act and these Rules.
+      export_permit_required:
+        value: 'NO'
+        rule: Rule 8.1(a)
+        quote: must report and submit timely payment of any applicable Groundwater Transport Fee to the District under Rule 9.3 for any water transported out of the District.
+        note: 'no permit of its own: exported water is reported and pays the transport fee'
+      term_or_temporary_permit:
+        value: SILENT
   "North Plains GCD":
     production_limit_afy_per_acre: 1.50
     basis: "Rule 8.3: the Allowable Annual Production limit is 1.5 acre-feet per acre per year per Groundwater Production Unit (a GPU of up to 1,600 acres); Rule 6.3 lets a reserve add up to 0.50 af/ac"
@@ -391,6 +496,36 @@ districts:
     source_url: "https://northplainsgcd.org/aquifer-management-rules/district-rules/"
     as_of: "2025-09-01"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Adopted Rules of the North Plains GCD, adopted August 13, 2025 and effective September 1, 2025
+      source_url: https://northplainsgcd.org/wp-content/uploads/2026/02/Adopted-Rules-Aug-13-2025-effective-Sept-1_2025-.pdf
+      source_sha256: ecbb64a5a41915010b2b5a7d9e5f1968b35ac735a7302dd8cd9d38681a1b0259
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: 'YES'
+        rule: Rule 2.15.2
+        quote: 'Any Well used solely to supply Water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas (RRC) is exempt from permitting, but is subject to the following:'
+        note: the rule names no lease or field condition, and the well is registered, metered and reports each year
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 2.15.2.A; Rule 2.18
+        quote: The Well shall be registered with the District
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 2.15.2.B-C
+        quote: The Operator shall report Groundwater production to the District Annually
+        note: a flow meter and an annual production report
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 2.17
+        quote: Any Person who Exports, or intends to Export Groundwater, from within the District to outside of the District must make application with the District and receive a permit to do so prior to Export activities commencing.
+      term_or_temporary_permit:
+        value: SILENT
   "Panhandle GCD":
     production_limit_afy_per_acre: 1.00
     basis: "Definitions (r): maximum allowable volume shall not exceed 1 acre-foot/acre/year on any contiguous acreage tract, all aquifers combined; (q): maximum allowable rate 2,880 gpm per square mile (640 acres), 4.5 gpm per contiguous acre on smaller tracts"
@@ -401,6 +536,39 @@ districts:
     source_url: "https://www.pgcd.us/rules"
     as_of: "2026-07-09"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Panhandle GCD, approved July 9, 2026
+      source_url: https://www.pgcd.us/_files/ugd/038525_7264668440f548f2a7d498e6be551bc6.pdf
+      source_sha256: 55207b2ce0ba7fd665ce1d6fb7ae6dfe7197d85c225f09abe6d35b6aa3f02272
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 5.1(a)(2)
+        quote: The drilling of a water well used solely to supply water for a drilling rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas, provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig.
+        note: on the statute's terms and the district's spacing, and the district may require an operating permit once the well no longer supplies the rig only
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 4.6
+        quote: production of potable groundwater for use in secondary recovery in oil and gas operations within the District shall require an Operating and Drilling Permit
+        note: with notice and a Board hearing
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 5.1(b)
+        quote: Prior to drilling, a registration is required for all wells drilled in the District that do not require a permit, as listed in Rule 5.1(a).
+        note: the district confirms spacing before the well is drilled
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 4.7(a)
+        quote: Groundwater produced from a well within the District may not be transported outside the District's boundaries unless the Board has issued the well owner or operator a transport permit/permit amendment, except as provided within these Rules.
+      term_or_temporary_permit:
+        value: a Notice to Proceed from the General Manager, a temporary instrument for emergencies such as a failed well, until the Board acts on the drilling permit
+        rule: Rule 4.3
+        quote: A Notice to Proceed from the General Manager is intended solely as a temporary permitting instrument
   "Evergreen UWCD":
     production_limit_afy_per_acre: 2.00
     basis: "Rule 7.9(b)(1): up to 652,000 gallons per acre per year (approximately 2 acre-feet/acre/year) for the Carrizo, Wilcox, Sparta, Queen City and Edwards aquifers; 7.9(d): the cumulative permitted production may in no case exceed 652,000 gallons per surface acre per year for all aquifers combined; 7.9(b)(2): not more than 75% of the well's annual production capability"
@@ -455,8 +623,6 @@ districts:
     min_tract_acres: 2
     spacing: "50 ft from the property line, 100 ft from the nearest well in the same aquifer"
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Prairielands GCD Rules as amended and effective 1 January 2023"
     source_url: "https://www.prairielandsgcd.org/wp-content/uploads/2023/01/Prairielands-GCD-Rules-as-Amended-and-Effective-January-1-2023.pdf"
     as_of: "2023-01-01"
@@ -525,6 +691,44 @@ districts:
     as_of: "2026-09-17"
     read_on: "2026-09-17"
     status: PARTIAL
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: District Rules of the Upper Trinity GCD, as adopted on August 27, 2026
+      source_url: https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf
+      source_sha256: 878ad9607e753a0be458bd4da41b9f2e88ac6503ae2aa391687238876f9f1a2b
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.2(a)(1)
+        quote: A well used solely to supply groundwater for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig
+        note: exempt from the permit only, and lost once the well is used otherwise (3.2(c))
+      frac_supply_requires_permit:
+        value: 'YES'
+        rule: Rule 3.2(b)
+        quote: A well exempt under Subsection (a)(1) from permitting requirements does not include a well used to supply water for hydraulic fracturing purposes.
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 1.1(49); Rule 2.8(m)
+        quote: Historic Use Permit is held by a mineral estate owner or lessee for oil and gas use
+        note: oil and gas use, water for hydrocarbon exploration or production, is a use the district permits, and only the rig-supply well is exempt
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.2(d)
+        quote: is nonetheless subject to the registration, reporting, fee payment, metering, well completion, well spacing, minimum tract size, and well location requirements of these rules.
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 3.2(d)
+        quote: is nonetheless subject to the registration, reporting, fee payment, metering, well completion, well spacing, minimum tract size, and well location requirements of these rules.
+        note: the rig-supply well is metered, reports and pays the district's fees though it needs no permit
+      export_permit_required:
+        value: 'NO'
+        rule: Rule 7.1(a); Rule 7.2
+        quote: must register the well and, if applicable, obtain a permit for the well, and submit timely payment of the groundwater export fee
+        note: 'no permit of its own: the well is registered or permitted as for any use, and exported water pays the export fee and is reported'
+      term_or_temporary_permit:
+        value: a temporary permit of up to four months while a contested case is completed
+        rule: Rule E.7(j)
+        quote: The Presiding Officer may recommend issuance of a temporary permit for a period not to exceed four (4) months
   "Post Oak Savannah GCD":
     production_limit_afy_per_acre: 2.00
     basis: "the district's Summary of Rules and Management Strategies: maximum withdrawal allowed is 2 acre-feet per contiguous acre controlled per year"
@@ -740,14 +944,52 @@ districts:
     source_url: "https://gcuwcd.org/rules-regulation-and-contracts"
     as_of: "2025-11-11"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Gonzales County UWCD, Revision 13.0, adopted November 11, 2025, the file the District's rules page links
+      date_note: the District links its rules as a Dropbox share, read here through that link's direct-download form (dl=1)
+      source_url: https://www.dropbox.com/scl/fi/yely9z1avaf05ihrqtwss/GCUWCD-Rules-Revision-13.0-Adopted-11-11-25-BOOKMARKS.pdf?rlkey=c9mwyqqn3plj5pq3i927b7ee7&st=07d8hjq7&dl=0
+      source_sha256: 818c5900ce0de718fd041f844228e07f3dbbe5301f19c1070e719d39cf10a41b
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 5.C
+        quote: A water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas is exempt from the requirement to obtain a drilling permit or an operating permit provided that the person holding the Railroad Commission permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig.
+        note: and once the rig no longer needs it the well is plugged or permitted within a calendar year
+      frac_supply_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 5.C; Rule 5.D
+        quote: Groundwater used for fracking an oil or gas well, or for secondary recovery efforts in an oil or gas field is not exempt from the operating permit requirement.
+        note: frac water needs an operating permit, except from a well the Railroad Commission permit holder drills and runs on the same lease or field as the fracturing, which Rule 5.D exempts, in the Yegua-Jackson only when screened below 350 ft
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 5.C
+        quote: Groundwater used for fracking an oil or gas well, or for secondary recovery efforts in an oil or gas field is not exempt from the operating permit requirement.
+        note: secondary recovery water needs an operating permit
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 4.D
+        quote: Monitoring wells and drilling rig supply wells shall be registered with the District.
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 11.E.d
+        quote: Reports of monthly withdrawal amounts shall be filed within thirty (30) days of the end of each month.
+        note: a permitted well reports its withdrawals, annually up to 3,000 acre-feet a year and monthly above, and the rules ask no report of an exempt rig or frac well
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 15.A
+        quote: an export permit must be obtained before exporting any groundwater.
+        note: except an export begun before November 26, 1997 that has not grown (15.B)
+      term_or_temporary_permit:
+        value: a temporary operating permit for up to 100 gpm on a tract over 10 acres, issued by the General Manager and expiring after a year
+        rule: Rule 11.I
+        quote: A temporary operating permit expires one year after the date it is issued.
   "Lone Star GCD":
     production_limit_afy_per_acre: null
     basis: "the 2020 rules (as amended through 2026) repealed the large-volume reduction plan after the City of Conroe judgment; permits are by aquifer with a maximum allowable pumping rate per well and spacing for new non-exempt wells; no per-acre cap"
     applies_to: "non-exempt wells (over 25,000 gpd)"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Rules of the Lone Star GCD, adopted 8 September 2020, amended through 2026"
     source_url: "https://lonestargcd.org/forms-documents/"
     as_of: "2020-09-08"
@@ -794,6 +1036,7 @@ districts:
     applies_to: "new non-exempt wells other than retail water utility wells; Rule 11.2.B: the limits in effect when the application is deemed administratively complete are the ones that apply"
     exempt_gpd: 25000
     export: "the rules carry export and transport-of-groundwater provisions; the permit and fee terms were not read here"
+    the_2026_rules_are_posted_undated_and_incomplete: "the District's site posts its 2026 rules as http://www.duvalgcd.com/docs/2026ProposedRules.pdf (read 2026-10-29, sha256 188a2f0efc2258ce…): the cover reads 'Effective August __, 2026', the revision record lists amendments approved July 29, 2026 to Rules 1.3, 2, 3.1-7, 4.3-5, 5.1-2, 5.6, 6.1, 6.4, 7.1, 7.5-6, 10.5, 11.1-3, 14.2-3, 14.5 and 14.8 with that effective date left blank, and the file ends at printed page 75, partway through Rule 11.1, before Rule 11.2's production limit and the Rules 12 to 14 its table of contents lists (Rule 13 is on water wells associated with oil, gas and mining activities). The record also lists amendments of August 27, 2025 to Rules 3.1, 7.3 and 14. The value above is the 2018 text's; whether the 2026 amendments to Rule 11 change it cannot be read from the posted file, so the District's records request asks for the rules as adopted"
     source_title: "Duval County GCD Rules, February 28, 2018 (production limit adopted October 25, 2016 by Board Order)"
     source_url: "https://duvalcountygcd.org/"
     as_of: "2018-02-28"
@@ -832,8 +1075,6 @@ districts:
     not_an_entitlement: "Rule 5.02(c) makes the per-acre figure a ceiling on the lesser of two amounts, not the amount granted; Rule 5.02(a): the District 'shall establish production limitations for all permits and may amend such limitations'"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "CTGCD Rules as Revised August 25, 2026"
     source_url: "https://centraltexasgcd.org/"
     as_of: "2026-08-25"
@@ -847,8 +1088,6 @@ districts:
     not_an_entitlement: "Rule 3.5.7(c): in issuing permits the District manages total production on a long-term basis to achieve the applicable desired future condition, considering the modeled available groundwater and other factors"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Colorado County GCD Rules & Regulations, originally adopted 15 September 2010, amended 18 June 2025"
     source_url: "https://ccgcd.net/"
     as_of: "2025-06-18"
@@ -982,12 +1221,50 @@ districts:
     exempt_gpd: null
     exempt_note: "the statutory 25,000 gallons-a-day domestic and livestock exemption is a Water Code Chapter 36 term; the EAA is not a Chapter 36 district and its exemptions were not read here"
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Edwards Aquifer Authority Rules, effective September 22, 2023"
     source_url: "https://www.edwardsaquifer.org/"
     as_of: "2023-09-22"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Edwards Aquifer Authority Rules, effective September 22, 2023, the compilation the Authority posts
+      source_url: https://www.edwardsaquifer.org/wp-content/uploads/2024/07/EAA-Rules.pdf
+      source_sha256: adc4c78b8d5e298977d3a31118c03329445907d10312248be5248f40f1197cff
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: 'NO'
+        rule: § 711.12; § 711.14
+        quote: Except as provided in § 711.14, a person desiring to withdraw groundwater from the Aquifer is required to obtain a groundwater withdrawal permit from the Authority before commencing the withdrawals.
+        note: 'the Authority''s rules name no rig-supply exemption: a well withdraws Edwards water without a permit only as an exempt well (domestic or livestock, 25,000 gallons a day or less), a limited production well drilled by June 1, 2013 or a monitoring well, and a new well withdraws at all only as an exempt, replacement or test well or a permit''s moved point of withdrawal (§ 711.222)'
+      frac_supply_requires_permit:
+        value: 'YES'
+        rule: § 711.224(a)
+        quote: Except as provided in § 711.14, a person may not withdraw groundwater from the Aquifer unless authorized by a groundwater withdrawal permit issued by the Authority.
+        note: the rules ask a withdrawal permit whatever the Edwards water is for, outside the wells § 711.14 lists
+      production_water_requires_permit:
+        value: 'YES'
+        rule: § 711.224(a)
+        quote: Except as provided in § 711.14, a person may not withdraw groundwater from the Aquifer unless authorized by a groundwater withdrawal permit issued by the Authority.
+        note: a withdrawal is any taking of Edwards water through man-made facilities, so the permit attaches though the rules' definition of a water well leaves out an injection water source well the Railroad Commission regulates
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: § 711.16; § 711.21
+        quote: all owners of wells for which exempt status is sought shall file a well registration under § 711.16
+        note: an exempt well is registered, and a new well needs a well construction permit before it is drilled (§ 711.224(b))
+      meter_or_report:
+        value: REQUIRED
+        rule: § 711.402(a)
+        quote: Owners of permitted wells and metered limited production wells under § 711.68 shall install, and, if necessary, modify a meter that meets the specifications in § 711.408 to measure the flow rate and cumulative amount of groundwater withdrawn from the well.
+        note: every permitted well is metered, and an oilfield well into the Edwards needs a permit
+      export_permit_required:
+        value: PROHIBITED
+        rule: § 711.220(a)
+        quote: Groundwater withdrawn from the Aquifer must be used within the Authority boundaries.
+        note: Edwards water may not be carried out of the Authority's boundaries at all
+      term_or_temporary_permit:
+        value: an emergency permit for a term of up to 30 days
+        rule: § 711.104(d)
+        quote: An emergency permit may be issued for a term not to exceed 30 days.
   "Sutton County Underground Water Conservation District":
     production_limit_afy_per_acre: 1.00
     basis: "Rule 7.2: for new wells and wells requiring a permit amendment, 'The Board may issue a permit for an amount the well is capable of producing based on the well test results, not to exceed one acre foot per year per acre of contiguous land owned by the same landowner'; and 'The maximum amount of any permit will be one acre foot of groundwater per acre of land per year unless historical use as described in Rule 7.2.1 requires otherwise'"
@@ -996,12 +1273,41 @@ districts:
     historical_use_exception: "Rule 7.2.1 can carry a permit above one acre-foot per acre where historical use requires it; that is an existing-use allowance, not something a new applicant may ask for"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Sutton County UWCD Amended District Rules, approved November 14, 2023"
     source_url: "https://suttoncountyuwcd.org/"
     as_of: "2023-11-14"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Amended District Rules of the Sutton County UWCD, approved November 14, 2023
+      source_url: https://www.suttoncountyuwcd.org/storage/UserFileFolder/2023_District_Rules_-_Amended_11.14.2023.pdf
+      source_sha256: 649c61f623d615e184af7c3c08116104b6880028bc0db32889b6c58f61758090
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 1.1.26(b)
+        quote: a well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for oil or gas permitted by the Railroad Commission of Texas
+        note: the Railroad Commission permit holder drilling and running it on the same lease or land as the rig
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.3(1)
+        quote: A person desiring to drill a new exempt well must file a Notice of Intent to Drill with the District on a form provided by the District.
+        note: and the district checks spacing and setbacks on site before it is drilled
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 3.1(3)
+        quote: Any exempt well as defined by Rule 1.1.26 related to oil or gas exploration, and (c), related to mining activities, shall report annual water production.
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 11.1(1)
+        quote: A Transport and Transportation Facility Permit (“Transport Permit”) is required to transport groundwater beyond the boundaries of the District.
+        note: except a transfer begun before these rules, water for an emergency and occasional trucked water for county or state roadwork (11.4)
+      term_or_temporary_permit:
+        value: SILENT
   "Medina County Groundwater Conservation District":
     production_limit_afy_per_acre: 0.50
     basis: "§ 5.9(b)(5): 'for wells capable of withdrawing water from aquifers other than the Carrizo-Wilcox, Trinity, or Leona Gravel, the maximum annual quantity of groundwater that may be withdrawn shall be no greater than one-half acre-foot multiplied by the number of contiguous acres of land within the District upon which the well is located that are owned or controlled by the well owner and that are assigned to the well.' § 5.9(c) sets a separate water allocation by aquifer: '(1) for a well that is capable of producing groundwater solely from the Carrizo-Wilcox Aquifer, the water allocation shall be two acre-feet per acre; (2) for a well that is capable of producing groundwater from the Trinity Aquifer, the water allocation shall be one acre-foot per acre, regardless of whether the well is also capable of producing groundwater from a source or sources other than the Trinity Aquifer.'"
@@ -1014,8 +1320,6 @@ districts:
     irrigation_note: "§ 5.9(b)(3): for a Carrizo-Wilcox irrigation permit applied for on or after 19 September 2012 the maximum is one and a half acre-feet multiplied by the acres irrigated — a different measure from the per-acre allocation in (c)"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Medina County GCD Rules, including amendments adopted through July 16, 2025"
     source_url: "https://www.medinagcd.org/"
     as_of: "2025-07-16"
@@ -1028,8 +1332,6 @@ districts:
     applies_to: "operating permit and permit amendment applications"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Kimble County GCD Rules and Regulations, adopted 6 June 2022, re-adopted 16 October 2023"
     source_url: "https://kimblecountygcd.org/"
     as_of: "2023-10-16"
@@ -1042,8 +1344,6 @@ districts:
     applies_to: "operating permits"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Rules of the Pecan Valley GCD, first adopted 16 February 2004, revision adopted and effective 21 November 2023"
     source_url: "https://pecanvalleygcd.org/"
     as_of: "2023-11-21"
@@ -1084,13 +1384,36 @@ districts:
     applies_to: "a well or well system, on contiguous acres owned"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Rules of the Llano Estacado UWCD"
     source_url: "https://llanoestacadounderground.org/"
     as_of: null
     undated: "the rules document carries no adoption, amendment or effective date anywhere in its text — not one four-digit year — so the vintage of this value is unknown and it should be re-checked against the district before use"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Llano Estacado UWCD as the District's website posts them (undated)
+      source_url: http://www.llanoestacadouwcd.org/LEUWCD Rules.pdf
+      source_sha256: fc2298c7644bffbf63c4c68dfb35a3c8c577363a5acf674084d55156a5ca9fc1
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: SILENT
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 5.2(d)
+        quote: A well used to supply water for hydrocarbon production activities associated with any oil or gas well permitted by the Railroad Commission of Texas drilled before 1985
+        note: exempt only for an oil or gas well drilled before 1985, so water for a newer well's production falls under the permit rules
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 5.1(b)
+        quote: All wells, except lechate wells, monitoring wells, and de-watering wells, must be registered by the well owner, well operator, or water well driller prior to being drilled.
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: SILENT
+      term_or_temporary_permit:
+        value: SILENT
   "South Plains Underground Water Conservation District":
     production_limit_afy_per_acre: 4.00
     basis: "Rule 7.1: '(a) Maximum allowable production for permitted/grandfathered wells is 5 gallons per minute per contiguous acre owned ... (b) In no event may a well or wells be operated such that the total annual production exceeds 4 acre-feet of water per contiguous acre owned.'"
@@ -1099,8 +1422,6 @@ districts:
     applies_to: "permitted and grandfathered wells, on the contiguous tract where the wells are permitted"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "South Plains UWCD Rules, amended 1 September 2009, effective 6 October 2009"
     source_url: "https://spuwcd.org/"
     as_of: "2009-10-06"
@@ -1143,8 +1464,6 @@ districts:
     applies_to: "wells requiring an operating permit, against the production area designated in the application"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Mid-East Texas GCD Rules, effective October 24, 2023"
     source_url: "https://metgcd.org/"
     as_of: "2023-10-24"
@@ -1193,8 +1512,6 @@ districts:
     why_not_verified: "the document read is the district's four-page 'APPROVED RULES SUMMARY FOR WELL DRILLERS', which quotes the limit but is a summary the district wrote for drillers, not the adopted rules text, and carries no rule number for this provision. The figure is the district's own, so it is recorded; the tier is REPORTED until the rules themselves are read"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Fayette County Groundwater District, May 4 2026 Approved Rules Summary for Well Drillers"
     source_url: "https://fayettecountygroundwater.com/"
     as_of: "2026-05-04"
@@ -1255,8 +1572,6 @@ districts:
     footer_says_proposed: "every page of the adopted PDF carries the running footer 'VCGCD - Rules of the District - Proposed Revision - 20240910'. The cover page states 'ADOPTED: October 18, 2024' and 'EFFECTIVE: October 18, 2024', and the prologue records adoption on the same date; the footer is the drafting stamp, left unchanged when the board adopted the document. Read the footer alone and this rulebook looks like a proposal"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Victoria County Groundwater Conservation District Rules of the District, adopted October 18, 2024"
     source_url: "https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf"
     as_of: "2024-10-18"
@@ -1276,8 +1591,6 @@ districts:
     footer_says_proposed: "every page of the adopted PDF carries the running footer 'CCGCD - Rules of the District - Management Proposed Revision - 20240917'. The cover page states 'ADOPTED: October 28, 2024' and 'EFFECTIVE: October 28, 2024', and the prologue records adoption on the same date; the footer is the drafting stamp, left unchanged when the board adopted the document. Read the footer alone and this rulebook looks like a proposal"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Calhoun County Groundwater Conservation District Rules of the District, adopted October 28, 2024"
     source_url: "https://www.calhouncountygcd.org/files/03b09a3aa/CCGCD+-+Rules+of+the+District+-+Adopted+20241028.pdf"
     as_of: "2024-10-28"
@@ -1297,8 +1610,6 @@ districts:
     footer_says_proposed: "every page of the adopted PDF carries the running footer 'RGCD - Rules of the District - Management Proposed Revision - 20240916'. The cover page states 'ADOPTED: October 21, 2024' and 'EFFECTIVE: October 21, 2024', and the prologue records adoption on the same date; the footer is the drafting stamp, left unchanged when the board adopted the document. Read the footer alone and this rulebook looks like a proposal"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Refugio Groundwater Conservation District Rules of the District, adopted October 21, 2024"
     source_url: "https://www.rgcd.org/files/665f25f8c/RGCD+-+Rules+of+the+District+-+Adopted+20241021.pdf"
     as_of: "2024-10-21"
@@ -1318,8 +1629,6 @@ districts:
     footer_says_proposed: "every page of the adopted PDF carries the running footer 'TGCD - Rules of the District - Management Proposed Revision - 20240919'. The cover page states 'ADOPTED: October 17, 2024' and 'EFFECTIVE: October 17, 2024', and the prologue records adoption on the same date; the footer is the drafting stamp, left unchanged when the board adopted the document. Read the footer alone and this rulebook looks like a proposal"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Texana Groundwater Conservation District Rules of the District, adopted October 17, 2024"
     source_url: "https://www.texanagcd.org/files/a291276f5/TGCD+-+Rules+of+the+District+-+Adopted+20241017.pdf"
     as_of: "2024-10-17"
@@ -1336,8 +1645,6 @@ districts:
     not_an_entitlement: "the rule caps what may be SPECIFIED in a permit 'unless a smaller amount is requested', and binds it to demonstrated well capability; it does not grant six acre-feet per acre to anyone holding land"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Reeves County GCD Rules, amended August 20, 2026, effective September 1, 2026"
     source_url: "https://reevescountygcd.org/wp-content/uploads/2026/08/Reeves-County-GCD-Rules-August-2026-1.pdf"
     as_of: "2026-09-01"
@@ -1396,8 +1703,6 @@ districts:
     exempt_from_the_limit: "Rule 7.2(g): a well exempt from permitting under Sections 8 and 9 is exempt from these production limits"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Wintergarden GCD Official District Rules and Regulations, adopted May 13, 2026"
     source_url: "https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf"
     as_of: "2026-05-13"
@@ -1445,8 +1750,6 @@ districts:
     not_an_entitlement: "Rule 11(c): 'All production permits are issued subject to future changes in the Desired Future Conditions of GMA 16 and the Modeled Available Groundwater determined by the Texas Water Development Board'"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "McMullen GCD approved rules, effective September 26, 2012"
     source_url: "https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf"
     as_of: "2012-09-26"
@@ -1503,8 +1806,6 @@ districts:
     not_an_entitlement: "Rule 11.3.A fixes the limit as of the date an application is deemed administratively complete, and Rule 11.4 lets the District reduce production limits on declaring emergency drought conditions"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Kenedy County GCD Rules, adopted October 8, 2008, amended and effective July 25, 2012"
     source_url: "http://www.kenedygcd.com/forms/RULES_011409.pdf"
     as_of: "2012-07-25"
@@ -1516,8 +1817,6 @@ districts:
     where_the_figure_would_live: "because the rules delegate the figure to board amendment rather than fixing it, any current limit would be in a board order or the permit itself, neither of which was read here"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Kinney County GCD Rules, adopted December 16, 2025"
     source_url: "https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf"
     as_of: "2025-12-16"
@@ -1530,8 +1829,6 @@ districts:
     toc_disagrees_with_the_body: "the rules' own table of contents numbers these sections §6.20 PERMIT ALLOCATION and §6.21 PRODUCTION LIMITS while the body numbers them §6.10 and §6.11. The body's numbering is what is cited above"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-2022, document dated 4/8/2025"
     source_url: "https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf"
     as_of: "2025-04-08"
@@ -1633,8 +1930,6 @@ districts:
     exempt_gpd: 50000
     exempt_note: "Table 2 exempts domestic and livestock wells at the amount beneficially usable without waste or 50,000 gpd (35 gpm), whichever is LESS — higher than the 25,000 gpd statutory floor used elsewhere in this file, and a ceiling rather than an allowance"
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Hemphill County UWCD Master Rules, including amendments adopted through December 9, 2025"
     source_url: "https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
     as_of: "2025-12-09"
@@ -1648,8 +1943,6 @@ districts:
     read_only_volume_one: "the document read is 'Rules & Bylaws Volume 1: Rules 1-4', effective August 14, 2025. Whatever sits in later volumes was not read, so this record covers Rules 1-4 only and should not be treated as the district's complete rule set"
     exempt_gpd: 25000
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Barton Springs/Edwards Aquifer Conservation District Rules & Bylaws Volume 1: Rules 1-4, effective August 14, 2025"
     source_url: "https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf"
     as_of: "2025-08-14"
@@ -1680,8 +1973,6 @@ districts:
     exempt_gpd: 25000
     exempt_note: "the District writes the exemption as a RATE — a well or well system with a capacity, as equipped, above 17.36 gallons per minute is non-exempt. 17.36 gpm is 25,000 gallons a day to three figures (25,000 / 1,440 = 17.361), so this is the statutory floor restated per minute rather than a different threshold. Capacity as EQUIPPED decides it, so a large well throttled by its pump is still measured by what the pump could do, and the capacities of a system's wells are summed"
     export: "not read in this pass"
-    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
-    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Northern Trinity GCD Rules, effective December 17 2018, last amended November 19 2025"
     source_url: "https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf"
     as_of: "2025-11-19"
@@ -1863,6 +2154,33 @@ districts:
     source_url: "http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Final_Rules_Aug-04_Complete_with_Amendments_Nov-06_Sept-07_-Adopted_40_pgs_-_For_Printing_112007.pdf"
     as_of: "2007-09-05"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Lipan-Kickapoo WCD, adopted August 4, 2004 and amended November 1, 2006 and September 5, 2007, the full text the District's site links
+      source_url: http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Final_Rules_Aug-04_Complete_with_Amendments_Nov-06_Sept-07_-Adopted_40_pgs_-_For_Printing_112007.pdf
+      source_sha256: 8c7944bf1fc343a1cc8d0643703496ca4f74a9d789bf33c82d65bd755dd4803f
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 1.1(z)
+        quote: any well for which the District is prohibited from requiring a permit
+        note: the rules exempt what Water Code §36.117 exempts, the rig-supply well among them on the statute's terms
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 1.1(z)
+        quote: an exempt well shall be exempt from permitting requirements, but shall not be exempt from either preregistration or registration requirements or spacing rules
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 16.1
+        quote: all persons or entities desiring to transport groundwater outside of the boundaries of the District must make application and obtain permits from the District before installing and/or operating a transportation facility and/or pipeline and or equipment.
+      term_or_temporary_permit:
+        value: SILENT
   "Rusk County Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "Rule 8, PRODUCTION LIMITATIONS, of the rules adopted 8 December 2025 sets no per-acre volume. It runs the relationship the other way: Rule 8.1(b), 'Production Based Acreage', makes the ACRES a well needs a function of the CAPACITY it is built for. The District states the formula with a worked example — '(900gpm x 1 ft/gpm) squared x pi / 43,560 = 58 acres' — and concludes 'to be permitted for a well with a maximum capacity of 900 gpm, the land assigned to that well must encompass 58 contiguous acres'. The acreage assigned must 'bear a reasonable reflection of the cone of depression impact near the pumped well'. Availability itself is governed by the GMA 11 Desired Future Conditions for the Carrizo-Wilcox, applied when reviewing permit applications"
@@ -2872,37 +3190,81 @@ districts:
         value: a temporary permit for a well unable to make more than 25,000 gallons a day, or an emergency permit, each granted by the general manager without a hearing and lasting only until the Board decides the full permit application
         rule: Rule 5.5
         quote: The term of any Temporary or Emergency Permit granted by the General Manager under this Rule extends only until the Board makes a final decision on the application for the permit under Rule 5.2.
-  # Rolling Plains GCD came back the same way Hill Country and Jeff Davis did,
-  # and it is the case that shows why the reader walks DOWN the list of plans
-  # rather than taking the newest and stopping. TWDB lists the district's 2025
-  # plan on rollingplainsgcd.gov, which answers this crawler HTTP 406; the
-  # state's own copy of the 2020 plan answered, and the rules are inside it.
+  # Rolling Plains GCD was first read from the copy of its rules inside the
+  # 2020 management plan TWDB publishes, because the district's own site
+  # answered this crawler HTTP 406. On 2026-10-29 the site answered a plain
+  # request: its 2025 plan carries no rules of its own and names the rules the
+  # district revised on June 25, 2024, which this entry is now read from. The
+  # revision renumbered everything and changed what the per-acre figure
+  # attaches to, so no field below is carried over from the 2020 copy unread.
   "Rolling Plains GCD":
     production_limit_afy_per_acre: 3.00
-    basis: "Rule 6.1(a): 'a well or a well system shall not be operated such that the total annual production from the well or well systems exceeds three (3) acre feet of water per surface acre of land. Only land that is contiguous to the acre where the well is located and owned by the same person that owns the acre where the well is located shall be included in such calculation'"
-    acreage_basis: "contiguous surface acres in the same ownership as the acre the well sits on"
-    a_survey_section_line_breaks_the_acreage_and_this_is_the_rule_that_matters_for_a_large_tract: "Rule 6.1(b) is unusual and consequential. 'Because of the isolated, localized, and discontinuous nature of the aquifer throughout the District, no person shall be entitled to claim as surface acreage ... any land that is located in a separate Section than the Section on which the well or well system is located.' And where a well system's wells straddle Sections, 'the wells located on a particular Section shall be considered as a separate well system from any wells physically located on another Section or Sections for all purposes under these Rules, including the calculation of the appropriate production limitation'. A contiguous holding spanning three survey Sections is three separate systems with three separate caps, each computed only on its own Section's acreage — contiguity and common ownership are NOT enough here"
-    a_well_on_land_you_do_not_own_needs_written_authority_and_an_allocation: "Rule 6.1(c): a well owner who does not own the tract must give the District evidence of authority to claim the production rights for that tract's surface acreage; where several owners have wells on one tract, they or the landowner must establish in writing how the tract's total production right is split. Failure to do so 'shall result in all wells located on the tract being shut down by order of the District to cease production for the remainder of the calendar year' once the three acre-feet per acre is reached"
-    spacing: "Rule 5.1(a), for a well drilled after 19 December 2002: not within 50 feet of the property line of any adjoining landowner, and not within 100 feet of any existing well. Wells drilled before that date follow the rules in effect, if any, when drilling commenced. A well exempt under Rule 10.5(a)(3) — an RRC Chapter 134 mining well — is exempt from the spacing rule; every other exempt well must still meet Rules 5.1 and 5.2"
-    location_requirements_are_separate_from_spacing: "Rule 5.2 is about contamination and flooding, not neighbours: at least 50 feet from a water-tight sewage or liquid-waste facility, 150 feet from a source of contamination such as livestock or poultry yards, privies and septic absorption fields, 500 feet from a sewage treatment plant, solid waste disposal site or land irrigated with effluent, and 300 feet from a sewage wet well, pumping station or a ditch carrying industrial or sewage waste. A well in a flood-prone area needs a watertight sanitary seal and steel casing 24 inches above the known flood level. Rule 5.2(f) requires the well to be drilled within ten yards of the permitted location and nowhere else"
+    basis: "Rule 4.5: 'Non-exempt water production is limited to no greater than 3 acre-feet per acre within an Owner’s Groundwater Production Parcel.'"
+    acreage_basis: "the acres of the owner's Groundwater Production Parcel (GPP): 'an owner’s contiguous acreage of groundwater rights which has been assigned by the owner to a specific well or well field for purposes of determining the owner’s annual groundwater production allotment' (Rule 3.22), of no more than 1,280 acres (Rule 6.4)"
+    a_parcel_holds_at_most_1280_acres: "Rule 6.4: 'The GPP shall contain no more than 1,280 acres'. At 3 acre-feet an acre that puts one parcel's wells at no more than 3,840 acre-feet a year, whatever else the owner holds. An owner MAY designate a GPP, by legal description and acres (Rules 6.1 and 6.3), and a designation stands for at least one production year (Rule 6.6); the District may later REQUIRE designation if the desired future conditions are not being achieved (Rule 7.2). Where none is designated the rules say only that a well's continued production depends on owning contiguous acres of water rights 'sufficient for said production' (Rule 4.3)"
+    contiguity_is_broad_and_the_section_line_rule_is_gone: "Rule 3.9.2 counts acreage as contiguous where it abuts, corner-to-corner included, or where tracts that do not touch are joined by a common underground water pipeline delivering water to them, and 'acreage separated only by roads or county lines shall be considered contiguous'. The 2020 copy's Rule 6.1(b), which stopped the acreage at a survey section line, is not in the 2024 rules"
+    production_follows_the_water_rights: "Rule 3.9.2 lets the same person produce from contiguous acreage held 'through deed, easement, contract, lease, or any other legally recognized agreement'. Rule 4.3 ties a well's continued production to owning contiguous acres of water rights sufficient for it, and a conveyance of any portion of the water rights 'could result in noncompliance'. Rule 4.4 has the grantee, or the party reserving groundwater rights severed from the surface, notify the District with a copy of the recorded instrument"
+    spacing: "Rule 4.1: every well at least 50 feet from an existing property line; a non-exempt well at least 100 feet from the nearest Permitted Well and 200 feet from the nearest Registered Exempt Well; an exempt well at least 100 feet from the nearest Registered or Permitted Well. Rule 4.2 caps density at eight non-exempt wells to a one-eighth Section (80 acres, more or less). Rule 8.8: the District does not enforce spacing to protect non-registered exempt wells"
+    a_permitted_well_is_held_to_its_spot: "Rule 10.1: a permitted well must be drilled within ten yards of the location the permit specifies, or it is an Illegal Well. The 2020 copy's setbacks from sewage facilities, livestock yards, septic fields and the like (its Rule 5.2) are not in the 2024 rules"
     exempt_gpd: 25000
     min_tract_acres: 10
-    exempt_requires_both: "Rule 10.5(a)(1): a well used solely for domestic use or to water livestock or poultry is exempt from the Section 10 permit requirement only if it is on a tract larger than 10 acres AND drilled, completed or equipped so as to be incapable of producing more than 25,000 gallons a day. Rule 10.5(b): a well originally exempt 'is not exempt under this rule if it is subsequently used for a purpose or in a manner that is not exempt'"
-    excluded_wells: "Rule 10.5(a)(2) and (3): a well supplying a rig actively drilling or exploring for an RRC-permitted oil or gas well on the same lease or field, and a well authorised under an RRC permit under Chapter 134, Natural Resources Code, to the extent withdrawals are required for mining activities regardless of any later use of the water. The Chapter 134 well reports its monthly withdrawals to the District"
-    export: "Rule 8.2 charges a Groundwater Transport Regulatory Fee monthly on water produced inside the district for use outside it"
-    export_fee_ceiling: "Rule 8.2(a): the Board sets the rate by resolution and 'in no case shall the Board establish a fee in an amount that exceeds: $1 per acre-foot of water used for agricultural use; or 17 cents per thousand gallons of water used for any other purpose'. TWO DIFFERENT UNITS for two use classes, and both are ceilings rather than adopted rates. At the district's own 325,851 gallons to the acre-foot, 17 cents per thousand gallons is about $55 an acre-foot, so the non-agricultural ceiling is roughly fifty-five times the agricultural one and the two must never be read as one figure"
-    an_exempt_well_still_pays_to_export: "Rule 8.2(b): an exempt well is not excused from the transport fee if its water is later taken outside the district; its owner reports the exported volume monthly and pays what a non-exempt well would"
-    moratorium: "no moratorium and no drought-stage ladder in the rules. The 2020 plan carries a drought contingency discussion that records the district is in an arid region and that rationing-style measures typical elsewhere are not the response here; that is planning narrative, not an adopted curtailment schedule, and must not be reported as one"
+    exempt_requires_both: "Rule 8.5(1): a well used solely for domestic use or for livestock or poultry is exempt if it produces less than 25,000 gallons a day AND sits on a parcel greater than 10 acres. Rule 8.5(2) adds a small-tract route: the same uses with a pump of one-half horsepower or less on a parcel of less than 10 acres. The definitions do not agree with Rule 8.5(2): Rule 3.40(17)(B) calls a well making less than 25,000 gallons a day on a parcel of 10 acres or less Non-Exempt. Both are kept as printed; which governs a small tract is the District's to say"
+    excluded_wells: "Rule 8.5(3): a well supplying a rig actively drilling or exploring for an RRC-permitted oil or gas well, run by the RRC permit holder on the same lease or field, is 'exempt by law from permitting under TWC § 36.117' but 'must be registered with the District and metered'. Rule 8.5(4): a well under an RRC Chapter 134 permit, to the extent withdrawals are required for mining. Rule 3.40(17)(A): 'Water wells used for petroleum formation stimulation are not exempt wells.'"
+    export: "Chapter 13: an Export Permit for water moved out of the District, the Board weighing availability in the District and the receiving area, the effect on the aquifer and on existing users, and the regional and district plans (Rules 13.2-13.3). An export begun before March 2, 1997 needs no permit but registers its Export Facility, and any increase or change of ownership needs one (Rule 13.1). Every export well and the point where water leaves the District are metered (Rule 13.5), an annual export production report is due by January 30 (Rule 13.6), and a permit runs three years until a conveyance system is begun, then the approved term or 30 years (Rule 13.7)"
+    export_fee_ceiling: "Rule 13.8: 'The Annual fee shall be' $1 per acre-foot of water used for agricultural use, or 17 cents per thousand gallons used for any other purpose, or 'Any other amount not to exceed 150 percent of the maximum commercial water rate charged by Wichita Falls' that the Board sets at a regular meeting after notice to existing Export Permit holders; mixed use pays the higher rate. The 2020 copy stated the first two only as ceilings ('In no case shall the Board establish a fee in an amount that exceeds'); the 2024 rules state them as the fee and put the Wichita Falls ceiling on any other amount. Whether the Board has set another amount is not in the rules"
+    an_exempt_well_still_pays_to_export: "Rule 13.8 charges the fee on 'Water produced within the District and Exported to an area outside of the boundaries of the District', names no exempt-well exception, and computes it from 'the sum of the production amount from the meters located on each well' (13.8(5)). The 2020 copy's express clause that an exempt well's exported water pays (its Rule 8.2(b)) is not repeated, so this is a reading of 13.8's general words, not a quoted rule"
+    moratorium: "no moratorium and no drought-stage ladder in the 2024 rules. Rule 7.2 is a reserved power: if annual production reports and groundwater measurements show the desired future conditions are not being achieved, the District 'may then amend these Rules to impose or change allowable annual production limits, change allowable well spacing, change allowable well density, require additional meters, and/or require the designation of Groundwater Production Parcels'"
+    not_an_entitlement: "Rule 7.2: the District 'may then amend these Rules to impose or change allowable annual production limits' where the desired future conditions are not being achieved"
     counties: "Baylor, Foard, Haskell, Knox, Throckmorton and Wilbarger, per the district's TWDB-mapped boundary"
-    a_newer_plan_exists_and_could_not_be_reached: "TWDB lists a 2025 management plan for this district at https://rollingplainsgcd.gov/wp-content/uploads/2025/05/RPGCD-GW-Management-Plan-20250515.pdf, on the district's own domain, which answered this crawler HTTP 406. The rules quoted here are the ones filed with the plan TWDB approved on 25 August 2020 and publishes itself. Whether the 2025 filing carries amended rules is UNRESOLVED from here, and the figures above should be confirmed against the district's current rulebook before anyone relies on them for a permit"
-    source_title: "District Rules of the Rolling Plains Groundwater Conservation District — filed with and published by TWDB inside the district's 2020 groundwater management plan, approved 25 August 2020"
-    source_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/rpgcd/rpgcd_mgmt_plan2020.pdf"
-    found_on: "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp"
-    how_this_document_was_read: "TWDB's PDF has a text layer; extracted with pdftotext -layout. The rules run to 64 distinct numbered rules under the heading 'ROLLING PLAINS GROUNDWATER CONSERVATION DISTRICT DISTRICT RULES', with their own page numbering and the running footer 'Groundwater District Rules'. Rule 6.1, Rule 5.1, Rule 5.2, Rule 8.2 and Rule 10.5 were each read in full from that extraction"
-    the_rules_earliest_dated_provision: "Rule 5.1 distinguishes wells drilled after 19 December 2002 from those before, which is the earliest operative date the rule text gives. The rules carry no adoption or amendment line of their own in this copy; the date recorded below is the date TWDB approved the plan they were filed with, and it is NOT stated to be the date these rules were adopted"
-    as_of: "2020-08-25"
-    read_on: "2026-09-17"
+    the_2025_plan_names_these_rules: "the District's 2025 groundwater management plan (https://rollingplainsgcd.gov/wp-content/uploads/2025/05/RPGCD-GW-Management-Plan-20250515.pdf), which answered a plain request on 2026-10-29 after answering HTTP 406 when first tried, carries no rules appendix and says the District's rules 'can be found online at' the address below. The rules inside TWDB's copy of the 2020 plan, which this entry was first read from, are superseded"
+    source_title: "District Rules of the Rolling Plains Groundwater Conservation District, Revised June 25, 2024"
+    source_url: "https://rollingplainsgcd.gov/wp-content/uploads/2024/08/RPGCD_Rules_20240625.pdf"
+    source_sha256: "a3344434c35904ecde9826cfef3571e11b0ca443ff6e42b8a4fb6ab61a341787"
+    found_on: "https://rollingplainsgcd.gov/wp-content/uploads/2025/05/RPGCD-GW-Management-Plan-20250515.pdf"
+    how_this_document_was_read: "the District's PDF (67 pages) has a text layer; extracted with pdftotext -layout. Rules 3.9.2, 3.22, 3.39, 3.40, 4.1-4.5, 6.1-6.6, 7.1-7.2, 8.1-8.10, 10.1 and 13.1-13.8 were each read in full from that extraction"
+    the_rules_effective_date: "Rules 8.1 and 8.2 read 'After June 25, 2024, [effective date of revisions to Rules]', and the cover reads 'Revised June 25, 2024'"
+    as_of: "2024-06-25"
+    read_on: "2026-10-29"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: District Rules of the Rolling Plains GCD, revised June 25, 2024, the rules the District's 2025 management plan names
+      date_note: the rules first read for this district were the older copy inside TWDB's 2020 plan, and the District's own site, which answered HTTP 406 then, answered on 2026-10-29
+      source_url: https://rollingplainsgcd.gov/wp-content/uploads/2024/08/RPGCD_Rules_20240625.pdf
+      source_sha256: a3344434c35904ecde9826cfef3571e11b0ca443ff6e42b8a4fb6ab61a341787
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 8.5(3)
+        quote: Water well utilized solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas (RRC) is exempt by law from permitting under TWC § 36.117, provided the person holding the RRC permit is responsible for drilling and operating the water well, and provided that the well is located on the same lease or field associated with the drilling rig.
+        note: on the statute's terms, registered and metered, and a well no longer supplying the rig only needs a permit once it can make more than 25,000 gallons a day
+      frac_supply_requires_permit:
+        value: 'YES'
+        rule: Rule 3.40(17)(A); Rule 8.4
+        quote: Water wells used for petroleum formation stimulation are not exempt wells.
+        note: the definitions put a well supplying formation stimulation, fracturing among it, outside the exempt class, and a well that is not exempt needs a Well Permit
+      production_water_requires_permit:
+        value: CONDITIONAL
+        rule: Rule 3.40
+        quote: The term shall not include any injection water source well regulated by the Railroad Commission of Texas or any open excavated pond or pit used for livestock water or recreational purposes.
+        note: an injection water source well the Railroad Commission regulates is not a well under these rules and needs no District permit, and other water for producing a well comes from wells the rules treat like any other
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 8.5(3); Rule 8.2
+        quote: Even though exempt by law from Permitting under TWC §36.117, such wells must be registered with the District and metered.
+        note: registered before it is drilled
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 8.5(3)
+        quote: Even though exempt by law from Permitting under TWC §36.117, such wells must be registered with the District and metered.
+        note: and an owner whose water leaves the District files an annual production report (Rule 7.1)
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 13.1; Rule 13.2
+        quote: An Export Permit, as provided herein shall not be required if the exportation of groundwater began prior to March 2, 1997.
+        note: an Export Permit for water moved out of the District, none for an export begun before March 2, 1997, which registers its facility and needs a permit to grow, and exported water pays the Rule 13.8 fee
+      term_or_temporary_permit:
+        value: SILENT
   # Real-Edwards was the last of the four reachable-but-unlinked authorities,
   # and it was neither unreachable nor unlinked. Two things hid it. The crawl
   # record says "the site answered HTTP 307 without a readable page", which the

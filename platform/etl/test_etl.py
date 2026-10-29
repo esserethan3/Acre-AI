@@ -12301,6 +12301,33 @@ if os.path.exists(_drq):
           "  a subsidence district is asked under its own enabling act, and told what is not being asked for")
     check("nothing is sent" in json.dumps(_drm).lower() or "person's decision" in _drm["nothing_sent"],
           "  the store says sending is a person's decision")
+    # Next-steps step 7: the frac-water question, for every district whose rules are SILENT on it — never two letters to one.
+    import districtoilfield as _dofq                                      # noqa: E402
+    _oq = _drqd.get("oilfield_questions") or []
+    _oq_sil = {k for k, b in _dofq.blocks().items() if str((b.get("frac_supply_requires_permit") or {}).get("value")).upper() == "SILENT"}
+    check(_oq and {q["rules_key"] for q in _oq} == _oq_sil and _drm["oilfield_questions"] == len(_oq) and not any(q["sent"] for q in _oq),
+          f"{len(_oq)} frac-water questions, one per district whose rules are SILENT on frac water, none sent")
+    _oq_req = {r["district"]: r["letter"] for r in _drr}
+    check(all((q["letter"] == _oq_req.get(q["district"])) if q["joined_to_permit_register_letter"] else (q["district"] not in _oq_req) for q in _oq)
+          and len({q["letter"] for q in _oq}) == len(_oq)
+          and _drm["oilfield_questions_joined"] + _drm["oilfield_questions_separate"] == len(_oq),
+          f"  {_drm['oilfield_questions_joined']} asked inside the district's permit-register letter, {_drm['oilfield_questions_separate']} by a letter of their own, so none is written to twice")
+    _oq_bad = []
+    for q in _oq:
+        with open(os.path.join(_REPO, q["letter"]), encoding="utf-8") as _fh:
+            _qt = " ".join(_fh.read().split())      # the letters are wrapped at 79 columns; a phrase may break across lines
+        _mark = "3. WATER FOR HYDRAULIC FRACTURING" if q["joined_to_permit_register_letter"] else "DISTRICT RECORDS ON WATER FOR HYDRAULIC FRACTURING"
+        if not (_qt.count(_mark) == 1 and "§ 36.117(b)(2)" in _qt and "552.2615" in _qt and "{REQUESTER NAME}" in _qt and "NOT SENT" in _qt
+                and q["district"] in _qt and "no provision on such a well was found" in _qt and str(q["rules_read_on"]) in _qt):
+            _oq_bad.append(q["district"])
+    check(not _oq_bad, f"  each letter asks for existing records only, names the rules read and when, asks the estimate first and stays unsent ({_oq_bad[:3]})")
+    _rq = _drqd.get("rules_questions") or []
+    _dvq = next((q for q in _rq if q["district"].startswith("Duval")), None)
+    _dvt = " ".join(open(os.path.join(_REPO, _dvq["letter"]), encoding="utf-8").read().split()) if _dvq else ""
+    check(_dvq and not _dvq["sent"] and _drm["rules_questions"] == len(_rq) and _dvq["letter"] == _oq_req.get(_dvq["district"])
+          and "3. THE DISTRICT'S RULES AS ADOPTED" in _dvt and "July 29, 2026" in _dvt and "printed page 75" in _dvt,
+          "  Duval, whose posted 2026 rules leave the effective date blank and stop before Rule 13, is asked for its rules as "
+          "adopted inside its permit-register letter")
 
 # ---------------------------------------------------------------- ArcGIS Online catalogue probe: what each authority publishes without login, read from field names
 print("\ncatalogue probe: every authority searched, every public layer's fields classified, a class said to be a reading of names")
@@ -24843,7 +24870,7 @@ check("is not placed here" in _swd.plan_text("Stanton", 0.0, 0.0) and "shut in a
 print("district rules on oilfield water")
 import districtoilfield as _dof                                           # noqa: E402
 _dob = _dof.blocks()
-check(len(_dob) >= 36, f"{len(_dob)} districts carry an oilfield block")
+check(len(_dob) >= 49, f"{len(_dob)} districts carry an oilfield block")
 _dbad = [f"{k} / {q}" for k, b in _dob.items() for q, a in b.items()
          if q in _dof.VALUES and q != "term_or_temporary_permit"
          and str((a or {}).get("value") or "").upper() not in _dof.VALUES[q]]
@@ -24912,7 +24939,7 @@ check("3.1.B" in str(_dlp.get("numbering_note")) and _dlp["rig_supply_exempt"]["
       "  Lost Pines' rig-supply reporting rule cites the wrong subsection, which the block records, and the exemption is "
       "cited where it is")
 _dfa = [k for k, b in _dob.items() if str((b.get("frac_supply_requires_permit") or {}).get("value")).upper() != "SILENT"]
-check(len(_dfa) >= 12, f"  {len(_dfa)} districts answer frac water in their own words")
+check(len(_dfa) >= 17, f"  {len(_dfa)} districts answer frac water in their own words")
 _dtm = {k: str((b.get("term_or_temporary_permit") or {}).get("value") or "") for k, b in _dob.items()}
 check(all(_dtm[k].startswith("a temporary permit of up to four months") for k in (
           "Pineywoods GCD", "McMullen Groundwater Conservation District", "Mesa Underground Water Conservation District"))
@@ -24936,6 +24963,40 @@ check(_dbw.get("value") == "CONDITIONAL" and "drilling permit" in _dbw.get("note
       "  Brewster's rules exempt the rig-supply well from the drilling permit only, and the block says so")
 check("Duval County Groundwater Conservation District" not in _dob,
       "  Duval County is not encoded while its posted rules carry no effective date")
+# Next-steps step 7: the two priority districts that could not be read before, and the next districts by oil and gas
+# activity inside their boundaries.
+_d7 = {"Sandy Land UWCD", "Gonzales County UWCD", "Upper Trinity GCD", "Panhandle GCD", "Edwards Aquifer Authority",
+       "North Plains GCD", "High Plains UWCD No.1", "North Texas GCD", "Rolling Plains GCD",
+       "Lipan-Kickapoo Water Conservation District", "Llano Estacado Underground Water Conservation District",
+       "Sutton County Underground Water Conservation District", "Lone Wolf GCD"}
+check(_d7 <= set(_dob), f"step 7's thirteen districts carry a block (missing: {sorted(_d7 - set(_dob))})")
+check("water for hydraulic fracturing needs a permit (Rule 3.1(b); Rule 5.0(a))" in _dof.clause("Sandy Land UWCD")
+      and "redirects" in str(_dob["Sandy Land UWCD"].get("date_note")),
+      "  Sandy Land, read at the address its resources page now links, keeps frac water out of the rig-supply exemption")
+check(_dob["Gonzales County UWCD"]["frac_supply_requires_permit"]["value"] == "CONDITIONAL"
+      and "dl=0" in _dob["Gonzales County UWCD"]["source_url"] and "dl=1" in str(_dob["Gonzales County UWCD"].get("date_note")),
+      "  Gonzales is cited by the share link the District publishes, and frac water there is exempt only on the rig's lease or field")
+_dea = _dob["Edwards Aquifer Authority"]
+_dec = _dof.clause("Edwards Aquifer Authority")
+check(_dea["export_permit_required"]["value"] == "PROHIBITED"
+      and "moving the water out of the district is prohibited by the rules (§ 711.220(a))" in _dec
+      and _dea["rig_supply_exempt"]["value"] == "NO" and "§36.117(b)(2)" not in _dec,
+      "  the Edwards Aquifer Authority forbids export outright, and its closed list of permit-free wells answers the "
+      "rig-supply question, so the clause pins no statutory exemption on it")
+_drp = _dob["Rolling Plains GCD"]
+check("revised June 25, 2024" in _drp["read_from"] and _drp["frac_supply_requires_permit"]["value"] == "YES"
+      and _drp["frac_supply_requires_permit"]["quote"] == "Water wells used for petroleum formation stimulation are not exempt wells.",
+      "  Rolling Plains is read from the 2024 rules its 2025 plan names, which put a formation-stimulation well outside "
+      "the exemption")
+_rpr = _ruls["Rolling Plains GCD"]
+check(_rpr["source_url"].endswith("RPGCD_Rules_20240625.pdf") and _rpr["basis"].startswith("Rule 4.5:")
+      and _rpr["production_limit_afy_per_acre"] == 3.0 and "1,280 acres" in _rpr["a_parcel_holds_at_most_1280_acres"]
+      and _rpr["as_of"] == "2024-06-25" and not any("section_line_breaks" in k for k in _rpr),
+      "  and its production entry is re-read from the same rules: 3 acre-feet an acre of a Groundwater Production "
+      "Parcel of at most 1,280 acres, the 2020 copy's section-line rule gone")
+_cbn = sorted(k for k, v in _ruls.items() if isinstance(v, dict) and "the_plan_carries_an_OLDER_copy_of_these_rules" in v)
+check(_cbn == ["Coastal Bend Groundwater Conservation District"],
+      f"Coastal Bend's note on its superseded 2019 appendix sits on Coastal Bend alone ({len(_cbn)} entries carry it)")
 
 # ---------------------------------------------------------------- the Commission's mapped wellbores with their plugging and casing records
 # platform/docs/oilfield-water-new-sources.md §1 and §7: bottom spots joined to W-3 and G-1/W-2 by API number; a well

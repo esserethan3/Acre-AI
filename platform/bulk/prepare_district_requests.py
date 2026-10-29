@@ -27,6 +27,13 @@ READINESS. Each request carries one of:
   NEEDS_CONTACT_ROUTE    no website on record; the contact is TCEQ's list only
   NARROWED               part of the ask is already held from a public service
                          and the letter asks only for the remainder
+THE FRAC-WATER QUESTION. Every district whose rules, as read by hand into its
+oilfield: block in district_rules.yaml, are SILENT on a well supplying water for
+hydraulic fracturing is asked for its existing records on such a well
+(oilfield_questions in the queue). A district that already gets a permit-register
+letter is asked inside that letter, as item 3, so no district is written to twice;
+the rest get a short letter of their own from district_oilfield_question_TEMPLATE.txt.
+
 Nothing here sends, accepts a fee or enters an agreement. Requester name and
 address are placeholders. No officer's name or address is stored.
 """
@@ -38,6 +45,7 @@ import json
 import os
 import re
 import sys
+import textwrap
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 W = os.path.join(ROOT, "data", "water")
@@ -47,6 +55,28 @@ PRODUCTION = os.path.join(W, "district_production.json")
 LEVELS = os.path.join(W, "district_water_levels.json")
 SUBS_WELLS = os.path.join(W, "subsidence_wells.json")
 TEMPLATE = os.path.join(ROOT, "records_requests", "water", "district_permit_register_request_TEMPLATE.txt")
+OILFIELD_TEMPLATE = os.path.join(ROOT, "records_requests", "water", "district_oilfield_question_TEMPLATE.txt")
+RULES = os.path.join(W, "district_rules.yaml")
+# A district whose rulebook could not be read as adopted law is asked for it inside its permit-register letter.
+RULES_ASKS = {
+    "Duval County Groundwater Conservation District": {
+        "ask": ("THE DISTRICT'S RULES AS ADOPTED: a complete copy of the District's rules as amended by the Board on July 29, "
+                "2026, showing the effective date of those amendments, or the board order or resolution adopting them that "
+                "states the effective date. The file the District's website posts as its 2026 rules leaves the effective "
+                "date blank and ends at printed page 75, partway through Rule 11, before the Rules 12 to 14 its own table "
+                "of contents lists."),
+        "why": ("the file the District posts for 2026 (http://www.duvalgcd.com/docs/2026ProposedRules.pdf, read 2026-10-29) is "
+                "named Proposed, leaves the effective date blank ('August __, 2026') beside a revision record dated July 29, "
+                "2026, and ends at printed page 75, before Rule 13 on water wells associated with oil, gas and mining "
+                "activities; the rules held are the 2018 text, which predates the 2025 and 2026 amendments"),
+        "read_on": "2026-10-29"},
+}
+NUMBER_WORDS = {2: "two", 3: "three", 4: "four"}
+FRAC_ASK = ("any existing record — a board order or resolution, a written policy or guidance, a permit or registration "
+            "form, or a notice — stating how the District treats a water well that supplies water for hydraulic "
+            "fracturing of an oil or gas well, including whether it treats such a well as within the exemption in Water "
+            "Code § 36.117(b)(2) for a well supplying a rig drilling an oil or gas well, or as needing a District permit "
+            "or registration")
 OUT_DIR = os.path.join(ROOT, "records_requests", "water", "districts")
 OUT = os.path.join(W, "district_request_queue.json")
 TCEQ_CONTACTS = "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf"
@@ -129,6 +159,38 @@ def _load(p: str) -> dict:
 REGISTERS_HELD = registers_held()
 
 
+def frac_silent() -> dict:
+    """{the directory's name for the district: (its rules key, its oilfield block)} for every district whose rules, as read
+    by hand, are SILENT on a well supplying water for hydraulic fracturing. SILENT is not NO: these are the districts the
+    question is worth asking."""
+    if not os.path.exists(RULES):
+        return {}
+    import yaml
+    with open(RULES, encoding="utf-8") as fh:
+        rules = (yaml.safe_load(fh) or {}).get("districts") or {}
+    names = {x.get("rules_key"): x["name"] for x in _load(DIRECTORY).get("districts", []) if x.get("rules_key")}
+    out = {}
+    for key, v in rules.items():
+        o = v.get("oilfield") if isinstance(v, dict) else None
+        if isinstance(o, dict) and str((o.get("frac_supply_requires_permit") or {}).get("value") or "").upper() == "SILENT":
+            out[names.get(key, key)] = (key, o)
+    return out
+
+
+def _rules_read(o: dict) -> str:
+    return f"{o.get('read_from') or 'the District rules'}, read by hand {o.get('read_on') or 'undated'}"
+
+
+def _frac_ask(o: dict) -> str:
+    """The frac-water item of a permit-register letter, for a district whose rules are silent on it."""
+    return (f"WATER FOR HYDRAULIC FRACTURING: {FRAC_ASK}. The District's rules ({_rules_read(o)}) were read and no "
+            "provision on such a well was found; if no such record exists, saying so is a complete answer.")
+
+
+def _item(n: int, text: str) -> str:
+    return textwrap.fill(f"{n}. {text}", width=79, initial_indent="  ", subsequent_indent="     ")
+
+
 def readiness(name: str, rec: dict) -> tuple[str, str]:
     f = rec["finding"]
     if name in SUBSIDENCE or name in PROBED or name in REGISTERS_HELD:
@@ -142,7 +204,8 @@ def readiness(name: str, rec: dict) -> tuple[str, str]:
     return "NEEDS_HUMAN_LOOK_FIRST", f"finding {f}"
 
 
-def letter(name: str, rec: dict, d: dict, held: dict, ready: tuple[str, str], template: str) -> str:
+def letter(name: str, rec: dict, d: dict, held: dict, ready: tuple[str, str], template: str, frac: dict | None = None,
+           rules_ask: dict | None = None) -> str:
     ov = d.get("overlay") or {}
     counties = ov.get("counties") or rec.get("counties") or []
     site = rec.get("website") or d.get("website") or "(none on record)"
@@ -169,6 +232,14 @@ def letter(name: str, rec: dict, d: dict, held: dict, ready: tuple[str, str], te
         lines.append(f"Already held, NOT asked for: {held['held']}")
     if held.get("ask"):
         lines.append(f"The ask, narrowed: {held['ask']}")
+    extras = []
+    if frac:
+        extras.append((_frac_ask(frac), "the District's records on a well supplying water for hydraulic fracturing — its rules "
+                       f"({_rules_read(frac)}) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)"))
+    if rules_ask:
+        extras.append((rules_ask["ask"], f"the District's rules as adopted, with their effective date — {rules_ask['why']}"))
+    for n, (_text, why) in enumerate(extras, start=3):
+        lines.append(f"Also asked, as item {n}: {why}")
     lines += ["Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit",
               "Periods asked: the current register; the most recent five reporting years of production",
               "Formats accepted: the District's existing export (database export, CSV, XLSX, delimited text); a scan if paper; a link if published",
@@ -177,6 +248,18 @@ def letter(name: str, rec: dict, d: dict, held: dict, ready: tuple[str, str], te
               "Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; nothing has been sent",
               "-----------------------------------------------------------", ""]
     body = body.replace("\n---\n", "\n" + "\n".join(lines) + "\n---\n", 1)
+    if extras:
+        anchor = "     the unit and the reporting year.\n"
+        assert body.count(anchor) == 1
+        body = body.replace(anchor, anchor + "".join("\n" + _item(n, text) + "\n" for n, (text, _why) in enumerate(extras, start=3)), 1)
+        body = (body.replace("electronic copies of two existing records", f"copies of {NUMBER_WORDS[2 + len(extras)]} existing records", 1)
+                .replace("If either record", "If any of these records", 1)
+                .replace("\neither record on its website", "\nany of these records on its website", 1))
+        paras = body.split("\n\n")
+        for i, para in enumerate(paras):
+            if para.startswith("I am requesting EXISTING RECORDS.") or para.startswith("Under the Texas Public Information Act"):
+                paras[i] = textwrap.fill(" ".join(para.split()), width=79)
+        body = "\n\n".join(paras)
     if held.get("held") or held.get("ask"):
         # Narrow the numbered asks inside the letter itself.
         note = ("\nWHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: "
@@ -185,12 +268,43 @@ def letter(name: str, rec: dict, d: dict, held: dict, ready: tuple[str, str], te
     return body
 
 
+def oilfield_letter(name: str, key: str, o: dict, rec: dict, d: dict, template: str) -> str:
+    """The short letter for a district whose rules are silent on frac water and who gets no permit-register letter."""
+    site = rec.get("website") or d.get("website") or "(none on record)"
+    contact = (f"the District's website ({site}), its TWDB directory entry ({d.get('twdb_page')}) and TCEQ's GCD contact list\n"
+               f"          ({d.get('contact_list') or TCEQ_CONTACTS}) — a person confirms the officer and address from those before sending;\n"
+               f"          this project stores no officer's name or address")
+    body = template.replace("{DISTRICT NAME}", name)
+    body = body.replace("{from the district's own website — the locator store records the site read;\n          this project stores no officer's name or address}", contact)
+    # The two paragraphs that take a filled-in value are re-wrapped; the rest stay as the template sets them.
+    paras = body.split("\n\n")
+    for i, para in enumerate(paras):
+        if "{FRAC ASK}" in para or "{RULES READ}" in para:
+            para = para.replace("{FRAC ASK}", FRAC_ASK).replace("{RULES READ}", _rules_read(o))
+            paras[i] = textwrap.fill(" ".join(para.split()), width=79)
+    body = "\n\n".join(paras)
+    lines = ["", "--- PREPARED FOR THIS DISTRICT (not part of the letter) ---",
+             "Status: DRAFT — NOT SENT; a person reviews it and decides whether to send",
+             f"Why this district: its rules ({_rules_read(o)}) are SILENT on a well supplying water for hydraulic fracturing "
+             f"(the oilfield: block under '{key}' in data/water/district_rules.yaml)",
+             f"Rules read from: {o.get('source_url') or '(no address recorded)'}",
+             f"Website on record: {site}",
+             f"Locator finding: {rec.get('finding') or 'none'} — not one the permit-register letter is prepared for, so this is the only letter prepared for the District",
+             "Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; nothing has been sent",
+             "On receipt: the answer is read by hand into the District's oilfield: block with the record it rests on; no officer's name or address is stored",
+             "-----------------------------------------------------------", ""]
+    return body.replace("\n---\n", "\n" + "\n".join(lines) + "\n---\n", 1)
+
+
 def build() -> dict:
     loc = _load(LOCATOR)["districts"]
     dirm = {x["name"]: x for x in _load(DIRECTORY).get("districts", [])}
     prod = set((_load(PRODUCTION).get("districts") or {}).keys())
     with open(TEMPLATE, encoding="utf-8") as fh:
         template = fh.read()
+    with open(OILFIELD_TEMPLATE, encoding="utf-8") as fh:
+        oil_template = fh.read()
+    frac = frac_silent()
     os.makedirs(OUT_DIR, exist_ok=True)
     rows = []
     for name in sorted(loc):
@@ -216,7 +330,7 @@ def build() -> dict:
             held["held"] = (held["held"] + "; " if held["held"] else "") + "the District's own annual reports' production figures (read from the published PDFs)"
         ready = readiness(name, rec)
         d = dirm.get(name) or {}
-        text = letter(name, rec, d, held, ready, template)
+        text = letter(name, rec, d, held, ready, template, frac.get(name, (None, None))[1], RULES_ASKS.get(name))
         slug = _slug(name)
         path = os.path.join(OUT_DIR, f"{slug}_permit_register_request.txt")
         with open(path, "w", encoding="utf-8") as fh:
@@ -227,6 +341,25 @@ def build() -> dict:
                      "already_held": held.get("held") or "", "ask": held.get("ask") or "the permit register and five years of reported production (the template's two records)",
                      "letter": os.path.relpath(path, ROOT), "contact_route": [rec.get("website") or d.get("website"), d.get("twdb_page"), d.get("contact_list") or TCEQ_CONTACTS],
                      "sent": False, "fee_quoted": None, "response": None})
+    asked = {r["district"]: r for r in rows}
+    rules_questions = [{"district": name, "ask": q["ask"], "why": q["why"], "read_on": q["read_on"], "letter": asked[name]["letter"],
+                        "joined_to_permit_register_letter": True, "sent": False, "response": None}
+                       for name, q in sorted(RULES_ASKS.items()) if name in asked]
+    questions = []
+    for name in sorted(frac):
+        key, o = frac[name]
+        joined = name in asked
+        if joined:
+            path = os.path.join(ROOT, asked[name]["letter"])
+        else:
+            path = os.path.join(OUT_DIR, f"{_slug(name)}_oilfield_water_question.txt")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(oilfield_letter(name, key, o, loc.get(name) or {}, dirm.get(name) or {}, oil_template))
+        questions.append({"district": name, "rules_key": key, "question": "frac_supply_requires_permit",
+                          "why": "the District's rules, read by hand, are SILENT on a well supplying water for hydraulic fracturing",
+                          "rules_read_from": o.get("read_from"), "rules_read_on": o.get("read_on"), "rules_source_url": o.get("source_url"),
+                          "letter": os.path.relpath(path, ROOT), "joined_to_permit_register_letter": joined,
+                          "sent": False, "response": None})
     from collections import Counter
     by = Counter(r["readiness"] for r in rows)
     meta = {"version": "district-request-queue-1", "built": _dt.date.today().isoformat(), "requests": len(rows),
@@ -237,8 +370,17 @@ def build() -> dict:
             "nothing_sent": "sending, accepting a fee or entering an agreement is a person's decision; every letter asks for the charge estimate first "
                             "and accepts a link as a complete answer; requester name and address are placeholders",
             "retention": "no officer's name or address is stored; on receipt the aggregate-only importer keeps counts, sums and a size distribution and "
-                         "drops holder name, permit number and per-permit volume at the row"}
-    return {"meta": meta, "requests": rows}
+                         "drops holder name, permit number and per-permit volume at the row",
+            "oilfield_questions": len(questions),
+            "oilfield_questions_joined": sum(1 for q in questions if q["joined_to_permit_register_letter"]),
+            "oilfield_questions_separate": sum(1 for q in questions if not q["joined_to_permit_register_letter"]),
+            "oilfield_who": "every district whose oilfield: block in district_rules.yaml answers frac_supply_requires_permit SILENT; a "
+                            "district with a permit-register letter is asked there as item 3, the rest by a short letter of their own, "
+                            "so no district is written to twice; SILENT is not NO, which is why the question is asked"}
+    meta["rules_questions"] = len(rules_questions)
+    meta["rules_who"] = ("a district whose posted rulebook could not be read as adopted law (no effective date, or not the whole "
+                         "document) is asked for it inside its permit-register letter")
+    return {"meta": meta, "requests": rows, "oilfield_questions": questions, "rules_questions": rules_questions}
 
 
 def main() -> int:
@@ -246,7 +388,9 @@ def main() -> int:
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(d, fh, indent=1, ensure_ascii=False)
     m = d["meta"]
-    print(f"{m['requests']} requests prepared, none sent: {m['by_readiness']}; letters under {m['letters']}; wrote {OUT}")
+    print(f"{m['requests']} requests prepared, none sent: {m['by_readiness']}; {m['oilfield_questions']} frac-water questions "
+          f"({m['oilfield_questions_joined']} inside a permit-register letter, {m['oilfield_questions_separate']} on their own); "
+          f"letters under {m['letters']}; wrote {OUT}")
     return 0
 
 

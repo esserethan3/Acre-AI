@@ -19,6 +19,7 @@ Website on record: http://www.hpwd.org/
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://www.hpwd.org/, https://www.hpwd.org/well-permitting, https://www.hpwd.org/is-there-enough-water-for-my-home, https://www.hpwd.org/resources-for-water-well-owners
 Already held, NOT asked for: the District's well register as its public map draws it (102,677 rows: permit type and status, use, aquifer, depths; no volume), its observation-well water levels with the 1976-to-date history table behind its map, and its 2026 aquifer atlas, all from its own ArcGIS server
 The ask, narrowed: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected
+Also asked, as item 3: the District's records on a well supplying water for hydraulic fracturing — its rules (Rules of the High Plains UWCD No. 1, adopted November 14, 2023, effective December 1, 2023, read by hand 2026-10-29) are SILENT on such a well (the oilfield: block in data/water/district_rules.yaml)
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit
 Periods asked: the current register; the most recent five reporting years of production
 Formats accepted: the District's existing export (database export, CSV, XLSX, delimited text); a scan if paper; a link if published
@@ -32,10 +33,10 @@ Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed 
 To the Public Information Officer:
 
 Under the Texas Public Information Act, Chapter 552 of the Government Code, I
-am requesting electronic copies of two existing records the District keeps in
-the course of administering Chapter 36 of the Water Code, in their existing
-native electronic format — a database export, CSV, XLSX or delimited text,
-whatever the District's system already produces:
+am requesting copies of three existing records the District keeps in the course
+of administering Chapter 36 of the Water Code, in their existing native
+electronic format — a database export, CSV, XLSX or delimited text, whatever
+the District's system already produces:
 
   1. THE PERMIT REGISTER: the District's current list of operating, production,
      historic-use and transport permits, with, for each permit, the use class,
@@ -49,13 +50,24 @@ whatever the District's system already produces:
      by permit, by use class, by aquifer or for the District as a whole — with
      the unit and the reporting year.
 
+  3. WATER FOR HYDRAULIC FRACTURING: any existing record — a board order or
+     resolution, a written policy or guidance, a permit or registration form,
+     or a notice — stating how the District treats a water well that supplies
+     water for hydraulic fracturing of an oil or gas well, including whether it
+     treats such a well as within the exemption in Water Code § 36.117(b)(2)
+     for a well supplying a rig drilling an oil or gas well, or as needing a
+     District permit or registration. The District's rules (Rules of the High
+     Plains UWCD No. 1, adopted November 14, 2023, effective December 1, 2023,
+     read by hand 2026-10-29) were read and no provision on such a well was
+     found; if no such record exists, saying so is a complete answer.
+
 WHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: the District's well register as its public map draws it (102,677 rows: permit type and status, use, aquifer, depths; no volume), its observation-well water levels with the 1976-to-date history table behind its map, and its 2026 aquifer atlas, all from its own ArcGIS server. This request is for the remainder: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected.
 
 I am requesting EXISTING RECORDS. I am not asking the District to create a new
-report, perform analysis, or answer questions about the data. If either record
-is kept only on paper, a scan is sufficient. If the District already publishes
-either record on its website, a link is a complete response and no copy is
-needed.
+report, perform analysis, or answer questions about the data. If any of these
+records is kept only on paper, a scan is sufficient. If the District already
+publishes any of these records on its website, a link is a complete response
+and no copy is needed.
 
 The purpose is to state, for land in the District, how much groundwater is
 already permitted from the aquifer under it and how much was actually

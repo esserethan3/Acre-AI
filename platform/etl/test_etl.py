@@ -24780,7 +24780,7 @@ check("is not placed here" in _swd.plan_text("Stanton", 0.0, 0.0) and "shut in a
 print("district rules on oilfield water")
 import districtoilfield as _dof                                           # noqa: E402
 _dob = _dof.blocks()
-check(len(_dob) >= 27, f"{len(_dob)} districts carry an oilfield block")
+check(len(_dob) >= 36, f"{len(_dob)} districts carry an oilfield block")
 _dbad = [f"{k} / {q}" for k, b in _dob.items() for q, a in b.items()
          if q in _dof.VALUES and q != "term_or_temporary_permit"
          and str((a or {}).get("value") or "").upper() not in _dof.VALUES[q]]
@@ -24849,7 +24849,7 @@ check("3.1.B" in str(_dlp.get("numbering_note")) and _dlp["rig_supply_exempt"]["
       "  Lost Pines' rig-supply reporting rule cites the wrong subsection, which the block records, and the exemption is "
       "cited where it is")
 _dfa = [k for k, b in _dob.items() if str((b.get("frac_supply_requires_permit") or {}).get("value")).upper() != "SILENT"]
-check(len(_dfa) >= 9, f"  {len(_dfa)} districts answer frac water in their own words")
+check(len(_dfa) >= 12, f"  {len(_dfa)} districts answer frac water in their own words")
 _dtm = {k: str((b.get("term_or_temporary_permit") or {}).get("value") or "") for k, b in _dob.items()}
 check(all(_dtm[k].startswith("a temporary permit of up to four months") for k in (
           "Pineywoods GCD", "McMullen Groundwater Conservation District", "Mesa Underground Water Conservation District"))
@@ -24858,6 +24858,21 @@ check(all(_dtm[k].startswith("a temporary permit of up to four months") for k in
       and _dtm["Jeff Davis County UWCD"].startswith("a temporary permit for a well unable to make more than 25,000"),
       "a short-term permit the rules provide, such as the four-month permit while a contested case is completed, is "
       "read, never called silent")
+_dbb = _dob["Bluebonnet GCD"]
+check("September 11, 2025" in _dbb["read_from"] and "2018" in str(_dbb.get("date_note"))
+      and "general permit by rule for a frac well" in str(_dbb["term_or_temporary_permit"].get("value"))
+      and "short-term permits: a one-year general permit by rule" in _dof.clause("Bluebonnet GCD"),
+      "Bluebonnet is read from the rules its page lists as effective, and its one-year general permit for a frac well is "
+      "the short-term class")
+_dbz = _dof.clause("Brazoria County Groundwater Conservation District")
+check("water for hydraulic fracturing needs a permit (§3.4(b))" in _dbz and "30,000 gallons" in _dbz,
+      "  Brazoria's rig-supply exemption ends once any of the water goes to fracturing, and a small truck needs no "
+      "export permit")
+_dbw = _dob["Brewster County Groundwater Conservation District"]["rig_supply_exempt"]
+check(_dbw.get("value") == "CONDITIONAL" and "drilling permit" in _dbw.get("note", "") and "§ 5.401(a)" in _dbw.get("note", ""),
+      "  Brewster's rules exempt the rig-supply well from the drilling permit only, and the block says so")
+check("Duval County Groundwater Conservation District" not in _dob,
+      "  Duval County is not encoded while its posted rules carry no effective date")
 
 # ---------------------------------------------------------------- the Commission's mapped wellbores with their plugging and casing records
 # platform/docs/oilfield-water-new-sources.md §1 and §7: bottom spots joined to W-3 and G-1/W-2 by API number; a well

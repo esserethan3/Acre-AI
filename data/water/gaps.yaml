@@ -290,41 +290,46 @@ datasets:
   district_frac_water_answered:
     state: MEASURE
     why: >
-      9 of the 27 districts read for oilfield water answer frac water in their own words, reaching 36 counties: Reeves
-      County puts fracturing inside the rig-supply exemption (Rule 15.A.2.b); Starr (Rule 3.2(E)(4)), Post Oak Savannah
-      (Rule 7.18), Live Oak (Rule 5(a)) and Brazos Valley (Rule 8.3(a)) put it under permit by name, and McMullen
-      (Rules 5(a) and 15(b)(2)), Rusk County (Rules 9.3 and 9.10(c)(2)) and Fayette County (Rules 9.1(a) and
-      9.9(c)(2)) by asking a permit of every well their exemptions do not name while treating a frac well apart from the
-      rig-supply well; Panola County permits it only where the water leaves the district or the well is not the Railroad
-      Commission permit holder's (Rule 3.5(b)). The other 18 are SILENT: the statute's rig-supply exemption is all their
-      rules offer, and whether a frac-supply well fits it is for the board to decide. The count is the finding, not a gap
-      to close
+      12 of the 36 districts read for oilfield water answer frac water in their own words, reaching 48 counties: Reeves
+      County puts fracturing inside the rig-supply exemption (Rule 15.A.2.b); Starr (Rule 3.2(E)(4)), Goliad County
+      (Rule 12.8(E)), Post Oak Savannah (Rule 7.18), Live Oak (Rule 5(a)), Brazos Valley (Rule 8.3(a)) and Bluebonnet
+      (Rule 8.3(B)(3), with a one-year general permit by rule for a frac well, Rule 8.19(B)) put it under permit by name;
+      Brazoria County ends the rig-supply exemption once any of the water goes to fracturing (§3.4(b)); McMullen (Rules
+      5(a) and 15(b)(2)), Rusk County (Rules 9.3 and 9.10(c)(2)) and Fayette County (Rules 9.1(a) and 9.9(c)(2)) ask a
+      permit of every well their exemptions do not name while treating a frac well apart from the rig-supply well; and
+      Panola County permits it only where the water leaves the district or the well is not the Railroad Commission
+      permit holder's (Rule 3.5(b)). The other 24 are SILENT: the statute's rig-supply exemption is all their rules
+      offer, and whether a frac-supply well fits it is for the board to decide. The count is the finding, not a gap to
+      close
   # ---- partial: real work remains ----------------------------------------
   district_oilfield_rules_read:
     state: PARTIAL
     gap: parsing
     why: >
-      27 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
-      reaching 90 counties: the Permian districts the plan named (Middle Pecos, Reeves County, Culberson County, Jeff
-      Davis County, Crockett County, Glasscock, South Plains) with Santa Rita, Irion County and Mesa; the Eagle Ford's
-      Wintergarden, Evergreen, McMullen and Bee, with Starr from its earlier reading; and, ranked by drillers' reports for
-      rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods, Post Oak Savannah, Southeast Texas,
-      Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity Valleys, Live Oak, Lost Pines and
-      Fayette County. Seven questions each: rig supply, frac water, production water, registration, metering or
-      reporting, export, short-term permits. Every quote was found verbatim in the document's text before it was
-      written, and each block carries the document's URL, hash and the date it was read. Three were read from the
-      district's own rules page rather than the passages store: Brazos Valley's adopted rules of July 15, 2026 (the store
-      holds its 8-8-24 hearing draft), Fayette County's full rules (the store holds a four-page summary for well
-      drillers) and Lost Pines' (the store holds none). The second reading also corrected six first-pass answers on
-      short-term permits that had been called SILENT where the rules do provide one (Pineywoods, McMullen, Mesa, Jeff
-      Davis County, Crockett County, Southeast Texas). SILENT is not NO, and a question not read is left out rather than
-      called silent. Rendered on the oilfield supply wells line (districtoilfield.py)
+      36 districts' own rules have been read by hand for oilfield water into oilfield: blocks in district_rules.yaml,
+      reaching 100 counties: the Permian districts the plan named (Middle Pecos, Reeves County, Culberson County, Jeff
+      Davis County, Crockett County, Glasscock, South Plains) with Santa Rita, Irion County, Mesa, Terrell County and
+      Brewster County; the Eagle Ford's Wintergarden, Evergreen, McMullen and Bee, with Starr from its earlier reading;
+      and, ranked by drillers' reports for rig and frac supply since 2016 outside the Permian, Panola County, Pineywoods,
+      Post Oak Savannah, Southeast Texas, Mid-East Texas, Brazos Valley, Pecan Valley, Rusk County, Neches and Trinity
+      Valleys, Live Oak, Lost Pines, Fayette County, Bluebonnet, Lower Trinity, Goliad County, Brazoria County, Coastal
+      Bend, Colorado County and Coastal Plains. Seven questions each: rig supply, frac water, production water,
+      registration, metering or reporting, export, short-term permits. Every quote was found verbatim in the document's
+      text before it was written, and each block carries the document's URL, hash and the date it was read. Four were
+      read from the district's own rules page rather than the passages store: Brazos Valley's adopted rules of July 15,
+      2026 (the store holds its 8-8-24 hearing draft), Bluebonnet's of September 11, 2025 (the store holds its 2018
+      rules), Fayette County's full rules (the store holds a four-page summary for well drillers) and Lost Pines' (the
+      store holds none). The second reading also corrected six first-pass answers on short-term permits that had been
+      called SILENT where the rules do provide one (Pineywoods, McMullen, Mesa, Jeff Davis County, Crockett County,
+      Southeast Texas). SILENT is not NO, and a question not read is left out rather than called silent. Rendered on the
+      oilfield supply wells line (districtoilfield.py)
     next: >
-      Read the next districts by drillers' reports for rig and frac supply since 2016 among those whose passages
-      mention a rig or frac well: Bluebonnet, Lower Trinity, Duval County, Goliad County, Terrell County, Brazoria
-      County, Coastal Bend, Brewster County, Colorado County and Coastal Plains; Lone Wolf (Mitchell County) has no
-      document in the passages store, and Llano Estacado's and Victoria County's passages name neither. Permian Basin
-      UWCD (Howard and Martin counties) is deferred for now. Sandy Land's rules returned 403 and Gonzales County's are a
+      Duval County once its posted 2026 rules carry an effective date: the file is named proposed, says approved July 29,
+      2026 with the effective day left blank, and the held 2018 text predates its 2025 amendments, so neither is encoded.
+      Lone Wolf (Mitchell County) once its rules are fetched, as the passages store has no document for it. Then the
+      districts next by rig and frac supply reports whose passages name neither, Llano Estacado, Victoria County, Texana
+      and Lipan-Kickapoo among them, for registration, metering, export and short-term permits. Permian Basin UWCD
+      (Howard and Martin counties) is deferred for now. Sandy Land's rules returned 403 and Gonzales County's are a
       Dropbox page with no readable text, so a person opens each once.
   oilfield_register_wells:
     state: PARTIAL

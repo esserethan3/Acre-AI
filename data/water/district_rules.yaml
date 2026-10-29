@@ -677,6 +677,47 @@ districts:
     source_url: "https://www.bluebonnetgroundwater.org/regulations/"
     as_of: "2023-04-13"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Bluebonnet GCD, adopted and effective September 11, 2025
+      date_note: the rules the district's regulations page lists as effective, read in place of the October 17, 2018 rules the passages store holds
+      source_url: https://www.bluebonnetgroundwater.org/wp-content/uploads/2026/07/APPROVED-Bluebonnet-GCD-Rules-revisions-2025-11-095.pdf
+      source_sha256: 92d195b0445d35e8218e6530f583a5cdd0031329bdb54667a0f33748ec7986e0
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 8.3(B)(3)
+        quote: A water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas, provided that the person holding the permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig.
+        note: on the statute's terms, registered and approved for drilling but needing no operating or transport permit (8.3(B)), and exempt only while the rig is its sole purpose
+      frac_supply_requires_permit:
+        value: 'YES'
+        rule: Rule 8.3(B)(3); Rule 8.19(B)
+        quote: the well is no longer exempt and must be permitted by the District (i.e. hydraulic fracturing process/methods).
+        note: fracturing is named outside the rig-supply exemption, and a frac well on the same lease or field as the well it serves may run under a general permit by rule, a water station well needing an individual permit (8.19(B))
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 8.3(D)
+        quote: The District may not deny an application for an authorization to drill and a permit to produce water for hydrocarbon production activities if the application meets all applicable Rules as promulgated by the District.
+        note: the district may not deny one that meets its rules
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 8.3(B), (E)-(F)
+        quote: 'The following wells are required to be registered and to obtain approval for drilling, but are not required to have a operating or transport permit from the District:'
+        note: the rig-supply well among them, its driller filing the log
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 8.19(B)(1)(b); Rule 8.3(H)
+        quote: The well permittee shall keep accurate records and meter readings, on a monthly basis of the amount of groundwater withdrawn, the purpose of the withdrawal, and such records shall be submitted to the District office on a monthly basis
+        note: a frac well under the general permit reports monthly meter readings, and an exempt well reports its monthly use only when its water leaves the district (8.3(H))
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 8.4(A)
+        quote: Before any person transports any water out of the District from a well that is located within the District, the person must obtain a transport permit from the District.
+        note: exempt water that leaves pays the production and export fees (8.3(H))
+      term_or_temporary_permit:
+        value: a one-year general permit by rule for a frac well on the same lease or field as the well it serves, renewed each year by letter without notice or hearing
+        rule: Rule 8.19(B)(1)(d)
+        quote: Authorization under the general permit shall be for one year and shall be renewed annually by submission of a letter of renewal in a form approved by the General Manager
   "Clearwater UWCD":
     production_limit_afy_per_acre: null
     basis: "no per-acre production cap; a Combined Drilling and Operating Permit covers a 2-10 acre tract producing up to 1 acre-foot a year; larger production is an individual operating permit before the Board; encumbrance agreements can assemble the minimum tract"
@@ -812,6 +853,34 @@ districts:
     source_url: "https://ccgcd.net/"
     as_of: "2025-06-18"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Colorado County GCD Rules & Regulations, originally adopted September 15, 2010, last amended March 18, 2026
+      source_url: https://ccgcd.net/documents/1278/District_Rules___Regulations_-_Amended_3-18-2026.pdf
+      source_sha256: 05a4beee82f68f575bf2cdc8027e248ae78241203c3dbcf0685682f8990da60c
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.3.2(d); Rule 3.3.3(d)
+        quote: All wells used solely to supply water for a rig actively engaged in exploration or drilling operations for oil or gas permitted by the Texas Railroad Commission under Title 3 of the Natural Resources Code shall be considered exempt from the requirement of obtaining an operating permit.
+        note: in both management zones, without restating the statute's same-lease and permit-holder conditions, and a change of ownership or use may bring a permit with spacing (Rule 4.2.1.b)
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 2.1.1(a)-(b)
+        quote: All water wells, including monitoring wells, whether currently capable of producing water or not, in the District are required to be registered with the District on forms approved by the General Manager.
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 3.6.1(a); Rule 3.6.9(a)
+        quote: Except as specified in 36.117 of the Texas Water Code, groundwater from an exempt well may not be transported outside the District boundaries.
+        note: a transport permit, issued only on top of an operating permit, and an exempt well's water may not leave the district unless the well holds an operating permit (3.6.9(a))
+      term_or_temporary_permit:
+        value: SILENT
   "Brewster County Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules were read and set no per-acre production cap. Production is capped in aggregate per aquifer against the desired future condition: § 5.102(a) the aggregate annual volume from the Capitan Reef, Edwards-Trinity, Igneous and Marathon Aquifers, from exempt wells and from non-exempt wells under production permits, 'shall be no greater than the amount necessary to achieve the DFC for each of the aquifers'; § 5.102(d) the volume for non-exempt wells 'shall not exceed the volume necessary to achieve the DFC for each aquifer less the estimated volume of groundwater from each aquifer allotted for production from exempt wells'"
@@ -823,6 +892,38 @@ districts:
     source_url: "https://www.brewstercountygcd.org/"
     as_of: "2025-12-11"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Brewster County GCD Rules, December 11, 2025
+      source_url: https://www.brewstercountygcd.com/s/District-Rules-Dec-2025-final.pdf
+      source_sha256: b4c602c5c3facb550a8c34d94da3c414614252446f585f90c9cfde017eb6e21b
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: § 6.201(a)(2); § 5.401(a)
+        quote: a well or proposed well drilled solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig is exempt from the requirement to obtain a drilling permit;
+        note: exempt from the drilling permit after notice of the work (§ 6.211), but § 5.401(a), which lists the wells exempt from a production permit, does not name it, and § 5.201(b) bars producing from a non-exempt well in an aquifer under § 5.102's limits without one
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: § 5.501(a)
+        quote: No person may operate a well within the boundaries of the District without first registering the well with the District using a registration form approved by the District, and obtaining written District approval of the registration and agreement that the well qualifies as exempt or will be authorized under a groundwater production permit.
+      meter_or_report:
+        value: CONDITIONAL
+        rule: § 8.001(a); § 5.401(a)
+        quote: The owner and/or operator of a non-exempt well located within the District shall equip the well with a meter meeting the specifications of these rules
+        note: every non-exempt well is metered, a rig-supply well among them unless it draws from an aquifer § 5.102 does not name (§ 5.401(a)(7))
+      export_permit_required:
+        value: 'YES'
+        rule: § 5.302(b)
+        quote: Any person seeking to export groundwater to a place of use outside of the District's boundaries is required to first file with the District an application to export groundwater on a form prescribed by the District and obtain a groundwater exportation permit from the District.
+      term_or_temporary_permit:
+        value: a production permit for a temporary term the applicant names, permits outside the perpetual classes running up to ten years
+        rule: § 5.204(b)(9); § 5.207
+        quote: Indicate whether a perpetual or temporary permit term is sought, indicating the length of time, if temporary.
   "Brazoria County Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules were read and set no production cap at all, and say so: § 6.11 'Pending collection of additional hydrogeologic and other scientific data, aggregate production within the district is not limited, except to the extent necessary to ensure that the groundwater is put to a beneficial, non-wasteful use.'"
@@ -834,6 +935,45 @@ districts:
     source_url: "https://bcgcd.org/"
     as_of: "2023-12-14"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Brazoria County GCD, adopted May 8, 2008, last amended December 14, 2023
+      source_url: https://www.bcgroundwater.org/images/bcg/documents/2024/2023-BCGCD-Rules.pdf
+      source_sha256: 3addc41b8afa510f29c89cc9407a33b41aae09224c0b28062e1d1d92e258f214
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: §3.4(a)(4), (b)
+        quote: a well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the Railroad Commission permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, until the rig ceases operations or any of the water goes to hydraulic fracturing (§3.4(b))
+      frac_supply_requires_permit:
+        value: 'YES'
+        rule: §3.4(b)
+        quote: An exemption granted by subsection (a)(4) expires when the oil and gas drilling rig ceases operations or any groundwater is used for hydraulic fracturing treatment on an oil or gas well.
+        note: a rig-supply well that supplies any frac water loses its exemption and needs a permit to keep operating
+      production_water_requires_permit:
+        value: 'YES'
+        rule: §3.4(b)
+        quote: A well exempt under Subsection (a) will lose its exempt status and the well owner or well operator must obtain a permit to continue operating the well if the well is subsequently used for a purpose or in a manner that is not exempt under Subsection (a).
+        note: the rig-supply exemption ends when the rig ceases operations, so production-phase water comes from a permitted well
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: §3.1(b)
+        quote: all new wells within the District are required to be registered with the District by the well owner or an agent of the well owner prior to drilling
+      meter_or_report:
+        value: CONDITIONAL
+        rule: §4.1; §3.5(c)
+        quote: each permitted well shall be equipped with a functioning water meter, meeting AWWA standards for line size, pressures, and flows.
+        note: a permitted well, frac and production wells among them, is metered and reports monthly, and a permit-exempt well such as the rig-supply well is listed among those exempt from meters and fees (§3.5(c))
+      export_permit_required:
+        value: CONDITIONAL
+        rule: §3.3(b); §3.4(c)
+        quote: export of groundwater via a water truck or any other device that is incapable of holding more than 30,000 gallons of water.
+        note: an export permit for water leaving the district (§3.3(b)), except for incidental use, a straddling farm or retail system, or water hauled in a truck or other device holding no more than 30,000 gallons (§3.4(c))
+      term_or_temporary_permit:
+        value: a temporary permit, the well drilled at the applicant's own risk, lasting only until the Board decides the full permit application
+        rule: §3.23
+        quote: The term of any temporary permit issued by the General Manager under this rule shall extend only until the Board makes a final decision on the application for the permit.
   "Edwards Aquifer Authority":
     production_limit_afy_per_acre: null
     basis: "the rules were read and set no per-acre production cap for a new applicant. The two per-acre figures in them are different things: § 711.94 'Irrigation use of groundwater from the Aquifer in the volume of two acre-feet per irrigated acre is rebuttably presumed to constitute beneficial use without waste' — a presumption about beneficial use, not an amount that may be produced; and the allocation of unrestricted irrigation groundwater to historically irrigated land 'in an amount not to exceed 1.0 acre-feet/acre/annum' on a pro rata basis, which distributes rights that already exist"
@@ -1396,6 +1536,38 @@ districts:
     source_url: "https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf"
     as_of: "2025-04-08"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Coastal Plains GCD, adopted May 25, 2004, effective August 1, 2004, amended September 15, 2022
+      date_note: each page is footed 4/8/2025, and a drafting comment prints in the margin of §3.5
+      source_url: https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf
+      source_sha256: 2c5d22b54add33795506b5e1f4046034a9fc36555df67cfb68715b2bf03472a8
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: §3.5(a)(2), (b), (h)
+        quote: a well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the Railroad Commission permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, permitted once used in a way the exemption does not cover (§3.5(b)), and plugged or handed to the surface owner within 90 days after the exploration is complete (§3.5(h))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: §3.1(a); §3.5(e)-(f)
+        quote: all wells within the District whether exempt or non-exempt from permitting are required to be registered with the District on forms approved by the General Manager.
+        note: the driller of an exempt well also files the drilling log
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: CONDITIONAL
+        rule: §3.4(e)(3); §3.5(g)
+        quote: Groundwater withdrawn from a well exempt from permitting under this section and subsequently exported outside the boundaries of the District requires notice to the District and is subject to any applicable production and export fees.
+        note: the district issues transportation permits (§3.4(e)(3)), but water exported from a permit-exempt well, the rig-supply well among them, needs only notice to the district and pays the production and export fees
+      term_or_temporary_permit:
+        value: a temporary emergency permit, against an immediate and serious threat to life or health or severe property damage or economic loss, lasting only until the Board decides the full permit application
+        rule: §3.22
+        quote: The term of any temporary emergency permit issued by the General Manager under this rule shall extend only until the Board makes a final decision on the application for the permit under Section 3.14.
   "Coastal Bend Groundwater Conservation District":
     production_limit_afy_per_acre: null
     basis: "§6.10 PERMIT ALLOCATION: 'The maximum quantity of water that may be withdrawn during the permit term from a permitted well within the District shall be the amount authorized in the permit. The permit allocation shall be based on the amount of groundwater the Board determines can be reasonably put to a beneficial, non-wasteful use by the permittee.' No per-acre figure is set anywhere in the rules; the allocation is a per-permit determination"
@@ -1409,6 +1581,37 @@ districts:
     source_url: "https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf"
     as_of: "2023-11-14"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Rules of the Coastal Bend GCD, adopted April 13, 2004, last amended November 14, 2023
+      source_url: https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf
+      source_sha256: eaff05de1e2c9bd1d2ce12992d2925f71691ffdfc11310b7d51caf3967d5a37e
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: §3.5(a)(2), (b), (h)
+        quote: a well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the Railroad Commission permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, permitted once used in a way the exemption does not cover (§3.5(b)), and plugged or handed to the surface owner within 90 days after the exploration is complete (§3.5(h))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: §3.1(a); §3.5(e)-(f)
+        quote: all wells within the District whether exempt or non-exempt from permitting are required to be registered with the District on forms approved by the General Manager.
+        note: the driller of an exempt well also files the drilling log
+      meter_or_report:
+        value: SILENT
+      export_permit_required:
+        value: CONDITIONAL
+        rule: §3.4(e)(3); §3.5(g)
+        quote: Groundwater withdrawn from a well exempt from permitting under this section and subsequently exported outside the boundaries of the District requires notice to the District and is subject to any applicable production and export fees.
+        note: the district issues export permits (§3.4(e)(3)), but water exported from a permit-exempt well, the rig-supply well among them, needs only notice to the district and pays the production and export fees
+      term_or_temporary_permit:
+        value: a temporary emergency permit, against an immediate and serious threat to life or health or severe property damage or economic loss, lasting only until the Board decides the full permit application
+        rule: §3.22
+        quote: The term of any temporary emergency permit issued by the General Manager under this rule shall extend only until the Board makes a final decision on the application for the permit under Section 3.14.
   "Hemphill County Underground Water Conservation District":
     production_limit_afy_per_acre: null
     basis: "§5.107(a) sets a permit at the LESSER of five bounds, none of which is a general per-acre cap: (1) the amount beneficially usable without waste for the permitted purpose — and for irrigators, the crop water duty in Table 1; (2) what the spacing requirements in §5.407 allow; (3) a maximum production allowance of 2,000 gpm for a well; (4) production such that the aquifer's water level does not decline more than 1% per calendar year of the saturated thickness where the well penetrates it; (5) any Sub-Critical Decline Area production allowance in effect. §5.107(c) applies (1) and (3)-(5) to an existing well"
@@ -1586,6 +1789,39 @@ districts:
     source_url: "https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf"
     as_of: "2026-01-23"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Lower Trinity GCD District Rules, adopted January 23, 2026
+      source_url: https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf
+      source_sha256: 29cd2ecaf85edb7c246221fd83d9bf34177419f37dd154707af83ea3cd05ab57
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.3(b); Rule 3.7; Rule 3.8(a)
+        quote: a well-used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the Railroad Commission permit is responsible for drilling and operating the water well and the well is located on the same lease or field associated with the drilling rig
+        note: on the statute's terms, free of district fees (3.7), and its exemption revoked once it no longer supplies the rig only (3.8(a))
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.1
+        quote: No Person may drill, modify, complete, change type of use, plug, abandon, or alter the size of a well within the District without first registering the well with the District.
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 3.7
+        quote: Annual estimation of water usage must be reported to the District before Drilling begins or if during operation the usage increases with in 30 days of changes.
+        note: an estimate of a rig-supply well's annual use, reported before drilling and again within 30 days of any increase, not a meter
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 14.1-14.2
+        quote: A Groundwater export permit is required for production of any water from a well within the District, all or part of which is regularly transported for use outside the District.
+        note: none for transfers incidental to use inside the district or in place before the rules took effect (14.3), and the district may charge an export fee (Rule 4.2)
+      term_or_temporary_permit:
+        value: none, beyond an emergency authorization for an existing retail water utility or an agricultural well owner, which the rule says is not a permit
+        rule: Rule 5.10
+        quote: The authorization does not constitute a Permit as required above and does not relieve the utility or Agricultural user from applying for and obtaining one.
   "Hickory Underground Water Conservation District No. 1":
     production_limit_afy_per_acre: null
     basis: "Rule 10 is titled PRODUCTION AND DEPLETION LIMITATIONS; AGGREGATE WITHDRAWAL and sets no volume. Rule 10.1(A) is a denial standard rather than a cap: 'The District may deny in whole or part any permit application which, due to its proposed production volume, will cause or contribute to water table decline with potential impairment to existing use in the aquifer(s), or relevant parts thereof, or would have a high probability of exceeding a seven (7) foot drawdown of the water table over a three year period.' There is no per-acre figure and no absolute figure anywhere in the rules. The application asks the APPLICANT for 'the total annual water use requested in gallons or acre feet per acre' (Rule 8.3(i)) — the form takes a per-acre number, the rules never set one"
@@ -1764,6 +2000,40 @@ districts:
     source_url: "https://www.co.terrell.tx.us/upload/page/6319/TCGCD Rules as Amended September 3 2025 STAMPED.pdf"
     as_of: "2025-09-03"
     status: NO_CAP
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Terrell County GCD Rules, adopted October 29, 2014, as amended September 3, 2025
+      date_note: the amendment date is the one the county's file name carries ('TCGCD Rules as Amended September 3 2025 STAMPED'), and the text prints none of its own
+      source_url: https://www.co.terrell.tx.us/upload/page/6319/TCGCD%20Rules%20as%20Amended%20September%203%202025%20STAMPED.pdf
+      source_sha256: 6a88e181afaa44b02c7a1bd837176d39a816584e381a327b634f2f9f7b44bbf0
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 3.5(a)(4), (b); Rule 3.6
+        quote: Used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas;
+        note: on the statute's terms, water beyond the Railroad Commission's authorization needs a district permit (3.5(b)), and the well is plugged within 180 days of the rig leaving the unit unless the landowner takes it over (Rule 3.6)
+      frac_supply_requires_permit:
+        value: SILENT
+      production_water_requires_permit:
+        value: SILENT
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 3.5(c)(1)
+        quote: Be registered in accordance with Rules promulgated by the District;
+      meter_or_report:
+        value: REQUIRED
+        rule: Rule 4.2(a)(2)
+        quote: An owner of a water well which is exempt from the District's permitting requirements under Rule 3.5(a)(4) shall submit a report annually describing groundwater production from the well(s) identified in the well registration for the previous year.
+        note: an annual production report from a rig-supply well
+      export_permit_required:
+        value: WITHIN_PERMIT
+        rule: Rule 11.1(a)
+        quote: Obtain an Operating Permit or Grandfathered Use Permit from the District or an amendment to such a permit; and
+        note: water used outside the district needs an operating or grandfathered-use permit, or an amendment to one, considered after notice and hearing (11.1(c)), and pays the Groundwater Transportation Fee (11.1(a)(3))
+      term_or_temporary_permit:
+        value: only a 60-day emergency permit, to prevent loss of life or a severe, imminent threat to public health or safety
+        rule: Rule 3.15
+        quote: such term not to exceed sixty (60) days.
   "Santa Rita Underground Water Conservation District":
     production_limit_afy_per_acre: null
     basis: "there is no production rule at all. The rulebook's table of contents runs from definitions through permits, spacing, well completion, hearings, the management plan, waste, enforcement and aquifer storage and recovery, and contains no rule on production limitations, managed depletion, aquifer allocation or curtailment. Twenty-nine rules were read and none states a quantity. A permitted volume is whatever an Operating Permit says"
@@ -2118,6 +2388,44 @@ districts:
     source_url: "https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf"
     as_of: "2024-02-19"
     status: VERIFIED
+    # oilfield: hand-encoded from the document named in read_from (its hash in source_sha256); SILENT is not NO
+    oilfield:
+      read_from: Goliad County GCD District Rules, fifteenth revision, February 19, 2024
+      date_note: the file the district links is named a 2023 revisions markup, but its pages read as a clean text dated February 19, 2024, with no redline marks
+      source_url: https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf?ver=1789593686450
+      source_sha256: cc8aa16aa0fb43fcf7153f8c0ddd825f3a9cb1fb2331d41e9d817141480f99d4
+      read_on: '2026-10-29'
+      rig_supply_exempt:
+        value: CONDITIONAL
+        rule: Rule 12.8(E)
+        quote: This exemption does not apply to the use of groundwater for the purpose of fracturing an oil or gas well or for the use of groundwater in any application during the production of an oil or gas well.
+        note: the rig itself is exempt on the statute's terms, with fracturing and production water carved out of the exemption, and on the landowner's request the well is kept out of the zones of the landowner's own wells
+      frac_supply_requires_permit:
+        value: 'YES'
+        rule: Rule 12.8(E)
+        quote: Groundwater use for fracturing an oil or gas well or groundwater used in any way for the production of an oil or gas well is subject to the permitting rules of the District.
+        note: the rules also ask that brackish water serve fracturing where it can, potable groundwater being discouraged (Rule 12.6(I))
+      production_water_requires_permit:
+        value: 'YES'
+        rule: Rule 12.8(E)
+        quote: Groundwater use for fracturing an oil or gas well or groundwater used in any way for the production of an oil or gas well is subject to the permitting rules of the District.
+      oilfield_well_registration:
+        value: REQUIRED
+        rule: Rule 12.2(A)(2)
+        quote: Even though exempt by law from permitting under Chapter 36.117 of the Texas Water Code and amendments thereto all new wells must be registered with the District on a form provided by the District prior to the drilling of the well.
+        note: a rig-supply well's registration may not be used to provide a well fit for production such as fracturing, which needs a permit (Rule 12.8(E))
+      meter_or_report:
+        value: CONDITIONAL
+        rule: Rule 12.4(C)
+        quote: Production from non-exempt wells except those covered under Rule 12.4 (E) shall be reported annually by the operator on a form provided by the District.
+        note: a permitted well, frac and production wells among them, reports its production each year, and the rules ask no report of a rig-supply well
+      export_permit_required:
+        value: 'YES'
+        rule: Rule 8.1; Rule 9(A)
+        quote: Groundwater produced from within the District may not be transported outside the District's boundaries unless the board has issued the well owner a transport permit.
+        note: water moved off the property it was produced on to property owned by others inside the district, by pipeline or vehicle among other means, also needs an In District Transport Permit (Rule 9(A))
+      term_or_temporary_permit:
+        value: SILENT
   "Irion County Water Conservation District":
     production_limit_afy_per_acre: null
     basis: "the rules adopted 9 March 2026 set no per-acre figure, no absolute volume and no formula. Rule 5.201(a) states the principle instead: the District 'follows the principle which limits groundwater availability to effective recharge or safe yield to maintain dependable and sufficient groundwater supplies for future generations', a limitation carried in the Management Plan, the DFC explanatory reports and the Region F Regional Water Plan rather than in a number in the rules"

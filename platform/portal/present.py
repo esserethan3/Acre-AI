@@ -22,6 +22,15 @@ it was. In the mode:
   * a search lists the tracts that meet its stated requirements by county and acreage instead of ranking them
     (criteria.facts_list), and the site memo is the fact memo (memo.facts_html).
 
+THE OILFIELD COUNTERPART (ACRE_PRESENTATION=oilfield; platform/docs/oilfield-water.md, next-steps step 12). The same
+fact-only screens with the scoring model taken out, but the oil and gas subjects kept and led with: the tract page and
+the fact memo open on the oilfield lens (platform/etl/oilfieldlens.py) — supply, demand and disposal, each a set of
+dated facts with their reach — and the water section lists the oilfield rows first. An oilfield row's own sentence is
+kept whole: its words are its source's (the disposal-site screen's "the review scores a new well's daily volume" is the
+Commission's review, not this platform's model). The region defaults to the Permian Basin's Texas counties, without
+Martin County while its work is paused, and the smallest tract to a section, 640 acres. No tier, label or line of it
+promises water, a permit or a buyer.
+
 A presentation is not a finding: every figure that stays keeps its source, its date and its tier.
 """
 from __future__ import annotations
@@ -29,7 +38,12 @@ import math
 import os
 import re
 
-ON = (os.environ.get("ACRE_PRESENTATION") or "").strip().lower() in ("developer", "1", "on", "true")
+_ASKED = (os.environ.get("ACRE_PRESENTATION") or "").strip().lower()
+# Which presentation: the developer one ("developer"; "1", "on" and "true" still mean it) or its oilfield counterpart
+# ("oilfield"). Both take the scoring model out; only the developer one takes the oil and gas subjects out.
+MODE = "oilfield" if _ASKED == "oilfield" else "developer" if _ASKED in ("developer", "1", "on", "true") else None
+ON = MODE is not None
+OILFIELD = MODE == "oilfield"
 
 # keys of the scoring model, dropped wherever they appear in a response
 SCORE_KEYS = frozenset({
@@ -76,12 +90,15 @@ SCOREWORDS = re.compile(r"\bscore[ds]?\b|\breadiness\b|\bverdict\b|\btier 1\b|\b
                         r"\bheuristic range\b|\bimputed placeholder\b", re.I)
 VERDICTS = re.compile(r"\bINVESTIGATE\b|\bLIKELY (?:NO-)?GO\b")
 # fragments a source string names oil and gas layers with; taken out, the rest of the string kept
-_FRAGMENTS = [re.compile(p, re.I) for p in (
+_OILGAS_FRAGMENTS = [re.compile(p, re.I) for p in (
     r",\s*RRC pipelines(?: in service)?", r"RRC pipelines(?: in service)?,\s*", r",\s*RRC wells(?:, laterals)?(?: and pipelines)?",
     r",\s*the Railroad Commission's wells(?:, laterals)?(?: and pipelines)?", r",\s*pipelines", r"\s*and RRC pipelines",
-    r",\s*pipeline corridors", r"\s*and the (?:transmission and )?pipeline corridors", r"\s*and pipeline", r",\s*a pipeline(?= or)",
+    r",\s*pipeline corridors", r"\s*and the (?:transmission and )?pipeline corridors", r"\s*and pipeline", r",\s*a pipeline(?= or)")]
+# and the residual land value's and the default target's, taken out in either presentation
+_OTHER_FRAGMENTS = [re.compile(p, re.I) for p in (
     r";\s*residual land value[^;]*", r"residual land value[^;]*(?:;\s*|$)",
     r"\s*\(\d+(?:\.\d+)? MW\)")]                                  # the assumed load of the default target, not a fact of the tract
+_FRAGMENTS = _OILGAS_FRAGMENTS + _OTHER_FRAGMENTS
 
 
 _LOAD = re.compile(r"\b\d+(?:\.\d+)? MW\b")       # a load stated in MW is the default target's assumption (10 MW), never a fact of the tract
@@ -133,9 +150,9 @@ def clean_text(s: str) -> str | None:
     for rx, b in _REWRITE:
         s = rx.sub(b, s)
     t = s
-    for f in _FRAGMENTS:
+    for f in (_OTHER_FRAGMENTS if OILFIELD else _FRAGMENTS):
         t = f.sub("", t)
-    if OILGAS.search(t) or SCOREWORDS.search(t) or VERDICTS.search(t) or _LOAD.search(t) or _MODELED.search(t) or _TARGET.search(t) or _WINDOW.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
+    if (OILGAS.search(t) and not OILFIELD) or SCOREWORDS.search(t) or VERDICTS.search(t) or _LOAD.search(t) or _MODELED.search(t) or _TARGET.search(t) or _WINDOW.search(t) or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip()):
         return None
     return t
 
@@ -151,11 +168,14 @@ def scrub(v, key: str | None = None):
             return dict(v)
         # a row that is itself an oil or gas measurement (a geometry constraint, an evidence finding), read on its own text
         for name in _ROW_NAMES:
-            if isinstance(v.get(name), str) and (OILGAS.search(v[name]) or _RESIDUAL.match(v[name])):
+            if isinstance(v.get(name), str) and ((OILGAS.search(v[name]) and not OILFIELD) or _RESIDUAL.match(v[name])):
                 return _DROP
         out = {}
         for k, x in v.items():
-            if (k in SCORE_KEYS and not (k == "verdict" and key in KEEP_VERDICT)) or k in OILGAS_KEYS or k in OFF_TOPIC_KEYS:
+            if OILFIELD and (k in OILFIELD_WHOLE or (k in OILGAS_KEYS and isinstance(x, str))):
+                out[k] = x                     # the lens, or an oilfield row's own sentence: its words are its source's
+                continue
+            if (k in SCORE_KEYS and not (k == "verdict" and key in KEEP_VERDICT)) or (k in OILGAS_KEYS and not OILFIELD) or k in OFF_TOPIC_KEYS:
                 continue
             y = scrub(x, k)
             if y is _DROP:
@@ -188,6 +208,8 @@ class _Drop:
 
 
 _ROW_NAMES = ("kind", "label", "item", "title", "domain", "claim", "use")
+# what the oilfield presentation passes whole (oilfieldlens.py builds it from the rows' own sentences, with no score in it)
+OILFIELD_WHOLE = frozenset({"oilfield_lens"})
 _RESIDUAL = re.compile(r"residual land value", re.I)
 _ROW_TEXT = ("claim", "label", "title", "item", "head", "question")
 
@@ -209,17 +231,35 @@ def scrub_dict(d: dict) -> dict:
 
 def scrub_response(data, path: str):
     """The JSON a /api/ path returns in the mode. The session and the index status pass whole (they hold no score);
-    everything else goes through scrub."""
+    everything else goes through scrub. The records desk's well, lateral, pay-zone and lease views leave the developer
+    presentation only."""
     if path in ("/api/me",):
         if isinstance(data, dict):
             data = dict(data)
-            data["presentation"] = "developer"
+            data["presentation"] = MODE or "developer"
             data.pop("targets", None)
         return data
+    if not OILFIELD:
+        data = _without_oilgas_records(data, path)
+        if isinstance(data, _Answer):
+            return data.body
+    out = scrub(data)
+    return None if out is _DROP else out
+
+
+class _Answer:
+    """A response the developer presentation replaces whole."""
+    def __init__(self, body):
+        self.body = body
+
+
+def _without_oilgas_records(data, path: str):
+    """The records desk without its oil and gas views (the developer presentation): the wells around a tract, the
+    pay-zone and lease analysis, leases and their assignments and pooling, and the stats' well counts."""
     if _RECORDS_WELLS.match(path):           # the Railroad Commission's wells, laterals and pipelines around a tract: none shown
-        return {"wells": [], "tract_rings": (data or {}).get("tract_rings") if isinstance(data, dict) else None}
+        return _Answer({"wells": [], "tract_rings": (data or {}).get("tract_rings") if isinstance(data, dict) else None})
     if _RECORDS_OILGAS.match(path):          # the pay-zone and lease analysis pages are oil and gas subjects whole
-        return {"why": "not part of this presentation"}
+        return _Answer({"why": "not part of this presentation"})
     if isinstance(data, dict) and _RECORDS_TRACT.match(path):
         data = {k: v for k, v in data.items() if k not in ("wells",)}
         if isinstance(data.get("chips"), dict):   # instrument-kind counts, keyed by the kind's own name
@@ -231,11 +271,10 @@ def scrub_response(data, path: str):
         # the oil and gas instruments on a tract — leases, their assignments and pooling — leave the list whole
         data = dict(data, instruments=[r for r in data["instruments"] if not _oilgas_instrument(r)])
     if isinstance(data, dict) and _RECORDS_DOC.match(path) and _oilgas_instrument(data.get("instrument") or {}):
-        return {"why": "not part of this presentation"}
+        return _Answer({"why": "not part of this presentation"})
     if isinstance(data, dict) and path == "/api/records/stats":
         data = {k: v for k, v in data.items() if not k.startswith("wells")}
-    out = scrub(data)
-    return None if out is _DROP else out
+    return data
 
 
 _RECORDS_WELLS = re.compile(r"^/api/records/tract/[^/]+/[^/]+/wells$")
@@ -352,14 +391,19 @@ def checklist(site: dict) -> list[dict]:
 
 # ------------------------------------------------------------------ the region --
 # The counties a presentation is about, in the order the overview lists them (ACRE_PRESENT_REGION, comma list).
-REGION = [c.strip() for c in (os.environ.get("ACRE_PRESENT_REGION") or
-          "Erath,Comanche,Hamilton,Mills,San Saba,Brown,McCulloch,Mason,Menard,Kimble,Kerr,Kendall,Lampasas,Burnet,Blanco,Bell,Llano,"
-          "Gillespie").split(",") if c.strip()]
+# Each presentation's defaults (counties, label, smallest tract). The oilfield one is the Permian Basin's Texas counties,
+# without Martin County while its work is paused, and a section of 640 acres.
+_REGIONS = {"developer": ("Erath,Comanche,Hamilton,Mills,San Saba,Brown,McCulloch,Mason,Menard,Kimble,Kerr,Kendall,Lampasas,Burnet,"
+                          "Blanco,Bell,Llano,Gillespie", "Central Texas", 2500),
+            "oilfield": ("Reeves,Loving,Ward,Winkler,Culberson,Pecos,Crane,Ector,Andrews,Midland,Upton,Reagan,Glasscock,Howard",
+                         "Permian Basin", 640)}
+_REGION_DEFAULT = _REGIONS["oilfield" if OILFIELD else "developer"]
+REGION = [c.strip() for c in (os.environ.get("ACRE_PRESENT_REGION") or _REGION_DEFAULT[0]).split(",") if c.strip()]
 # What the region is called on screen (ACRE_PRESENT_LABEL): the overview's heading and the home page's eyebrow.
-REGION_LABEL = (os.environ.get("ACRE_PRESENT_LABEL") or "Central Texas").strip()
+REGION_LABEL = (os.environ.get("ACRE_PRESENT_LABEL") or _REGION_DEFAULT[1]).strip()
 # The smallest tract the presentation is about (ACRE_PRESENT_MIN_ACRES): a tract counts when the district's legal acreage or
 # its drawn outline reaches it, as the developer asked; the pages show both figures and say when they disagree.
-MIN_ACRES = float(os.environ.get("ACRE_PRESENT_MIN_ACRES") or 2500)
+MIN_ACRES = float(os.environ.get("ACRE_PRESENT_MIN_ACRES") or _REGION_DEFAULT[2])
 BOUNDARIES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "boundaries", "tx_counties.geojson")
 _SHAPES: dict | None = None
 
@@ -412,6 +456,18 @@ def region(sites: list[dict], inventory: dict) -> dict:
             "source": "US Census TIGERweb county boundaries (data/boundaries/tx_counties.geojson, simplified to 20 m)",
             "note": "Each site's point is tested against the county boundaries; a point within about 20 m of a line is "
                     "inside the simplification band and is checked against the appraisal district's own county."}
+
+
+def lead_with_oilfield(site: dict) -> dict:
+    """The oilfield presentation's tract page: the water section's lines with the lens's rows first, in the lens's order,
+    and the rest after them as they were."""
+    import oilfieldlens
+    order = [k for _part, _title, _about, rows in oilfieldlens.PARTS for k, *_rest in rows]
+    w = (site.get("sections") or {}).get("water")
+    if isinstance(w, dict) and isinstance(w.get("lines"), dict):
+        ls = w["lines"]
+        w["lines"] = {**{k: ls[k] for k in order if k in ls}, **{k: v for k, v in ls.items() if k not in order}}
+    return site
 
 
 # what the tract page's surroundings card reads off the index (TEA's letter ratings are left out with the scores)

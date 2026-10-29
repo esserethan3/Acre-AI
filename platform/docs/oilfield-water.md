@@ -168,6 +168,59 @@ latest and nearest event matched. Four defects were found and fixed:
 Read against the held store only, not a source: oilfield demand (TWDB's estimates as built), oilfield water quality (the
 groundwater-protection case list and the ICIS-NPDES codes) and the brackish band at Fort Stockton and Tilden.
 
+## The oilfield lens and the oilfield presentation (next-steps step 12)
+
+The proposal at the end of `oilfield-water-new-sources.md` is built. `platform/etl/oilfieldlens.py` gathers the oilfield
+rows into three parts. Each part is a set of dated facts with their reach.
+
+| Part | What it holds | Rows |
+|---|---|---|
+| Supply | water an oilfield draws near here, and the rules on drawing it | oilfield supply wells (with the district's own rules and export charge), the brackish band; the groundwater district itself where the supply row does not say it, or that there is none |
+| Demand | water oilfield work takes near here | frac jobs (FracFocus, once the download is placed), oilfield demand (TWDB's mining water for the county) |
+| Disposal | where produced water goes near here, and what bounds putting it there | disposal wells, the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, the usable-water bound, produced-water chemistry, produced-water discharge applications, oilfield water quality |
+
+**What a fact is.** Each fact is the row's own sentence, so the lens and the rows never say different things. It carries:
+- the reach the row measures over;
+- the date each store under it was read, from `freshness.json` or the overlay's or rules file's own date;
+- the span from the oldest store's date to the newest.
+
+A silent row is said as an absence within its reach. A row whose store is not built yet says so: today that is the frac
+row, until FracFocus is downloaded. Each part also names what it would hold and does not yet:
+- drilling permits and spud dates (§7);
+- daily injection volumes (§2);
+- the protection depth well by well (§9).
+
+The lens's only facts of its own are about the groundwater district:
+- which district the parcel's point lies in, from TWDB's district map where the record carries no stamp;
+- that district's own rules, where the supply row is silent.
+
+**Rendered at the five golden parcels.** The lens has three parts and 66 facts across the five parcels. Every golden row
+still as checked by hand reads the same in the lens. Each row is dated by every store its golden trace read. At
+Gardendale, whose record carries no district, the centroid is tested against TWDB's map and the absence is said.
+
+**None of it touches the Readiness Water score.** The ETL suite holds this three ways:
+- no key of the scoring model appears anywhere in the lens;
+- the lens leaves the record it reads unchanged;
+- the readiness engines' own imports never reach the lens or any oilfield reader. `readiness.py` and `landscore.py` are
+  followed through every module they import in the repository.
+
+**The oilfield presentation** (`ACRE_PRESENTATION=oilfield`) is the developer presentation's counterpart. It keeps the
+same fact-only screens, and the scoring model leaves every response as before. The differences:
+- **Oil and gas subjects stay.** An oilfield row's own sentence is kept whole. The disposal-site screen's "the review
+  scores a new well's daily volume" is the Commission's review, not Acre's model, so it stays.
+- **The tract page leads with the lens.** It opens on the lens card, and the water section lists the oilfield rows
+  first. The lot-scenario and subdivision-rule cards, which are written for a lot developer, are left out.
+- **The fact memo opens on the lens.** It no longer says oil and gas subjects are left out.
+- **The records desk** serves its wells and pay-zone pages.
+- **The default region** is the Permian Basin's Texas counties: Reeves, Loving, Ward, Winkler, Culberson, Pecos, Crane,
+  Ector, Andrews, Midland, Upton, Reagan, Glasscock and Howard. Martin County stays out while its work is paused. The
+  smallest tract defaults to a section, 640 acres. `ACRE_PRESENT_REGION`, `ACRE_PRESENT_LABEL` and
+  `ACRE_PRESENT_MIN_ACRES` set them as before.
+
+No part, reach, silence or label promises water, a permit or a buyer, and a test holds the lens's own words to that.
+The presentation suite boots the app in the mode on a one-parcel index at Orla and checks four things: /api/me, the
+absence of score keys, the lead with the lens, and the memo.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -185,8 +238,8 @@ groundwater-protection case list and the ICIS-NPDES codes) and the brackish band
   was last modified 2026-01-27; TWDB's page states neither. TWDB re-issued the BRACS GIS layers on 2026-10-28, after the
   store's read of 2026-09-21 (the two records the golden check read are unchanged), so `bracs_geology.json` is due a
   re-read.
-- **The oilfield lens** proposed at the end of the new-sources plan, which would combine these rows; it stays out of
-  the Readiness Water score.
+- **The lens's demand part** is thin until FracFocus's download is placed and RRC's permits and spud dates are built;
+  it says so in its own not-held lines.
 
 ## What the new-sources routes look like (checked 2026-10-29; the UIC tables, earthquakes and SRAs since built, above)
 

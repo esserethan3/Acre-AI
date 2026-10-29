@@ -1,10 +1,14 @@
-"""Checks for the developer presentation mode (present.py): what the scrub removes, what it keeps, the records desk's
-oil and gas views, the evidence checklist and the county test of the regional overview.
+"""Checks for the presentation modes (present.py): what the developer scrub removes, what it keeps, the records desk's
+oil and gas views, the evidence checklist and the county test of the regional overview; then the oilfield counterpart,
+in this process and in the app.
 
     python3 platform/portal/test_present.py
 """
-import os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(ROOT, "platform", "etl"))
 import present  # noqa: E402
 
 FAILS = []
@@ -14,6 +18,79 @@ def check(cond, what):
     print(("  [PASS] " if cond else "  [FAIL] ") + what)
     if not cond:
         FAILS.append(what)
+
+
+def _oilfield_app() -> None:
+    """The app in the oilfield presentation (run in a process of its own with ACRE_PRESENTATION=oilfield, since the mode is
+    read once, at import) on a throwaway one-parcel index at Orla in Reeves County: what /api/me says, whether the tract
+    page carries a key of the scoring model, what it leads with, and what the fact memo opens on. Prints one line,
+    OILFIELD-APP {json}; {"skipped": why} without the portal's stack."""
+    try:
+        import pyarrow
+        import pyarrow.parquet as pq
+        from fastapi.testclient import TestClient
+    except (ImportError, RuntimeError) as e:
+        print("OILFIELD-APP " + json.dumps({"skipped": str(e)}))
+        return
+    import atexit, shutil, tempfile
+    tmp = tempfile.mkdtemp(prefix="acre-oilfield-")
+    atexit.register(shutil.rmtree, tmp, ignore_errors=True)
+    for k, d in (("ACRE_PORTAL_DB", "portal.sqlite"), ("ACRE_REPORTS", "reports"), ("ACRE_INDEX", "index"), ("ACRE_TILES", "tiles"),
+                 ("ACRE_AERIALS", "aerials"), ("ACRE_OUTLINES", "outlines"), ("ACRE_REQUEST_FILES", "requests"),
+                 ("ACRE_GEOMETRY", "geometry"), ("ACRE_CHANGES", "changes"), ("ACRE_DOCS", "docs")):
+        os.environ[k] = os.path.join(tmp, d)
+    os.environ["ACRE_DEMO_PASSWORD"] = "oilfield-test-pw"
+    for p in (ROOT, os.path.join(ROOT, "platform", "bulk"), os.path.join(ROOT, "platform", "etl")):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    import build_index as bi
+    import readiness as rd
+    import strategyscore as sts
+    fields = bi.field_set()
+    schema = bi.schema_for(fields)
+    conv = {f: (bi._num if bi.kind(f) == "double" else bi._bool if bi.kind(f) == "bool" else bi._str) for f in fields}
+    rec = dict(rd.DEMO, **{"location.lon": -103.93, "location.lat": 31.82, "parcel.county": "Reeves", "parcel.gcd": "Reeves County GGD"})
+    rec.update(sts.flags(rec))
+    rec.update(sts.index_fields(sts.develop_lots("Reeves", "ORLA-1", rec)))
+    os.makedirs(os.environ["ACRE_INDEX"], exist_ok=True)
+    table = pyarrow.table({"county": pyarrow.array(["Reeves"], pyarrow.string()), "apn": pyarrow.array(["ORLA-1"], pyarrow.string()),
+                           **{f: pyarrow.array([conv[f](rec.get(f))], schema.field(f).type) for f in fields}}, schema=schema)
+    pq.write_table(table, os.path.join(os.environ["ACRE_INDEX"], "Reeves.parquet"))
+    with open(os.path.join(os.environ["ACRE_INDEX"], ".meta.json"), "w", encoding="utf-8") as fh:
+        json.dump({"counties": {"Reeves": {"rows": 1, "bytes": 1, "indexed": "test"}}, "fields": fields}, fh)
+    import app as A
+    A.bootstrap()
+    c = TestClient(A.app)
+    c.post("/api/login", json={"email": A.DEMO_EMAIL, "password": "oilfield-test-pw"})
+    me = c.get("/api/me").json()
+    s = c.get("/api/site/Reeves/ORLA-1").json()
+    keys: set = set()
+
+    def walk(v, parent=None):
+        if isinstance(v, dict):
+            # the entitlement timeline's summary sentence is its own "verdict", kept in either presentation (KEEP_VERDICT)
+            keys.update(k for k in v if not (k == "verdict" and parent in present.KEEP_VERDICT))
+            for k, x in v.items():
+                walk(x, k)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, parent)
+
+    walk(s)
+    rep = c.post("/api/reports", json={"county": "Reeves", "apn": "ORLA-1"}).json()
+    html = c.get(rep["url"]).text if rep.get("url") else ""
+    lens_at = html.find("The oilfield lens")
+    print("OILFIELD-APP " + json.dumps({
+        "me": me.get("presentation"), "score_keys": sorted(keys & present.SCORE_KEYS),
+        "lens_parts": [p["part"] for p in (s.get("oilfield_lens") or {}).get("parts") or []],
+        "water_first": next(iter(((s.get("sections") or {}).get("water") or {}).get("lines") or {}), None),
+        "memo_leads": lens_at >= 0 and lens_at < html.find("The evidence checklist"),
+        "memo_says_no_oilgas": "leaves oil, gas and mineral subjects out" in html or "Oil, gas and mineral subjects are outside" in html}))
+
+
+if "--oilfield-app" in sys.argv:
+    _oilfield_app()
+    sys.exit(0)
 
 
 site = {
@@ -218,6 +295,61 @@ check("seismic_response_area" in present.OILGAS_KEYS and "seismicity" not in pre
       and present.clean_text("seismic response area: the centroid lies inside the Railroad Commission's Gardendale Seismic "
                              "Response Area — where the Commission manages disposal-well injection") is None,
       "the earthquake catalogue is a hazard fact and stays; the Commission's response area is an oil and gas subject and leaves")
+
+# ------------------------------------------------------------------ the oilfield counterpart
+# ACRE_PRESENTATION=oilfield (oilfield-water.md, next-steps step 12): the scoring model still leaves every response; the oil
+# and gas subjects stay, an oilfield row's own sentence whole (the disposal-site screen's "the review scores a new well's
+# daily volume" is the Commission's review, not Acre's model), and the tract page leads with the oilfield lens.
+_was = (present.MODE, present.OILFIELD)
+present.MODE, present.OILFIELD = "oilfield", True
+try:
+    _swd = ("disposal-site screen: the centroid lies in Reeves County, RRC District 8; the review scores a new well's daily "
+            "volume from the reservoir's pressure")
+    _o = present.scrub({"readiness": 71, "verdict": "LIKELY GO", "components": {"water": 50},
+                        "sections": {"water": {"score": 55, "facts": ["readiness 71 on the water component", "aquifer: Pecos Valley"],
+                                               "lines": {"water_system": "water system: none certificated", "swd_screen": _swd,
+                                                         "disposal_wells": "disposal wells: 3 within 5 mi"}}},
+                        "oilfield_lens": {"parts": [{"part": "supply", "facts": []}], "is_not": "facts on record"},
+                        "facts": ["RRC pipelines cross the tract's county, RRC pipelines in service", "INVESTIGATE before any offer"]})
+    check("readiness" not in _o and "verdict" not in _o and "components" not in _o and "score" not in _o["sections"]["water"],
+          "the oilfield presentation still takes the scoring model out of every response")
+    check(_o["sections"]["water"]["lines"]["swd_screen"] == _swd and _o["sections"]["water"]["lines"]["disposal_wells"] == "disposal wells: 3 within 5 mi"
+          and _o["oilfield_lens"] == {"parts": [{"part": "supply", "facts": []}], "is_not": "facts on record"},
+          "  but keeps the oilfield rows whole, the Commission's own 'scores' included, and the lens as built")
+    check(_o["sections"]["water"]["facts"] == ["aquifer: Pecos Valley"]
+          and _o["facts"] == ["RRC pipelines cross the tract's county, RRC pipelines in service"],
+          "  an oil and gas sentence stays as written; a sentence of the scoring model still goes")
+    check(present.scrub_response({"user": {}, "targets": [1]}, "/api/me").get("presentation") == "oilfield"
+          and present.scrub_response({"wells": [1], "tract_rings": 2}, "/api/records/tract/Reeves/1/wells") == {"wells": [1], "tract_rings": 2}
+          and present.scrub_response({"zones": [1]}, "/api/records/tract/Reeves/1/analysis") == {"zones": [1]},
+          "  the session says the oilfield mode is on, and the records desk's wells and pay-zone pages are served")
+    _lo = {"sections": {"water": {"lines": {"water_system": "a", "disposal_wells": "b", "oilfield_supply_wells": "c", "springs": "d",
+                                            "frac_activity": "e"}}}}
+    present.lead_with_oilfield(_lo)
+    check(list(_lo["sections"]["water"]["lines"]) == ["oilfield_supply_wells", "frac_activity", "disposal_wells", "water_system", "springs"],
+          "  the water section lists the oilfield rows first, in the lens's order, and the rest after them as they were")
+    check("Martin" not in present._REGIONS["oilfield"][0] and present._REGIONS["oilfield"][2] == 640
+          and present._REGIONS["developer"][1] == "Central Texas" and present._REGIONS["developer"][2] == 2500,
+          "  its default region is the Permian Basin's Texas counties without Martin (paused), its smallest tract a section")
+finally:
+    present.MODE, present.OILFIELD = _was
+check(present.scrub_response({"user": {}}, "/api/me").get("presentation") == "developer"
+      and present.scrub({"sections": {"water": {"lines": {"swd_screen": "disposal-site screen: x"}}}}) == {"sections": {"water": {"lines": {}}}},
+      "and with the flag back, the developer presentation is as it was")
+# The app itself in the oilfield mode, in a process of its own (the mode is read once, at import): a one-parcel index at
+# Orla, the tract page and the fact memo.
+_or = subprocess.run([sys.executable, os.path.abspath(__file__), "--oilfield-app"], capture_output=True, text=True, timeout=1800,
+                     env={**os.environ, "ACRE_PRESENTATION": "oilfield"})
+_oj = next((json.loads(l[len("OILFIELD-APP "):]) for l in _or.stdout.splitlines() if l.startswith("OILFIELD-APP ")), None)
+if _oj and _oj.get("skipped"):
+    print(f"  note: the app check in the oilfield mode was skipped ({_oj['skipped']})")
+else:
+    check(bool(_oj) and _oj["me"] == "oilfield" and not _oj["score_keys"] and _oj["lens_parts"] == ["supply", "demand", "disposal"]
+          and _oj["water_first"] == "oilfield_supply_wells",
+          "in the app, the oilfield mode's tract page carries no score, leads with the lens and lists the oilfield rows first"
+          + ("" if _oj else " — " + (_or.stderr or _or.stdout)[-600:]))
+    check(bool(_oj) and _oj["memo_leads"] and not _oj["memo_says_no_oilgas"],
+          "  and its fact memo opens on the lens, without saying oil and gas subjects are left out")
 
 print("all presentation checks passed" if not FAILS else f"{len(FAILS)} FAILED")
 sys.exit(1 if FAILS else 0)

@@ -40,6 +40,7 @@ from starlette.middleware.base import BaseHTTPMiddleware                  # noqa
 import db                                                                 # noqa: E402
 import memo as memo_mod                                                   # noqa: E402
 import present                                                            # noqa: E402
+import oilfieldlens                                                       # noqa: E402
 import aerial                                                             # noqa: E402
 import outline                                                            # noqa: E402
 import evidence as evidence_mod                                            # noqa: E402
@@ -174,9 +175,10 @@ app.add_middleware(Headers)
 
 
 class Presentation(BaseHTTPMiddleware):
-    """The developer presentation mode (present.py, ACRE_PRESENTATION=developer): every /api/ JSON response is
-    passed through present.scrub_response, so the scoring model and oil, gas and mineral subjects never reach a
-    screen. Nothing stored changes; with the variable unset this middleware is not installed."""
+    """The presentation modes (present.py, ACRE_PRESENTATION=developer or oilfield): every /api/ JSON response is
+    passed through present.scrub_response, so the scoring model never reaches a screen, and in the developer mode
+    neither do oil, gas and mineral subjects. Nothing stored changes; with the variable unset this middleware is not
+    installed."""
     async def dispatch(self, request, call_next):
         resp = await call_next(request)
         path = request.url.path
@@ -2644,13 +2646,17 @@ def _f(v):
 
 def _present_extras(out: dict, county: str) -> dict:
     """The presentation's own blocks on a site payload (the tract page and the fact memo read the same ones): where the
-    county's clerk records stand, the county's lot rules, the evidence checklist and the preliminary scenario yield."""
+    county's clerk records stand, the county's lot rules, the evidence checklist and the preliminary scenario yield; and,
+    in the oilfield presentation, the oilfield lens with the water section's oilfield rows first."""
     c = out.get("county") or county
     out["records"] = present.recordstatus.county(c)
     out["lot_rules"] = present.lot_rules(_county_rules(c))
     out["rule_rows"] = present.rule_rows(out.get("gates"), out["lot_rules"])
     out["checklist"] = present.checklist(out)
     out["lot_scenarios"] = present.lot_scenarios(out)
+    if present.OILFIELD:                # the lens the tract page and the fact memo open on, built from the rows the page shows
+        out["oilfield_lens"] = oilfieldlens.lens(index_row(c, out.get("apn")) or {}, lines=out.get("lines"))
+        present.lead_with_oilfield(out)
     return out
 
 

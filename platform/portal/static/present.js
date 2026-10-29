@@ -4,13 +4,20 @@
    verdict, buyer fit or recommendation, and no oil, gas or mineral subject. The server has already taken those
    fields out of every response (present.py); these views are written for what is left, so a card never shows
    an empty score or a dash where one used to be. With the flag off this file changes nothing: every view below
-   hands straight back to app.js. */
+   hands straight back to app.js. The oilfield counterpart ("presentation": "oilfield") shows the same fact-only
+   views with the oil and gas subjects kept: the tract page opens on the oilfield lens (supply, demand and
+   disposal, each fact with its reach and the date it was read), the records desk keeps its well views, and the lot
+   arithmetic written for a lot developer is left out. */
 (() => {
-  const on = () => !!(ME && ME.presentation === 'developer');
+  const mode = () => (ME && ME.presentation) || '';
+  const on = () => mode() === 'developer' || mode() === 'oilfield';
+  const oil = () => mode() === 'oilfield';
   const ORIG = {home: VIEWS.home, search: VIEWS.search, site: VIEWS.site, compare: VIEWS.compare, map: VIEWS.map, project: VIEWS.project, records: VIEWS.records};
-  const wrap = (name, fn) => (...a) => { const p = on(); document.body.classList.toggle('present', p); if (p && $('#topQ')) $('#topQ').placeholder = 'Describe the land: e.g. residential subdivision of 2,500 acres or more in Gillespie, Burnet and Bell counties'; return p ? fn(...a) : ORIG[name](...a); };
+  const wrap = (name, fn) => (...a) => { const p = on(); document.body.classList.toggle('present', p); if (p && $('#topQ')) $('#topQ').placeholder = 'Describe the land: e.g. ' + asks()[oil() ? 0 : 1]; return p ? fn(...a) : ORIG[name](...a); };
   const REGION_ASK = 'residential subdivision of 2,500 acres or more in Erath, Comanche, Hamilton, Mills, San Saba, Brown, McCulloch, Mason, Menard, Kimble, Kerr, Kendall, Lampasas, Burnet, Blanco, Bell, Llano and Gillespie counties';
   const EXAMPLES = [REGION_ASK, 'residential subdivision of 2,500 acres or more in Gillespie, Burnet and Bell counties', 'residential subdivision of 3,000 acres or more in Kimble and Lampasas counties'];
+  const OIL_EXAMPLES = ['640 acres or more in Reeves, Loving and Ward counties', '1,280 acres or more in Pecos and Reeves counties', '640 acres or more in Midland, Ector and Upton counties'];
+  const asks = () => oil() ? OIL_EXAMPLES : EXAMPLES;
   // a layer read with nothing found (NONE) is a fact; a layer never read (null) is not, and says so
   const none = (v, w, unread = 'not read for this tract') => (v == null || String(v).trim() === '') ? unread : v === 'NONE' ? w : v;
   // a distance measured as the crow flies, said so beside the figure (the drive-time pass has not routed these counties)
@@ -32,6 +39,24 @@
     return `<section class="card" id="checkCard" aria-labelledby="checkH"><h2 id="checkH" style="margin:0 0 4px">Evidence checklist</h2>
       <p class="small mute" style="margin:0 0 8px">What is documented, what still needs an answer and from whom, and what is missing. A status, never a grade.</p>
       ${c.length ? `<div class="tbl"><table class="small"><caption class="sr">Evidence checklist for this tract</caption><thead><tr><th>Item</th><th>Status</th><th>What the record shows</th><th>Who answers it</th><th>Next step</th></tr></thead><tbody>${c.map(i => `<tr><td><b>${esc(i.item)}</b></td><td><span class="pill ${CHECK[i.status] || 'stage'}">${esc(i.status)}</span></td><td>${esc(i.evidence)}</td><td>${esc(i.authority)}</td><td>${esc(i.next)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small mute">No checklist for this tract.</p>'}</section>`;
+  };
+  // the oilfield lens (oilfieldlens.py): supply, demand and disposal, each fact the row's own sentence with its reach and
+  // the date its stores were read; an absence is said, and what is not held yet is named. No tier, score or promise.
+  const LENS_ROW = {oilfield_supply_wells: 'Oilfield supply wells', brackish_band: 'Brackish band (1,000–9,999 mg/L)', groundwater_district: 'Groundwater district',
+    frac_activity: 'Frac jobs (FracFocus)', oilfield_demand: 'Oilfield demand (TWDB mining water)', disposal_wells: 'Disposal wells',
+    swd_screen: 'Disposal-site screen (RRC Permian)', seismic_response_area: 'Seismic response area (RRC)', seismicity: 'Earthquakes',
+    oil_gas_wellbores: 'Oil and gas wellbores (RRC)', usable_water_bound: 'Usable-water bound (RRC casing)', produced_water_chemistry: 'Produced-water chemistry (USGS)',
+    produced_water_permits: 'Produced-water discharge applications (TCEQ)', oilfield_water_quality: 'Oilfield water quality'};
+  const lensRead = f => !f.read ? 'undated' : f.read === f.read_last ? `read ${f.read}` : `read ${f.read} to ${f.read_last}`;
+  const lensCard = s => {
+    const z = s.oilfield_lens; if (!z) return '';
+    const part = p => `<div class="lens-part"><h3 style="margin:10px 0 2px;font-size:15px">${esc(p.title)} <span class="small mute">— ${esc(p.about)}</span></h3>
+      <div class="tbl"><table class="small"><caption class="sr">${esc(p.title)}: facts on record with their reach and dates</caption><thead><tr><th>Row</th><th>Reach</th><th>On record</th><th>Read</th></tr></thead><tbody>
+      ${p.facts.map(f => `<tr><td><b>${esc(LENS_ROW[f.row] || f.row.replace(/_/g, ' '))}</b></td><td>${esc(f.reach)}</td><td>${f.text ? esc(f.text) : `<span class="mute">Nothing on record — ${esc(f.silence || '')}</span>`}</td><td class="nowrap">${esc(lensRead(f))}</td></tr>`).join('')}
+      </tbody></table></div>${(p.not_held || []).map(n => `<p class="small mute" style="margin:4px 0 0">${esc(n)}</p>`).join('')}</div>`;
+    return `<section class="card" id="lensCard" aria-labelledby="lensH"><h2 id="lensH" style="margin:0 0 4px">Oilfield lens</h2>
+      <p class="small mute" style="margin:0 0 6px">${esc(z.district ? `Groundwater district: ${z.district} (${z.district_from}).` : z.district_from === 'unknown' ? '' : `No groundwater conservation district (${z.district_from}).`)} Each fact is the row's own sentence, with the reach it measures over and when its sources were read. These are ${esc(z.is_not || '')}.</p>
+      ${(z.parts || []).map(part).join('')}</section>`;
   };
   const css = document.createElement('style'); css.textContent = `
     .ctyLabel{font:600 12px/1.1 inherit;color:#123848;background:rgba(255,255,255,.82);padding:2px 5px;border-radius:3px;pointer-events:none;white-space:nowrap}
@@ -56,11 +81,11 @@
     const proj = projOf(pl, reg);
     $('#view').innerHTML = `
     <div style="max-width:980px;margin:24px auto 0">
-      <div class="up">${esc((reg && reg.region_label) || 'Central Texas')} · ${reg ? reg.region.length : 18} counties · land development</div>
+      <div class="up">${esc((reg && reg.region_label) || 'Central Texas')} · ${reg ? reg.region.length : 18} counties · ${oil() ? 'oilfield water' : 'land development'}</div>
       <h1 style="font-size:28px;margin:4px 0 6px">What land are you looking for?</h1>
-      <p class="mute">Describe the ground the way you would to an analyst — the use, the acreage, the counties. Acre lists every tract in its index that meets what you state, with the public record behind each fact.</p>
-      <form id="homeForm" class="row" style="margin:14px 0"><input class="big" id="homeQ" placeholder="${esc(EXAMPLES[0])}" aria-label="What land are you looking for"><button class="pri" style="padding:14px 22px">Search</button></form>
-      <div>${EXAMPLES.map(e => `<span class="chip" data-q="${esc(e)}">${esc(e)}</span>`).join('')}</div>
+      <p class="mute">Describe the ground the way you would to an analyst — the use, the acreage, the counties. Acre lists every tract in its index that meets what you state, with the public record behind each fact.${oil() ? ' Each tract\'s page opens on its oilfield lens: the water an oilfield draws near it, the water oilfield work takes, and where produced water goes, each fact with its reach and the date it was read.' : ''}</p>
+      <form id="homeForm" class="row" style="margin:14px 0"><input class="big" id="homeQ" placeholder="${esc(asks()[0])}" aria-label="What land are you looking for"><button class="pri" style="padding:14px 22px">Search</button></form>
+      <div>${asks().map(e => `<span class="chip" data-q="${esc(e)}">${esc(e)}</span>`).join('')}</div>
       <div class="grid g3" style="margin-top:24px">
         <div class="card"><div class="up">The region</div><p class="small">${reg ? `${reg.region.length} counties: ${esc(reg.region.join(', '))}.` : ''}</p><p><a href="#/map">Regional map →</a></p></div>
         <div class="card"><div class="up">Demonstration tracts</div><p class="small">${proj ? `${proj.n_sites ?? (proj.counts ? Object.values(proj.counts).reduce((a, b) => a + b, 0) : '')} tracts of ${fmt((reg && reg.min_acres) || 2500)} acres or more, one in each county that has one, saved in the project <b>${esc(proj.name)}</b>.` : 'No demonstration project yet.'}</p>${proj ? `<p><a href="#/project/${proj.id}">Open the project →</a></p>` : ''}</div>
@@ -68,7 +93,7 @@
       </div>
       ${RECORDS(reg && reg.records_note, reg && reg.records_today, reg && reg.records_counties, reg && reg.records_plan_note)}
     </div>`;
-    $('#homeForm').onsubmit = e => { e.preventDefault(); const q = $('#homeQ').value.trim() || EXAMPLES[0]; location.hash = '#/search/' + enc(q); };
+    $('#homeForm').onsubmit = e => { e.preventDefault(); const q = $('#homeQ').value.trim() || asks()[0]; location.hash = '#/search/' + enc(q); };
     document.querySelectorAll('.chip[data-q]').forEach(c => c.onclick = () => location.hash = '#/search/' + enc(c.dataset.q));
   }
 
@@ -189,6 +214,7 @@
         <figure class="card aerial" id="aerialCard" hidden><img id="aerialImg" alt="" loading="lazy"><figcaption id="aerialCap" class="small mute"></figcaption></figure>
         <section class="card" id="changeCard" aria-labelledby="changeH" hidden><h2 id="changeH" style="margin:0 0 6px">What changed</h2><p class="small mute" id="changeStatus">Comparing two NAIP years on this window…</p><div id="changeBody"></div></section>
         <section class="card" id="geomCard" aria-labelledby="geomH" hidden><h2 id="geomH" style="margin:0 0 6px">Usable acreage</h2><p class="small mute" id="geomStatus">Measuring the tract on its outline — flood, wetlands, grade, corridors, frontage…</p><div id="geomBody"></div></section>
+        ${oil() ? lensCard(s) : ''}
         ${checklistCard(s)}
         ${tractRecords(s)}
         <section class="card" id="locCard"><h2 style="margin:0 0 8px">Location and identity</h2><div class="kv">
@@ -231,10 +257,10 @@
         ${evidenceCard(s)}
       </div>
       <div class="grid" style="align-content:start;grid-template-columns:minmax(0,1fr)">
-        <section class="card" id="lotCard" aria-labelledby="lotH"><h2 id="lotH" style="margin:0 0 6px">Lot scenarios</h2>${lotCard(lot)}</section>
+        ${oil() ? '' : `<section class="card" id="lotCard" aria-labelledby="lotH"><h2 id="lotH" style="margin:0 0 6px">Lot scenarios</h2>${lotCard(lot)}</section>`}
         <!-- the entitlement timeline is not drawn here: its steps are written for a large electrical load (an interconnection
              study, a substation), which a lot developer does not carry -->
-        <div class="card" id="rulesCard"><h2 style="margin:0 0 6px">County subdivision rules on file</h2>${s.gates && s.gates.n ? `<p class="small">${s.gates.n} cited rule items for ${esc(s.county)} County; ${s.gates.unverified} not yet verified against the order.</p><ul class="t small">${(s.rule_rows || []).map(g => `<li><b>${esc(g.rule)}</b>: ${esc(g.value)} <span class="mute">(${esc(String(g.status || '—').toLowerCase().replace(/_/g, ' '))}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc((s.gates && s.gates.note) || 'No county rule set on file.')}</p>`}</div>
+        ${oil() ? '' : `<div class="card" id="rulesCard"><h2 style="margin:0 0 6px">County subdivision rules on file</h2>${s.gates && s.gates.n ? `<p class="small">${s.gates.n} cited rule items for ${esc(s.county)} County; ${s.gates.unverified} not yet verified against the order.</p><ul class="t small">${(s.rule_rows || []).map(g => `<li><b>${esc(g.rule)}</b>: ${esc(g.value)} <span class="mute">(${esc(String(g.status || '—').toLowerCase().replace(/_/g, ' '))}, as of ${esc(g.as_of || '—')})</span></li>`).join('')}</ul>` : `<p class="small mute">${esc((s.gates && s.gates.note) || 'No county rule set on file.')}</p>`}</div>`}
         <div class="card" id="dilCard"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
         <section class="card" id="verifyCard" aria-labelledby="verifyH"><h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">Loading the requests on file…</p></section>
         <section class="card" id="researchCard" aria-labelledby="researchH"><h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">Reading every open question…</p></section>
@@ -350,6 +376,7 @@
   // The desk's well, lateral, pipeline and pay-zone views are oil and gas subjects whole; the server sends none of their
   // data in the mode, and these lines take their tabs, counts and legend entries off the page.
   async function recordsP(sub, ...rest) {
+    if (oil()) return ORIG.records(sub, ...rest);            // the oilfield presentation keeps the wells, laterals and pay zones
     if (sub === 'tract' && /^(analysis|zones)$/.test(rest[2] || '')) { location.hash = `#/records/tract/${enc(rest[0])}/${enc(rest[1])}`; return; }
     if (sub === 'wells') { location.hash = '#/records/abstract'; return; }
     const tidy = () => {

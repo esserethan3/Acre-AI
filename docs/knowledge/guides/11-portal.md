@@ -58,6 +58,13 @@ or export shows one; oil, gas and mineral subjects leave the fact lists (a pipel
 corridor it is); a search lists tracts meeting the stated requirements by county and acreage instead of ranking them;
 the memo is the fact memo. Every figure that stays keeps its source, date and tier. The developer films use this mode.
 
+Its oilfield counterpart, `ACRE_PRESENTATION=oilfield`, keeps the same fact-only screens with the scoring model out but
+the oil and gas subjects in. The tract page and the fact memo open on the oilfield lens (`platform/etl/oilfieldlens.py`):
+supply, demand and disposal, each fact the row's own sentence with its reach and the date its stores were read. The
+water section lists the oilfield rows first, the records desk keeps its well views, and the lot cards are left out.
+The default region is the Permian Basin's Texas counties without Martin, and the smallest tract is a 640-acre section.
+Nothing of it feeds the Readiness Water score (`platform/docs/oilfield-water.md`).
+
 ## The API (`/api/v1`, `ref-api.md`)
 
 Bearer keys (`Authorization: Bearer acre_…`), created by an admin, shown once, stored as a SHA-256 hash; scope *write*

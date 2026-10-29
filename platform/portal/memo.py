@@ -1651,6 +1651,21 @@ def _scenario_html(site: dict) -> str:
     return "".join(out)
 
 
+def _lens_html(lz: dict) -> str:
+    """The oilfield presentation's lens (oilfieldlens.py): each part's facts with their reach and read dates, an absence
+    said as one, and what each part does not hold yet."""
+    def read(f):
+        return "" if not f.get("read") else f["read"] if f["read"] == f.get("read_last") else f"{f['read']} to {f['read_last']}"
+    out = []
+    for p in lz.get("parts") or []:
+        rows = "".join(f"<tr><th>{_esc(f['row'].replace('_', ' '))}</th><td>{_esc(f['reach'])}</td>"
+                       + (f"<td>{_esc(f['text'])}</td>" if f.get("text") else f"<td class=mute>Nothing on record — {_esc(f.get('silence') or '')}</td>")
+                       + f"<td class=mute>{_esc(read(f))}</td></tr>" for f in p.get("facts") or [])
+        out.append(f"<h3>{_esc(p['title'])} — {_esc(p['about'])}</h3><table><tr><th>Row</th><th>Reach</th><th>On record</th><th>Read</th></tr>{rows}</table>"
+                   + "".join(f"<p class=mute>{_esc(n)}</p>" for n in p.get("not_held") or []))
+    return "".join(out) + f"<p class=mute>These are {_esc(lz.get('is_not') or '')}.</p>"
+
+
 def _screened(html: str) -> str:
     """The cautious screen's result named as the presentation names it: screened acreage, not ground declared developable."""
     return html.replace("net developable", "screened").replace("Net developable", "Screened")
@@ -1675,8 +1690,8 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
              f"<div class=mute>{o.get('acres') or 0:,.1f} acres — {_esc(o.get('acres_basis') or 'mapped polygon')} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · {_esc(juris)}</div>"
              + (f"<div class=mute>Project: {_esc(project['name'])}</div>" if project else "") + "</div></div>",
              "<div class=rec>A summary of public records and measurements for one tract, each with its source and tier. It carries no score, rank "
-             "or recommendation, and it leaves oil, gas and mineral subjects out. It is not a survey, a title examination, an engineering study, "
-             "an appraisal or an approval, and listing the tract here does not mean it is for sale.</div>",
+             "or recommendation" + ("" if present.OILFIELD else ", and it leaves oil, gas and mineral subjects out") + ". It is not a survey, a "
+             "title examination, an engineering study, an appraisal or an approval, and listing the tract here does not mean it is for sale.</div>",
              "<h2>1 · Identity and acreage</h2><table>"
              f"<tr><th>County</th><td>{_esc(county)} County, Texas</td></tr><tr><th>Parcel</th><td>{_esc(apn)} (appraisal district account)</td></tr>"
              f"<tr><th>Location</th><td>{o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} (centroid)</td></tr>"
@@ -1689,12 +1704,18 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
              + (f"; <b>{o['acres_discrepancy_pct']:.0f}% apart — a survey settles which acreage is being bought</b>" if (o.get("acres_discrepancy_pct") or 0) >= 10 else "") + "</td></tr>"
              f"<tr><th>Jurisdiction</th><td>{_esc(juris)} · zoning: {_esc(o.get('zoning') or 'none mapped')}</td></tr>"
              f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre) — the appraisal district's assessment, not a price</td></tr></table>",
-             _aerial_figure(raw) + _outline_lines(raw) + _changes_html(raw, clean=present.clean_text),
-             "<h2>2 · The evidence checklist</h2>" + checklist_html(raw.get("checklist") or present.checklist(raw)),
-             "<h2>3 · County clerk real-property records</h2>" + (_records_html(raw) or "<p class=mute>Not read for this county.</p>"),
-             "<h2>4 · Usable acreage screen</h2>" + (_screened(_geometry_html(site)) or "<p class=mute>Not measured on the outline yet — the site page measures it on its first look.</p>"),
-             "<h2>5 · Preliminary scenario yield</h2>" + (_scenario_html(raw) or "<p class=mute>No lot arithmetic for this tract.</p>")]
-    n = 5
+             _aerial_figure(raw) + _outline_lines(raw) + _changes_html(raw, clean=present.clean_text)]
+    # the oilfield presentation opens on the lens, and leaves out the lot arithmetic written for a lot developer
+    lens = raw.get("oilfield_lens") if present.OILFIELD else None
+    n = 1
+    for title, body in (([("The oilfield lens", _lens_html(lens))] if lens else [])
+                        + [("The evidence checklist", checklist_html(raw.get("checklist") or present.checklist(raw))),
+                           ("County clerk real-property records", _records_html(raw) or "<p class=mute>Not read for this county.</p>"),
+                           ("Usable acreage screen", _screened(_geometry_html(site)) or "<p class=mute>Not measured on the outline yet — the site page measures it on its first look.</p>")]
+                        + ([] if present.OILFIELD else
+                           [("Preliminary scenario yield", _scenario_html(raw) or "<p class=mute>No lot arithmetic for this tract.</p>")])):
+        n += 1
+        parts.append(f"<h2>{n} · {title}</h2>{body}")
     for title, comp, keys in FACT_SECTIONS:
         sec = (site.get("sections") or {}).get(comp) or {}
         body = (_fact_tiered(sec) if keys == FACT_SECTIONS[0][2] or comp in ("transportation", "power") else "") + _fact_lines(site, comp, keys)
@@ -1727,7 +1748,9 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
     parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
                  + "<br>Facts are public records with their source and date; estimates are Acre's reading and say so; items marked confirmation need the "
                  "named authority's answer. A service area is not service, a mapped road is not legal access, a FEMA map is not a drainage study, and an "
-                 "empty registry is not a clearance. Distances are straight-line unless a drive time is stated. Oil, gas and mineral subjects are outside this memo.</div>")
+                 "empty registry is not a clearance. Distances are straight-line unless a drive time is stated. "
+                 + ("The oilfield lens gives facts on record with their dates and reach: not water available, a permit or a buyer.</div>" if present.OILFIELD
+                    else "Oil, gas and mineral subjects are outside this memo.</div>"))
     parts.append("</div></body></html>")
     return "".join(parts)
 
@@ -1739,13 +1762,17 @@ def facts_markdown(site: dict, ws: dict) -> str:
     o = site.get("overview") or {}
     out = [f"# {site.get('county')} County, parcel {site.get('apn')} — property facts", "",
            f"{o.get('acres') or 0:,.1f} acres — {o.get('acres_basis') or 'mapped polygon'} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}", "",
-           "No score, rank or recommendation; oil, gas and mineral subjects are outside this memo. Not a survey, title examination, engineering study or approval.", "",
-           "## Evidence checklist", "", "| Item | Status | What the record shows | Who answers | Next step |", "|---|---|---|---|---|"]
+           "No score, rank or recommendation" + ("" if present.OILFIELD else "; oil, gas and mineral subjects are outside this memo")
+           + ". Not a survey, title examination, engineering study or approval.", ""]
+    if present.OILFIELD and raw.get("oilfield_lens"):          # the oilfield presentation opens on the lens
+        import oilfieldlens
+        out += ["## The oilfield lens", ""] + oilfieldlens.text_lines(raw["oilfield_lens"]) + [""]
+    out += ["## Evidence checklist", "", "| Item | Status | What the record shows | Who answers | Next step |", "|---|---|---|---|---|"]
     out += [f"| {x['item']} | {x['status']} | {x['evidence']} | {x['authority']} | {x['next']} |" for x in (raw.get("checklist") or present.checklist(raw))]
     rs = raw.get("records") or {}
     if rs:
         out += ["", "## County clerk real-property records", "", rs.get("line") or ""]
-    lot = raw.get("lot_scenarios") or {}
+    lot = {} if present.OILFIELD else raw.get("lot_scenarios") or {}     # the lot arithmetic is written for a lot developer
     if lot.get("walk"):
         out += ["", f"## {lot.get('label') or 'Preliminary scenario yield'}", "", lot.get("caveat") or "", ""]
         out += [f"- {w['step']}: " + (f"{w['pct']:,.1f}%" if w.get("pct") is not None else ("—" if w.get("acres") is None else f"{w['acres']:,.1f} acres"))

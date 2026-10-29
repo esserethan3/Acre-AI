@@ -1,0 +1,258 @@
+"""The oilfield lens: a parcel's oilfield water rows gathered into three parts — supply, demand and disposal — each a
+set of dated facts with their reach, kept out of the Readiness Water score.
+
+    import oilfieldlens
+    oilfieldlens.lens(record)      # {"parts": [...], "is_not": ...} for one site record (location.lat, location.lon,
+                                   # parcel.county, parcel.gcd)
+
+WHY IT IS SEPARATE. oilfield-water-new-sources.md ends by proposing it: the Readiness Water score is about supplying
+development, so oilfield signals stay out of it and are gathered here instead. The readiness engines (readiness.py,
+landscore.py) import nothing of this, and nothing here reads a score.
+
+WHAT A FACT IS. A site line's own sentence (sitelines.LINES, so the lens and the rows never say different things), with
+the reach the line measures over and the date each store under it was read (data/water/freshness.json, or an overlay's or
+a rules file's own date); the fact is dated by its oldest store. A line with nothing to say is said as an absence within
+its reach, never left out, and a line whose store is not built yet says so. The lens adds no figure the rows do not
+carry: the only facts of its own are which groundwater district the parcel's point lies in, from TWDB's district map,
+and that district's own rules where the supply row is silent.
+
+THE PARTS.
+  supply    water an oilfield draws near here and the rules on drawing it
+  demand    water oilfield work takes near here
+  disposal  where produced water goes near here, and what bounds putting it there
+
+WHAT IT IS NOT. No part, fact or label promises water, a permit or a buyer, and none ranks, scores or grades the
+parcel: these are facts on record with their dates and reach.
+"""
+from __future__ import annotations
+
+import functools
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import districtoilfield                                                    # noqa: E402
+import oilfieldsupply                                                      # noqa: E402
+import sitelines                                                           # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+FRESHNESS = os.path.join(ROOT, "data", "water", "freshness.json")
+GCD_LAYER = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
+
+# (key, title, what the part is about, its rows). Each row: (site-line key, the reach the line measures over, the stores it
+# reads — paths under the repository, a per-county directory named by the directory — and what its silence means).
+PARTS = (
+    ("supply", "Supply", "water an oilfield draws near here, and the rules on drawing it", (
+        ("oilfield_supply_wells", "within 1, 2 and 5 mi of the centroid, the county, and the parcel's groundwater district",
+         ("data/water/oilfield_supply_wells.json.gz", "data/water/sdr_tech/", "data/water/district_rules.yaml",
+          "data/water/district_fees.json", "data/water/district_fee_schedules.json", "data/overlays/gcd.geojson"),
+         "no driller's report filed for rig or fracking supply within 5 mi or naming the county, and no district register "
+         "listing an oilfield use there"),
+        ("brackish_band", "within 5 mi of the centroid",
+         ("data/water/bracs.json", "data/water/bracs_geology.json", "data/water/bgpz.json"),
+         "TWDB's BRACS database holds nothing within 5 mi"),
+    )),
+    ("demand", "Demand", "water oilfield work takes near here", (
+        ("frac_activity", "within 5 and 10 mi of the centroid, and the county",
+         ("data/water/fracfocus_tx.json.gz",),
+         "no frac job disclosed to FracFocus ended within 10 mi"),
+        ("oilfield_demand", "the county",
+         ("data/water/gw_pumpage.json", "data/water/water_use_sources.json", "data/water/swp_2027.json",
+          "data/water/oilfield_supply_wells.json.gz", "data/mag/"),
+         "no driller's report filed for oilfield supply names the county, so TWDB's mining water there is not read as "
+         "oilfield water"),
+    )),
+    ("disposal", "Disposal", "where produced water goes near here, and what bounds putting it there", (
+        ("disposal_wells", "within 5 mi of the centroid",
+         ("data/water/disposal_wells.json", "data/water/uic_wells.json.gz", "data/water/uic_tests.json"),
+         "no disposal well within 5 mi"),
+        ("swd_screen", "the county's RRC district, the half-mile and two-mile review areas, and 25 km",
+         ("data/water/rrc_swd_rules.yaml", "data/overlays/sra.geojson", "data/water/seismicity.json.gz",
+          "data/water/uic_wells.json.gz", "data/water/uic_tests.json", "data/water/rrc_wellbores.json.gz"),
+         "the county lies outside RRC Districts 7C, 8 and 8A, where the 2025 Permian guidelines apply"),
+        ("seismic_response_area", "the Seismic Response Areas' rings, and 25 km outside them",
+         ("data/overlays/sra.geojson",),
+         "more than 25 km outside every Seismic Response Area"),
+        ("seismicity", "within 25 km of the centroid, and M3 or more within 100 km",
+         ("data/water/seismicity.json.gz",),
+         "the record has no point to measure from"),
+        ("oil_gas_wellbores", "within ½ and 1 mi of the centroid",
+         ("data/water/rrc_wellbores.json.gz",),
+         "no mapped oil or gas wellbore within 1 mi"),
+        ("usable_water_bound", "within 2 mi of the centroid",
+         ("data/water/surface_casing.json.gz",),
+         "no oil or gas well completed since 2014 with a readable surface string within 2 mi"),
+        ("produced_water_chemistry", "within 10 mi of the centroid, and the county",
+         ("data/water/produced_water_chem.json.gz",),
+         "no produced-water sample within 10 mi and none placed in the county"),
+        ("produced_water_permits", "within 50 mi of the centroid, and the county",
+         ("data/water/produced_water_permits.json",),
+         "no pending application to discharge treated produced water within 50 mi or in the county"),
+        ("oilfield_water_quality", "within 2 mi (contamination cases) and 5 mi (outfalls) of the centroid",
+         ("data/water/gw_contamination.json", "data/water/outfalls.json", "data/water/npdes_sics.json"),
+         "no oil and gas contamination case within 2 mi and no oil and gas-coded outfall within 5 mi"),
+    )),
+)
+# What each part would hold and does not yet: said, so an absence of the source is never read as an absence of the thing.
+NOT_HELD = {
+    "demand": ("drilling permits and spud dates (the forward look at frac demand): not yet held — RRC's bulk files sit on a "
+               "server a build has to drive (oilfield-water-new-sources.md §7)",),
+    "disposal": ("daily injection volumes and pressures: not yet held — TexNet's reporting tool (§2)",
+                 "the Groundwater Advisory Unit's protection depth well by well: not yet held — the Full Wellbore file's "
+                 "WBFRESH segment (§9); the usable-water bound above is a bound from Statewide Rule 13"),
+}
+IS_NOT = ("facts on record with their dates and reach — not water available to anyone, not a permit or the chance of one, "
+          "not a buyer, a price or a contract, and no part of the Readiness Water score")
+
+
+@functools.lru_cache(maxsize=1)
+def _freshness() -> dict:
+    """{store as freshness.json names it: the date its source was read}."""
+    try:
+        with open(FRESHNESS, encoding="utf-8") as fh:
+            return {r["store"]: r.get("retrieved") or None for r in json.load(fh).get("stores") or []}
+    except (OSError, ValueError):
+        return {}
+
+
+@functools.lru_cache(maxsize=64)
+def _own_date(rel: str) -> str | None:
+    """A store's own date where freshness.json does not list it: an overlay's .meta.json, or a rules file's as_of."""
+    p = os.path.join(ROOT, rel)
+    if rel.endswith(".geojson"):
+        try:
+            with open(p[:-len(".geojson")] + ".meta.json", encoding="utf-8") as fh:
+                m = json.load(fh)
+            return m.get("retrieved") or m.get("fetched") or m.get("built")
+        except (OSError, ValueError):
+            return None
+    if rel.endswith(".yaml") and os.path.exists(p):
+        with open(p, encoding="utf-8") as fh:
+            for line in fh:
+                hit = re.match(r"^as_of:\s*['\"]?(\d{4}-\d{2}-\d{2})", line)
+                if hit:
+                    return hit.group(1)
+    return None
+
+
+def store_date(rel: str, district: str | None = None) -> str | None:
+    """When the source under a store was read: freshness.json's retrieved date, else the store's own date; for the district
+    rules file, the date the parcel's district's oilfield block was read by hand."""
+    if rel == "data/water/district_rules.yaml":
+        hit = districtoilfield.record(district) if district else None
+        return (hit[1].get("read_on") if hit else None)
+    name = rel[len("data/water/"):] if rel.startswith("data/water/") else rel[len("data/"):]
+    f = _freshness()
+    for k in (name, name.rstrip("/") + ".json"):
+        if f.get(k):
+            return f[k]
+    if name.endswith("/"):                                             # a per-county or per-release directory
+        hits = sorted(v for k, v in f.items() if k.startswith(name) and v)
+        if hits:
+            return hits[0]
+    return _own_date(rel)
+
+
+def _span(dated: dict) -> dict:
+    """{"read": the oldest store's date, "read_last": the newest's}: a fact is dated by its oldest store, and the span says
+    when its stores were read apart."""
+    ds = sorted(d for d in dated.values() if d)
+    return {"read": ds[0] if ds else None, "read_last": ds[-1] if ds else None}
+
+
+def _present(rel: str) -> bool:
+    return os.path.exists(os.path.join(ROOT, rel))
+
+
+@functools.lru_cache(maxsize=1)
+def _districts():
+    """[(shapely geometry, SHORTNAM)] over TWDB's groundwater conservation district map."""
+    from shapely.geometry import shape
+    with open(GCD_LAYER, encoding="utf-8") as fh:
+        feats = json.load(fh).get("features") or []
+    return [(shape(f["geometry"]), str((f.get("properties") or {}).get("SHORTNAM") or "").strip()) for f in feats]
+
+
+def district_of(record: dict) -> tuple[str | None, str]:
+    """(the parcel's groundwater district or None, how that is known): the record's own stamp where it carries one —
+    "NONE" once a pass checked and found none — else the point tested against TWDB's district map."""
+    g = record.get("parcel.gcd")
+    if isinstance(g, str) and g.strip():
+        return (None if g.strip().upper() == "NONE" else g.strip()), "the parcel's own stamp"
+    lat, lon = record.get("location.lat"), record.get("location.lon")
+    if lat is None or lon is None:
+        return None, "unknown"
+    from shapely.geometry import Point
+    pt = Point(float(lon), float(lat))
+    names = sorted({n for geom, n in _districts() if n and geom.contains(pt)})
+    return (" / ".join(names) if names else None), "TWDB's district map at the centroid"
+
+
+def _row(key: str, reach: str, stores: tuple, silence: str, record: dict, district: str | None, lines: dict | None) -> dict:
+    text = lines.get(key) if lines is not None else sitelines.LINES[key](record)
+    dated = {s: store_date(s, district) for s in stores}
+    missing = [s for s in stores if not _present(s)]
+    fact = {"row": key, "reach": reach, "text": text, "stores": dated, **_span(dated)}
+    if not text:
+        fact["silence"] = (f"not yet held: {', '.join(os.path.basename(s.rstrip('/')) for s in missing)} is not built"
+                           if missing else silence)
+    return fact
+
+
+def lens(record: dict, lines: dict | None = None) -> dict:
+    """The three parts for one site record. lines: the rows already rendered for it ({key: sentence}, a silent row left
+    out), as the portal's site payload holds them; without it the rows are rendered here. Pure apart from reading the
+    stores the rows read and TWDB's district map."""
+    rec = dict(record or {})
+    district, known_by = district_of(rec)
+    parts = []
+    for key, title, about, rows in PARTS:
+        facts = [_row(k, reach, stores, silence, rec, district, lines) for k, reach, stores, silence in rows]
+        if key == "supply":
+            facts += _district_facts(facts[0], rec, district, known_by)
+        parts.append({"part": key, "title": title, "about": about, "facts": facts, "not_held": list(NOT_HELD.get(key, ()))})
+    return {"parts": parts, "district": district, "district_from": known_by, "is_not": IS_NOT}
+
+
+def _district_facts(supply: dict, rec: dict, district: str | None, known_by: str) -> list[dict]:
+    """The district facts the supply row carries only when it speaks: which district the parcel lies in, its export charge
+    and its own rules on oilfield water."""
+    gcd_read = store_date("data/overlays/gcd.geojson")
+    if district is None:
+        if known_by == "unknown":
+            return []
+        where = ("the parcel's own record places it" if known_by == "the parcel's own stamp"
+                 else "the centroid lies")
+        dated = {"data/overlays/gcd.geojson": gcd_read}
+        return [{"row": "groundwater_district", "reach": "the parcel's point", "stores": dated, **_span(dated),
+                 "text": (f"no groundwater conservation district: {where} outside every district on TWDB's district map, so "
+                          "no district's rules or fees reach a well here (the rule of capture)")}]
+    if supply.get("text") and known_by == "the parcel's own stamp":
+        return []                                                      # the supply row already says the district's rules
+    out = []
+    exp = oilfieldsupply.export_clause(district)
+    own = districtoilfield.clause(district)
+    rules_read = store_date("data/water/district_rules.yaml", district)
+    dated = {"data/water/district_rules.yaml": rules_read, "data/overlays/gcd.geojson": gcd_read}
+    for text in (exp, own):
+        if text:
+            out.append({"row": "groundwater_district", "reach": f"{district}, the parcel's groundwater district ({known_by})",
+                        "text": text, "stores": dated, **_span(dated)})
+    return out
+
+
+def text_lines(lz: dict) -> list[str]:
+    """The lens as plain lines for a memo: each part, its facts with reach and date, its absences and what is not held."""
+    out = []
+    for p in lz.get("parts") or []:
+        out.append(f"{p['title']} — {p['about']}")
+        for f in p["facts"]:
+            when = ("" if not f.get("read") else f" (read {f['read']})" if f["read"] == f.get("read_last")
+                    else f" (read {f['read']} to {f['read_last']})")
+            out.append(f"  · {f['reach']}{when}: " + (f["text"] if f.get("text") else f"nothing on record — {f['silence']}"))
+        out += [f"  · {n}" for n in p.get("not_held") or []]
+    out.append(f"The lens is {lz.get('is_not') or IS_NOT}.")
+    return out

@@ -62,6 +62,9 @@
 - **Non-disclosure state** — Texas does not require sale prices to be disclosed; no public comps.
 - **NFHL** — FEMA's National Flood Hazard Layer. **NWI** — National Wetlands Inventory. **NLCD** — National Land Cover
   Database. **SSURGO** — USDA soil survey. **3DEP** — USGS elevation. **NHD** — National Hydrography Dataset.
+- **Oilfield lens** — `oilfieldlens.py`: a parcel's oilfield water rows in three parts (supply, demand, disposal), each
+  fact with its reach and the date its stores were read; kept out of the Readiness Water score. The oilfield
+  presentation (`ACRE_PRESENTATION=oilfield`) opens on it.
 - **OSSF** — on-site sewage facility (septic); 30 TAC ch. 285; **285.4** sets the state lot floor (½ acre on public
   water, 1 acre on a well).
 - **PACS / TrueProdigy / BIS** — appraisal-district software vendors whose export formats the importer reads.

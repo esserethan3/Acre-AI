@@ -25352,6 +25352,106 @@ check(len(_gpf["parcels"]) == 5
       "  five parcel records, each a point with its county and district and nothing of an owner, each row with its stores "
       "and every hand-checked fact with the source it was checked against")
 
+# ---------------------------------------------------------------- the oilfield lens: supply, demand and disposal, out of the Readiness Water score
+# Next-steps step 12 (the proposal closing oilfield-water-new-sources.md): the oilfield rows gathered into three parts, each a
+# set of dated facts with their reach (platform/etl/oilfieldlens.py). Done when the lens renders on the golden parcels and
+# none of it touches the Readiness Water score.
+print("the oilfield lens: supply, demand and disposal, at the golden parcels")
+import ast as _olast                                                      # noqa: E402
+import oilfieldlens as _olz                                                # noqa: E402
+_olr = {n: _olz.lens(p["record"]) for n, p in _gpf["parcels"].items()}
+_olf = [(n, pt["part"], f) for n, lz in _olr.items() for pt in lz["parts"] for f in pt["facts"]]
+check(all([pt["part"] for pt in lz["parts"]] == ["supply", "demand", "disposal"] for lz in _olr.values())
+      and all(f.get("reach") and (f.get("text") or f.get("silence")) for _n, _p, f in _olf),
+      f"the lens renders at all five golden parcels in its three parts, every fact with its reach, and an absence said as one "
+      f"({len(_olf)} facts)")
+_olmatch = set(_gp.get("match") or [])
+_olsame = [f"{n}/{f['row']}" for n, _p, f in _olf if f"{n}/{f['row']}" in _olmatch]
+check(len(_olsame) == len(_olmatch) and all(f["text"] == _gpf["parcels"][n]["lines"][f["row"]] for n, _p, f in _olf
+                                              if f"{n}/{f['row']}" in _olmatch),
+      f"  each row in it is the row's own sentence: all {len(_olsame)} golden rows still as checked by hand read the same in the lens")
+check(all(f.get("read") for _n, _p, f in _olf if f.get("text")) and all(f["read"] <= f["read_last"] for _n, _p, f in _olf if f.get("read")),
+      "  every fact on record is dated by when its stores were read, the oldest first")
+
+
+def _olnorm(s):
+    s = _re.sub(r"^data/water/sdr_tech/.*", "data/water/sdr_tech/", s)
+    s = _re.sub(r"^data/mag/.*", "data/mag/", s)
+    return s.replace("data/overlays/sra.meta.json", "data/overlays/sra.geojson")
+
+
+_oldecl = {k: set(stores) for _pk, _t, _a, rows in _olz.PARTS for k, _r, stores, _s in rows}
+check(all({_olnorm(s) for s in p["stores"][k]} <= _oldecl[k] for p in _gpf["parcels"].values() for k in p["stores"] if k in _oldecl),
+      "  and a row is dated by every store it reads: each golden row's traced stores are among the ones the lens dates it by")
+check(all(f["silence"].startswith("not yet held: fracfocus_tx.json.gz") for _n, _p, f in _olf if f["row"] == "frac_activity" and not f.get("text"))
+      if not os.path.exists(_ffpath) else True,
+      "  a row whose store is not built yet says so, rather than reading as nothing near")
+_olect = _olr["ector_gardendale"]
+check(_olect["district"] is None and _olect["district_from"] == "TWDB's district map at the centroid"
+      and any(f["row"] == "groundwater_district" and f["text"].startswith("no groundwater conservation district: the centroid lies outside")
+              for pt in _olect["parts"] for f in pt["facts"]),
+      "  at Gardendale, whose record carries no district, the centroid is tested against TWDB's map and the absence is said")
+check(_olr["reeves_orla"]["district"] == "Reeves County GGD" and _olr["reeves_orla"]["district_from"] == "the parcel's own stamp"
+      and not any(f["row"] == "groundwater_district" for pt in _olr["reeves_orla"]["parts"] for f in pt["facts"]),
+      "  and where the supply row already carries the district's own rules, they are not said twice")
+check(all(any("not yet held" in n for n in pt["not_held"]) for lz in _olr.values() for pt in lz["parts"] if pt["part"] in ("demand", "disposal")),
+      "  what the lens would hold and does not yet — permits and spuds, daily injection, the protection depth well by well — is named")
+# None of it touches the Readiness Water score: no score key in the lens, the lens leaves the record it reads unchanged, and
+# the readiness engines' own imports, followed through the repository, never reach the lens or an oilfield reader.
+_olkeys = set()
+
+
+def _olwalk(v):
+    if isinstance(v, dict):
+        _olkeys.update(v)
+        for x in v.values():
+            _olwalk(x)
+    elif isinstance(v, list):
+        for x in v:
+            _olwalk(x)
+
+
+_olwalk(_olr)
+_olrec = dict(_gpf["parcels"]["ector_gardendale"]["record"])
+_olz.lens(_olrec)
+check(not (_olkeys & _pso.SCORE_KEYS) and _olrec == _gpf["parcels"]["ector_gardendale"]["record"],
+      "none of it is a score: no key of the scoring model anywhere in the lens, and the record it reads is left as it was")
+_olroots = [os.path.join(_REPO, d) for d in ("", "platform/etl", "platform/bulk", "platform/portal")]
+
+
+def _olimports(path):
+    t = _olast.parse(open(path, encoding="utf-8").read())
+    out = set()
+    for n in _olast.walk(t):
+        if isinstance(n, _olast.Import):
+            out |= {a.name.split(".")[0] for a in n.names}
+        elif isinstance(n, _olast.ImportFrom) and n.module and not n.level:
+            out.add(n.module.split(".")[0])
+    return out
+
+
+_olseen, _olq = set(), ["readiness", "landscore"]
+while _olq:
+    _m = _olq.pop()
+    if _m in _olseen:
+        continue
+    _olseen.add(_m)
+    _p = next((os.path.join(r, _m + ".py") for r in _olroots if os.path.exists(os.path.join(r, _m + ".py"))), None)
+    if _p:
+        _olq += sorted(_olimports(_p) - _olseen)
+_oloil = {"oilfieldlens", "oilfieldsupply", "oilfielddemand", "oilfieldquality", "fracfocus", "producedwater", "producedwaterpermits",
+          "uic", "seismicity", "wellbores", "surfacecasing", "swdscreen", "brackishband", "districtoilfield", "sitelines"}
+check(len(_olseen) > 10 and not (_olseen & _oloil),
+      f"  and the readiness engines (readiness.py, landscore.py) reach none of it through {len(_olseen)} modules they import")
+# No part, fact or label promises water, a permit or a buyer: the lens's own words, apart from the rows' sentences.
+_olown = [w for _pk, t, a, rows in _olz.PARTS for w in (t, a, *[x for _k, r, _st, s in rows for x in (r, s)])] + [
+    n for ns in _olz.NOT_HELD.values() for n in ns]
+_olpromise = _re.compile(r"(?i)\bavailab|\bguarant|\bassur|\bsecured?\b|\bbuyers?\b|\bwill be\b|\bpermittable\b|\bapproved?\b|"
+                         r"\bcan (?:sell|supply|deliver|drill)\b|\bsuitab|\bscore|\brank|\btier\b")
+check(not any(_olpromise.search(w) for w in _olown)
+      and all(x in _olz.IS_NOT for x in ("not water available", "not a permit", "not a buyer", "no part of the Readiness Water score")),
+      "no part, reach, silence or label promises water, a permit or a buyer, and the lens says it is none of them")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

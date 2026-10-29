@@ -25,9 +25,10 @@ holder or operator is carried; Acre never promises water. Nothing here feeds the
 
 Each reaches the map popup (`platform/app/index.html`), the leads export (`export_leads.py`) and the portal's water
 section (`portal/app.py`). The developer presentation (`portal/present.py`) drops the oilfield rows — supply wells,
-demand, water quality, produced-water chemistry — and the seismic response area and disposal-site screen, by key and
-by sentence ("oilfield" is now an oil and gas word there), and keeps the brackish band and the earthquake catalogue,
-which name no oil or gas subject; the band is also on the water desk and in the fact memo.
+demand, water quality, produced-water chemistry, produced-water discharge applications, oil and gas wellbores — and
+the seismic response area and disposal-site screen, by key and by sentence ("oilfield" is now an oil and gas word
+there), and keeps the brackish band and the earthquake catalogue, which name no oil or gas subject; the band is also
+on the water desk and in the fact memo.
 
 ## The plan's items
 

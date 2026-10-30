@@ -2783,8 +2783,10 @@ def disposal_wells_line(r: dict) -> str | None:
     """RRC-mapped injection and disposal well points near the centroid
     (disposal.py, read at render time from location.lat, location.lon; the
     county named from parcel.county): the nearest point and its API number,
-    how many lie within a mile and two, and the nearest commercial disposal
-    point; then what the Commission's UIC records say of the disposal wells
+    how many wells lie within a mile and two (counted by API number: the
+    Commission maps a commercial facility on both of its layers, and some
+    wells at two spots), and the nearest commercial disposal point; then what
+    the Commission's UIC records say of the disposal wells
     within 5 mi (uic.py over data/water/uic_wells.json.gz and uic_tests.json):
     how many are permitted and active, what they reported on Form H-10, the
     nearest active well's permit beside its reports, and the pressure tests
@@ -2805,7 +2807,8 @@ def disposal_wells_line(r: dict) -> str | None:
     w, m = hit["nearest"]["well"], hit["nearest"]["m"]
     kind = "commercial disposal facility" if w.get("kind") == "commercial" else "injection/disposal well"
     n1, n2 = hit["within_1mi"], hit["within_2mi"]
-    counts = f"{n1} within 1 mi, {n2} within 2 mi" if n1 else (f"{n2} within 2 mi, none within 1 mi" if n2 else "none within 2 mi")
+    counts = (f"{n1} well{'s' if n1 != 1 else ''} within 1 mi, {n2} within 2 mi" if n1
+              else (f"{n2} well{'s' if n2 != 1 else ''} within 2 mi, none within 1 mi" if n2 else "none within 2 mi"))
     com = hit.get("commercial")
     extra = ""
     if com and com["well"] is not w:
@@ -2833,7 +2836,10 @@ def daily_injection_line(r: dict) -> str | None:
     UIC number, else API number): the median and largest daily volume against
     the daily volume it allows, the median and largest daily maximum pressure
     against the surface pressure it allows, and where the largest went above
-    a limit, on how many days. What operators reported, which TexNet does not
+    a limit, on how many days; a day reported at 32,767, 32,768 or 65,535 bbl,
+    at the edge of a 16-bit field's range, is named apart as a possible capped
+    entry, left out of the largest day and never counted over the permit.
+    What operators reported, which TexNet does not
     verify — not a capacity or a permit, a ratio to a permitted limit and
     never spare capacity, and only the wells RRC's December 2023 notice
     brings in report there. Silent where none lies within 5 mi."""
@@ -3216,12 +3222,15 @@ def frac_activity_line(r: dict) -> str | None:
     (fracfocus.py over data/water/fracfocus_tx.json.gz, read at render time
     from location.lat, location.lon; the county from parcel.county): jobs
     within 5 and 10 mi, by year of the job's end, the base water they
-    disclosed in acre-feet and the median a job, the jobs whose copies
-    disagree on the volume, where the water came from as the jobs filed on
+    disclosed in acre-feet and the median a job, how many state no volume
+    (so the acre-feet are a floor), the jobs whose copies disagree on the
+    volume, where the water came from as the jobs filed on
     FracFocus's 4.0 form state it (each category's share by volume, in
     FracFocus's own categories), and the latest job, from Texas jobs built
     out of FracFocus's download (kept unaltered as the source of record) and
-    credited to FracFocus, a job disclosed more than once counted once. A
+    credited to FracFocus, a job disclosed more than once counted once, and
+    measured from only where its point lies within a mile of the county filed
+    with it or the county its API number codes. A
     disclosure is what an operator reported pumping into one well, and a
     water source the category it chose — not water available, not a measured
     quality. Silent where no job lies within 10 mi, or before the download is

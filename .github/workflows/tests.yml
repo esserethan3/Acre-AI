@@ -11,9 +11,10 @@
 # branch). A commit that touches only Markdown or docs/ starts neither; a data
 # commit still starts the smoke job, because the suites read the committed
 # stores. A newer push to the same pull request cancels the run still going.
-# The runner comes from the repository variable TESTS_RUNNER, so a self-hosted
-# runner (the acre-work VM) can take over by setting that variable to its label;
-# unset, it is GitHub's ubuntu-24.04.
+# Both jobs run on GitHub's ubuntu-24.04 runners, within Ethan's Actions budget.
+# The self-hosted runner once planned for the acre-work VM was dropped on
+# 2026-10-30 (oilfield round 3: no Google Cloud), and with it the TESTS_RUNNER
+# variable that would have handed the jobs to it.
 name: tests
 
 on:
@@ -33,7 +34,7 @@ concurrency:
 jobs:
   smoke:
     if: github.event_name == 'pull_request'
-    runs-on: ${{ vars.TESTS_RUNNER || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -68,7 +69,7 @@ jobs:
 
   suites:
     if: github.event_name != 'pull_request'
-    runs-on: ${{ vars.TESTS_RUNNER || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

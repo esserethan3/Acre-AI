@@ -8914,17 +8914,25 @@ check(_drecs == [{"api": "35720148", "kind": "injection", "lat": 36.42253, "lon"
 _dptmp = _tfdp.mkdtemp()
 with open(os.path.join(_dptmp, "disposal_wells.json"), "w", encoding="utf-8") as fh:
     _jdp.dump({"meta": {"retrieved": "2026-09-16"}, "wells": [{"api": "35720148", "kind": "injection", "lat": 36.4225, "lon": -100.7525},
+                                                             {"api": "35720148", "kind": "injection", "lat": 36.4231, "lon": -100.7529},
                                                              {"api": "35720149", "kind": "injection", "lat": 36.43, "lon": -100.7525},
+                                                             {"api": "35720149", "kind": "commercial", "lat": 36.43, "lon": -100.7525},
                                                              {"api": "29500029", "kind": "commercial", "lat": 36.46, "lon": -100.7525}]}, fh)
 _dp_path = _dp.PATH; _dp.PATH = os.path.join(_dptmp, "disposal_wells.json"); _dp.reload()
 _dh = _dp.nearby(36.42, -100.7525)
 check(_dh["nearest"]["well"]["api"] == "35720148" and 250 < _dh["nearest"]["m"] < 310 and _dh["within_1mi"] == 2 and _dh["within_2mi"] == 2
-      and _dh["commercial"]["well"]["api"] == "29500029" and 4300 < _dh["commercial"]["m"] < 4600, f"the nearest point, the counts within a mile and two, and the nearest commercial point: {_dh}")
+      and _dh["commercial"]["well"]["api"] == "35720149" and 1000 < _dh["commercial"]["m"] < 1200, f"the nearest point, the counts within a mile and two, and the nearest commercial point: {_dh}")
+# The re-read of 2026-10-30 at the golden parcels: the Commission maps a commercial facility on both layers at one spot, and
+# some wells at two spots, so the counts are wells by API number (five points here, two wells within a mile), and a well
+# on both layers is named as the commercial facility.
+_dh2 = _dp.nearby(36.43, -100.7525)
+check(_dh2["nearest"]["well"]["kind"] == "commercial" and _dh2["nearest"]["well"]["api"] == "35720149" and _dh2["within_1mi"] == 2
+      and _dh2["commercial"]["well"] is _dh2["nearest"]["well"], f"a well on both layers at the nearest spot is the commercial facility, counted once: {_dh2}")
 check(_dp.nearby(31.0, -100.0)["nearest"] is None and _dp.nearby(31.0, -100.0)["within_2mi"] == 0 and _dp.nearby(None, 1) is None and _dp.nearby("x", "y") is None,
       "nothing within the radius is counts at zero; no coordinates is None")
 check(_dp.api_text("35720148") == "42-357-20148" and _dp.api_text("x") == "x" and _dp.api_text(None) == "", "the API number reads as state-county-unique")
 _dl1 = _slg.LINES["disposal_wells"]({"location.lat": 36.42, "location.lon": -100.7525, "parcel.county": "Ochiltree"})
-check(_dl1.startswith("disposal wells: nearest RRC-mapped injection/disposal well point ") and "of the centroid in Ochiltree County (API 42-357-20148; 2 within 1 mi, 2 within 2 mi); nearest commercial disposal facility point " in _dl1
+check(_dl1.startswith("disposal wells: nearest RRC-mapped injection/disposal well point ") and "of the centroid in Ochiltree County (API 42-357-20148; 2 wells within 1 mi, 2 within 2 mi); nearest commercial disposal facility point " in _dl1
       and "not status, interval or volumes" in _dl1 and "not a finding about the parcel's groundwater" in _dl1 and "owner" not in _dl1.lower(), f"the line names the point by API number, the counts, the commercial point and what the map is not: {_dl1}")
 _dl2 = _slg.LINES["disposal_wells"]({"location.lat": 31.0, "location.lon": -100.0})
 check(_dl2.startswith("disposal wells: no RRC-mapped injection or disposal well point within 5 mi of the centroid (RRC public viewer, read 2026-09-16)") and _slg.LINES["disposal_wells"]({}) is None,
@@ -24667,9 +24675,10 @@ _ofl = _slg.LINES["oilfield_supply_wells"]({"location.lat": 31.42, "location.lon
 check(bool(_ofl) and _ofl.startswith("oilfield supply wells: ") and "rig supply" in _ofl and "within 5 mi" in _ofl
       and "not a well producing today" in _ofl and "the digitised record effectively begins in 2000" in _ofl,
       "the oilfield supply line counts the reports near the centroid and says what a report is not")
-check("join the SDR" not in _ofl and "the SDR technical tables hold" in _ofl and "never a sustained rate" in _ofl
+check("join the SDR" not in _ofl and "the SDR technical tables (read " in _ofl and ") hold " in _ofl and "never a sustained rate" in _ofl
       and "registered wells" in _ofl and "no row is carried" in _ofl,
-      "  with the SDR detail by tracking number, yields caveated, and the districts' registers counted, not carried")
+      "  with the SDR detail by tracking number and the tables' own read date, yields caveated, and the districts' registers "
+      "counted, not carried")
 _ofp = _slg.LINES["oilfield_supply_wells"]({"location.lat": 30.89, "location.lon": -102.88, "parcel.county": "Pecos",
                                              "parcel.gcd": "Middle Pecos GCD"}) or ""
 _ofpm = (_osm["registers"].get("Pecos") or {}).get("Middle Pecos Groundwater Conservation District", {})
@@ -25278,7 +25287,11 @@ _ffrows = [_ffrow("D1", "1/1/2024 12:00:00 AM", "1/2/2024 12:00:00 AM", "4238912
            _ffrow("D7", "1/20/2023 12:00:00 AM", "2/1/2023 12:00:00 AM", "42389123480000", "31.9212", "-103.93", "NAD83", "15000000", "Texas", "Reeves", "4"),
            _ffrow("D8", "3/1/2022 12:00:00 AM", "3/5/2022 12:00:00 AM", "42389123490000", "31.83", "-103.94", "NAD83", "10000000", "Texas", "Reeves", "2"),
            _ffrow("D9", "3/1/2022 8:00:00 AM", "3/5/2022 6:00:00 PM", "42389123490000", "31.83", "-103.94", "NAD83", "12000000", "Texas", "Reeves", "2"),
-           _ffrow("D10", "4/1/3012 12:00:00 AM", "4/1/3012 12:00:00 AM", "42389123500000", "31.82", "-103.93", "NAD27", "", "Texas", "Reeves", "1")]
+           _ffrow("D10", "4/1/3012 12:00:00 AM", "4/1/3012 12:00:00 AM", "42389123500000", "31.82", "-103.93", "NAD27", "", "Texas", "Reeves", "1"),
+           # in Reeves, filed as Ector, its API number coding Reeves; and in Reeves, filed as Reeves, its API number coding
+           # Deaf Smith: each agrees with one of its two counties and is measured from
+           _ffrow("D11", "5/1/2021 12:00:00 AM", "5/2/2021 12:00:00 AM", "42389123510000", "31.60", "-103.70", "WGS84", "8000000", "Texas", "Ector"),
+           _ffrow("D12", "5/1/2021 12:00:00 AM", "5/2/2021 12:00:00 AM", "42117123520000", "31.62", "-103.72", "NAD83", "7000000", "Texas", "Reeves")]
 _ffreg = [r + ["P1", "SOME TRADE", "SOME SUPPLIER INC", "Carrier", "I1", "7732-18-5", "Water", "Water", "100", "88", "", "False", "1", ""]
           for r in [_ffrow("D1", "1/1/2024 12:00:00 AM", "1/2/2024 12:00:00 AM", "42389123450000", "31.82", "-103.93", "NAD83", "99000000", "Texas", "Reeves"),
                     _ffrow("D99", "5/1/2025 12:00:00 AM", "5/2/2025 12:00:00 AM", "42389199990000", "31.82", "-103.93", "NAD83", "5000000", "Texas", "Reeves")]]
@@ -25296,24 +25309,32 @@ _ffdoc = _bff.build(_ffz, "2026-11-02")
 _ffm = _ffdoc["meta"]
 _ffj = {j[0]: dict(zip(_ffm["fields"], j)) for j in _ffdoc["jobs"]}
 _ffc = _ffm["counts"]
-check(_ffc.get("jobs") == 5 == len(_ffj) and _ffc.get("texas_disclosures") == 9 and _ffc.get("duplicate_disclosures_not_kept") == 2
+check(_ffc.get("jobs") == 7 == len(_ffj) and _ffc.get("texas_disclosures") == 11 and _ffc.get("duplicate_disclosures_not_kept") == 2
       and _ffc.get("jobs_with_more_than_one_disclosure") == 2 and _ffc.get("texas_disclosures_without_api_or_end_date") == 1
       and _ffc.get("texas_disclosures_dated_after_the_export") == 1,
-      f"one row a job: nine Texas disclosures make five jobs, the copies counted and never summed, the one dated 3012 left out ({_ffc})")
+      f"one row a job: eleven Texas disclosures make seven jobs, the copies counted and never summed, the one dated 3012 left out ({_ffc})")
 check(_ffj["4238912345"]["water_gal"] == 22000000 and _ffj["4238912345"]["api14"] == "42389123450000" and _ffj["4238912345"]["copies"] == 2
       and _ffj["4238912345"]["ff_version"] == "4" and _ffj["4238912345"]["volume_conflict"] is None,
       "  with no modification time in the download, the copy filed on the latest form version decides a volume the copies differ on")
 check(_ffj["4238912349"]["water_gal"] is None and _ffj["4238912349"]["volume_conflict"] is True and _ffc.get("volume_conflicts") == 1,
       "  and where the copies on that version disagree too, the job is kept with no volume and counted as a conflict, never guessed")
-check(_ffj["4238912346"]["water_gal"] is None and _ffm["jobs_with_water"] == 3,
+check(_ffj["4238912346"]["water_gal"] is None and _ffm["jobs_with_water"] == 5,
       "  a zero volume is kept as None, never 0: no volume disclosed is not none used")
 check(_ffj["4238912346"]["lat"] != 31.85 and abs(_ffj["4238912346"]["lat"] - 31.85) < 0.001
       and abs(_ffj["4238912346"]["lon"] + 103.95) < 0.001,
       f"  a NAD27 point is moved to NAD83 ({_ffj['4238912346']['lat']}, {_ffj['4238912346']['lon']}), by metres, not miles")
 check(_ffj["4238912347"]["off_county_mi"] > 1 and _ffm["placement"].get("outside_by_more_than_a_mile") == 1
       and _ffj["4238912345"]["off_county_mi"] == 0.0,
-      f"  a job filed as Reeves with its point in Ector is kept and flagged, {_ffj['4238912347']['off_county_mi']} mi out")
-check(not any(j.startswith("35") for j in _ffj) and _ffc.get("rows") == 10,
+      f"  a job filed as Reeves, its API number coding Reeves, with its point in Ector is kept and flagged, "
+      f"{_ffj['4238912347']['off_county_mi']} mi out")
+check(_ffj["4238912351"]["off_county_mi"] == 0.0 and _ffj["4238912351"]["county"] == "Ector" and _ffj["4211712352"]["off_county_mi"] == 0.0
+      and _ffm["placement"].get("outside_the_filed_county_only") == 1 and _ffm["placement"].get("outside_the_api_county_only") == 1
+      and _ffm["placement"].get("filed_county_not_the_api_county") == 2 and "both the county filed with it and the county its API number codes" in _ffm["placement_rule"],
+      f"  a point within a mile of either county the job names is measured from — a county typed wrong, or an API number "
+      f"coding one far off — and each kind is counted ({_ffm['placement']})")
+check(abs(_ffj["4238912351"]["lat"] - 31.60) < 1e-9 and abs(_ffj["4238912351"]["lon"] + 103.70) < 1e-9 and "WGS84" in _ffm["datum_rule"],
+      "  a WGS84 point is taken as filed, as NAD83")
+check(not any(j.startswith("35") for j in _ffj) and _ffc.get("rows") == 12,
       "  only Texas jobs are kept")
 check(_ffj["4238912348"]["sources"] == [["Produced Water", 60.0], ["Groundwater, > 1000TDS", 40.0]]
       and _ffj["4238912346"]["sources"] == [["Surface Water, < 1000TDS", 100.0]] and _ffc.get("jobs_with_water_sources") == 2,
@@ -25359,11 +25380,13 @@ _ffl = _slg.LINES["frac_activity"]({"location.lat": 31.82, "location.lon": -103.
 check(_ffl.startswith("frac jobs: 3 hydraulic fracturing jobs disclosed to FracFocus within 5 mi of the centroid and 4 within 10 mi")
       and "ending 2022–2025" in _ffl and "by year: 2022 1, 2023 1, 2024 1, 2025 1" in _ffl,
       "the line counts the jobs within 5 and 10 mi and by year, never the job flagged outside its county")
-check("114 acre-feet of base water disclosed within 10 mi by the 2 that state a volume (a median 18.5 million gallons a job)" in _ffl
-      and "the latest ended 2025-06-30, 2.4 mi away" in _ffl and "1 more in Reeves County is placed more than 1 mi outside" in _ffl
+check("114 acre-feet of base water disclosed within 10 mi by the 2 that state a volume (a median 18.5 million gallons a job); "
+      "the other 2 state none, so the total leaves them out;" in _ffl
+      and "the latest ended 2025-06-30, 2.4 mi away" in _ffl
+      and "1 more in Reeves County is placed more than 1 mi outside both the county named and the county its API number codes" in _ffl
       and "1 was disclosed more than once with volumes that disagree, and states none here" in _ffl,
-      "  the base water in acre-feet from the jobs that state one, the median a job, the latest, the county's flagged job, and the "
-      "job whose copies disagree")
+      "  the base water in acre-feet from the jobs that state one, the median a job, how many state none (so the total is a "
+      "floor), the latest, the county's flagged job, and the job whose copies disagree")
 check("where the water came from, as 1 of the 3 jobs within 10 mi filed on FracFocus's 4.0 form states it, by volume: produced "
       "water 60%, groundwater over 1,000 TDS 40%;" in _ffl,
       "  where the water came from, weighted by the volume of the jobs that state both, in FracFocus's own categories; a job that "
@@ -25389,12 +25412,12 @@ check(_fffr.get("basis") == "source states" and "5 days a week" in (_fffr.get("b
       "the store is declared with FracFocus's own cadence, so its absence reads MISSING rather than nothing")
 if os.path.exists(_ffpath):
     _ffrm = _ffr.meta()
-    check(_ffrm.get("version") == "fracfocus-tx-2" and _re.fullmatch(r"[0-9a-f]{64}", (_ffrm.get("source_of_record") or {}).get("sha256") or "")
+    check(_ffrm.get("version") == "fracfocus-tx-3" and _re.fullmatch(r"[0-9a-f]{64}", (_ffrm.get("source_of_record") or {}).get("sha256") or "")
           and "FracFocus" in (_ffrm.get("credit") or ""),
           f"  and the store built from the real download carries its source of record ({(_ffrm.get('counts') or {}).get('jobs')} jobs)")
 else:
-    print("  note: data/water/fracfocus_tx.json.gz is not built yet — FracFocusCSV.zip has to be downloaded in a browser or on "
-          "the VM and placed under data/water/raw/fracfocus/")
+    print("  note: data/water/fracfocus_tx.json.gz is not built yet — FracFocusCSV.zip has to be downloaded in a browser, on "
+          "Ethan's computer, and placed under data/water/raw/fracfocus/")
 
 # ---------------------------------------------------------------- TexNet's daily injection reports, summarized on TexNet's server
 # platform/docs/oilfield-water-new-sources.md §2: the tool's export is public; the build reads its map service, the wells and
@@ -25404,7 +25427,7 @@ import texnetinjection as _tni                                            # noqa
 import datetime as _tndt                                                   # noqa: E402  (_dt is rebound earlier in the file)
 _tnm = _tni.meta()
 _tnw = _tni._load()[1]
-check(_tnm.get("version") == "texnet-injection-1" and _tnm.get("wells") == len(_tnw) > 1000 and len(_tnm.get("window") or []) == 2
+check(_tnm.get("version") == "texnet-injection-2" and _tnm.get("wells") == len(_tnw) > 1000 and len(_tnm.get("window") or []) == 2
       and 0 < _tnm.get("wells_injecting_in_window", 0) <= _tnm.get("wells_reporting_in_window", 0) <= len(_tnw),
       f"the store holds TexNet's {len(_tnw):,} wells, {_tnm.get('wells_reporting_in_window')} reporting in {_tnm.get('window')}")
 check({"LeaseName", "LeaseNumber", "WellNumber", "OperatorId"} <= set(_tnm.get("not_read") or [])
@@ -25437,6 +25460,9 @@ def _tnfake(layer, ctx, **p):
         raise RuntimeError("layer 1: {'code': 400, 'message': 'Unable to complete operation.'}")
     if "VolumeInjectedBBL > 0" in p["where"]:
         return {"features": [{"attributes": {"WellId": 7, "days": 157, "bbl": 214953.0, "bbl_median": 1377.0, "bbl_max": 25000.0}}]}
+    if "VolumeInjectedBBL IN (32767, 32768, 65535)" in p["where"]:
+        assert p.get("groupByFieldsForStatistics") == "WellId,VolumeInjectedBBL"
+        return {"features": [{"attributes": {"WellId": 7, "VolumeInjectedBBL": 32768.0, "days": 1}}]}
     if "InjectionPressureMaxPSIG > 0" in p["where"]:
         half = p["where"].startswith("InjectionDate >= DATE '2026-04-01'")
         first = p["where"].startswith("InjectionDate >= DATE '2025-10-01'") and "< DATE '2026-04-01'" in p["where"]
@@ -25467,6 +25493,12 @@ check(_tnb[7]["permit_match"] == "uic" and _tnb[7]["permit_bbl_day"] == 20000 an
       and _tnb[9]["permit_match"] is None and _tnb[9]["days_over_permit_bbl"] is None
       and _tnd["meta"]["permits"]["uic"] == 1 and _tnd["meta"]["permits"]["unmatched"] == 1 and _tnd["meta"]["permits"]["over_bbl_wells"] == 1,
       "  each well carries its UIC permit, and for a largest day above it the server counts the days that went over")
+check(_tnb[7]["days_at_capped_values"] == 1 and _tnb[7]["capped_values_seen"] == [[32768, 1]] and _tnb[7]["bbl_max_uncapped"] == 25000.0
+      and _tnb[9]["days_at_capped_values"] == 0 and _tnb[9]["capped_values_seen"] is None
+      and _tnd["meta"]["capped_values"]["values"] == [32767, 32768, 65535] and _tnd["meta"]["capped_values"]["wells"] == 1
+      and any("AND VolumeInjectedBBL NOT IN (32767, 32768, 65535)" in q[1] and q[1].count("WellId = 7") for q in _tnasked),
+      "  the days at 32,767, 32,768 or 65,535 bbl are counted apart on the server, never among the days over the permit, "
+      "and the largest day is also kept without them")
 check(all(q[2] == "" or not ({s["outStatisticFieldName"] for s in json.loads(q[2])} & _tnsql) for q in _tnasked)
       and "SOME LEASE" not in json.dumps(_tnd) and "217012" not in json.dumps(_tnd),
       "  no statistics output is named for an SQL word, and no lease or operator reaches the store")
@@ -25497,6 +25529,18 @@ check("(matched by its API number)" in _tnp2 and "20,000 bbl a day, 3,600 psi at
       and "the median daily maximum pressure is 25% of the permitted pressure and the largest 125%, the only day of 5 above it" in _tnp2
       and "volume is" not in _tnp2 and "the largest day's 150%, on 53 of 204 days above it" in _tnp3 and "a permit the records mark not active" in _tnp3,
       "  a largest figure above the limit says on how many days, so one entry is not read as the well's working level")
+# Round 3, step 24: a day at a value where a 16-bit field tops out is a possible capped entry, counted apart. The Yoakum
+# County well whose only day over its permit was 32,768 bbl reads its largest other day and no day over.
+_tnp4 = _tni.against_permit({"permit_match": "uic", "permit_active": 1, "permit_bbl_day": 25000.0, "days": 295, "days_with_volume": 295,
+                             "bbl_median": 9000.0, "bbl_max": 32768.0, "bbl_max_uncapped": 12911.0, "days_over_permit_bbl": 0,
+                             "days_at_capped_values": 1}) or ""
+check("the median day's volume is 36% of the permitted volume and the largest day's 52%, leaving out the 1 day at a possible capped value" in _tnp4
+      and "131%" not in _tnp4 and "above it" not in _tnp4
+      and _tni._capped({"days_at_capped_values": 1, "capped_values_seen": [[32768, 1]]}).startswith(
+          " (leaving out 1 day reported at 32,768 bbl, at the edge of a 16-bit field's range: a possible capped entry")
+      and "reported at 32,767 or 65,535 bbl" in _tni._capped({"days_at_capped_values": 3, "capped_values_seen": [[32767, 1], [65535, 2]]})
+      and _tni._capped({"days_at_capped_values": 0}) == "" and _tni._largest({"bbl_max": 32768.0, "bbl_max_uncapped": None, "days_at_capped_values": 3}) is None,
+      f"  a day at a possible capped value is left out of the largest day and never counted over the permit ({_tnp4})")
 check(_uic.permit("00012607") is None and (_uic.permit("000012607") or ({},))[0].get("api") == "00302214"
       and (_uic.permit("00012607", "4203332638") or ({}, None))[1] == "api",
       "  a UIC number a digit short is matched by its API number, never padded into the different well the padded number names")
@@ -25561,7 +25605,9 @@ check(all(f.get("read") for _n, _p, f in _olf if f.get("text")) and all(f["read"
 
 
 def _olnorm(s):
-    s = _re.sub(r"^data/water/sdr_tech/.*", "data/water/sdr_tech/", s)
+    # the SDR technical shards, and their index whose meta dates them (the supply row reads it for the tables' read date):
+    # the lens dates both by the directory entry, which store_date resolves to sdr_tech.json
+    s = _re.sub(r"^data/water/sdr_tech(?:/.*|\.json)$", "data/water/sdr_tech/", s)
     s = _re.sub(r"^data/mag/.*", "data/mag/", s)
     return s.replace("data/overlays/sra.meta.json", "data/overlays/sra.geojson")
 

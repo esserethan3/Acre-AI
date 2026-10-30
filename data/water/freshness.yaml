@@ -42,8 +42,14 @@ stores:
     source: TWDB Water Use Survey — historical water use estimates
     source_cadence: annual
     basis: observed
-    recheck_days: 90
+    recheck_days: 45
     builder: "python3 platform/bulk/build_water_use.py"
+    note: >-
+      Rechecked every 45 days since 2026-10-30 (oilfield round 3, step 24), as
+      the survey's county report (water_use_sources.json) and the pumpage
+      report are: TWDB revised the report without notice between the reads of
+      2026-09-16 and 2026-10-30, and this workbook is the same survey's other
+      product, unchanged since 2026-09-01 when last read.
   water_use_sources.json:
     source: TWDB Water Use Survey — county report with reuse
     source_cadence: annual
@@ -630,17 +636,19 @@ stores:
       A pending list: an application leaves it when TCEQ issues or denies the
       permit, and the store then loses the row, which is the list working.
   fracfocus_tx.json.gz:
-    source: FracFocus Chemical Disclosure Registry (GWPC and IOGCC) — the CSV download FracFocusCSV.zip, kept unaltered under data/water/raw/fracfocus/ as the source of record
+    source: FracFocus Chemical Disclosure Registry (GWPC and IOGCC) — the CSV download FracFocusCSV.zip, kept unaltered by Ethan on his own computer as the source of record (by its sha256), placed under data/water/raw/fracfocus/ to build
     source_cadence: "five days a week"
     basis: source states
     basis_note: "the data-download page, read 2026-10-29: 'This download will be updated 5 days a week with the latest disclosures submitted.'"
-    recheck_days: 90
+    recheck_days: 30
     builder: "python3 platform/bulk/build_fracfocus.py"
     note: >-
-      MISSING until a person downloads the zip in a browser (the click accepts
-      FracFocus's terms, accepted by Ethan on 2026-10-29) or on the acre-work
-      VM: the file host closes every plain request from this environment. The
-      store is dated by the download, not the build.
+      Monthly and by hand since round 3 (2026-10-30, step 28): Ethan downloads
+      the zip in a browser on his own computer (the click accepts FracFocus's
+      terms, accepted by him on 2026-10-29) and Claude Code builds it there; the
+      file host closes every plain request from automated clients, so this is
+      no scheduled job, and nothing goes through Google Drive. The store is
+      dated by the download, not the build.
   seismicity.json.gz:
     source: USGS ComCat FDSN event service (TexNet contributes as catalog tx)
     source_cadence: "continuous: events are added within minutes and revised as they are reviewed"

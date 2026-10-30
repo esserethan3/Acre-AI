@@ -5,12 +5,17 @@
               year, the base water they disclosed in acre-feet and the median a job, and the latest job
     sources   where the water came from, as the jobs filed on FracFocus's 4.0 form (from December 2023) state it: each
               category's share of their base water, by volume, in FracFocus's own categories
-    county    the county's jobs whose point lies more than a mile outside the county they name, counted and never
+    county    the county's jobs whose point lies more than a mile outside both counties they name, counted and never
               measured from
 
-WHERE A JOB IS. Only a job whose point lies inside, or within a mile of, the county its disclosure names, and whose
-copies agree on its place within a mile, is measured from; any other disagrees with its own record in a way that cannot be
-settled from it (the store's meta.placement and meta.counts.place_conflicts count them).
+WHERE A JOB IS. A job names its county twice: the county filed with the disclosure and the county its API number codes.
+Only a job whose point lies inside, or within a mile of, either of them, and whose copies agree on its place within a
+mile, is measured from; any other disagrees with its own records in a way that cannot be settled from them (the store's
+meta.placement and meta.counts.place_conflicts count them).
+
+THE ACRE-FEET ARE A FLOOR. A job that states no base-water volume adds nothing to the total, and the row says how many
+there are: 14,520 of the 122,084 Texas jobs in the download of 2026-10-29, 13,890 of them on FracFocus's first form
+(2011-2012), which most often left the volume blank.
 
 WHAT A DISCLOSURE IS NOT. What an operator reported pumping into one well on the job's dates, and the category it chose
 for where the water came from: not water available to anyone, not a measured quality, and not water this parcel holds. A
@@ -114,8 +119,8 @@ def nearby(lat, lon) -> dict | None:
 
 
 def county_unplaced(county) -> int:
-    """How many of the county's jobs lie more than a mile outside it, are placed more than a mile apart by their own
-    copies, or could not be placed, and are not measured from."""
+    """How many of the jobs filed under the county lie more than a mile outside both it and the county their API number
+    codes, are placed more than a mile apart by their own copies, or could not be placed, and are not measured from."""
     k = _ckey(county)
     if not k:
         return 0
@@ -155,8 +160,11 @@ def clause(lat, lon, county=None) -> str | None:
               + ", ".join(f"{y} {s['by_year'][y]:,}" for y in years) + ")")
     bits = [b]
     if s["with_water"]:
+        rest = s["n_10"] - s["with_water"]
         bits.append(f"{_af(s['water_gal'])} acre-feet of base water disclosed within 10 mi by the {s['with_water']:,} that "
-                    f"state a volume (a median {_gal(s['median_gal'])} a job)")
+                    f"state a volume (a median {_gal(s['median_gal'])} a job)"
+                    + (f"; the other {rest:,} state{'s' if rest == 1 else ''} none, so the total leaves "
+                       f"{'it' if rest == 1 else 'them'} out" if rest else ""))
     else:
         bits.append("none of them states a base-water volume")
     if s["conflicts"]:
@@ -174,8 +182,9 @@ def clause(lat, lon, county=None) -> str | None:
     bits.append(f"the latest ended {w['job_end']}, {_dist(w['m'])}")
     if u:
         bits.append(f"{u:,} more in {cty} County {'is' if u == 1 else 'are'} placed more than {CONFLICT_MI:g} mi outside "
-                    f"the county named, more than {CONFLICT_MI:g} mi apart by {'its' if u == 1 else 'their'} own copies, "
-                    "or not at all, and not measured from")
+                    f"both the county named and the county {'its' if u == 1 else 'their'} API number{'' if u == 1 else 's'} "
+                    f"code{'s' if u == 1 else ''}, more than {CONFLICT_MI:g} mi apart by {'its' if u == 1 else 'their'} own "
+                    "copies, or not at all, and not measured from")
     got = m.get("retrieved")
     return ("frac jobs: " + "; ".join(bits)
             + f" (credit: {CREDIT}; Texas jobs" + (f" as downloaded {got}" if got else "")

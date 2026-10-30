@@ -1,5 +1,7 @@
 # Google Cloud: the project and the work machine
 
+**The oilfield water work uses none of this** (round 3, 2026-10-30): its bulk pulls run in Claude Code on Ethan's own computer and its refreshes as GitHub Actions (`platform/docs/oilfield-water.md`). The rest of this page is as it was.
+
 Google Cloud gives the program a machine that does not disappear between sessions: its disk keeps the county files
 and the index, it can run the long jobs, and Claude sessions can work on it through Remote Control. Nothing here is a
 secret; credentials never enter the repository.
@@ -59,7 +61,7 @@ start.
    when it is reclaimed; this disk is not.
 2. **The long jobs**: the intake passes still to run on about 108 counties after the parcel repair, index rebuilds,
    the tax-roll and delinquency refreshes, a clerk drive's import when one arrives.
-3. **CI again**: a GitHub self-hosted runner on this machine runs the `tests` workflow without GitHub-hosted minutes
+3. **CI again** (dropped 2026-10-30, oilfield round 3: CI runs on GitHub's runners within Ethan's Actions budget, and `tests.yml` no longer reads a runner variable): a GitHub self-hosted runner on this machine runs the `tests` workflow without GitHub-hosted minutes
    (the repository is private, which is what makes a self-hosted runner safe). Registration is GitHub's own page
    (Settings → Actions → Runners → New self-hosted runner, Linux x64: paste its commands in the SSH window, then
    `sudo ./svc.sh install && sudo ./svc.sh start`); the workflow's `runs-on` then changes to `self-hosted`.

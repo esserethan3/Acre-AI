@@ -17,6 +17,11 @@ AGAINST THE PERMIT. At build time TexNet's wells join the Commission's UIC recor
 else by API number (read 2026-10-30: 1,096 of the 1,097 by number, every one agreeing on its API; the last one by API,
 its number a digit short in TexNet). A ratio is a reported figure set against a permitted limit, never spare capacity.
 
+POSSIBLE CAPPED VALUES. A day reported at 32,767, 32,768 or 65,535 bbl, at the edge of a 16-bit field's range, may be a capped or
+overflowed entry rather than a day's injection (one Yoakum County well's only day over its permit is exactly 32,768 bbl).
+The build counts such days apart; the line names them, leaves them out of the largest day and never counts them as days
+over the permit.
+
 WHAT A REPORT IS NOT. What the operator reported injecting on those days — TexNet "is unable to verify the accuracy" of
 it: not a capacity, not a permit and not a finding about the parcel's groundwater. Since RRC's notice of December 19,
 2023 the reporters are new and amended Permian disposal permits and existing Permian wells permitted at 5,000 bbl/day or
@@ -129,6 +134,23 @@ def _pct(x, of) -> str:
     return f"{int(q):,}%"
 
 
+def _capped(w: dict) -> str:
+    """' (leaving out 1 day at 32,767, 32,768 or 65,535 bbl, …)' for a well with days at a possible capped value, else ''."""
+    n = w.get("days_at_capped_values") or 0
+    if not n:
+        return ""
+    seen = [f"{int(v):,}" for v, _d in (w.get("capped_values_seen") or [])] or ["32,767", "32,768", "65,535"]
+    at = seen[0] if len(seen) == 1 else ", ".join(seen[:-1]) + " or " + seen[-1]
+    return (f" (leaving out {n:,} day{'s' if n != 1 else ''} reported at {at} bbl, at the edge of a 16-bit field's range: "
+            f"{'a possible capped entry, counted apart and never as a day' if n == 1 else 'possible capped entries, counted apart and never as days'} "
+            "over the permit)")
+
+
+def _largest(w: dict):
+    """The largest daily volume to state: the largest leaving out the days at a possible capped value, where there are any."""
+    return w.get("bbl_max_uncapped") if w.get("days_at_capped_values") else w.get("bbl_max")
+
+
 def _over(n, of) -> str:
     """', the only day of 295 above it' / ', on 40 of 295 days above it' / ''."""
     if not n:
@@ -149,8 +171,12 @@ def against_permit(w: dict) -> str | None:
     limits = ([f"{_n(pb)} bbl a day"] if pb else []) + ([f"{_n(pp)} psi at the surface"] if pp else [])
     said = []
     if vol:
-        said.append(f"the median day's volume is {_pct(w['bbl_median'], pb)} of the permitted volume and the largest day's "
-                    f"{_pct(w['bbl_max'], pb)}" + _over(w.get("days_over_permit_bbl"), w.get("days_with_volume") or 0))
+        big = _largest(w)
+        said.append(f"the median day's volume is {_pct(w['bbl_median'], pb)} of the permitted volume"
+                    + (f" and the largest day's {_pct(big, pb)}" if big else "")
+                    + _over(w.get("days_over_permit_bbl"), w.get("days_with_volume") or 0)
+                    + (f", leaving out the {w['days_at_capped_values']:,} day{'s' if w['days_at_capped_values'] != 1 else ''} "
+                       "at a possible capped value" if w.get("days_at_capped_values") else ""))
     if psi and (w.get("psi_median") is None or _n(w["psi_median"]) == _n(w["psi_max"])):
         said.append(f"the daily maximum pressure is {_pct(w['psi_max'], pp)} of the permitted pressure"
                     + (" on every day it gave one" if w.get("psi_median") is not None else ""))
@@ -186,8 +212,9 @@ def clause(lat, lon) -> str | None:
         if not w.get("days_with_volume"):
             nb += ", every one a zero volume"
         else:
+            big = _largest(w)
             nb += (f", {w['days_with_volume']:,} with a volume: {_n(w['bbl'])} bbl in all, a median {_n(w['bbl_median'])} bbl a day "
-                   f"on those days and at most {_n(w['bbl_max'])}")
+                   f"on those days" + (f" and at most {_n(big)}" if big else "") + _capped(w))
         if w.get("psi_median") is not None:
             nb += (f"; its daily maximum pressure {_n(w['psi_median'])} psig at the median and {_n(w['psi_max'])} at most"
                    if _n(w["psi_max"]) != _n(w["psi_median"]) else f"; its daily maximum pressure {_n(w['psi_max'])} psig on every day it gave one")

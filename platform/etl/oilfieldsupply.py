@@ -297,7 +297,10 @@ def clause(lat, lon, county=None, district=None) -> str | None:
                         + ("; most were not pumping tests" if 2 * pumped < s["tests"] else ""))
         if tech:
             held = (f"{s['joined']:,} of them" if s["n"] <= JOIN_CAP else f"{s['joined']:,} of the nearest {s['joined_of']:,}")
-            bits.append(f"the SDR technical tables hold {held}: " + "; ".join(tech))
+            # The technical tables are a download of their own, read on their own date (sdr_tech.json's built), which can
+            # trail the reports: the re-read of 2026-10-30 found reports at Stanton and Reagan newer than the tables.
+            read = (sdrwell.meta() or {}).get("built")
+            bits.append(f"the SDR technical tables{' (read ' + read + ')' if read else ''} hold {held}: " + "; ".join(tech))
     elif s is not None:
         bits.append(f"no driller's report filed for rig or fracking supply within 5 mi{where}")
     if tot:

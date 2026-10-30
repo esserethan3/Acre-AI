@@ -39,7 +39,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_source_wells.json` | NO_DATE | derived | rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own | — | — | — | 180 |
 | `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 43 | 180 |
 | `dfc_district_tracking.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 38 | 400 |
-| `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 44 | 180 |
+| `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-10-30 | 0 | 180 |
 | `district_agol_probe.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 38 | 180 |
 | `district_fee_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 43 | 180 |
 | `district_fees.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 43 | 180 |
@@ -94,7 +94,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-09-16 | 44 | 90 |
 | `flood_stages.json` | FRESH | changed when a gauge's categories are revised, not on a schedule | observed | — | 2026-09-16 | 44 | 180 |
 | `flow_stats.json` | FRESH | recomputed as the period of record grows | observed | — | 2026-09-16 | 44 | 365 |
-| `fracfocus_tx.json.gz` | FRESH | five days a week | source states | 2026-10-29 | 2026-10-29 | 1 | 90 |
+| `fracfocus_tx.json.gz` | FRESH | five days a week | source states | 2026-10-29 | 2026-10-29 | 1 | 30 |
 | `gam_county_properties.json` | FRESH | derived from the two GAM stores, so it turns over when either of them does — that is, when TWDB publishes a new version of a model | observed | — | 2026-09-17 | 43 | 365 |
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 43 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 44 | 180 |
@@ -144,7 +144,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `wam.json` | FRESH | irregular. Every deck held carries a run date of 10/1/2023, so the suite is restated together rather than basin by basin; several decks say in their own title lines that revisions are pending — Cypress states the period of record is being extended and a revised version will be posted, and two say they are subject to revision as new permits and amendments are added | source states | — | 2026-09-18 | 42 | 180 |
 | `water_loss.json` | FRESH | audits are filed on a statutory cycle; the published set grows each year | source states | — | 2026-09-16 | 44 | 180 |
 | `water_rights_use.json` | FRESH | closed | source states | — | 2026-09-18 | 42 | 365 |
-| `water_use.json` | FRESH | annual | observed | — | 2026-09-16 | 44 | 90 |
+| `water_use.json` | FRESH | annual | observed | — | 2026-09-16 | 44 | 45 |
 | `water_use_sources.json` | FRESH | annual | observed | — | 2026-10-30 | 0 | 45 |
 | `wqp_results.json` | FRESH | continuous; agencies submit on their own schedules | source states | — | 2026-09-16 | 44 | 180 |
 | `wqp_stations.json` | FRESH | continuous | source states | — | 2026-09-16 | 44 | 180 |

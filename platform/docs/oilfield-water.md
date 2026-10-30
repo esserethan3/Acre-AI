@@ -14,7 +14,7 @@ The four decisions the next-steps plan asked for (its section 4), as answered:
 | Question | Decision | Where it shows |
 |---|---|---|
 | FracFocus's "may not be altered" terms | **Option A: accept the terms.** The download is kept byte for byte with its sha256 as the source of record, and Texas-only, de-duplicated figures are built from it as a separate dataset credited to FracFocus; no filtered row is presented as FracFocus's own | `data-rights.md`; `build_fracfocus.py`; new sources §6 below |
-| CI minutes | **Trim the workflows now, a self-hosted runner on the `acre-work` VM later.** The trimmed workflows were committed after their diff was shown | next-steps step 2 |
+| CI minutes | **Trim the workflows now, a self-hosted runner on the `acre-work` VM later.** The trimmed workflows were committed after their diff was shown. The runner was dropped in round 3 (2026-10-30): CI runs on GitHub's runners within Ethan's Actions budget | next-steps step 2 |
 | The oilfield lens | **Build it after steps 5–8**, kept out of the Readiness Water score | the lens section below |
 | Martin County | **Resumed for the step 8 golden-parcel test at Stanton only.** All other Martin County work, Permian Basin UWCD's rules and the title tracer stay paused | the golden parcels and §12 below |
 
@@ -30,17 +30,54 @@ The calls the round-2 plan (`oilfield-water-next-steps-2`, its section 3) asked 
 | Stanton's daily-injection row | **Hand-check it** under the Stanton golden-parcel exception | the golden parcels below |
 | Martin County otherwise | **Stays paused**: Permian Basin UWCD's rules and the title tracer | §12 below |
 
+## Round 3: no Google Cloud, no Google Drive (2026-10-30)
+
+The round-3 plan (`oilfield-water-next-steps-3`) takes Google out of this work. As of 2026-10-30:
+
+- **Nothing in the oilfield work runs on or reads from Google.**
+  - The `acre-work` VM's tasks move to Claude Code on Ethan's own computer, in a clone of the repo. That covers RRC's
+    bulk files (step 27): §7's drilling permits and spud dates, §9's Full Wellbore protection depths and the W-10/G-10
+    test water. It also covers the monthly FracFocus download (step 28). RRC's bulk server drops this environment's
+    connection, and FracFocus's file host refuses it.
+  - Refreshes run as GitHub Actions (step 26), not on a VM.
+  - The self-hosted runner is dropped. CI runs on GitHub's runners within Ethan's Actions budget, and
+    `.github/workflows/tests.yml` no longer reads a runner variable.
+- **FracFocus's source of record is the zip on Ethan's computer**, by its sha256. For the download of 2026-10-29 that is
+  443,443,982 bytes, `ce944d6e…74095c`. The copy this session read is temporary, and no Drive copy or link is a source.
+- **Drive links and file ids.** None of Ethan's is in the repo. Every tracked file was searched for `drive.google.com`,
+  `drive.usercontent.google.com`, `docs.google.com` and the shared file's id, compressed stores included. The FracFocus
+  store's meta never carried a link; its provenance is the sha256. The search does find three districts' own documents,
+  which the districts publish on Google Drive:
+
+  | District | Documents | Where the links are |
+  |---|---|---|
+  | Mesa UWCD | its rules, the document its oilfield block was read from (sha256 `e03c7a19…`) | `district_rules.yaml` (twice), `district_rule_docs.json`, `district_rule_passages.json`, `district_oilfield_passages.json`, `district_request_queue.json`, `groundwater-districts.md` |
+  | Guadalupe County GCD | its rules, its management plan and a proposed rule change | `district_rules.yaml`, `district_fees.json`, `district_rule_docs.json`, `district_rule_passages.json`, `district_oilfield_passages.json`, `groundwater-districts.md` |
+  | North Plains GCD | its 2023 and 2024 annual reports and its management plan | `npgcd_reports.py`, `district_production.json` (13), `dfc_district_tracking.json` (2), `district_rule_docs.json` |
+
+  `build_district_rule_docs.py` and `fetch_district_fee_docs.py` resolve a Drive viewer link to its file, and the ETL
+  suite tests that with made-up ids. **These links are left in place for Ethan's decision.** They are the addresses those
+  districts publish at, each beside the document's sha256, in stores other parts of the platform read. Removing them
+  loses where the documents live. And the round-3 rule against fetching from Drive links would stop a re-read of Mesa's
+  rules, and of Guadalupe County's, which is on the next-districts list, unless those documents come another way.
+- **Other Google Cloud in the repo, listed and left alone:**
+  - `platform/docs/google-cloud.md`: the project and the `acre-work` machine, meant for the county files, the long jobs
+    and backups. Its self-hosted-runner item is marked dropped.
+  - `deploy/workbox_setup.sh`: that machine's setup.
+  - `platform/etl/gcp_startup.sh` with `platform/docs/martin-archive.md`: the Martin archive's OCR run, paused with
+    Martin County.
+
 ## The rows a site now carries
 
 | Row (`sitelines.LINES` key) | Reader | What it says | Silent when |
 |---|---|---|---|
 | oilfield supply wells (`oilfield_supply_wells`) | `platform/etl/oilfieldsupply.py` | drillers' reports filed for Rig Supply and Fracking Supply within 1, 2 and 5 mi: uses, years (first, last, peak, last ten), median borehole, plugging reports; the SDR technical tables joined by tracking number for depth to water while drilling and yield figures with their test kind; the county's total; the districts' own registers by their own word for the use; the district's charge on water taken out of it; what the district's own rules say about oilfield water — the rig-supply exemption, frac and production water, registration, metering, export and short-term permits — each answer with its rule (`districtoilfield.py`) | no report within 5 mi, none naming the county and no register listing an oilfield use there |
 | oilfield demand (`oilfield_demand`) | `platform/etl/oilfielddemand.py` | TWDB's mining pumpage by aquifer (latest year, ten years earlier, peak), mining use split into groundwater, surface water and reuse with its share of the county's use, the 2027 plan's mining group demand and need, the MAG of the aquifers mining drew from | no driller's report filed for oilfield supply names the county (there TWDB's mining category is quarrying, and "oilfield" would misname it) |
-| frac jobs (`frac_activity`) | `platform/etl/fracfocus.py` | the hydraulic fracturing jobs disclosed to FracFocus within 5 and 10 mi, by year of the job's end, the base water they disclosed in acre-feet and the median a job, the jobs whose copies disagree on the volume, where the water came from as the jobs on FracFocus's 4.0 form state it (each category's share by volume), the latest job, and the county's jobs not measured from; credited to FracFocus and dated by the download (`data/water/fracfocus_tx.json.gz`, built by `build_fracfocus.py` from the zip kept unaltered as the source of record) | no job within 10 mi |
+| frac jobs (`frac_activity`) | `platform/etl/fracfocus.py` | the hydraulic fracturing jobs disclosed to FracFocus within 5 and 10 mi, by year of the job's end, the base water they disclosed in acre-feet and the median a job, how many state no volume (so the acre-feet are a floor), the jobs whose copies disagree on the volume, where the water came from as the jobs on FracFocus's 4.0 form state it (each category's share by volume), the latest job, and the county's jobs not measured from (more than a mile outside both the county filed and the county the API number codes); credited to FracFocus and dated by the download (`data/water/fracfocus_tx.json.gz`, built by `build_fracfocus.py` from the zip kept unaltered as the source of record) | no job within 10 mi |
 | oilfield water quality (`oilfield_water_quality`) | `platform/etl/oilfieldquality.py` | groundwater contamination cases the Railroad Commission reported within 1 and 2 mi, counted by the brine and hydrocarbon words in what was found; TCEQ-mapped outfalls within 5 mi whose ICIS-NPDES record carries an oil and gas SIC code (1311, 1381, 1382, 1389) | neither is near and the county holds neither |
 | brackish band (`brackish_band`) | `platform/etl/brackishband.py` | TWDB's slightly and moderately saline classes (1,000–9,999 mg/L): the band in the zone ladders within 5 mi with its depth and unit, the nearest laboratory analysis and log-interpreted TDS in it (kept apart by name), and a designated BGPZ under the centroid | BRACS holds nothing within 5 mi |
 | disposal wells (`disposal_wells`, extended) | `platform/etl/uic.py` | the Commission's UIC records for the disposal wells within 5 mi: how many W-14 and H-1, how many active and reporting, the barrels reported in the H-10 window, and the nearest active well's permitted bbl/day, psi and interval beside what it reported — the ratio named a report against a permit, never spare capacity; and the pressure and fracture gradients those wells' latest bottom-hole pressure and step-rate tests measured | no disposal well within 5 mi |
-| daily injection (`daily_injection`) | `platform/etl/texnetinjection.py` | the disposal wells within 5 mi that report daily volume and pressure to the Railroad Commission through TexNet (`data/water/texnet_injection.json.gz`, `build_texnet_injection.py`): how many reported in the last twelve full months and with a volume, the barrels in all; the nearest one's days, barrels, median and largest daily volume, its daily maximum pressure and how that median moved between the window's halves; then those figures set against the well's UIC permit in the Commission's records (`uic.permit`, by UIC number, else API number): the median and largest daily volume against the daily volume it allows, the median and largest daily maximum pressure against the surface pressure it allows — what operators reported, which TexNet does not verify, a ratio to a permitted limit and never spare capacity, and only the wells RRC's December 2023 notice brings in | no TexNet well within 5 mi |
+| daily injection (`daily_injection`) | `platform/etl/texnetinjection.py` | the disposal wells within 5 mi that report daily volume and pressure to the Railroad Commission through TexNet (`data/water/texnet_injection.json.gz`, `build_texnet_injection.py`): how many reported in the last twelve full months and with a volume, the barrels in all; the nearest one's days, barrels, median and largest daily volume, its daily maximum pressure and how that median moved between the window's halves; then those figures set against the well's UIC permit in the Commission's records (`uic.permit`, by UIC number, else API number): the median and largest daily volume against the daily volume it allows, the median and largest daily maximum pressure against the surface pressure it allows — what operators reported, which TexNet does not verify, a ratio to a permitted limit and never spare capacity, and only the wells RRC's December 2023 notice brings in; a day at 32,767, 32,768 or 65,535 bbl is named apart as a possible capped entry, never counted over the permit | no TexNet well within 5 mi |
 | earthquakes (`seismicity`) | `platform/etl/seismicity.py` | earthquakes ComCat locates within 25 km (TexNet among its contributors): how many, how many since 2017, the largest and latest, how many of M3 or more, the nearest M3+ within 100 km; an absence is said | no point |
 | oil and gas wellbores (`oil_gas_wellbores`) | `platform/etl/wellbores.py` | the Commission's mapped bottom spots within ½ and 1 mi, how many carry a W-3 plugging record, casing on file (and a top of cement) or neither, how many were mapped with no API number, and the nearest one's total depth | none within 1 mi |
 | usable-water bound (`usable_water_bound`) | `platform/etl/surfacecasing.py` | the surface-casing shoes of the oil and gas wells completed since 2014 within 2 mi (`data/water/surface_casing.json.gz`): how many and when, the median shoe with the middle 80% and the range, the nearest, and Statewide Rule 13's reading — the protection depth between shoe − 200 ft and the shoe for the median well, no deeper than the shallowest shoe where it stands, and a note when the shoes span more than the rule's 200 ft; worded as "a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination" | no well completed since 2014 with a readable surface string lies within 2 mi |
@@ -289,7 +326,7 @@ The round-2 plan asked for seven points to be confirmed or fixed.
    - the smoke job runs on pull requests;
    - the full suites run on pushes to main, nightly at 09:23 UTC, and on demand;
    - a commit touching only Markdown or `docs/` starts neither;
-   - the runner comes from the repository variable `TESTS_RUNNER`.
+   - the runner came from the repository variable `TESTS_RUNNER` (dropped in round 3, with the self-hosted runner: both jobs run on GitHub's ubuntu-24.04).
 
    Jobs still cannot start until the account's Actions budget is set (the round-2 decision above).
 
@@ -410,8 +447,8 @@ Commission's UIC records. A share never rounds to the limit when it is not the l
 not 100%.
 
 **Why the row counts the days above a limit.** Across the store:
-- 106 of the 739 wells with a volume have a largest day above their permitted daily volume. Some are twenty times over,
-  and one has a median above it.
+- 106 of the 739 wells with a volume have a largest day above their permitted daily volume (105 since round 3 counts a
+  day at a possible capped value apart, below). Some are twenty times over, and one has a median above it.
 - 93 have a largest daily maximum pressure above the permitted surface pressure.
 
 Some of that is injection, but much looks like entry error. One Yoakum County well's only day over is exactly 32,768 bbl
@@ -494,7 +531,7 @@ third TexNet well lies at 5.00 mi, and a point-and-radius query left it out.
 - **Yoakum's injection points.** RRC's viewer shows 442 within 2 mi today against the store's 440 of September 16.
 - **The register itself** has 5,581 rows today against the store's 5,575, with the oilfield counts unchanged.
 
-**Not re-read.**
+**Not re-read** in step 19, and re-read at all eight parcels in round 3's step 24 (below):
 - The SDR technical tables' depths to water and yields, which come from TWDB's SDR download.
 - The usable-water bound's counts and percentiles. Its nearest well was read at source at both parcels: API
   42-501-33548's 520 ft and 42-383-35931's 597 ft.
@@ -509,7 +546,7 @@ sentence, and the rest are its absences.
 (option A), and shared it from his Drive by link, because FracFocus's file host refuses this environment. The copy here is
 443,443,982 bytes, the size Drive reports, with every member's CRC checked and sha256 `ce944d6e733f26be…`. It sits
 unaltered under `data/water/raw/fracfocus/`, which git ignores. Its 18 members hold 3.5 GB of CSV, dated 2026-10-29,
-FracFocus's export.
+FracFocus's export. Since round 3 (2026-10-30) the source of record is that zip as Ethan keeps it on his own computer, by its sha256; the copy this session read is temporary, and no Drive copy or link is a source.
 
 **The columns against the readme.** The zip's own readme ("FRACFOCUS DATA DICTIONARY - Last updated: November 2023")
 names three tables, and the files match it column for column:
@@ -533,7 +570,9 @@ seconds.
   At Orla, API 42-389-38256 has two disclosures of its February 2020 job, 19,657,827 and 15,741,166 gallons, and
   FracFocus's own registry shows both.
 - 95 jobs are placed more than a mile apart by their own copies (40 by 5 mi or more). They are kept and flagged and,
-  like a job more than a mile outside the county it names (1,333), never measured from.
+  like a job more than a mile outside the county it names (1,333), never measured from. Since round 3 a job is measured
+  from where it lies within a mile of either the county it names or the county its API number codes, which leaves
+  1,067 out (step 24, below).
 - One disclosure is dated 3012. A job dated after the export is left out and counted.
 
 **Water sources.** 11,935 jobs state where their water came from, in FracFocus's own seven categories: produced water,
@@ -576,6 +615,285 @@ test holds it to Martin's south line.
 The county coverage gains two columns, `frac_jobs` (197 counties) and `frac_jobs_with_water_sources` (137), declared in
 `gaps.yaml`.
 
+## Round 3, step 24: round 2's open checks (2026-10-30)
+
+### 1. The golden rows, every figure re-read at source
+
+Round 2 left three figures as the stores' readings. All three are now re-read at all eight parcels, and `golden/oilfield_parcels.json` says so.
+
+**RRC's injection points.** The store was refreshed first: 48,664 points on 2026-10-30 (46,772 Injection/Disposal and
+1,892 Commercial Disposal), against 48,790 on 2026-09-16. Then RRC's viewer was queried at each parcel by envelope,
+with every distance measured apart from the builder. That found a defect: **the row counted points, not wells.**
+- RRC maps 1,891 of its 1,892 commercial disposal facilities on both layers at the same spot.
+- It maps 417 wells at more than one spot on the injection layer: 931 points, a median 305 m apart.
+- So Orla's "22 within 1 mi, 46 within 2 mi" were 15 and 32 wells. Tilden's 2 points are 1 well, Stanton's 10 are 6,
+  and Yoakum's 139 and 442 are 138 and 440 wells. Yoakum's September count of 440 was points too.
+
+`disposal.nearby` now counts wells by API number, and a well on both layers at the nearest spot is named as the
+commercial facility it is. The row says "N wells within 1 mi", and a test holds it. All eight parcels now match the
+viewer: the nearest point, the counts, and the nearest commercial facility. Yoakum's nearest reads 112 m on the store's
+five-decimal coordinates and 113 m at the viewer's precision.
+
+**The usable-water bound.** It was recomputed at all eight parcels from RRC's casing table (`u9m4-xnh6`, by API number
+for every well within 2 mi). Each well sits at its surface hole: layer 9 for a horizontal or directional well,
+searched 8 mi out, and layer 1 for the rest. The surface string was chosen by the builder's stated rule, in a reader
+written apart from it.
+- Every count, year span, median, middle 80%, range and nearest well matches.
+- Fort Stockton and Kendall stay silent: 3 and 0 wells located within 2 mi, none completed since 2014 with a readable
+  surface string.
+- A first pass placed every well by layer 1 and disagreed at four parcels: Orla 93 against 59, Tilden 12 against 11,
+  Stanton 169 against 126, Reagan 55 against 39. Layer 1 marks a horizontal well away from its surface hole, toward
+  the lateral, while surface casing is set at the surface hole. So the store's placement is the right one, and the first
+  pass was the error.
+
+**The SDR technical tables.** Recomputed from TWDB's `SDRDownload.zip`, read 2026-10-30: 152,178,501 bytes, sha256
+`a346a1a6…`, its tables exported 2026-10-28.
+- The reader streamed `WellLevels.txt` and `WellTest.txt` (never `WellData`, which carries names). It joined them by
+  tracking number to the Rig Supply and Fracking Supply reports within 5 mi on TWDB's Public/WellReports.
+- Orla, Gardendale, Fort Stockton and Tilden match exactly: reports, depths to water and their median, yield figures by
+  kind, the median yield and the bands.
+- Stanton and Reagan match over every report the tables of 2026-09-16 hold. The export of 2026-10-28 is newer:
+  - at Stanton, one report (731158, completed 2026-05-14, a depth to water of 60 ft and no test) and one bailed test,
+    given as a band, on a report the tables hold;
+  - at Reagan, three reports (706212, 706216 and 729982: depths of 280, 285 and 220 ft, estimated yields of 15, 50 and
+    35+ gpm).
+- The row now names the tables' own read date: "the SDR technical tables (read 2026-09-16) hold 98 of them".
+- The tables are not rebuilt tonight. Their recheck is 90 days (due 2026-12-15), and a rebuild rewrites 77 MB of county
+  shards after the 837,503-point well store is rebuilt first.
+
+### 2. Step 15's points, answered
+
+- **Round 1's step-6 reconciliations** were all done on 2026-10-29. They are recorded in "Reconciliations" above,
+  items 1–6:
+  - 40,978 against 46,771 supply reports: the plan summed overlapping county boxes;
+  - 7 TCEQ applications confirmed against the Sierra Club's 8;
+  - the open-data host is data.texas.gov, using the "RRC-" prefixed copies with their rows-updated dates;
+  - Gardendale's and Stanton's boundaries are RRC's own shapefiles;
+  - the ½-mile review and the two-mile list are as RRC's page and template state them;
+  - Middle Pecos's 547 confidential rows are counted by use: 66 Rig Supply, 11 Fracking Supply.
+- **The bookkeeping for `daily_injection` and `frac_activity`** is all in place.
+  - freshness: TexNet monthly, rechecked every 30 days; FracFocus five days a week, every 90.
+  - `site-fields.md`: an entry each, generated from the row's docstring and regenerated tonight.
+  - `data-rights.md`: a row each.
+  - `gaps.yaml`: two NOT_APPLICABLE county columns each. `frac_jobs`'s note is updated for the county rule below.
+- **The 49 districts with oilfield blocks reach 173 of 254 counties** (`district_oilfield_rules_read`), and 80 counties
+  have a district's frac-water answer (`district_frac_water_answered`).
+- **The lens** holds 113 facts at the eight golden parcels, 89 of them a sentence (82 before FracFocus was built).
+  - `frac_activity` sits in its demand part, labelled "Frac jobs (FracFocus)". `daily_injection` sits in the disposal
+    part.
+  - Both reach the oilfield presentation through the lens card, the map's popups through the leads export, and the
+    portal's water section.
+  - The developer presentation drops both, by key (`OILGAS_KEYS`) and by sentence, and the suite holds that.
+- **CI.** On PR #2's branch, `tests.yml` runs only the smoke job for a pull request: runs 3156–3159 took 2.6, 3.4, 3.5
+  and 3.6 minutes. The full suites are set to run on a push to main, nightly and on demand.
+  - But the default branch, `main`, holds only its initial README. So no nightly run has ever fired (none is recorded),
+    and "Run workflow" is not offered.
+  - Until PR #2 merges, the full suites run only locally, in `platform/checks.sh` before each push.
+
+### 3. FracFocus: the county key, WGS84, and the jobs with no volume
+
+**The county key.** A job names its county twice: the county filed with the disclosure (`CountyName`, typed by the
+operator) and the county its API number codes (digits 3–5, the Railroad Commission's; Texas's API county codes are its
+FIPS codes). The 1,333 were measured against the filed county alone. 414 jobs name a county other than their API
+county. Measured each way:
+
+| Rule | Jobs more than a mile outside |
+|---|---:|
+| the filed county | 1,333 |
+| the API county | 1,111 |
+| both | 1,067 |
+| either | 1,377 |
+
+- 266 jobs are out of the filed county only. A neighbouring county was typed (Hidalgo for Starr 15, Midland for Ector
+  14, Martin for Andrews 11), and the point sits a median 5.4 mi outside the filed county, inside the API county.
+- 42 are out of the API county only. The API number codes a county far off, a median 32 mi (Gonzales filed, Deaf Smith
+  coded), while the point sits in the filed county.
+
+So a job is now measured from where its point lies within a mile of either county. 1,067 jobs in 97 counties are left
+out. The store is `fracfocus-tx-3`, and its `meta.placement` counts each kind. The change moved the golden parcels'
+jobs:
+- Gardendale: 500 within 5 mi and 1,653 within 10 became 509 and 1,664, and 38,093 acre-ft became 38,105.
+- Stanton: 520 and 2,524 became 522 and 2,530; 123,877 acre-ft became 123,887.
+- Yoakum: 304 and 819 became 306 and 823; 1,304 acre-ft became 1,305.
+- Reagan: 1,132 within 10 mi became 1,134.
+- Orla, Fort Stockton and Tilden are unchanged.
+
+A reader written apart from the builder recounted every figure at all eight parcels under the new rule, and each
+matches. The county's unplaced count matches once the one job each at Orla, Fort Stockton and Yoakum filed with no
+position is added.
+
+The jobs more than a mile outside, by filed county, as the filed-county rule counted them → as the two-county rule
+counts them: Martin 132→100; Midland 113→71; La Salle 103→92; Reeves 90→89; Karnes 59→54; Gonzales 50→46; Irion 43→39; Andrews 41→35; Upton 41→24; Ector 38→31; Ward 36→27; Glasscock 33→24; Gaines 30→27; Webb 28→24; Hemphill 23→20; Howard 22→19; Culberson 21→20; Hidalgo 17→2; DeWitt 16→15; Dimmit 15→12; Reagan 15→11; Montague 14→7; Freestone 14→3; Atascosa 13→11; McMullen 12→7; Burleson 11→11; Roberts 11→11; Loving 11→10; Madison 11→10; Winkler 11→9; Dawson 10→10; Brazos 10→9; Wise 10→9; Pecos 10→7; Crane 9→9; Ochiltree 9→9; Crockett 9→8; San Augustine 9→7; Denton 8→7; Tarrant 8→3; Borden 7→7; Starr 7→5; Frio 7→4; Wilson 6→6; Rusk 6→4; Robertson 6→3; Fayette 5→5; Leon 5→5; Houston 5→4; Wheeler 5→4; San Patricio 5→1; Live Oak 4→4; Milam 4→4; Panola 4→4; Lee 4→3; Nacogdoches 4→3; Wichita 4→1; Grimes 3→3; Haskell 3→3; Lavaca 3→3; Moore 3→3; Parker 3→3; Limestone 3→2; Shelby 3→2; Stephens 3→2; Maverick 3→1; Mitchell 3→0; Yoakum 3→0; Archer 2→2; Grayson 2→2; Kenedy 2→2; Kent 2→2; Palo Pinto 2→2; Polk 2→2; Sterling 2→2; Zavala 2→2; Harrison 2→1; Kleberg 2→1; Harris 2→0; Angelina 1→1; Aransas 1→1; Austin 1→1; Brooks 1→1; Cherokee 1→1; Colorado 1→1; Cooke 1→1; Edwards 1→1; Fisher 1→1; Hockley 1→1; Hood 1→1; Jack 1→1; Johnson 1→1; Jones 1→1; Lubbock 1→1; Navarro 1→1; Nolan 1→1; San Jacinto 1→1; Terry 1→1; Throckmorton 1→1; Zapata 1→1; Bee 1→0; Cochran 1→0; Hutchinson 1→0.
+
+**WGS84.** The Texas disclosures file their positions as follows:
+- NAD27: 89,441, plus 5 spelled "Nad27". These are moved by pyproj's EPSG:4267 to 4269 transform.
+- NAD83: 32,205, taken as filed.
+- WGS84: 2,144, also taken as filed, as NAD83. In Texas WGS84 sits within about 1–1.5 m of NAD83, the size of the
+  five-decimal rounding.
+
+The store's `datum_rule` says so.
+
+**The jobs with no volume.** 14,520 of the 122,084 jobs state no base-water volume.
+- 13,890 of them are on FracFocus's first form, which most often left it blank: 13,890 of that form's 20,851 jobs, 5,427
+  of them ending in 2011 and 8,411 in 2012.
+- On the later forms: 232 of 35,308 on form 2, 397 of 46,188 on form 3, and 1 of 19,737 on form 4.
+- 254 are the copies that disagree.
+
+The row now says how many of its own jobs state none, so the acre-feet read as a floor: "1,670 that state a volume (a
+median 17.1 million gallons a job); the other 30 state none, so the total leaves them out" at Orla.
+
+### 4. Water quality and the USGS samples
+
+The oilfield water-quality row does not read the USGS produced-water samples. `oilfieldquality.py` imports only TCEQ's
+contamination cases (`gw_contamination.json`), TCEQ's outfalls (`outfalls.json`) and EPA's SIC table
+(`npdes_sics.json`), the three stores the golden check traces at all eight parcels. The samples are the produced-water
+chemistry row's store (`produced_water_chem.json.gz`). That row was checked at USGS's database in round 1 and at the
+controls in step 19 (Yoakum's 106 of 110), and is held silent at Kendall.
+
+### 5. The water-use survey's recheck
+
+The survey's county report with reuse (`water_use_sources.json`), the product TWDB revised without notice, has been
+rechecked every 45 days since round 2 (2026-10-30). The same survey's planning workbook (`water_use.json`) moved from
+90 days to 45 tonight, beside the pumpage report.
+
+The freshness check shows seven stores due and one missing, none of them oilfield:
+- due: precipitation (`ghcn_precip`), climate divisions (`nclimdiv_county`), `npdes_permits`, `reservoir_history` and
+  `twdb_recorder_wells`;
+- missing: `reclaimed_auth.json`.
+
+They are left to their own refreshes.
+
+### 6. The county-distance fix and the parcel pipeline
+
+The parcel pipeline's wrong-county test (`county_shapes.beyond_uncertainty`) was re-run over the county files this
+checkout holds. These are Blanco, Burnet, Gillespie, Real and Travis, 983 placed parcels; Martin is skipped. The test
+ran with `county_shapes` as it stood before the fix and as it is now.
+- It flags the same 3 parcels both times (Blanco 2, Travis 1).
+- Nothing moves, and no offset changes by more than a metre.
+- Those files are small subsets. The full county files are not in this checkout, so the full re-run is `python3
+  platform/bulk/county_audit.py` wherever they are kept, and it already uses the fixed function.
+
+### 7. TexNet's possible capped values
+
+A day reported at 32,767, 32,768 or 65,535 bbl, at the edge of a 16-bit field's range, is now counted apart:
+- on TexNet's server, grouped by well and value;
+- never as a day over the permit;
+- left out of the largest day set against the permit.
+
+The day stays in the days, the barrels and the median as reported. The store is `texnet-injection-2`.
+
+The rebuild of 2026-10-30 has the same window and the same 1,097 wells, 833 reporting, 739 with a volume and
+1,772,422,675 bbl. It finds one such day statewide: UIC 000054994 in Yoakum County, 2025-12-23, at exactly 32,768.
+Wells with a day over their permitted volume fall from 106 to 105, and that well's count is the only figure that
+changed.
+
+That well is the Yoakum golden parcel's nearest, and its row now reads "at most 12,911 (leaving out 1 day reported at
+32,768 bbl …)" and "the largest day's 52%, leaving out the 1 day at a possible capped value", where it read 131%, the
+only day of 295 above it. TexNet's daily table, read row by row, bears that out: 365 rows, 295 above zero, one day above
+25,000 bbl, and the next largest 12,911 on 2025-10-05.
+
+## Round 3, step 26: scheduled refreshes on GitHub Actions (drafted 2026-10-30, awaiting Ethan)
+
+These are drafted, not committed, as the plan asks: Ethan sees the files and the minutes first.
+- The workflow is `.github/workflows/oilfield-refresh.yml`, with its driver `platform/refresh.sh` and a change check,
+  `platform/bulk/source_check.py`.
+- Each job runs one source's builders, regenerates freshness and county coverage, then runs the freshness and
+  golden-parcel checks.
+- When the source's stores changed, the job opens a pull request against the working branch from `refresh/<source>`, or
+  updates the one already open. The pull request names the golden rows left to re-read by hand. Nothing merges by
+  itself, and a failed builder or check fails the run.
+
+**Where the schedules can run from.** GitHub fires a schedule only from the default branch, and `main` holds only its
+first README. So Ethan chooses one of two routes:
+- a small pull request to `main` holding the workflow file alone (the jobs check out the working branch, where the
+  driver lives); or
+- schedules that start when PR #2 merges, with refreshes run by hand (`sh platform/refresh.sh SOURCE`) until then.
+
+Either way:
+- "Allow GitHub Actions to create and approve pull requests" has to be on, under Settings → Actions → General.
+- A pull request opened with the workflow's own token starts no other workflow, so the refresh job itself carries the
+  two checks a store needs.
+
+| Source | Cadence | Runs on | Builders |
+|---|---|---|---|
+| Earthquakes (USGS ComCat, TexNet's events as its catalog `tx`) | daily | Actions | `build_seismicity.py` |
+| TexNet daily injection (rolls the twelve-month window) | monthly | Actions | `build_texnet_injection.py` |
+| RRC's open-data UIC, wellbore and casing sets, and the injection points | monthly | Actions | `build_uic.py`, `build_uic_tests.py`, `build_rrc_wellbores.py`, `build_surface_casing.py`, `build_disposal.py` |
+| TCEQ pending TPDES applications | weekly | Actions | `build_produced_water_permits.py` |
+| TWDB pumpage and water-use survey | monthly, inside their 45-day recheck | Actions | `build_gw_pumpage.py`, `build_water_use_sources.py` |
+| BRACS database and map layers | quarterly | Actions | `build_bracs.py`, `build_bracs_gis.py` |
+| Seismic Response Areas and RRC's disposal documents | monthly change check | Actions | `build_sra.py`, `source_check.py rrc` |
+| District rulebooks | quarterly change check | Actions | `source_check.py rulebooks` |
+| RRC drilling permits, Full Wellbore, W-10/G-10 | monthly, by hand | Ethan's computer (step 27) | to be built there |
+| FracFocus | monthly, by hand | Ethan's computer (step 28) | `build_fracfocus.py` |
+| Mesa UWCD's rulebook (published on Google Drive) | quarterly, by hand | a person | the change check lists it |
+
+**The change check was run tonight against the real sources.**
+- Rulebooks: 48 of the 49 oilfield blocks' documents still hash to the sha256 recorded beside them, and Mesa's is listed
+  for a person. Gonzales County's Dropbox share is fetched in its direct-download form; the share page itself is HTML
+  that differs on every load.
+- RRC: 5 documents are unchanged. The 2025-05-15 notice has no hash recorded, so the check records today's. The two
+  pages' linked documents are recorded as the baseline.
+
+**Minutes.** About 180 a month, about 120 of them the daily earthquake job; about 75 with earthquakes run weekly
+instead.
+- Each job spends about 3 minutes on checkout, Python and the checks around its builder, and GitHub bills a job by the
+  whole minute.
+- Measured tonight: the earthquake builder 29 s, TCEQ's 6 s, TexNet's 2 min 45 s, the injection points 1 min 31 s.
+- RRC's larger sets, TWDB's and BRACS's are estimates until their first runs.
+
+**Done when** Ethan approves the files and the route to `main`, each job has run once and passed, and this table is
+the schedule.
+
+## Close the phase (round 3, step 29)
+
+| Condition | Status |
+|---|---|
+| FracFocus built from the real download and hand-checked | Done in round 2; its county rule and no-volume wording re-checked at all eight parcels in round 3 |
+| §7's permits in, or declined with a reason | Step 27, on Ethan's computer |
+| §9 has a bound or per-well depths | Met by the casing bound, re-read at all eight parcels in step 24; per-well depths if step 27 finds the segment |
+| BRACS current, and every golden row checked at source | Done (step 24): 112 rows, every figure re-read; the SDR technical tables' next read is due 2026-12-15 |
+| Refreshes scheduled; freshness and golden checks green | Drafted (step 26), awaiting Ethan's approval and the route to `main`; both checks green |
+| CI green on PR #2 | Green through run 3159; this round's push is checked when it runs |
+| §12 recorded as paused | Done |
+
+## Round 3, Part B: what RRC's manuals already answer (read 2026-10-30)
+
+RRC's download server (`mft.rrc.texas.gov`) refuses this environment, but the data-sets page and the manuals on
+`rrc.texas.gov` answer here. So step 27's questions about what the files carry are answered from the manuals; the files
+themselves wait for Claude Code on Ethan's computer.
+
+- **§9, protection depths per well: the segment is there.** The Full Wellbore manual (`wba091`, "Last updated May 20,
+  2019", sha256 `71891d48…`) has segment 11, `WBFRESH`, "Well Bore Usable Quality Water Protection". It recurs per well,
+  in 30 bytes:
+  - a counter;
+  - `WB-TWDB-DATE`, the "date of letter from Texas Department of Water Resources which indicates depths at which water
+    needs to be protected";
+  - a code saying field rules are in effect;
+  - `WB-UQWP-FROM` and `WB-UQWP-TO`, the top and bottom of the usable-quality water interval, in four digits.
+
+  The same file also carries the plugging segment's usable-water depths (`WB-PLUG-FRESH-WATER-DEPTH`, with the zone's
+  top and bottom) and the H-15 report's `WB-H15-BASE-USABLE-WATER`. So step 27 builds per-well protection depths from
+  `WBFRESH`, dated by its letter, and prefers them over the casing bound where a well has one. The letter dates will
+  show how much of it is the old Department of Water Resources' work rather than the Groundwater Advisory Unit's. The
+  file is ASCII or EBCDIC, weekly, and the manual mentions COMP fields, so packed decimals are checked before parsing.
+- **W-10/G-10: the files carry test water.**
+  - The Oil Well Status file (OLA001: 26 months of W-10s, 110-byte fixed records, EBCDIC, zoned decimals) has
+    `W10-DAILY-WATER`, "the barrels of water produced by the well" on the potential test. It sits beside the test date,
+    the test's type (initial, retest or survey) and the daily oil.
+  - The Gas Well Status file (GSA018) has `G10-DLY-WTR`, the daily water during the G-10 test.
+  - Step 27 builds per-well test-day water rates by area, labelled as test-day rates and never annual volumes.
+- **§7, drilling permits.** The Master and Trailer with latitudes and longitudes (OGA049M, sha256 `760a2536…`) carries
+  the surface location in NAD27 (`DA-SURF-LOC-LONGITUDE`, `DA-SURF-LOC-LATITUDE`) and `DA-PERMIT-SPUD-DATE`, which the
+  build moves to NAD83. It comes as an end-of-month file and a nightly file. The pending permits (with latitudes and
+  longitudes, twice daily) and the horizontal permits (monthly) are separate files.
+- **Optional:** the Production Data Query Dump (CSV, the last Saturday of each month) and the Oil/ICE inspections file
+  (weekly) are listed on the same page.
+
+Each dataset's download link is an `mft.rrc.texas.gov/link/…` address on that page. Steps 27 and 28 are written for
+Claude Code on Ethan's computer, in a clone of the repo on the working branch, with the builders' Python requirements
+and Playwright's Chromium.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -588,9 +906,9 @@ The county coverage gains two columns, `frac_jobs` (197 counties) and `frac_jobs
 - **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
   forward look at demand, and its bulk files, through RRC's GoAnywhere web client, which a build must drive — the Full
   Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); TCEQ's
-  land-application permits once its SB 1145 rules take effect. FracFocus is built (below); its next download is a
-  person's, in a browser, monthly by the round-2 plan. The large pulls suit the `acre-work` VM
-  (`platform/docs/google-cloud.md`) once it is connected; no computer is connected to this session by Remote Control.
+  land-application permits once its SB 1145 rules take effect. FracFocus is built (below); its next download is
+  Ethan's, in a browser on his own computer, monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on
+  Ethan's computer (round 3, step 27), not on a VM: this work uses no Google Cloud (round 3, below).
 - **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud
   dates are built, and says so in its own not-held line.
 

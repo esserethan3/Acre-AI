@@ -34,6 +34,12 @@ that did. Read 2026-10-30, 106 of the 739 wells with a volume had a largest day 
 twenty times and one with its median above it, which a day's injection is unlikely to be and an entry error can be: a
 count of the days says which it looks like, without this store deciding.
 
+POSSIBLE CAPPED VALUES. A day reported at 32,767, 32,768 or 65,535 bbl — the largest a signed 16-bit field holds, the next
+value, and the largest an unsigned one holds — may be a field's cap or overflow rather than a day's injection: one Yoakum
+County well's only day over its permit is exactly 32,768 bbl, every other day 12,911 bbl or less. Such days are counted
+apart, on the server, for every well: never as days over the permit, and left out of the largest day set against it
+(bbl_max_uncapped). They stay in the days, the barrels in all and the median as the operator reported them.
+
 WHAT IT IS NOT. What operators reported injecting on those days: not a capacity, not a permit, and not verified by TexNet.
 """
 from __future__ import annotations
@@ -66,7 +72,11 @@ FIELDS = ["well_id", "uic", "api10", "uic_type", "county", "district", "lat", "l
           "total_bpd_max", "formation", "recent_top_ft", "recent_base_ft", "first_day", "last_day", "rows",
           "days", "days_with_volume", "bbl", "bbl_median", "bbl_max", "psi_median", "psi_max", "psi_median_first_half",
           "psi_median_last_half", "window_last_day", "off_county_mi", "psi_days", "permit_match", "permit_active",
-          "permit_bbl_day", "permit_psi", "days_over_permit_bbl", "days_over_permit_psi"]
+          "permit_bbl_day", "permit_psi", "days_over_permit_bbl", "days_over_permit_psi", "days_at_capped_values",
+          "bbl_max_uncapped", "capped_values_seen"]
+# The largest a signed 16-bit field holds, the next value (2^15) and the largest an unsigned one holds: possible caps.
+CAPPED = (32767, 32768, 65535)
+NOT_CAPPED = f"VolumeInjectedBBL NOT IN ({', '.join(str(v) for v in CAPPED)})"
 
 
 def _context() -> ssl.SSLContext:
@@ -172,7 +182,8 @@ def permits(wells: list[dict], ctx, a: _dt.date, b: _dt.date) -> dict:
         w["permit_psi"] = _num(p.get("permit_psi")) or None
         w["days_over_permit_bbl"] = w["days_over_permit_psi"] = None
         if w["permit_bbl_day"] and w["days_with_volume"]:
-            w["days_over_permit_bbl"] = (_count(ctx, _where(a, b, f"WellId = {int(w['well_id'])} AND VolumeInjectedBBL > {w['permit_bbl_day']:g}"))
+            w["days_over_permit_bbl"] = (_count(ctx, _where(a, b, f"WellId = {int(w['well_id'])} AND VolumeInjectedBBL > "
+                                                                  f"{w['permit_bbl_day']:g} AND {NOT_CAPPED}"))
                                          if (w["bbl_max"] or 0) > w["permit_bbl_day"] else 0)
             tally["over_bbl_wells"] += bool(w["days_over_permit_bbl"])
         if w["permit_psi"] and w["psi_days"]:
@@ -216,6 +227,15 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
                     ("max", "InjectionPressureMaxPSIG", "psi_max")])
     w_p1 = _stats(ctx, _where(a, mid, "InjectionPressureMaxPSIG > 0"), [("PERCENTILE_CONT", "InjectionPressureMaxPSIG", "psi_median")])
     w_p2 = _stats(ctx, _where(mid, b, "InjectionPressureMaxPSIG > 0"), [("PERCENTILE_CONT", "InjectionPressureMaxPSIG", "psi_median")])
+    # grouped by well and value, so a line can name the value it leaves out: [[bbl, days], ...] per well
+    w_cap: dict = {}
+    for r in _pages(1, ctx, where=_where(a, b, f"VolumeInjectedBBL IN ({', '.join(str(v) for v in CAPPED)})"),
+                    groupByFieldsForStatistics="WellId,VolumeInjectedBBL",
+                    outStatistics=json.dumps([{"statisticType": "count", "onStatisticField": "Id", "outStatisticFieldName": "days"}]),
+                    orderByFields="WellId"):
+        if r.get("WellId") is not None and r.get("days"):
+            w_cap.setdefault(int(r["WellId"]), []).append([int(_num(r.get("VolumeInjectedBBL")) or 0), int(r["days"])])
+    w_unc = _stats(ctx, _where(a, b, f"VolumeInjectedBBL > 0 AND {NOT_CAPPED}"), [("max", "VolumeInjectedBBL", "bbl_max")])
     wells = []
     for r in wells_raw:
         i = int(r["Id"])
@@ -237,12 +257,15 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
             "psi_median": _num(ps.get("psi_median")), "psi_max": _num(ps.get("psi_max")), "psi_days": ps.get("days") or 0,
             "psi_median_first_half": _num((w_p1.get(i) or {}).get("psi_median")),
             "psi_median_last_half": _num((w_p2.get(i) or {}).get("psi_median")),
-            "window_last_day": _day(al.get("last_day"))})
+            "window_last_day": _day(al.get("last_day")),
+            "days_at_capped_values": sum(n for _v, n in w_cap.get(i, [])),
+            "bbl_max_uncapped": _num((w_unc.get(i) or {}).get("bbl_max")),
+            "capped_values_seen": sorted(w_cap[i]) if i in w_cap else None})
     placed = place(wells)
     joined = permits(wells, ctx, a, b)
     unmatched = sorted(set(w_all) - {w["well_id"] for w in wells})
     meta = {
-        "version": "texnet-injection-1",
+        "version": "texnet-injection-2",
         "source": "TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission)",
         "tool": TOOL, "service": SERVICE,
         "retrieved": today.isoformat(), "built": _dt.date.today().isoformat(),
@@ -252,10 +275,18 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
         "wells_injecting_in_window": sum(1 for w in wells if w["days_with_volume"]),
         "bbl_in_window": round(sum(w["bbl"] for w in wells)),
         "rows_for_unlisted_wells": len(unmatched), "placement": placed,
+        "capped_values": {"values": list(CAPPED),
+                          "wells": sum(1 for w in wells if w["days_at_capped_values"]),
+                          "days": sum(w["days_at_capped_values"] for w in wells),
+                          "rule": ("a day reported at one of these values may be a 16-bit field's cap or overflow: counted "
+                                   "apart on TexNet's server, never a day over the permit, and left out of the largest day "
+                                   "set against it (bbl_max_uncapped); kept in the days, the barrels and the median as "
+                                   "reported")},
         "permits": {**joined, "source": "the Railroad Commission's UIC records (data/water/uic_wells.json.gz)",
                     "rule": "by UIC number as TexNet gives it, else by API number where one UIC record carries it; never padded",
                     "days_over": ("counted on TexNet's server, for a well whose largest day went above its permitted daily "
-                                  "volume or surface pressure: the days in the window above the limit")},
+                                  "volume or surface pressure: the days in the window above the limit, a day at a possible "
+                                  "capped value (32,767, 32,768 or 65,535 bbl) not among them")},
         "statistics": ("summarized per well on TexNet's server: days reported, days with a volume above zero, barrels in "
                        "all, the median (PERCENTILE_CONT 0.5) and largest daily volume on the days with one; the median and "
                        "largest daily maximum pressure on days with one above zero, and that median in each half of the window"),

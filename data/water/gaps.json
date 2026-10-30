@@ -267,6 +267,7 @@
    "next": null,
    "rendered_by": [
     "evidence.py",
+    "oilfieldsupply.py",
     "sdrwell.py"
    ],
    "stamped_by": null,
@@ -1396,7 +1397,7 @@
    "records": 122084,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "122,084 hydraulic fracturing jobs disclosed to FracFocus in 197 counties (its download of 2026-10-29, one a job on the well's API number and the job dates; Midland 8,583, Martin 8,313, Reeves 6,445, Karnes 5,858 and Andrews 5,288 lead). Statewide Rule 29 has the job disclosed there for a well whose drilling permit was issued on or after February 1, 2012, so a county with none had no such job disclosed, which is not a county never fractured: earlier jobs appear only where an operator filed them. Of the jobs, 1,333 lie more than a mile outside the county they name and 95 are placed more than a mile apart by their own copies; both are kept and counted, and not measured from. Closes the frac jobs line (fracfocus.py)",
+   "why": "122,084 hydraulic fracturing jobs disclosed to FracFocus in 197 counties (its download of 2026-10-29, one a job on the well's API number and the job dates; Midland 8,583, Martin 8,313, Reeves 6,445, Karnes 5,858 and Andrews 5,288 lead). Statewide Rule 29 has the job disclosed there for a well whose drilling permit was issued on or after February 1, 2012, so a county with none had no such job disclosed, which is not a county never fractured: earlier jobs appear only where an operator filed them. Of the jobs, 1,067 lie more than a mile outside both the county they name and the county their API number codes (1,333 against the named county alone, 266 of those a neighbouring county typed with the point in the county the API number codes), and 95 are placed more than a mile apart by their own copies; both are kept and counted, and not measured from. 14,520 state no base-water volume, 13,890 of them on FracFocus's first form (2011-2012). Closes the frac jobs line (fracfocus.py)",
    "next": null,
    "rendered_by": [
     "fracfocus.py",
@@ -1491,7 +1492,7 @@
    "label": "RRC disposal wells",
    "store": "disposal_wells.json",
    "counties": 207,
-   "records": 48789,
+   "records": 48663,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "injection wells follow oil and gas activity; a county without production has none",

@@ -25,7 +25,8 @@ source of record, kept byte for byte under data/water/raw/fracfocus/ (never in g
 and what is built here is a separate, labelled dataset — Texas only, one row a job — credited to FracFocus and never
 presented as FracFocus's own rows. This script only reads the zip. Nothing here fetches: the file host closes every plain
 request from this environment, so a person downloads the zip in a browser, where clicking the link is the acceptance, and
-places it under data/water/raw/fracfocus/ (Ethan downloaded the copy of 2026-10-29 and shared it by link for this). The
+places it under data/water/raw/fracfocus/ (since round 3, 2026-10-30, Ethan downloads it each month on his own computer and
+Claude Code builds it there; the zip he keeps is the source of record, by its sha256, and nothing goes through Google). The
 date it was downloaded is the file's modification date unless --downloaded states it; the date FracFocus wrote the export
 is the disclosure table's own timestamp in the zip.
 
@@ -41,9 +42,17 @@ modification time (DisclosureId is a random key), so "the copy modified last" ca
 settled instead: a volume that only one copy states, or that every copy states alike, stands; where they differ, the copies
 filed on the latest form version decide; where those disagree too, the job is kept with no volume and counted as a
 conflict, never guessed (in the download of 2026-10-29, 1,578 Texas jobs have more than one disclosure and 254 end that
-way). A job dated after FracFocus wrote the export (one Texas disclosure says 3012) is counted and left out. A job whose
-point lies more than a mile outside the county it names is kept and flagged and is not measured from, and so is one whose
-copies place it more than a mile apart (95 Texas jobs, 40 of them 5 mi or more): which copy is right cannot be told. A disclosure table
+way). A job dated after FracFocus wrote the export (one Texas disclosure says 3012) is counted and left out. A job names
+its county twice: the county filed with the disclosure (CountyName, typed by the operator) and the county its API number
+codes (the Railroad Commission's, digits 3-5). A job whose point lies more than a mile outside both is kept and flagged
+and is not measured from (1,067 Texas jobs in the download of 2026-10-29); a point within a mile of either agrees with a
+record of the well's county and is measured from. Testing the filed county alone flagged 1,333: 266 of them typed a
+neighbouring county (a median 5.4 mi out) while the point sits in the county the API number codes, and testing the API
+county alone would flag 42 whose API number codes a county far off (a median 32 mi) while the point sits in the county
+filed. A job whose copies place it more than a mile apart is also kept, flagged and not measured from (95 Texas jobs, 40
+of them 5 mi or more): which copy is right cannot be told. Positions are read in NAD83: a NAD27 point (89,446 Texas
+disclosures, 5 spelled "Nad27") is moved by pyproj's EPSG:4267 to 4269 transform; NAD83 (32,205) and WGS84 (2,144) are
+taken as filed, WGS84 standing within about 1-1.5 m of NAD83 in Texas, the size of the five-decimal rounding. A disclosure table
 must carry every column read here, or the build is refused with the names rather than misread; the ingredient registry
 and any other table are listed in the meta by their column names and not read.
 
@@ -288,20 +297,34 @@ def read_zip(path: str) -> tuple[dict, Counter, list, str | None]:
 
 
 def place(jobs: dict) -> Counter:
-    """Each job's distance outside the county it names, in miles (0.0 inside), from the county boundaries
-    county_shapes.py reads; None where the point or the county is unknown."""
+    """Each job's distance outside the nearer of the two counties it names, in miles (0.0 inside either): the county filed
+    with the disclosure and the county its API number codes, from the county boundaries county_shapes.py reads; None where
+    the point is unknown or neither county is."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import county_shapes                                                   # noqa: E402  (platform/bulk)
+    from build_tx_map import FIPS_NAME                                     # noqa: E402  (Texas API county codes are FIPS's)
     names = {_key(n): n for n in county_shapes.shapes()}
+    by_code = {str(k)[-3:]: v for k, v in FIPS_NAME.items() if v in county_shapes.shapes()}
     c = Counter()
     for j in jobs.values():
         n = names.get(_key(j["county"] or ""))
-        if n is None or j["lat"] is None:
+        a = by_code.get(str(j["api10"] or "")[2:5])
+        if n is not None:
+            j["county"] = n
+        if j["lat"] is None or (n is None and a is None):
             j["off_county_mi"] = None
             c["not_tested"] += 1
             continue
-        j["county"] = n
-        j["off_county_mi"] = round(county_shapes.distance_m(n, j["lon"], j["lat"]) / MILE_M, 2)
+        off = {k: county_shapes.distance_m(k, j["lon"], j["lat"]) / MILE_M for k in (n, a) if k is not None}
+        j["off_county_mi"] = round(min(off.values()), 2)
+        if n is not None and a is not None and n != a:
+            c["filed_county_not_the_api_county"] += 1
+        if n is not None and a is not None:
+            out_n, out_a = off[n] > CONFLICT_MI, off[a] > CONFLICT_MI
+            if out_n and not out_a:
+                c["outside_the_filed_county_only"] += 1
+            elif out_a and not out_n:
+                c["outside_the_api_county_only"] += 1
         c["outside_by_more_than_a_mile" if j["off_county_mi"] > CONFLICT_MI else "placed"] += 1
     return c
 
@@ -317,12 +340,13 @@ def build(zip_path: str, downloaded: str | None = None) -> dict:
         got = _dt.datetime.fromtimestamp(os.path.getmtime(zip_path), _dt.timezone.utc).date().isoformat()
         got_from = "the download's file modification date"
     meta = {
-        "version": "fracfocus-tx-2",
+        "version": "fracfocus-tx-3",
         "credit": CREDIT,
         "source_url": SOURCE_URL,
         "source_of_record": {"file": os.path.relpath(zip_path, ROOT), "bytes": os.path.getsize(zip_path),
                              "sha256": _sha(zip_path),
-                             "kept": "byte for byte, unaltered, under data/water/raw/fracfocus/ (never in git)"},
+                             "kept": ("byte for byte, unaltered, by Ethan on his own computer, placed under "
+                                      "data/water/raw/fracfocus/ to build (never in git)")},
         "terms": ("accepted by Ethan on 2026-10-29: 'the FracFocus data may not be altered in any way', so the download is "
                   "the source of record and this is a separate dataset built from it, Texas only, one row a job, "
                   "credited to FracFocus and never presented as FracFocus's own rows"),
@@ -340,8 +364,11 @@ def build(zip_path: str, downloaded: str | None = None) -> dict:
                        "a conflict. The record is the copy on the latest form version, then the one stating the volume kept"),
         "date_rule": "a job ending after the day FracFocus wrote the export is counted and left out: the date cannot be so",
         "volume_rule": "a zero, blank or unreadable volume is None: no volume disclosed is not none used",
-        "placement_rule": (f"a job more than {CONFLICT_MI:g} mi outside the county it names, or whose copies place it more "
-                           f"than {CONFLICT_MI:g} mi apart, is kept, flagged and not measured from"),
+        "placement_rule": (f"a job more than {CONFLICT_MI:g} mi outside both the county filed with it and the county its "
+                           f"API number codes, or whose copies place it more than {CONFLICT_MI:g} mi apart, is kept, flagged "
+                           f"and not measured from; off_county_mi is the distance outside the nearer of the two"),
+        "datum_rule": ("positions in NAD83: NAD27 moved by pyproj's EPSG:4267 to 4269 transform; NAD83 and WGS84 taken as "
+                       "filed (WGS84 within about 1-1.5 m of NAD83 in Texas)"),
         "sources_rule": ("FracFocus 4.0's WaterSource table: each category a disclosure names, in FracFocus's own words, "
                          "with its percent of the job's water, as filed; a list that does not total 100% is kept as filed"),
         "not_read": "operator, well name, the TVD, and the ingredient registry (suppliers, trade names and ingredients)",
@@ -374,7 +401,7 @@ def main(argv=None) -> int:
     print(f"{c.get('rows', 0):,} rows read, {c.get('texas_disclosures', 0):,} Texas disclosures → {c.get('jobs', 0):,} jobs "
           f"({c.get('duplicate_disclosures_not_kept', 0):,} duplicate disclosures not kept, {c.get('volume_conflicts', 0):,} jobs whose "
           f"copies disagree on the volume; {c.get('jobs_with_water_sources', 0):,} state their water sources; "
-          f"{p.get('outside_by_more_than_a_mile', 0):,} placed more than {CONFLICT_MI:g} mi outside their county) → "
+          f"{p.get('outside_by_more_than_a_mile', 0):,} placed more than {CONFLICT_MI:g} mi outside both counties they name) → "
           f"{os.path.relpath(a.out, ROOT)}")
     return 0
 

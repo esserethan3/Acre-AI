@@ -14,7 +14,8 @@ the reach the line measures over and the date each store under it was read (data
 a rules file's own date); the fact is dated by its oldest store. A line with nothing to say is said as an absence within
 its reach, never left out, and a line whose store is not built yet says so. The lens adds no figure the rows do not
 carry: the only facts of its own are which groundwater district the parcel's point lies in, from TWDB's district map,
-and that district's own rules where the supply row is silent.
+that district's own rules where the supply row is silent, and a basin label: which of USGS's assessment units for the
+Midland and Delaware Basins hold the point (build_permian_aus.py), said as assessment units, never as the basin itself.
 
 THE PARTS.
   supply    water an oilfield draws near here and the rules on drawing it
@@ -41,6 +42,7 @@ import sitelines                                                           # noq
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 FRESHNESS = os.path.join(ROOT, "data", "water", "freshness.json")
 GCD_LAYER = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
+AU_LAYER = os.path.join(ROOT, "data", "overlays", "permian_aus.geojson")
 
 # (key, title, what the part is about, its rows). Each row: (site-line key, the reach the line measures over, the stores it
 # reads — paths under the repository, a per-county directory named by the directory — and what its silence means).
@@ -85,6 +87,9 @@ PARTS = (
         ("oil_gas_wellbores", "within ½ and 1 mi of the centroid",
          ("data/water/rrc_wellbores.json.gz",),
          "no mapped oil or gas wellbore within 1 mi"),
+        ("orphan_wells", "within 1, 2 and 5 mi of the centroid, and the county",
+         ("data/water/orphan_wells.json.gz", "data/water/rrc_wellbores.json.gz"),
+         "no well on the Railroad Commission's orphan list within 5 mi"),
         ("usable_water_bound", "within 2 mi of the centroid",
          ("data/water/surface_casing.json.gz",),
          "no oil or gas well completed since 2014 with a readable surface string within 2 mi"),
@@ -178,6 +183,48 @@ def _districts():
     return [(shape(f["geometry"]), str((f.get("properties") or {}).get("SHORTNAM") or "").strip()) for f in feats]
 
 
+@functools.lru_cache(maxsize=1)
+def _units():
+    """[(shapely geometry, properties)] over USGS's Midland and Delaware Basin assessment units; [] without the layer."""
+    if not os.path.exists(AU_LAYER):
+        return []
+    from shapely.geometry import shape
+    with open(AU_LAYER, encoding="utf-8") as fh:
+        feats = json.load(fh).get("features") or []
+    return [(shape(f["geometry"]), f.get("properties") or {}) for f in feats]
+
+
+def basin_of(record: dict) -> dict | None:
+    """The basin label: {"basin", "units", "of", "label"} — which release's assessment units hold the centroid, how many of
+    them, and the sentence the lens card shows; the label says these outline assessed formations, not the basin. None
+    without the layer or a point."""
+    lat, lon = record.get("location.lat"), record.get("location.lon")
+    units = _units()
+    if lat is None or lon is None or not units:
+        return None
+    from shapely.geometry import Point
+    pt = Point(float(lon), float(lat))
+    releases: dict = {}
+    for _g, p in units:
+        releases.setdefault(p.get("basin"), p)
+    hits = [p for g, p in units if g.contains(pt)]
+    basins = sorted({p.get("basin") for p in hits})
+    if len(basins) == 1:
+        b = basins[0]
+        r = releases[b]
+        n, of = len(hits), sum(1 for _g, p in units if p.get("basin") == b)
+        return {"basin": b, "units": n, "of": of,
+                "label": (f"inside {n} of the {of} assessment units USGS drew for the {b}'s {r.get('assessed')} "
+                          f"({r.get('year')}): outlines of the formations it assessed, not the structural basin")}
+    named = " and ".join(f"the {b}'s {p.get('assessed')} ({p.get('year')})" for b, p in sorted(releases.items()))
+    if not basins:
+        return {"basin": None, "units": 0, "of": len(units),
+                "label": (f"outside every assessment unit USGS drew for {named}; those outline the formations it "
+                          "assessed, not the basins, so this does not place the parcel outside either basin")}
+    return {"basin": " / ".join(basins), "units": len(hits), "of": len(units),
+            "label": f"inside assessment units USGS drew for {named}: outlines of assessed formations, not the basins"}
+
+
 def district_of(record: dict) -> tuple[str | None, str]:
     """(the parcel's groundwater district or None, how that is known): the record's own stamp where it carries one —
     "NONE" once a pass checked and found none — else the point tested against TWDB's district map."""
@@ -216,7 +263,7 @@ def lens(record: dict, lines: dict | None = None) -> dict:
         if key == "supply":
             facts += _district_facts(facts[0], rec, district, known_by)
         parts.append({"part": key, "title": title, "about": about, "facts": facts, "not_held": list(NOT_HELD.get(key, ()))})
-    return {"parts": parts, "district": district, "district_from": known_by, "is_not": IS_NOT}
+    return {"parts": parts, "district": district, "district_from": known_by, "basin": basin_of(rec), "is_not": IS_NOT}
 
 
 def _district_facts(supply: dict, rec: dict, district: str | None, known_by: str) -> list[dict]:

@@ -70,7 +70,9 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     """{"nearest": {well, m}, "within_1mi": n, "within_2mi": n, "commercial": {well, m} or None,
     "searched_m": radius} — or None without the file or coordinates. The
     counts are wells, by API number: a well mapped on both layers, or at two
-    spots, is one. An empty search inside the radius returns the counts at
+    spots, is one. A well's nearest spot sets its distance: it counts within a
+    mile, or two, when any of its spots does, and the nearest well is measured
+    to its nearest spot. An empty search inside the radius returns the counts at
     zero."""
     m, wells, grid = _load()
     if not wells:

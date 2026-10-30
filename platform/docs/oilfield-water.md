@@ -80,6 +80,7 @@ The round-3 plan (`oilfield-water-next-steps-3`) takes Google out of this work. 
 | daily injection (`daily_injection`) | `platform/etl/texnetinjection.py` | the disposal wells within 5 mi that report daily volume and pressure to the Railroad Commission through TexNet (`data/water/texnet_injection.json.gz`, `build_texnet_injection.py`): how many reported in the last twelve full months and with a volume, the barrels in all; the nearest one's days, barrels, median and largest daily volume, its daily maximum pressure and how that median moved between the window's halves; then those figures set against the well's UIC permit in the Commission's records (`uic.permit`, by UIC number, else API number): the median and largest daily volume against the daily volume it allows, the median and largest daily maximum pressure against the surface pressure it allows — what operators reported, which TexNet does not verify, a ratio to a permitted limit and never spare capacity, and only the wells RRC's December 2023 notice brings in; a day at 32,767, 32,768 or 65,535 bbl is named apart as a possible capped entry, never counted over the permit | no TexNet well within 5 mi |
 | earthquakes (`seismicity`) | `platform/etl/seismicity.py` | earthquakes ComCat locates within 25 km (TexNet among its contributors): how many, how many since 2017, the largest and latest, how many of M3 or more, the nearest M3+ within 100 km; an absence is said | no point |
 | oil and gas wellbores (`oil_gas_wellbores`) | `platform/etl/wellbores.py` | the Commission's mapped bottom spots within ½ and 1 mi, how many carry a W-3 plugging record, casing on file (and a top of cement) or neither, how many were mapped with no API number, and the nearest one's total depth | none within 1 mi |
+| orphan wells (`orphan_wells`) | `platform/etl/orphanwells.py` | the wells on the Railroad Commission's monthly orphan list (`data/water/orphan_wells.json.gz`, `build_orphan_wells.py`, round 4): the nearest by API number with RRC's count of months and any W-3 plugging report on file for it, how many lie within 1, 2 and 5 mi, how many the list places in the county, and the list's own definition; a listed well is not one found leaking or scheduled for plugging | never: an absence within 5 mi is said as one, so only without a point or the store |
 | usable-water bound (`usable_water_bound`) | `platform/etl/surfacecasing.py` | the surface-casing shoes of the oil and gas wells completed since 2014 within 2 mi (`data/water/surface_casing.json.gz`): how many and when, the median shoe with the middle 80% and the range, the nearest, and Statewide Rule 13's reading — the protection depth between shoe − 200 ft and the shoe for the median well, no deeper than the shallowest shoe where it stands, and a note when the shoes span more than the rule's 200 ft; worded as "a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination" | no well completed since 2014 with a readable surface string lies within 2 mi |
 | produced-water chemistry (`produced_water_chemistry`) | `platform/etl/producedwater.py` | the USGS produced-water samples within 10 mi by formation: count, median TDS and chloride as published, the sampled interval, the years sampled (mostly decades ago), how many fall in the 1,000–9,999 mg/L band; the nearest sample's formation, interval, TDS and how the TDS was obtained; the county's samples USGS placed only at its centroid, counted and not measured from | nothing measurable within 10 mi and none at the county's centroid |
 | produced-water discharge applications (`produced_water_permits`) | `platform/etl/producedwaterpermits.py` | the pending TPDES applications to discharge treated produced water within 50 mi, nearest first, each with its status dates and the discharge route in the notice's words; one whose application states no coordinate is counted in its county | none within 50 mi and none in the county |
@@ -88,7 +89,7 @@ The round-3 plan (`oilfield-water-next-steps-3`) takes Google out of this work. 
 
 Each reaches the map popup (`platform/app/index.html`), the leads export (`export_leads.py`) and the portal's water
 section (`portal/app.py`). The developer presentation (`portal/present.py`) drops the oilfield rows — supply wells,
-demand, frac jobs, daily injection, water quality, produced-water chemistry, produced-water discharge applications, oil and gas wellbores, the
+demand, frac jobs, daily injection, water quality, produced-water chemistry, produced-water discharge applications, oil and gas wellbores, orphan wells, the
 usable-water bound — and the seismic response area and disposal-site screen, by key and by sentence ("oilfield" is now an oil and gas word
 there), and keeps the brackish band and the earthquake catalogue, which name no oil or gas subject; the band is also
 on the water desk and in the fact memo.
@@ -984,6 +985,318 @@ built here:
 So only the USGS release can be built from here as things stand. The others wait for another route, or for Ethan's
 computer.
 
+## Round 4, step 30: the freshness check past 2026-11-13 (2026-10-30)
+
+`water_freshness.py --as-of YYYY-MM-DD` now gives the statuses as they will stand on that date, with the stores as they
+are. It writes nothing, since both of its outputs describe today. With `--check` it exits 1 when a store will be STALE
+by then, which is past twice its recheck.
+
+**Before today's refreshes.**
+- As of 2026-11-13, 4 stores would have been STALE: `drought.json`, `reservoirs.json` and the two gauge-condition
+  files, all rechecked every 7 days.
+- As of 2026-12-31, 19 would have been.
+
+**After them,** as of 2026-11-13 none is STALE: 10 are DUE, past their recheck but not twice it. 2 are MISSING:
+`protection_depths.json.gz`, not yet built (step 36), and `reclaimed_auth.json`, which is not an oilfield store and was
+missing before this round. So the first date is met once these stores are committed.
+
+As of 2026-12-31, 18 are STALE:
+- rechecked every 7 days: `drought.json`, `reservoirs.json`, and the gauge conditions with their rows;
+- every 14 days: `pws_restrictions.json`;
+- every 30 days: `plan_reviews.json`, `reservoir_history.json`, `texnet_injection.json.gz`, `seismicity.json.gz`,
+  `produced_water_permits.json`, `fracfocus_tx.json.gz`, `npdes_sics.json`, `npdes_permits.json`,
+  `twdb_recorder_wells.json.gz`, and the GHCN precipitation series with their rows;
+- every 35 days: the climate-division county series with its rows.
+
+A refresh made today would hold only the climate divisions to 2026-12-31, since a store rechecked every 35 days is STALE
+70 days after its read. It cannot hold the rest:
+- a store rechecked every 7 days is STALE 14 days after its read;
+- one rechecked every 14 days, 28 days after;
+- one rechecked every 30 days, 60 days after, so a read of 2026-10-30 is STALE on 2026-12-29.
+
+They need the schedule (step 31) or a person, by the dates below.
+
+**Which checks fail when a store goes STALE.**
+- Neither `platform/checks.sh` nor CI's smoke job runs `water_freshness.py --check`, so neither fails on a STALE store.
+- The golden check does not read the date: with the clock moved to 2026-11-13, 2026-12-31 and 2027-06-30 it passed, 120
+  rows as checked.
+- The ETL suite does read it. It checks that `platform/docs/water-freshness.md` re-renders at its own build date and is
+  at most 45 days old. With the clock moved, the whole suite passed as of 2026-11-13. As of 2026-12-31 exactly one
+  check failed: this one, on a page 62 days old. No other check in the suite reads the date. So the page has to be
+  regenerated and committed by 2026-12-14, and again within every 45 days. Every refresh does that, and so does each
+  pull request the refresh workflow opens.
+- The clock was moved for the checks by a `sitecustomize.py` in the scratchpad that offsets `time.time`, which is what
+  `date.today()` reads. It is not in the repository.
+
+**Refreshed today in the cloud session:**
+- `drought.json`, `reservoirs.json`, and the gauge conditions with their rows;
+- `water_use.json`, `pws_restrictions.json` and `plan_reviews.json`;
+- `reservoir_history.json`: TWDB's site answered HTTP 500 for Conroe's series on the first run, and the builder wrote
+  121 of its 122 reservoirs without failing; a re-run fetched it. A missing series leaves its reservoir out rather than
+  stopping the build, which is worth changing;
+- the well-point store (`wells.json`, gitignored, and its committed meta), the SDR technical tables and the oilfield
+  supply-well store (step 31). The supply-well store came out byte for byte the same.
+
+Three were refreshed and not kept: `twdb_recorder_wells.json.gz`, the GHCN precipitation series and the climate-division
+county series (`nclimdiv_county.json.gz` with its rows). The ETL suite pins dozens of their values, so keeping a refresh
+means re-reading every one of those at TWDB and NOAA:
+- for the recorder wells, the well counts and one Dallam well's whole series;
+- for GHCN, Kerrville's and Thorndale's station records;
+- for the climate divisions, Kerr County's PDSI and SPI for the latest month, and the counties in each drought class.
+  The refresh added September 2026 and failed eight checks pinned to August.
+
+All three were read on 2026-09-22, so they are DUE on 2026-11-13 but not STALE: the recorder wells and GHCN from
+2026-11-21, the climate divisions (rechecked every 35 days) from 2026-12-01. Today's recorder run found 410 inventoried
+wells, 408 read, 305 active, and
+one well (5747310) whose first reading differs from TWDB's download table. It is kept in the scratchpad for that
+re-read.
+
+Two of the kept refreshes needed more than a rebuild:
+- *The gauge refresh moved figures the ETL suite pins.* The class counts, Kerrville's and Austin's flows and their
+  percentiles were re-read at USGS's daily-values and statistics services, and the pins were updated to them (Kerrville
+  85.2 cfs on 29 October 2026, between its 25th and 75th percentiles; Austin 287 cfs). A weekly refresh by hand means
+  that re-read every week, about a quarter of an hour, until those pins move to a fixture. Moving them is a change to
+  the suite, so it waits for Ethan.
+- *One TCEQ plan-review document (368958) dropped its connection.* The store recorded it under `problems`, and a re-run
+  that read every other page from its cache fetched it: 920 documents in 858 chains, no problems.
+
+**What still needs a person, and by when.** Until the refresh workflow runs (step 32), the oilfield stores on its
+schedule are refreshed by hand from the cloud session, with `sh platform/refresh.sh SOURCE`, each before its STALE date
+in `water-freshness.md`. The stores outside the workflow:
+
+| Store | Recheck | STALE from | Refresh by, to stay clear through 2026-12-31 | Who, where |
+|---|---|---|---|---|
+| `drought.json`, `reservoirs.json`, `gauge_conditions.json.gz` and its rows | 7 days | 2026-11-13 | weekly, the last on or after 2026-12-17; the gauge pins re-read each time | a Claude Code cloud session |
+| `pws_restrictions.json` | 14 days | 2026-11-27 | every two weeks, the last on or after 2026-12-03 | a cloud session |
+| `plan_reviews.json`, `reservoir_history.json` | 30 days | 2026-12-29 | once on or after 2026-11-01, then monthly | a cloud session |
+| `twdb_recorder_wells.json.gz`, `ghcn_precip.json.gz` and its rows | 30 days | 2026-11-21 | by 2026-11-21, then monthly, with the ETL suite's pins for them re-read at TWDB and NOAA | a cloud session |
+| `nclimdiv_county.json.gz` and its rows | 35 days | 2026-12-01 | by 2026-12-01 (a read after 2026-10-22 holds to 2026-12-31), with the suite's eight pinned checks re-read at NOAA's nClimDiv files | a cloud session |
+| `npdes_permits.json` | 30 days | 2026-11-15 | by 2026-11-15, then monthly | a session with room for EPA's 358 MB national zip, which has no Texas extract: a fresh cloud container, or Ethan's computer |
+| `fracfocus_tx.json.gz` | 30 days | 2026-12-28 | monthly, the first by 2026-11-29 (step 37) | Ethan downloads it in a browser; Claude Code on his computer builds |
+| `protection_depths.json.gz` | 35 days | missing (not yet built) | step 36 | Claude Code on Ethan's computer |
+| `platform/docs/water-freshness.md` | the ETL suite's 45 days | 2026-12-15 | regenerated and committed by 2026-12-14, and with every refresh | whoever refreshes |
+
+`reclaimed_auth.json` is also missing. It is not an oilfield store, and it was missing before this round.
+
+## Round 4, step 31: every oilfield input on the schedule (2026-10-30)
+
+**Every store an oilfield row reads now has a place.** The 33 paths below, grouped by job, come from the golden rows'
+traced stores and the oilfield lens's declared ones. The drafts carry the new jobs; they stay uncommitted until
+Ethan's OK (step 32).
+
+| Store | Place | Cadence | Job or person |
+|---|---|---|---|
+| `seismicity.json.gz` | schedule | daily, or weekly (Ethan's choice) | `earthquakes` |
+| `texnet_injection.json.gz` | schedule | monthly | `texnet` |
+| `uic_wells.json.gz`, `uic_tests.json`, `rrc_wellbores.json.gz`, `surface_casing.json.gz`, `disposal_wells.json`, `orphan_wells.json.gz` | schedule | monthly | `rrc` (the orphan list after the bottom spots its datum check reads) |
+| `produced_water_permits.json` | schedule | weekly | `tceq` |
+| `gw_pumpage.json`, `water_use_sources.json` | schedule | monthly | `twdb` |
+| `bracs.json`, `bracs_geology.json`, `bgpz.json` | schedule | quarterly | `bracs` |
+| `sra.geojson` with its meta; `rrc_swd_rules.yaml` | schedule (rebuild; change check) | monthly | `sra`: the rings rebuilt, RRC's documents checked; a changed document is re-read by a person |
+| `district_rules.yaml` (the oilfield blocks) | schedule (change check) | quarterly | `rulebooks`; a changed rulebook is re-read by a person, and Mesa's, on Google Drive, by a person each quarter |
+| `gcd.geojson` | schedule (change check) | quarterly | `rulebooks` watches TWDB's district shapefiles by their hash; a new edition is rebuilt by hand |
+| `sdr_tech.json`, `sdr_tech/`, `oilfield_supply_wells.json.gz` | schedule | quarterly | `sdr` (new): the well store first, then TWDB's export, the tables and the supply wells |
+| `npdes_sics.json` | schedule | monthly | `epa` (new): one member of ECHO's zip, read by range requests |
+| `gw_contamination.json`, `outfalls.json` | schedule | quarterly | `tceq-quality` (new) |
+| `swp_2027.json` | schedule | every four months | `swp` (new) |
+| `fracfocus_tx.json.gz` | by hand | monthly | Ethan's computer (step 37) |
+| `produced_water_chem.json.gz` | by hand | yearly, the next check by 2027-10-29 | a cloud session: USGS publishes a new version every one to five years |
+| `district_fees.json`, `district_fee_schedules.json` | by hand | yearly | a cloud session; several districts post their fee documents on Google Drive, which is cited and not fetched |
+| `data/mag/` (the 2021 MAG table and its meta) | static | — | the 2021 joint-planning cycle is closed; the next cycle's MAGs replace it when TWDB adopts them |
+| protection depths per API (§9) | by hand | monthly | Ethan's computer (step 36), when built |
+
+**The SDR technical tables, refreshed from TWDB's current export** (152,195,241 bytes, sha256 `ce363b17…`, its tables
+exported 2026-10-29):
+- First the well-point store, which places each report: 841,060 reports (590,970 reported, 122,693 plugged, 127,397
+  plugging reports alone), completions to 2026-10-28, in 916 s.
+- Then the tables (204 s) and the supply-well store (15 s), which came out byte for byte the same.
+- The four newer reports are in: Stanton's 731158, and Reagan's 706212, 706216 and 729982. Stanton's row now reads
+  "hold 233 of them", with a depth to water on 127. Reagan's reads "hold 180", with depths on 176 and 172 yield figures,
+  127 of them estimated.
+- **The golden rows were re-read.** Round 3's reader, written apart from the builder, ran again against today's export.
+  It agreed with every figure in the six rows that carry the tables, but one at Stanton (below). The seventh stale row,
+  Yoakum's, holds no report the tables carry. The facts and their sources are rewritten, and the golden check reads all
+  120 rows as checked.
+
+**A correction to round 3.** Round 3 put one bailed test at Stanton down to the export being newer than the tables.
+It is not newer:
+- it is report 268609's bailed yield, written "80-40", on a report completed 2011-10-11;
+- `build_sdr_tech.py` reads a band only from low to high, so it refused this one in September's tables and refuses it
+  in today's;
+- the separate reader takes a band either way, so it counts 73 figures and 7 bands where the row says 72 and 6.
+
+The row keeps the builder's reading. "80-40" may be a band written backwards, or two figures, and the builder does not
+guess between them.
+
+**Setup, cut and measured.** CI's smoke job on run 3164 took 1 s to set up, 46 s to check out, 7 s for Python, 12 s to
+install and 12 s for the golden check: about 66 s before any builder, not the 3 minutes estimated in round 3. The drafts
+now cut it three ways:
+- *a sparse checkout* of the code and the stores a refresh reads: about 738 MB of the repository's 2.38 GB, leaving out
+  `sources/` and `data/records/`;
+- *the installed packages cached* (`actions/cache` on the Python location), so a hit skips the install;
+- *the golden check only when a store changed.*
+
+A job's overhead still comes to about a minute on a cache hit:
+- the sparse checkout, about 15 s (estimated from the full checkout's 46 s for 2.38 GB);
+- Python, 7 s, and the cache's restore;
+- regenerating freshness (12 s, measured) and county coverage (14 s, measured);
+- the golden check, 12 s more when a store changed.
+
+So most jobs bill two minutes, and the SDR chain about 21.
+
+**Minutes, updated.**
+- Daily earthquakes: about 60 a month (30 runs, each 29 s of builder and the overhead, two billed minutes).
+- The other jobs: about 45 a month. The measured builders are earthquakes 29 s, TCEQ 6 s, TexNet 2 min 45 s,
+  the injection points 1 min 31 s, the orphan list 7 s and the SDR chain about 19 minutes a quarter. The RRC open-data
+  sets, TWDB's, BRACS's, EPA's, TCEQ's water-quality stores and the State Water Plan stay estimates until their first
+  runs (step 32).
+- Merging the refresh pull requests starts PR #2's smoke job, about 4 billed minutes each: about 40 a month.
+- So about 145 a month with daily earthquakes, or 95 with weekly ones, against round 3's 220 or 115.
+
+The SDR job runs longest, so the drafts raise the job's timeout from 45 to 60 minutes. A timeout costs nothing unless a
+run hangs.
+
+Round 3's eight stand-in cases were re-run with the updated driver, and each behaved as before. They use a scratch
+repository, stub builders, a stand-in for `gh`, and shallow single-branch clones. The cases: a first run, a second, a
+re-read left alone, after a merge, a failed golden check, the source's own store stale, nothing changed, and the GitHub
+API down.
+
+## Round 4, step 33: small fixes and records (2026-10-30)
+
+1. **Which of a well's spots sets its distance.** The nearest one. A well mapped at more than one spot counts within a
+   mile, or two, when any of its spots does, and the nearest well is measured to its nearest spot (`disposal.nearby`'s
+   docstring). The ETL suite holds it with a well mapped at two spots, one inside a mile and one outside, beside a well
+   whose two spots both lie between one and two miles: one well within a mile, two within two, the nearest at the near
+   spot.
+2. **The three parcels the wrong-county test flags** are flagged rightly. In each, nearly all the land lies in the
+   neighbouring county, which the pipeline's `county_geom` already names:
+   - Blanco …1001: 92% of its 895-acre polygon is in Gillespie County, 226 m past the allowance (offset 223.2 m);
+   - Blanco …7401: 98% of 687 acres is in Kendall County, 110 m past (141.1 m);
+   - Travis …0111: 99% of 534 acres is in Hays County, 107 m past (827.4 m).
+3. **`[skip ci]`** goes in the message of a docs-only commit to save a smoke run. GitHub honours it on a pull request
+   when it is in the head commit, and the skipped check then stays "Pending". So it is never used on a commit that needs
+   CI, or on the one right before a merge.
+4. **Run 3164 passed.** The smoke job ran 17:49:56–17:53:34 on 2026-10-30. It got a runner, so the Actions budget was
+   not the question.
+5. **The full suites run only locally until `main` holds the code.** CI runs the smoke job on PR #2;
+   `platform/checks.sh` runs every suite before each push.
+
+## Round 4, step 34: additions from the cloud (2026-10-30)
+
+**1. FracFocus jobs placed by API number: built.**
+- *What moved.* place() leaves 1,156 jobs unmeasured: 1,067 more than a mile outside both counties they name, and 95
+  whose copies lie more than a mile apart, 6 of them both. 426 of those are now measured from the Railroad Commission's
+  location for their API number, which lies inside or within a mile of a county they name:
+  - 345 at RRC's surface hole for a horizontal or directional well;
+  - 81 at a vertical well's bottom spot.
+
+  Both come from `surface_casing.json.gz`.
+- *What stays out.* The other 730 have no location held: that store holds wells completed since 2014 with a readable
+  surface string.
+- *The record.* Each job so placed is marked `placed_by: "rrc_api"`. FracFocus's own point is kept as `ff_lat` and
+  `ff_lon`, and its distance outside its counties stays FracFocus's. The zip is untouched.
+- *By county.* Midland 55, Reeves 34, Irion 31, Martin 30, Webb 20, Glasscock 16, Upton 15, Ward 14, Burleson and
+  Culberson 13, DeWitt and Gonzales 12. Martin's come from the statewide rule; no Martin County work was done.
+- *The row.* The frac row now says how many of its jobs are placed this way. At the eight parcels:
+  - jobs within 10 mi rose by 4 at Orla, 9 at Gardendale, 1 at Tilden, 19 at Stanton and 3 at Reagan;
+  - Fort Stockton and Yoakum are unchanged within 10 mi;
+  - each county's unmeasured count fell: Reeves 93 to 59, Ector 35 to 24, Pecos 8 to 4, McMullen 8 to 7, Martin 109
+    to 79, Reagan 12 to 4.
+- *The re-read.* Round 3's reader, written apart from the builder, was extended to place jobs the same way and agreed
+  with every figure. Each of the 36 jobs placed so within 10 mi of a golden parcel was looked up at RRC itself: 26 on
+  the GIS viewer's surface location (layer 9) and 10 on RRC-Well Bottom Location, each within 0.7 m of the store's
+  position. The golden facts are rewritten, and the check reads 120 rows as checked.
+
+**2. USGS's 2009–2019 Permian release: cross-checked.** This is Ball and others (2020), the FracFocus fluid data behind
+USGS's Scientific Investigations Report 2021-5090 (2,762,390 bytes, sha256 `079c97ef…`). Its columns are API number,
+state, county, position, year, mean base water and depth, with no names. USGS kept every disclosure that states a
+volume,
+and gives one row per well and year: 34,929 Texas rows over 34,922 well-years, in 51 counties. This store keeps one row
+per well and job dates, its copies settled. Matched by the job's end year:
+- 34,696 of USGS's well-years are this store's too (99.4%). Of the 226 left:
+  - 149 are jobs whose copies disagree on the volume, which this store keeps with none where USGS averaged them;
+  - 70 have no volume on any copy in today's download;
+  - 1 is a well held here in another year or county;
+  - 6 are wells not held here.
+- Where both hold one job and one row (33,848), the volumes agree within 0.5% in 33,201 (98.1%). Of the 647 that differ,
+  19 are jobs disclosed more than once and none is a volume conflict. USGS read FracFocus in 2020, so disclosures
+  amended
+  since are the likely cause (median ratio 0.98).
+- 847 well-years hold two or more jobs here, each with its own dates. USGS's one row equals their mean in 389, so USGS
+  folds a well's jobs in a year into one row where this store keeps each.
+- 1,431 well-years with a volume are this store's alone. USGS filtered its rows further before modelling, and its read
+  predates later filings; which explains each is not settled here.
+
+Nothing in the de-duplication changes as a result. This is an internal check, not a parcel row.
+
+**3. The Eagle Ford region: built.**
+- `ACRE_PRESENT_BASIN=eagle-ford` gives the oilfield presentation the 27 counties RRC's Eagle Ford Shale page lists as
+  affected (read 2026-10-30), labelled "Eagle Ford", with a 640-acre smallest tract. McMullen, and so Tilden, is among
+  them. RRC's "De Witt" and "Dimmitt" are the Census boundaries' DeWitt and Dimmit.
+- Without the setting, the oilfield presentation keeps the Permian Basin, and the developer presentation keeps Central
+  Texas either way.
+- The presentation suite holds the list, its names and the setting.
+
+**4. The basin label: built from USGS's assessment units.** ScienceBase answered where data.gov's catalog addresses had
+not. It holds two releases, NAD83, kept as published in `data/overlays/permian_aus.geojson`:
+- the Midland Basin's Wolfcamp Shale units (2016, doi:10.5066/F72B8W5Q), six;
+- the Delaware Basin's Wolfcamp Shale and Bone Spring units (2018, doi:10.5066/P9WOUJD3), eleven.
+
+The lens card now carries the label beside the groundwater district, for example "Basin: inside 10 of the 11
+assessment units USGS drew for the Delaware Basin's Wolfcamp Shale and Bone Spring (2018): outlines of the formations it
+assessed, not the structural basin". Outside every unit it says so, and that this does not place the parcel outside
+either basin. At the golden parcels:
+- Orla lies inside 10 of the Delaware Basin's 11 units;
+- Gardendale and Stanton inside 4 of the Midland Basin's 6, and Reagan inside 5;
+- Fort Stockton, Tilden, the Hill Country and Yoakum inside none.
+
+GDAL's reading of the raw shapefiles agrees at all eight. The overlay is registered in `gaps.yaml` (overlays),
+`freshness.yaml` (one-off releases), data-rights and `RUN.md`. It is not a row, so it has no golden row; the lens test
+holds the labels.
+
+**5. Orphaned wells: built.** RRC's page "Orphan Wells with Delinquent P-5 Greater Than 12 Months" answered. It was
+updated 2026-10-01 and links `orphanwells-09-26.zip` (813,313 bytes), holding "Orphan Well List August.xlsx".
+- *The list.* 12,317 wells, each API number once, in 203 counties and RRC's offshore areas. 11,808 carry a position
+  and 509 do not. RRC counts between 12 and 517 months (median 29).
+- *Names.* The list also names each well's operator, lease, operator and lease numbers, well number and field. Those six
+  columns are located by their headers and stepped over: each kept column is read on its own, so no cell of the others
+  is read. The store holds the API number, district, county, months and position, nothing more. A test puts a probe
+  string in every name cell and finds none in the store.
+- *Datum.* The list's positions are NAD27. Matched by API number to the Commission's NAD83 bottom spots (11,676 wells),
+  they sit a median 39.7 m away as listed and 2.6 m once moved to NAD83. The offset grows westward, 41 m east in the far
+  west against 20 m in East Texas, which is the NAD27 shift. Each build repeats this check, and refuses to write if the
+  moved positions sit no nearer than the listed ones.
+- *Internal checks.*
+  - Every one of the 12,228 county names agrees with the county code in its API number; the other 89 are offshore.
+  - 11,702 placed wells lie inside the county listed, 16 within a mile of it, and one 24.8 mi outside.
+  - 469 of the 11,988 that match a bottom spot have a W-3 plugging report on file, 193 of them filed in 2026, so the
+    list trails the Commission's own plugging.
+- *The row,* `orphan_wells`, reads `orphanwells.py`. It gives:
+  - the nearest listed well by API number, with RRC's count of months and any W-3 on file for it;
+  - how many lie within 1, 2 and 5 mi (2 mi is the ring RRC's 2025 Permian review searches for orphaned wells);
+  - how many the list places in the county.
+
+  It quotes RRC's definition, and says the list gives no plugging date and that nearness is not a finding about the
+  parcel's groundwater. An absence within 5 mi is said as one.
+- *Where it reaches.* The oilfield lens's disposal part, the map popup, the lead export and the oilfield presentation.
+  It is out of the developer presentation and the Readiness Water score.
+- *Registers.* `freshness.yaml` (monthly, recheck 45 days), `gaps.yaml` (MEASURE: a county with none has no well
+  listed this month, which is not a county without old wells), the county coverage, site-fields, data-rights and
+  water-coverage.
+- *Golden checks.* The row is the fifteenth, 120 rows in all, and was read at all eight parcels against the list itself.
+  That reader parses the sheet's XML and never touches the name columns. It measures on the GRS80 ellipsoid, and queries
+  the W-3 records and bottom spots apart on the Texas Open Data Portal. Every figure agreed, with one note: at Orla a
+  23rd well lies 8,042 m away on the ellipsoid and 8,052 m on the sphere the rows measure on. That is 5 m either side of
+  the 5-mi line (8,047 m), so the row's 22 is right by its own measure.
+- *Refresh.* The `rrc` job's draft builds it after the bottom spots.
+
+**5. Inactive wells: moved to Part B.** RRC publishes the inactive-well list only as its EWA Inactive Well Query, an
+interactive form on `webapps2.rrc.state.tx.us`. Tried once from the cloud session on 2026-10-30:
+- https failed at connect (`SSL_ERROR_SYSCALL`);
+- the http link RRC's page publishes gave no answer in 60 s.
+
+Not retried. It goes to Ethan's computer with the other RRC queries (step 36).
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -999,6 +1312,10 @@ computer.
   land-application permits once its SB 1145 rules take effect. FracFocus is built (below); its next download is
   Ethan's, in a browser on his own computer, monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on
   Ethan's computer (round 3, step 27), not on a VM: this work uses no Google Cloud (round 3, below).
+- **Round 4 (above):** the refresh workflow waits for Ethan's route, cadence and approval (step 32); the stores outside
+  it are refreshed by hand by the dates in step 30's table; RRC's inactive-well list goes to Ethan's computer with the
+  other RRC queries (step 36); and the recorder wells, GHCN and the climate divisions need their ETL pins re-read
+  before a refresh of them is kept.
 - **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud
   dates are built, and says so in its own not-held line.
 

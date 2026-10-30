@@ -387,6 +387,9 @@ def render(rs: list[dict], meta: dict) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="exit 1 if any store is STALE")
+    ap.add_argument("--as-of", metavar="YYYY-MM-DD", type=_dt.date.fromisoformat,
+                    help="the statuses as they will stand on that date, with the stores as they are now; writes "
+                         "nothing, since both outputs describe today")
     a = ap.parse_args(argv)
     with open(DECL, encoding="utf-8") as fh:
         loose = undeclared((yaml.safe_load(fh) or {}).get("stores") or {})
@@ -395,6 +398,16 @@ def main(argv=None) -> int:
               "in data/water/freshness.yaml accounts for them, so nothing says when they were last "
               "looked at — " + ", ".join(loose))
         return 1
+    if a.as_of:
+        # A look ahead, for setting deadlines: which stores pass twice their recheck by then unless refreshed.
+        rs, _ = rows(today=a.as_of)
+        by = Counter(r["status"] for r in rs)
+        print(f"as of {a.as_of}, with no store refreshed before then: {len(rs)} stores — "
+              + ", ".join(f"{by[s]} {s}" for s in ORDER + ("MISSING",) if by.get(s)))
+        stale = sorted((r for r in rs if r["status"] == "STALE"), key=lambda r: (r["retrieved"] or "", r["store"]))
+        for r in stale:
+            print(f"  STALE: {r['store']} (retrieved {r['retrieved']}, rechecked every {r['recheck_days']} days)")
+        return 1 if (a.check and stale) else 0
     rs, meta = rows()
     storeio.write_json(OUT, {"meta": meta, "stores": rs}, indent=1, sort_keys=True)
     storeio.write_text(DOC, render(rs, meta))

@@ -1,0 +1,64 @@
+{
+ "version": "permian-aus-1",
+ "retrieved": "2026-10-30",
+ "source": "USGS National Oil and Gas Assessment, Permian Basin Province assessment units (ScienceBase data releases)",
+ "releases": [
+  {
+   "basin": "Midland Basin",
+   "item": "https://www.sciencebase.gov/catalog/item/5d1d0895e4b0941bde64cecb",
+   "assessed": "Wolfcamp Shale",
+   "year": 2016,
+   "citation": "Gaswirth, S.B., 2016, USGS National and Global Oil and Gas Assessment Project-Permian Basin Province, Midland Basin, Wolfcamp Shale Assessment Units: U.S. Geological Survey data release, https://doi.org/10.5066/F72B8W5Q",
+   "units": 6
+  },
+  {
+   "basin": "Delaware Basin",
+   "item": "https://www.sciencebase.gov/catalog/item/5bd7650be4b0b3fc5ce77920",
+   "assessed": "Wolfcamp Shale and Bone Spring",
+   "year": 2018,
+   "citation": "Gaswirth, S.B., 2018, USGS National and Global Oil and Gas Assessment Project-Permian Basin Province, Delaware Basin, Wolfcamp Shale and Bone Spring Assessment Units and Input Data: U.S. Geological Survey data release, https://doi.org/10.5066/P9WOUJD3",
+   "units": 11
+  }
+ ],
+ "files": {
+  "MidlandBasinWolfcampAUs": {
+   ".shp": {
+    "bytes": 81124,
+    "sha256": "c6b90720cbb63d20"
+   },
+   ".shx": {
+    "bytes": 148,
+    "sha256": "ed17acc14d857d18"
+   },
+   ".dbf": {
+    "bytes": 2940,
+    "sha256": "da51e169e6a7e0c4"
+   },
+   ".prj": {
+    "bytes": 167,
+    "sha256": "84cf5b9a3c1a444f"
+   }
+  },
+  "DelawareBasinAUs": {
+   ".shp": {
+    "bytes": 190748,
+    "sha256": "3fbb315183bf0103"
+   },
+   ".shx": {
+    "bytes": 188,
+    "sha256": "0a7cf9484a9deaac"
+   },
+   ".dbf": {
+    "bytes": 5095,
+    "sha256": "b547fc08cd5321c8"
+   },
+   ".prj": {
+    "bytes": 167,
+    "sha256": "84cf5b9a3c1a444f"
+   }
+  }
+ },
+ "units": 17,
+ "datum": "NAD83 degrees as published, written unchanged",
+ "is_not": "assessment units outline the formations USGS assessed for undiscovered oil and gas, not the structural basins; a point outside every unit can lie in the basin, and nothing here says what resources lie under a parcel"
+}

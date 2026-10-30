@@ -8937,6 +8937,19 @@ check(_dl1.startswith("disposal wells: nearest RRC-mapped injection/disposal wel
 _dl2 = _slg.LINES["disposal_wells"]({"location.lat": 31.0, "location.lon": -100.0})
 check(_dl2.startswith("disposal wells: no RRC-mapped injection or disposal well point within 5 mi of the centroid (RRC public viewer, read 2026-09-16)") and _slg.LINES["disposal_wells"]({}) is None,
       f"none within the radius is said as none within it; no coordinates is no line: {_dl2}")
+# Which spot sets a well's distance (round 4, step 33): RRC maps 417 wells at more than one spot, a median 305 m apart.
+# A well's nearest spot sets it: the well counts within a mile, or two, when any of its spots does, and the nearest well
+# is measured to its nearest spot. Here one well has spots 0.8 and 1.5 mi north, the other 1.7 and 2.6 mi south.
+with open(os.path.join(_dptmp, "multi_spot.json"), "w", encoding="utf-8") as fh:
+    _jdp.dump({"meta": {"retrieved": "2026-10-30"}, "wells": [{"api": "10000001", "kind": "injection", "lat": 31.01161, "lon": -100.0},
+                                                             {"api": "10000001", "kind": "injection", "lat": 31.02177, "lon": -100.0},
+                                                             {"api": "10000002", "kind": "injection", "lat": 30.97532, "lon": -100.0},
+                                                             {"api": "10000002", "kind": "injection", "lat": 30.96226, "lon": -100.0}]}, fh)
+_dp.PATH = os.path.join(_dptmp, "multi_spot.json"); _dp.reload()
+_dh3 = _dp.nearby(31.0, -100.0)
+check(_dh3["nearest"]["well"]["api"] == "10000001" and abs(_dh3["nearest"]["m"] - 0.8 * 1609.344) < 15 and _dh3["within_1mi"] == 1 and _dh3["within_2mi"] == 2,
+      f"a well's nearest spot sets its distance: the nearest well is measured to its nearer spot (0.8 mi, not 1.5), and a well "
+      f"counts within a mile, or two, when any of its spots does (the second well's 1.7-mi spot, not its 2.6): {_dh3}")
 _dp.PATH = _dp_path; _dp.reload()
 if os.path.exists(_dp_path):
     check(_dp.meta().get("wells", 0) >= 40000 and (_dp.nearby(31.42, -103.49) or {}).get("nearest") and _dp.nearby(31.42, -103.49)["within_2mi"] >= 1,
@@ -11149,10 +11162,10 @@ if os.path.exists(_dlh):
     check(_gcc["gauges"] == len(_gcS) == len(_gcR) == 549 and {x["no"] for x in _gcS} == _gcflow and [x["no"] for x in _gcS] == sorted(_gcflow) and [x["no"] for x in _gcR] == [x["no"] for x in _gcS]
           and _gcc["with_a_daily_value_this_water_year"] == sum(1 for x in _gcS if x["latest"]) == 512 and _gcc["latest_within_7_days"] == sum(1 for x in _gcS if x["latest"] and x["latest"]["days_before_retrieval"] <= 7) == 510
           and _gcc["with_a_percentile_table"] == sum(1 for x in _gcS if x["percentile_series"]) == 549 and _gcc["classed"] == sum(1 for x in _gcS if x["latest"] and x["latest"].get("class")) == 509
-          and _gcc["by_class"] == {"much below normal": 51, "below normal": 125, "normal": 301, "above normal": 32} and sum(_gcc["by_class"].values()) == _gcc["classed"]
-          and _gcc["latest_provisional"] == 512 and _gcc["latest_zero"] == sum(1 for x in _gcS if x["latest"] and x["latest"]["cfs"] == 0) == 115
-          and _gcc["daily_values"] == sum(len(r["daily"]["dates"]) for r in _gcR if r["daily"]) == 14257 and _gcc["percentile_days"] == sum(len(r["percentiles_by_day"]) for r in _gcR if r["percentiles_by_day"]) == 200932
-          and _gcm["latest_dates"] == ["2026-10-05", "2026-10-29"] and _gcm["water_year_start"] == "2026-10-01" and _gcm["window_days"] == 30 and _gcm["retention"].startswith("none needed") and "not a forecast" in _gcm["is_not"],
+          and _gcc["by_class"] == {"much below normal": 50, "below normal": 109, "normal": 307, "above normal": 43} and sum(_gcc["by_class"].values()) == _gcc["classed"]
+          and _gcc["latest_provisional"] == 512 and _gcc["latest_zero"] == sum(1 for x in _gcS if x["latest"] and x["latest"]["cfs"] == 0) == 104
+          and _gcc["daily_values"] == sum(len(r["daily"]["dates"]) for r in _gcR if r["daily"]) == 14749 and _gcc["percentile_days"] == sum(len(r["percentiles_by_day"]) for r in _gcR if r["percentiles_by_day"]) == 200932
+          and _gcm["latest_dates"] == ["2026-10-05", "2026-10-30"] and _gcm["water_year_start"] == "2026-10-01" and _gcm["window_days"] == 30 and _gcm["retention"].startswith("none needed") and "not a forecast" in _gcm["is_not"],
           f"the gauge-conditions store: the gauge store's {_gcc['gauges']} flow sites, {_gcc['with_a_daily_value_this_water_year']} with a daily mean since the water year began ({_gcc['latest_within_7_days']} within a week of the read), {_gcc['classed']} classed for their latest day — {_gcc['by_class']['much below normal']} much below normal, {_gcc['by_class']['below normal']} below, {_gcc['by_class']['normal']} normal, {_gcc['by_class']['above normal']} above; {_gcc['daily_values']:,} daily values, {_gcc['percentile_days']:,} percentile-days; the facts and rows files on the same sites in the same order")
     _gck = _gcm["checks"]
     check(_gck["latest_collection_agrees"] == 512 and _gck["latest_collection_later_than_pull"] == 0 and _gck["latest_collection_absent"] == 1 and _gck["no_daily_value_this_water_year"] == 37 and _gck["no_percentile_table"] == 0
@@ -11164,16 +11177,16 @@ if os.path.exists(_dlh):
           and all(x["latest"] is None or not x["latest"].get("class") or (x["latest"]["between"][0] in (None, "p10", "p25", "p75") and x["latest"]["between"][1] in (None, "p10", "p25", "p75")) for x in _gcS),
           "  every site's latest day agrees with the latest-daily collection (the one absent from it named), 36 of the 37 silent gauges carry their last value from before the water year (the thirty-seventh, 08097000, is the one the latest-daily collection lacks), dates sorted and unique from the water year's first day, arrays aligned, every percentile table 365 or 366 days (a site without a February 29 row publishes 365) on flow_stats' own series, no 90th percentile anywhere and the classes bounded by the 10th, 25th and 75th")
     _gkv, _gau = _gcby["08166200"], _gcby["08158000"]
-    check(_gkv["name"].startswith("Guadalupe Rv at Kerrville") and _gkv["latest"]["date"] == "2026-10-28" and _gkv["latest"]["cfs"] == 33.6 and _gkv["latest"]["approval"] == "P" and _gkv["latest"]["class"] == "below normal" and _gkv["latest"]["between"] == ["p10", "p25"]
-          and _gkv["latest"]["percentiles"]["p10"] == 30.0 and _gkv["latest"]["percentiles"]["p25"] == 40.0 and _gkv["latest"]["percentiles"]["p50"] == 74.0 and _gkv["latest"]["years_behind_the_day"] == 40 and _gkv["latest"]["days_before_retrieval"] == 1
-          and _gkv["window"]["days_with_a_value"] == 28 and _gkv["window"]["days_compared"] == 28 and _gkv["window"]["days_below_p10"] == 0 and round(_gkv["window"]["mean_cfs"], 1) == 78.9 and round(_gkv["window"]["typical_mean_of_daily_medians_cfs"], 1) == 64.2
-          and _gkv["water_year"]["days_with_a_value"] == _gkv["water_year"]["days_elapsed"] == 28 and round(_gkv["water_year"]["mean_cfs"]) == 79 and _gkv["water_year"]["low"] == {"cfs": 30.5, "date": "2026-10-18"} and _gkv["water_year"]["high"] == {"cfs": 387.0, "date": "2026-10-01"}
-          and _gau["latest"]["cfs"] == 267.0 and _gau["latest"]["class"] == "normal" and _gau["latest"]["percentiles"] == {"p05": 46.0, "p10": 79.0, "p25": 172.0, "p50": 381.0, "p75": 1600.0, "p95": 6820.0} and _gau["latest"]["years_behind_the_day"] == 128
-          and round(_gau["window"]["mean_cfs"]) == 386 and round(_gau["water_year"]["mean_cfs"]) == 386 and _gau["water_year"]["low"] == {"cfs": 230.0, "date": "2026-10-18"} and _gau["water_year"]["high"] == {"cfs": 1110.0, "date": "2026-10-01"},
-          "  the Guadalupe at Kerrville: 33.6 cfs on 2026-10-28, below normal for the date between the 10th (30) and 25th (40) percentiles over 40 years, the 28 days since the water year began averaging 78.9 against 64.2 for the same dates' medians, the water year's 28 days peaking at 387 cfs on 1 October; the Colorado at Austin 267 cfs, normal, 128 years behind the day")
+    check(_gkv["name"].startswith("Guadalupe Rv at Kerrville") and _gkv["latest"]["date"] == "2026-10-29" and _gkv["latest"]["cfs"] == 85.2 and _gkv["latest"]["approval"] == "P" and _gkv["latest"]["class"] == "normal" and _gkv["latest"]["between"] == ["p25", "p75"]
+          and _gkv["latest"]["percentiles"]["p10"] == 26.0 and _gkv["latest"]["percentiles"]["p25"] == 35.0 and _gkv["latest"]["percentiles"]["p50"] == 73.0 and _gkv["latest"]["percentiles"]["p75"] == 113.0 and _gkv["latest"]["years_behind_the_day"] == 40 and _gkv["latest"]["days_before_retrieval"] == 1
+          and _gkv["window"]["days_with_a_value"] == 29 and _gkv["window"]["days_compared"] == 29 and _gkv["window"]["days_below_p10"] == 0 and round(_gkv["window"]["mean_cfs"], 1) == 79.1 and round(_gkv["window"]["typical_mean_of_daily_medians_cfs"], 1) == 64.5
+          and _gkv["water_year"]["days_with_a_value"] == _gkv["water_year"]["days_elapsed"] == 29 and round(_gkv["water_year"]["mean_cfs"]) == 79 and _gkv["water_year"]["low"] == {"cfs": 30.5, "date": "2026-10-18"} and _gkv["water_year"]["high"] == {"cfs": 387.0, "date": "2026-10-01"}
+          and _gau["latest"]["cfs"] == 287.0 and _gau["latest"]["class"] == "normal" and _gau["latest"]["percentiles"] == {"p05": 44.0, "p10": 72.0, "p25": 149.0, "p50": 396.0, "p75": 1460.0, "p95": 6450.0} and _gau["latest"]["years_behind_the_day"] == 128
+          and round(_gau["window"]["mean_cfs"]) == 382 and round(_gau["water_year"]["mean_cfs"]) == 382 and _gau["water_year"]["low"] == {"cfs": 230.0, "date": "2026-10-18"} and _gau["water_year"]["high"] == {"cfs": 1110.0, "date": "2026-10-01"},
+          "  the Guadalupe at Kerrville: 85.2 cfs on 2026-10-29, normal for the date between the 25th (35) and 75th (113) percentiles over 40 years, the 29 days since the water year began averaging 79.1 against 64.5 for the same dates' medians, the water year's 29 days peaking at 387 cfs on 1 October; the Colorado at Austin 287 cfs, normal, 128 years behind the day (re-read at USGS NWIS on 2026-10-30, daily values and day-of-year statistics)")
     _gcrd = _gcm.get("retrieved") or "undated"
     _gckc = _gcd.clause("08166200")
-    check(_gckc.startswith("; the latest daily mean at the gauge 33.6 cfs on 28 October 2026 (provisional): below normal for the date by USGS WaterWatch's classes — between the 10th (30 cfs) and 25th (40 cfs) percentiles, the median for the date 74 cfs (USGS's percentiles for 28 October over 40 years); the 28 days to 28 October averaged 78.9 cfs against 64.2 cfs for the same dates' medians; 0 of 28 below the date's 10th percentile; the water year since 1 October 2026 (28 of 28 days with a value) averaged 78.9 cfs, lowest 30.5 cfs (18 October 2026) and highest 387 cfs (1 October 2026) — the measured flow at the gauge on those days, provisional values open to USGS's revision, a class against the site's own record and not a forecast, and not water available to this parcel")
+    check(_gckc.startswith("; the latest daily mean at the gauge 85.2 cfs on 29 October 2026 (provisional): normal for the date by USGS WaterWatch's classes — between the 25th (35 cfs) and 75th (113 cfs) percentiles, the median for the date 73 cfs (USGS's percentiles for 29 October over 40 years); the 29 days to 29 October averaged 79.1 cfs against 64.5 cfs for the same dates' medians; 0 of 29 below the date's 10th percentile; the water year since 1 October 2026 (29 of 29 days with a value) averaged 79.1 cfs, lowest 30.5 cfs (18 October 2026) and highest 387 cfs (1 October 2026) — the measured flow at the gauge on those days, provisional values open to USGS's revision, a class against the site's own record and not a forecast, and not water available to this parcel")
           and _gckc.endswith(f"(USGS daily values and day-of-year statistics, read {_gcrd})")
           and _gcd.clause(next(x["no"] for x in _gcS if not x["latest"])).startswith("; no daily mean published at this gauge since the water year began on 1 October 2026 — its last daily value ")
           and "much below normal for the date by USGS WaterWatch's classes — below the 10th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("class") == "much below normal" and not x["latest"].get("below_p05")))
@@ -11183,7 +11196,7 @@ if os.path.exists(_dlh):
           and _gcd.clause("00000000") == "" and _gcd.clause(None) == "",
           "  the clause: Kerrville's latest day, class, percentiles, 30-day and water-year figures in the line's words; a silent gauge's last value; a much-below-normal day under the 10th, and one under the 5th; a day whose 10th percentile USGS never published says so; above normal above the 75th; an unknown site is silent")
     _gcgl = _slg.LINES["gauge"]({"location.lat": 30.05, "location.lon": -99.15, "parcel.stream_name": "Guadalupe River"}) or ""
-    check("day-of-year discharge statistics for the gauge" in _gcgl and _gcgl.index("day-of-year discharge statistics") < _gcgl.index("; the latest daily mean at the gauge 33.6 cfs on 28 October 2026") < _gcgl.index("(USGS NWIS, read ") < _gcgl.index("NWS flood stages"),
+    check("day-of-year discharge statistics for the gauge" in _gcgl and _gcgl.index("day-of-year discharge statistics") < _gcgl.index("; the latest daily mean at the gauge 85.2 cfs on 29 October 2026") < _gcgl.index("(USGS NWIS, read ") < _gcgl.index("NWS flood stages"),
           "  the gauge line: the latest day follows the day-of-year statistics and precedes the line's own source note and the NWS stages")
     # Batch 33 fixtures: WaterWatch's classes at the boundaries and with an unpublished 10th, the percentile table's series choice, a daily fold with a repeated date and a second series, a refused unit, the summary on synthetic days.
     _gcday = {"p05": 1.0, "p10": 2.0, "p25": 4.0, "p50": 6.0, "p75": 8.0, "p95": 20.0}
@@ -15296,6 +15309,20 @@ if os.path.exists(_fresh_decl):
           f"a closed archive is never stale, only superseded ({len(_oneoff)} of them)")
     check(all(r["superseded_by"] for r in _oneoff),
           "and every one names what would supersede it")
+    # --as-of looks ahead for deadlines (round 4, step 30): the statuses as they will stand on a date, with the stores
+    # as they are, writing nothing, because both outputs describe today.
+    import contextlib as _ctxwf, io as _iowf                      # noqa: E402
+    _wfout = [p for p in (_wf.OUT, _wf.DOC) if os.path.exists(p)]
+    _wfm = [os.path.getmtime(p) for p in _wfout]
+    with _ctxwf.redirect_stdout(_iowf.StringIO()) as _wfso:
+        _wfa = _wf.main(["--as-of", "2099-01-01"])
+        _wfb = _wf.main(["--check", "--as-of", "2099-01-01"])
+    _wf2099 = {r["store"]: r["status"] for r in _wf.rows(today=_wdt.date(2099, 1, 1))[0]}
+    check(_wfa == 0 and _wfb == 1 and [os.path.getmtime(p) for p in _wfout] == _wfm
+          and "as of 2099-01-01" in _wfso.getvalue() and "STALE: " in _wfso.getvalue()
+          and all(_wf2099[r["store"]] == "STALE" for r in _frs if r["status"] in ("FRESH", "DUE") and r["recheck_days"]),
+          "--as-of reports the statuses on a later date without writing either output, every store now FRESH or DUE is "
+          "STALE by 2099, and --check fails on it")
     _undec = [r for r in _frs if r["basis"] == "undeclared"]
     # NO_DATE and MISSING are the more specific findings and win over the
     # cadence label; FRESH is the one an undeclared source must never be.
@@ -25083,6 +25110,160 @@ check(_slg.LINES["oil_gas_wellbores"]({"location.lat": 30.27, "location.lon": -9
 check("oil_gas_wellbores" in _pso.OILGAS_KEYS and _pso.clean_text(_wbl) is None,
       "  and leaves the developer presentation, by key and by sentence")
 
+# ---------------------------------------------------------------- the Commission's orphan list
+# Round 4, step 34.5: RRC's monthly "Orphan Wells with Delinquent P-5 Greater Than 12 Months", read by API number, district,
+# county, months and position only — the operator, lease, well and field columns are stepped over unread — with its NAD27
+# positions moved to NAD83 and checked against the Commission's bottom spots (build_orphan_wells.py, orphanwells.py).
+print("orphan wells")
+import tempfile as _owtf                                                  # noqa: E402
+import zipfile as _owzip                                                  # noqa: E402
+import openpyxl as _owxl                                                  # noqa: E402
+import gzip as _owgz                                                      # noqa: E402
+import numpy as _ownp                                                     # noqa: E402
+import yaml as _owyaml                                                    # noqa: E402
+import build_orphan_wells as _bow                                         # noqa: E402
+import orphanwells as _oww                                                # noqa: E402
+_owd = _owtf.mkdtemp()
+_owhdr = ["DISTRICT_NAME", "API", "OPERATOR_NAME", "LEASE_NAME", "OPERATOR_NO", "LEASE_ID", "WELL_NO", "FIELD_NAME",
+          "COUNTY_NAME", "CALC_MONTHS_P5_INACT", "latitude", "longitude"]
+
+
+def _owlist(rows, name="orphanwells-test.zip"):
+    """A zip holding one workbook in the list's layout; every name cell carries a probe string the store must not hold."""
+    wb = _owxl.Workbook()
+    ws = wb.active
+    ws.title = "Public Orphan Well List"
+    ws.append(_owhdr)
+    for i, (dist, api, cty, months, lat, lon) in enumerate(rows):
+        ws.append([dist, api, f"NAMEPROBE-OP-{i}", f"NAMEPROBE-LEASE-{i}", f"NAMEPROBE-{i}1", f"NAMEPROBE-{i}2",
+                   f"NAMEPROBE-WELL-{i}", f"NAMEPROBE-FIELD-{i}", cty, months, lat, lon])
+    xp = os.path.join(_owd, "Orphan Well List Test.xlsx")
+    wb.save(xp)
+    zp = os.path.join(_owd, name)
+    with _owzip.ZipFile(zp, "w") as z:
+        z.write(xp, os.path.basename(xp))
+    return zp
+
+
+_owrows = [("08", "38999901", "REEVES", 20, "31.83000000", "-103.93000000"),       # 1.1 km north of the test point
+           ("08", "38999902", "REEVES", 40, "31.84500000", "-103.93000000"),       # 2.8 km: inside 2 mi
+           ("08", "38999903", "REEVES", 60, "31.87500000", "-103.93000000"),       # 6.1 km: inside 5 mi
+           ("08", "38999904", "REEVES", 80, None, None),                           # listed with no position
+           ("8A", "16599901", "GAINES", 15, "32.70000000", "-102.60000000")]
+_owzp = _owlist(_owrows)
+_owcols, _owsheet = _bow.read_list(_owzp)
+check(set(_owcols) == {"api", "district", "county", "months", "lat", "lon"} and "NAMEPROBE" not in json.dumps(_owcols)
+      and _owsheet["stepped_over"] == sorted(["OPERATOR_NAME", "LEASE_NAME", "OPERATOR_NO", "LEASE_ID", "WELL_NO", "FIELD_NAME"]),
+      "the orphan list is read by its six kept columns, each on its own: no operator, lease, well or field cell is read, and "
+      "the columns stepped over are named")
+_owrec = _bow.records(_owcols)
+_owmove = _bow._metres(31.83, -103.93, _owrec[0]["lat"], _owrec[0]["lon"])
+check(20 < _owmove < 60 and _owrec[3]["lat"] is None and _owrec[3]["months"] == 80 and _owrec[4]["county"] == "GAINES",
+      f"  its NAD27 positions are moved to NAD83 ({_owmove:.0f} m in Reeves County), and a well with no position is kept unplaced")
+try:
+    _bow.records({**_owcols, "api": ["38999901"] * len(_owcols["api"])})
+    _owdup = False
+except SystemExit:
+    _owdup = True
+check(_owdup, "  an API number listed twice stops the build rather than being counted twice")
+# (Fixture API numbers none of the Commission's wellbores carry, so the W-3 join finds nothing for them.)
+# The datum check: bottom spots where the moved points lie pass; bottom spots where the listed points lie refuse.
+_owspots = os.path.join(_owd, "wellbores.json.gz")
+
+
+def _owwellbores(points):
+    with _owgz.open(_owspots, "wt", encoding="utf-8") as fh:
+        json.dump({"meta": {}, "api": [int(a) for a, _y, _x in points], "lat": [round(y * 1e5) for _a, y, x in points],
+                   "lon": [round(x * 1e5) for _a, _y, x in points], "w3": [0] * len(points), "csg": [0] * len(points),
+                   "toc": [0] * len(points), "td": [0] * len(points)}, fh)
+
+
+_owwellbores([(r["api"], r["lat"], r["lon"]) for r in _owrec if r["lat"] is not None])
+_owchk = _bow.datum_check(_owrec, _owcols, _owspots)
+check(_owchk["matched"] == 4 and _owchk["median_m_moved"] < 2 < 20 < _owchk["median_m_as_listed"],
+      f"  the build measures the moved and the listed positions against the Commission's NAD83 bottom spots ({_owchk})")
+_owout = os.path.join(_owd, "orphan_wells.json.gz")
+_owb0 = _bow.BOTTOM_SPOTS
+_bow.BOTTOM_SPOTS = _owspots
+_owm = _bow.build({"zip": _owzp, "url": "https://example.invalid/orphanwells-test.zip", "page_updated": "2026-10-01"}, _owout)
+_owwellbores([(a, float(y), float(x)) for _d, a, _c, _m, y, x in _owrows if y])
+try:
+    _bow.build({"zip": _owzp, "url": None, "page_updated": None}, os.path.join(_owd, "refused.json.gz"))
+    _owref = False
+except SystemExit:
+    _owref = True
+_bow.BOTTOM_SPOTS = _owb0
+_owstore = json.load(_owgz.open(_owout, "rt", encoding="utf-8"))
+check(_owm["wells"] == 5 and _owm["placed"] == 4 and _owm["unplaced"] == 1 and _owm["by_district"] == {"08": 4, "8A": 1}
+      and set(_owstore) == {"meta", "api", "lat", "lon", "months", "county", "district"} and "NAMEPROBE" not in json.dumps(_owstore)
+      and _owref and not os.path.exists(os.path.join(_owd, "refused.json.gz")),
+      "  the store holds one record a well and nothing of a name, and a list whose positions no longer read as NAD27 is "
+      "refused before anything is written")
+_owpage = ('<p>Excel <a href="/media/abc/orphanwells-09-26.zip">version</a></p><p>This page was last updated on: '
+           'Thursday, October 1, 2026</p>')
+check(_bow.find_download(_owpage) == ("https://www.rrc.texas.gov/media/abc/orphanwells-09-26.zip", "2026-10-01"),
+      "  the page's one zip is found by its link, whatever month it is named for, with the page's own date")
+try:
+    _bow.find_download(_owpage + '<a href="/media/x/other.zip">x</a>')
+    _owtwo = False
+except SystemExit:
+    _owtwo = True
+check(_owtwo, "  and a page linking two zips stops the build rather than guessing")
+# The line, over the test store: rings, the county's count, the W-3 join and the absences.
+_owp0 = _oww.PATH
+_oww.PATH = _owout
+_oww.reload()
+_owhit = _oww.nearby(31.82, -103.93)
+_owl = _slg.LINES["orphan_wells"]({"location.lat": 31.82, "location.lon": -103.93, "parcel.county": "Reeves"})
+check(_owhit["within"] == {1: 1, 2: 2, 5: 3} and _owhit["nearest"]["well"]["api"] == "38999901"
+      and _oww.county_count("Reeves") == (4, 1) and _oww.county_count("Kendall") == (0, 0),
+      "  the line counts the listed wells within 1, 2 and 5 mi by API number, and the county's own count with those unplaced")
+check(_owl.startswith("orphan wells: the nearest well on the Railroad Commission's orphan list lies ")
+      and "(API 42-389-99901, its operator's P-5 inactive 20 months by RRC's count)" in _owl
+      and "1 within 1 mi, 2 within 2 mi and 3 within 5 mi" in _owl
+      and "the list places 4 in Reeves County, 1 of them without a position" in _owl
+      and "page updated 2026-10-01" in _owl and "inactive at least 12 months" in _owl
+      and "the list gives no plugging date" in _owl and "nearness is not a finding about the parcel's groundwater" in _owl,
+      "  and says the nearest by API number with RRC's count of months, the rings, the county, the list's date and its "
+      "definition, and what a listed well is not")
+_owfar = _slg.LINES["orphan_wells"]({"location.lat": 29.95, "location.lon": -98.85, "parcel.county": "Kendall"})
+check(_owfar.startswith("orphan wells: none of the Railroad Commission's listed orphaned wells lies within 5 mi of the "
+                        "centroid in Kendall County; the list places none in Kendall County")
+      and _slg.LINES["orphan_wells"]({}) is None,
+      "  an absence within 5 mi is said as one, and the line is silent only without a point")
+_owgap = _slg.LINES["orphan_wells"]({"location.lat": 32.70, "location.lon": -102.65, "parcel.county": "Gaines"})
+check("listed in" not in _owgap and "none within 1 mi, 0 within 2 mi" not in _owgap and "none within 2 mi, 1 within 5 mi" in _owgap,
+      "  rings left empty read as none, not as zero")
+_owg2 = _slg.LINES["orphan_wells"]({"location.lat": 32.70, "location.lon": -102.65, "parcel.county": "Yoakum"})
+check("(API 42-165-99901, listed in Gaines County," in _owg2, "  and a nearest well in another county says the county listed")
+_oww.PATH = _owp0
+_oww.reload()
+# The W-3 join reads the Commission's plugging records by API number from the wellbore store, where it is held.
+if _wbc and len(_wbc["api"]):
+    _owi = int(_ownp.nonzero((_wbc["api"] > 0) & (_wbc["w3"] > 0))[0][0])
+    _owj = int(_ownp.nonzero((_wbc["api"] > 0) & (_wbc["w3"] == 0))[0][0])
+    _owa, _owb = f"{int(_wbc['api'][_owi]):08d}", f"{int(_wbc['api'][_owj]):08d}"
+    check(_oww.plugging_reports([_owa, _owb]) == {_owa: int(_wbc["w3"][_owi])},
+          "  a W-3 on file is found by API number with its year, and a well with none has none")
+check("orphan_wells" in _pso.OILGAS_KEYS and _pso.clean_text(_owl) is None,
+      "  and the line leaves the developer presentation, by key and by sentence")
+import oilfieldlens as _owlz                                              # noqa: E402
+_owlens = {r[0]: r for part in _owlz.PARTS for r in part[3]}
+check("orphan_wells" in _owlens and "data/water/orphan_wells.json.gz" in _owlens["orphan_wells"][2],
+      "  the oilfield lens reads it in its disposal part, with the store it reads")
+_owfr = _owyaml.safe_load(open(os.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))["stores"].get("orphan_wells.json.gz") or {}
+_owgy = _owyaml.safe_load(open(os.path.join(_REPO, "data", "water", "gaps.yaml"), encoding="utf-8"))["datasets"].get("orphan_wells") or {}
+check(_owfr.get("basis") == "source states" and _owfr.get("recheck_days") == 45
+      and _owfr.get("builder") == "python3 platform/bulk/build_orphan_wells.py" and _owgy.get("state") == "MEASURE",
+      "  the store is declared with RRC's monthly cadence, and its county count as a finding, not coverage")
+if os.path.exists(_owp0):
+    _owreal = _oww.meta()
+    check(_owreal.get("version") == "orphan-1" and _owreal["placed"] + _owreal["unplaced"] == _owreal["wells"] > 10_000
+          and _owreal["columns_stepped_over"] == sorted(["OPERATOR_NAME", "LEASE_NAME", "OPERATOR_NO", "LEASE_ID", "WELL_NO", "FIELD_NAME"])
+          and (_owreal.get("datum_check") or {}).get("median_m_moved", 99) < 10 < (_owreal.get("datum_check") or {}).get("median_m_as_listed", 0),
+          f"the held list: {_owreal.get('wells'):,} wells, {_owreal.get('unplaced'):,} without a position, its positions "
+          f"{(_owreal.get('datum_check') or {}).get('median_m_moved')} m from the Commission's bottom spots once moved")
+
 # ---------------------------------------------------------------- the usable-water bound from surface casing
 # platform/docs/oilfield-water-new-sources.md §9 and the next-steps plan's step 4: each well's surface-casing shoe, read
 # from RRC-Wellbore Casing for wells completed since 2014, and Statewide Rule 13's reading of it — the protection depth
@@ -25395,7 +25576,8 @@ with _ffzip.ZipFile(_ffz, "a") as _zz:
     _zz.writestr("readme csv.txt", "FRACFOCUS DATA DICTIONARY")
 _ffsha = _ffh.sha256(open(_ffz, "rb").read()).hexdigest()
 _ffexport = _wdt.date(*_ffzip.ZipFile(_ffz).getinfo("DisclosureList_1.csv").date_time[:3]).isoformat()
-_ffdoc = _bff.build(_ffz, "2026-11-02")
+# No RRC locations here, so every flagged job stays flagged; placement by API number is checked on its own below.
+_ffdoc = _bff.build(_ffz, "2026-11-02", rrc_points=os.path.join(_ffd, "no-rrc-locations.json.gz"))
 _ffm = _ffdoc["meta"]
 _ffj = {j[0]: dict(zip(_ffm["fields"], j)) for j in _ffdoc["jobs"]}
 _ffc = _ffm["counts"]
@@ -25422,6 +25604,36 @@ check(_ffj["4238912351"]["off_county_mi"] == 0.0 and _ffj["4238912351"]["county"
       and _ffm["placement"].get("filed_county_not_the_api_county") == 2 and "both the county filed with it and the county its API number codes" in _ffm["placement_rule"],
       f"  a point within a mile of either county the job names is measured from — a county typed wrong, or an API number "
       f"coding one far off — and each kind is counted ({_ffm['placement']})")
+# Round 4, step 34.1: a job its own point leaves unmeasured is placed by the Railroad Commission's location for its API
+# number, where that lies inside, or within a mile of, a county it names; FracFocus's own point is kept beside it.
+_ffrrc = os.path.join(_ffd, "rrc_locations.json.gz")
+with _ffgz.open(_ffrrc, "wt", encoding="utf-8") as _fh:
+    json.dump({"meta": {}, "api": [38912347, 38912353, 38912354, 38912356],
+               "lat": [3186000, 3202000, 3181000, 3182000], "lon": [-10390000, -10237000, -10391000, -10393000],
+               "shoe": [0, 0, 0, 0], "year": [2015] * 4, "surface_point": [1, 1, 0, 1]}, _fh)
+_ffpj = {"a": {"api10": "4238912347", "county": "Reeves", "lat": 32.02, "lon": -102.37, "off_county_mi": 30.0, "place_conflict": None},
+         "b": {"api10": "4238912353", "county": "Reeves", "lat": 32.02, "lon": -102.37, "off_county_mi": 30.0, "place_conflict": None},
+         "c": {"api10": "4238912354", "county": "Reeves", "lat": 31.80, "lon": -103.90, "off_county_mi": 0.0, "place_conflict": True},
+         "d": {"api10": "4238912355", "county": "Reeves", "lat": 32.02, "lon": -102.37, "off_county_mi": 30.0, "place_conflict": None},
+         "e": {"api10": "4238912356", "county": "Reeves", "lat": 31.83, "lon": -103.93, "off_county_mi": 0.0, "place_conflict": None}}
+_ffpc, _ffpby, _ffpread = _bff.place_by_api(_ffpj, _ffrrc)
+check(_ffpj["a"].get("placed_by") == "rrc_api" and (_ffpj["a"]["lat"], _ffpj["a"]["lon"]) == (31.86, -103.9)
+      and (_ffpj["a"]["ff_lat"], _ffpj["a"]["ff_lon"]) == (32.02, -102.37) and _ffpj["a"]["off_county_mi"] == 30.0
+      and _ffpj["c"].get("placed_by") == "rrc_api" and _ffpj["c"]["place_conflict"] is True,
+      "a job placed more than a mile outside both its counties, or by copies a mile apart, is placed by the Railroad "
+      "Commission's location for its API number, with FracFocus's own point and distance kept beside it")
+check(not _ffpj["b"].get("placed_by") and (_ffpj["b"]["lat"], _ffpj["b"]["lon"]) == (32.02, -102.37) and not _ffpj["d"].get("placed_by")
+      and not _ffpj["e"].get("placed_by") and (_ffpj["e"]["lat"], _ffpj["e"]["lon"]) == (31.83, -103.93)
+      and dict(_ffpc) == {"placed_by_rrc_location": 2, "rrc_location_outside_too": 1, "no_rrc_location_held": 1}
+      and dict(_ffpby) == {"Reeves": 2} and _ffpread["held"] and _ffpread["wells"] == 4,
+      f"  but not where RRC's location lies outside its counties too, or none is held; a job its own point places is left as "
+      f"it is, and each outcome is counted ({dict(_ffpc)})")
+_ffdoc2 = _bff.build(_ffz, "2026-11-02", rrc_points=_ffrrc)
+_ffj2 = {j[0]: dict(zip(_ffdoc2["meta"]["fields"], j)) for j in _ffdoc2["jobs"]}
+check(_ffj2["4238912347"]["placed_by"] == "rrc_api" and _ffdoc2["meta"]["placed_by_api"] == {"placed_by_rrc_location": 1}
+      and _ffdoc2["meta"]["placed_by_api_by_county"] == {"Reeves": 1} and "placed_by 'rrc_api'" in _ffdoc2["meta"]["placement_rule"]
+      and _ffm["placed_by_api"] == {"rrc_locations_not_held": 1} and _ffm["rrc_locations"]["held"] is False,
+      "  the build records how many were placed so, by county, and says so when no RRC locations are held")
 check(abs(_ffj["4238912351"]["lat"] - 31.60) < 1e-9 and abs(_ffj["4238912351"]["lon"] + 103.70) < 1e-9 and "WGS84" in _ffm["datum_rule"],
       "  a WGS84 point is taken as filed, as NAD83")
 check(not any(j.startswith("35") for j in _ffj) and _ffc.get("rows") == 12,
@@ -25484,6 +25696,20 @@ check("where the water came from, as 1 of the 3 jobs within 10 mi filed on FracF
 check("credit: FracFocus Chemical Disclosure Registry" in _ffl and "as downloaded 2026-11-02" in _ffl
       and "not water available, not a measured quality, and not water this parcel holds" in _ffl,
       "  credited to FracFocus, dated by the download, and saying what a disclosure is not")
+# The same jobs with the flagged one placed by RRC's location for its API number, 2.8 mi from the centroid: counted, and said.
+_ffout2 = os.path.join(_ffd, "fracfocus_placed.json.gz")
+with _ffgz.open(_ffout2, "wt", encoding="utf-8") as _fh:
+    json.dump(_ffdoc2, _fh)
+_ffr.PATH = _ffout2
+_ffr.reload()
+_ffl2 = _slg.LINES["frac_activity"]({"location.lat": 31.82, "location.lon": -103.93, "parcel.county": "Reeves"}) or ""
+check(_ffl2.startswith("frac jobs: 4 hydraulic fracturing jobs disclosed to FracFocus within 5 mi of the centroid and 5 within 10 mi")
+      and "1 of the jobs within 10 mi is placed by the Railroad Commission's location for its API number, FracFocus's own point "
+          "lying more than 1 mi outside both counties named or its copies more than 1 mi apart" in _ffl2
+      and "more in Reeves County is placed more than" not in _ffl2,
+      "  a job placed by RRC's location for its API number is measured from it, and the line says how many are")
+_ffr.PATH = _ffout
+_ffr.reload()
 check(_slg.LINES["frac_activity"]({"location.lat": 29.76, "location.lon": -95.37, "parcel.county": "Harris"}) is None
       and _slg.LINES["frac_activity"]({}) is None,
       "  and is silent where no job lies within 10 mi")
@@ -25502,7 +25728,7 @@ check(_fffr.get("basis") == "source states" and "5 days a week" in (_fffr.get("b
       "the store is declared with FracFocus's own cadence, so its absence reads MISSING rather than nothing")
 if os.path.exists(_ffpath):
     _ffrm = _ffr.meta()
-    check(_ffrm.get("version") == "fracfocus-tx-3" and _re.fullmatch(r"[0-9a-f]{64}", (_ffrm.get("source_of_record") or {}).get("sha256") or "")
+    check(_ffrm.get("version") == "fracfocus-tx-4" and _re.fullmatch(r"[0-9a-f]{64}", (_ffrm.get("source_of_record") or {}).get("sha256") or "")
           and "FracFocus" in (_ffrm.get("credit") or ""),
           f"  and the store built from the real download carries its source of record ({(_ffrm.get('counts') or {}).get('jobs')} jobs)")
 else:
@@ -25775,6 +26001,23 @@ _olpromise = _re.compile(r"(?i)\bavailab|\bguarant|\bassur|\bsecured?\b|\bbuyers
 check(not any(_olpromise.search(w) for w in _olown)
       and all(x in _olz.IS_NOT for x in ("not water available", "not a permit", "not a buyer", "no part of the Readiness Water score")),
       "no part, reach, silence or label promises water, a permit or a buyer, and the lens says it is none of them")
+# Round 4, step 34.4: the basin label, from USGS's assessment units for the Midland and Delaware Basins — said as
+# assessment units, the outlines of assessed formations, never as the structural basin.
+_olb = {n: lz.get("basin") or {} for n, lz in _olr.items()}
+check(_olb["reeves_orla"].get("basin") == "Delaware Basin" and _olb["martin_stanton"].get("basin") == "Midland Basin"
+      and _olb["reagan_midland_basin"].get("basin") == "Midland Basin" and _olb["pecos_fort_stockton"].get("basin") is None
+      and _olb["kendall_hill_country"].get("basin") is None,
+      "the lens carries a basin label: Orla inside the Delaware Basin's assessment units, Stanton and Reagan inside the Midland "
+      f"Basin's, Fort Stockton and the Hill Country inside neither ({ {n: b.get('basin') for n, b in _olb.items()} })")
+check(all("not the structural basin" in b["label"] or "not the basins" in b["label"] for b in _olb.values())
+      and "does not place the parcel outside either basin" in _olb["pecos_fort_stockton"]["label"]
+      and not any(_olpromise.search(b["label"]) for b in _olb.values()),
+      "  and every label says the units outline assessed formations, not the basin; outside them is not outside the basin")
+_olaum = json.load(open(os.path.join(_REPO, "data", "overlays", "permian_aus.meta.json"), encoding="utf-8"))
+check(_olaum.get("units") == 17 and [r["units"] for r in _olaum["releases"]] == [6, 11]
+      and all("doi.org/10.5066/" in r["citation"] for r in _olaum["releases"]) and "not the structural basins" in _olaum["is_not"],
+      "  the units are USGS's two releases as published, six for the Midland Basin's Wolfcamp and eleven for the Delaware's, "
+      "each cited by its DOI")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

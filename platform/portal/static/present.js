@@ -46,7 +46,7 @@
     frac_activity: 'Frac jobs (FracFocus)', oilfield_demand: 'Oilfield demand (TWDB mining water)', disposal_wells: 'Disposal wells',
     daily_injection: 'Daily injection (TexNet)',
     swd_screen: 'Disposal-site screen (RRC Permian)', seismic_response_area: 'Seismic response area (RRC)', seismicity: 'Earthquakes',
-    oil_gas_wellbores: 'Oil and gas wellbores (RRC)', usable_water_bound: 'Usable-water bound (RRC casing)', produced_water_chemistry: 'Produced-water chemistry (USGS)',
+    oil_gas_wellbores: 'Oil and gas wellbores (RRC)', orphan_wells: 'Orphan wells (RRC list)', usable_water_bound: 'Usable-water bound (RRC casing)', produced_water_chemistry: 'Produced-water chemistry (USGS)',
     produced_water_permits: 'Produced-water discharge applications (TCEQ)', oilfield_water_quality: 'Oilfield water quality'};
   const lensRead = f => !f.read ? 'undated' : f.read === f.read_last ? `read ${f.read}` : `read ${f.read} to ${f.read_last}`;
   const lensCard = s => {
@@ -56,7 +56,7 @@
       ${p.facts.map(f => `<tr><td><b>${esc(LENS_ROW[f.row] || f.row.replace(/_/g, ' '))}</b></td><td>${esc(f.reach)}</td><td>${f.text ? esc(f.text) : `<span class="mute">Nothing on record — ${esc(f.silence || '')}</span>`}</td><td class="nowrap">${esc(lensRead(f))}</td></tr>`).join('')}
       </tbody></table></div>${(p.not_held || []).map(n => `<p class="small mute" style="margin:4px 0 0">${esc(n)}</p>`).join('')}</div>`;
     return `<section class="card" id="lensCard" aria-labelledby="lensH"><h2 id="lensH" style="margin:0 0 4px">Oilfield lens</h2>
-      <p class="small mute" style="margin:0 0 6px">${esc(z.district ? `Groundwater district: ${z.district} (${z.district_from}).` : z.district_from === 'unknown' ? '' : `No groundwater conservation district (${z.district_from}).`)} Each fact is the row's own sentence, with the reach it measures over and when its sources were read. These are ${esc(z.is_not || '')}.</p>
+      <p class="small mute" style="margin:0 0 6px">${esc(z.district ? `Groundwater district: ${z.district} (${z.district_from}).` : z.district_from === 'unknown' ? '' : `No groundwater conservation district (${z.district_from}).`)}${esc(z.basin && z.basin.label ? ` Basin: ${z.basin.label}.` : '')} Each fact is the row's own sentence, with the reach it measures over and when its sources were read. These are ${esc(z.is_not || '')}.</p>
       ${(z.parts || []).map(part).join('')}</section>`;
   };
   const css = document.createElement('style'); css.textContent = `

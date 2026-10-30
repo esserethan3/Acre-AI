@@ -253,6 +253,20 @@ stores:
       database itself; parameters.json is the analyte dictionary the chemistry
       stores read their units and detection limits through, and well_summary.json
       is the per-well roll-up. Owner, driller and remark columns are never kept.
+  overlays/permian_aus.meta.json:
+    source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016) and Delaware Basin Wolfcamp Shale and Bone Spring (2018), ScienceBase data releases"
+    one_off: true
+    superseded_by: >-
+      a new USGS assessment of the Permian Basin Province's continuous resources,
+      published as a new data release; an assessment's units do not change once
+      released
+    basis: source states
+    builder: "python3 platform/bulk/build_permian_aus.py"
+    also_files:
+      - overlays/permian_aus.geojson
+    note: >-
+      Seventeen units read by the oilfield lens for its basin label, which says
+      they outline assessed formations, not the basins.
   mag/mag.meta.json:
     source: "TWDB modeled available groundwater by county (2021 joint planning summaries)"
     one_off: true
@@ -582,6 +596,16 @@ stores:
     basis_note: "the portal recorded rows updated 2026-10-22 (bottom location) and in late October 2026 (plugging and casing) when read on 2026-10-29"
     recheck_days: 90
     builder: "python3 platform/bulk/build_rrc_wellbores.py"
+  orphan_wells.json.gz:
+    source: Railroad Commission of Texas — Orphan Wells with Delinquent P-5 Greater Than 12 Months, the Excel list linked from its page
+    source_cadence: "monthly: the page offers the list 'for the current month'"
+    basis: source states
+    basis_note: "the page, read 2026-10-30: 'Excel version of the entire list of orphan wells for the current month is available for download as a zip file'; it was last updated 2026-10-01 and linked orphanwells-09-26.zip, holding 'Orphan Well List August.xlsx'"
+    recheck_days: 45
+    builder: "python3 platform/bulk/build_orphan_wells.py"
+    note: >-
+      Checks its positions against rrc_wellbores.json.gz's bottom spots for the
+      same API numbers, so rebuild that store first when both are due.
   npdes_sics.json:
     source: US EPA ECHO — NPDES_SICS.csv inside npdes_downloads.zip (the ICIS-NPDES national dataset), Texas rows
     source_cadence: weekly

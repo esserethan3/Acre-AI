@@ -1,16 +1,16 @@
 {
  "meta": {
   "version": "plan-reviews-1",
-  "built": "2026-09-30",
-  "retrieved": "2026-09-30",
+  "built": "2026-10-30",
+  "retrieved": "2026-10-30",
   "source": "TCEQ Water District Database — List Documents by Type: WATER SYSTEM PLAN REVIEW, and the PTR Plan Review Report",
   "source_url": "https://www14.tceq.texas.gov/iwud/document/index.cfm?fuseaction=listdocumentsbytype&Command=LIST",
-  "pending_report_date": "2026-09-29",
+  "pending_report_date": "2026-10-30",
   "systems": 16,
-  "documents": 913,
-  "chains": 851,
-  "pending_for_these_systems": 8,
-  "pending_statewide": 379,
+  "documents": 920,
+  "chains": 858,
+  "pending_for_these_systems": 11,
+  "pending_statewide": 366,
   "coverage": {
    "TX0150018": {
     "jumped_to": "SAN ANTONIO WATER SYSTEM",
@@ -27,20 +27,20 @@
    "TX0460001": {
     "jumped_to": "NEW BRAUNFELS UTILITIES",
     "listing_pages": 3,
-    "documents": 142,
-    "rows_listed": 142
+    "documents": 143,
+    "rows_listed": 143
    },
    "TX0460019": {
     "jumped_to": "CLWSC CANYON LAKE SHORES",
     "listing_pages": 2,
-    "documents": 83,
-    "rows_listed": 83
+    "documents": 85,
+    "rows_listed": 85
    },
    "TX0460172": {
     "jumped_to": "SJWTX TRIPLE PEAK PLANT",
     "listing_pages": 2,
-    "documents": 82,
-    "rows_listed": 82
+    "documents": 83,
+    "rows_listed": 83
    },
    "TX0460202": {
     "jumped_to": "ELM RIDGE WATER",
@@ -57,8 +57,8 @@
    "TX0460246": {
     "jumped_to": "SJWTX GLENWOOD SUBDIVISION",
     "listing_pages": 1,
-    "documents": 6,
-    "rows_listed": 6
+    "documents": 8,
+    "rows_listed": 8
    },
    "TX0460250": {
     "jumped_to": "ROCKWALL RANCH SUBDIVISION",
@@ -99,8 +99,8 @@
    "TX1300033": {
     "jumped_to": "KENDALL WEST UTILITY",
     "listing_pages": 1,
-    "documents": 18,
-    "rows_listed": 18
+    "documents": 19,
+    "rows_listed": 19
    },
    "TX1330001": {
     "jumped_to": "CITY OF KERRVILLE",
@@ -110,8 +110,8 @@
    }
   },
   "problems": [],
-  "raw_files": 941,
-  "raw_sha256": "dd4a096ef12479bb024bb703576c4a4eb22c1a580f20e0ba5c224ba2c0ad0847",
+  "raw_files": 948,
+  "raw_sha256": "e8f1027a01c89032b2191243bb8c6b7aa9c0c5609578d19a51e037a0f2cf22e6",
   "scope": "the PWS IDs of the providers with curated charges in provider_costs.yaml plus the extra pilot systems named in the builder — not statewide",
   "codes": "review type and status codes are TCEQ's; their legend is not published with the record, so they are carried raw",
   "not": "a plan review is TCEQ checking a design before it is built: not a capacity figure, not what is built or in service, not available connections, and not an approval to serve any tract; sizes are kept only where a description states one, as the size of a submitted design"
@@ -6501,6 +6501,30 @@
    ],
    "documents": [
     {
+     "doc_id": "503889",
+     "pwsid": "TX0460001",
+     "site": "NEW BRAUNFELS UTILITIES",
+     "log": "P-10132026-105",
+     "description": "MORNINGSIDE PRESSURE ZONE WATER LINE",
+     "reference_logs": [],
+     "review_type_code": "31",
+     "status_code": null,
+     "document_status": "Plans Picked up for Review",
+     "received": "2026-10-13",
+     "final_action": null,
+     "pe_cover_letter": "2026-10-13",
+     "reviewer_assigned": "2026-10-13",
+     "letterhead": null,
+     "construction_started": null,
+     "construction_finished": null,
+     "proposed_tanks_pumps": "0",
+     "wastewater_review_needed": null,
+     "stated_sizes": [],
+     "description_words": [
+      "distribution system"
+     ]
+    },
+    {
      "doc_id": "501883",
      "pwsid": "TX0460001",
      "site": "NEW BRAUNFELS UTILITIES",
@@ -9910,7 +9934,7 @@
      ]
     }
    ],
-   "chains": 126,
+   "chains": 127,
    "chain_members": [
     [
      "353427",
@@ -9954,8 +9978,16 @@
     ]
    ],
    "first_received": "1998-09-22",
-   "last_received": "2026-08-17",
+   "last_received": "2026-10-13",
    "pending": [
+    {
+     "system": "NEW BRAUNFELS UTILITIES",
+     "pwsid": "TX0460001",
+     "log": "P-10132026-105",
+     "reviewer": "CHRISTIAN GUY",
+     "received": "2026-10-13",
+     "estimated_review": "Dec 12, 2026"
+    },
     {
      "system": "NEW BRAUNFELS UTILITIES",
      "pwsid": "TX0460001",
@@ -9973,6 +10005,54 @@
    ],
    "documents": [
     {
+     "doc_id": "503482",
+     "pwsid": "TX0460019",
+     "site": "CLWSC CANYON LAKE SHORES",
+     "log": "P-10012026-009",
+     "description": "PARK SHORES WTP HYPOCHLORITE SYSTEM",
+     "reference_logs": [],
+     "review_type_code": "5",
+     "status_code": null,
+     "document_status": "Plans Picked up for Review",
+     "received": "2026-10-01",
+     "final_action": null,
+     "pe_cover_letter": "2026-09-30",
+     "reviewer_assigned": "2026-10-01",
+     "letterhead": null,
+     "construction_started": null,
+     "construction_finished": null,
+     "proposed_tanks_pumps": "0",
+     "wastewater_review_needed": null,
+     "stated_sizes": [],
+     "description_words": [
+      "plant"
+     ]
+    },
+    {
+     "doc_id": "503453",
+     "pwsid": "TX0460019",
+     "site": "CLWSC CANYON LAKE SHORES",
+     "log": "P-09302026-191",
+     "description": "CHLORINE BOOSTER ENHANCEMENTS",
+     "reference_logs": [],
+     "review_type_code": "5",
+     "status_code": null,
+     "document_status": "Plans Picked up for Review",
+     "received": "2026-09-30",
+     "final_action": null,
+     "pe_cover_letter": "2026-09-30",
+     "reviewer_assigned": "2026-09-30",
+     "letterhead": null,
+     "construction_started": null,
+     "construction_finished": null,
+     "proposed_tanks_pumps": "0",
+     "wastewater_review_needed": null,
+     "stated_sizes": [],
+     "description_words": [
+      "pump station"
+     ]
+    },
+    {
      "doc_id": "502534",
      "pwsid": "TX0460019",
      "site": "CLWSC CANYON LAKE SHORES",
@@ -9980,13 +10060,13 @@
      "description": "COAGULANT CHANGE REQUEST",
      "reference_logs": [],
      "review_type_code": "31",
-     "status_code": null,
-     "document_status": "Plans Picked up for Review",
+     "status_code": "A",
+     "document_status": "Review Completed",
      "received": "2026-09-01",
-     "final_action": null,
+     "final_action": "2026-09-30",
      "pe_cover_letter": "2026-09-01",
      "reviewer_assigned": "2026-09-01",
-     "letterhead": null,
+     "letterhead": "2026-09-30",
      "construction_started": null,
      "construction_finished": null,
      "proposed_tanks_pumps": "0",
@@ -11995,7 +12075,7 @@
      "description_words": []
     }
    ],
-   "chains": 76,
+   "chains": 78,
    "chain_members": [
     [
      "479689",
@@ -12027,15 +12107,23 @@
     ]
    ],
    "first_received": "2001-06-29",
-   "last_received": "2026-09-01",
+   "last_received": "2026-10-01",
    "pending": [
     {
      "system": "CLWSC CANYON LAKE SHORES",
      "pwsid": "TX0460019",
-     "log": "P-09012026-010",
-     "reviewer": "CHRISTIAN GUY",
-     "received": "2026-09-01",
-     "estimated_review": "Oct 31, 2026"
+     "log": "P-10012026-009",
+     "reviewer": "ASMEROM RUSSOM",
+     "received": "2026-10-01",
+     "estimated_review": "Nov 30, 2026"
+    },
+    {
+     "system": "CLWSC CANYON LAKE SHORES",
+     "pwsid": "TX0460019",
+     "log": "P-09302026-191",
+     "reviewer": "NAJIB LOODIN",
+     "received": "2026-09-30",
+     "estimated_review": "Nov 29, 2026"
     }
    ]
   },
@@ -12045,6 +12133,28 @@
     "SJWTX TRIPLE PEAK PLANT"
    ],
    "documents": [
+    {
+     "doc_id": "504415",
+     "pwsid": "TX0460172",
+     "site": "SJWTX TRIPLE PEAK PLANT",
+     "log": "P-10282026-206",
+     "description": "AS-BUILT WELLS E2 AND W4 COMPLETION",
+     "reference_logs": [],
+     "review_type_code": "2A",
+     "status_code": null,
+     "document_status": "Plans Not Picked Up",
+     "received": "2026-10-28",
+     "final_action": null,
+     "pe_cover_letter": "2026-10-27",
+     "reviewer_assigned": null,
+     "letterhead": null,
+     "construction_started": null,
+     "construction_finished": null,
+     "proposed_tanks_pumps": "0",
+     "wastewater_review_needed": null,
+     "stated_sizes": [],
+     "description_words": []
+    },
     {
      "doc_id": "502476",
      "pwsid": "TX0460172",
@@ -13993,7 +14103,7 @@
      "description_words": []
     }
    ],
-   "chains": 76,
+   "chains": 77,
    "chain_members": [
     [
      "499763",
@@ -14018,8 +14128,16 @@
     ]
    ],
    "first_received": "1996-05-21",
-   "last_received": "2026-09-01",
+   "last_received": "2026-10-28",
    "pending": [
+    {
+     "system": "SJWTX TRIPLE PEAK PLANT",
+     "pwsid": "TX0460172",
+     "log": "P-10282026-206",
+     "reviewer": "NOT YET ASSIGNED",
+     "received": "2026-10-28",
+     "estimated_review": "Dec 27, 2026"
+    },
     {
      "system": "SJWTX TRIPLE PEAK PLANT",
      "pwsid": "TX0460172",
@@ -14164,6 +14282,53 @@
    ],
    "documents": [
     {
+     "doc_id": "504273",
+     "pwsid": "TX0460246",
+     "site": "SJWTX GLENWOOD SUBDIVISION",
+     "log": "P-10232026-189",
+     "description": "BLANCO RD PUMP STATION IMPROVEMENTS PH.2",
+     "reference_logs": [],
+     "review_type_code": "4C",
+     "status_code": null,
+     "document_status": "Plans Picked up for Review",
+     "received": "2026-10-23",
+     "final_action": null,
+     "pe_cover_letter": "2026-10-21",
+     "reviewer_assigned": "2026-10-23",
+     "letterhead": null,
+     "construction_started": null,
+     "construction_finished": null,
+     "proposed_tanks_pumps": "0",
+     "wastewater_review_needed": null,
+     "stated_sizes": [],
+     "description_words": [
+      "pump station",
+      "subdivision unit or phase"
+     ]
+    },
+    {
+     "doc_id": "503452",
+     "pwsid": "TX0460246",
+     "site": "SJWTX GLENWOOD SUBDIVISION",
+     "log": "P-09302026-190",
+     "description": "CHLORINE BOOSTING ENHANCEMENTS",
+     "reference_logs": [],
+     "review_type_code": "5",
+     "status_code": null,
+     "document_status": "Plans Picked up for Review",
+     "received": "2026-09-30",
+     "final_action": null,
+     "pe_cover_letter": "2026-09-30",
+     "reviewer_assigned": "2026-09-30",
+     "letterhead": null,
+     "construction_started": null,
+     "construction_finished": null,
+     "proposed_tanks_pumps": "0",
+     "wastewater_review_needed": null,
+     "stated_sizes": [],
+     "description_words": []
+    },
+    {
      "doc_id": "499745",
      "pwsid": "TX0460246",
      "site": "SJWTX GLENWOOD SUBDIVISION",
@@ -14307,11 +14472,28 @@
      ]
     }
    ],
-   "chains": 6,
+   "chains": 8,
    "chain_members": [],
    "first_received": "1998-08-25",
-   "last_received": "2026-05-22",
-   "pending": []
+   "last_received": "2026-10-23",
+   "pending": [
+    {
+     "system": "SJWTX GLENWOOD SUBDIVISION",
+     "pwsid": "TX0460246",
+     "log": "P-10232026-189",
+     "reviewer": "ROSA YAYA BEAS",
+     "received": "2026-10-23",
+     "estimated_review": "Dec 22, 2026"
+    },
+    {
+     "system": "SJWTX GLENWOOD SUBDIVISION",
+     "pwsid": "TX0460246",
+     "log": "P-09302026-190",
+     "reviewer": "NAJIB LOODIN",
+     "received": "2026-09-30",
+     "estimated_review": "Nov 29, 2026"
+    }
+   ]
   },
   "TX0460250": {
    "name_used": "ROCKWALL RANCH SUBDIVISION",
@@ -20057,10 +20239,10 @@
      "description": "ESPERANZA PHASE 3I",
      "reference_logs": [],
      "review_type_code": "31",
-     "status_code": null,
-     "document_status": "Plans Picked up for Review",
+     "status_code": "AK",
+     "document_status": "Review Completed",
      "received": "2026-09-23",
-     "final_action": null,
+     "final_action": "2026-09-29",
      "pe_cover_letter": "2026-09-22",
      "reviewer_assigned": "2026-09-23",
      "letterhead": null,
@@ -21089,16 +21271,7 @@
    ],
    "first_received": "1993-07-29",
    "last_received": "2026-09-23",
-   "pending": [
-    {
-     "system": "CITY OF BOERNE",
-     "pwsid": "TX1300001",
-     "log": "P-09232026-141",
-     "reviewer": "CHRISTIAN GUY",
-     "received": "2026-09-23",
-     "estimated_review": "Nov 22, 2026"
-    }
-   ]
+   "pending": []
   },
   "TX1300033": {
    "name_used": "KENDALL WEST UTILITY",
@@ -21107,6 +21280,28 @@
    ],
    "documents": [
     {
+     "doc_id": "503708",
+     "pwsid": "TX1300033",
+     "site": "KENDALL WEST UTILITY",
+     "log": "P-10072026-063",
+     "description": "85% CAPACITY REPORT",
+     "reference_logs": [],
+     "review_type_code": "17A",
+     "status_code": null,
+     "document_status": "Plans Picked up for Review",
+     "received": "2026-10-07",
+     "final_action": null,
+     "pe_cover_letter": "2026-10-07",
+     "reviewer_assigned": "2026-10-07",
+     "letterhead": null,
+     "construction_started": null,
+     "construction_finished": null,
+     "proposed_tanks_pumps": "0",
+     "wastewater_review_needed": null,
+     "stated_sizes": [],
+     "description_words": []
+    },
+    {
      "doc_id": "503020",
      "pwsid": "TX1300033",
      "site": "KENDALL WEST UTILITY",
@@ -21114,10 +21309,10 @@
      "description": "RANGER CREEK STANDPIPE REHABILITATION",
      "reference_logs": [],
      "review_type_code": "3F",
-     "status_code": null,
-     "document_status": "Plans Picked up for Review",
+     "status_code": "CA",
+     "document_status": "Review Completed",
      "received": "2026-09-18",
-     "final_action": null,
+     "final_action": "2026-10-16",
      "pe_cover_letter": "2026-09-18",
      "reviewer_assigned": "2026-09-18",
      "letterhead": null,
@@ -21138,10 +21333,10 @@
      "description": "JOHNS ROAD GST TANK MIXER UPGRADES",
      "reference_logs": [],
      "review_type_code": "3F",
-     "status_code": null,
-     "document_status": "Plans Picked up for Review",
+     "status_code": "CA",
+     "document_status": "Review Completed",
      "received": "2026-09-02",
-     "final_action": null,
+     "final_action": "2026-10-28",
      "pe_cover_letter": "2026-09-01",
      "reviewer_assigned": "2026-09-02",
      "letterhead": null,
@@ -21534,26 +21729,18 @@
      ]
     }
    ],
-   "chains": 18,
+   "chains": 19,
    "chain_members": [],
    "first_received": "1994-05-10",
-   "last_received": "2026-09-18",
+   "last_received": "2026-10-07",
    "pending": [
     {
      "system": "KENDALL WEST UTILITY",
      "pwsid": "TX1300033",
-     "log": "P-09182026-124",
-     "reviewer": "ROSA YAYA BEAS",
-     "received": "2026-09-18",
-     "estimated_review": "Nov 17, 2026"
-    },
-    {
-     "system": "KENDALL WEST UTILITY",
-     "pwsid": "TX1300033",
-     "log": "P-09022026-016",
-     "reviewer": "ASMEROM RUSSOM",
-     "received": "2026-09-02",
-     "estimated_review": "Nov 01, 2026"
+     "log": "P-10072026-063",
+     "reviewer": "RICHARD JIANG",
+     "received": "2026-10-07",
+     "estimated_review": "Dec 06, 2026"
     }
    ]
   },

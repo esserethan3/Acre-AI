@@ -72,6 +72,7 @@ import texnetinjection                                                    # noqa
 import seismicity                                                         # noqa: E402
 import uic                                                                # noqa: E402
 import wellbores                                                          # noqa: E402
+import orphanwells                                                        # noqa: E402
 import surfacecasing                                                      # noqa: E402
 import protectiondepths                                                   # noqa: E402
 import swdscreen                                                          # noqa: E402
@@ -3230,8 +3231,9 @@ def frac_activity_line(r: dict) -> str | None:
     FracFocus's own categories), and the latest job, from Texas jobs built
     out of FracFocus's download (kept unaltered as the source of record) and
     credited to FracFocus, a job disclosed more than once counted once, and
-    measured from only where its point lies within a mile of the county filed
-    with it or the county its API number codes. A
+    measured from where its point lies within a mile of the county filed with
+    it or the county its API number codes, else from the Railroad Commission's
+    location for its API number where that does (the line says how many). A
     disclosure is what an operator reported pumping into one well, and a
     water source the category it chose — not water available, not a measured
     quality. Silent where no job lies within 10 mi, or before the download is
@@ -3289,6 +3291,21 @@ def oil_gas_wellbores_line(r: dict) -> str | None:
     report filed, not plugs or cement found sound. Silent where none lies
     within 1 mi."""
     return wellbores.clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def orphan_wells_line(r: dict) -> str | None:
+    """Wells on the Railroad Commission's monthly orphan list near the
+    centroid (orphanwells.py over data/water/orphan_wells.json.gz, read at
+    render time from location.lat, location.lon; the county from
+    parcel.county): the nearest one with its API number and the months RRC
+    counts its operator's P-5 inactive, whether the Commission's tables hold
+    a W-3 plugging report for it (data/water/rrc_wellbores.json.gz), how many
+    lie within 1, 2 and 5 mi, and how many the list places in the county.
+    The list's own definition is said; a listed well is not one found
+    leaking or scheduled for plugging, and nearness is not a finding about
+    the parcel's groundwater. Says an absence within 5 mi as one; silent
+    only without a point or the store."""
+    return orphanwells.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
 
 
 def usable_water_bound_line(r: dict) -> str | None:
@@ -3740,6 +3757,7 @@ LINES = {
     "seismic_response_area": seismic_response_area_line,
     "swd_screen": swd_screen_line,
     "oil_gas_wellbores": oil_gas_wellbores_line,
+    "orphan_wells": orphan_wells_line,
     "usable_water_bound": usable_water_bound_line,
     "groundwater_model": gam_line,
     "streams": streams_line,

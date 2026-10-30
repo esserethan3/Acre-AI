@@ -9,9 +9,11 @@
               measured from
 
 WHERE A JOB IS. A job names its county twice: the county filed with the disclosure and the county its API number codes.
-Only a job whose point lies inside, or within a mile of, either of them, and whose copies agree on its place within a
-mile, is measured from; any other disagrees with its own records in a way that cannot be settled from them (the store's
-meta.placement and meta.counts.place_conflicts count them).
+A job whose point lies inside, or within a mile of, either of them, and whose copies agree on its place within a mile, is
+measured from its own point. Any other is measured from the Railroad Commission's location for its API number where that
+lies inside, or within a mile of, either county (placed_by "rrc_api", FracFocus's own point kept beside it), and the row
+says how many of its jobs are; the rest disagree with their own records in a way the records cannot settle, and are
+counted, never measured from (the store's meta.placement, meta.placed_by_api and meta.counts.place_conflicts).
 
 THE ACRE-FEET ARE A FLOOR. A job that states no base-water volume adds nothing to the total, and the row says how many
 there are: 14,520 of the 122,084 Texas jobs in the download of 2026-10-29, 13,890 of them on FracFocus's first form
@@ -54,9 +56,14 @@ def _load():
     m = d.get("meta") or {}
     fields = m.get("fields") or []
     rows = [dict(zip(fields, j)) for j in d.get("jobs") or []]
-    placed = [j for j in rows if j.get("lat") is not None and j.get("lon") is not None and not j.get("place_conflict")
-              and j.get("off_county_mi") is not None and j["off_county_mi"] <= CONFLICT_MI]
+    placed = [j for j in rows if j.get("lat") is not None and j.get("lon") is not None and _measured(j)]
     return m, rows, placed, grid(placed)
+
+
+def _measured(j: dict) -> bool:
+    """Placed by RRC's location for its API number, or by its own point inside or within a mile of a county it names."""
+    return j.get("placed_by") == "rrc_api" or (not j.get("place_conflict") and j.get("off_county_mi") is not None
+                                               and j["off_county_mi"] <= CONFLICT_MI)
 
 
 def reload() -> None:
@@ -93,7 +100,7 @@ def nearby(lat, lon) -> dict | None:
     hits = within(placed, g, lat, lon, RADIUS_M)
     out = {"n_5": sum(1 for _i, d in hits if d < NEAR_M), "n_10": len(hits), "by_year": {}, "first_year": None,
            "last_year": None, "with_water": 0, "water_gal": 0.0, "median_gal": None, "latest": None, "conflicts": 0,
-           "form4": 0, "sourced": 0, "sources": {}}
+           "form4": 0, "sourced": 0, "sources": {}, "by_rrc": 0}
     if not hits:
         return out
     jobs = [(placed[i], d) for i, d in hits]
@@ -105,6 +112,7 @@ def nearby(lat, lon) -> dict | None:
     out["with_water"], out["water_gal"] = len(gal), float(sum(gal))
     out["median_gal"] = statistics.median(gal) if gal else None
     out["conflicts"] = sum(1 for j, _d in jobs if j.get("volume_conflict"))
+    out["by_rrc"] = sum(1 for j, _d in jobs if j.get("placed_by") == "rrc_api")
     # where the water came from, weighted by each job's volume: a job states its categories' percents, not their gallons
     out["form4"] = sum(1 for j, _d in jobs if str(j.get("ff_version") or "") == "4")
     sourced = [j for j, _d in jobs if j.get("sources") and j.get("water_gal")]
@@ -119,13 +127,13 @@ def nearby(lat, lon) -> dict | None:
 
 
 def county_unplaced(county) -> int:
-    """How many of the jobs filed under the county lie more than a mile outside both it and the county their API number
-    codes, are placed more than a mile apart by their own copies, or could not be placed, and are not measured from."""
+    """How many of the jobs filed under the county are not measured from: their point more than a mile outside both it
+    and the county their API number codes, placed more than a mile apart by their own copies, or not at all, with no
+    location of the Railroad Commission's for their API number inside or within a mile of either county."""
     k = _ckey(county)
     if not k:
         return 0
-    return sum(1 for j in _load()[1] if _ckey(j.get("county")) == k
-               and (j.get("off_county_mi") is None or j["off_county_mi"] > CONFLICT_MI or j.get("place_conflict")))
+    return sum(1 for j in _load()[1] if _ckey(j.get("county")) == k and not _measured(j))
 
 
 def _af(gal: float) -> str:
@@ -167,6 +175,12 @@ def clause(lat, lon, county=None) -> str | None:
                        f"{'it' if rest == 1 else 'them'} out" if rest else ""))
     else:
         bits.append("none of them states a base-water volume")
+    if s["by_rrc"]:
+        one = s["by_rrc"] == 1
+        bits.append(f"{s['by_rrc']:,} of the jobs within 10 mi {'is' if one else 'are'} placed by the Railroad Commission's "
+                    f"location for {'its' if one else 'their'} API number, FracFocus's own point lying more than "
+                    f"{CONFLICT_MI:g} mi outside both counties named or {'its' if one else 'their'} copies more than "
+                    f"{CONFLICT_MI:g} mi apart")
     if s["conflicts"]:
         one = s["conflicts"] == 1
         bits.append(f"{s['conflicts']:,} {'was' if one else 'were'} disclosed more than once with volumes that disagree, "

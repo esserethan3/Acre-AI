@@ -50,7 +50,10 @@ record of the well's county and is measured from. Testing the filed county alone
 neighbouring county (a median 5.4 mi out) while the point sits in the county the API number codes, and testing the API
 county alone would flag 42 whose API number codes a county far off (a median 32 mi) while the point sits in the county
 filed. A job whose copies place it more than a mile apart is also kept, flagged and not measured from (95 Texas jobs, 40
-of them 5 mi or more): which copy is right cannot be told. Positions are read in NAD83: a NAD27 point (89,446 Texas
+of them 5 mi or more): which copy is right cannot be told. Since round 4 (2026-10-30) either kind is measured from the
+Railroad Commission's location for its API number where that lies inside, or within a mile of, a county the job names
+(surface_casing.json.gz: the surface hole of a horizontal or directional well from RRC's GIS viewer, a vertical well's
+bottom spot), marked placed_by "rrc_api" with FracFocus's own point kept beside it; the rest stay unmeasured. Positions are read in NAD83: a NAD27 point (89,446 Texas
 disclosures, 5 spelled "Nad27") is moved by pyproj's EPSG:4267 to 4269 transform; NAD83 (32,205) and WGS84 (2,144) are
 taken as filed, WGS84 standing within about 1-1.5 m of NAD83 in Texas, the size of the five-decimal rounding. A disclosure table
 must carry every column read here, or the build is refused with the names rather than misread; the ingredient registry
@@ -95,7 +98,10 @@ NEED = ("DisclosureId", "APINumber", "JobStartDate", "JobEndDate", "StateName", 
 OPTIONAL = ("TotalBaseNonWaterVolume", "FFVersion")
 SOURCES = ("DisclosureId", "Description", "Percent")
 FIELDS = ["api10", "api14", "job_start", "job_end", "lat", "lon", "county", "water_gal", "nonwater_gal", "ff_version",
-          "off_county_mi", "copies", "volume_conflict", "place_conflict", "sources"]
+          "off_county_mi", "copies", "volume_conflict", "place_conflict", "sources", "ff_lat", "ff_lon", "placed_by"]
+# The Railroad Commission's location for a well's API number (build_surface_casing.py): the surface hole of a horizontal
+# or directional well from RRC's GIS viewer, a vertical well's bottom spot. It places a job FracFocus's own point cannot.
+RRC_POINTS = os.path.join(ROOT, "data", "water", "surface_casing.json.gz")
 
 
 def _sha(path: str) -> str:
@@ -329,9 +335,58 @@ def place(jobs: dict) -> Counter:
     return c
 
 
-def build(zip_path: str, downloaded: str | None = None) -> dict:
+def _unmeasured(j: dict) -> bool:
+    """A job place() leaves unmeasured for a reason a location could settle: its point more than a mile outside both
+    counties it names, or its copies more than a mile apart."""
+    return j["lat"] is not None and (bool(j["place_conflict"])
+                                     or (j["off_county_mi"] is not None and j["off_county_mi"] > CONFLICT_MI))
+
+
+def place_by_api(jobs: dict, path: str | None = None) -> tuple[Counter, Counter, dict]:
+    """(how each unmeasured job fared, the jobs placed by county named, what was read): each job place() leaves
+    unmeasured is placed instead at the Railroad Commission's location for its API number, where that location lies
+    inside, or within a mile of, either county the job names. FracFocus's own point is kept beside it (ff_lat, ff_lon)
+    and the job is marked placed_by "rrc_api"; off_county_mi stays the distance of FracFocus's point."""
+    path = path or RRC_POINTS
+    c, by = Counter(), Counter()
+    if not os.path.exists(path):
+        c["rrc_locations_not_held"] = sum(1 for j in jobs.values() if _unmeasured(j))
+        return c, by, {"store": os.path.relpath(path, ROOT), "held": False}
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        d = json.load(fh)
+    pts = {f"{a:08d}": (y / 1e5, x / 1e5) for a, y, x in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [])
+           if a and a > 0 and y is not None and x is not None}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import county_shapes                                                   # noqa: E402  (platform/bulk)
+    from build_tx_map import FIPS_NAME                                     # noqa: E402
+    names = {_key(n): n for n in county_shapes.shapes()}
+    by_code = {str(k)[-3:]: v for k, v in FIPS_NAME.items() if v in county_shapes.shapes()}
+    for j in jobs.values():
+        if not _unmeasured(j):
+            continue
+        p = pts.get(str(j["api10"] or "")[2:10])
+        if p is None:
+            c["no_rrc_location_held"] += 1
+            continue
+        named = [k for k in (names.get(_key(j["county"] or "")), by_code.get(str(j["api10"] or "")[2:5])) if k is not None]
+        if not named:
+            c["no_county_to_test"] += 1
+            continue
+        if min(county_shapes.distance_m(k, p[1], p[0]) for k in named) / MILE_M > CONFLICT_MI:
+            c["rrc_location_outside_too"] += 1
+            continue
+        j["ff_lat"], j["ff_lon"] = j["lat"], j["lon"]
+        j["lat"], j["lon"] = round(p[0], 5), round(p[1], 5)
+        j["placed_by"] = "rrc_api"
+        c["placed_by_rrc_location"] += 1
+        by[named[0]] += 1
+    return c, by, {"store": os.path.relpath(path, ROOT), "held": True, "sha256": _sha(path)[:16], "wells": len(pts)}
+
+
+def build(zip_path: str, downloaded: str | None = None, rrc_points: str | None = None) -> dict:
     jobs, counts, tables, export = read_zip(zip_path)
     placed = place(jobs)
+    by_api, by_api_county, rrc_read = place_by_api(jobs, rrc_points)
     rows = sorted(jobs.values(), key=lambda j: (j["county"] or "", j["api10"], j["job_end"] or ""))
     ends = [j["job_end"] for j in rows if j["job_end"]]
     if downloaded:
@@ -340,7 +395,7 @@ def build(zip_path: str, downloaded: str | None = None) -> dict:
         got = _dt.datetime.fromtimestamp(os.path.getmtime(zip_path), _dt.timezone.utc).date().isoformat()
         got_from = "the download's file modification date"
     meta = {
-        "version": "fracfocus-tx-3",
+        "version": "fracfocus-tx-4",
         "credit": CREDIT,
         "source_url": SOURCE_URL,
         "source_of_record": {"file": os.path.relpath(zip_path, ROOT), "bytes": os.path.getsize(zip_path),
@@ -355,6 +410,8 @@ def build(zip_path: str, downloaded: str | None = None) -> dict:
         "job_end_range": [min(ends), max(ends)] if ends else None,
         "built": _dt.date.today().isoformat(),
         "counts": dict(counts), "placement": dict(placed),
+        "placed_by_api": dict(by_api), "placed_by_api_by_county": dict(sorted(by_api_county.items())),
+        "rrc_locations": rrc_read,
         "jobs_with_water": sum(1 for j in rows if j["water_gal"]),
         "tables": tables,
         "dedup_rule": ("one row per well (10-digit API) and job dates, its other disclosures counted and never summed. The "
@@ -365,8 +422,12 @@ def build(zip_path: str, downloaded: str | None = None) -> dict:
         "date_rule": "a job ending after the day FracFocus wrote the export is counted and left out: the date cannot be so",
         "volume_rule": "a zero, blank or unreadable volume is None: no volume disclosed is not none used",
         "placement_rule": (f"a job more than {CONFLICT_MI:g} mi outside both the county filed with it and the county its "
-                           f"API number codes, or whose copies place it more than {CONFLICT_MI:g} mi apart, is kept, flagged "
-                           f"and not measured from; off_county_mi is the distance outside the nearer of the two"),
+                           f"API number codes, or whose copies place it more than {CONFLICT_MI:g} mi apart, is kept and "
+                           f"flagged; it is measured from the Railroad Commission's location for its API number "
+                           f"(surface_casing.json.gz) where that lies inside, or within {CONFLICT_MI:g} mi of, either "
+                           f"county, marked placed_by 'rrc_api' with FracFocus's own point kept as ff_lat and ff_lon, and "
+                           f"otherwise not measured from; off_county_mi is the distance of FracFocus's point outside the "
+                           f"nearer of the two"),
         "datum_rule": ("positions in NAD83: NAD27 moved by pyproj's EPSG:4267 to 4269 transform; NAD83 and WGS84 taken as "
                        "filed (WGS84 within about 1-1.5 m of NAD83 in Texas)"),
         "sources_rule": ("FracFocus 4.0's WaterSource table: each category a disclosure names, in FracFocus's own words, "

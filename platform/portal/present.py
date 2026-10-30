@@ -79,6 +79,8 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          # the Commission's mapped wellbores, plugging and casing records, and the usable-water bound
                          # read from those wells' surface casing
                          "oil_gas_wellbores", "usable_water_bound",
+                         # the wells the Commission lists as orphaned (inactive, the operator's P-5 delinquent)
+                         "orphan_wells",
                          # the frac jobs operators disclosed to FracFocus, and the daily injection operators report to TexNet
                          "frac_activity", "daily_injection"})
 OILGAS = re.compile(
@@ -392,12 +394,20 @@ def checklist(site: dict) -> list[dict]:
 # ------------------------------------------------------------------ the region --
 # The counties a presentation is about, in the order the overview lists them (ACRE_PRESENT_REGION, comma list).
 # Each presentation's defaults (counties, label, smallest tract). The oilfield one is the Permian Basin's Texas counties,
-# without Martin County while its work is paused, and a section of 640 acres.
+# without Martin County while its work is paused, and a section of 640 acres. ACRE_PRESENT_BASIN=eagle-ford gives the
+# oilfield presentation the Eagle Ford instead: the 27 counties the Railroad Commission's Eagle Ford Shale page lists as
+# affected (read 2026-10-30; its "De Witt" and "Dimmitt" are the Census boundaries' DeWitt and Dimmit), so a South Texas
+# tract such as Tilden's has an overview of its own.
 _REGIONS = {"developer": ("Erath,Comanche,Hamilton,Mills,San Saba,Brown,McCulloch,Mason,Menard,Kimble,Kerr,Kendall,Lampasas,Burnet,"
                           "Blanco,Bell,Llano,Gillespie", "Central Texas", 2500),
             "oilfield": ("Reeves,Loving,Ward,Winkler,Culberson,Pecos,Crane,Ector,Andrews,Midland,Upton,Reagan,Glasscock,Howard",
-                         "Permian Basin", 640)}
-_REGION_DEFAULT = _REGIONS["oilfield" if OILFIELD else "developer"]
+                         "Permian Basin", 640),
+            "eagle-ford": ("Atascosa,Bastrop,Bee,Brazos,Burleson,DeWitt,Dimmit,Fayette,Frio,Gonzales,Grimes,Karnes,La Salle,Lavaca,"
+                           "Lee,Leon,Live Oak,Madison,Maverick,McMullen,Milam,Robertson,Walker,Washington,Webb,Wilson,Zavala",
+                           "Eagle Ford", 640)}
+BASIN = (os.environ.get("ACRE_PRESENT_BASIN") or "").strip().lower()
+_REGION_DEFAULT = (_REGIONS["eagle-ford"] if OILFIELD and BASIN == "eagle-ford"
+                   else _REGIONS["oilfield" if OILFIELD else "developer"])
 REGION = [c.strip() for c in (os.environ.get("ACRE_PRESENT_REGION") or _REGION_DEFAULT[0]).split(",") if c.strip()]
 # What the region is called on screen (ACRE_PRESENT_LABEL): the overview's heading and the home page's eyebrow.
 REGION_LABEL = (os.environ.get("ACRE_PRESENT_LABEL") or _REGION_DEFAULT[1]).strip()

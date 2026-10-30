@@ -158,6 +158,8 @@ DATASETS = (   # key, label, store file, how the county is found
      "fracfocus_tx.json.gz", "the county the disclosure names"),
     ("frac_jobs_with_water_sources", "of those, stating where their water came from (FracFocus's 4.0 form, from December 2023)",
      "fracfocus_tx.json.gz", "the county the disclosure names"),
+    ("orphan_wells", "wells on the Railroad Commission's monthly orphan list: inactive at least 12 months, the operator's "
+     "Form P-5 delinquent more than 12", "orphan_wells.json.gz", "the county the list names"),
     ("district_oilfield_rules_read", "counties under a district whose own rules on oilfield water were read by hand into an "
      "oilfield: block (rig supply, frac and production water, registration, metering, export, short-term permits)",
      "district_rules.yaml", "the counties the district directory records for the district"),
@@ -668,6 +670,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("frac_jobs_with_water_sources", n)
     else:
         notes["frac_jobs"] = "store absent"
+    # The Commission's orphan list, by the county it names (its offshore areas name none of the 254).
+    d = _load("orphan_wells.json.gz")
+    if d:
+        for c in d.get("county") or []:
+            add("orphan_wells", cs.named(c))
+    else:
+        notes["orphan_wells"] = "store absent"
     # THE DISTRICTS' OWN RULES ON OILFIELD WATER, read by hand into district_rules.yaml's oilfield: blocks
     # (districtoilfield.py). Counties come from the district directory's mapped boundary, joined on the directory's own
     # rules_key, as for the management plans. A county under a district whose rules were not read for oilfield water is

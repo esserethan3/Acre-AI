@@ -331,6 +331,13 @@ try:
     check("Martin" not in present._REGIONS["oilfield"][0] and present._REGIONS["oilfield"][2] == 640
           and present._REGIONS["developer"][1] == "Central Texas" and present._REGIONS["developer"][2] == 2500,
           "  its default region is the Permian Basin's Texas counties without Martin (paused), its smallest tract a section")
+    # Round 4, step 34.3: the Eagle Ford as a region of its own, so Tilden's tract has an overview.
+    _ef = present._REGIONS["eagle-ford"]
+    _efn = [c for c in _ef[0].split(",")]
+    check(len(_efn) == 27 and "McMullen" in _efn and "Martin" not in _efn and _ef[1:] == ("Eagle Ford", 640)
+          and not [c for c in _efn if c not in present._shapes()],
+          "  ACRE_PRESENT_BASIN=eagle-ford gives it the Eagle Ford: the 27 counties RRC lists as affected, McMullen among them, "
+          f"each a Census county name (unmatched: {[c for c in _efn if c not in present._shapes()]})")
     # A row added to the lens after the page was written (daily injection was) still needs its name on the lens card.
     import re as _re
     import oilfieldlens as _olz
@@ -358,6 +365,19 @@ else:
           + ("" if _oj else " — " + (_or.stderr or _or.stdout)[-600:]))
     check(bool(_oj) and _oj["memo_leads"] and not _oj["memo_says_no_oilgas"],
           "  and its fact memo opens on the lens, without saying oil and gas subjects are left out")
+# The basin is read once, at import, like the mode: the Eagle Ford in the oilfield presentation, and nowhere else.
+_efr = {b: subprocess.run([sys.executable, "-c", "import json, present; print(json.dumps([present.REGION_LABEL, present.REGION]))"],
+                          capture_output=True, text=True, timeout=300, cwd=HERE,
+                          env={**os.environ, "ACRE_PRESENTATION": mode, "ACRE_PRESENT_BASIN": b})
+        for b, mode in (("eagle-ford", "oilfield"), ("", "oilfield"))}
+_efd = subprocess.run([sys.executable, "-c", "import json, present; print(json.dumps([present.REGION_LABEL, present.REGION]))"],
+                      capture_output=True, text=True, timeout=300, cwd=HERE, env={**os.environ, "ACRE_PRESENT_BASIN": "eagle-ford"})
+_efo = {b: json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 and r.stdout.strip() else None for b, r in _efr.items()}
+_efdv = json.loads(_efd.stdout.strip().splitlines()[-1]) if _efd.returncode == 0 and _efd.stdout.strip() else None
+check(_efo["eagle-ford"] and _efo["eagle-ford"][0] == "Eagle Ford" and "McMullen" in _efo["eagle-ford"][1]
+      and _efo[""] and _efo[""][0] == "Permian Basin" and _efdv and _efdv[0] == "Central Texas",
+      "the oilfield mode takes the Eagle Ford when ACRE_PRESENT_BASIN says so, the Permian Basin otherwise, and the developer "
+      f"presentation keeps its own region whatever the basin ({_efo}, {(_efdv or [''])[0]})")
 
 print("all presentation checks passed" if not FAILS else f"{len(FAILS)} FAILED")
 sys.exit(1 if FAILS else 0)

@@ -673,7 +673,8 @@ written apart from it.
   - the ½-mile review and the two-mile list are as RRC's page and template state them;
   - Middle Pecos's 547 confidential rows are counted by use: 66 Rig Supply, 11 Fracking Supply.
 - **The bookkeeping for `daily_injection` and `frac_activity`** is all in place.
-  - freshness: TexNet monthly, rechecked every 30 days; FracFocus five days a week, every 90.
+  - freshness: TexNet monthly, rechecked every 30 days; FracFocus five days a week, rechecked every 30 days by hand on
+    Ethan's computer (step 28; it was 90 until round 3).
   - `site-fields.md`: an entry each, generated from the row's docstring and regenerated on 2026-10-30.
   - `data-rights.md`: a row each.
   - `gaps.yaml`: two NOT_APPLICABLE county columns each. `frac_jobs`'s note is updated for the county rule below.
@@ -898,7 +899,7 @@ the schedule.
 | §9 has a bound or per-well depths | Met by the casing bound, re-read at all eight parcels in step 24. The Full Wellbore file carries per-well depths (`WBFRESH`) and their builder is written (Part B); the store comes in step 27 |
 | BRACS current, and every golden row checked at source | Done (step 24): 112 rows, every figure re-read; the SDR technical tables' next read is due 2026-12-15 |
 | Refreshes scheduled; freshness and golden checks green | Drafted (step 26) and revised after review, awaiting Ethan's approval and the route to `main`; both checks green |
-| CI green on PR #2 | Green: runs 3160–3162 passed on this round's pushes |
+| CI green on PR #2 | Green: runs 3160–3163 passed on this round's pushes |
 | §12 recorded as paused | Done |
 
 ## Round 3, Part B: what RRC's manuals already answer (read 2026-10-30)
@@ -966,6 +967,22 @@ themselves wait for Claude Code on Ethan's computer.
 Each dataset's download link is an `mft.rrc.texas.gov/link/…` address on that page. Steps 27 and 28 are written for
 Claude Code on Ethan's computer, in a clone of the repo on the working branch, with the builders' Python requirements
 and Playwright's Chromium.
+
+## Round 3, section 6: what answers from here (probed 2026-10-30)
+
+The later additions come after step 29. Their sources were tried once from the cloud session, to say which can be
+built here:
+
+| Addition | Address tried | Answer |
+|---|---|---|
+| USGS FracFocus release, as a de-duplication cross-check | ScienceBase item `5f628a3682ce38aaa236459f` | 200. It is "FracFocus Fluid Data for the Permian Basin, New Mexico and Texas, 2009-2019" (published 2020-09-30), so it checks the Permian jobs only, not the state |
+| Basin label (Delaware vs Midland) | EIA's `PermianBasin_Boundary_Structure_EIA.zip`, and its map-layer page | 404 for the file at that address, 503 for the page: not settled. The boundary files' current address is to be found |
+| TexNet High Resolution Catalog | `hirescatalog.texnet.beg.utexas.edu` | no connection |
+| Haul distance to commercial disposal | OpenStreetMap's Overpass API (`overpass-api.de`) | no connection |
+| New Mexico side of the Delaware Basin | the Oil Conservation Division's `ocdimage.emnrd.nm.gov` | 403, refused; not retried |
+
+So only the USGS release can be built from here as things stand. The others wait for another route, or for Ethan's
+computer.
 
 ## Still to do
 

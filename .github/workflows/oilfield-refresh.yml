@@ -1,0 +1,136 @@
+# Scheduled refreshes of the oilfield-water stores, on GitHub's runners (drafted in oilfield-water round 3, step 26; on
+# main since round 5, step 40).
+#
+# Each run checks out the working branch, runs one source's builders through platform/refresh.sh, then two checks: the
+# source's own stores refreshed, and the golden parcels. When the source's stores changed it opens a pull request
+# against the working branch (or updates the one already open for that source) naming the golden rows to re-read by
+# hand. Nothing merges by itself. A failed builder or check fails the run, and the run opens an issue titled
+# "Oilfield refresh failing: SOURCE" (or comments on the open one), which reaches Ethan as the repository's owner
+# whoever GitHub counts as the schedule's author. Refresh jobs never run the full suites.
+#
+# GitHub runs a schedule only from the default branch's copy of this file, so it fires once this file is on main. This
+# file alone is on main (route (a), approved 2026-10-30): each run checks out WORKING_BRANCH, runs platform/refresh.sh
+# from there, and opens its pull requests against it. Once PR #2 merges, WORKING_BRANCH becomes main.
+# Pull requests opened with the workflow's own token start no other workflow, so CI's smoke job does not run on them;
+# the job itself runs the two checks that matter for a store. Merging one into the working branch is an ordinary push,
+# and starts that branch's own pull request's smoke job. Settings → Actions → General → "Allow GitHub Actions to create
+# and approve pull requests" must be on for the pull request step.
+#
+# By hand, on Ethan's computer, not here: RRC drilling permits, Full Wellbore and W-10/G-10 (round 5, step 47), and
+# FracFocus (step 48) — RRC's bulk server and FracFocus's file host refuse automated clients.
+name: oilfield refresh
+
+on:
+  schedule:
+    - cron: "17 11 * * *"           # daily: earthquakes (USGS ComCat, TexNet's located events among them)
+    - cron: "41 12 3 * *"           # monthly, the 3rd: TexNet daily injection (rolls the twelve-month window)
+    - cron: "29 13 6 * *"           # monthly, the 6th: RRC open-data UIC and wellbore sets, the injection points and the orphan list
+    - cron: "53 14 * * 2"           # weekly, Tuesday: TCEQ pending TPDES applications
+    - cron: "11 15 9 * *"           # monthly, the 9th: TWDB pumpage and water-use survey (within their 45-day recheck)
+    - cron: "37 15 12 1,4,7,10 *"   # quarterly: BRACS database and map layers
+    - cron: "5 16 15 * *"           # monthly, the 15th: Seismic Response Areas and RRC's disposal documents (change check)
+    - cron: "47 16 18 2,5,8,11 *"   # quarterly: district rulebooks and TWDB's district map (change check)
+    - cron: "23 17 20 1,4,7,10 *"   # quarterly: the SDR technical tables and the supply-well reports (round 4)
+    - cron: "41 17 21 * *"          # monthly, the 21st: EPA ECHO's NPDES SIC table
+    - cron: "59 17 22 2,5,8,11 *"   # quarterly: TCEQ's contamination cases and outfalls
+    - cron: "17 18 23 1,5,9 *"      # every four months: the State Water Plan workbook
+  workflow_dispatch:
+    inputs:
+      source:
+        description: which source to refresh
+        type: choice
+        options: [earthquakes, texnet, rrc, tceq, twdb, bracs, sra, rulebooks, sdr, epa, tceq-quality, swp]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: oilfield-refresh-${{ github.event.schedule || inputs.source }}
+  cancel-in-progress: false
+
+env:
+  WORKING_BRANCH: claude/real-estate-scoring-platform-ncahlg
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60              # the SDR chain runs about 19 minutes; a timeout costs nothing unless a run hangs
+    steps:
+      - name: Which source
+        id: which
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          CHOSEN: ${{ inputs.source }}
+        run: |
+          case "$SCHEDULE" in
+            "17 11 * * *")         s=earthquakes ;;
+            "41 12 3 * *")         s=texnet ;;
+            "29 13 6 * *")         s=rrc ;;
+            "53 14 * * 2")         s=tceq ;;
+            "11 15 9 * *")         s=twdb ;;
+            "37 15 12 1,4,7,10 *") s=bracs ;;
+            "5 16 15 * *")         s=sra ;;
+            "47 16 18 2,5,8,11 *") s=rulebooks ;;
+            "23 17 20 1,4,7,10 *") s=sdr ;;
+            "41 17 21 * *")        s=epa ;;
+            "59 17 22 2,5,8,11 *") s=tceq-quality ;;
+            "17 18 23 1,5,9 *")    s=swp ;;
+            *)                     s="$CHOSEN" ;;
+          esac
+          [ -n "$s" ] || { echo "no source for schedule '$SCHEDULE'" >&2; exit 1; }
+          echo "source=$s" >> "$GITHUB_OUTPUT"
+      # Only what a refresh reads: the code, the water estate the freshness page walks (data/water, gwdb, mag, pws,
+      # wells), the overlays and boundaries the rows and the county coverage read, and data/market for the LODES jobs
+      # table the location rows read in the golden check (every file those three open was logged on 2026-10-30, and
+      # that was the only one outside the first list). sources/ and data/records/, 63% of the repository's bytes, stay
+      # out: the smoke job's full checkout took 46 s on 2026-10-30.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.WORKING_BRANCH }}
+          fetch-depth: 1
+          sparse-checkout: |
+            platform
+            data/water
+            data/gwdb
+            data/mag
+            data/pws
+            data/wells
+            data/overlays
+            data/boundaries
+            data/market
+      - uses: actions/setup-python@v5
+        id: py
+        with:
+          python-version: "3.11"
+      # The installed stack itself, not just pip's downloads: a hit skips the 12-s install.
+      - uses: actions/cache@v4
+        id: stack
+        with:
+          path: ${{ env.pythonLocation }}
+          key: stack-${{ runner.os }}-${{ steps.py.outputs.python-version }}-${{ hashFiles('requirements.txt') }}
+      - name: Install the pinned stack
+        if: steps.stack.outputs.cache-hit != 'true'
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Refresh ${{ steps.which.outputs.source }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHON: python
+          SOURCE: ${{ steps.which.outputs.source }}
+        run: sh platform/refresh.sh "$SOURCE"
+      - name: Say so in an issue when a refresh fails
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE: ${{ steps.which.outputs.source || 'an unknown source' }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          t="Oilfield refresh failing: $SOURCE"
+          n=$(gh issue list --state open --limit 200 --json number,title --jq ".[] | select(.title == \"$t\") | .number" | head -n 1)
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "Failed again: $RUN"
+          else
+            gh issue create --title "$t" --body "The scheduled refresh of $SOURCE failed: $RUN. Later failures are added here as comments. Close this once a run passes."
+          fi

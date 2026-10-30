@@ -1037,19 +1037,21 @@ They need the schedule (step 31) or a person, by the dates below.
 - the well-point store (`wells.json`, gitignored, and its committed meta), the SDR technical tables and the oilfield
   supply-well store (step 31). The supply-well store came out byte for byte the same.
 
-Three were refreshed and not kept: `twdb_recorder_wells.json.gz`, the GHCN precipitation series and the climate-division
-county series (`nclimdiv_county.json.gz` with its rows). The ETL suite pins dozens of their values, so keeping a refresh
-means re-reading every one of those at TWDB and NOAA:
+Three stores were left as they were: `twdb_recorder_wells.json.gz`, the GHCN precipitation series and the
+climate-division county series (`nclimdiv_county.json.gz` with its rows). The ETL suite pins dozens of their values, so
+keeping a refresh means first re-reading every one of those at TWDB and NOAA:
 - for the recorder wells, the well counts and one Dallam well's whole series;
 - for GHCN, Kerrville's and Thorndale's station records;
 - for the climate divisions, Kerr County's PDSI and SPI for the latest month, and the counties in each drought class.
-  The refresh added September 2026 and failed eight checks pinned to August.
 
-All three were read on 2026-09-22, so they are DUE on 2026-11-13 but not STALE: the recorder wells and GHCN from
-2026-11-21, the climate divisions (rechecked every 35 days) from 2026-12-01. Today's recorder run found 410 inventoried
-wells, 408 read, 305 active, and
-one well (5747310) whose first reading differs from TWDB's download table. It is kept in the scratchpad for that
-re-read.
+The recorder wells and the climate divisions were refreshed, and the refreshes are set aside in the scratchpad. The
+climate-division refresh added September 2026 and failed eight checks pinned to August. The GHCN run was stopped
+partway, after 1,709 of its 2,805 stations, and wrote nothing. (This record first said all three were refreshed.)
+
+All three were read on 2026-09-22. As of 2026-11-13 they are DUE, not STALE. They turn STALE on 2026-11-21 (the
+recorder wells and GHCN) and on 2026-12-01 (the climate divisions, rechecked every 35 days). Today's recorder run found
+410 inventoried wells, 408 read and 305 active. One well, 5747310, has a first reading that differs from TWDB's
+download table; it is kept in the scratchpad for that re-read.
 
 Two of the kept refreshes needed more than a rebuild:
 - *The gauge refresh moved figures the ETL suite pins.* The class counts, Kerrville's and Austin's flows and their
@@ -1061,8 +1063,9 @@ Two of the kept refreshes needed more than a rebuild:
   that read every other page from its cache fetched it: 920 documents in 858 chains, no problems.
 
 **What still needs a person, and by when.** Until the refresh workflow runs (step 32), the oilfield stores on its
-schedule are refreshed by hand from the cloud session, with `sh platform/refresh.sh SOURCE`, each before its STALE date
-in `water-freshness.md`. The stores outside the workflow:
+schedule are refreshed by hand from the cloud session, each before its STALE date in `water-freshness.md`. The driver,
+`platform/refresh.sh`, is one of step 26's drafts and is not in the repository until step 32, so a session without the
+drafts attached runs each store's builder as `platform/RUN.md` lists it. The stores outside the workflow:
 
 | Store | Recheck | STALE from | Refresh by, to stay clear through 2026-12-31 | Who, where |
 |---|---|---|---|---|
@@ -1176,6 +1179,11 @@ API down.
 3. **`[skip ci]`** goes in the message of a docs-only commit to save a smoke run. GitHub honours it on a pull request
    when it is in the head commit, and the skipped check then stays "Pending". So it is never used on a commit that needs
    CI, or on the one right before a merge.
+
+   GitHub finds the marker anywhere in the message, body included, so a message that only names it skips the run as
+   well. `aae6c42e`, this round's code commit, named it in the line recording this item, and GitHub started no run for
+   it. The next commit's message leaves it out, so the smoke job runs again on PR #2's head. A message that mentions the
+   marker calls it "the skip marker" and never spells it out.
 4. **Run 3164 passed.** The smoke job ran 17:49:56–17:53:34 on 2026-10-30. It got a runner, so the Actions budget was
    not the question.
 5. **The full suites run only locally until `main` holds the code.** CI runs the smoke job on PR #2;
@@ -1296,6 +1304,20 @@ interactive form on `webapps2.rrc.state.tx.us`. Tried once from the cloud sessio
 - the http link RRC's page publishes gave no answer in 60 s.
 
 Not retried. It goes to Ethan's computer with the other RRC queries (step 36).
+
+## Round 4, step 39: close the phase (status on 2026-10-30)
+
+| Condition | Status |
+|---|---|
+| FracFocus built from the real download and hand-checked | Done. In step 34, 426 more jobs were placed by RRC's location for their API number and re-read at source |
+| §7's permits in, or declined with a reason | Step 36, on Ethan's computer |
+| §9 has a bound or per-well depths | Met by the casing bound. The per-well store comes in step 36 |
+| BRACS current, and every golden row checked at source | Done. The SDR tables are rebuilt from TWDB's export of 2026-10-29 with the four newer reports in (step 31); 120 rows as checked |
+| Refreshes scheduled; freshness and golden checks green | Not yet. The drafts wait for Ethan's route, cadence and approval (step 32). No store is STALE as of 2026-11-13, and step 30's table gives the by-hand rest. The golden check is green |
+| CI green on PR #2 | Run 3164 passed (step 33). `aae6c42e` started no run (step 33, item 3). The commit recording this runs the smoke job again |
+| §12 recorded as paused | Done |
+
+The phase stays open until step 32 and Part B are done. Then Ethan decides whether to merge PR #2.
 
 ## Still to do
 

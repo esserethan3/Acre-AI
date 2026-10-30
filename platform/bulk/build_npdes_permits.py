@@ -26,13 +26,18 @@ Source (read 2026-09-16):
   https://echo.epa.gov/files/echodownloads/npdes_downloads.zip  (ICIS_PERMITS.csv; the Texas rows are kept in data/water/raw/echo/ICIS_PERMITS_TX.csv)
 
 Usage:
-  python3 platform/bulk/build_npdes_permits.py   (reads the Texas extract on hand; the zip is 350 MB and is not fetched here)
+  python3 platform/bulk/build_npdes_permits.py           (reads the Texas extract on hand)
+  python3 platform/bulk/build_npdes_permits.py --fetch   (first cuts a new extract: ICIS_PERMITS.csv is streamed out of the
+                                                          358 MB zip by HTTP range requests, platform/etl/zipremote.py, and
+                                                          only its Texas rows are kept, each as served; the zip is never
+                                                          downloaded. The scheduled refresh runs this, round 5, step 41)
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import datetime as _dt
+import io
 import json
 import os
 import sys
@@ -42,6 +47,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "npdes_permits.json")
 RAW_PATH = os.path.join(ROOT, "data", "water", "raw", "echo", "ICIS_PERMITS_TX.csv")
 SOURCE = "https://echo.epa.gov/files/echodownloads/npdes_downloads.zip"
+MEMBER = r"^ICIS_PERMITS\.csv$"
 # EPA ICIS-NPDES permit status codes (ECHO data dictionary); a code not listed stays a code
 STATUS_WORDS = {"EFF": "effective", "ADC": "administratively continued", "EXP": "expired", "TRM": "terminated", "PND": "pending", "RET": "retired", "NON": "not needed"}
 TYPE_WORDS = {"NPD": "individual NPDES permit", "GPC": "general permit coverage", "UFT": "unpermitted facility", "IIU": "industrial user", "NGP": "general permit"}
@@ -95,6 +101,53 @@ def read(path: str = RAW_PATH) -> dict:
     return out
 
 
+def fetch(url: str = SOURCE, dest: str = RAW_PATH, stream=None) -> dict:
+    """Cut the Texas extract: ICIS_PERMITS.csv streamed out of ECHO's zip, its header and every row whose
+    EXTERNAL_PERMIT_NMBR starts TX written as served. A row whose quoted field runs over a line is kept whole. A member
+    that ends mid-row, or holds no Texas row, leaves the extract on hand as it was."""
+    if stream is None:
+        sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+        import zipremote
+        stream = zipremote.stream
+    os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
+    buf = rec = b""
+    col = member = None
+    rows = kept = 0
+    with open(dest + ".part", "wb") as out:
+        for piece in stream(url, MEMBER):
+            if isinstance(piece, tuple):
+                member = piece[1]
+                break
+            buf += piece
+            *lines, buf = buf.split(b"\n")
+            for ln in lines:
+                rec += ln + b"\n"
+                if rec.count(b'"') % 2:          # inside a quoted field: the row goes on
+                    continue
+                r, rec = rec, b""
+                if not r.strip():
+                    continue
+                if col is None:
+                    r = r[3:] if r.startswith(b"\xef\xbb\xbf") else r
+                    hdr = [h.strip() for h in next(csv.reader(io.StringIO(r.decode("latin-1"))))]
+                    if "EXTERNAL_PERMIT_NMBR" not in hdr:
+                        raise SystemExit("ICIS_PERMITS.csv has no EXTERNAL_PERMIT_NMBR column; the extract on hand is kept")
+                    col = hdr.index("EXTERNAL_PERMIT_NMBR")
+                    out.write(r)
+                    continue
+                rows += 1
+                f = next(csv.reader(io.StringIO(r.decode("latin-1"))))
+                if len(f) > col and f[col].startswith("TX"):
+                    out.write(r)
+                    kept += 1
+    if (buf + rec).strip() or not kept:
+        os.remove(dest + ".part")
+        raise SystemExit("ICIS_PERMITS.csv " + ("ended mid-row" if (buf + rec).strip() else "held no Texas row")
+                         + "; the extract on hand is kept")
+    os.replace(dest + ".part", dest)
+    return {"rows": rows, "texas_rows": kept, "compressed_bytes": (member or {}).get("csize")}
+
+
 def build(out_path: str = OUT_PATH, raw_path: str = RAW_PATH) -> dict:
     permits = read(raw_path)
     today = _dt.date.today().isoformat()
@@ -115,7 +168,11 @@ def build(out_path: str = OUT_PATH, raw_path: str = RAW_PATH) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--raw", default=RAW_PATH)
+    ap.add_argument("--fetch", action="store_true", help="cut a new Texas extract from ECHO's zip first")
     a = ap.parse_args(argv)
+    if a.fetch:
+        f = fetch(dest=a.raw)
+        print(f"ICIS_PERMITS.csv: {f['texas_rows']:,} Texas rows of {f['rows']:,} → {a.raw}")
     m = build(raw_path=a.raw)
     print(f"{m['permits']} Texas NPDES permits ({m['with_design_flow']} with a design flow, {m['potw']} POTW; status {m['status_counts']}) → {OUT_PATH}")
     return 0

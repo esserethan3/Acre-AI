@@ -1347,6 +1347,97 @@ passed as usual.
   reads it for the location rows, which the golden check renders. So `data/market` (3.8 MB) joins the sparse list.
 - Every store `freshness.yaml` declares lies inside the paths. The coverage build opens nothing outside them.
 
+**Committed and merged.** The driver files went in as `6071b108` (CI smoke passed). The workflow went to `main` alone
+as PR #4, merged as `4b2785eb`, and GitHub lists it as active.
+
+**Run 1: earthquakes, dispatched by hand on 2026-10-30, ran until the pull request.**
+- What worked:
+  - the builder read 42,565 earthquakes in 28 s;
+  - freshness and the county coverage were regenerated;
+  - the golden check passed, listing 14 rows to re-read (seismicity and the disposal screen at the eight parcels);
+  - the run pushed `refresh/earthquakes`.
+- What didn't: GitHub refused the pull request with "GitHub Actions is not permitted to create or approve pull
+  requests". Ethan's Actions setting is still off, so the run failed as designed and opened issue #5.
+- Timing: the job took 2 min 15 s:
+  - setup 1 s, the sparse checkout 40 s and Python 1 s;
+  - the package cache missed, so the install took 14 s;
+  - the refresh step took 74 s.
+
+The other jobs run once the setting is on. `refresh/earthquakes` and issue #5 stay until then: the next run rebuilds the
+branch and opens the pull request, and the issue is closed once a run passes.
+
+## Round 5, step 41: the by-hand stores on the schedule (2026-10-30)
+
+**The ETL suite no longer pins a refreshable store's live figures.**
+- *Finding the pins.* Each store the workflow rewrites was swapped for its previous committed version, or for one of
+  round 4's refreshes set aside. Then the suites that read stores were run: the ETL suite, the presentation suite and
+  the map build. A check that fails is a pin a refresh would break.
+  - Five stand-ins carried an older schema (TexNet injection, the produced-water permits, BRACS geology, the State
+    Water Plan and GHCN). A refresh writes the current schema, so these weren't used.
+  - Those five, and the stores with one committed version, were read check by check.
+- *What pinned.*
+  - Found by the swaps:
+    - the TWDB recorder wells (4 checks);
+    - the climate-division series, with the divisions' SPI (8);
+    - the gauge conditions (3, then a crash on the gauge line's text);
+    - GHCN, whose checks pin the station accounting and Kerrville's and Thorndale's records.
+  - Found by reading:
+    - the produced-water applications (one named application on TCEQ's pending list);
+    - the brackish zones (TWDB's 2026 release against 2019's);
+    - the SRA rings (a point's distance outside Gardendale's).
+  - The presentation and map suites pinned nothing.
+- *The fix.* Frozen copies in `platform/etl/frozen/`: byte for byte the stores as committed on 2026-10-30, 25 MB in the
+  checkout, with no new objects in git.
+  - The suite's `_frozen(name, module)` opens a copy and points the store's reader module at it.
+  - `_thaw()` points the module back when the pinned block ends. So the checks after it, and the golden check in its
+    own process, read the live stores.
+  - The State Water Plan check pinned the workbook's version as 1. It now checks that the store names a version.
+- *Checked.* With 19 stores swapped and the copies in place, the ETL suite runs to its end. The only failures are the
+  freshness page's check that it matches the stores. A refresh passes that check by regenerating the page with the
+  stores, which `refresh.sh` does. The remaining stores' checks are structural: counts above a floor, versions and
+  fields.
+
+**Six new sources in `refresh.sh` and the workflow:**
+
+| Source | Stores | Cadence |
+|---|---|---|
+| `conditions` | drought, reservoirs, gauge conditions | weekly, Friday, after the Thursday drought map |
+| `pws` | PWS restrictions | the 1st and the 15th |
+| `plan-reviews` | TCEQ's plan reviews | monthly, the 2nd (about 37 minutes, every document fetched again) |
+| `levels` | the recorder wells and reservoir history | monthly, the 4th |
+| `climate` | the climate-division series and GHCN | monthly, the 10th |
+| `npdes` | `npdes_permits.json` | monthly, the 24th |
+
+`water_use.json` joins the monthly `twdb` job: it has a 45-day recheck and was on no schedule.
+
+**`npdes_permits.json` needed a fetch.** Its builder read a Texas extract cut by hand from EPA's 358 MB zip.
+- *What `--fetch` does.*
+  - It streams `ICIS_PERMITS.csv` (101.6 MB compressed) by range requests.
+  - It keeps the header and every Texas row as served, and a quoted field that runs over a line stays one row.
+  - If the member ends mid-row, it leaves the extract on hand untouched.
+  - A test holds this on fixture bytes.
+- *Run here.*
+  - The fetch took 21 s: 166,977 Texas rows of 1,780,954.
+  - The store holds 6,440 permits (3,618 with a design flow, 1,901 POTWs), against September's 6,428. None was lost, 12
+    were added, and 220 changed, mostly in status and reissue dates.
+  - So the by-hand refresh due by 11-15 is done.
+- *A bookkeeping fix.* `freshness.yaml` declared this store, and the SIC table, twice. YAML keeps the last of a
+  duplicate key, so the first two entries (undeclared, 180 days) were dead. They are removed, and nothing parsed
+  changes but this store's builder line.
+
+**Minutes, re-estimated from run 1.** The sparse checkout took 40 s, not the 15 s round 4 estimated. So a job's
+overhead is about 93 s on a cache hit, and a daily earthquake run bills 3 minutes, not 2. The total is about 255
+minutes a month:
+- the first 12 sources, about 134 (earthquakes 90);
+- the six new ones, about 105 (plan reviews 39, levels 25, conditions 17, climate 15, npdes 5, PWS 4);
+- the weekly merges' smoke runs on PR #2, about 17.
+
+**Until the jobs run, the by-hand dates stand:**
+- the weekly stores before 2026-11-13;
+- the recorder wells and GHCN by 11-21;
+- the climate divisions by 12-01;
+- `water-freshness.md` by 12-14.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

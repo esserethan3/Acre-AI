@@ -14,10 +14,10 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 | Status | Stores | Meaning |
 |---|---:|---|
-| DUE | 6 | past its recheck interval, under twice it |
+| DUE | 5 | past its recheck interval, under twice it |
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 29 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 84 | rechecked inside its interval |
+| FRESH | 85 | rechecked inside its interval |
 | ONE_OFF | 8 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
@@ -32,7 +32,6 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `ghcn_precip_rows.json.gz` | DUE | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-09-22 | 38 | 30 |
 | `nclimdiv_county.json.gz` | DUE | monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised | modeled | — | 2026-09-22 | 38 | 35 |
 | `nclimdiv_county_rows.json.gz` | DUE | monthly — rebuilt with nclimdiv_county.json.gz by the same builder | modeled | — | 2026-09-22 | 38 | 35 |
-| `npdes_permits.json` | DUE | weekly | source states | — | 2026-09-16 | 44 | 30 |
 | `twdb_recorder_wells.json.gz` | DUE | hourly readings posted daily; TWDB approves readings later (status R → approved:final) | observed | — | 2026-09-22 | 38 | 30 |
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `district_fee_requests.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
@@ -110,6 +109,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-10-27 | 3 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 45 | 365 |
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 42 | 180 |
+| `npdes_permits.json` | FRESH | weekly | source states | — | 2026-10-30 | 0 | 30 |
 | `npdes_sics.json` | FRESH | weekly | source states | — | 2026-10-28 | 2 | 30 |
 | `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-10-30 | 0 | 90 |
 | `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-10-30 | 0 | 45 |
@@ -227,7 +227,6 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `ghcn_precip_rows.json.gz` | `python3 platform/bulk/build_ghcn_precip.py` |
 | `nclimdiv_county.json.gz` | `python3 platform/bulk/build_nclimdiv_county.py` |
 | `nclimdiv_county_rows.json.gz` | `python3 platform/bulk/build_nclimdiv_county.py` |
-| `npdes_permits.json` | `python3 platform/bulk/build_npdes_permits.py` |
 | `twdb_recorder_wells.json.gz` | `python3 platform/bulk/build_twdb_recorder_wells.py` |
 | `ccn_release.json` | `see platform/RUN.md` |
 | `district_fee_requests.json` | `python3 platform/bulk/district_fee_requests.py` |
@@ -305,6 +304,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `gwdb/gwdb.meta.json` | `python3 platform/bulk/build_gwdb.py` |
 | `impaired.json` | `python3 platform/bulk/build_impaired.py` |
 | `municipal_intake.json` | `python3 platform/bulk/build_municipal_intake.py --force` |
+| `npdes_permits.json` | `python3 platform/bulk/build_npdes_permits.py --fetch` |
 | `npdes_sics.json` | `python3 platform/bulk/build_npdes_sics.py` |
 | `oilfield_supply_wells.json.gz` | `python3 platform/bulk/build_oilfield_supply_wells.py` |
 | `orphan_wells.json.gz` | `python3 platform/bulk/build_orphan_wells.py` |

@@ -5,6 +5,7 @@
 # checks out the working branch and runs this file from there.
 #
 #     sh platform/refresh.sh earthquakes|texnet|rrc|tceq|twdb|bracs|sra|rulebooks|sdr|epa|tceq-quality|swp
+#     sh platform/refresh.sh conditions|pws|plan-reviews|levels|climate|npdes      (round 5, step 41)
 #
 # It runs SOURCE's builders, regenerates what is derived from the stores (freshness, county coverage), then checks two
 # things:
@@ -38,9 +39,11 @@ case "$SOURCE" in
                          $PY platform/bulk/build_disposal.py && $PY platform/bulk/build_orphan_wells.py; } ;;
   tceq)        STORES="data/water/produced_water_permits.json"
                build() { $PY platform/bulk/build_produced_water_permits.py; } ;;
-  twdb)        STORES="data/water/gw_pumpage.json data/water/water_use_sources.json"
+  twdb)        # water_use.json since round 5: TWDB's survey and projections, on a 45-day recheck and on no schedule before
+               STORES="data/water/gw_pumpage.json data/water/water_use_sources.json data/water/water_use.json"
                build() { $PY platform/bulk/build_gw_pumpage.py --fetch && $PY platform/bulk/build_gw_pumpage.py --build && \
-                         $PY platform/bulk/build_water_use_sources.py --fetch && $PY platform/bulk/build_water_use_sources.py --build; } ;;
+                         $PY platform/bulk/build_water_use_sources.py --fetch && $PY platform/bulk/build_water_use_sources.py --build && \
+                         $PY platform/bulk/build_water_use.py; } ;;
   bracs)       STORES="data/water/bracs.json data/water/bracs_geology.json data/water/bgpz.json"
                build() { mkdir -p data/water/raw/bracs && \
                          curl -fsSL -o data/water/raw/bracs/bracs.zip "$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_bracs; print(build_bracs.SOURCE_URL)')" && \
@@ -62,6 +65,20 @@ case "$SOURCE" in
                build() { $PY platform/bulk/build_gw_contamination.py && $PY platform/bulk/build_outfalls.py; } ;;
   swp)         STORES="data/water/swp_2027.json"
                build() { $PY platform/bulk/build_swp_workbook.py --cycle 2027; } ;;
+  # Round 5, step 41: the stores round 4 refreshed by hand. The ETL suite reads frozen copies of the ones whose figures
+  # it pins (platform/etl/frozen/), so a refresh here changes the stores and the rows, never the suite's answer.
+  conditions)  STORES="data/water/drought.json data/water/reservoirs.json data/water/gauge_conditions.json.gz data/water/gauge_conditions_rows.json.gz"
+               build() { $PY platform/bulk/build_drought.py && $PY platform/bulk/build_reservoirs.py && $PY platform/bulk/build_gauge_conditions.py; } ;;
+  pws)         STORES="data/water/pws_restrictions.json"
+               build() { $PY platform/bulk/build_pws_restrictions.py; } ;;
+  plan-reviews) STORES="data/water/plan_reviews.json"        # about 37 minutes: every document page is fetched again
+               build() { $PY platform/bulk/build_plan_reviews.py; } ;;
+  levels)      STORES="data/water/twdb_recorder_wells.json.gz data/water/reservoir_history.json"
+               build() { $PY platform/bulk/build_twdb_recorder_wells.py && $PY platform/bulk/build_reservoir_history.py; } ;;
+  climate)     STORES="data/water/nclimdiv_county.json.gz data/water/nclimdiv_county_rows.json.gz data/water/ghcn_precip.json.gz data/water/ghcn_precip_rows.json.gz"
+               build() { $PY platform/bulk/build_nclimdiv_county.py && $PY platform/bulk/build_ghcn_precip.py; } ;;
+  npdes)       STORES="data/water/npdes_permits.json"        # the Texas rows of ECHO's ICIS_PERMITS.csv, read by range requests
+               build() { $PY platform/bulk/build_npdes_permits.py --fetch; } ;;
   *) echo "unknown source: $SOURCE" >&2; exit 2 ;;
 esac
 

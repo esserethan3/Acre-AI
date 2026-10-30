@@ -7923,6 +7923,33 @@ print("\nthe generated reference pages")
 # checks the strict rule was standing in for.
 import glob as _glob, re as _re                                  # noqa: E402
 _REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+# Frozen copies of the refreshable stores whose figures the checks below pin (oilfield-water round 5, step 41), taken
+# from the stores as committed on 2026-10-30. The scheduled refreshes (.github/workflows/oilfield-refresh.yml, on main)
+# rewrite the live stores; the pinned checks read these copies instead, so they test the readers and builders against
+# fixed figures rather than this month's. The golden set (goldenparcels.py, run in its own process below) and the
+# re-reads at source keep checking the live stores. platform/etl/frozen/README.md lists each copy and what reads it.
+_FROZEN = os.path.join(_REPO, "platform", "etl", "frozen")
+_thawed = []
+
+
+def _frozen(name, module=None, attr="PATH", loader="_load"):
+    """The frozen copy of a refreshable store. A module given reads it too, its attribute repointed and its cache
+    cleared, until _thaw()."""
+    path = os.path.join(_FROZEN, name)
+    if module is not None:
+        _thawed.append((module, attr, getattr(module, attr), loader))
+        setattr(module, attr, path)
+        getattr(module, loader).cache_clear()
+    return path
+
+
+def _thaw():
+    """Point every module _frozen() repointed back at its live store, so the checks after it read what a parcel would."""
+    while _thawed:
+        module, attr, live, loader = _thawed.pop()
+        setattr(module, attr, live)
+        getattr(module, loader).cache_clear()
 sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
 import field_dictionary as _fdict                                # noqa: E402
 
@@ -9290,7 +9317,7 @@ check([z["bgpz"] for z in _bz.zones_at(5.0, 2.0)] == ["OLD1", "HCTL1", "HCTM1"],
       "zones come back in a stable order, oldest designation first")
 _bz.PATH = _bg_path; _bz.reload()
 
-if os.path.exists(_bg_path):
+if os.path.exists(_frozen("bgpz.json", _bz)):
     _bm = _bz.meta()
     _sc = _bm["supersede_check"]
     # The 2026 release is only publishable BECAUSE it does not re-date the 31
@@ -9321,6 +9348,7 @@ if os.path.exists(_bg_path):
     check(len(_sa) >= 1 and all(z["aquifer"] == "SOUTHERN TRINITY" for z in _sa),
           f"San Antonio sits over the designated Southern Trinity zones ({len(_sa)} of them)")
 
+_thaw()
 print()
 print("reclaimed water: the import path for an answer that has not arrived, joined on an identifier and never a name")
 import reclaimedauth as _rca                                            # noqa: E402
@@ -10744,7 +10772,7 @@ if os.path.exists(_dlh):
     import gzip as _gz27
     import twdbrecorders as _twr
     import build_twdb_recorder_wells as _btw
-    with _gz27.open(os.path.join(_REPO, "data", "water", "twdb_recorder_wells.json.gz"), "rt", encoding="utf-8") as _fh27:
+    with _gz27.open(_frozen("twdb_recorder_wells.json.gz", _twr), "rt", encoding="utf-8") as _fh27:
         _twd = json.load(_fh27)
     _twm, _tww = _twd["meta"], _twd["wells"]
     _twc = _twm["checks"]
@@ -10823,10 +10851,11 @@ if os.path.exists(_dlh):
     import gzip as _gz28
     import ghcnprecip as _ghp
     import build_ghcn_precip as _bgp
+    _thaw()
     # Batch 28: NOAA GHCN-Daily precipitation at the Texas NWS cooperative and first-order stations whose record is current or thirty-plus years long — each csv streamed and folded to months.
-    with _gz28.open(os.path.join(_REPO, "data", "water", "ghcn_precip.json.gz"), "rt", encoding="utf-8") as _fh28:
+    with _gz28.open(_frozen("ghcn_precip.json.gz", _ghp), "rt", encoding="utf-8") as _fh28:
         _ghd = json.load(_fh28)
-    with _gz28.open(os.path.join(_REPO, "data", "water", "ghcn_precip_rows.json.gz"), "rt", encoding="utf-8") as _fh28r:
+    with _gz28.open(_frozen("ghcn_precip_rows.json.gz"), "rt", encoding="utf-8") as _fh28r:
         _ghrd = json.load(_fh28r)
     _ghm, _ghs, _ghr = _ghd["meta"], _ghd["stations"], _ghrd["rows"]
     check(_ghm["rows_file"] == "ghcn_precip_rows.json.gz" and _ghrd["meta"]["facts_file"] == "ghcn_precip.json.gz" and _ghrd["meta"]["month_columns"] == _ghm["month_columns"] and set(_ghr) == {s["id"] for s in _ghs}
@@ -10951,10 +10980,11 @@ if os.path.exists(_dlh):
     import gzip as _gz30
     import nclimdiv as _ncd
     import build_nclimdiv_county as _bnc
+    _thaw()
     # Batch 30: NOAA's nClimDiv county series — monthly precipitation and the Palmer indices NCEI estimates for every county, 1895 on, the Texas rows streamed out of the national files.
-    with _gz30.open(os.path.join(_REPO, "data", "water", "nclimdiv_county.json.gz"), "rt", encoding="utf-8") as _fh30:
+    with _gz30.open(_frozen("nclimdiv_county.json.gz", _ncd), "rt", encoding="utf-8") as _fh30:
         _ncs = json.load(_fh30)
-    with _gz30.open(os.path.join(_REPO, "data", "water", "nclimdiv_county_rows.json.gz"), "rt", encoding="utf-8") as _fh30r:
+    with _gz30.open(_frozen("nclimdiv_county_rows.json.gz"), "rt", encoding="utf-8") as _fh30r:
         _ncr = json.load(_fh30r)
     _ncm, _ncc = _ncs["meta"], _ncs["counties"]
     _nca = _ncm["accounting"]
@@ -11053,6 +11083,7 @@ if os.path.exists(_dlh):
           and "current_spell" not in _ncsp and _ncsp["low_in_drought_of_record"] is None and _ncsp["low_in_2011"] is None,
           "spi_series counts spells and shares from -1 (McKee's moderately dry): two spells (March–April, June–August), the longest with its low, no current spell, no 1950s or 2011 months in a one-year fixture")
 
+    _thaw()
     # Batch 32: USGS's field discharge measurements at every Texas spring site — the readings its staff took on visits, 1894 on, for all but the gauged springs the only discharge USGS has published.
     import gzip as _gz32
     import springmeasure as _spm
@@ -11150,9 +11181,9 @@ if os.path.exists(_dlh):
     import gzip as _gz33
     import gaugeconditions as _gcd
     import build_gauge_conditions as _bgc
-    with _gz33.open(os.path.join(_REPO, "data", "water", "gauge_conditions.json.gz"), "rt", encoding="utf-8") as _fh33:
+    with _gz33.open(_frozen("gauge_conditions.json.gz", _gcd), "rt", encoding="utf-8") as _fh33:
         _gcs = json.load(_fh33)
-    with _gz33.open(os.path.join(_REPO, "data", "water", "gauge_conditions_rows.json.gz"), "rt", encoding="utf-8") as _fh33:
+    with _gz33.open(_frozen("gauge_conditions_rows.json.gz"), "rt", encoding="utf-8") as _fh33:
         _gcr = json.load(_fh33)
     _gcm, _gcS, _gcR = _gcs["meta"], _gcs["sites"], _gcr["sites"]
     _gcby = {x["no"]: x for x in _gcS}
@@ -11236,6 +11267,7 @@ if os.path.exists(_dlh):
           and _bgc.summarise("1", None, _gctab, "2026-09-22") == {"latest": None, "window": None, "water_year": None},
           "  a daily value in another unit is refused; summarise on synthetic days: the latest day classed against its date, the 30-day window counting only the dates with a published percentile, the water year's elapsed days and days of no flow; no percentiles and no days each handled")
 
+    _thaw()
     # Batch 34: Clearwater UWCD's monitor-well water levels from Appendix O of its own annual report — read from the PDF's word boxes, the tables laid on their own column grid.
     import build_district_water_levels as _bdwl34
     _cus = _dlhd["meta"]["sources"].get("cuwcd_monitor_wells") or {}
@@ -12422,7 +12454,7 @@ check(_wcl.startswith("; 2027 cycle (workbook v1, First version; based on the 20
 _wpl.ROOT = _swroot; _wpl.reload()
 if os.path.exists(os.path.join(_swroot, "data", "water", "swp_2027.json")):
     _wt = _wpl.cycle("Travis", "2027")
-    check(_wt and _wt["demand"]["2030"] > 300000 and _wt["projects"]["count"] > 50 and _wpl.cycle_meta("2027").get("workbook_version") == 1
+    check(_wt and _wt["demand"]["2030"] > 300000 and _wt["projects"]["count"] > 50 and (_wpl.cycle_meta("2027").get("workbook_version") or 0) >= 1
           and "2026 Board-adopted Regional Water Plans" in _wpl.cycle_meta("2027").get("workbook_version_statement", ""),
           "the committed 2027 store carries Travis County's roll-up and the workbook's own version statement")
 
@@ -13234,6 +13266,36 @@ _np = _bnp.read(_nraw)
 check(set(_np) == {"TX0027243", "TX0099999", "TX0011111"} and _np["TX0027243"]["version"] == 5 and _np["TX0011111"]["version"] == 0 and _np["TX0011111"]["design_flow_mgd"] == 1.0 and _np["TX0027243"]["design_flow_mgd"] == 2.25 and _np["TX0027243"]["status_name"] == "administratively continued"
       and _np["TX0027243"]["potw"] is True and _np["TX0027243"]["issued"] == "2020-03-18" and _np["TX0027243"]["expires"] == "2025-03-18" and _np["TX0099999"]["status_name"] == "ZZZ" and _np["TX0099999"]["design_flow_mgd"] is None,
       f"the latest version wins, a stormwater coverage and another state's permit are left out, an unknown status stays its code: {_np}")
+# --fetch (round 5, step 41): the Texas rows cut out of ECHO's zip as the member streams, each row's bytes as served
+_nsrc = ("\ufeffACTIVITY_ID,EXTERNAL_PERMIT_NMBR,PERMIT_TYPE_CODE,PERMIT_NAME\r\n1,TX0000001,NPD,\"A, B\"\r\n"
+         "2,OK0000002,NPD,\"OUT\r\nOF STATE\"\r\n3,TX0000003,NPD,\"TWO\r\nLINES\"\r\n").encode("utf-8")
+
+
+def _nstream(url, pattern, _b=_nsrc):
+    for i in range(0, len(_b), 7):
+        yield _b[i:i + 7]
+    yield (None, {"csize": len(_b), "name": "ICIS_PERMITS.csv"})
+
+
+def _nstream_cut(url, pattern):
+    yield b'ACTIVITY_ID,EXTERNAL_PERMIT_NMBR\n1,TX0000009,"a quoted field never closed\n'
+    yield (None, {"csize": 0, "name": "ICIS_PERMITS.csv"})
+
+
+_nfx = os.path.join(_wtmp, "ICIS_PERMITS_TX.fetched.csv")
+_nfr = _bnp.fetch(dest=_nfx, stream=_nstream)
+_nfb = open(_nfx, "rb").read()
+try:
+    _bnp.fetch(dest=_nfx, stream=_nstream_cut)
+    _ncut = None
+except SystemExit as _e:
+    _ncut = str(_e)
+check(_nfr["rows"] == 3 and _nfr["texas_rows"] == 2 and _nfr["compressed_bytes"] == len(_nsrc)
+      and _nfb == b'ACTIVITY_ID,EXTERNAL_PERMIT_NMBR,PERMIT_TYPE_CODE,PERMIT_NAME\r\n1,TX0000001,NPD,"A, B"\r\n3,TX0000003,NPD,"TWO\r\nLINES"\r\n'
+      and _bnp.read(_nfx).keys() == {"TX0000001", "TX0000003"}
+      and _ncut is not None and "ended mid-row" in _ncut and open(_nfx, "rb").read() == _nfb and not os.path.exists(_nfx + ".part"),
+      "  --fetch keeps the header (its byte-order mark dropped) and every Texas row as served, a quoted field over two lines "
+      "one row, chunk edges anywhere; another state's row is left out; a member that ends mid-row leaves the extract on hand")
 _npd_path = _npd.PATH
 with open(os.path.join(_wtmp, "npdes_permits.json"), "w", encoding="utf-8") as fh:
     _jw.dump({"meta": {"retrieved": "2026-09-16"}, "permits": _np}, fh)
@@ -24810,6 +24872,7 @@ check(_slg.LINES["seismicity"]({}) is None, "  and no point is no line")
 check(_bsra.RING.search("NCR_SRA_15_km_revised_boundary").group(1) == "15" and _bsra.RING.search("SRA_Stanton_4_5km").group(1) == "4_5"
       and _bsra.RING.search("Seismic_Investigation_25km_Gardendale").group(1) == "25",
       "the SRA builder reads each ring's radius from RRC's own file names")
+_frozen("sra.geojson", _sei, attr="SRA", loader="_sra")
 _sraf = json.load(open(_sei.SRA, encoding="utf-8"))["features"]
 check(sorted({_f["properties"]["area"] for _f in _sraf}) == ["Gardendale", "Northern Culberson-Reeves", "Stanton"]
       and len(_sraf) == 10 and all(_f["properties"]["closing_gap_m"] <= 1000 for _f in _sraf),
@@ -24837,6 +24900,7 @@ check("seismic_response_area" in _pso.OILGAS_KEYS and "seismicity" not in _pso.O
 # ---------------------------------------------------------------- the Commission's UIC records on the disposal-wells line
 # platform/docs/oilfield-water-new-sources.md §1: what the map leaves out — permit type, permitted volume, pressure and
 # interval, and what each well reported on Form H-10 — read from the Texas Open Data Portal by API number.
+_thaw()
 print("UIC records on the disposal-wells line")
 import uic as _uic                                                        # noqa: E402
 import build_uic as _buic                                                 # noqa: E402
@@ -25463,6 +25527,7 @@ check("produced_water_chemistry" in _pso.OILGAS_KEYS and _pso.clean_text(_pwe) i
 # by its own notice package; no applicant or facility name; an application is never a volume of water available.
 print("produced-water discharge applications")
 import producedwaterpermits as _pwp                                       # noqa: E402
+_frozen("produced_water_permits.json", _pwp)
 _ppm, _ppp = _pwp.meta(), _pwp.permits()
 check(_ppm.get("version") == "produced-water-permits-1" and _ppm.get("confirmed") == len(_ppp) >= 7
       and _ppm.get("applications_listed", 0) > 1000 and _ppm.get("candidates", 0) >= len(_ppp),
@@ -25503,6 +25568,8 @@ check(_slg.LINES["produced_water_permits"]({"location.lat": 30.27, "location.lon
       "  and is silent where none is near or in the county")
 check("produced_water_permits" in _pso.OILGAS_KEYS and _pso.clean_text(_ppl) is None,
       "  and leaves the developer presentation, by key and by sentence ('produced water' is an oil and gas word there)")
+
+_thaw()
 
 # ---------------------------------------------------------------- FracFocus's frac-job disclosures, built from the download and never altering it
 # platform/docs/oilfield-water-new-sources.md §6 and the next-steps plan's step 9 under FracFocus's terms as Ethan accepted

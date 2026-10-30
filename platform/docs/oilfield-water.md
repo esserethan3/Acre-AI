@@ -909,7 +909,13 @@ themselves wait for Claude Code on Ethan's computer.
 - **§7, drilling permits.** The Master and Trailer with latitudes and longitudes (OGA049M, sha256 `760a2536…`) carries
   the surface location in NAD27 (`DA-SURF-LOC-LONGITUDE`, `DA-SURF-LOC-LATITUDE`) and `DA-PERMIT-SPUD-DATE`, which the
   build moves to NAD83. It comes as an end-of-month file and a nightly file. The pending permits (with latitudes and
-  longitudes, twice daily) and the horizontal permits (monthly) are separate files.
+  longitudes, twice daily) and the horizontal permits (monthly) are separate files. The layout, for step 27's reader:
+  - 510-byte records keyed by their first two bytes.
+  - Record 02, `DAPERMIT`: the permit number at positions 5–11, the issue date at 132–139 and the spud date at 156–163
+    (CCYYMMDD).
+  - Record 14, `DAW999A1`: the surface point from RRC's GIS, two 12-column values with seven decimals. They are NAD27
+    and unsigned, so longitude needs its sign checked on the first real record.
+  - The root (01) and permit segments carry operator and lease names, which the reader steps over and never keeps.
 - **Optional:** the Production Data Query Dump (CSV, the last Saturday of each month) and the Oil/ICE inspections file
   (weekly) are listed on the same page.
 

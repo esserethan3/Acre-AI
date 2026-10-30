@@ -1112,6 +1112,16 @@ check(_cs.beyond_uncertainty("Bexar", (_bex.minx + _bex.maxx) / 2,
                              (_bex.miny + _bex.maxy) / 2, None) is None,
       "a parcel inside its county is never a finding, whatever its acreage says")
 
+# A COUNTY LINE THAT RUNS DUE EAST-WEST IS STILL A LINE. Containment skips horizontal edges (they never cross the ray),
+# and distance once skipped them too: a point 0.67 mi south of Martin County's straight south line read 1.61 mi out, the
+# distance to the next edge, so a FracFocus job there was flagged as filed in the wrong county.
+_mar = _cs.shapes()["Martin"]
+_mar_south = min(y for e in _mar._edges for y in (e[1], e[3]))
+check(abs(_cs.distance_m("Martin", -101.83591, _mar_south - 0.0094) - 0.0094 * _cs.M_PER_DEG) < 25
+      and any(e[1] == e[3] for e in _mar._edges),
+      f"the distance to a county is measured to every edge, the due east-west ones included "
+      f"({_cs.distance_m('Martin', -101.83591, _mar_south - 0.0094):.0f} m below Martin's south line)")
+
 # WHAT MAKES A RECORD A SHELL is identity, not distance. Imported from the
 # converter so the ingest check and the repair cannot drift apart.
 sys.path.insert(0, os.path.join(_BROOT, "platform", "etl"))

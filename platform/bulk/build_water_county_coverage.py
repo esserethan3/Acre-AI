@@ -154,6 +154,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "texnet_injection.json.gz", "the county TexNet gives the well, else point"),
     ("texnet_injection_reporting", "of those, reporting a day in the store's twelve-month window", "texnet_injection.json.gz",
      "the county TexNet gives the well, else point"),
+    ("frac_jobs", "hydraulic fracturing jobs disclosed to FracFocus, one a job (its download of 2026-10-29)",
+     "fracfocus_tx.json.gz", "the county the disclosure names"),
+    ("frac_jobs_with_water_sources", "of those, stating where their water came from (FracFocus's 4.0 form, from December 2023)",
+     "fracfocus_tx.json.gz", "the county the disclosure names"),
     ("district_oilfield_rules_read", "counties under a district whose own rules on oilfield water were read by hand into an "
      "oilfield: block (rig supply, frac and production water, registration, metering, export, short-term permits)",
      "district_rules.yaml", "the counties the district directory records for the district"),
@@ -652,6 +656,18 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("texnet_injection_reporting", n)
     else:
         notes["texnet_injection_wells"] = "store absent"
+    # FracFocus's frac jobs by the county each disclosure names (the store keeps them all, flagged where the point disagrees).
+    d = _load("fracfocus_tx.json.gz")
+    if d:
+        ff = (d.get("meta") or {}).get("fields") or []
+        for row in d.get("jobs") or []:
+            j = dict(zip(ff, row))
+            n = cs.named(j.get("county"))
+            add("frac_jobs", n)
+            if j.get("sources"):
+                add("frac_jobs_with_water_sources", n)
+    else:
+        notes["frac_jobs"] = "store absent"
     # THE DISTRICTS' OWN RULES ON OILFIELD WATER, read by hand into district_rules.yaml's oilfield: blocks
     # (districtoilfield.py). Counties come from the district directory's mapped boundary, joined on the directory's own
     # rules_key, as for the management plans. A county under a district whose rules were not read for oilfield water is

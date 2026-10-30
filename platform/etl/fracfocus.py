@@ -3,16 +3,18 @@
     jobs      data/water/fracfocus_tx.json.gz (build_fracfocus.py): Texas jobs from FracFocus's CSV download, one row a
               job, de-duplicated on the well and the job dates — how many ended within 5 and 10 mi of the centroid, by
               year, the base water they disclosed in acre-feet and the median a job, and the latest job
+    sources   where the water came from, as the jobs filed on FracFocus's 4.0 form (from December 2023) state it: each
+              category's share of their base water, by volume, in FracFocus's own categories
     county    the county's jobs whose point lies more than a mile outside the county they name, counted and never
               measured from
 
-WHERE A JOB IS. Only a job whose point lies inside, or within a mile of, the county its disclosure names is measured from;
-one further out disagrees with its own record in a way that cannot be settled from it (the store's meta.placement counts
-them).
+WHERE A JOB IS. Only a job whose point lies inside, or within a mile of, the county its disclosure names, and whose
+copies agree on its place within a mile, is measured from; any other disagrees with its own record in a way that cannot be
+settled from it (the store's meta.placement and meta.counts.place_conflicts count them).
 
-WHAT A DISCLOSURE IS NOT. What an operator reported pumping into one well on the job's dates: not water available to
-anyone, not where that water came from (FracFocus 4.0's optional water-source fields are not read yet), and not water this
-parcel holds. The rows are built from FracFocus's download, which is kept unaltered as the source of record, and are
+WHAT A DISCLOSURE IS NOT. What an operator reported pumping into one well on the job's dates, and the category it chose
+for where the water came from: not water available to anyone, not a measured quality, and not water this parcel holds. A
+job whose disclosures disagree on its volume states none here (the store's meta.counts.volume_conflicts). The rows are built from FracFocus's download, which is kept unaltered as the source of record, and are
 credited to FracFocus; nothing is stamped and nothing feeds a score.
 """
 from __future__ import annotations
@@ -47,7 +49,7 @@ def _load():
     m = d.get("meta") or {}
     fields = m.get("fields") or []
     rows = [dict(zip(fields, j)) for j in d.get("jobs") or []]
-    placed = [j for j in rows if j.get("lat") is not None and j.get("lon") is not None
+    placed = [j for j in rows if j.get("lat") is not None and j.get("lon") is not None and not j.get("place_conflict")
               and j.get("off_county_mi") is not None and j["off_county_mi"] <= CONFLICT_MI]
     return m, rows, placed, grid(placed)
 
@@ -58,6 +60,19 @@ def reload() -> None:
 
 def meta() -> dict:
     return _load()[0]
+
+
+def _label(s) -> str:
+    """FracFocus's category as a sentence says it: 'Groundwater, < 1000TDS' → 'groundwater under 1,000 TDS'."""
+    m = re.fullmatch(r"\s*(.+?),\s*([<>])\s*1,?000\s*TDS\s*", str(s or ""), re.I)
+    if m:
+        return f"{m.group(1).strip().lower()} {'under' if m.group(2) == '<' else 'over'} 1,000 TDS"
+    return str(s or "").strip().lower()
+
+
+def _share(x: float) -> str:
+    """A share as a whole percent; 'under 1%' where it rounds to nothing without being nothing."""
+    return "under 1%" if 0 < x < 0.005 else f"{x:.0%}"
 
 
 def _ckey(c) -> str:
@@ -72,7 +87,8 @@ def nearby(lat, lon) -> dict | None:
         return None
     hits = within(placed, g, lat, lon, RADIUS_M)
     out = {"n_5": sum(1 for _i, d in hits if d < NEAR_M), "n_10": len(hits), "by_year": {}, "first_year": None,
-           "last_year": None, "with_water": 0, "water_gal": 0.0, "median_gal": None, "latest": None}
+           "last_year": None, "with_water": 0, "water_gal": 0.0, "median_gal": None, "latest": None, "conflicts": 0,
+           "form4": 0, "sourced": 0, "sources": {}}
     if not hits:
         return out
     jobs = [(placed[i], d) for i, d in hits]
@@ -83,18 +99,28 @@ def nearby(lat, lon) -> dict | None:
     gal = [j["water_gal"] for j, _d in jobs if j.get("water_gal")]
     out["with_water"], out["water_gal"] = len(gal), float(sum(gal))
     out["median_gal"] = statistics.median(gal) if gal else None
+    out["conflicts"] = sum(1 for j, _d in jobs if j.get("volume_conflict"))
+    # where the water came from, weighted by each job's volume: a job states its categories' percents, not their gallons
+    out["form4"] = sum(1 for j, _d in jobs if str(j.get("ff_version") or "") == "4")
+    sourced = [j for j, _d in jobs if j.get("sources") and j.get("water_gal")]
+    tot = sum(j["water_gal"] for j in sourced)
+    for j in sourced:
+        for label, pct in j["sources"]:
+            out["sources"][label] = out["sources"].get(label, 0.0) + j["water_gal"] * pct / 100 / tot
+    out["sourced"] = len(sourced)
     j, d = max(jobs, key=lambda t: (t[0]["job_end"], -t[1]))
     out["latest"] = {**j, "m": d}
     return out
 
 
 def county_unplaced(county) -> int:
-    """How many of the county's jobs lie more than a mile outside it, or could not be placed, and are not measured from."""
+    """How many of the county's jobs lie more than a mile outside it, are placed more than a mile apart by their own
+    copies, or could not be placed, and are not measured from."""
     k = _ckey(county)
     if not k:
         return 0
     return sum(1 for j in _load()[1] if _ckey(j.get("county")) == k
-               and (j.get("off_county_mi") is None or j["off_county_mi"] > CONFLICT_MI))
+               and (j.get("off_county_mi") is None or j["off_county_mi"] > CONFLICT_MI or j.get("place_conflict")))
 
 
 def _af(gal: float) -> str:
@@ -133,13 +159,26 @@ def clause(lat, lon, county=None) -> str | None:
                     f"state a volume (a median {_gal(s['median_gal'])} a job)")
     else:
         bits.append("none of them states a base-water volume")
+    if s["conflicts"]:
+        one = s["conflicts"] == 1
+        bits.append(f"{s['conflicts']:,} {'was' if one else 'were'} disclosed more than once with volumes that disagree, "
+                    f"and {'states' if one else 'state'} none here")
+    if s["sourced"]:
+        parts = sorted(s["sources"].items(), key=lambda kv: (-kv[1], kv[0]))
+        rest = 1 - sum(s["sources"].values())
+        bits.append(f"where the water came from, as {s['sourced']:,} of the {s['form4']:,} jobs within 10 mi filed on "
+                    f"FracFocus's 4.0 form {'states' if s['sourced'] == 1 else 'state'} it, by volume: "
+                    + ", ".join(f"{_label(k)} {_share(v)}" for k, v in parts)
+                    + (f", not stated {_share(rest)}" if rest >= 0.005 else ""))
     w = s["latest"]
     bits.append(f"the latest ended {w['job_end']}, {_dist(w['m'])}")
     if u:
         bits.append(f"{u:,} more in {cty} County {'is' if u == 1 else 'are'} placed more than {CONFLICT_MI:g} mi outside "
-                    "the county named, or not at all, and not measured from")
+                    f"the county named, more than {CONFLICT_MI:g} mi apart by {'its' if u == 1 else 'their'} own copies, "
+                    "or not at all, and not measured from")
     got = m.get("retrieved")
     return ("frac jobs: " + "; ".join(bits)
             + f" (credit: {CREDIT}; Texas jobs" + (f" as downloaded {got}" if got else "")
             + ", a job disclosed more than once counted once) — what operators disclosed pumping into each well on those "
-            "dates: not water available, not where it came from, and not water this parcel holds")
+            "dates, and the category each chose for where its water came from: not water available, not a measured "
+            "quality, and not water this parcel holds")

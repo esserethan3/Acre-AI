@@ -3216,12 +3216,16 @@ def frac_activity_line(r: dict) -> str | None:
     (fracfocus.py over data/water/fracfocus_tx.json.gz, read at render time
     from location.lat, location.lon; the county from parcel.county): jobs
     within 5 and 10 mi, by year of the job's end, the base water they
-    disclosed in acre-feet and the median a job, and the latest job, from
-    Texas jobs built out of FracFocus's download (kept unaltered as the source
-    of record) and credited to FracFocus, a job disclosed more than once
-    counted once. A disclosure is what an operator reported pumping into one
-    well — not water available, not where it came from. Silent where no job
-    lies within 10 mi, or before the download is placed."""
+    disclosed in acre-feet and the median a job, the jobs whose copies
+    disagree on the volume, where the water came from as the jobs filed on
+    FracFocus's 4.0 form state it (each category's share by volume, in
+    FracFocus's own categories), and the latest job, from Texas jobs built
+    out of FracFocus's download (kept unaltered as the source of record) and
+    credited to FracFocus, a job disclosed more than once counted once. A
+    disclosure is what an operator reported pumping into one well, and a
+    water source the category it chose — not water available, not a measured
+    quality. Silent where no job lies within 10 mi, or before the download is
+    placed."""
     return fracfocus.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
 
 

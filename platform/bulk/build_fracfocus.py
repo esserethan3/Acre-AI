@@ -5,10 +5,18 @@ job, with the base water each used as disclosed.
     python3 platform/bulk/build_fracfocus.py [--zip data/water/raw/fracfocus/FracFocusCSV.zip] [--downloaded YYYY-MM-DD]
 
 WHAT. FracFocus (the Ground Water Protection Council and the Interstate Oil and Gas Compact Commission) publishes every
-hydraulic fracturing disclosure as a CSV download, FracFocusCSV.zip: one row per ingredient, each repeating its
-disclosure's header — the well's API number, the job's start and end dates, its coordinates and their projection, the
-state and county, and the total base water volume in gallons. Water is a header field, so only the header columns are
-read. Statewide Rule 29 is why the volume is there: an operator must post "the total volume of water used in the hydraulic
+hydraulic fracturing disclosure as a CSV download, FracFocusCSV.zip. Its readme ("FRACFOCUS DATA DICTIONARY - Last
+updated: November 2023") names three tables, and the download of 2026-10-29 holds them:
+
+    DisclosureList_#.csv     one row per disclosure: the well's API number, the job's start and end dates, its
+                             coordinates and their projection, the state and county, the total base water and base
+                             non-water volumes in gallons, and the FracFocus form version (FFVersion) — read
+    WaterSource_#.csv        one row per water source a disclosure states (FracFocus 4.0, December 1, 2023): FracFocus's
+                             category ("Produced Water", "Groundwater, < 1000TDS" ...) and its percent of the job's
+                             water — read
+    FracFocusRegistry_#.csv  one row per ingredient, each repeating its disclosure's header — never read
+
+Statewide Rule 29 is why the volume is there: an operator must post "the total volume of water used in the hydraulic
 fracturing treatment(s) of the well" (16 TAC §3.29(c)(2)(A)(viii)).
 
 TERMS. Ethan accepted FracFocus's terms of use on 2026-10-29 (platform/docs/data-rights.md): "Downloaded data may be
@@ -17,25 +25,31 @@ source of record, kept byte for byte under data/water/raw/fracfocus/ (never in g
 and what is built here is a separate, labelled dataset — Texas only, one row a job — credited to FracFocus and never
 presented as FracFocus's own rows. This script only reads the zip. Nothing here fetches: the file host closes every plain
 request from this environment, so a person downloads the zip in a browser, where clicking the link is the acceptance, and
-places it under data/water/raw/fracfocus/. The date it was downloaded is the file's modification date unless --downloaded
-states it.
+places it under data/water/raw/fracfocus/ (Ethan downloaded the copy of 2026-10-29 and shared it by link for this). The
+date it was downloaded is the file's modification date unless --downloaded states it; the date FracFocus wrote the export
+is the disclosure table's own timestamp in the zip.
 
 WHAT IS KEPT, per Texas job: the API number (the 10-digit well key and the 14-digit number as filed), the job's start and
 end dates, the latitude and longitude as filed and reprojected to NAD83 where the disclosure says NAD27, the county as
-filed, the total base water and base non-water volumes in gallons (a zero or missing volume is None, never 0), and the
-FracFocus version of the form. No operator, well name, supplier or ingredient is read.
+filed, the total base water and base non-water volumes in gallons (a zero or missing volume is None, never 0), the
+FracFocus version of the form, how many disclosures the job has, and the water sources it states. No operator, well name,
+supplier or ingredient is read.
 
 CHECKS, from oilfield-water-new-sources.md §6. A job disclosed more than once — amended or uploaded again — carries the
-same API number and job dates: the copy FracFocus modified last is kept and the others are counted, never summed. A job
-whose point lies more than a mile outside the county it names is kept and flagged and is not measured from. A CSV that
-carries the disclosure header (an API number and a job end date) must carry every column read here, or the build is
-refused with the names rather than misread; any other table in the zip is listed in the meta by its column names and not
-read.
+same API number and job dates, and is one row; its other disclosures are counted, never summed. The download carries no
+modification time (DisclosureId is a random key), so "the copy modified last" cannot be read from it; the copies are
+settled instead: a volume that only one copy states, or that every copy states alike, stands; where they differ, the copies
+filed on the latest form version decide; where those disagree too, the job is kept with no volume and counted as a
+conflict, never guessed (in the download of 2026-10-29, 1,578 Texas jobs have more than one disclosure and 254 end that
+way). A job dated after FracFocus wrote the export (one Texas disclosure says 3012) is counted and left out. A job whose
+point lies more than a mile outside the county it names is kept and flagged and is not measured from, and so is one whose
+copies place it more than a mile apart (95 Texas jobs, 40 of them 5 mi or more): which copy is right cannot be told. A disclosure table
+must carry every column read here, or the build is refused with the names rather than misread; the ingredient registry
+and any other table are listed in the meta by their column names and not read.
 
 WHAT IT IS NOT. A disclosure says what the operator reported pumping into one well on those dates: not water available to
-anyone, not where the water came from, and not water a parcel holds. FracFocus 4.0 (December 1, 2023) added optional
-water-source fields; their layout is not known here, so they are not read until the download is in hand and they can be
-read by name.
+anyone and not water a parcel holds. A water source is the category the operator chose on FracFocus's form, with its
+share: not a measured quality, and not the well or pond the water came from.
 """
 from __future__ import annotations
 
@@ -47,6 +61,7 @@ import gzip
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -61,14 +76,17 @@ CREDIT = ("FracFocus Chemical Disclosure Registry (Ground Water Protection Counc
           "Commission)")
 CONFLICT_MI = 1.0
 MILE_M = 1609.344
-# The disclosure-header columns read, by FracFocus's own names, matched without regard to case or punctuation. A table
-# that carries the first two is a disclosure table and must carry the rest.
-IDENTITY = ("APINumber", "JobEndDate")
-NEED = ("APINumber", "JobStartDate", "JobEndDate", "StateName", "CountyName", "Latitude", "Longitude", "Projection",
-        "TotalBaseWaterVolume")
-OPTIONAL = ("TotalBaseNonWaterVolume", "FFVersion", "DisclosureKey", "UploadKey", "DTMOD")
+# The columns read, by FracFocus's own names, matched without regard to case or punctuation. A table that carries the
+# identity columns and no ingredient column is a disclosure table and must carry the rest; one that carries an ingredient
+# column too is the ingredient registry, which repeats every disclosure's header once per ingredient and is never read.
+IDENTITY = ("DisclosureId", "APINumber", "JobEndDate")
+INGREDIENT = ("IngredientName", "CASNumber", "PurposeId")
+NEED = ("DisclosureId", "APINumber", "JobStartDate", "JobEndDate", "StateName", "CountyName", "Latitude", "Longitude",
+        "Projection", "TotalBaseWaterVolume")
+OPTIONAL = ("TotalBaseNonWaterVolume", "FFVersion")
+SOURCES = ("DisclosureId", "Description", "Percent")
 FIELDS = ["api10", "api14", "job_start", "job_end", "lat", "lon", "county", "water_gal", "nonwater_gal", "ff_version",
-          "off_county_mi"]
+          "off_county_mi", "copies", "volume_conflict", "place_conflict", "sources"]
 
 
 def _sha(path: str) -> str:
@@ -97,12 +115,6 @@ def _date(v) -> str | None:
     return w.date().isoformat() if w else None
 
 
-def _stamp(v) -> str:
-    """FracFocus's modification time as a sortable ISO string; '' where it gives none."""
-    w = _when(v)
-    return w.isoformat() if w else ""
-
-
 def _num(v) -> float | None:
     """A volume as filed: a zero, blank or unreadable value is None — no volume disclosed is not none used."""
     try:
@@ -124,17 +136,22 @@ def _key(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", str(name).lower())
 
 
-def header_map(header: list[str]) -> dict[str, int] | None:
-    """{FracFocus's column name: index} for a disclosure table; None for another table. SystemExit, naming what is
+def classify(header: list[str]) -> tuple[str, dict | None]:
+    """('disclosures', {column: index}) for a disclosure table, ('sources', {column: index}) for the water-source table,
+    ('ingredients', None) for the ingredient registry, ('other', None) for anything else. SystemExit, naming what is
     missing, for a disclosure table that lacks a column read here."""
     ix = {_key(h): i for i, h in enumerate(header)}
-    if not all(_key(c) in ix for c in IDENTITY):
-        return None
-    missing = [c for c in NEED if _key(c) not in ix]
-    if missing:
-        raise SystemExit(f"a disclosure table's header lacks {missing}: its layout differs from the one this builder "
-                         "reads, so nothing is written — read the readme in the zip and map the names before building")
-    return {c: ix[_key(c)] for c in (*NEED, *OPTIONAL) if _key(c) in ix}
+    if all(_key(c) in ix for c in IDENTITY):
+        if any(_key(c) in ix for c in INGREDIENT):
+            return "ingredients", None
+        missing = [c for c in NEED if _key(c) not in ix]
+        if missing:
+            raise SystemExit(f"a disclosure table's header lacks {missing}: its layout differs from the one this builder "
+                             "reads, so nothing is written — read the readme in the zip and map the names before building")
+        return "disclosures", {c: ix[_key(c)] for c in (*NEED, *OPTIONAL) if _key(c) in ix}
+    if all(_key(c) in ix for c in SOURCES):
+        return "sources", {c: ix[_key(c)] for c in SOURCES}
+    return "other", None
 
 
 _TO83: dict = {}
@@ -150,65 +167,124 @@ def _nad83(lon: float, lat: float, projection) -> tuple[float, float]:
     return _TO83["t"].transform(lon, lat)
 
 
-def read_zip(path: str) -> tuple[dict, Counter, list]:
-    """({(api10, start, end): job}, counts, [the other tables by name and columns]) — the Texas disclosures, one per job,
-    the copy modified last kept."""
-    jobs: dict[tuple, dict] = {}
-    seen: dict[tuple, set] = {}
-    counts, other = Counter(), []
+def _rows(z: zipfile.ZipFile, name: str):
+    with z.open(name) as raw:
+        rd = csv.reader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline=""))
+        yield next(rd, None) or []
+        yield from rd
+
+
+def _ver(v) -> int:
+    try:
+        return int(str(v).strip())
+    except (TypeError, ValueError):
+        return 0
+
+
+def _apart_mi(a: dict, b: dict) -> float:
+    """Miles between two copies' points (haversine); 0.0 where either has none."""
+    if None in (a["lat"], a["lon"], b["lat"], b["lon"]):
+        return 0.0
+    p1, p2 = math.radians(a["lat"]), math.radians(b["lat"])
+    h = (math.sin((p2 - p1) / 2) ** 2
+         + math.cos(p1) * math.cos(p2) * math.sin(math.radians(b["lon"] - a["lon"]) / 2) ** 2)
+    return 2 * 6_371_008.8 * math.asin(math.sqrt(h)) / MILE_M
+
+
+def settle(copies: list[dict]) -> dict:
+    """One job from its disclosures. The record is the copy filed on the latest form version, then the one stating a
+    volume, then the first by its key. The volume: one that only one copy states, or that every copy states alike;
+    else the one the latest version's copies state alike; else none, and the job is a conflict."""
+    top = max(c["ver"] for c in copies)
+    order = sorted(copies, key=lambda c: (-c["ver"], c["water"] is None, c["id"]))
+    stated = {c["water"] for c in copies if c["water"]}
+    latest = {c["water"] for c in copies if c["ver"] == top and c["water"]}
+    vol = next(iter(stated)) if len(stated) == 1 else (next(iter(latest)) if len(latest) == 1 else None)
+    basis = next((c for c in order if vol is not None and c["water"] == vol), order[0])
+    srcs = basis["sources"] or next((c["sources"] for c in order if c["sources"]), None)
+    apart = max((_apart_mi(a, b) for a in copies for b in copies), default=0.0)
+    return {**{k: basis[k] for k in ("api10", "api14", "job_start", "job_end", "lat", "lon", "county", "ff_version")},
+            "water_gal": vol, "nonwater_gal": basis["nonwater"], "copies": len(copies),
+            "volume_conflict": True if len(stated) > 1 and vol is None else None,
+            "place_conflict": True if apart > CONFLICT_MI else None, "sources": srcs}
+
+
+def read_zip(path: str) -> tuple[dict, Counter, list, str | None]:
+    """({(api10, start, end): job}, counts, [every table: its file, role and columns], the export date) — the Texas
+    disclosures settled into one row a job, each with the water sources it states."""
+    counts, tables = Counter(), []
+    found: dict[tuple, list] = {}
+    sources: dict[str, list] = {}
+    stamps = []
     with zipfile.ZipFile(path) as z:
-        members = sorted(n for n in z.namelist() if n.lower().endswith(".csv"))
-        for name in members:
-            with z.open(name) as raw:
-                rd = csv.reader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline=""))
-                header = next(rd, None) or []
-                m = header_map(header)
-                if m is None:
-                    other.append({"file": name, "columns": [h.strip() for h in header]})
+        for info in sorted((i for i in z.infolist() if i.filename.lower().endswith(".csv")), key=lambda i: i.filename):
+            rows = _rows(z, info.filename)
+            header = next(rows)
+            role, m = classify(header)
+            tables.append({"file": info.filename, "role": role, "columns": [h.strip() for h in header]})
+            if role == "sources":
+                for r in rows:
+                    if len(r) <= max(m.values()):
+                        continue
+                    pct = _num(r[m["Percent"]])
+                    label = str(r[m["Description"]] or "").strip()
+                    if label and pct is not None:
+                        sources.setdefault(r[m["DisclosureId"]].strip(), []).append([label, round(pct, 2)])
+                        counts["water_source_rows"] += 1
+                continue
+            if role != "disclosures":
+                continue
+            counts["disclosure_files"] += 1
+            stamps.append(_dt.datetime(*info.date_time).date().isoformat())
+            for r in rows:
+                counts["rows"] += 1
+
+                def g(c, r=r, m=m):
+                    return r[m[c]] if c in m and m[c] < len(r) else None
+
+                if str(g("StateName") or "").strip().lower() != "texas":
                     continue
-                counts["disclosure_files"] += 1
-                if "DisclosureKey" not in m and "UploadKey" not in m:
-                    counts["disclosure_files_without_a_disclosure_key"] += 1
-                for r in rd:
-                    counts["rows"] += 1
-
-                    def g(c, r=r, m=m):
-                        return r[m[c]] if c in m and m[c] < len(r) else None
-
-                    if str(g("StateName") or "").strip().lower() != "texas":
-                        continue
-                    counts["texas_rows"] += 1
-                    api10, api14 = _api(g("APINumber"))
-                    start, end = _date(g("JobStartDate")), _date(g("JobEndDate"))
-                    if not api10 or not end:
-                        counts["texas_rows_without_api_or_end_date"] += 1
-                        continue
-                    k = (api10, start, end)
-                    disclosure = str(g("DisclosureKey") or g("UploadKey") or "")
-                    seen.setdefault(k, set()).add(disclosure)
-                    mod = _stamp(g("DTMOD"))
-                    have = jobs.get(k)
-                    if have is not None and (have["_disclosure"] == disclosure or have["_mod"] >= mod):
-                        continue                                       # the same disclosure's next ingredient, or an older copy
-                    try:
-                        lon, lat = _nad83(float(g("Longitude")), float(g("Latitude")), g("Projection"))
-                    except (TypeError, ValueError):
-                        lat = lon = None
-                    jobs[k] = {"api10": api10, "api14": api14, "job_start": start, "job_end": end,
-                               "lat": round(lat, 5) if lat is not None else None,
-                               "lon": round(lon, 5) if lon is not None else None,
-                               "county": re.sub(r"(?i)\s+county$", "", str(g("CountyName") or "").strip()).title() or None,
-                               "water_gal": _num(g("TotalBaseWaterVolume")),
-                               "nonwater_gal": _num(g("TotalBaseNonWaterVolume")),
-                               "ff_version": str(g("FFVersion") or "").strip() or None,
-                               "_disclosure": disclosure, "_mod": mod}
+                counts["texas_disclosures"] += 1
+                api10, api14 = _api(g("APINumber"))
+                start, end = _date(g("JobStartDate")), _date(g("JobEndDate"))
+                if not api10 or not end:
+                    counts["texas_disclosures_without_api_or_end_date"] += 1
+                    continue
+                try:
+                    lon, lat = _nad83(float(g("Longitude")), float(g("Latitude")), g("Projection"))
+                except (TypeError, ValueError):
+                    lat = lon = None
+                found.setdefault((api10, start, end), []).append({
+                    "id": str(g("DisclosureId") or "").strip(), "ver": _ver(g("FFVersion")),
+                    "api10": api10, "api14": api14, "job_start": start, "job_end": end,
+                    "lat": round(lat, 5) if lat is not None else None, "lon": round(lon, 5) if lon is not None else None,
+                    "county": re.sub(r"(?i)\s+county$", "", str(g("CountyName") or "").strip()).title() or None,
+                    "water": _num(g("TotalBaseWaterVolume")), "nonwater": _num(g("TotalBaseNonWaterVolume")),
+                    "ff_version": str(g("FFVersion") or "").strip() or None})
     if not counts["disclosure_files"]:
-        raise SystemExit(f"{path} holds no CSV with FracFocus's disclosure header ({', '.join(IDENTITY)}): nothing is "
-                         "written — read the readme in the zip and map the names before building")
-    counts["texas_disclosures"] = sum(len(v) for v in seen.values())
+        raise SystemExit(f"{path} holds no CSV with FracFocus's disclosure header ({', '.join(IDENTITY)}, and no "
+                         "ingredient column): nothing is written — read the readme in the zip and map the names before "
+                         "building")
+    export = max(stamps) if stamps else None
+    jobs = {}
+    for k, copies in found.items():
+        if export and k[2] > export:
+            counts["texas_disclosures_dated_after_the_export"] += len(copies)
+            continue
+        for c in copies:
+            c["sources"] = sources.get(c["id"])
+        jobs[k] = settle(copies)
+        if k[1] and k[1] > k[2]:
+            counts["jobs_starting_after_they_end"] += 1
     counts["jobs"] = len(jobs)
-    counts["duplicate_disclosures_not_kept"] = counts["texas_disclosures"] - counts["jobs"]
-    return jobs, counts, other
+    counts["jobs_with_more_than_one_disclosure"] = sum(1 for j in jobs.values() if j["copies"] > 1)
+    counts["duplicate_disclosures_not_kept"] = sum(j["copies"] - 1 for j in jobs.values())
+    counts["volume_conflicts"] = sum(1 for j in jobs.values() if j["volume_conflict"])
+    counts["place_conflicts"] = sum(1 for j in jobs.values() if j["place_conflict"])
+    counts["jobs_with_water_sources"] = sum(1 for j in jobs.values() if j["sources"])
+    counts["water_source_lists_not_totalling_100"] = sum(1 for j in jobs.values() if j["sources"]
+                                                         and abs(sum(p for _l, p in j["sources"]) - 100) >= 0.5)
+    return jobs, counts, tables, export
 
 
 def place(jobs: dict) -> Counter:
@@ -231,10 +307,9 @@ def place(jobs: dict) -> Counter:
 
 
 def build(zip_path: str, downloaded: str | None = None) -> dict:
-    jobs, counts, other = read_zip(zip_path)
+    jobs, counts, tables, export = read_zip(zip_path)
     placed = place(jobs)
     rows = sorted(jobs.values(), key=lambda j: (j["county"] or "", j["api10"], j["job_end"] or ""))
-    mods = [j["_mod"][:10] for j in rows if j["_mod"]]
     ends = [j["job_end"] for j in rows if j["job_end"]]
     if downloaded:
         got, got_from = downloaded, "stated when the store was built (--downloaded)"
@@ -242,7 +317,7 @@ def build(zip_path: str, downloaded: str | None = None) -> dict:
         got = _dt.datetime.fromtimestamp(os.path.getmtime(zip_path), _dt.timezone.utc).date().isoformat()
         got_from = "the download's file modification date"
     meta = {
-        "version": "fracfocus-tx-1",
+        "version": "fracfocus-tx-2",
         "credit": CREDIT,
         "source_url": SOURCE_URL,
         "source_of_record": {"file": os.path.relpath(zip_path, ROOT), "bytes": os.path.getsize(zip_path),
@@ -252,21 +327,27 @@ def build(zip_path: str, downloaded: str | None = None) -> dict:
                   "the source of record and this is a separate dataset built from it, Texas only, one row a job, "
                   "credited to FracFocus and never presented as FracFocus's own rows"),
         "retrieved": got, "retrieved_from": got_from,
-        "as_of": max(mods) if mods else None,
+        "as_of": export, "as_of_from": "the disclosure table's own timestamp in the zip: the day FracFocus wrote the export",
         "job_end_range": [min(ends), max(ends)] if ends else None,
         "built": _dt.date.today().isoformat(),
         "counts": dict(counts), "placement": dict(placed),
         "jobs_with_water": sum(1 for j in rows if j["water_gal"]),
-        "other_tables_not_read": other,
-        "dedup_rule": ("one row per well (10-digit API) and job dates; where a job was disclosed more than once the copy "
-                       "FracFocus modified last is kept and the rest are counted, never summed"),
+        "tables": tables,
+        "dedup_rule": ("one row per well (10-digit API) and job dates, its other disclosures counted and never summed. The "
+                       "download carries no modification time, so a job's copies are settled: a volume that only one copy "
+                       "states, or every copy states alike, stands; where they differ, the copies filed on the latest form "
+                       "version (FFVersion) decide; where those disagree too, the job is kept with no volume and counted as "
+                       "a conflict. The record is the copy on the latest form version, then the one stating the volume kept"),
+        "date_rule": "a job ending after the day FracFocus wrote the export is counted and left out: the date cannot be so",
         "volume_rule": "a zero, blank or unreadable volume is None: no volume disclosed is not none used",
-        "placement_rule": (f"a job more than {CONFLICT_MI:g} mi outside the county it names is kept, flagged and not "
-                           "measured from"),
-        "not_read": ("operator, well name, supplier, ingredients and, until their layout is read from the download, "
-                     "FracFocus 4.0's water-source fields"),
-        "is_not": ("what an operator disclosed pumping into one well on those dates: not water available to anyone, not "
-                   "where the water came from, and not water any parcel holds"),
+        "placement_rule": (f"a job more than {CONFLICT_MI:g} mi outside the county it names, or whose copies place it more "
+                           f"than {CONFLICT_MI:g} mi apart, is kept, flagged and not measured from"),
+        "sources_rule": ("FracFocus 4.0's WaterSource table: each category a disclosure names, in FracFocus's own words, "
+                         "with its percent of the job's water, as filed; a list that does not total 100% is kept as filed"),
+        "not_read": "operator, well name, the TVD, and the ingredient registry (suppliers, trade names and ingredients)",
+        "is_not": ("what an operator disclosed pumping into one well on those dates, and the category it chose for where "
+                   "the water came from: not water available to anyone, not a measured quality, and not water any parcel "
+                   "holds"),
         "fields": FIELDS}
     return {"meta": meta, "jobs": [[j.get(f) for f in FIELDS] for j in rows]}
 
@@ -291,7 +372,8 @@ def main(argv=None) -> int:
     os.replace(tmp, a.out)
     c, p = doc["meta"]["counts"], doc["meta"]["placement"]
     print(f"{c.get('rows', 0):,} rows read, {c.get('texas_disclosures', 0):,} Texas disclosures → {c.get('jobs', 0):,} jobs "
-          f"({c.get('duplicate_disclosures_not_kept', 0):,} duplicate disclosures not kept; "
+          f"({c.get('duplicate_disclosures_not_kept', 0):,} duplicate disclosures not kept, {c.get('volume_conflicts', 0):,} jobs whose "
+          f"copies disagree on the volume; {c.get('jobs_with_water_sources', 0):,} state their water sources; "
           f"{p.get('outside_by_more_than_a_mile', 0):,} placed more than {CONFLICT_MI:g} mi outside their county) → "
           f"{os.path.relpath(a.out, ROOT)}")
     return 0

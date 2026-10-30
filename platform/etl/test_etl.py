@@ -25236,14 +25236,21 @@ _bff_spec = _ilu4.spec_from_file_location("bff", os.path.join(_REPO, "platform",
 _bff = _ilu4.module_from_spec(_bff_spec)
 _bff_spec.loader.exec_module(_bff)
 _ffd = _fftf.mkdtemp()
-_ffH = ["DisclosureKey", "JobStartDate", "JobEndDate", "APINumber", "OperatorName", "WellName", "Latitude", "Longitude",
-        "Projection", "TotalBaseWaterVolume", "TotalBaseNonWaterVolume", "StateName", "CountyName", "FFVersion", "DTMOD",
-        "Supplier", "IngredientName"]
+# FracFocus 4.0's layout, as the readme in the download of 2026-10-29 names it: a disclosure list, the ingredient registry
+# (each disclosure's header repeated per ingredient, never read) and the water sources a disclosure states.
+_ffH = ["DisclosureId", "JobStartDate", "JobEndDate", "APINumber", "StateName", "CountyName", "OperatorName", "WellName",
+        "Latitude", "Longitude", "Projection", "TVD", "TotalBaseWaterVolume", "TotalBaseNonWaterVolume", "FFVersion",
+        "FederalWell", "IndianWell"]
+_ffRH = _ffH + ["PurposeId", "TradeName", "Supplier", "Purpose", "IngredientsId", "CASNumber", "IngredientName",
+                "IngredientCommonName", "PercentHighAdditive", "PercentHFJob", "IngredientComment", "IngredientMSDS",
+                "MassIngredient", "ClaimantCompany"]
+_ffWH = ["WaterSourceId", "DisclosureId", "APINumber", "StateName", "CountyName", "OperatorName", "WellName", "Description",
+         "Percent"]
 
 
-def _ffrow(key, start, end, api, lat, lon, proj, water, state, county, mod, ingredient="Water"):
-    return [key, start, end, api, "SOME OPERATOR LLC", "SOMEWELL 1H", lat, lon, proj, water, "", state, county, "3", mod,
-            "SOME SUPPLIER INC", ingredient]
+def _ffrow(key, start, end, api, lat, lon, proj, water, state, county, version="3"):
+    return [key, start, end, api, state, county, "SOME OPERATOR LLC", "SOMEWELL 1H", lat, lon, proj, "9000", water, "",
+            version, "False", "False"]
 
 
 def _ffzipped(name, tables):
@@ -25258,36 +25265,46 @@ def _ffzipped(name, tables):
     return path
 
 
-# Near Orla: a job disclosed, then amended under a dashed API number; a job with a zero volume, filed in NAD27; a job filed
-# as Reeves whose point is in Ector; one in Oklahoma; one with no API number; and one 7 mi north of the centroid.
-_ffrows = ([_ffrow("D1", "1/1/2024 12:00:00 AM", "1/2/2024 12:00:00 AM", "42389123450000", "31.82", "-103.93", "NAD83",
-                   "21000000", "Texas", "REEVES", "1/5/2024 9:00:00 AM", i) for i in ("Water", "Sand", "Acid")]
-           + [_ffrow("D2", "1/1/2024 12:00:00 AM", "1/2/2024 12:00:00 AM", "42-389-12345-00-00", "31.82", "-103.93", "NAD83",
-                     "22000000", "Texas", "Reeves", "3/1/2024 9:00:00 AM", i) for i in ("Water", "Sand")]
-           + [_ffrow("D3", "6/1/2025 12:00:00 AM", "6/30/2025 12:00:00 AM", "42389123460000", "31.85", "-103.95", "NAD27", "0",
-                     "Texas", "Reeves", "7/1/2025 9:00:00 AM"),
-              _ffrow("D4", "2/1/2025 12:00:00 AM", "2/2/2025 12:00:00 AM", "42389123470000", "32.02", "-102.37", "NAD83",
-                     "19000000", "Texas", "Reeves", "2/5/2025 9:00:00 AM"),
-              _ffrow("D5", "2/1/2025 12:00:00 AM", "2/2/2025 12:00:00 AM", "35003123450000", "36.5", "-98.5", "NAD83", "9000000",
-                     "Oklahoma", "Alfalfa", "2/5/2025 9:00:00 AM"),
-              _ffrow("D6", "2/1/2025 12:00:00 AM", "2/2/2025 12:00:00 AM", "", "31.83", "-103.93", "NAD83", "9000000", "Texas",
-                     "Reeves", "2/5/2025 9:00:00 AM"),
-              _ffrow("D7", "1/20/2023 12:00:00 AM", "2/1/2023 12:00:00 AM", "42389123480000", "31.9212", "-103.93", "NAD83",
-                     "15000000", "Texas", "Reeves", "2/5/2023 9:00:00 AM")])
-_ffz = _ffzipped("FracFocusCSV.zip", {"FracFocusRegistry_1.csv": (_ffH, _ffrows[:5]),
-                                      "FracFocusRegistry_2.csv": (_ffH, _ffrows[5:]),
-                                      "WaterSource.csv": (["DisclosureKey", "WaterSourceType", "PercentOfTotal"],
-                                                          [["D7", "Produced", "60"]])})
+# Near Orla: a job disclosed on form 3 and again on form 4 under a dashed API number, with different volumes; a job with a
+# zero volume, filed in NAD27; a job filed as Reeves whose point is in Ector; one in Oklahoma; one with no API number; one
+# 7 mi north of the centroid that states its water sources; one disclosed twice on one form with volumes that disagree;
+# and one dated 3012.
+_ffrows = [_ffrow("D1", "1/1/2024 12:00:00 AM", "1/2/2024 12:00:00 AM", "42389123450000", "31.82", "-103.93", "NAD83", "21000000", "Texas", "REEVES"),
+           _ffrow("D2", "1/1/2024 12:00:00 AM", "1/2/2024 12:00:00 AM", "42-389-12345-00-00", "31.82", "-103.93", "NAD83", "22000000", "Texas", "Reeves", "4"),
+           _ffrow("D3", "6/1/2025 12:00:00 AM", "6/30/2025 12:00:00 AM", "42389123460000", "31.85", "-103.95", "NAD27", "0", "Texas", "Reeves", "4"),
+           _ffrow("D4", "2/1/2025 12:00:00 AM", "2/2/2025 12:00:00 AM", "42389123470000", "32.02", "-102.37", "NAD83", "19000000", "Texas", "Reeves"),
+           _ffrow("D5", "2/1/2025 12:00:00 AM", "2/2/2025 12:00:00 AM", "35003123450000", "36.5", "-98.5", "NAD83", "9000000", "Oklahoma", "Alfalfa"),
+           _ffrow("D6", "2/1/2025 12:00:00 AM", "2/2/2025 12:00:00 AM", "", "31.83", "-103.93", "NAD83", "9000000", "Texas", "Reeves"),
+           _ffrow("D7", "1/20/2023 12:00:00 AM", "2/1/2023 12:00:00 AM", "42389123480000", "31.9212", "-103.93", "NAD83", "15000000", "Texas", "Reeves", "4"),
+           _ffrow("D8", "3/1/2022 12:00:00 AM", "3/5/2022 12:00:00 AM", "42389123490000", "31.83", "-103.94", "NAD83", "10000000", "Texas", "Reeves", "2"),
+           _ffrow("D9", "3/1/2022 8:00:00 AM", "3/5/2022 6:00:00 PM", "42389123490000", "31.83", "-103.94", "NAD83", "12000000", "Texas", "Reeves", "2"),
+           _ffrow("D10", "4/1/3012 12:00:00 AM", "4/1/3012 12:00:00 AM", "42389123500000", "31.82", "-103.93", "NAD27", "", "Texas", "Reeves", "1")]
+_ffreg = [r + ["P1", "SOME TRADE", "SOME SUPPLIER INC", "Carrier", "I1", "7732-18-5", "Water", "Water", "100", "88", "", "False", "1", ""]
+          for r in [_ffrow("D1", "1/1/2024 12:00:00 AM", "1/2/2024 12:00:00 AM", "42389123450000", "31.82", "-103.93", "NAD83", "99000000", "Texas", "Reeves"),
+                    _ffrow("D99", "5/1/2025 12:00:00 AM", "5/2/2025 12:00:00 AM", "42389199990000", "31.82", "-103.93", "NAD83", "5000000", "Texas", "Reeves")]]
+_ffws = [["W1", "D7", "42389123480000", "Texas", "Reeves", "SOME OPERATOR LLC", "SOMEWELL 1H", "Produced Water", "60.00"],
+         ["W2", "D7", "42389123480000", "Texas", "Reeves", "SOME OPERATOR LLC", "SOMEWELL 1H", "Groundwater, > 1000TDS", "40.00"],
+         ["W3", "D3", "42389123460000", "Texas", "Reeves", "SOME OPERATOR LLC", "SOMEWELL 1H", "Surface Water, < 1000TDS", "100.00"],
+         ["W4", "D5", "35003123450000", "Oklahoma", "Alfalfa", "SOME OPERATOR LLC", "SOMEWELL 1H", "Produced Water", "100.00"]]
+_ffz = _ffzipped("FracFocusCSV.zip", {"DisclosureList_1.csv": (_ffH, _ffrows), "FracFocusRegistry_1.csv": (_ffRH, _ffreg),
+                                      "WaterSource_1.csv": (_ffWH, _ffws)})
+with _ffzip.ZipFile(_ffz, "a") as _zz:
+    _zz.writestr("readme csv.txt", "FRACFOCUS DATA DICTIONARY")
 _ffsha = _ffh.sha256(open(_ffz, "rb").read()).hexdigest()
+_ffexport = _wdt.date(*_ffzip.ZipFile(_ffz).getinfo("DisclosureList_1.csv").date_time[:3]).isoformat()
 _ffdoc = _bff.build(_ffz, "2026-11-02")
 _ffm = _ffdoc["meta"]
 _ffj = {j[0]: dict(zip(_ffm["fields"], j)) for j in _ffdoc["jobs"]}
-check(_ffm["counts"].get("jobs") == 4 == len(_ffj) and _ffm["counts"].get("texas_disclosures") == 5
-      and _ffm["counts"].get("duplicate_disclosures_not_kept") == 1
-      and _ffm["counts"].get("texas_rows_without_api_or_end_date") == 1,
-      f"one row a job: five Texas disclosures make four jobs, the amended one counted and not summed ({_ffm['counts']})")
-check(_ffj["4238912345"]["water_gal"] == 22000000 and _ffj["4238912345"]["api14"] == "42389123450000",
-      "  the copy FracFocus modified last is kept, whatever punctuation its API number was filed with")
+_ffc = _ffm["counts"]
+check(_ffc.get("jobs") == 5 == len(_ffj) and _ffc.get("texas_disclosures") == 9 and _ffc.get("duplicate_disclosures_not_kept") == 2
+      and _ffc.get("jobs_with_more_than_one_disclosure") == 2 and _ffc.get("texas_disclosures_without_api_or_end_date") == 1
+      and _ffc.get("texas_disclosures_dated_after_the_export") == 1,
+      f"one row a job: nine Texas disclosures make five jobs, the copies counted and never summed, the one dated 3012 left out ({_ffc})")
+check(_ffj["4238912345"]["water_gal"] == 22000000 and _ffj["4238912345"]["api14"] == "42389123450000" and _ffj["4238912345"]["copies"] == 2
+      and _ffj["4238912345"]["ff_version"] == "4" and _ffj["4238912345"]["volume_conflict"] is None,
+      "  with no modification time in the download, the copy filed on the latest form version decides a volume the copies differ on")
+check(_ffj["4238912349"]["water_gal"] is None and _ffj["4238912349"]["volume_conflict"] is True and _ffc.get("volume_conflicts") == 1,
+      "  and where the copies on that version disagree too, the job is kept with no volume and counted as a conflict, never guessed")
 check(_ffj["4238912346"]["water_gal"] is None and _ffm["jobs_with_water"] == 3,
       "  a zero volume is kept as None, never 0: no volume disclosed is not none used")
 check(_ffj["4238912346"]["lat"] != 31.85 and abs(_ffj["4238912346"]["lat"] - 31.85) < 0.001
@@ -25296,26 +25313,32 @@ check(_ffj["4238912346"]["lat"] != 31.85 and abs(_ffj["4238912346"]["lat"] - 31.
 check(_ffj["4238912347"]["off_county_mi"] > 1 and _ffm["placement"].get("outside_by_more_than_a_mile") == 1
       and _ffj["4238912345"]["off_county_mi"] == 0.0,
       f"  a job filed as Reeves with its point in Ector is kept and flagged, {_ffj['4238912347']['off_county_mi']} mi out")
-check(not any(j.startswith("35") for j in _ffj) and _ffm["counts"].get("rows") == 10,
+check(not any(j.startswith("35") for j in _ffj) and _ffc.get("rows") == 10,
       "  only Texas jobs are kept")
-check(_ffm["other_tables_not_read"] == [{"file": "WaterSource.csv", "columns": ["DisclosureKey", "WaterSourceType", "PercentOfTotal"]}],
-      "  a table that is not the disclosure header is listed by its column names and not read")
+check(_ffj["4238912348"]["sources"] == [["Produced Water", 60.0], ["Groundwater, > 1000TDS", 40.0]]
+      and _ffj["4238912346"]["sources"] == [["Surface Water, < 1000TDS", 100.0]] and _ffc.get("jobs_with_water_sources") == 2,
+      "  the water sources a disclosure states are kept in FracFocus's own categories, with their percents as filed")
+check([(t["file"], t["role"]) for t in _ffm["tables"]] == [("DisclosureList_1.csv", "disclosures"), ("FracFocusRegistry_1.csv", "ingredients"),
+                                                            ("WaterSource_1.csv", "sources")]
+      and "4238919999" not in _ffj and _ffm["as_of"] == _ffexport,
+      "  the ingredient registry is listed and never read (its job and its 99 million gallons reach nothing); the export is dated by "
+      "the disclosure table's own timestamp")
 _fftext = json.dumps(_ffdoc)
-check(not _re.search(r"(?i)some operator|somewell|some supplier|\bsand\b|\bacid\b", _fftext),
-      "  no operator, well name, supplier or ingredient is carried")
+check(not _re.search(r"(?i)some operator|somewell|some supplier|some trade|\bcarrier\b", _fftext),
+      "  no operator, well name, supplier, trade name or ingredient is carried")
 check(_ffm["source_of_record"]["sha256"] == _ffsha == _ffh.sha256(open(_ffz, "rb").read()).hexdigest()
       and _ffm["source_of_record"]["bytes"] == os.path.getsize(_ffz)
       and "FracFocus" in _ffm["credit"] and "may not be altered in any way" in _ffm["terms"]
       and "never presented as FracFocus's own rows" in _ffm["terms"] and _ffm["retrieved"] == "2026-11-02"
-      and "not water available" in _ffm["is_not"],
+      and "not water available" in _ffm["is_not"] and "not a measured quality" in _ffm["is_not"],
       "  the download is the source of record, unaltered, its sha256 in the meta; the store is credited to FracFocus and dated by the download")
-_ffbad = _ffzipped("bad.zip", {"FracFocusRegistry_1.csv": ([h for h in _ffH if h != "TotalBaseWaterVolume"], _ffrows[:1])})
+_ffbad = _ffzipped("bad.zip", {"DisclosureList_1.csv": ([h for h in _ffH if h != "TotalBaseWaterVolume"], _ffrows[:1])})
 try:
     _bff.build(_ffbad)
     _ffrefused = ""
 except SystemExit as _e:
     _ffrefused = str(_e)
-_ffnone = _ffzipped("none.zip", {"readme.csv": (["Column", "Meaning"], [["APINumber", "the well"]])})
+_ffnone = _ffzipped("none.zip", {"FracFocusRegistry_1.csv": (_ffRH, _ffreg)})
 try:
     _bff.build(_ffnone)
     _ffrefused2 = ""
@@ -25323,7 +25346,7 @@ except SystemExit as _e:
     _ffrefused2 = str(_e)
 check("lacks ['TotalBaseWaterVolume']" in _ffrefused and "nothing is written" in _ffrefused
       and "holds no CSV with FracFocus's disclosure header" in _ffrefused2,
-      "  a disclosure table missing a column read here is refused by name, and so is a zip with no disclosure table")
+      "  a disclosure table missing a column read here is refused by name, and so is a zip holding the ingredient registry alone")
 check(_bff.main(["--zip", os.path.join(_ffd, "absent.zip")]) == 1,
       "  and with no download placed the builder says where to put one and writes nothing")
 _ffout = os.path.join(_ffd, "fracfocus_tx.json.gz")
@@ -25333,14 +25356,20 @@ _ffpath = _ffr.PATH
 _ffr.PATH = _ffout
 _ffr.reload()
 _ffl = _slg.LINES["frac_activity"]({"location.lat": 31.82, "location.lon": -103.93, "parcel.county": "Reeves"}) or ""
-check(_ffl.startswith("frac jobs: 2 hydraulic fracturing jobs disclosed to FracFocus within 5 mi of the centroid and 3 within 10 mi")
-      and "ending 2023–2025" in _ffl and "by year: 2023 1, 2024 1, 2025 1" in _ffl,
+check(_ffl.startswith("frac jobs: 3 hydraulic fracturing jobs disclosed to FracFocus within 5 mi of the centroid and 4 within 10 mi")
+      and "ending 2022–2025" in _ffl and "by year: 2022 1, 2023 1, 2024 1, 2025 1" in _ffl,
       "the line counts the jobs within 5 and 10 mi and by year, never the job flagged outside its county")
 check("114 acre-feet of base water disclosed within 10 mi by the 2 that state a volume (a median 18.5 million gallons a job)" in _ffl
-      and "the latest ended 2025-06-30, 2.4 mi away" in _ffl and "1 more in Reeves County is placed more than 1 mi outside" in _ffl,
-      "  the base water in acre-feet from the jobs that state one, the median a job, the latest, and the county's flagged job")
+      and "the latest ended 2025-06-30, 2.4 mi away" in _ffl and "1 more in Reeves County is placed more than 1 mi outside" in _ffl
+      and "1 was disclosed more than once with volumes that disagree, and states none here" in _ffl,
+      "  the base water in acre-feet from the jobs that state one, the median a job, the latest, the county's flagged job, and the "
+      "job whose copies disagree")
+check("where the water came from, as 1 of the 3 jobs within 10 mi filed on FracFocus's 4.0 form states it, by volume: produced "
+      "water 60%, groundwater over 1,000 TDS 40%;" in _ffl,
+      "  where the water came from, weighted by the volume of the jobs that state both, in FracFocus's own categories; a job that "
+      "names its sources and no volume weighs nothing")
 check("credit: FracFocus Chemical Disclosure Registry" in _ffl and "as downloaded 2026-11-02" in _ffl
-      and "not water available, not where it came from, and not water this parcel holds" in _ffl,
+      and "not water available, not a measured quality, and not water this parcel holds" in _ffl,
       "  credited to FracFocus, dated by the download, and saying what a disclosure is not")
 check(_slg.LINES["frac_activity"]({"location.lat": 29.76, "location.lon": -95.37, "parcel.county": "Harris"}) is None
       and _slg.LINES["frac_activity"]({}) is None,
@@ -25360,7 +25389,7 @@ check(_fffr.get("basis") == "source states" and "5 days a week" in (_fffr.get("b
       "the store is declared with FracFocus's own cadence, so its absence reads MISSING rather than nothing")
 if os.path.exists(_ffpath):
     _ffrm = _ffr.meta()
-    check(_ffrm.get("version") == "fracfocus-tx-1" and _re.fullmatch(r"[0-9a-f]{64}", (_ffrm.get("source_of_record") or {}).get("sha256") or "")
+    check(_ffrm.get("version") == "fracfocus-tx-2" and _re.fullmatch(r"[0-9a-f]{64}", (_ffrm.get("source_of_record") or {}).get("sha256") or "")
           and "FracFocus" in (_ffrm.get("credit") or ""),
           f"  and the store built from the real download carries its source of record ({(_ffrm.get('counts') or {}).get('jobs')} jobs)")
 else:
@@ -25540,9 +25569,11 @@ def _olnorm(s):
 _oldecl = {k: set(stores) for _pk, _t, _a, rows in _olz.PARTS for k, _r, stores, _s in rows}
 check(all({_olnorm(s) for s in p["stores"][k]} <= _oldecl[k] for p in _gpf["parcels"].values() for k in p["stores"] if k in _oldecl),
       "  and a row is dated by every store it reads: each golden row's traced stores are among the ones the lens dates it by")
-check(all(f["silence"].startswith("not yet held: fracfocus_tx.json.gz") for _n, _p, f in _olf if f["row"] == "frac_activity" and not f.get("text"))
-      if not os.path.exists(_ffpath) else True,
-      "  a row whose store is not built yet says so, rather than reading as nothing near")
+_olfrac = [f for _n, _p, f in _olf if f["row"] == "frac_activity" and not f.get("text")]
+check(all(f["silence"].startswith("not yet held: fracfocus_tx.json.gz") for f in _olfrac) if not os.path.exists(_ffpath)
+      else (bool(_olfrac) and all(f["silence"] == "no frac job disclosed to FracFocus ended within 10 mi" for f in _olfrac)),
+      "  a row whose store is not built yet says so, rather than reading as nothing near; once it is built, a parcel with no job "
+      f"near says that instead (Kendall's: {[f['silence'] for f in _olfrac][:1]})")
 _olect = _olr["ector_gardendale"]
 check(_olect["district"] is None and _olect["district_from"] == "TWDB's district map at the centroid"
       and any(f["row"] == "groundwater_district" and f["text"].startswith("no groundwater conservation district: the centroid lies outside")

@@ -17,16 +17,15 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | DUE | 7 | past its recheck interval, under twice it |
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 29 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 81 | rechecked inside its interval |
+| FRESH | 82 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 2 | built here from the other stores |
-| MISSING | 2 | declared but not on disk |
+| MISSING | 1 | declared but not on disk |
 
 ## Every store
 
 | Store | Status | Source cadence | Basis | Published | Retrieved | Age (d) | Recheck (d) |
 |---|---|---|---|---|---|---:|---:|
-| `fracfocus_tx.json.gz` | MISSING | five days a week | source states | — | — | — | 90 |
 | `reclaimed_auth.json` | MISSING | on request | the store does not exist until TCEQ answers a records request that has NOT been sent; MISSING here is the honest state, and the import path is built so the answer drops in | — | — | — | 365 |
 | `ghcn_precip.json.gz` | DUE | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-09-22 | 38 | 30 |
 | `ghcn_precip_rows.json.gz` | DUE | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-09-22 | 38 | 30 |
@@ -95,6 +94,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-09-16 | 44 | 90 |
 | `flood_stages.json` | FRESH | changed when a gauge's categories are revised, not on a schedule | observed | — | 2026-09-16 | 44 | 180 |
 | `flow_stats.json` | FRESH | recomputed as the period of record grows | observed | — | 2026-09-16 | 44 | 365 |
+| `fracfocus_tx.json.gz` | FRESH | five days a week | source states | 2026-10-29 | 2026-10-29 | 1 | 90 |
 | `gam_county_properties.json` | FRESH | derived from the two GAM stores, so it turns over when either of them does — that is, when TWDB publishes a new version of a model | observed | — | 2026-09-17 | 43 | 365 |
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 43 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 44 | 180 |
@@ -216,7 +216,6 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 
 | Store | Command |
 |---|---|
-| `fracfocus_tx.json.gz` | `python3 platform/bulk/build_fracfocus.py` |
 | `reclaimed_auth.json` | `python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>` |
 | `ghcn_precip.json.gz` | `python3 platform/bulk/build_ghcn_precip.py` |
 | `ghcn_precip_rows.json.gz` | `python3 platform/bulk/build_ghcn_precip.py` |
@@ -285,6 +284,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `evaporation.json` | `python3 platform/bulk/build_evaporation.py` |
 | `flood_stages.json` | `python3 platform/bulk/build_floodstages.py` |
 | `flow_stats.json` | `python3 platform/bulk/build_flow_stats.py` |
+| `fracfocus_tx.json.gz` | `python3 platform/bulk/build_fracfocus.py` |
 | `gam_county_properties.json` | `python3 platform/bulk/build_gam_county_properties.py --build` |
 | `gam_grids.json` | `python3 platform/bulk/build_gam_grids.py --build` |
 | `gam_models.json` | `python3 platform/bulk/build_gam_registry.py --build` |

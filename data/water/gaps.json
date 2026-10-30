@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-10-30",
-  "datasets": 133,
+  "datasets": 135,
   "by_state": {
-   "NOT_APPLICABLE": 49,
+   "NOT_APPLICABLE": 51,
    "MEASURE": 43,
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 135,
+  "stores_on_disk": 136,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1382,6 +1382,46 @@
     "oilfieldlens.py",
     "sitelines.py",
     "texnetinjection.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "frac_jobs",
+   "label": "hydraulic fracturing jobs disclosed to FracFocus, one a job (its download of 2026-10-29)",
+   "store": "fracfocus_tx.json.gz",
+   "counties": 197,
+   "records": 122084,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "122,084 hydraulic fracturing jobs disclosed to FracFocus in 197 counties (its download of 2026-10-29, one a job on the well's API number and the job dates; Midland 8,583, Martin 8,313, Reeves 6,445, Karnes 5,858 and Andrews 5,288 lead). Statewide Rule 29 has the job disclosed there for a well whose drilling permit was issued on or after February 1, 2012, so a county with none had no such job disclosed, which is not a county never fractured: earlier jobs appear only where an operator filed them. Of the jobs, 1,333 lie more than a mile outside the county they name and 95 are placed more than a mile apart by their own copies; both are kept and counted, and not measured from. Closes the frac jobs line (fracfocus.py)",
+   "next": null,
+   "rendered_by": [
+    "fracfocus.py",
+    "oilfieldlens.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "frac_jobs_with_water_sources",
+   "label": "of those, stating where their water came from (FracFocus's 4.0 form, from December 2023)",
+   "store": "fracfocus_tx.json.gz",
+   "counties": 137,
+   "records": 11935,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "11,935 of the jobs, in 137 counties, state where their water came from: the water-source table FracFocus's 4.0 form added on December 1, 2023, optional and filled for most recent jobs; a job that states no source is not a job without one",
+   "next": null,
+   "rendered_by": [
+    "fracfocus.py",
+    "oilfieldlens.py",
+    "sitelines.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

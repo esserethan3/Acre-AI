@@ -36,7 +36,7 @@ The calls the round-2 plan (`oilfield-water-next-steps-2`, its section 3) asked 
 |---|---|---|---|
 | oilfield supply wells (`oilfield_supply_wells`) | `platform/etl/oilfieldsupply.py` | drillers' reports filed for Rig Supply and Fracking Supply within 1, 2 and 5 mi: uses, years (first, last, peak, last ten), median borehole, plugging reports; the SDR technical tables joined by tracking number for depth to water while drilling and yield figures with their test kind; the county's total; the districts' own registers by their own word for the use; the district's charge on water taken out of it; what the district's own rules say about oilfield water — the rig-supply exemption, frac and production water, registration, metering, export and short-term permits — each answer with its rule (`districtoilfield.py`) | no report within 5 mi, none naming the county and no register listing an oilfield use there |
 | oilfield demand (`oilfield_demand`) | `platform/etl/oilfielddemand.py` | TWDB's mining pumpage by aquifer (latest year, ten years earlier, peak), mining use split into groundwater, surface water and reuse with its share of the county's use, the 2027 plan's mining group demand and need, the MAG of the aquifers mining drew from | no driller's report filed for oilfield supply names the county (there TWDB's mining category is quarrying, and "oilfield" would misname it) |
-| frac jobs (`frac_activity`) | `platform/etl/fracfocus.py` | the hydraulic fracturing jobs disclosed to FracFocus within 5 and 10 mi, by year of the job's end, the base water they disclosed in acre-feet and the median a job, the latest job, and the county's jobs placed more than a mile outside it, counted and not measured from; credited to FracFocus and dated by the download (`data/water/fracfocus_tx.json.gz`, built by `build_fracfocus.py` from the zip kept unaltered as the source of record) | no job within 10 mi, and until the download is placed |
+| frac jobs (`frac_activity`) | `platform/etl/fracfocus.py` | the hydraulic fracturing jobs disclosed to FracFocus within 5 and 10 mi, by year of the job's end, the base water they disclosed in acre-feet and the median a job, the jobs whose copies disagree on the volume, where the water came from as the jobs on FracFocus's 4.0 form state it (each category's share by volume), the latest job, and the county's jobs not measured from; credited to FracFocus and dated by the download (`data/water/fracfocus_tx.json.gz`, built by `build_fracfocus.py` from the zip kept unaltered as the source of record) | no job within 10 mi |
 | oilfield water quality (`oilfield_water_quality`) | `platform/etl/oilfieldquality.py` | groundwater contamination cases the Railroad Commission reported within 1 and 2 mi, counted by the brine and hydrocarbon words in what was found; TCEQ-mapped outfalls within 5 mi whose ICIS-NPDES record carries an oil and gas SIC code (1311, 1381, 1382, 1389) | neither is near and the county holds neither |
 | brackish band (`brackish_band`) | `platform/etl/brackishband.py` | TWDB's slightly and moderately saline classes (1,000–9,999 mg/L): the band in the zone ladders within 5 mi with its depth and unit, the nearest laboratory analysis and log-interpreted TDS in it (kept apart by name), and a designated BGPZ under the centroid | BRACS holds nothing within 5 mi |
 | disposal wells (`disposal_wells`, extended) | `platform/etl/uic.py` | the Commission's UIC records for the disposal wells within 5 mi: how many W-14 and H-1, how many active and reporting, the barrels reported in the H-10 window, and the nearest active well's permitted bbl/day, psi and interval beside what it reported — the ratio named a report against a permit, never spare capacity; and the pressure and fracture gradients those wells' latest bottom-hole pressure and step-rate tests measured | no disposal well within 5 mi |
@@ -100,7 +100,7 @@ Three more, found while working the next steps:
 | 3 | Earthquakes | **built** from USGS ComCat (TexNet's catalogue among its contributors) — `build_seismicity.py` → `data/water/seismicity.json.gz` (42,520 events within 25 km of Texas) |
 | 4 | Seismic Response Areas | **built** from RRC's own shapefiles for all three areas — `build_sra.py` → `data/overlays/sra.geojson` — **with each area's response plan encoded** in `rrc_swd_rules.yaml` (`seismic_response_area_plans`, every value quoted, each plan hashed, no operator carried): Northern Culberson-Reeves (December 2022: no new deep well approved administratively; existing shallow wells capped by distance to the plan's 42 listed M3.5+ events, which the screen measures), Stanton (May 2022: deep disposal ended within 2 km of its seismogenic fault and capped beyond — the fault is only pictured, so no place is assigned a ring) and Gardendale (August 2023: all deep disposal shut in, the shallow curtailment lifted) |
 | 5 | 2025 Permian disposal-well rules | **encoded** in `data/water/rrc_swd_rules.yaml` from the May 15, 2025 notice to operators and the Permian Basin Disposal Well Review page, each value quoted; the volume score table, the area response plans and the 2023 monitoring notices are listed as not read. The `swd_screen` row reads it; each county's RRC district comes from the Commission's own UIC records |
-| 6 | FracFocus | **built up to the download; the download is blocked here.** Ethan accepted FracFocus's terms on 2026-10-29 (option A): the original is kept byte for byte with its hash as the source of record, and Texas-only, de-duplicated figures are built from it as a separate dataset credited to FracFocus. `build_fracfocus.py` reads FracFocusCSV.zip from `data/water/raw/fracfocus/` and never alters it; its sha256, bytes and download date go in the store's meta. It keeps one row a job (the well's 10-digit API and the job dates; an amended or re-uploaded disclosure keeps the copy modified last and counts the rest), the base water in gallons with a zero or blank kept as None, NAD27 points moved to NAD83, and a job more than a mile outside its county flagged and not measured from. A disclosure table missing a column it reads is refused by name; any other table in the zip, FracFocus 4.0's water-source fields among them, is listed by its columns and not read. No operator, well name, supplier or ingredient is read. `fracfocus.py` puts the jobs on the `frac_activity` row (within 5 and 10 mi, by year; base water in acre-feet and the median a job). The row is silent until the download is placed. The builder, row and refusals are tested on a zip written in FracFocus's layout. The file host `www.fracfocusdata.org` completes TLS but closes every plain request, its front page included, without an HTTP response (HTTP/1.1: empty reply; HTTP/2: stream cancelled), and the proxy logs no relay failure. A retry presenting a browser's headers was refused by this session's safety check as bot-check circumvention, so nothing further was tried. The zip needs downloading in a browser, where clicking the link is the acceptance, or from the `acre-work` VM, then placing under `data/water/raw/fracfocus/` and running the builder. FracFocus's page states the download is "updated 5 days a week"; `freshness.yaml` declares the store, so until then it reads MISSING. County-coverage columns wait for the store |
+| 6 | FracFocus | **built 2026-10-30 from the download of 2026-10-29** (see "FracFocus from the real download" below); what follows is the build as first written, before the download: Ethan accepted FracFocus's terms on 2026-10-29 (option A): the original is kept byte for byte with its hash as the source of record, and Texas-only, de-duplicated figures are built from it as a separate dataset credited to FracFocus. `build_fracfocus.py` reads FracFocusCSV.zip from `data/water/raw/fracfocus/` and never alters it; its sha256, bytes and download date go in the store's meta. It keeps one row a job (the well's 10-digit API and the job dates; an amended or re-uploaded disclosure keeps the copy modified last and counts the rest), the base water in gallons with a zero or blank kept as None, NAD27 points moved to NAD83, and a job more than a mile outside its county flagged and not measured from. A disclosure table missing a column it reads is refused by name; any other table in the zip, FracFocus 4.0's water-source fields among them, is listed by its columns and not read. No operator, well name, supplier or ingredient is read. `fracfocus.py` puts the jobs on the `frac_activity` row (within 5 and 10 mi, by year; base water in acre-feet and the median a job). The row is silent until the download is placed. The builder, row and refusals are tested on a zip written in FracFocus's layout. The file host `www.fracfocusdata.org` completes TLS but closes every plain request, its front page included, without an HTTP response (HTTP/1.1: empty reply; HTTP/2: stream cancelled), and the proxy logs no relay failure. A retry presenting a browser's headers was refused by this session's safety check as bot-check circumvention, so nothing further was tried. The zip needs downloading in a browser, where clicking the link is the acceptance, or from the `acre-work` VM, then placing under `data/water/raw/fracfocus/` and running the builder. FracFocus's page states the download is "updated 5 days a week"; `freshness.yaml` declares the store, so until then it reads MISSING. County-coverage columns wait for the store |
 | 7 | RRC wells, permits and completions (bulk) | **wellbores built** from the open-data portal (§1); **permits, spud dates and the bulk files reachable, not yet built** (diagnosed 2026-10-29): `mft.rrc.texas.gov` is not refused by the proxy. A session's first connection can reset during the TLS handshake, and a retry connects with a valid Entrust certificate. Each "link" is a GoAnywhere web client (JSF/PrimeFaces) that lists files 250 to a page, oldest first, and opens a file by a form post, not a plain URL, so a build has to drive that client; headless Chromium renders the listing |
 | 8 | Produced-water chemistry (USGS PWGD v3.0) | **built** — `build_produced_water_chem.py` → `data/water/produced_water_chem.json.gz`: 18,844 Texas samples from the ScienceBase workbook (no query service). Each sample with its own coordinate is tested against the county USGS gives it, in EPSG:3083; 1,640 lie more than a mile outside it (a median 23.8 mi, nearly all marked approximate) and, like the 2,797 centroid placements, are kept and counted but never measured from — 14,402 are. The release carries no censoring flag in these columns, so values are kept as published. Rendered on the `produced_water_chemistry` row |
 | 9 | Groundwater protection depths | **partly built (bound)** — `build_surface_casing.py` → `data/water/surface_casing.json.gz`, read by `surfacecasing.py` on the `usable_water_bound` row. 16 TAC §3.13, read 2026-10-29 as Cornell LII publishes it: surface casing must "protect all usable-quality water strata, as defined by the Groundwater Advisory Unit", and "In no case, however, is surface casing to be set deeper than 200 feet below the specified depth without prior approval from the district director" ((b)(1)(B)(i)). **The rule names no 25-ft margin**: the plan's 25 ft is cited to a Natural Gas Intelligence article, not the rule, so a shoe puts the protection depth between shoe − 200 ft and the shoe, not shoe − 25 ft. The district director can approve more casing for well control by field or area and less only well by well ((b)(1)(H)(i)), and the protection depth "may include zones that contain brackish or saltwater" tied to usable-quality water ((a)(2)(C)); the line says so and calls itself a bound. The casing table names no string's purpose, so the surface string is read as the shallowest string set 100 ft or deeper that is wider than the next, not reported with cement topping out more than 50 ft down, above total depth and no deeper than 5,000 ft; wells completed since 2014 stand in for wells spudded since then (the rule's start), since the table holds no spud date. Each well left out is counted by reason in the store's meta, and each shoe is placed at the surface hole from layer 9 of the RRC GIS viewer (horizontal and directional wells) or at a vertical well's bottom spot. Near Stanton and Gardendale the shoes fall in two groups (about 300–550 ft and 1,300–1,800 ft), which the line reports as a spread wider than the rule's 200 ft rather than as one depth. **The determination itself is not yet read**: WBA091, the Full Wellbore manual (last updated May 20, 2019), still lists segment 11, WBFRESH, "Well Bore Usable Quality Water Protection" — the protection letter's date, a field-rules flag, and the top and bottom of each interval where usable-quality water is found, per API number — and the plugging and H-15 segments carry a base of usable water too. The Full Wellbore file (ASCII or EBCDIC, weekly) is on RRC's GoAnywhere server, the client the permits build must drive; once read, it replaces the bound wherever a well has a letter. The Surface Casing Estimator is interactive only |
@@ -207,7 +207,7 @@ rows into three parts. Each part is a set of dated facts with their reach.
 | Part | What it holds | Rows |
 |---|---|---|
 | Supply | water an oilfield draws near here, and the rules on drawing it | oilfield supply wells (with the district's own rules and export charge), the brackish band; the groundwater district itself where the supply row does not say it, or that there is none |
-| Demand | water oilfield work takes near here | frac jobs (FracFocus, once the download is placed), oilfield demand (TWDB's mining water for the county) |
+| Demand | water oilfield work takes near here | frac jobs (FracFocus), oilfield demand (TWDB's mining water for the county) |
 | Disposal | where produced water goes near here, and what bounds putting it there | disposal wells, daily injection (TexNet), the disposal-site screen, the Seismic Response Areas, earthquakes, oil and gas wellbores, the usable-water bound, produced-water chemistry, produced-water discharge applications, oilfield water quality |
 
 **What a fact is.** Each fact is the row's own sentence, so the lens and the rows never say different things. It carries:
@@ -503,6 +503,79 @@ All 104 golden rows read as checked. The five parcels' rows that these fixes cha
 was rewritten. Across the eight parcels the lens holds 113 facts, 82 of them a sentence. At Kendall, 4 of its 14 are a
 sentence, and the rest are its absences.
 
+## FracFocus from the real download (2026-10-30)
+
+**The download.** Ethan downloaded `FracFocusCSV.zip` from FracFocus in a browser on 2026-10-29, which accepts its terms
+(option A), and shared it from his Drive by link, because FracFocus's file host refuses this environment. The copy here is
+443,443,982 bytes, the size Drive reports, with every member's CRC checked and sha256 `ce944d6e733f26be…`. It sits
+unaltered under `data/water/raw/fracfocus/`, which git ignores. Its 18 members hold 3.5 GB of CSV, dated 2026-10-29,
+FracFocus's export.
+
+**The columns against the readme.** The zip's own readme ("FRACFOCUS DATA DICTIONARY - Last updated: November 2023")
+names three tables, and the files match it column for column:
+- `DisclosureList_1.csv`: one row per disclosure, 251,907 of them.
+- `FracFocusRegistry_1…15.csv`: one row per ingredient, each repeating its disclosure's header.
+- `WaterSource_1.csv`: the water sources a disclosure states, FracFocus 4.0's addition of December 1, 2023.
+
+The builder, written before the download, had guessed a different layout, and it would have misread this one:
+- It read every table carrying the disclosure header, which here includes the 3.4 GB ingredient registry.
+- It keyed copies on DisclosureKey and DTMOD. The real key is DisclosureId, a random GUID, and the download carries no
+  modification time at all, so "keep the copy modified last" cannot be done.
+
+It now reads DisclosureList and WaterSource, lists the registry by its columns, and never reads it. A build takes nine
+seconds.
+
+**Settling the copies.** In Texas, 123,795 disclosures make 122,084 jobs (on the well's 10-digit API and the job dates).
+1,578 jobs have more than one disclosure:
+- Where the copies agree on the volume, or only one copy states one, that volume stands.
+- Where they differ, the copies filed on the latest form version (FFVersion) decide.
+- Where those disagree too (254 jobs), the job is kept with no volume and counted as a conflict, never guessed or summed.
+  At Orla, API 42-389-38256 has two disclosures of its February 2020 job, 19,657,827 and 15,741,166 gallons, and
+  FracFocus's own registry shows both.
+- 95 jobs are placed more than a mile apart by their own copies (40 by 5 mi or more). They are kept and flagged and,
+  like a job more than a mile outside the county it names (1,333), never measured from.
+- One disclosure is dated 3012. A job dated after the export is left out and counted.
+
+**Water sources.** 11,935 jobs state where their water came from, in FracFocus's own seven categories: produced water,
+then groundwater, surface water and "other", each under or over 1,000 TDS. The row gives each category's share of the
+nearby jobs' base water, by volume:
+- at Orla, produced water 51%;
+- at Stanton, 67%;
+- at Tilden, in the Eagle Ford, 3%, the rest groundwater and surface water.
+
+These are the operators' own categories on FracFocus's form, not measured qualities, and the row says so.
+
+**A fix found on the way.** `county_shapes.distance_m` measured a point's distance from a county against the edges its
+containment test uses, and that test drops horizontal edges, which never cross its ray. So the distance ignored every
+county line that runs due east-west, and Permian county lines are full of them. A job 0.67 mi south of Martin County's
+straight south line read 1.61 mi out and was flagged as filed in the wrong county. Distance now uses every edge, and a
+test holds it to Martin's south line.
+- In this store it moved four jobs, two across the one-mile line.
+- It moved none of TexNet's 1,097 wells.
+- The parcel pipeline's misfiled-parcel test (`beyond_uncertainty`) shares the function. That test runs where the
+  parcel index is converted, which is not in this checkout, so the next conversion picks the fix up.
+
+**Checked at the golden parcels.** `frac_activity` is now the fourteenth golden row, 112 rows in all.
+- At all eight parcels, a reader written apart from the builder recounted, from DisclosureList and WaterSource, the jobs
+  within 5 and 10 mi, those stating a volume, the acre-feet, the median and the water-source shares. Every figure
+  matches the row.
+- FracFocus's own well registry (`fracfocus.org/api/api/FracFocus/WellByApiNumber`, the well search's own data call)
+  returns the same disclosure, end date and gallons for each parcel's nearest and latest job.
+- At Kendall no job lies within 10 mi, and the row is held silent.
+
+| Parcel | Within 5 / 10 mi | Base water within 10 mi | Water sources by volume (form 4) |
+|---|---:|---|---|
+| Orla | 452 / 1,700 | 82,771 acre-ft, median 17.1 million gal a job | produced 51%, groundwater under 1,000 TDS 20%, over 17% |
+| Gardendale | 500 / 1,653 | 38,093 acre-ft, median 2.1 million gal | produced 49%, surface water 25%, groundwater 24% |
+| Fort Stockton | 4 / 93 | 4,802 acre-ft, median 21.6 million gal | groundwater under 1,000 TDS 51%, produced 49% |
+| Tilden | 333 / 1,224 | 31,139 acre-ft, median 7.0 million gal | groundwater 35% and 30%, surface water 32%, produced 3% |
+| Stanton | 520 / 2,524 | 123,877 acre-ft, median 18.7 million gal | produced 67%, groundwater under 1,000 TDS 22% |
+| Yoakum | 304 / 819 | 1,304 acre-ft, median 69,078 gal | groundwater over 1,000 TDS 41%, under 39%, produced 20% |
+| Reagan | 325 / 1,132 | 58,454 acre-ft, median 18.1 million gal | produced 38%, groundwater 26% and 20% |
+
+The county coverage gains two columns, `frac_jobs` (197 counties) and `frac_jobs_with_water_sources` (137), declared in
+`gaps.yaml`.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -514,13 +587,12 @@ sentence, and the rest are its absences.
   whether each is sent.
 - **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
   forward look at demand, and its bulk files, through RRC's GoAnywhere web client, which a build must drive — the Full
-  Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); FracFocus, which
-  Ethan downloaded on 2026-10-30 and will share by link (as of the last probe that day, the link still answered with
-  Google's sign-in page), then `build_fracfocus.py` once its columns are checked against the zip's own readme; TCEQ's
-  land-application permits once its SB 1145 rules take effect. The large pulls suit the `acre-work` VM
+  Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); TCEQ's
+  land-application permits once its SB 1145 rules take effect. FracFocus is built (below); its next download is a
+  person's, in a browser, monthly by the round-2 plan. The large pulls suit the `acre-work` VM
   (`platform/docs/google-cloud.md`) once it is connected; no computer is connected to this session by Remote Control.
-- **The lens's demand part** is thin until FracFocus's download is placed and RRC's permits and spud dates are built;
-  it says so in its own not-held lines.
+- **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud
+  dates are built, and says so in its own not-held line.
 
 ## What the new-sources routes look like (checked 2026-10-29; the UIC tables, earthquakes and SRAs since built, above)
 

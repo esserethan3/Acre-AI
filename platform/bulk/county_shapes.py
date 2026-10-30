@@ -75,14 +75,17 @@ class _County:
     def __init__(self, name: str, fips: str, geom: dict):
         self.name, self.fips = name, fips
         rings = _rings(geom)
-        edges = []
+        edges, segments = [], []
         for ring in rings:
             for i in range(len(ring) - 1):
                 x0, y0 = ring[i][0], ring[i][1]
                 x1, y1 = ring[i + 1][0], ring[i + 1][1]
+                segments.append((x0, y0, x1, y1))
                 if y0 != y1:                      # horizontal edges never cross a ray
                     edges.append((x0, y0, x1, y1))
-        self._edges = edges
+        # Distance needs every edge, horizontal ones too: many county lines run due east-west. Measured against the ray
+        # edges alone, a point 0.67 mi south of Martin County's straight south line read 1.61 mi out.
+        self._edges = segments
         xs = [p[0] for r in rings for p in r]
         ys = [p[1] for r in rings for p in r]
         self.minx, self.maxx = min(xs), max(xs)

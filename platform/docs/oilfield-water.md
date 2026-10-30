@@ -1319,6 +1319,34 @@ Not retried. It goes to Ethan's computer with the other RRC queries (step 36).
 
 The phase stays open until step 32 and Part B are done. Then Ethan decides whether to merge PR #2.
 
+## Round 5, step 40: the refresh workflow committed (2026-10-30)
+
+Ethan approved round 5's plan on 2026-10-30 (`oilfield-water-next-steps-5.md`, section 2):
+- route (a);
+- daily earthquakes;
+- the step-31 drafts and their minutes, with Claude Code merging the workflow-only pull request into `main`;
+- refresh pull requests merged into the working branch once their flagged golden rows are re-read at source and
+  `platform/checks.sh` passes, batched about weekly.
+
+**The driver files are on the working branch:**
+- `platform/refresh.sh`, the driver;
+- `platform/bulk/source_check.py`, the change check;
+- its record, `data/water/source_checks.json` (both results as of 2026-10-30);
+- the record's entry in `freshness.yaml`, as a derived store.
+
+They are step 31's drafts, with only their comments brought up to date: 120 golden rows, and round 5's step numbers.
+
+**The workflow goes to `main` alone,** as `.github/workflows/oilfield-refresh.yml`. Each run checks out the working
+branch, runs `platform/refresh.sh SOURCE` from there, and opens its pull request against the working branch. Once PR #2
+merges, the workflow's `WORKING_BRANCH` becomes `main`. Earthquakes were already daily in the drafts.
+
+**The sparse checkout, checked before the first run.** Every repository file the three scripts each refresh runs
+open was logged under Python's audit hook: the golden check, the freshness page and the county coverage. All three
+passed as usual.
+- One tracked file lay outside the drafts' sparse paths: `data/market/lodes_place_jobs_2022.json`. `landlocation.py`
+  reads it for the location rows, which the golden check renders. So `data/market` (3.8 MB) joins the sparse list.
+- Every store `freshness.yaml` declares lies inside the paths. The coverage build opens nothing outside them.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

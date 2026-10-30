@@ -10,7 +10,7 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 134 declarations naming 146 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 135 declarations naming 147 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
@@ -19,7 +19,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | UNDECLARED | 29 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 84 | rechecked inside its interval |
 | ONE_OFF | 8 | a closed archive; never stale, only superseded |
-| DERIVED | 2 | built here from the other stores |
+| DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
 
 ## Every store
@@ -160,6 +160,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 44 | — |
 | `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-10-30 | 0 | — |
 | `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 30 | — |
+| `source_checks.json` | DERIVED | — | not a source — each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly and the rulebooks quarterly | — | — | — | — |
 
 ## Closed archives, and what would supersede them
 
@@ -174,7 +175,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-31 of 134. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+31 of 135. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -354,4 +355,5 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `water_plan.json` | `python3 platform/bulk/build_water_plan.py` |
 | `county_coverage.json` | `python3 platform/bulk/build_water_county_coverage.py` |
 | `provider_links.json` | `python3 platform/bulk/build_provider_links.py` |
+| `source_checks.json` | `python3 platform/bulk/source_check.py rrc && python3 platform/bulk/source_check.py rulebooks` |
 

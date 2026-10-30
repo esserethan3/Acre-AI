@@ -1,0 +1,143 @@
+#!/bin/sh
+# refresh.sh SOURCE — one scheduled refresh of the oilfield-water stores (drafted in round 3, step 26; every oilfield
+# input since round 4, step 31; committed in round 5, step 40), run by .github/workflows/oilfield-refresh.yml on GitHub's
+# runners, or by hand from the repository root. The workflow file itself is on main, where GitHub runs schedules from; it
+# checks out the working branch and runs this file from there.
+#
+#     sh platform/refresh.sh earthquakes|texnet|rrc|tceq|twdb|bracs|sra|rulebooks|sdr|epa|tceq-quality|swp
+#
+# It runs SOURCE's builders, regenerates what is derived from the stores (freshness, county coverage), then checks two
+# things:
+#   - SOURCE's own stores: one still MISSING or STALE after its builder ran did not refresh, and fails the run. Other
+#     sources' stores past twice their recheck are listed, never fatal here: a by-hand store left overdue, or a daily
+#     store outside the oilfield work, must not fail every scheduled refresh.
+#   - the golden parcels, only when a store changed: a row whose store moved is listed to re-read by hand. A row that
+#     differs with its stores unchanged, loses a fact it must always carry, or stops being silent fails the run.
+# If SOURCE's stores changed it commits them to the branch refresh/SOURCE and opens a pull request against the working
+# branch, or rebuilds that branch and updates the one already open. A refresh branch carrying anyone else's commits is
+# left alone until its pull request merges. The pull request is opened before a failed check fails the run, so what
+# moved is there to see. Nothing merges by itself. Certificate checks stay on; a source that refuses GitHub's runners
+# fails here, and is moved to the by-hand list rather than worked around.
+set -eu
+SOURCE="${1:?which source}"
+BASE="${WORKING_BRANCH:-claude/real-estate-scoring-platform-ncahlg}"
+PY="${PYTHON:-python3}"
+BOT="acre-refresh@users.noreply.github.com"
+OUT="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/refresh-$SOURCE"
+mkdir -p "$OUT"
+
+case "$SOURCE" in
+  earthquakes) STORES="data/water/seismicity.json.gz"
+               build() { $PY platform/bulk/build_seismicity.py; } ;;
+  texnet)      STORES="data/water/texnet_injection.json.gz"
+               build() { $PY platform/bulk/build_texnet_injection.py; } ;;
+  rrc)         # The orphan list checks its positions against the wellbore store's bottom spots, so it is built after them.
+               STORES="data/water/uic_wells.json.gz data/water/uic_tests.json data/water/rrc_wellbores.json.gz data/water/surface_casing.json.gz data/water/disposal_wells.json data/water/orphan_wells.json.gz"
+               build() { $PY platform/bulk/build_uic.py && $PY platform/bulk/build_uic_tests.py && \
+                         $PY platform/bulk/build_rrc_wellbores.py && $PY platform/bulk/build_surface_casing.py && \
+                         $PY platform/bulk/build_disposal.py && $PY platform/bulk/build_orphan_wells.py; } ;;
+  tceq)        STORES="data/water/produced_water_permits.json"
+               build() { $PY platform/bulk/build_produced_water_permits.py; } ;;
+  twdb)        STORES="data/water/gw_pumpage.json data/water/water_use_sources.json"
+               build() { $PY platform/bulk/build_gw_pumpage.py --fetch && $PY platform/bulk/build_gw_pumpage.py --build && \
+                         $PY platform/bulk/build_water_use_sources.py --fetch && $PY platform/bulk/build_water_use_sources.py --build; } ;;
+  bracs)       STORES="data/water/bracs.json data/water/bracs_geology.json data/water/bgpz.json"
+               build() { mkdir -p data/water/raw/bracs && \
+                         curl -fsSL -o data/water/raw/bracs/bracs.zip "$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_bracs; print(build_bracs.SOURCE_URL)')" && \
+                         $PY platform/bulk/build_bracs.py --zip data/water/raw/bracs/bracs.zip && $PY platform/bulk/build_bracs_gis.py --fetch; } ;;
+  sra)         STORES="data/overlays/sra.geojson data/overlays/sra.meta.json data/water/source_checks.json"
+               build() { $PY platform/bulk/build_sra.py && $PY platform/bulk/source_check.py rrc; } ;;
+  rulebooks)   STORES="data/water/source_checks.json"
+               build() { $PY platform/bulk/source_check.py rulebooks; } ;;
+  # Round 4, step 31: the oilfield rows' other inputs.
+  sdr)         # The SDR technical tables place each report through the well-point store, which is gitignored, so it is
+               # rebuilt first; then TWDB's nightly export, then the Rig Supply and Fracking Supply reports.
+               STORES="data/wells/wells.meta.json data/water/sdr_tech.json data/water/sdr_tech data/water/oilfield_supply_wells.json.gz"
+               build() { $PY platform/bulk/build_wells.py && mkdir -p data/sdr/raw && \
+                         curl -fsSL -o data/sdr/raw/SDRDownload.zip "$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_sdr_tech; print(build_sdr_tech.URL)')" && \
+                         $PY platform/bulk/build_sdr_tech.py && $PY platform/bulk/build_oilfield_supply_wells.py; } ;;
+  epa)         STORES="data/water/npdes_sics.json"           # one member of ECHO's 358 MB zip, read by range requests
+               build() { $PY platform/bulk/build_npdes_sics.py; } ;;
+  tceq-quality) STORES="data/water/gw_contamination.json data/water/outfalls.json"
+               build() { $PY platform/bulk/build_gw_contamination.py && $PY platform/bulk/build_outfalls.py; } ;;
+  swp)         STORES="data/water/swp_2027.json"
+               build() { $PY platform/bulk/build_swp_workbook.py --cycle 2027; } ;;
+  *) echo "unknown source: $SOURCE" >&2; exit 2 ;;
+esac
+
+echo "=== $SOURCE: builders"
+build
+echo "=== derived: freshness and county coverage"
+$PY platform/bulk/water_freshness.py
+$PY platform/bulk/build_water_county_coverage.py
+
+echo "=== checks"
+FAILED=""
+$PY - $STORES > "$OUT/freshness.txt" <<'EOF' || FAILED="$FAILED freshness"
+import json, os, sys
+mine = {os.path.basename(p) for p in sys.argv[1:]}
+rows = json.load(open("data/water/freshness.json", encoding="utf-8"))["stores"]
+own = [r for r in rows if os.path.basename(r["store"]) in mine]
+late = [f"{r['store']} ({r['status']})" for r in own if r["status"] in ("MISSING", "STALE")]
+print(f"{len(own)} of this source's stores {'is' if len(own) == 1 else 'are'} tracked for freshness; "
+      + (f"not refreshed: {', '.join(late)}" if late else "each one refreshed or not date-checked")
+      if own else "none of this source's stores is tracked for freshness")
+other = sorted(r["store"] for r in rows if r not in own and r["status"] == "STALE")
+if other:
+    print(f"other stores past twice their recheck, not this refresh's to fix: {', '.join(other)}")
+sys.exit(1 if late else 0)
+EOF
+cat "$OUT/freshness.txt"
+finish() {
+  if [ -n "$FAILED" ]; then echo "=== $SOURCE: failed:$FAILED" >&2; exit 1; fi
+  exit 0
+}
+
+# Did any of SOURCE's own stores change? (freshness and coverage move with the date alone, so they do not count.)
+if git diff --quiet -- $STORES && [ -z "$(git ls-files --others --exclude-standard -- $STORES)" ]; then
+  echo "=== $SOURCE: no store changed; nothing to propose, and no golden row to re-read"
+  finish
+fi
+
+# The golden check renders 120 rows; it runs only when a store moved, since an unchanged store leaves every row as it was.
+$PY platform/etl/goldenparcels.py --check > "$OUT/golden.txt" || FAILED="$FAILED golden"
+cat "$OUT/golden.txt"
+
+[ -n "${GITHUB_ACTIONS:-}" ] || { echo "=== $SOURCE: stores changed (by hand: review and commit them yourself)"; finish; }
+
+BR="refresh/$SOURCE"
+OLD=$(git ls-remote origin "refs/heads/$BR" | cut -f1)
+if [ -n "$OLD" ]; then
+  # Commits on the refresh branch that the base lacks and this job did not make: Ethan's re-reads, say. Leave them be.
+  # The API's answer is taken whole first, so a failed call stops the run instead of reading as "none".
+  EMAILS=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE...$OLD" --jq '.commits[].commit.author.email')
+  THEIRS=$(printf '%s\n' "$EMAILS" | grep -cvx -e "$BOT" -e "" || true)
+  if [ "$THEIRS" != "0" ]; then
+    echo "=== $SOURCE: $BR carries $THEIRS commit(s) that are not this job's; left alone until its pull request merges"
+    finish
+  fi
+fi
+git config user.name "acre-refresh"
+git config user.email "$BOT"
+git checkout -B "$BR"
+for f in $STORES data/water/freshness.json platform/docs/water-freshness.md data/water/county_coverage.json platform/docs/water-county-coverage.md; do
+  [ -e "$f" ] && git add -- "$f"
+done
+git commit -q -m "Refresh $SOURCE ($(date -u +%Y-%m-%d))" -m "Scheduled by .github/workflows/oilfield-refresh.yml. The golden rows the refresh leaves to re-read are listed in the pull request."
+# A shallow, single-branch checkout tracks no refresh branch, so a bare --force-with-lease would refuse to replace one
+# that exists. The lease names the tip read just above instead (empty: the branch must not exist yet).
+git push --force-with-lease="refs/heads/$BR:$OLD" origin "HEAD:refs/heads/$BR"
+{
+  printf 'Scheduled refresh of **%s**, %s.\n\nStores: %s\n\n' "$SOURCE" "$(date -u +%Y-%m-%d)" "$STORES"
+  [ -z "$FAILED" ] || printf '**Failed:%s.** The run is marked failed; see below.\n\n' "$FAILED"
+  printf 'Freshness:\n```\n%s\n```\nGolden parcels after the refresh:\n```\n%s\n```\n' "$(cat "$OUT/freshness.txt")" "$(cat "$OUT/golden.txt")"
+  printf 'A stale row is re-read against its source by hand, then `python3 platform/etl/goldenparcels.py --write`. '
+  printf 'Merging this into the working branch starts the smoke job on that branch'"'"'s own pull request. Nothing here merges by itself.\n'
+} > "$OUT/body.md"
+PR=$(gh pr list --head "$BR" --base "$BASE" --state open --json number --jq '.[0].number // empty')
+if [ -n "$PR" ]; then
+  gh pr edit "$PR" --body-file "$OUT/body.md"
+else
+  gh pr create --head "$BR" --base "$BASE" --title "Refresh: $SOURCE" --body-file "$OUT/body.md"
+fi
+finish

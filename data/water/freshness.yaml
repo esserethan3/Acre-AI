@@ -1139,6 +1139,11 @@ stores:
     derived: true
     basis: "not a source — rebuild it whenever any store above is refreshed"
     builder: "python3 platform/bulk/build_water_county_coverage.py"
+  source_checks.json:
+    source: "derived here: platform/bulk/source_check.py's record of the documents the oilfield rules were read from by hand (the oilfield blocks in district_rules.yaml, and rrc_swd_rules.yaml)"
+    derived: true
+    basis: "not a source — each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly and the rulebooks quarterly"
+    builder: "python3 platform/bulk/source_check.py rrc && python3 platform/bulk/source_check.py rulebooks"
   designstorm.meta.json:
     source: NOAA Atlas 14 design storm depths
     source_cadence: "republished when NOAA revises an Atlas 14 volume"

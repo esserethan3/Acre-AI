@@ -68,6 +68,21 @@ def class_bounds(term: str) -> str:
 SHOW_ZONES = 6      # a ladder longer than this reads its first four rungs, then a summary of the rest
 
 
+def unit_text(z: list) -> str:
+    """' (Chicot Aquifer)' for a zone [top, bottom, class, unit]; for a merged zone whose pieces name more than one unit
+    (a fifth item, its bottom piece's unit), only what the pieces say: ' (from the Glen Rose Formation, Upper to the Cow
+    Creek Limestone)', ' (its top in the X)' or ' (its base in the Y)'; '' where nothing is named."""
+    top = z[3] if len(z) > 3 and z[3] else None
+    if len(z) < 5:
+        return f" ({top})" if top else ""
+    base = z[4] or None
+    if top and base:
+        return f" ({top} at its top and base)" if top == base else f" (from the {top} to the {base})"
+    if top:
+        return f" (its top in the {top})"
+    return f" (its base in the {base})" if base else ""
+
+
 def zones_text(zones: list) -> str:
     """'fresh 0–300 ft, slightly saline 300–800 ft, moderately saline below 800 ft' from [[top, bottom, class, unit], ...];
     a long ladder reads its first four intervals, then how many more there are, how deep they go and which classes they hold."""
@@ -81,7 +96,6 @@ def zones_text(zones: list) -> str:
         zones = zones[:4]
     for z in zones:
         top, bottom, term = z[0], z[1], z[2]
-        unit = z[3] if len(z) > 3 and z[3] else None
         span = f"{top:,}–{bottom:,} ft" if bottom is not None else f"below {top:,} ft"
-        bits.append(f"{term.lower()} {span}" + (f" ({unit})" if unit else ""))
+        bits.append(f"{term.lower()} {span}" + unit_text(z))
     return ", ".join(bits) + rest

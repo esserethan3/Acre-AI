@@ -347,8 +347,10 @@ datasets:
     state: PARTIAL
     gap: source_absence
     why: >
-      9,095 wells in 51 counties are listed under an oilfield use (the district's own word: rig, frac, oil and gas)
-      on the registers the districts publish — 25 districts. Most districts publish no register, so a county's
+      9,104 wells in 51 counties are listed under an oilfield use (the district's own word: rig, frac, oil and gas,
+      or a waterflood's supply — Sandy Land's nine "Water Flooding" wells in Yoakum County, read as oilfield since
+      2026-10-30) on the registers the districts publish — 25 districts. A bare "Injection" or "Mining" is not counted:
+      the label does not say the well is an oilfield one. Most districts publish no register, so a county's
       absence here is usually the absence of a published register, not of oilfield wells. Middle Pecos's rows it flags
       Confidential are counted apart and not in this number: all 547 in Pecos County, 66 Rig Supply and 11 Fracking
       Supply among them (counts only, no row carried). Counted from the

@@ -1010,8 +1010,10 @@ stores:
       The served file, its .accdb member and the server's Last-Modified all
       carry 2026-01-27 instead; read 2026-10-30 (126,941,515 bytes, sha256
       8d7b20fc4d2c56b6d1beb02e597d699b4ed6953cc0b4f42e2eb750e7a64043a9) it
-      rebuilds to this store exactly, so the store is current. Compare that
-      hash on the next read.
+      rebuilt to this store exactly, so the store is current. The same day it
+      was rebuilt from that file once more, when a merged salinity zone came to
+      keep its bottom piece's unit beside its top piece's (round 2, step 19);
+      nothing else changed. Compare that hash on the next read.
   bracs_geology.json:
     source: TWDB BRACS GIS point datasets (well locations, stratigraphic and lithologic
       interpretations, water quality calculations, measured water quality, geophysical logs)

@@ -142,7 +142,8 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
                 gpm.append(float(t["gpm"]))
             elif t.get("form") == "range":
                 ranges += 1
-    peak = max(years.items(), key=lambda kv: (kv[1], kv[0])) if years else None
+    top = max(years.values()) if years else 0
+    peak = (sorted(y for y, n in years.items() if n == top), top) if years else None      # ([years tied at the top], count)
     return {"searched_m": radius_m, "n": len(near), "by_use": by_use,
             "within_1mi": sum(1 for _w, d in near if d < MILE_M), "within_2mi": sum(1 for _w, d in near if d < 2 * MILE_M),
             "first_year": min(years) if years else None, "last_year": max(years) if years else None,
@@ -239,6 +240,15 @@ def export_clause(district) -> str:
 
 # --------------------------------------------------------------------------------------------------------- line
 
+def _most(peak) -> str:
+    """', most in 2014 (57)' / ', most in 2013 and 2014 (5 each)' from ([years tied at the top], count); '' where no year
+    stands out: one report a year at most (Yoakum's two, 2008 and 2014, are not "most in 2014"), or more than three tied."""
+    if not peak or peak[1] < 2 or len(peak[0]) > 3:
+        return ""
+    ys, n = peak
+    said = str(ys[0]) if len(ys) == 1 else ", ".join(map(str, ys[:-1])) + f" and {ys[-1]}"
+    return f", most in {said} ({n:,}{' each' if len(ys) > 1 else ''})"
+
 def clause(lat, lon, county=None, district=None) -> str | None:
     """The oilfield_supply_wells sentence, or None where nothing oilfield is held for the place: no report within
     5 mi, none naming the county, and no district register listing an oilfield use there."""
@@ -262,8 +272,8 @@ def clause(lat, lon, county=None, district=None) -> str | None:
              f"nearest {_dist(m0)}, {USE_WORD[w0['use']]}" + (f", completed {w0['completed']}" if w0.get("completed") else "") + ")")
         if s["first_year"]:
             b += (f", completed {s['first_year']}" if s["first_year"] == s["last_year"] else f", completed {s['first_year']}–{s['last_year']}")
-            if s["peak"] and s["first_year"] != s["last_year"]:
-                b += f", most in {s['peak'][0]} ({s['peak'][1]:,})"
+            if s["first_year"] != s["last_year"]:
+                b += _most(s["peak"])
             if s["last_ten"] is not None:
                 b += f", {s['last_ten']:,}" if s["last_ten"] else ", none"
                 b += f" in the ten years to {s['read_year']}"

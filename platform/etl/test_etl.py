@@ -13366,8 +13366,16 @@ check(_bw[1]["samples"] == [{"date": "1957-01-25", "tds_mgl": 1985, "class": "Sl
                              {"date": "2011-06", "tds_mgl": 2310, "class": "Slightly Saline", "source": "INTERA NTGAM", "interval_ft": [500, 600]}]
       and _bw[1]["state_well"] == "4623602" and "samples" not in _bw[4],
       f"samples keep the date as precise as given, the TDS class from TWDB's table, the interval and the source; duplicates collapse; a -99999 TDS is no sample ({_bw[1].get('samples')})")
-check(_bw[2]["zones"] == [[0, 300, "Fresh", "Chicot Aquifer"], [300, 800, "Slightly Saline", None], [800, 1500, "Moderately Saline", "Evangeline Aquifer"], [1500, None, "Very Saline", None]],
-      f"hydrochemical picks become depth zones, consecutive same-class intervals merge, an open bottom stays open, Unknown is dropped ({_bw[2].get('zones')})")
+check(_bw[2]["zones"] == [[0, 300, "Fresh", "Chicot Aquifer"], [300, 800, "Slightly Saline", None], [800, 1500, "Moderately Saline", "Evangeline Aquifer", None], [1500, None, "Very Saline", None]],
+      f"hydrochemical picks become depth zones, consecutive same-class intervals merge, an open bottom stays open, Unknown is dropped; "
+      f"the merged 800-1,500 ft keeps the Evangeline as its top piece's unit and says its bottom piece names none ({_bw[2].get('zones')})")
+_bzr = lambda top, bottom, unit, zone="Slightly Saline": {"DEPTH_TOP": top, "DEPTH_BOTTOM": bottom, "HYDROCHEMICAL_TDS_ZONE": zone, "STRATIGRAPHIC_NAME": unit, "HYDROGEOLOGIC_NAME": ""}
+check(_bb._zones_of([_bzr(122, 358, "Glen Rose Formation, Upper"), _bzr(358, 549, "Glen Rose Formation, Lower"), _bzr(549, 626, "Hensell Sand"),
+                     _bzr(626, 695, "Cow Creek Limestone"), _bzr(737, 775, "Sligo Limestone"), _bzr(775, 966, "Sligo Limestone")])
+      == [[122, 695, "Slightly Saline", "Glen Rose Formation, Upper", "Cow Creek Limestone"], [737, 966, "Slightly Saline", "Sligo Limestone"]]
+      and _bb._zones_of([_bzr(300, 400, "", "Moderately Saline"), _bzr(400, 500, "Deep Unit", "Moderately Saline")]) == [[300, 500, "Moderately Saline", None, "Deep Unit"]],
+      "  well 24056's four slightly saline picks merge into 122-695 ft carrying its top and bottom units, not the top piece's name alone; "
+      "one unit throughout stays one unit; a top piece that names none no longer borrows the name of the piece below it")
 check(_bw[-1]["gc_zones"] == [[0, 322, "Slightly Saline"], [322, 738, "Moderately Saline"], [738, 1969, "Very Saline"], [1969, None, "Brine"]] and _bw[-1]["state_well"] == "8710901"
       and _bw[-1]["lat"] == 26.7842 and _bw[-1]["gc_zone_at_screen"] == "B",
       f"a Gulf Coast determination without a BRACS well id becomes its own point with zone tops and bottoms ({_bw[-1]})")
@@ -13378,13 +13386,17 @@ _bh = _bc.nearby(31.505, -101.505)
 check(_bh and [h["well"]["id"] for h in _bh] == [1, 2] and _bh[0]["m"] < 2000 and _bc.nearby(26.78, -98.77)[0]["well"]["id"] == -1 and _bc.nearby(35.0, -101.0) == []
       and _bc.class_bounds("Slightly Saline") == "1,000–2,999 mg/L" and _bc.class_bounds("Brine") == "35,000–100,000 mg/L" and _bc.class_bounds("x") == ""
       and _bc.zones_text([[0, 300, "Fresh", "Chicot Aquifer"], [1500, None, "Very Saline", None]]) == "fresh 0–300 ft (Chicot Aquifer), very saline below 1,500 ft"
+      and _bc.zones_text([[122, 695, "Slightly Saline", "Glen Rose Formation, Upper", "Cow Creek Limestone"]])
+      == "slightly saline 122–695 ft (from the Glen Rose Formation, Upper to the Cow Creek Limestone)"
+      and [_bc.unit_text(_z) for _z in ([0, 1, "Fresh", "A"], [0, 1, "Fresh", "A", None], [0, 1, "Fresh", None, "B"], [0, 1, "Fresh", "A", "A"], [0, 1, "Fresh", None])]
+      == [" (A)", " (its top in the A)", " (its base in the B)", " (A at its top and base)", ""]
       and _bc.zones_text([[0, 100, "Fresh", None], [100, 200, "Slightly Saline", None], [200, 300, "Fresh", None], [300, 400, "Slightly Saline", None], [400, 500, "Moderately Saline", None], [500, 600, "Slightly Saline", None], [600, 700, "Moderately Saline", None]])
       == "fresh 0–100 ft, slightly saline 100–200 ft, fresh 200–300 ft, slightly saline 300–400 ft, then 3 more intervals to 700 ft alternating slightly saline and moderately saline",
       f"nearest first within 5 mi; the class bounds read from the store; zones read as a depth ladder ({[(h['well']['id'], h['m']) for h in (_bh or [])]})")
 _bl = _slg.LINES["brackish_evidence"]({"location.lat": 31.505, "location.lon": -101.505, "parcel.county": "Reagan"})
 check(_bl.startswith("brackish groundwater evidence: 2 BRACS wells with a salinity record within 5 mi of the centroid in Reagan County; nearest sampled well ")
       and "(well depth 600 ft, irrigation): TDS 2,310 mg/L on 2011-06 — slightly saline (1,000–2,999 mg/L) by TWDB's classes, sampled 500–600 ft, from INTERA NTGAM; 2 samples at the well" in _bl
-      and "nearest well with TWDB's salinity zones by depth" in _bl and "fresh 0–300 ft (Chicot Aquifer), slightly saline 300–800 ft, moderately saline 800–1,500 ft (Evangeline Aquifer), very saline below 1,500 ft" in _bl
+      and "nearest well with TWDB's salinity zones by depth" in _bl and "fresh 0–300 ft (Chicot Aquifer), slightly saline 300–800 ft, moderately saline 800–1,500 ft (its top in the Evangeline Aquifer), very saline below 1,500 ft" in _bl
       and "public release 2025-01-27" in _bl and _bl.endswith("a test well's and a treatment design's question") and "Gulf Coast" not in _bl,
       f"the line reads the latest sample with TWDB's class, the depth ladder, the release, and what it is not: {_bl}")
 _bl2 = _slg.LINES["brackish_evidence"]({"location.lat": 26.78, "location.lon": -98.77})
@@ -24638,8 +24650,10 @@ check(all(len(_w) == 8 for _w in _osw) and {"WellOwner", "WellStreet", "WellCity
       and not set(_osm["withheld"]) & set(_bosw.FIELDS),
       "  each row is the eight declared fields, and the owner and address fields are never requested")
 check(_bosw.register_kind("Environmental Soil Boring") is None and _bosw.register_kind("Rig Supply") == "rig"
-      and _bosw.register_kind("Frac Pond") == "frac" and _bosw.register_kind("Mining Oil and Gas") == "oil and gas",
-      "  a register's word is read with word boundaries: 'Soil Boring' holds 'oil' and is not an oilfield use")
+      and _bosw.register_kind("Frac Pond") == "frac" and _bosw.register_kind("Mining Oil and Gas") == "oil and gas"
+      and _bosw.register_kind("Water Flooding") == "oil and gas" and _bosw.register_kind("Injection") is None and _bosw.register_kind("Mining") is None,
+      "  a register's word is read with word boundaries: 'Soil Boring' holds 'oil' and is not an oilfield use; a waterflood's supply is one, "
+      "and a bare 'Injection' or 'Mining' says too little to be")
 check(_bosw.county_key("De Witt") == _bosw.county_key("DeWitt") and "De Witt" not in _osm["registers"]
       and len(_ofs.registers("De Witt")) == len(_ofs.registers("DeWitt")) >= 2,
       "  one county's two spellings in the registers fold into one roll-up, found under either spelling")
@@ -24668,6 +24682,10 @@ check(_slg.LINES["oilfield_supply_wells"]({"location.lat": 30.27, "location.lon"
                                            "parcel.gcd": "Blanco-Pedernales GCD"}) is None
       and _slg.LINES["oilfield_supply_wells"]({}) is None,
       "  and is silent where nothing oilfield is held for the place (Blanco), or with no record")
+check([_ofs._most(_p) for _p in (([2014], 57), ([2008, 2014], 1), ([2014], 1), ([2013, 2014], 5), ([2011, 2013, 2014], 2), ([2010, 2011, 2012, 2013], 3), None)]
+      == [", most in 2014 (57)", "", "", ", most in 2013 and 2014 (5 each)", ", most in 2011, 2013 and 2014 (2 each)", "", ""],
+      "the supply-wells line names a peak year only where one stands out: never for one report a year (Yoakum's two, 2008 and 2014), "
+      "tied years together, and not at all when more than three tie")
 _ofx = _ofs.export_clause
 check("McMullen Groundwater Conservation District's rules charge $0.025 per thousand gallons on water transported out of the district" in _ofx("McMullen GCD")
       and "a rule, not a bill" in _ofx("McMullen GCD"),
@@ -24807,6 +24825,17 @@ check("reported zero barrels in each of the 12 months" in _uic.describe(_z, 2000
 _z2 = dict(_z, months=0, bbl=None, latest="2019-03")
 check("no H-10 month reported" in _uic.describe(_z2, 2000.0) and "March 2019" in _uic.describe(_z2, 2000.0),
       "  and one that filed nothing in the window is not called a zero; its latest filing is named")
+_z3 = dict(_z, bbl=400283.0, months=12, permit_bbl_day=18000)
+_uwd = (_wdt.date.fromisoformat(_hw["last"] + "-01").replace(day=28) + _wdt.timedelta(days=4)).replace(day=1) - _wdt.date.fromisoformat(_hw["first"] + "-01")
+check(_uic._days(12) == _uwd.days in (365, 366) and _uic._days(11) == 11 * _uic.DAYS_PER_MONTH
+      and f"an average {400283 / _uwd.days:,.0f} bbl a day" in _uic.describe(_z3, 858.0)
+      and "an average 1,004 bbl a day" in _uic.describe(dict(_z3, months=11, bbl=336283.0), 858.0),
+      f"  a well that reported every month of the window is averaged over the window's own {_uwd.days} days (Reagan's 400,283 bbl over August "
+      "2024 to July 2025 is 1,097 a day, not 1,096 over twelve average months); one that missed a month, over the average month's days for each")
+_ucr = _uic.clause(31.30, -101.55)
+check(_re.search(r", [\d,]+ with an active permit, [\d,]+ marked commercial on at least one H-10 report; [\d,]+ reported on Form H-10 for ", _ucr),
+      f"  the commercial count stands with the disposal wells it counts, not with the window's reporters (at Reagan's control parcel 4 of the 31 "
+      f"are marked, 2 of the 14 that reported in the window): {_ucr[:260]}")
 check(_uic.clause(30.27, -98.40) == "" and _slg.LINES["disposal_wells"]({"location.lat": 30.27, "location.lon": -98.40,
                                                                           "parcel.county": "Blanco"}).startswith("disposal wells: no RRC-mapped"),
       "  where there is no disposal well the line is the map's absence alone")
@@ -24856,6 +24885,13 @@ check(bool(_swl) and "RRC District 8" in _swl and "since 2025-06-01" in _swl and
       and "whether any penetrates the injection interval, or its cement is competent, is not answered here" in _swl
       and "never whether a permit would be granted" in _swl,
       "the screen says what an application in the Permian would meet, with the wellbores its review rings hold and what it cannot answer")
+_swr1, _swt1 = _slg.LINES["swd_screen"]({"location.lat": 31.30, "location.lon": -101.55, "parcel.county": "Reagan"}), _uic.tests_near(31.30, -101.55)
+_swr2, _swt2 = _slg.LINES["swd_screen"]({"location.lat": 31.82, "location.lon": -103.93, "parcel.county": "Reeves"}), _uic.tests_near(31.82, -103.93)
+check(bool(_swr1) and bool(_swr2) and (_swt1["bhp_wells"] == 1) == ("disposal wells within 5 mi has measured it, the latest at" in _swr1)
+      and (_swt2["bhp_wells"] > 1) == ("disposal wells within 5 mi have measured theirs, the latest at" in _swr2)
+      and " 1 of the disposal wells within 5 mi have measured" not in _swr1 + _swl,
+      f"  one well's measured pressure is said in the singular (Reagan's control parcel: the one well that has measured it), "
+      f"several in the plural (Orla's {_swt2['bhp_wells']})")
 check(_slg.LINES["swd_screen"]({"location.lat": 30.27, "location.lon": -98.40, "parcel.county": "Blanco"}) is None
       and _slg.LINES["swd_screen"]({"location.lat": 31.64, "location.lon": -104.0}) is None,
       "  and is silent outside Districts 7C, 8 and 8A, or with no county to place it")
@@ -25446,11 +25482,12 @@ check(_tnpm.get("uic", 0) + _tnpm.get("api", 0) + _tnpm.get("unmatched", 0) == l
       f"  the store joins every TexNet well it can ({_tnpm.get('uic')} by UIC number, {_tnpm.get('api')} by API), and the line credits "
       "the permit and says a report against a limit is never spare capacity")
 
-# ---------------------------------------------------------------- golden parcels: the oilfield rows at five places, checked by hand
-# Next-steps step 8: five parcel records whose twelve oilfield rows were read against their source records by hand
+# ---------------------------------------------------------------- golden parcels: the oilfield rows at eight places, checked by hand
+# Next-steps step 8: five parcel records whose oilfield rows were read against their source records by hand, and round 2's
+# step 19: three controls — the Hill Country, a district that requires a permit for a frac-supply well, the Midland Basin
 # (platform/etl/golden/oilfield_parcels.json, platform/etl/goldenparcels.py). They render in a process of their own, so no
 # fixture an earlier block swapped into a module can reach them.
-print("golden parcels: the oilfield rows at five places, checked by hand against their sources")
+print("golden parcels: the oilfield rows at eight places, checked by hand against their sources")
 _gpr = subprocess.run([sys.executable, os.path.join(_REPO, "platform", "etl", "goldenparcels.py"), "--check", "--json"],
                       capture_output=True, text=True, cwd=_REPO, timeout=1800)
 _gp = json.loads(_gpr.stdout.strip().splitlines()[-1]) if _gpr.stdout.strip() else {}
@@ -25465,11 +25502,11 @@ check(bool(_gp) and not _gp["lasting_missing"] and not _gp["not_silent"],
       f"the export fee, and the rows that must stay silent ({_gp.get('lasting_missing', [])[:2]}{_gp.get('not_silent', [])[:2]})")
 _gpf = json.load(open(os.path.join(_REPO, "platform", "etl", "golden", "oilfield_parcels.json"), encoding="utf-8"))
 import goldenparcels as _gpm                                                  # noqa: E402
-check(len(_gpf["parcels"]) == 5
+check(len(_gpf["parcels"]) == 8
       and all(set(p["lines"]) == set(_gpm.KEYS) == set(p["stores"]) for p in _gpf["parcels"].values())
       and all(set(p["record"]) <= {"location.lat", "location.lon", "parcel.county", "parcel.gcd"} for p in _gpf["parcels"].values())
       and all(c.get("text") and c.get("source") for p in _gpf["parcels"].values() for cs in p["checked"].values() for c in cs),
-      "  five parcel records, each a point with its county and district and nothing of an owner, each row with its stores "
+      "  eight parcel records, each a point with its county and district and nothing of an owner, each row with its stores "
       "and every hand-checked fact with the source it was checked against")
 
 # ---------------------------------------------------------------- the oilfield lens: supply, demand and disposal, out of the Readiness Water score
@@ -25483,7 +25520,7 @@ _olr = {n: _olz.lens(p["record"]) for n, p in _gpf["parcels"].items()}
 _olf = [(n, pt["part"], f) for n, lz in _olr.items() for pt in lz["parts"] for f in pt["facts"]]
 check(all([pt["part"] for pt in lz["parts"]] == ["supply", "demand", "disposal"] for lz in _olr.values())
       and all(f.get("reach") and (f.get("text") or f.get("silence")) for _n, _p, f in _olf),
-      f"the lens renders at all five golden parcels in its three parts, every fact with its reach, and an absence said as one "
+      f"the lens renders at all eight golden parcels in its three parts, every fact with its reach, and an absence said as one "
       f"({len(_olf)} facts)")
 _olmatch = set(_gp.get("match") or [])
 _olsame = [f"{n}/{f['row']}" for n, _p, f in _olf if f"{n}/{f['row']}" in _olmatch]

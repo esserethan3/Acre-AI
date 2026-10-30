@@ -104,7 +104,7 @@ Three more, found while working the next steps:
 | 7 | RRC wells, permits and completions (bulk) | **wellbores built** from the open-data portal (§1); **permits, spud dates and the bulk files reachable, not yet built** (diagnosed 2026-10-29): `mft.rrc.texas.gov` is not refused by the proxy. A session's first connection can reset during the TLS handshake, and a retry connects with a valid Entrust certificate. Each "link" is a GoAnywhere web client (JSF/PrimeFaces) that lists files 250 to a page, oldest first, and opens a file by a form post, not a plain URL, so a build has to drive that client; headless Chromium renders the listing |
 | 8 | Produced-water chemistry (USGS PWGD v3.0) | **built** — `build_produced_water_chem.py` → `data/water/produced_water_chem.json.gz`: 18,844 Texas samples from the ScienceBase workbook (no query service). Each sample with its own coordinate is tested against the county USGS gives it, in EPSG:3083; 1,640 lie more than a mile outside it (a median 23.8 mi, nearly all marked approximate) and, like the 2,797 centroid placements, are kept and counted but never measured from — 14,402 are. The release carries no censoring flag in these columns, so values are kept as published. Rendered on the `produced_water_chemistry` row |
 | 9 | Groundwater protection depths | **partly built (bound)** — `build_surface_casing.py` → `data/water/surface_casing.json.gz`, read by `surfacecasing.py` on the `usable_water_bound` row. 16 TAC §3.13, read 2026-10-29 as Cornell LII publishes it: surface casing must "protect all usable-quality water strata, as defined by the Groundwater Advisory Unit", and "In no case, however, is surface casing to be set deeper than 200 feet below the specified depth without prior approval from the district director" ((b)(1)(B)(i)). **The rule names no 25-ft margin**: the plan's 25 ft is cited to a Natural Gas Intelligence article, not the rule, so a shoe puts the protection depth between shoe − 200 ft and the shoe, not shoe − 25 ft. The district director can approve more casing for well control by field or area and less only well by well ((b)(1)(H)(i)), and the protection depth "may include zones that contain brackish or saltwater" tied to usable-quality water ((a)(2)(C)); the line says so and calls itself a bound. The casing table names no string's purpose, so the surface string is read as the shallowest string set 100 ft or deeper that is wider than the next, not reported with cement topping out more than 50 ft down, above total depth and no deeper than 5,000 ft; wells completed since 2014 stand in for wells spudded since then (the rule's start), since the table holds no spud date. Each well left out is counted by reason in the store's meta, and each shoe is placed at the surface hole from layer 9 of the RRC GIS viewer (horizontal and directional wells) or at a vertical well's bottom spot. Near Stanton and Gardendale the shoes fall in two groups (about 300–550 ft and 1,300–1,800 ft), which the line reports as a spread wider than the rule's 200 ft rather than as one depth. **The determination itself is not yet read**: WBA091, the Full Wellbore manual (last updated May 20, 2019), still lists segment 11, WBFRESH, "Well Bore Usable Quality Water Protection" — the protection letter's date, a field-rules flag, and the top and bottom of each interval where usable-quality water is found, per API number — and the plugging and H-15 segments carry a base of usable water too. The Full Wellbore file (ASCII or EBCDIC, weekly) is on RRC's GoAnywhere server, the client the permits build must drive; once read, it replaces the bound wherever a well has a letter. The Surface Casing Estimator is interactive only |
-| 10 | Produced-water discharge and land-application permits | **built for pending discharge applications** — `build_produced_water_permits.py` → `data/water/produced_water_permits.json`: of TCEQ's 1,314 pending TPDES applications, the 91 industrial ones west of the 98th meridian or named with an oilfield word had their notice packages read, and 7 are confirmed as produced water by their own words: the four in Reeves the plan named, a second Solaris facility in Culberson (WQ0005474000) the plan did not, Pioneer Water Management's Hutt Ranch desalination plant in Midland County (WQ0005505000), and CMR Energy's Comanche Ranch in Maverick County (WQ0005372000, technically complete, its outfalls under 40 CFR 435 Subpart E). Harbor Island's desalination plant was a candidate and is not: its 'produced water' is desalinated seawater. No applicant or facility name is kept. Land application (moving to TCEQ under SB 1145, rules targeted for 2027) has no list to read yet; issued oil and gas discharge permits reach the water-quality row through the O&G-coded outfalls |
+| 10 | Produced-water discharge and land-application permits | **built for pending discharge applications** — `build_produced_water_permits.py` → `data/water/produced_water_permits.json`: of TCEQ's 1,314 pending TPDES applications, the 91 industrial ones west of the 98th meridian or named with an oilfield word had their notice packages read, and 7 are confirmed as produced water by their own words: the four in Reeves the plan named, one in Culberson County the plan did not (WQ0005474000), a desalination plant in Midland County (WQ0005505000), and one in Maverick County (WQ0005372000, technically complete, its outfalls under 40 CFR 435 Subpart E). A desalination plant on Harbor Island was a candidate and is not: its 'produced water' is desalinated seawater. No applicant or facility name is kept, here or in the store. Land application (moving to TCEQ under SB 1145, rules targeted for 2027) has no list to read yet; issued oil and gas discharge permits reach the water-quality row through the O&G-coded outfalls |
 | 11 | Regional context | **written** as a memo, never a parcel row — `produced-water-context.md`, read 2026-10-29 at the sources themselves where they answered: the consortium's 2024 report to the Legislature (12 million bbl a day from horizontal wells in the Texas Permian, split roughly 50/50 between the basins; 15 million in 2042 in its base case), GWPC's 2021 volumes (8,107,645,550 bbl for Texas, approximated from injection reports because RRC requires no produced-water reporting), and the BEG paper's abstract as the publisher deposited it with Crossref (about 5 billion bbl from unconventional wells in 2022, 70% Delaware; Delaware water 3.6 times its frac demand, the Midland's about equal to it). One correction to the plan: the 8.1 million bbl a day it calls current oil and gas water use, taken from Texas Tech's newsletter, matches to the digit the report's forecast peak for fracturing (381,000 acre-feet a year), and the report's text gives no current figure of that size; the two 8.1s in §11 (a day there, a year from GWPC) are unrelated. Frac water is reported job by job under Statewide Rule 29 (16 TAC §3.29(c)(2)(A)(viii)), which is what FracFocus holds |
 | 12 | Produced-water ownership: join to the title tracer | **paused, not built**: the title tracer and Martin County work are paused until Ethan says otherwise, and the plan names Martin and Midland County records first. The flags stay as the plan lists them; *Cactus Water Services v. COG Operating* is cited in the memo's closing section only as why a basin's produced water is not a supply on offer |
 
@@ -133,7 +133,7 @@ Three more, found while working the next steps:
    complete, or one issued or withdrawn since September, would not appear there. **Eagle Ford**: the issued Atascosa
    permit the plan names (TCEQ 05400-000, NPDES TX0140153, SIC 1311) is not a pending application, so the applications
    store does not hold it; its six outfalls reach the oilfield water-quality row as oil-and-gas-coded outfalls (6 of the
-   38 statewide). CMR Energy's Comanche Ranch application (WQ0005372000) is pending and in the store.
+   38 statewide). The Maverick County application (WQ0005372000) is pending and in the store.
 3. **Open-data host and dataset copies.** The host is data.texas.gov; data.austintexas.gov, where data.gov's harvest
    lists the items, only redirects. The older unprefixed copies the plan mentions (`t9ai-tqhm`, `8nns-qz94`) answer
    404 on both hosts, so the "RRC-" prefixed copies are the only ones and each store records the ids it read with the
@@ -156,9 +156,10 @@ Three more, found while working the next steps:
    not kept. Among them are 66 Rig Supply and 11 Fracking Supply wells, and the supply row now says so beside the 2 Rig
    Supply wells the carried rows hold. No confidential row, id or position is carried.
 
-## Golden parcels (checked 2026-10-29)
+## Golden parcels (checked 2026-10-29; three controls added 2026-10-30)
 
-Five parcel records hold the thirteen oilfield rows as they were read by hand against their source records. Each record is a
+Eight parcel records hold the thirteen oilfield rows as they were read by hand against their source records: the five below,
+from round 1's step 8, and three controls from round 2's step 19 (below). Each record is a
 point with the county and groundwater district a parcel there carries, and nothing of an owner. They live in
 `platform/etl/golden/oilfield_parcels.json` with `platform/etl/goldenparcels.py`. The ETL suite renders them in a process of
 their own. While a row's stores are byte for byte the ones it was checked against, it must be the checked text exactly. Once
@@ -172,6 +173,9 @@ districts' own rules and the export fee are held whatever a refresh brings.
 | Pecos County, Fort Stockton (30.89, −102.88) | under Middle Pecos GCD, beyond every area's reach | UIC 000108268 (119,745 bbl in twelve months); TWDB report 365847; ComCat's two events; USGS sample 101041 |
 | McMullen County, Tilden (28.46, −98.55) | the export fee McMullen GCD's rules state | Rule 20(l): $0.025 per thousand gallons transported; UIC 000104698; APIs 42-311-35240 and 42-311-35782; TWDB report 286703; USGS sample 93801 |
 | Martin County, Stanton (32.13, −101.79) | between the Gardendale and Stanton areas, under Permian Basin UWCD (this test only: Martin County work stays paused) | UIC 000102607 (519,336 bbl); APIs 42-317-32597 and 42-317-40011; TWDB report 250378; WQ0005505000 (25.7 mi); ComCat's M4.6 of 2021-12-28; USGS samples 95253, 95496, 95590 and 191; both areas' rings |
+| Kendall County, Hill Country (29.95, −98.85) | the control where no oilfield works: under Cow Creek GCD, outside the Permian review | BRACS well 24056's four slightly saline picks; the one unnumbered bottom spot within 1 mi; ComCat's nearest M3, 1982-03-28; the one outfall within 5 mi, a sewerage plant (SIC 4952) |
+| Yoakum County, Wasson field (33.05, −102.75) | under Sandy Land UWCD, whose Rule 3.1(b) with Rule 5.0(a) requires a permit for a frac-supply well; District 8A | UIC 000057425 and its twelve zero months; TexNet's UIC 000054994 against its 25,000 bbl/day permit; APIs 42-501-01254 and 42-501-33548; TWDB report 358948; the District's register, counted live; GMA 2's MAG report; USGS sample 95822 |
+| Reagan County, Midland Basin (31.30, −101.55) | outside Martin County, under Santa Rita UWCD; District 7C; 40.9 mi from WQ0005505000 | UIC 000104695 (400,283 bbl) and 000111637's 2015 pressure test; TexNet's UIC 000125910; APIs 42-383-37781 and 42-383-35931; TWDB report 281298; GMA 7's MAG report; USGS sample 95290; Santa Rita's Rule 1B |
 
 The thirteenth row, daily injection, came with TexNet's store. At Orla, Gardendale and Tilden it was checked against TexNet's own export of the daily rows for the nearest reporting well (UIC 000124914, 000126970 and 000097720), recomputed apart from the summary TexNet's server returns. Days, barrels, medians, maxima, both half-window pressure medians and the last day all agree. At Stanton it was checked the same way on 2026-10-30 (UIC 000117418), under the Stanton golden-parcel exception Ethan confirmed in round 2; at Fort Stockton no TexNet well lies within 5 mi, and the row is held silent there.
 
@@ -193,7 +197,7 @@ latest and nearest event matched. Four defects were found and fixed:
 
 The three row types read only against the held store in round 1 (oilfield demand, oilfield water quality, and the
 brackish band at Fort Stockton and Tilden) were read against their sources in round 2 (step 16, below). Every one of
-the thirteen rows has now been checked against its source at all five parcels.
+the thirteen rows has now been checked against its source at all eight parcels, 104 rows in all.
 
 ## The oilfield lens and the oilfield presentation (next-steps step 12)
 
@@ -433,6 +437,72 @@ updated 2026-10-27), and each figure against TexNet's export:
 The store was rebuilt on 2026-10-30 for the join. Every field it held before is unchanged, so every figure checked on
 2026-10-29 still stands.
 
+## Round 2, step 19: three control parcels (2026-10-30)
+
+The plan asked for three parcels unlike the first five, every row checked against its source by hand as in step 8:
+- **Kendall County, in the Hill Country** (29.95, −98.85, Cow Creek GCD). Every oilfield row should be silent or say an
+  absence. Nine of the thirteen are silent, and the lens says "nothing on record" for each. Four speak, and each is borne
+  out by its source: no disposal well within 5 mi; BRACS well 24056, an oil or gas hole the BEG logged, 4.4 mi away;
+  one bottom spot 0.59 mi away that the Commission maps with only the county code where the API number goes; and the
+  nearest M3 earthquake, 38.8 km away in 1982.
+- **Yoakum County, under Sandy Land UWCD** (33.05, −102.75). This is one of the 14 districts whose rules require a permit
+  for a frac-supply well (`frac_supply_requires_permit: YES` in `district_rules.yaml`, read from the rulebook whose sha256
+  it records). Rule 3.1(b) puts a frac-supply well outside the rig-supply exemption, and Rule 5.0(a) asks a permit of
+  every well that is not exempt. Tilden's McMullen GCD is another of the 14, so the set held one already; Yoakum adds a
+  Permian one. The parcel sits on the Wasson field, with 400 bottom spots within a mile.
+- **Reagan County, in the Midland Basin** (31.30, −101.55, Santa Rita UWCD), outside Martin County. It has 180 rig and
+  frac supply reports within 5 mi, and 79% of the county's mining water in 2024 was reuse.
+
+Each row's counts and nearest records were re-queried from:
+- the Railroad Commission's tables (UIC, H-10, bottom-hole tests, bottom spots, W-3s, casing) and its GIS viewer;
+- TWDB's well reports, BRACS Access tables and October layers, pumpage report, 2024 water use survey, 2027 plan workbook,
+  and the GMA 2 and GMA 7 MAG reports (byte for byte the files `mag.meta.json` hashes);
+- USGS ComCat and the produced-water database;
+- TCEQ's contamination viewer, outfall layer and pending-applications page, and EPA ECHO;
+- TexNet's own export, Sandy Land's register (counted live) and the two districts' rulebooks.
+
+Every distance was measured here, from an envelope query, not by a service's buffer. That matters at the edge: Yoakum's
+third TexNet well lies at 5.00 mi, and a point-and-radius query left it out.
+
+**Six defects found and fixed.**
+- **A merged salinity zone carried only its top unit.** BRACS well 24056's slightly saline 122–695 ft is four picks
+  (Upper Glen Rose, Lower Glen Rose, Hensell Sand, Cow Creek Limestone), and the row named all of it the Upper Glen
+  Rose. The store now keeps a merged interval's bottom unit beside its top one, and the row reads "from the Glen Rose
+  Formation, Upper to the Cow Creek Limestone". Of the store's 20,106 zones, 2,141 merge pieces that name more than one
+  unit, 948 of them in the band. In 29 of those, the top piece names none and the row used to borrow the name of the
+  piece below. `bracs.json` was rebuilt from the same file (sha256 `8d7b20fc…`), and nothing else in it changed.
+- **"Marked commercial" stood with the wrong clause.** "14 reported on Form H-10 …, 4 marked commercial" reads as 4 of the
+  14. But the count is of all the disposal wells within 5 mi, on any H-10 they have filed: at Reagan, 4 of the 31,
+  and only 2 of the 14 reporters. It now reads "11 with an active permit, 4 marked commercial on at least one H-10
+  report". All five earlier parcels' counts were checked the same way: 56, 2, 4, 3 and 25.
+- **A daily average was a barrel short.** Twelve months were averaged over twelve average months (365.25 days), so
+  400,283 bbl read 1,096 a day where the window's 365 days give 1,097. A well that reported every month of the window
+  is now averaged over the window's own days. Stanton's 1,422 became 1,423.
+- **A tied peak year was named alone.** "Most in 2019 (22)" at Orla hid 2016's 22; it now reads "most in 2016 and 2019
+  (22 each)". Yoakum's two reports, one in 2008 and one in 2014, no longer read "most in 2014 (1)".
+- **A waterflood's supply wells were not counted as oilfield.** Sandy Land lists nine Yoakum County wells as "Water
+  Flooding", supply for the secondary recovery of oil. They are now among the register's oilfield uses (9,095 wells
+  became 9,104). A bare "Injection" or "Mining" is still not counted, because its label does not say the well is an
+  oilfield one.
+- **"1 of the disposal wells within 5 mi have measured theirs"** now reads "has measured it … at that well".
+
+**What the checks found that is not a defect.**
+- **Reagan's analyses: 24 of 26 in the band.** That count is on the store's coordinates, rounded to four decimals. At
+  TWDB's own precision, BRACS 56353 lies 5.002 mi out, not 4.999, which would make it 23 of 25.
+- **Yoakum's produced-water samples.** Four of the San Andres samples lie 2.1–2.9 mi outside the county USGS gives
+  them, so the store's one-mile rule does not measure from them; that leaves 106 of 110.
+- **Yoakum's injection points.** RRC's viewer shows 442 within 2 mi today against the store's 440 of September 16.
+- **The register itself** has 5,581 rows today against the store's 5,575, with the oilfield counts unchanged.
+
+**Not re-read.**
+- The SDR technical tables' depths to water and yields, which come from TWDB's SDR download.
+- The usable-water bound's counts and percentiles. Its nearest well was read at source at both parcels: API
+  42-501-33548's 520 ft and 42-383-35931's 597 ft.
+
+All 104 golden rows read as checked. The five parcels' rows that these fixes changed were re-read before the fixture
+was rewritten. Across the eight parcels the lens holds 113 facts, 82 of them a sentence. At Kendall, 4 of its 14 are a
+sentence, and the rest are its absences.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -444,9 +514,11 @@ The store was rebuilt on 2026-10-30 for the join. Every field it held before is 
   whether each is sent.
 - **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
   forward look at demand, and its bulk files, through RRC's GoAnywhere web client, which a build must drive — the Full
-  Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); FracFocus
-  once its zip is downloaded in a browser or on the VM and `build_fracfocus.py` is run; TCEQ's land-application permits once its SB 1145 rules take
-  effect. The large pulls suit the `acre-work` VM (`platform/docs/google-cloud.md`) once it is connected.
+  Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); FracFocus, which
+  Ethan downloaded on 2026-10-30 and will share by link (as of the last probe that day, the link still answered with
+  Google's sign-in page), then `build_fracfocus.py` once its columns are checked against the zip's own readme; TCEQ's
+  land-application permits once its SB 1145 rules take effect. The large pulls suit the `acre-work` VM
+  (`platform/docs/google-cloud.md`) once it is connected; no computer is connected to this session by Remote Control.
 - **The lens's demand part** is thin until FracFocus's download is placed and RRC's permits and spud dates are built;
   it says so in its own not-held lines.
 

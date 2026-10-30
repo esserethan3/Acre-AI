@@ -102,7 +102,7 @@ def clause(lat, lon, county=None) -> str | None:
     if z and z["ladders"]:
         if z["band_wells"]:
             nz, m = z["nearest"]["zone"], z["nearest"]["m"]
-            unit = f" ({nz[3]})" if len(nz) > 3 and nz[3] else ""
+            unit = bracs.unit_text(nz)
             who = ("the one BRACS well" if z["ladders"] == 1 else f"{z['band_wells']:,} of the {z['ladders']:,} BRACS wells")
             b = (f"{who} with TWDB's salinity zones by depth within 5 mi{where} show{'s' if z['band_wells'] == 1 else ''} an interval in "
                  f"the band — {'at' if z['band_wells'] == 1 else 'the nearest'} {_dist(m)}, {nz[2].lower()} {_span(nz[0], nz[1])}{unit}")

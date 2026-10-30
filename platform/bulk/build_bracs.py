@@ -16,10 +16,15 @@ for every Texas well with at least one of these:
             studies and agencies beyond its own Groundwater Database — the
             measured total dissolved solids (mg/L), the date, the sampled
             interval and the source TWDB cites;
-  zones     tblWell_Geology, the "Hydrochemical" picks: TWDB's salinity
-            zone by depth interval at the well (fresh, slightly saline,
-            moderately saline, very saline, brine — its TDS classes from
-            tblLkTDS_Range), interpreted from logs and samples;
+  zones     tblWell_Geology's rows that carry a salinity zone (the
+            "Hydrochemical" picks, and the lithologic and stratigraphic picks
+            some studies classed too): TWDB's salinity zone by depth interval
+            at the well (fresh, slightly saline, moderately saline, very
+            saline, brine — its TDS classes from tblLkTDS_Range), interpreted
+            from logs and samples. Consecutive intervals of one class merge;
+            a merged interval keeps the unit its top piece names and, where
+            its pieces name more than one, the unit its bottom piece names,
+            so the whole interval is never given the top piece's name;
   gc_zones  tblSalinityZoneDetermination_GulfCoast: for the Gulf Coast
             study, the top and bottom depth of each salinity zone at the
             well;
@@ -188,7 +193,11 @@ def _date(y, m, d) -> str | None:
 
 
 def _zones_of(rows) -> list[list]:
-    """[[top_ft, bottom_ft or None, class, unit or None]] from a well's hydrochemical picks, merged where consecutive."""
+    """[[top_ft, bottom_ft or None, class, unit or None]] from a well's hydrochemical picks, merged where consecutive.
+
+    A merged interval's unit is its top piece's. Where its pieces do not all name the same unit, the bottom piece's unit
+    (None where it names none) follows as a fifth item: well 24056's slightly saline 122–695 ft is four picks, from the
+    Glen Rose Formation, Upper to the Cow Creek Limestone, and reads that way, never as all Upper Glen Rose."""
     picks = []
     for r in rows:
         z = (r.get("HYDROCHEMICAL_TDS_ZONE") or "").strip()
@@ -200,13 +209,17 @@ def _zones_of(rows) -> list[list]:
         picks.append([top, bottom, z, unit])
     picks.sort(key=lambda p: (p[0], p[1] if p[1] is not None else 10 ** 9))
     out: list[list] = []
+    units: list[list] = []                     # the unit each merged piece names, in depth order
     for p in picks:
         if out and out[-1][2] == p[2] and out[-1][1] is not None and p[0] <= out[-1][1]:
             out[-1][1] = p[1] if (p[1] is None or out[-1][1] is None) else max(out[-1][1], p[1])
-            if out[-1][3] is None:
-                out[-1][3] = p[3]
+            units[-1].append(p[3])
         else:
             out.append(p)
+            units.append([p[3]])
+    for z, us in zip(out, units):
+        if len(set(us)) > 1:
+            z.append(us[-1])
     return out
 
 

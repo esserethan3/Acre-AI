@@ -34,7 +34,7 @@ RADIUS_M = 5 * MILE_M
 DISPOSAL = (1, 2)
 KEYS = ("uic", "api", "type", "active", "w14", "h1", "plugged", "canceled", "permit_bbl_day", "permit_psi", "top_ft",
         "bottom_ft", "lat", "lon", "commercial", "months", "bbl", "psi", "latest")
-DAYS_PER_MONTH = 365.25 / 12
+DAYS_PER_MONTH = 365.25 / 12          # the average month, for a well that reported only some of the window's months
 
 
 @functools.lru_cache(maxsize=1)
@@ -107,6 +107,20 @@ def _month(ym: str) -> str:
         return str(ym)
 
 
+def _days(months: int) -> float:
+    """The days a well's reported months stand for: the window's own days when it reported a month for each month of the
+    window (400,283 bbl over August 2024 to July 2025 is 1,097 a day over its 365 days, not 1,096 over twelve average
+    months), else the average month's for each."""
+    w = meta().get("h10_window") or {}
+    try:
+        a, b = (_dt.date.fromisoformat(f"{w[k]}-01") for k in ("first", "last"))
+    except (KeyError, TypeError, ValueError):
+        return months * DAYS_PER_MONTH
+    if months != (b.year - a.year) * 12 + b.month - a.month + 1:
+        return months * DAYS_PER_MONTH
+    return ((b.replace(day=28) + _dt.timedelta(days=4)).replace(day=1) - a).days
+
+
 def window_text() -> str:
     w = meta().get("h10_window") or {}
     return f"{_month(w.get('first'))} to {_month(w.get('last'))}" if w.get("first") else "the store's window"
@@ -149,7 +163,7 @@ def describe(w: dict, m: float) -> str:
     if w["months"] and not w["bbl"]:
         s += f"; it reported zero barrels in each of the {months} it filed for {window_text()} — reported zeros, not missing months"
     elif w["months"]:
-        avg = w["bbl"] / (w["months"] * DAYS_PER_MONTH)
+        avg = w["bbl"] / _days(w["months"])
         s += (f"; it reported {w['bbl']:,.0f} bbl in the {months} it filed for {window_text()}, an average {avg:,.0f} bbl a day "
               "over those months")
         if w["permit_bbl_day"]:
@@ -238,11 +252,12 @@ def clause(lat, lon) -> str:
         return ""
     kinds = ", ".join(x for x in (f"{s['w14']:,} W-14 into a nonproductive zone" if s["w14"] else "",
                                   f"{s['h1']:,} H-1 into a productive zone" if s["h1"] else "") if x)
+    # The commercial count is the disposal wells' own (any H-10 a well has filed marks it), so it stands with the wells and
+    # not with the window's reporters: four of Reagan's 31 are marked, two of the fourteen that reported in the window.
     b = (f"; the Commission's UIC records hold {s['n']:,} disposal well{'s' if s['n'] != 1 else ''} within 5 mi ({kinds}), "
-         f"{s['active']:,} with an active permit; {s['reporting']:,} reported on Form H-10 for {window_text()}, "
-         f"{s['bbl']:,.0f} bbl in all")
-    if s["commercial"]:
-        b += f", {s['commercial']:,} marked commercial"
+         f"{s['active']:,} with an active permit"
+         + (f", {s['commercial']:,} marked commercial on at least one H-10 report" if s["commercial"] else "")
+         + f"; {s['reporting']:,} reported on Form H-10 for {window_text()}, {s['bbl']:,.0f} bbl in all")
     w, m = s["nearest"]
     b += f"; the nearest{' active' if w['active'] and not w['plugged'] else ''} is {describe(w, m)}"
     tt = tests_text(tests_near(lat, lon))

@@ -51,6 +51,9 @@ WITHHELD = ["WellOwner", "WellStreet", "WellCity", "WellZipCode"]
 _RIG = re.compile(r"\brig\b", re.I)
 _FRAC = re.compile(r"frac", re.I)
 _OILGAS = re.compile(r"\b(oil|gas)\b", re.I)
+# Water for a waterflood, the secondary recovery of oil: Sandy Land's "Water Flooding" (nine Yoakum County wells). A bare
+# "Injection" or "Mining" is not read as oilfield: an injection well or a mine can be many things, and the label does not say.
+_FLOOD = re.compile(r"\bwater\s*-?\s*flood", re.I)
 
 
 def county_key(name) -> str:
@@ -66,7 +69,7 @@ def register_kind(label: str) -> str | None:
         return "rig"
     if _FRAC.search(s):
         return "frac"
-    if _OILGAS.search(s):
+    if _OILGAS.search(s) or _FLOOD.search(s):
         return "oil and gas"
     return None
 

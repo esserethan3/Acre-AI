@@ -68,7 +68,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `watershed_plans.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 43 | 180 |
 | `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-09-18 | 42 | 120 |
 | `bgpz.json` | FRESH | on designation | a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date | 2026-09-10 | 2026-09-21 | 39 | 180 |
-| `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-09-16 | 44 | 365 |
+| `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-10-30 | 0 | 365 |
 | `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-10-30 | 0 | 90 |
 | `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 44 | 365 |
 | `district_aquifer_atlas.json` | FRESH | the atlas is redrawn yearly from the winter measurements; the study is a one-off | observed | — | 2026-09-22 | 38 | 200 |
@@ -111,7 +111,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 45 | 365 |
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 42 | 180 |
 | `npdes_sics.json` | FRESH | weekly | source states | — | 2026-10-28 | 2 | 30 |
-| `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-10-29 | 1 | 90 |
+| `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-10-30 | 0 | 90 |
 | `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-09-30 | 30 | 30 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 39 | 365 |
 | `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-10-29 | 1 | 365 |

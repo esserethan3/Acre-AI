@@ -1,15 +1,17 @@
-"""Golden parcels for the oilfield rows: five parcel records whose thirteen oilfield rows were read by hand against their
+"""Golden parcels for the oilfield rows: eight parcel records whose thirteen oilfield rows were read by hand against their
 source records, kept in platform/etl/golden/oilfield_parcels.json and checked by the ETL suite.
 
     python3 platform/etl/goldenparcels.py --check      # every row against the text that was checked by hand
     python3 platform/etl/goldenparcels.py --write      # after a re-check by hand: the rows and their stores' hashes
 
 WHAT. Each parcel record is a point with the county and groundwater district a parcel there carries (no owner, account or
-address), one in each place the oilfield-water next-steps plan named for its spot check (step 8). For each of the
+address): five in the places the oilfield-water next-steps plan named for its spot check (step 8), and three controls its
+second round named (step 19) — the Hill Country, where the rows should say absences; a district whose rules require a permit
+for a frac-supply well; and the Midland Basin outside Martin County. For each of the
 thirteen rows the file keeps the text as rendered, the data files the row read while rendering (sha256, first 16 hex), the facts
 that were checked against a source by hand — API, UIC and permit numbers, distances and dates, each with the source record
 it was checked against — the facts that hold whatever a refresh brings (a ring the parcel lies in, its RRC district), and
-the rows that must stay silent there.
+the rows that must stay silent there (at a control, with what each silence was checked against).
 
 HOW A CHECK READS. While a row's stores are byte for byte the ones it was checked against, the row must be the checked text
 exactly. Once a store is refreshed the row is reported stale — re-read it against its sources, then --write — and only its

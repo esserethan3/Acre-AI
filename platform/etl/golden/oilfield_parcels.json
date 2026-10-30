@@ -1,11 +1,11 @@
 {
  "meta": {
-  "what": "the thirteen oilfield rows rendered at five parcel records, one in each place the oilfield-water next-steps plan named (step 8): Reeves County inside the Northern Culberson-Reeves area, Ector County inside the Gardendale area, Pecos County under Middle Pecos GCD, McMullen County for the export fee, and Martin County at Stanton",
-  "how": "each row was read against its source records by hand on 2026-10-29 — API, UIC and permit numbers, distances and dates re-queried from the Railroad Commission's tables on the Texas Open Data Portal, TWDB's well-report service, TCEQ's pending-applications page and the applications' own packages, USGS ComCat, RRC's ring shapefiles closed by a separate reader, the districts' rulebooks and the USGS workbook; 'checked' lists those facts with the source each was checked against; the daily-injection row, added with TexNet's store, was checked the same day against TexNet's own export of the daily rows, recomputed apart from the summary TexNet's server returns; on 2026-10-30 (round-2 steps 16 and 18) the rows read only against the store before were read against their sources — the brackish band against TWDB's BRACS Access tables and its October 2026 GIS layers, oilfield demand against TWDB's pumpage report for every year, its 2024 water use survey and the 2027 State Water Plan workbook, oilfield water quality against TCEQ's contamination viewer and outfall layer and EPA ECHO's facility reports — Stanton's daily-injection row against TexNet's export under the Stanton exception, and the new permit clause against the Railroad Commission's UIC records on the Texas Open Data Portal",
+  "what": "the thirteen oilfield rows rendered at eight parcel records: five in the places the oilfield-water next-steps plan named for its spot check (step 8) — Reeves County inside the Northern Culberson-Reeves area, Ector County inside the Gardendale area, Pecos County under Middle Pecos GCD, McMullen County for the export fee, and Martin County at Stanton — and three controls its second round named (step 19): Kendall County in the Hill Country, where the oilfield rows should say absences; Yoakum County under Sandy Land UWCD, one of the districts whose rules require a permit for a frac-supply well; and Reagan County in the Midland Basin outside Martin County",
+  "how": "each row was read against its source records by hand on 2026-10-29 — API, UIC and permit numbers, distances and dates re-queried from the Railroad Commission's tables on the Texas Open Data Portal, TWDB's well-report service, TCEQ's pending-applications page and the applications' own packages, USGS ComCat, RRC's ring shapefiles closed by a separate reader, the districts' rulebooks and the USGS workbook; 'checked' lists those facts with the source each was checked against; the daily-injection row, added with TexNet's store, was checked the same day against TexNet's own export of the daily rows, recomputed apart from the summary TexNet's server returns; on 2026-10-30 (round-2 steps 16 and 18) the rows read only against the store before were read against their sources — the brackish band against TWDB's BRACS Access tables and its October 2026 GIS layers, oilfield demand against TWDB's pumpage report for every year, its 2024 water use survey and the 2027 State Water Plan workbook, oilfield water quality against TCEQ's contamination viewer and outfall layer and EPA ECHO's facility reports — Stanton's daily-injection row against TexNet's export under the Stanton exception, and the new permit clause against the Railroad Commission's UIC records on the Texas Open Data Portal; on 2026-10-30 (round-2 step 19) the three controls' rows were read the same way — every count and nearest record re-queried from the Railroad Commission's tables and GIS viewer, TWDB's well reports, BRACS tables and layers, pumpage report, water use survey, plan workbook and GMA reports, USGS ComCat and NPWGD, TCEQ's layers and pending page, EPA ECHO, TexNet's export, the District's register and the districts' rulebooks — and every distance measured apart from the services' own buffers; the five parcels' rows that the round's fixes changed were re-read against the same sources; 'silent_checked' says what each control's silent rows were checked against",
   "records": "a parcel record here is a point with the county and groundwater district a parcel there carries: no owner, account or address",
   "stores": "each row lists the data files it read and their sha256 (first 16 hex); while they are unchanged the row must be this text exactly, and once a store is refreshed the row is re-checked by hand and this file regenerated",
-  "checked_on": "2026-10-29; extended 2026-10-30 (round 2)",
-  "not_checked": "none of the thirteen rows; the frac jobs row joins the set once FracFocus's download is built. The BRACS Access database's release date is the one in its file name (01272025), as TWDB's database page says; the file, its zip member and the server all carry 2026-01-27, and the store rebuilt from today's file is identical to the one held",
+  "checked_on": "2026-10-29; extended 2026-10-30 (round 2, steps 16, 18 and 19)",
+  "not_checked": "none of the thirteen rows; the frac jobs row joins the set once FracFocus's download is built. Within the rows, three figures are the stores' readings, not re-read: the SDR technical tables' depths to water and yields (Reagan, Tilden and the rest), which come from TWDB's SDR download; the usable-water bound's counts and percentiles, whose nearest well was read at source; and the RRC viewer's injection points within 2 mi, read 2026-09-16 (Yoakum's 440 is 442 today). The BRACS Access database's release date is the one in its file name (01272025), as TWDB's database page says; the file, its zip member and the server all carry 2026-01-27",
   "silent": "a row listed under silent must render nothing at that parcel"
  },
  "parcels": {
@@ -18,11 +18,11 @@
    },
    "stands_for": "Reeves County near Orla: inside the Northern Culberson-Reeves Seismic Response Area, nearest the pending TCEQ produced-water applications; parcel.gcd is the GCD layer's own short name, spelling slip included",
    "lines": {
-    "oilfield_supply_wells": "oilfield supply wells: 98 driller's reports filed for oilfield water within 5 mi of the centroid in Reeves County (rig supply 46, fracking supply 52; 7 within 1 mi, 31 within 2 mi; nearest 815 m, fracking supply, completed 2019-05-01), completed 2012–2019, most in 2019 (22), 42 in the ten years to 2026; median borehole 400 ft; 11 carry a plugging report; the SDR technical tables hold 98 of them: a depth to water recorded while drilling on 38 (median 122 ft — taken as each well was made, not today's level); 36 yield figures (17 estimated, 14 jetted, 4 of an unrecorded kind, 1 pumping test), median 100 gpm over the figures stated as one number — what each hole gave during its test, never a sustained rate; most were not pumping tests; Reeves County holds 1,069 such reports in all (rig supply 684, fracking supply 385); the districts' own registers list oilfield uses in Reeves County: Reeves County Groundwater Conservation District — Rig Supply 671, Frac 310 of 3,457 registered wells (the district's own words, counted; no row is carried); Reeves County Groundwater Conservation District's own rules on oilfield water (Rules of the Reeves County GCD, adopted August 8, 2019, amended August 20, 2026, effective September 1, 2026, read by hand 2026-10-29): a well supplying a drilling rig is exempt on conditions (Rule 15.A.2) — on the statute's terms, with the RRC permit, field order and lease papers the district may ask for (15.A.2.a), and cancellable once the water no longer supplies the rig only (15.C.1); water for hydraulic fracturing needs no permit (Rule 15.A.2.b) — the rules count hydraulic fracturing as part of an active rig's work, so a frac-supply well sits inside the rig-supply exemption; water used in producing an oil or gas well needs a permit (Rule 15.G) — the district may not deny one that meets its rules; an exempt or oilfield well must be registered (Rule 6.A; Rule 15.H.1); metering or reporting for such a well is required (Rule 15.E) — a monthly report of what a rig-supply well withdrew and how much went to the rig, with meters only where Rule 18 calls for them; moving the water out of the district needs a permit (Rule 7.E.4; Rule 17) — a Transport permit, and water from an exempt well that leaves the district pays the production and export fees (Rule 15.K); short-term permits: a 60-day authorization to produce at 100 gpm or less, for a well drilled under a district drilling permit whose operating-permit application is on file (Rule 10.B); the board decides each application (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-29) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
+    "oilfield_supply_wells": "oilfield supply wells: 98 driller's reports filed for oilfield water within 5 mi of the centroid in Reeves County (rig supply 46, fracking supply 52; 7 within 1 mi, 31 within 2 mi; nearest 815 m, fracking supply, completed 2019-05-01), completed 2012–2019, most in 2016 and 2019 (22 each), 42 in the ten years to 2026; median borehole 400 ft; 11 carry a plugging report; the SDR technical tables hold 98 of them: a depth to water recorded while drilling on 38 (median 122 ft — taken as each well was made, not today's level); 36 yield figures (17 estimated, 14 jetted, 4 of an unrecorded kind, 1 pumping test), median 100 gpm over the figures stated as one number — what each hole gave during its test, never a sustained rate; most were not pumping tests; Reeves County holds 1,069 such reports in all (rig supply 684, fracking supply 385); the districts' own registers list oilfield uses in Reeves County: Reeves County Groundwater Conservation District — Rig Supply 671, Frac 310 of 3,457 registered wells (the district's own words, counted; no row is carried); Reeves County Groundwater Conservation District's own rules on oilfield water (Rules of the Reeves County GCD, adopted August 8, 2019, amended August 20, 2026, effective September 1, 2026, read by hand 2026-10-29): a well supplying a drilling rig is exempt on conditions (Rule 15.A.2) — on the statute's terms, with the RRC permit, field order and lease papers the district may ask for (15.A.2.a), and cancellable once the water no longer supplies the rig only (15.C.1); water for hydraulic fracturing needs no permit (Rule 15.A.2.b) — the rules count hydraulic fracturing as part of an active rig's work, so a frac-supply well sits inside the rig-supply exemption; water used in producing an oil or gas well needs a permit (Rule 15.G) — the district may not deny one that meets its rules; an exempt or oilfield well must be registered (Rule 6.A; Rule 15.H.1); metering or reporting for such a well is required (Rule 15.E) — a monthly report of what a rig-supply well withdrew and how much went to the rig, with meters only where Rule 18 calls for them; moving the water out of the district needs a permit (Rule 7.E.4; Rule 17) — a Transport permit, and water from an exempt well that leaves the district pays the production and export fees (Rule 15.K); short-term permits: a 60-day authorization to produce at 100 gpm or less, for a well drilled under a district drilling permit whose operating-permit application is on file (Rule 10.B); the board decides each application (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-30) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
     "oilfield_demand": "oilfield demand, Reeves County (1,069 driller's reports filed for rig or fracking supply name the county; the figures below are TWDB's mining category): TWDB estimates mining pumped 9,680 acre-ft of groundwater in 2024 (Pecos Valley 6,570 acre-ft, Rustler 3,110 acre-ft), against 1,065 acre-ft in 2014; the water use survey puts mining's 2024 use at 40,164 acre-ft, 44% of the county's water use that year: 23% groundwater, 0% surface water, 77% reuse (30,732 acre-ft; reuse is water used again after treatment, not a new supply, and the survey does not say whose water it was); the 2027 plan's mining water user group (Mining, Reeves) projects demand of 34,986 acre-ft/yr in 2030 and 34,986 acre-ft/yr in 2080, with no identified need — existing supply meets it in every decade under the plan's drought assumptions; modeled available groundwater (2021 joint planning) for the aquifers mining drew from: Edwards-Trinity (Plateau) and Pecos Valley 189,744 acre-ft/yr from 2020, Rustler 2,387 acre-ft/yr from 2020 (TWDB historical groundwater pumpage, built 2026-10-30; water use survey county report with reuse, built 2026-10-30; 2027 State Water Plan workbook; MAG 2021) — TWDB's mining category is an estimate that covers frac sand, sand, gravel and quarrying as well as oil and gas; pumpage is where water was pumped, not where it was used; the plan's demand is a projection and the MAG a planning quantity, not an allocation or water available to this parcel",
     "oilfield_water_quality": "oilfield water quality: no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in Reeves County (the county holds 1); no TCEQ-mapped discharge permit within 5 mi whose ICIS-NPDES record carries an oil and gas industry code (Texas Groundwater Protection Committee cases as of 2023, TCEQ viewer read 2026-09-16; EPA ICIS-NPDES SIC table read 2026-10-28, the four codes EPA named for its review of produced-water discharges) — a case is an agency file about a site on a date, not a measurement under this parcel, and an inactive case is closed or no longer reported, not shown clean",
     "brackish_band": "brackish band (TWDB's slightly saline 1,000–2,999 mg/L and moderately saline 3,000–9,999 mg/L classes): the one BRACS well with TWDB's salinity zones by depth within 5 mi of the centroid in Reeves County shows an interval in the band — at 1.1 mi, slightly saline 735–743 ft (Rustler Aquifer); the nearest laboratory analysis in the band 0.7 mi: 6,580 mg/L on 2015-05-21 (12 of 12 analyses within 5 mi fall in the band); the nearest log-interpreted TDS in the band 1.1 mi: 2,690 mg/L at 739 ft in the Culebra Mbr. (Torres-Verdin) — interpreted from a geophysical log, not a sample (the only interpreted figure within 5 mi) (TWDB BRACS database, public release 2025-01-27; BRACS GIS release read 2026-10-30) — evidence and interpretation at those wells, not water under this parcel, not a yield and not a supply; salinity changes with depth and place, and a brackish supply is a test well's and a treatment design's question",
-    "disposal_wells": "disposal wells: nearest RRC-mapped injection/disposal well point 249 m of the centroid in Reeves County (API 42-389-34347; 22 within 1 mi, 46 within 2 mi); nearest commercial disposal facility point 536 m (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 113 disposal wells within 5 mi (25 W-14 into a nonproductive zone, 88 H-1 into a productive zone), 62 with an active permit; 64 reported on Form H-10 for August 2024 to July 2025, 201,068,102 bbl in all, 56 marked commercial; the nearest active is UIC 000118458 (API 42-389-37628) 536 m away, a W-14 disposal well (into a nonproductive zone), permitted 25,000 bbl/day at up to 2,300 psi into 4,900–5,660 ft; it reported zero barrels in each of the 12 months it filed for August 2024 to July 2025 — reported zeros, not missing months; a commercial disposal well on its H-10 reports; of these disposal wells, 13 have filed a bottom-hole pressure test, the latest pressure gradient of each 0.44–0.68 psi/ft (measured 2023–2025), against 0.433 psi/ft for a column of fresh water — pressures measured at those wells on those dates (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
+    "disposal_wells": "disposal wells: nearest RRC-mapped injection/disposal well point 249 m of the centroid in Reeves County (API 42-389-34347; 22 within 1 mi, 46 within 2 mi); nearest commercial disposal facility point 536 m (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 113 disposal wells within 5 mi (25 W-14 into a nonproductive zone, 88 H-1 into a productive zone), 62 with an active permit, 56 marked commercial on at least one H-10 report; 64 reported on Form H-10 for August 2024 to July 2025, 201,068,102 bbl in all; the nearest active is UIC 000118458 (API 42-389-37628) 536 m away, a W-14 disposal well (into a nonproductive zone), permitted 25,000 bbl/day at up to 2,300 psi into 4,900–5,660 ft; it reported zero barrels in each of the 12 months it filed for August 2024 to July 2025 — reported zeros, not missing months; a commercial disposal well on its H-10 reports; of these disposal wells, 13 have filed a bottom-hole pressure test, the latest pressure gradient of each 0.44–0.68 psi/ft (measured 2023–2025), against 0.433 psi/ft for a column of fresh water — pressures measured at those wells on those dates (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
     "seismicity": "earthquakes: 3,955 earthquakes located within 25 km of the centroid in Reeves County, all since 2017; the largest M5.4 on 2022-11-16, 21.4 km away; the latest M2.3 on 2026-10-24; 159 of M3 or more; the nearest of M3 or more 10.9 km away (M3.4, 2021-09-22) (USGS ComCat, TexNet among its contributors, read 2026-10-29) — a catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution of any event to a cause; before 2017 it holds mostly the larger events, so no event is not no earthquake",
     "oil_gas_wellbores": "oil and gas wellbores: 23 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 81 within 1 mi (5 mapped with no API number); of the 1-mi ones, 13 with a W-3 plugging record, 63 with casing on file (54 with a top of cement), 17 with neither; the nearest 0.11 mi away, total depth 3,011 ft, with a W-3, with casing on file (RRC well bottom locations, W-3 plugging and G-1/W-2 casing tables on the Texas Open Data Portal, read 2026-10-29) — a bottom spot is where a hole ends, which for a horizontal well can be a mile or more from where it was drilled; a W-3 on file is a plugging report filed, not plugs found sound, and neither record may be paper older than the digital file",
     "usable_water_bound": "usable-water bound from surface casing: 59 wells completed 2014–2025 within 2 mi of the centroid set surface casing at a median 1,217 ft (838–2,955 ft for the middle 80%, 385–3,055 ft in all), the nearest 0.2 mi away at 871 ft; Statewide Rule 13 has surface casing reach the protection depth the Railroad Commission's Groundwater Advisory Unit names for a well and stop within 200 ft below it without the district director's approval, so a shoe puts that depth between shoe − 200 ft and the shoe: about 1,017–1,217 ft for the median well and no deeper than 385 ft where the shallowest stands; the middle 80% spans more than the rule's 200 ft, so these wells did not all case to one depth by the plain rule (16 TAC §3.13(b)(1)(B)(i); RRC Wellbore Casing on the Texas Open Data Portal with surface points from the RRC GIS viewer, read 2026-10-29) — a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination: more casing for well control can be approved by field or area but less only well by well (§3.13(b)(1)(H)), so the no-deeper-than edge holds more widely than the other; the protection depth can take in brackish or salt zones tied to usable-quality water (§3.13(a)(2)(C)); a shoe answers to the determination in force when its well was drilled, which RRC's Permian disposal review notes can deepen later; and depths are as reported, from the kelly bushing or the ground",
@@ -38,7 +38,7 @@
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
      "data/water/district_rules.yaml": "0f05f6356fb6c94c",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/sdr_tech/Loving.json.gz": "6997d6b1f14d4765",
      "data/water/sdr_tech/Reeves.json.gz": "a9930708b9837301"
     },
@@ -46,7 +46,7 @@
      "data/mag/mag.meta.json": "d7415210bdca5dad",
      "data/mag/mag_2021.csv": "852551f73d6b0d12",
      "data/water/gw_pumpage.json": "2b4d575e2518af33",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/swp_2027.json": "08c2ee9bba16adc8",
      "data/water/water_use_sources.json": "5bf68585a375f1ea"
     },
@@ -57,7 +57,7 @@
     },
     "brackish_band": {
      "data/water/bgpz.json": "400f25a0e7db0130",
-     "data/water/bracs.json": "367ea546e04195d1",
+     "data/water/bracs.json": "fd41ba2278354cc0",
      "data/water/bracs_geology.json": "b41866c2ebe9706b"
     },
     "disposal_wells": {
@@ -102,6 +102,10 @@
      {
       "text": "nearest 815 m, fracking supply, completed 2019-05-01",
       "source": "TWDB Public/WellReports, report 513920: Fracking Supply, Reeves, 31.814222 -103.924694, completed 2019-05-01, 510 ft, no plugging report"
+     },
+     {
+      "text": "most in 2016 and 2019 (22 each)",
+      "source": "TWDB Public/WellReports queried 2026-10-30: within 5 mi, 22 reports completed in 2016 and 22 in 2019, the most of any year (the row said \"most in 2019 (22)\" before this check)"
      }
     ],
     "disposal_wells": [
@@ -112,6 +116,10 @@
      {
       "text": "it reported zero barrels in each of the 12 months it filed for August 2024 to July 2025",
       "source": "RRC H-10 (data.texas.gov qq2j-f2zm): twelve rows 2024-08 to 2025-07, every vol_liq 0, commercial 1"
+     },
+     {
+      "text": "56 marked commercial on at least one H-10 report",
+      "source": "the Railroad Commission's RRC-UIC well location (data.texas.gov givw-z9t4) and H-10 monitoring (qq2j-f2zm) tables, read 2026-10-30: 56 of the 113 disposal wells within 5 mi carry commercial = 1 on some H-10 report"
      }
     ],
     "seismicity": [
@@ -259,11 +267,11 @@
    },
    "stands_for": "Ector County at Gardendale: inside the Gardendale Seismic Response Area's 9 km ring, under no groundwater district",
    "lines": {
-    "oilfield_supply_wells": "oilfield supply wells: 112 driller's reports filed for oilfield water within 5 mi of the centroid in Ector County (rig supply 109, fracking supply 3; 5 within 1 mi, 40 within 2 mi; nearest 520 m, rig supply, completed 2010-07-05), completed 2007–2025, most in 2010 (33), 16 in the ten years to 2026; median borehole 155 ft; 2 carry a plugging report; the SDR technical tables hold 112 of them: a depth to water recorded while drilling on 57 (median 80 ft — taken as each well was made, not today's level); 39 yield figures (18 bailed, 11 pumping tests, 10 estimated), median 30 gpm over the figures stated as one number, 2 given as a band — what each hole gave during its test, never a sustained rate; most were not pumping tests; Ector County holds 456 such reports in all (rig supply 417, fracking supply 39) (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-29) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
+    "oilfield_supply_wells": "oilfield supply wells: 112 driller's reports filed for oilfield water within 5 mi of the centroid in Ector County (rig supply 109, fracking supply 3; 5 within 1 mi, 40 within 2 mi; nearest 520 m, rig supply, completed 2010-07-05), completed 2007–2025, most in 2010 (33), 16 in the ten years to 2026; median borehole 155 ft; 2 carry a plugging report; the SDR technical tables hold 112 of them: a depth to water recorded while drilling on 57 (median 80 ft — taken as each well was made, not today's level); 39 yield figures (18 bailed, 11 pumping tests, 10 estimated), median 30 gpm over the figures stated as one number, 2 given as a band — what each hole gave during its test, never a sustained rate; most were not pumping tests; Ector County holds 456 such reports in all (rig supply 417, fracking supply 39) (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-30) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
     "oilfield_demand": "oilfield demand, Ector County (456 driller's reports filed for rig or fracking supply name the county; the figures below are TWDB's mining category): TWDB estimates mining pumped 985 acre-ft of groundwater in 2024 (Dockum 706 acre-ft, Ogallala 275 acre-ft, Pecos Valley 4 acre-ft), against 997 acre-ft in 2014; the peak was 8,658 acre-ft in 1991; the water use survey puts mining's 2024 use at 3,638 acre-ft, 8% of the county's water use that year: 27% groundwater, 0% surface water, 73% reuse (2,655 acre-ft; reuse is water used again after treatment, not a new supply, and the survey does not say whose water it was); the 2027 plan's mining water user group (Mining, Ector) projects demand of 2,061 acre-ft/yr in 2030 and 687 acre-ft/yr in 2080, with no identified need — existing supply meets it in every decade under the plan's drought assumptions; modeled available groundwater (2021 joint planning) for the aquifers mining drew from: Edwards-Trinity (Plateau), Pecos Valley, and Trinity 5,542 acre-ft/yr from 2030 (TWDB historical groundwater pumpage, built 2026-10-30; water use survey county report with reuse, built 2026-10-30; 2027 State Water Plan workbook; MAG 2021) — TWDB's mining category is an estimate that covers frac sand, sand, gravel and quarrying as well as oil and gas; pumpage is where water was pumped, not where it was used; the plan's demand is a projection and the MAG a planning quantity, not an allocation or water available to this parcel",
     "oilfield_water_quality": "oilfield water quality: no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in Ector County (the county holds 11); no TCEQ-mapped discharge permit within 5 mi whose ICIS-NPDES record carries an oil and gas industry code (Texas Groundwater Protection Committee cases as of 2023, TCEQ viewer read 2026-09-16; EPA ICIS-NPDES SIC table read 2026-10-28, the four codes EPA named for its review of produced-water discharges) — a case is an agency file about a site on a date, not a measurement under this parcel, and an inactive case is closed or no longer reported, not shown clean",
     "brackish_band": null,
-    "disposal_wells": "disposal wells: nearest RRC-mapped injection/disposal well point 1.2 mi of the centroid in Ector County (API 42-135-40441; 2 within 2 mi, none within 1 mi); nearest commercial disposal facility point 3.4 mi (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 26 disposal wells within 5 mi (17 W-14 into a nonproductive zone, 9 H-1 into a productive zone), 18 with an active permit; 19 reported on Form H-10 for August 2024 to July 2025, 6,529,641 bbl in all, 2 marked commercial; the nearest active is UIC 000126970 (API 42-135-40441) 1.2 mi away, a W-14 disposal well (into a nonproductive zone), permitted 20,000 bbl/day at up to 2,455 psi into 4,915–5,400 ft; it reported 460,459 bbl in the 6 months it filed for August 2024 to July 2025, an average 2,521 bbl a day over those months (13% of its permitted daily volume — a reported figure against a permit figure, not spare capacity), at up to 1,256 psi; of these disposal wells, 4 have filed a bottom-hole pressure test, the latest pressure gradient of each 0.48–0.66 psi/ft (measured 2022–2024), against 0.433 psi/ft for a column of fresh water — pressures measured at those wells on those dates (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
+    "disposal_wells": "disposal wells: nearest RRC-mapped injection/disposal well point 1.2 mi of the centroid in Ector County (API 42-135-40441; 2 within 2 mi, none within 1 mi); nearest commercial disposal facility point 3.4 mi (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 26 disposal wells within 5 mi (17 W-14 into a nonproductive zone, 9 H-1 into a productive zone), 18 with an active permit, 2 marked commercial on at least one H-10 report; 19 reported on Form H-10 for August 2024 to July 2025, 6,529,641 bbl in all; the nearest active is UIC 000126970 (API 42-135-40441) 1.2 mi away, a W-14 disposal well (into a nonproductive zone), permitted 20,000 bbl/day at up to 2,455 psi into 4,915–5,400 ft; it reported 460,459 bbl in the 6 months it filed for August 2024 to July 2025, an average 2,521 bbl a day over those months (13% of its permitted daily volume — a reported figure against a permit figure, not spare capacity), at up to 1,256 psi; of these disposal wells, 4 have filed a bottom-hole pressure test, the latest pressure gradient of each 0.48–0.66 psi/ft (measured 2022–2024), against 0.433 psi/ft for a column of fresh water — pressures measured at those wells on those dates (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
     "seismicity": "earthquakes: 1,175 earthquakes located within 25 km of the centroid in Ector County (1,174 since 2017, when TexNet's dense network began); the largest M3.7 on 2021-12-16, 13.3 km away; the latest M0.4 on 2026-10-22; 30 of M3 or more; the nearest of M3 or more 5.7 km away (M3.1, 2021-03-16) (USGS ComCat, TexNet among its contributors, read 2026-10-29) — a catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution of any event to a cause; before 2017 it holds mostly the larger events, so no event is not no earthquake",
     "oil_gas_wellbores": "oil and gas wellbores: 23 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 84 within 1 mi (2 mapped with no API number); of the 1-mi ones, none with a W-3 plugging record, 35 with casing on file (35 with a top of cement), 49 with neither; the nearest 0.10 mi away, total depth 11,100 ft, with casing on file (RRC well bottom locations, W-3 plugging and G-1/W-2 casing tables on the Texas Open Data Portal, read 2026-10-29) — a bottom spot is where a hole ends, which for a horizontal well can be a mile or more from where it was drilled; a W-3 on file is a plugging report filed, not plugs found sound, and neither record may be paper older than the digital file",
     "usable_water_bound": "usable-water bound from surface casing: 96 wells completed 2014–2025 within 2 mi of the centroid set surface casing at a median 1,656 ft (412–1,685 ft for the middle 80%, 298–1,737 ft in all), the nearest 0.1 mi away at 1,655 ft; Statewide Rule 13 has surface casing reach the protection depth the Railroad Commission's Groundwater Advisory Unit names for a well and stop within 200 ft below it without the district director's approval, so a shoe puts that depth between shoe − 200 ft and the shoe: about 1,456–1,656 ft for the median well and no deeper than 298 ft where the shallowest stands; the middle 80% spans more than the rule's 200 ft, so these wells did not all case to one depth by the plain rule (16 TAC §3.13(b)(1)(B)(i); RRC Wellbore Casing on the Texas Open Data Portal with surface points from the RRC GIS viewer, read 2026-10-29) — a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination: more casing for well control can be approved by field or area but less only well by well (§3.13(b)(1)(H)), so the no-deeper-than edge holds more widely than the other; the protection depth can take in brackish or salt zones tied to usable-quality water (§3.13(a)(2)(C)); a shoe answers to the determination in force when its well was drilled, which RRC's Permian disposal review notes can deepen later; and depths are as reported, from the kelly bushing or the ground",
@@ -278,7 +286,7 @@
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
      "data/water/district_rules.yaml": "0f05f6356fb6c94c",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/sdr_tech/Ector.json.gz": "0021637c5734e87e",
      "data/water/sdr_tech/Midland.json.gz": "6fdb512c151368f2"
     },
@@ -286,7 +294,7 @@
      "data/mag/mag.meta.json": "d7415210bdca5dad",
      "data/mag/mag_2021.csv": "852551f73d6b0d12",
      "data/water/gw_pumpage.json": "2b4d575e2518af33",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/swp_2027.json": "08c2ee9bba16adc8",
      "data/water/water_use_sources.json": "5bf68585a375f1ea"
     },
@@ -296,7 +304,7 @@
      "data/water/outfalls.json": "4b913cb06bfcf5f8"
     },
     "brackish_band": {
-     "data/water/bracs.json": "367ea546e04195d1",
+     "data/water/bracs.json": "fd41ba2278354cc0",
      "data/water/bracs_geology.json": "b41866c2ebe9706b"
     },
     "disposal_wells": {
@@ -347,6 +355,10 @@
      {
       "text": "the nearest active is UIC 000126970 (API 42-135-40441) 1.2 mi away, a W-14 disposal well (into a nonproductive zone), permitted 20,000 bbl/day at up to 2,455 psi into 4,915–5,400 ft; it reported 460,459 bbl in the 6 months it filed for August 2024 to July 2025",
       "source": "givw-z9t4: 000126970, API 135-40441, type 1, 20,000 bbl, 2,455 psi, 4,915–5,400 ft, active, 1.22 mi; qq2j-f2zm: six months, 460,459 bbl"
+     },
+     {
+      "text": "2 marked commercial on at least one H-10 report",
+      "source": "the Railroad Commission's RRC-UIC well location (data.texas.gov givw-z9t4) and H-10 monitoring (qq2j-f2zm) tables, read 2026-10-30: 2 of the 26 disposal wells within 5 mi carry commercial = 1 on some H-10 report"
      }
     ],
     "seismicity": [
@@ -455,11 +467,11 @@
    },
    "stands_for": "Pecos County at Fort Stockton, under Middle Pecos GCD; outside every Seismic Response Area's reach",
    "lines": {
-    "oilfield_supply_wells": "oilfield supply wells: 4 driller's reports filed for oilfield water within 5 mi of the centroid in Pecos County (rig supply 4; none within 2 mi; nearest 3.5 mi, rig supply, completed 2014-06-05), completed 2014–2018, most in 2014 (2), 2 in the ten years to 2026; median borehole 471 ft; the SDR technical tables hold 4 of them: a depth to water recorded while drilling on 4 (median 228 ft — taken as each well was made, not today's level); 3 yield figures (2 jetted, 1 pumping test), median 150 gpm over the figures stated as one number — what each hole gave during its test, never a sustained rate; most were not pumping tests; Pecos County holds 218 such reports in all (rig supply 145, fracking supply 73); the districts' own registers list oilfield uses in Pecos County: Middle Pecos Groundwater Conservation District — Rig Supply 2 of 3,328 registered wells, and among the rows it flags Confidential, counted and not carried, Rig Supply 66, Fracking Supply 11; Reeves County Groundwater Conservation District — Frac 1 of 2 registered wells (the district's own words, counted; no row is carried); Middle Pecos Groundwater Conservation District's own rules on oilfield water (Middle Pecos GCD Rules, effective November 18, 2025, read by hand 2026-10-29): a well supplying a drilling rig is exempt on conditions (Rule 11.3(a)(2)) — on the statute's terms, and lost once the water no longer supplies the rig only (11.3(b)(1)); water used in producing an oil or gas well turns on conditions the rules set (Rule 11.3(a)(5)) — a water-source well the Railroad Commission permits for secondary or enhanced recovery is exempt, and the rules name no other production water; an exempt or oilfield well must be registered (Rule 11.3(c)(1)) — pre-registered and registered; metering or reporting for such a well is required (Rule 10.7(c)(2)-(3)) — a monthly withdrawal report from a rig-supply well, measured by meter or a method the district approves; moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own (Rule 10.6(i); Rule 11.9) — an application proposing export answers the statute's three questions (Rule 11.9), and Rule 16.1 allows an export fee of up to 20 cents per thousand gallons; short-term permits: an emergency order for production without a permit, for a demonstrated emergency need, of up to 75 days while a production-permit application is filed (Rule 7.2); silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption; the board decides each application (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-29) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
+    "oilfield_supply_wells": "oilfield supply wells: 4 driller's reports filed for oilfield water within 5 mi of the centroid in Pecos County (rig supply 4; none within 2 mi; nearest 3.5 mi, rig supply, completed 2014-06-05), completed 2014–2018, most in 2014 (2), 2 in the ten years to 2026; median borehole 471 ft; the SDR technical tables hold 4 of them: a depth to water recorded while drilling on 4 (median 228 ft — taken as each well was made, not today's level); 3 yield figures (2 jetted, 1 pumping test), median 150 gpm over the figures stated as one number — what each hole gave during its test, never a sustained rate; most were not pumping tests; Pecos County holds 218 such reports in all (rig supply 145, fracking supply 73); the districts' own registers list oilfield uses in Pecos County: Middle Pecos Groundwater Conservation District — Rig Supply 2 of 3,328 registered wells, and among the rows it flags Confidential, counted and not carried, Rig Supply 66, Fracking Supply 11; Reeves County Groundwater Conservation District — Frac 1 of 2 registered wells (the district's own words, counted; no row is carried); Middle Pecos Groundwater Conservation District's own rules on oilfield water (Middle Pecos GCD Rules, effective November 18, 2025, read by hand 2026-10-29): a well supplying a drilling rig is exempt on conditions (Rule 11.3(a)(2)) — on the statute's terms, and lost once the water no longer supplies the rig only (11.3(b)(1)); water used in producing an oil or gas well turns on conditions the rules set (Rule 11.3(a)(5)) — a water-source well the Railroad Commission permits for secondary or enhanced recovery is exempt, and the rules name no other production water; an exempt or oilfield well must be registered (Rule 11.3(c)(1)) — pre-registered and registered; metering or reporting for such a well is required (Rule 10.7(c)(2)-(3)) — a monthly withdrawal report from a rig-supply well, measured by meter or a method the district approves; moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own (Rule 10.6(i); Rule 11.9) — an application proposing export answers the statute's three questions (Rule 11.9), and Rule 16.1 allows an export fee of up to 20 cents per thousand gallons; short-term permits: an emergency order for production without a permit, for a demonstrated emergency need, of up to 75 days while a production-permit application is filed (Rule 7.2); silent on water for hydraulic fracturing — the rules say nothing either way, which is not an exemption; the board decides each application (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-30) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
     "oilfield_demand": "oilfield demand, Pecos County (218 driller's reports filed for rig or fracking supply name the county; the figures below are TWDB's mining category): TWDB estimates mining pumped 614 acre-ft of groundwater in 2024 (Pecos Valley 493 acre-ft, Edwards-Trinity-Plateau 121 acre-ft), against 89 acre-ft in 2014; the peak was 10,435 acre-ft in 1984; the water use survey puts mining's 2024 use at 831 acre-ft, 1% of the county's water use that year: 70% groundwater, 0% surface water, 30% reuse (252 acre-ft; reuse is water used again after treatment, not a new supply, and the survey does not say whose water it was); the 2027 plan's mining water user group (Mining, Pecos) projects demand of 16,152 acre-ft/yr in 2030 and 16,152 acre-ft/yr in 2080, with no identified need — existing supply meets it in every decade under the plan's drought assumptions; modeled available groundwater (2021 joint planning) for the aquifers mining drew from: Edwards-Trinity (Plateau) and Pecos Valley 122,899 acre-ft/yr from 2020, Edwards-Trinity (Plateau), Pecos Valley, and Trinity 117,309 acre-ft/yr from 2030 (TWDB historical groundwater pumpage, built 2026-10-30; water use survey county report with reuse, built 2026-10-30; 2027 State Water Plan workbook; MAG 2021) — TWDB's mining category is an estimate that covers frac sand, sand, gravel and quarrying as well as oil and gas; pumpage is where water was pumped, not where it was used; the plan's demand is a projection and the MAG a planning quantity, not an allocation or water available to this parcel",
     "oilfield_water_quality": "oilfield water quality: no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in Pecos County (the county holds 9); no TCEQ-mapped discharge permit within 5 mi whose ICIS-NPDES record carries an oil and gas industry code (Texas Groundwater Protection Committee cases as of 2023, TCEQ viewer read 2026-09-16; EPA ICIS-NPDES SIC table read 2026-10-28, the four codes EPA named for its review of produced-water discharges) — a case is an agency file about a site on a date, not a measurement under this parcel, and an inactive case is closed or no longer reported, not shown clean",
     "brackish_band": "brackish band (TWDB's slightly saline 1,000–2,999 mg/L and moderately saline 3,000–9,999 mg/L classes): 2 of the 2 BRACS wells with TWDB's salinity zones by depth within 5 mi of the centroid in Pecos County show an interval in the band — the nearest 1.3 mi, moderately saline 1,339–1,346 ft (Rustler Aquifer); across those wells the band's first interval tops at a median 1,363 ft (1,339 ft to 1,387 ft); the nearest log-interpreted TDS in the band 1.3 mi: 4,574 mg/L at 1,342 ft in the Tamarisk Mbr. (Torres-Verdin) — interpreted from a geophysical log, not a sample (65 of 65 interpreted figures within 5 mi fall in the band) (TWDB BRACS database, public release 2025-01-27; BRACS GIS release read 2026-10-30) — evidence and interpretation at those wells, not water under this parcel, not a yield and not a supply; salinity changes with depth and place, and a brackish supply is a test well's and a treatment design's question",
-    "disposal_wells": "disposal wells: nearest RRC-mapped commercial disposal facility point 2.2 mi of the centroid in Pecos County (API 42-371-39004; none within 2 mi) (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 12 disposal wells within 5 mi (1 W-14 into a nonproductive zone, 11 H-1 into a productive zone), 5 with an active permit; 4 reported on Form H-10 for August 2024 to July 2025, 126,535 bbl in all, 4 marked commercial; the nearest active is UIC 000108268 (API 42-371-39004) 2.2 mi away, an H-1 disposal well (into a productive zone), permitted 10,000 bbl/day at up to 1,800 psi into 2,625–2,750 ft; it reported 119,745 bbl in the 12 months it filed for August 2024 to July 2025, an average 328 bbl a day over those months (3% of its permitted daily volume — a reported figure against a permit figure, not spare capacity), at up to 1,550 psi; a commercial disposal well on its H-10 reports (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
+    "disposal_wells": "disposal wells: nearest RRC-mapped commercial disposal facility point 2.2 mi of the centroid in Pecos County (API 42-371-39004; none within 2 mi) (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 12 disposal wells within 5 mi (1 W-14 into a nonproductive zone, 11 H-1 into a productive zone), 5 with an active permit, 4 marked commercial on at least one H-10 report; 4 reported on Form H-10 for August 2024 to July 2025, 126,535 bbl in all; the nearest active is UIC 000108268 (API 42-371-39004) 2.2 mi away, an H-1 disposal well (into a productive zone), permitted 10,000 bbl/day at up to 1,800 psi into 2,625–2,750 ft; it reported 119,745 bbl in the 12 months it filed for August 2024 to July 2025, an average 328 bbl a day over those months (3% of its permitted daily volume — a reported figure against a permit figure, not spare capacity), at up to 1,550 psi; a commercial disposal well on its H-10 reports (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
     "seismicity": "earthquakes: 2 earthquakes located within 25 km of the centroid in Pecos County (0 since 2017, when TexNet's dense network began); the largest M2.9 on 2015-05-20, 11.4 km away; none of M3 or more within 25 km; the nearest of M3 or more 29.7 km away (M3.3, 2022-02-04) (USGS ComCat, TexNet among its contributors, read 2026-10-29) — a catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution of any event to a cause; before 2017 it holds mostly the larger events, so no event is not no earthquake",
     "oil_gas_wellbores": "oil and gas wellbores: none of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 1 within 1 mi (1 mapped with no API number); of the 1-mi ones, none with a W-3 plugging record, none with casing on file, 1 with neither; the nearest 0.80 mi away, mapped with no API number (RRC well bottom locations, W-3 plugging and G-1/W-2 casing tables on the Texas Open Data Portal, read 2026-10-29) — a bottom spot is where a hole ends, which for a horizontal well can be a mile or more from where it was drilled; a W-3 on file is a plugging report filed, not plugs found sound, and neither record may be paper older than the digital file",
     "usable_water_bound": null,
@@ -475,14 +487,14 @@
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
      "data/water/district_rules.yaml": "0f05f6356fb6c94c",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/sdr_tech/Pecos.json.gz": "632850735675272f"
     },
     "oilfield_demand": {
      "data/mag/mag.meta.json": "d7415210bdca5dad",
      "data/mag/mag_2021.csv": "852551f73d6b0d12",
      "data/water/gw_pumpage.json": "2b4d575e2518af33",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/swp_2027.json": "08c2ee9bba16adc8",
      "data/water/water_use_sources.json": "5bf68585a375f1ea"
     },
@@ -493,7 +505,7 @@
     },
     "brackish_band": {
      "data/water/bgpz.json": "400f25a0e7db0130",
-     "data/water/bracs.json": "367ea546e04195d1",
+     "data/water/bracs.json": "fd41ba2278354cc0",
      "data/water/bracs_geology.json": "b41866c2ebe9706b"
     },
     "disposal_wells": {
@@ -544,6 +556,10 @@
      {
       "text": "the nearest active is UIC 000108268 (API 42-371-39004) 2.2 mi away, an H-1 disposal well (into a productive zone), permitted 10,000 bbl/day at up to 1,800 psi into 2,625–2,750 ft; it reported 119,745 bbl in the 12 months it filed for August 2024 to July 2025",
       "source": "givw-z9t4: 000108268, API 371-39004, type 2, 10,000 bbl, 1,800 psi, 2,625–2,750 ft, active, 2.21 mi; qq2j-f2zm: twelve months, 119,745 bbl"
+     },
+     {
+      "text": "4 marked commercial on at least one H-10 report",
+      "source": "the Railroad Commission's RRC-UIC well location (data.texas.gov givw-z9t4) and H-10 monitoring (qq2j-f2zm) tables, read 2026-10-30: 4 of the 12 disposal wells within 5 mi carry commercial = 1 on some H-10 report"
      }
     ],
     "seismicity": [
@@ -633,11 +649,11 @@
    },
    "stands_for": "McMullen County at Tilden, for the export fee McMullen GCD's rules state; outside the Permian review and every Seismic Response Area",
    "lines": {
-    "oilfield_supply_wells": "oilfield supply wells: 17 driller's reports filed for oilfield water within 5 mi of the centroid in McMullen County (rig supply 10, fracking supply 7; none within 1 mi, 1 within 2 mi; nearest 1.8 mi, fracking supply, completed 2012-05-04), completed 2010–2013, most in 2011 (10), none in the ten years to 2026; median borehole 4,450 ft; the SDR technical tables hold 17 of them: a depth to water recorded while drilling on 16 (median 90 ft — taken as each well was made, not today's level); 17 yield figures (11 jetted, 5 pumping tests, 1 estimated), median 350 gpm over the figures stated as one number — what each hole gave during its test, never a sustained rate; most were not pumping tests; McMullen County holds 138 such reports in all (rig supply 68, fracking supply 70); McMullen Groundwater Conservation District's rules charge $0.025 per thousand gallons on water transported out of the district — the rules state the rate themselves; a rule, not a bill; McMullen Groundwater Conservation District's own rules on oilfield water (McMullen GCD Rules, approved September 26, 2012, read by hand 2026-10-29): a well supplying a drilling rig is exempt on conditions (Rule 3(b)(2)) — on the statute's terms, and cancellable once the well no longer supplies the rig only (Rule 3(c)(1)); water for hydraulic fracturing needs a permit (Rule 5(a); Rule 15(b)(2)) — Rule 5(a) asks a permit of any well able to produce over 25,000 gallons a day that Rule 3(b) does not exempt, Rule 3(b) names only the rig-supply well, and Rule 15(b)(2) treats a well used for hydraulic fracturing apart from it; water used in producing an oil or gas well needs a permit (Rule 5(a); Rule 15(b)(2)) — the same reading: Rule 15(b)(2) names other oil and gas production with fracturing, outside the rig-supply exemption; an exempt or oilfield well must be registered (Rule 3(a)-(b)) — an exempt well before drilling; metering or reporting for such a well is required (Rule 15(b)(2)-(3)) — a frac or production well reports its metered use within 30 days of each fracturing job and a rig-supply well within 30 days of the rig leaving, both registered and metered; moving the water out of the district needs a permit (Rule 20(a)) — exempt water that leaves pays the production and export fees (Rule 3(g)); short-term permits: a temporary permit of up to four months while a contested case is completed (Rule 18.3(e)); the board decides each application (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-29) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
+    "oilfield_supply_wells": "oilfield supply wells: 17 driller's reports filed for oilfield water within 5 mi of the centroid in McMullen County (rig supply 10, fracking supply 7; none within 1 mi, 1 within 2 mi; nearest 1.8 mi, fracking supply, completed 2012-05-04), completed 2010–2013, most in 2011 (10), none in the ten years to 2026; median borehole 4,450 ft; the SDR technical tables hold 17 of them: a depth to water recorded while drilling on 16 (median 90 ft — taken as each well was made, not today's level); 17 yield figures (11 jetted, 5 pumping tests, 1 estimated), median 350 gpm over the figures stated as one number — what each hole gave during its test, never a sustained rate; most were not pumping tests; McMullen County holds 138 such reports in all (rig supply 68, fracking supply 70); McMullen Groundwater Conservation District's rules charge $0.025 per thousand gallons on water transported out of the district — the rules state the rate themselves; a rule, not a bill; McMullen Groundwater Conservation District's own rules on oilfield water (McMullen GCD Rules, approved September 26, 2012, read by hand 2026-10-29): a well supplying a drilling rig is exempt on conditions (Rule 3(b)(2)) — on the statute's terms, and cancellable once the well no longer supplies the rig only (Rule 3(c)(1)); water for hydraulic fracturing needs a permit (Rule 5(a); Rule 15(b)(2)) — Rule 5(a) asks a permit of any well able to produce over 25,000 gallons a day that Rule 3(b) does not exempt, Rule 3(b) names only the rig-supply well, and Rule 15(b)(2) treats a well used for hydraulic fracturing apart from it; water used in producing an oil or gas well needs a permit (Rule 5(a); Rule 15(b)(2)) — the same reading: Rule 15(b)(2) names other oil and gas production with fracturing, outside the rig-supply exemption; an exempt or oilfield well must be registered (Rule 3(a)-(b)) — an exempt well before drilling; metering or reporting for such a well is required (Rule 15(b)(2)-(3)) — a frac or production well reports its metered use within 30 days of each fracturing job and a rig-supply well within 30 days of the rig leaving, both registered and metered; moving the water out of the district needs a permit (Rule 20(a)) — exempt water that leaves pays the production and export fees (Rule 3(g)); short-term permits: a temporary permit of up to four months while a contested case is completed (Rule 18.3(e)); the board decides each application (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-30) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
     "oilfield_demand": "oilfield demand, McMullen County (138 driller's reports filed for rig or fracking supply name the county; the figures below are TWDB's mining category): TWDB estimates mining pumped 5,693 acre-ft of groundwater in 2024 (Carrizo-Wilcox 5,693 acre-ft), against 6,380 acre-ft in 2014; the peak was 6,380 acre-ft in 2014; the water use survey puts mining's 2024 use at 9,182 acre-ft, 95% of the county's water use that year: 62% groundwater, 0% surface water, 38% reuse (3,489 acre-ft; reuse is water used again after treatment, not a new supply, and the survey does not say whose water it was); the 2027 plan's mining water user group (Mining, McMullen) projects demand of 4,538 acre-ft/yr in 2030 and 1 acre-ft/yr in 2080, with no identified need — existing supply meets it in every decade under the plan's drought assumptions; modeled available groundwater (2021 joint planning) for the aquifers mining drew from: Carrizo-Wilcox 7,789 acre-ft/yr from 2020, changing by decade (TWDB historical groundwater pumpage, built 2026-10-30; water use survey county report with reuse, built 2026-10-30; 2027 State Water Plan workbook; MAG 2021) — TWDB's mining category is an estimate that covers frac sand, sand, gravel and quarrying as well as oil and gas; pumpage is where water was pumped, not where it was used; the plan's demand is a projection and the MAG a planning quantity, not an allocation or water available to this parcel",
     "oilfield_water_quality": null,
     "brackish_band": "brackish band (TWDB's slightly saline 1,000–2,999 mg/L and moderately saline 3,000–9,999 mg/L classes): 4 of the 4 BRACS wells with TWDB's salinity zones by depth within 5 mi of the centroid in McMullen County show an interval in the band — the nearest 2.6 mi, moderately saline 4,195–4,284 ft (Carrizo-Upper Wilcox Subgroup); across those wells the band's first interval tops at a median 3,897 ft (1,872 ft to 4,195 ft); the one laboratory analysis within 5 mi falls outside the band; the nearest log-interpreted TDS in the band 4.4 mi: 2,198 mg/L at 5,025 ft in the Carrizo Formation (Rwa Method) — interpreted from a geophysical log, not a sample (1 of 5 interpreted figures within 5 mi fall in the band) (TWDB BRACS database, public release 2025-01-27; BRACS GIS release read 2026-10-30) — evidence and interpretation at those wells, not water under this parcel, not a yield and not a supply; salinity changes with depth and place, and a brackish supply is a test well's and a treatment design's question",
-    "disposal_wells": "disposal wells: nearest RRC-mapped commercial disposal facility point 1.4 mi of the centroid in McMullen County (API 42-311-34950; 2 within 2 mi, none within 1 mi) (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 7 disposal wells within 5 mi (7 H-1 into a productive zone), 4 with an active permit; 3 reported on Form H-10 for August 2024 to July 2025, 2,180,091 bbl in all, 3 marked commercial; the nearest active is UIC 000104698 (API 42-311-34950) 1.4 mi away, an H-1 disposal well (into a productive zone), permitted 20,000 bbl/day at up to 5,500 psi into 11,000–12,500 ft; it reported zero barrels in each of the 12 months it filed for August 2024 to July 2025 — reported zeros, not missing months; a commercial disposal well on its H-10 reports; of these disposal wells, 1 has filed a bottom-hole pressure test, its latest pressure gradient 2.68 psi/ft (measured 2026), against 0.433 psi/ft for a column of fresh water — pressures measured at those wells on those dates (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
+    "disposal_wells": "disposal wells: nearest RRC-mapped commercial disposal facility point 1.4 mi of the centroid in McMullen County (API 42-311-34950; 2 within 2 mi, none within 1 mi) (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 7 disposal wells within 5 mi (7 H-1 into a productive zone), 4 with an active permit, 3 marked commercial on at least one H-10 report; 3 reported on Form H-10 for August 2024 to July 2025, 2,180,091 bbl in all; the nearest active is UIC 000104698 (API 42-311-34950) 1.4 mi away, an H-1 disposal well (into a productive zone), permitted 20,000 bbl/day at up to 5,500 psi into 11,000–12,500 ft; it reported zero barrels in each of the 12 months it filed for August 2024 to July 2025 — reported zeros, not missing months; a commercial disposal well on its H-10 reports; of these disposal wells, 1 has filed a bottom-hole pressure test, its latest pressure gradient 2.68 psi/ft (measured 2026), against 0.433 psi/ft for a column of fresh water — pressures measured at those wells on those dates (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
     "seismicity": "earthquakes: 266 earthquakes located within 25 km of the centroid in McMullen County (265 since 2017, when TexNet's dense network began); the largest M3.4 on 2012-06-24, 16.9 km away; the latest M1.4 on 2026-08-23; 3 of M3 or more; the nearest of M3 or more 11.2 km away (M3.3, 2022-10-26) (USGS ComCat, TexNet among its contributors, read 2026-10-29) — a catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution of any event to a cause; before 2017 it holds mostly the larger events, so no event is not no earthquake",
     "oil_gas_wellbores": "oil and gas wellbores: 3 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 25 within 1 mi (1 mapped with no API number); of the 1-mi ones, 1 with a W-3 plugging record, 19 with casing on file (19 with a top of cement), 6 with neither; the nearest 0.26 mi away, total depth 11,422 ft, with casing on file (RRC well bottom locations, W-3 plugging and G-1/W-2 casing tables on the Texas Open Data Portal, read 2026-10-29) — a bottom spot is where a hole ends, which for a horizontal well can be a mile or more from where it was drilled; a W-3 on file is a plugging report filed, not plugs found sound, and neither record may be paper older than the digital file",
     "usable_water_bound": "usable-water bound from surface casing: 11 wells completed 2014–2017 within 2 mi of the centroid set surface casing at a median 1,182 ft (607–1,225 ft for the middle 80%, 606–1,229 ft in all), the nearest 1.2 mi away at 610 ft; Statewide Rule 13 has surface casing reach the protection depth the Railroad Commission's Groundwater Advisory Unit names for a well and stop within 200 ft below it without the district director's approval, so a shoe puts that depth between shoe − 200 ft and the shoe: about 982–1,182 ft for the median well and no deeper than 606 ft where the shallowest stands; the middle 80% spans more than the rule's 200 ft, so these wells did not all case to one depth by the plain rule (16 TAC §3.13(b)(1)(B)(i); RRC Wellbore Casing on the Texas Open Data Portal with surface points from the RRC GIS viewer, read 2026-10-29) — a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination: more casing for well control can be approved by field or area but less only well by well (§3.13(b)(1)(H)), so the no-deeper-than edge holds more widely than the other; the protection depth can take in brackish or salt zones tied to usable-quality water (§3.13(a)(2)(C)); a shoe answers to the determination in force when its well was drilled, which RRC's Permian disposal review notes can deepen later; and depths are as reported, from the kelly bushing or the ground",
@@ -653,14 +669,14 @@
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
      "data/water/district_rules.yaml": "0f05f6356fb6c94c",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/sdr_tech/McMullen.json.gz": "4ce906f7ed6698cf"
     },
     "oilfield_demand": {
      "data/mag/mag.meta.json": "d7415210bdca5dad",
      "data/mag/mag_2021.csv": "852551f73d6b0d12",
      "data/water/gw_pumpage.json": "2b4d575e2518af33",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/swp_2027.json": "08c2ee9bba16adc8",
      "data/water/water_use_sources.json": "5bf68585a375f1ea"
     },
@@ -671,7 +687,7 @@
     },
     "brackish_band": {
      "data/water/bgpz.json": "400f25a0e7db0130",
-     "data/water/bracs.json": "367ea546e04195d1",
+     "data/water/bracs.json": "fd41ba2278354cc0",
      "data/water/bracs_geology.json": "b41866c2ebe9706b"
     },
     "disposal_wells": {
@@ -721,6 +737,10 @@
      {
       "text": "the nearest active is UIC 000104698 (API 42-311-34950) 1.4 mi away, an H-1 disposal well (into a productive zone), permitted 20,000 bbl/day at up to 5,500 psi into 11,000–12,500 ft; it reported zero barrels in each of the 12 months it filed for August 2024 to July 2025",
       "source": "givw-z9t4: 000104698, API 311-34950, type 2, 20,000 bbl, 5,500 psi, 11,000–12,500 ft, active, 1.42 mi; qq2j-f2zm: twelve months, all zero, commercial"
+     },
+     {
+      "text": "3 marked commercial on at least one H-10 report",
+      "source": "the Railroad Commission's RRC-UIC well location (data.texas.gov givw-z9t4) and H-10 monitoring (qq2j-f2zm) tables, read 2026-10-30: 3 of the 7 disposal wells within 5 mi carry commercial = 1 on some H-10 report"
      }
     ],
     "seismicity": [
@@ -812,11 +832,11 @@
    },
    "stands_for": "Martin County at Stanton, between the Gardendale and Stanton Seismic Response Areas, under Permian Basin UWCD (its rules not yet read: Martin County work stays paused beyond this test)",
    "lines": {
-    "oilfield_supply_wells": "oilfield supply wells: 233 driller's reports filed for oilfield water within 5 mi of the centroid in Martin County (rig supply 216, fracking supply 17; 10 within 1 mi, 65 within 2 mi; nearest 0.6 mi, rig supply, completed 2011-03-10), completed 2007–2026, most in 2017 (47), 168 in the ten years to 2026; median borehole 170 ft; 26 carry a plugging report; the SDR technical tables hold 232 of them: a depth to water recorded while drilling on 126 (median 120 ft — taken as each well was made, not today's level); 72 yield figures (51 estimated, 11 pumping tests, 7 bailed, 2 jetted, 1 of an unrecorded kind), median 35 gpm over the figures stated as one number, 6 given as a band — what each hole gave during its test, never a sustained rate; most were not pumping tests; Martin County holds 2,901 such reports in all (rig supply 2,360, fracking supply 541) (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-29) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
+    "oilfield_supply_wells": "oilfield supply wells: 233 driller's reports filed for oilfield water within 5 mi of the centroid in Martin County (rig supply 216, fracking supply 17; 10 within 1 mi, 65 within 2 mi; nearest 0.6 mi, rig supply, completed 2011-03-10), completed 2007–2026, most in 2017 (47), 168 in the ten years to 2026; median borehole 170 ft; 26 carry a plugging report; the SDR technical tables hold 232 of them: a depth to water recorded while drilling on 126 (median 120 ft — taken as each well was made, not today's level); 72 yield figures (51 estimated, 11 pumping tests, 7 bailed, 2 jetted, 1 of an unrecorded kind), median 35 gpm over the figures stated as one number, 6 given as a band — what each hole gave during its test, never a sustained rate; most were not pumping tests; Martin County holds 2,901 such reports in all (rig supply 2,360, fracking supply 541) (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-30) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
     "oilfield_demand": "oilfield demand, Martin County (2,901 driller's reports filed for rig or fracking supply name the county; the figures below are TWDB's mining category): TWDB estimates mining pumped 14,381 acre-ft of groundwater in 2024 (Ogallala 14,380 acre-ft, Edwards-Trinity-Plateau 1 acre-ft), against 3,317 acre-ft in 2014; the peak was 19,988 acre-ft in 2019; the water use survey puts mining's 2024 use at 61,303 acre-ft, 71% of the county's water use that year: 22% groundwater, 0% surface water, 78% reuse (48,088 acre-ft; reuse is water used again after treatment, not a new supply, and the survey does not say whose water it was); the 2027 plan's mining water user group (Mining, Martin) projects demand of 16,590 acre-ft/yr in 2030 and 5,530 acre-ft/yr in 2080, with an identified need of 144 acre-ft and 259 acre-ft; modeled available groundwater (2021 joint planning) for the aquifers mining drew from: Ogallala and Edwards-Trinity (High Plains) 48,293 acre-ft/yr from 2030, changing by decade (TWDB historical groundwater pumpage, built 2026-10-30; water use survey county report with reuse, built 2026-10-30; 2027 State Water Plan workbook; MAG 2021) — TWDB's mining category is an estimate that covers frac sand, sand, gravel and quarrying as well as oil and gas; pumpage is where water was pumped, not where it was used; the plan's demand is a projection and the MAG a planning quantity, not an allocation or water available to this parcel",
     "oilfield_water_quality": "oilfield water quality: no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in Martin County (the county holds 9); no TCEQ-mapped discharge permit within 5 mi whose ICIS-NPDES record carries an oil and gas industry code (Texas Groundwater Protection Committee cases as of 2023, TCEQ viewer read 2026-09-16; EPA ICIS-NPDES SIC table read 2026-10-28, the four codes EPA named for its review of produced-water discharges) — a case is an agency file about a site on a date, not a measurement under this parcel, and an inactive case is closed or no longer reported, not shown clean",
     "brackish_band": null,
-    "disposal_wells": "disposal wells: nearest RRC-mapped commercial disposal facility point 1.0 mi of the centroid in Martin County (API 42-317-36751; 10 within 2 mi, none within 1 mi) (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 47 disposal wells within 5 mi (43 W-14 into a nonproductive zone, 4 H-1 into a productive zone), 32 with an active permit; 35 reported on Form H-10 for August 2024 to July 2025, 42,683,974 bbl in all, 25 marked commercial; the nearest active is UIC 000102607 (API 42-317-36751) 1.0 mi away, a W-14 disposal well (into a nonproductive zone), permitted 6,000 bbl/day at up to 1,750 psi into 4,100–4,590 ft; it reported 519,336 bbl in the 12 months it filed for August 2024 to July 2025, an average 1,422 bbl a day over those months (24% of its permitted daily volume — a reported figure against a permit figure, not spare capacity), at up to 1,150 psi; a commercial disposal well on its H-10 reports; of these disposal wells, 1 has filed a step-rate test, its latest fracture gradient 0.70 psi/ft (measured 2025) — pressures measured at those wells on those dates (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
+    "disposal_wells": "disposal wells: nearest RRC-mapped commercial disposal facility point 1.0 mi of the centroid in Martin County (API 42-317-36751; 10 within 2 mi, none within 1 mi) (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 47 disposal wells within 5 mi (43 W-14 into a nonproductive zone, 4 H-1 into a productive zone), 32 with an active permit, 25 marked commercial on at least one H-10 report; 35 reported on Form H-10 for August 2024 to July 2025, 42,683,974 bbl in all; the nearest active is UIC 000102607 (API 42-317-36751) 1.0 mi away, a W-14 disposal well (into a nonproductive zone), permitted 6,000 bbl/day at up to 1,750 psi into 4,100–4,590 ft; it reported 519,336 bbl in the 12 months it filed for August 2024 to July 2025, an average 1,423 bbl a day over those months (24% of its permitted daily volume — a reported figure against a permit figure, not spare capacity), at up to 1,150 psi; a commercial disposal well on its H-10 reports; of these disposal wells, 1 has filed a step-rate test, its latest fracture gradient 0.70 psi/ft (measured 2025) — pressures measured at those wells on those dates (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
     "seismicity": "earthquakes: 2,381 earthquakes located within 25 km of the centroid in Martin County, all since 2017; the largest M4.6 on 2021-12-28, 17.4 km away; the latest M0.2 on 2026-10-28; 35 of M3 or more; the nearest of M3 or more 8.3 km away (M3.1, 2026-10-17) (USGS ComCat, TexNet among its contributors, read 2026-10-29) — a catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution of any event to a cause; before 2017 it holds mostly the larger events, so no event is not no earthquake",
     "oil_gas_wellbores": "oil and gas wellbores: 4 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 59 within 1 mi; of the 1-mi ones, 20 with a W-3 plugging record, 50 with casing on file (38 with a top of cement), 9 with neither; the nearest 0.16 mi away, total depth 8,651 ft, with casing on file (RRC well bottom locations, W-3 plugging and G-1/W-2 casing tables on the Texas Open Data Portal, read 2026-10-29) — a bottom spot is where a hole ends, which for a horizontal well can be a mile or more from where it was drilled; a W-3 on file is a plugging report filed, not plugs found sound, and neither record may be paper older than the digital file",
     "usable_water_bound": "usable-water bound from surface casing: 126 wells completed 2014–2025 within 2 mi of the centroid set surface casing at a median 1,461 ft (421–1,584 ft for the middle 80%, 282–1,833 ft in all), the nearest 0.7 mi away at 351 ft; Statewide Rule 13 has surface casing reach the protection depth the Railroad Commission's Groundwater Advisory Unit names for a well and stop within 200 ft below it without the district director's approval, so a shoe puts that depth between shoe − 200 ft and the shoe: about 1,261–1,461 ft for the median well and no deeper than 282 ft where the shallowest stands; the middle 80% spans more than the rule's 200 ft, so these wells did not all case to one depth by the plain rule (16 TAC §3.13(b)(1)(B)(i); RRC Wellbore Casing on the Texas Open Data Portal with surface points from the RRC GIS viewer, read 2026-10-29) — a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination: more casing for well control can be approved by field or area but less only well by well (§3.13(b)(1)(H)), so the no-deeper-than edge holds more widely than the other; the protection depth can take in brackish or salt zones tied to usable-quality water (§3.13(a)(2)(C)); a shoe answers to the determination in force when its well was drilled, which RRC's Permian disposal review notes can deepen later; and depths are as reported, from the kelly bushing or the ground",
@@ -832,7 +852,7 @@
      "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
      "data/water/district_fees.json": "f894e5499ed1728a",
      "data/water/district_rules.yaml": "0f05f6356fb6c94c",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/sdr_tech/Glasscock.json.gz": "f7ce2d2b52bd3d56",
      "data/water/sdr_tech/Martin.json.gz": "ec2d6317120d0f90",
      "data/water/sdr_tech/Midland.json.gz": "6fdb512c151368f2"
@@ -841,7 +861,7 @@
      "data/mag/mag.meta.json": "d7415210bdca5dad",
      "data/mag/mag_2021.csv": "852551f73d6b0d12",
      "data/water/gw_pumpage.json": "2b4d575e2518af33",
-     "data/water/oilfield_supply_wells.json.gz": "8aa3252359e5d951",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
      "data/water/swp_2027.json": "08c2ee9bba16adc8",
      "data/water/water_use_sources.json": "5bf68585a375f1ea"
     },
@@ -851,7 +871,7 @@
      "data/water/outfalls.json": "4b913cb06bfcf5f8"
     },
     "brackish_band": {
-     "data/water/bracs.json": "367ea546e04195d1",
+     "data/water/bracs.json": "fd41ba2278354cc0",
      "data/water/bracs_geology.json": "b41866c2ebe9706b"
     },
     "disposal_wells": {
@@ -902,6 +922,14 @@
      {
       "text": "the nearest active is UIC 000102607 (API 42-317-36751) 1.0 mi away, a W-14 disposal well (into a nonproductive zone), permitted 6,000 bbl/day at up to 1,750 psi into 4,100–4,590 ft; it reported 519,336 bbl in the 12 months it filed for August 2024 to July 2025",
       "source": "givw-z9t4: 000102607, API 317-36751, type 1, 6,000 bbl, 1,750 psi, 4,100–4,590 ft, active, 1.05 mi; qq2j-f2zm: twelve months, 519,336 bbl"
+     },
+     {
+      "text": "25 marked commercial on at least one H-10 report",
+      "source": "the Railroad Commission's RRC-UIC well location (data.texas.gov givw-z9t4) and H-10 monitoring (qq2j-f2zm) tables, read 2026-10-30: 25 of the 47 disposal wells within 5 mi carry commercial = 1 on some H-10 report"
+     },
+     {
+      "text": "an average 1,423 bbl a day over those months",
+      "source": "qq2j-f2zm, under the Stanton exception: UIC 000102607's twelve months for 2024-08 to 2025-07, 519,336 bbl, over the window's 365 days 1,422.8 a day (the row said 1,422, over twelve average months, before this check)"
      }
     ],
     "seismicity": [
@@ -1000,6 +1028,594 @@
    "silent": [
     "brackish_band"
    ]
+  },
+  "kendall_hill_country": {
+   "record": {
+    "location.lat": 29.95,
+    "location.lon": -98.85,
+    "parcel.county": "Kendall",
+    "parcel.gcd": "Cow Creek GCD"
+   },
+   "stands_for": "Kendall County in the Hill Country, under Cow Creek GCD: the control where no oilfield works today, so every oilfield row is silent or says an absence, but for three facts of record the sources bear out — a BRACS log well, an unnumbered bottom spot and the nearest M3 earthquake",
+   "lines": {
+    "oilfield_supply_wells": null,
+    "oilfield_demand": null,
+    "oilfield_water_quality": null,
+    "brackish_band": "brackish band (TWDB's slightly saline 1,000–2,999 mg/L and moderately saline 3,000–9,999 mg/L classes): the one BRACS well with TWDB's salinity zones by depth within 5 mi of the centroid in Kendall County shows an interval in the band — at 4.4 mi, slightly saline 122–695 ft (from the Glen Rose Formation, Upper to the Cow Creek Limestone); the nearest log-interpreted TDS in the band 4.4 mi: 1,660 mg/L at 182 ft in the Glen Rose Formation, Upper (Alger Harrison Method) — interpreted from a geophysical log, not a sample (14 of 14 interpreted figures within 5 mi fall in the band) (TWDB BRACS database, public release 2025-01-27; BRACS GIS release read 2026-10-30) — evidence and interpretation at those wells, not water under this parcel, not a yield and not a supply; salinity changes with depth and place, and a brackish supply is a test well's and a treatment design's question",
+    "disposal_wells": "disposal wells: no RRC-mapped injection or disposal well point within 5 mi of the centroid in Kendall County (RRC public viewer, read 2026-09-16) — the Commission's map of permitted injection and disposal wells, by API number and location only",
+    "seismicity": "earthquakes: no earthquake located within 25 km of the centroid in Kendall County; the nearest of M3 or more 38.8 km away (M3.0, 1982-03-28) (USGS ComCat, TexNet among its contributors, read 2026-10-29) — a catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution of any event to a cause; before 2017 it holds mostly the larger events, so no event is not no earthquake",
+    "oil_gas_wellbores": "oil and gas wellbores: none of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 1 within 1 mi (1 mapped with no API number); of the 1-mi ones, none with a W-3 plugging record, none with casing on file, 1 with neither; the nearest 0.59 mi away, mapped with no API number (RRC well bottom locations, W-3 plugging and G-1/W-2 casing tables on the Texas Open Data Portal, read 2026-10-29) — a bottom spot is where a hole ends, which for a horizontal well can be a mile or more from where it was drilled; a W-3 on file is a plugging report filed, not plugs found sound, and neither record may be paper older than the digital file",
+    "usable_water_bound": null,
+    "produced_water_chemistry": null,
+    "produced_water_permits": null,
+    "seismic_response_area": null,
+    "swd_screen": null,
+    "daily_injection": null
+   },
+   "stores": {
+    "oilfield_supply_wells": {
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e"
+    },
+    "oilfield_demand": {
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e"
+    },
+    "oilfield_water_quality": {
+     "data/water/gw_contamination.json": "6a8b370ed43021f3",
+     "data/water/npdes_sics.json": "2ca36b20cd2b36a8",
+     "data/water/outfalls.json": "4b913cb06bfcf5f8"
+    },
+    "brackish_band": {
+     "data/water/bgpz.json": "400f25a0e7db0130",
+     "data/water/bracs.json": "fd41ba2278354cc0",
+     "data/water/bracs_geology.json": "b41866c2ebe9706b"
+    },
+    "disposal_wells": {
+     "data/water/disposal_wells.json": "ec1d493a81808666"
+    },
+    "seismicity": {
+     "data/water/seismicity.json.gz": "988ad744964a5d8f"
+    },
+    "oil_gas_wellbores": {
+     "data/water/rrc_wellbores.json.gz": "603e27408c7a738c"
+    },
+    "usable_water_bound": {
+     "data/water/surface_casing.json.gz": "dba631e88124e626"
+    },
+    "produced_water_chemistry": {
+     "data/water/produced_water_chem.json.gz": "14ce70c71940409c"
+    },
+    "produced_water_permits": {
+     "data/water/produced_water_permits.json": "5ab17e9a27034746"
+    },
+    "seismic_response_area": {
+     "data/overlays/sra.geojson": "c36698fa7b50995f",
+     "data/overlays/sra.meta.json": "0ba5c5c1f5745b1d"
+    },
+    "swd_screen": {
+     "data/water/rrc_swd_rules.yaml": "c29613f17b186e63",
+     "data/water/uic_wells.json.gz": "519386700c76fbae"
+    },
+    "daily_injection": {
+     "data/water/texnet_injection.json.gz": "7b0f8f0b295d54f7"
+    }
+   },
+   "checked": {
+    "brackish_band": [
+     {
+      "text": "the one BRACS well with TWDB's salinity zones by depth within 5 mi of the centroid in Kendall County shows an interval in the band — at 4.4 mi, slightly saline 122–695 ft (from the Glen Rose Formation, Upper to the Cow Creek Limestone)",
+      "source": "TWDB's BRACS Access database (dbBracs_Public_01272025.zip, sha256 8d7b20fc4d2c56b6…, read 2026-10-30), tblWell_Geology with tblWell_Location: BRACS well 24056, an oil or gas hole logged by the BEG, 4.38 mi away and the only zone well within 5 mi; its slightly saline picks run 122–358 ft (Glen Rose Formation, Upper), 358–549 ft (Glen Rose Formation, Lower), 549–626 ft (Hensell Sand) and 626–695 ft (Cow Creek Limestone), then 737–966 ft (Sligo Limestone to Hosston Sand). Before this check the row named the whole 122–695 ft the Upper Glen Rose; the store now keeps a merged interval's top and bottom units"
+     },
+     {
+      "text": "the nearest log-interpreted TDS in the band 4.4 mi: 1,660 mg/L at 182 ft in the Glen Rose Formation, Upper (Alger Harrison Method)",
+      "source": "TWDB's BRACS GIS release of 2026-10-28 read 2026-10-30, BRACS_water_quality_calculations: 14 interpreted figures within 5 mi, all 14 in the band; the nearest BRACS 24056 at 4.38 mi, 1,660 mg/L at 182 ft, Glen Rose Formation, Upper, Alger Harrison Method"
+     }
+    ],
+    "disposal_wells": [
+     {
+      "text": "no RRC-mapped injection or disposal well point within 5 mi of the centroid in Kendall County",
+      "source": "the RRC GIS viewer's Injection/Disposal (layer 4) and Commercial Disposal (layer 3) points, queried 2026-10-30 by envelope with the distances measured apart: none within 5 mi; the Railroad Commission's RRC-UIC well location (data.texas.gov givw-z9t4) and H-10 monitoring (qq2j-f2zm) tables, read 2026-10-30: no UIC record within 5 mi"
+     }
+    ],
+    "seismicity": [
+     {
+      "text": "no earthquake located within 25 km of the centroid in Kendall County; the nearest of M3 or more 38.8 km away (M3.0, 1982-03-28)",
+      "source": "USGS ComCat (fdsnws, 1900 to 2026-10-29, queried 2026-10-30): no event within 25 km; the nearest of M3 or more usp0001kdz, M3.0 on 1982-03-28, 38.8 km away"
+     }
+    ],
+    "oil_gas_wellbores": [
+     {
+      "text": "none of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 1 within 1 mi (1 mapped with no API number)",
+      "source": "the Railroad Commission's well bottom locations (uumf-5r4y), plugging (wfzn-9fje) and casing (u9m4-xnh6) tables, read 2026-10-30: one bottom spot per API number, current records only, a top of cement counted where one is reported (0 is cement to surface): one spot within 1 mi, at 0.59 mi, its API field the county code 259 alone, so no plugging or casing record can join it; four within 2 mi, all four so"
+     },
+     {
+      "text": "the nearest 0.59 mi away, mapped with no API number",
+      "source": "the same spot: uumf-5r4y api '259', 0.59 mi"
+     }
+    ]
+   },
+   "always": {},
+   "silent": [
+    "oilfield_supply_wells",
+    "oilfield_demand",
+    "oilfield_water_quality",
+    "usable_water_bound",
+    "produced_water_chemistry",
+    "produced_water_permits",
+    "seismic_response_area",
+    "swd_screen",
+    "daily_injection"
+   ],
+   "silent_checked": {
+    "oilfield_supply_wells": "TWDB Public/WellReports (queried 2026-10-30): no Rig Supply or Fracking Supply report within 5 mi, none naming Kendall County; no district register lists an oilfield use there",
+    "oilfield_demand": "no driller's report for oilfield supply names Kendall County (the same query), so TWDB's mining water there is not read as oilfield water",
+    "oilfield_water_quality": "TCEQ's Groundwater Contamination Viewer (layers 23 and 4): no RRC case in Kendall County; TCEQ's outfall layer within 5 mi (envelope, distances measured apart): one outfall, permit 10414-001 (TX0116742) at 2.92 mi, which EPA ECHO codes SIC 4952, sewerage systems",
+    "usable_water_bound": "the four bottom spots within 2 mi carry no API number, and no horizontal or directional surface hole within 2 mi carries a post-2014 surface string",
+    "produced_water_chemistry": "USGS NPWGD v3.0: no sample with its own coordinates within 10 mi, none placed at Kendall County's centroid",
+    "produced_water_permits": "the nearest pending produced-water discharge application, WQ0005372000 in Maverick County, is 122.3 mi away",
+    "seismic_response_area": "RRC's three area shapefiles read with pyshp and shapely: Gardendale's rings 369 km away, Northern Culberson-Reeves's 501 km, Stanton's 371 km",
+    "swd_screen": "Kendall County lies outside RRC Districts 7C, 8 and 8A",
+    "daily_injection": "TexNet's well layer (envelope, distances measured apart): no well within 5 mi"
+   }
+  },
+  "yoakum_sandy_land": {
+   "record": {
+    "location.lat": 33.05,
+    "location.lon": -102.75,
+    "parcel.county": "Yoakum",
+    "parcel.gcd": "Sandy Land UWCD"
+   },
+   "stands_for": "Yoakum County on the Wasson field, under Sandy Land UWCD, one of the districts whose rules require a permit for a frac-supply well (Rule 3.1(b) with Rule 5.0(a)); RRC District 8A, inside the Permian review and outside every Seismic Response Area",
+   "lines": {
+    "oilfield_supply_wells": "oilfield supply wells: 2 driller's reports filed for oilfield water within 5 mi of the centroid in Yoakum County (rig supply 2; 1 within 1 mi, 1 within 2 mi; nearest 0.8 mi, rig supply, completed 2014-04-03), completed 2008–2014, none in the ten years to 2026; median borehole 1,185 ft; Yoakum County holds 43 such reports in all (rig supply 28, fracking supply 15); the districts' own registers list oilfield uses in Yoakum County: Sandy Land Underground Water Conservation District — Fracking 20, Oil/Gas 9, Water Flooding 9, Rig Supply 3 of 5,560 registered wells (the district's own words, counted; no row is carried); Sandy Land UWCD's own rules on oilfield water (Rules of the Sandy Land UWCD as amended December 14, 2022, the file the District's resources page links, read by hand 2026-10-29): a well supplying a drilling rig is exempt on conditions (Rule 3.1(a)(2)) — on the statute's terms, and lost once the well is used for anything else (3.1(c)); water for hydraulic fracturing needs a permit (Rule 3.1(b); Rule 5.0(a)) — the rig-supply exemption stops short of fracturing, and every well that is not exempt needs a permit (5.0(a)); an exempt or oilfield well must be registered (Rule 3.1(d)(1)) — an exempt well is registered, and its driller files the State Well Report (3.1(e)); short-term permits: a temporary drilling permit, the signed application itself, good for 90 days, under which the well may produce once its State Well Report is filed until the Board acts on the permit (Rule 5.0(d)(1); Rule 7.0(e); Rule 8.0(a)); silent on water used in producing an oil or gas well, metering or reporting for such a well, moving the water out of the district — the rules say nothing either way, which is not an exemption; the board decides each application (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-30) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
+    "oilfield_demand": "oilfield demand, Yoakum County (43 driller's reports filed for rig or fracking supply name the county; the figures below are TWDB's mining category): TWDB estimates mining pumped 67 acre-ft of groundwater in 2024 (Edwards-Trinity (High Plains) 65 acre-ft, Ogallala 2 acre-ft), against 70 acre-ft in 2014; the peak was 20,838 acre-ft in 1980; the water use survey puts mining's 2024 use at 311 acre-ft, 0% of the county's water use that year: 22% groundwater, 0% surface water, 78% reuse (244 acre-ft; reuse is water used again after treatment, not a new supply, and the survey does not say whose water it was); the 2027 plan's mining water user group (Mining, Yoakum) projects demand of 746 acre-ft/yr in 2030 and 746 acre-ft/yr in 2080, with no identified need — existing supply meets it in every decade under the plan's drought assumptions; modeled available groundwater (2021 joint planning) for the aquifers mining drew from: Ogallala and Edwards-Trinity (High Plains) 90,983 acre-ft/yr from 2030, changing by decade (TWDB historical groundwater pumpage, built 2026-10-30; water use survey county report with reuse, built 2026-10-30; 2027 State Water Plan workbook; MAG 2021) — TWDB's mining category is an estimate that covers frac sand, sand, gravel and quarrying as well as oil and gas; pumpage is where water was pumped, not where it was used; the plan's demand is a projection and the MAG a planning quantity, not an allocation or water available to this parcel",
+    "oilfield_water_quality": "oilfield water quality: no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in Yoakum County (the county holds 10); no TCEQ-mapped discharge permit within 5 mi whose ICIS-NPDES record carries an oil and gas industry code (Texas Groundwater Protection Committee cases as of 2023, TCEQ viewer read 2026-09-16; EPA ICIS-NPDES SIC table read 2026-10-28, the four codes EPA named for its review of produced-water discharges) — a case is an agency file about a site on a date, not a measurement under this parcel, and an inactive case is closed or no longer reported, not shown clean",
+    "brackish_band": null,
+    "disposal_wells": "disposal wells: nearest RRC-mapped injection/disposal well point 112 m of the centroid in Yoakum County (API 42-501-01254; 139 within 1 mi, 440 within 2 mi); nearest commercial disposal facility point 3.1 mi (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 19 disposal wells within 5 mi (10 W-14 into a nonproductive zone, 9 H-1 into a productive zone), 11 with an active permit, 3 marked commercial on at least one H-10 report; 12 reported on Form H-10 for August 2024 to July 2025, 5,845,149 bbl in all; the nearest active is UIC 000057425 (API 42-501-32802) 992 m away, a W-14 disposal well (into a nonproductive zone), permitted 8,000 bbl/day at up to 6,350 psi into 12,794–13,472 ft; it reported zero barrels in each of the 12 months it filed for August 2024 to July 2025 — reported zeros, not missing months (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
+    "seismicity": "earthquakes: 3 earthquakes located within 25 km of the centroid in Yoakum County, all since 2017; the largest M3.1 on 2026-02-19, 10.4 km away; 1 of M3 or more (USGS ComCat, TexNet among its contributors, read 2026-10-29) — a catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution of any event to a cause; before 2017 it holds mostly the larger events, so no event is not no earthquake",
+    "oil_gas_wellbores": "oil and gas wellbores: 101 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 400 within 1 mi (2 mapped with no API number); of the 1-mi ones, 82 with a W-3 plugging record, 361 with casing on file (326 with a top of cement), 22 with neither; the nearest 0.07 mi away, total depth 5,320 ft, with casing on file (RRC well bottom locations, W-3 plugging and G-1/W-2 casing tables on the Texas Open Data Portal, read 2026-10-29) — a bottom spot is where a hole ends, which for a horizontal well can be a mile or more from where it was drilled; a W-3 on file is a plugging report filed, not plugs found sound, and neither record may be paper older than the digital file",
+    "usable_water_bound": "usable-water bound from surface casing: 409 wells completed 2014–2026 within 2 mi of the centroid set surface casing at a median 545 ft (311–2,430 ft for the middle 80%, 156–2,499 ft in all), the nearest 0.1 mi away at 520 ft; Statewide Rule 13 has surface casing reach the protection depth the Railroad Commission's Groundwater Advisory Unit names for a well and stop within 200 ft below it without the district director's approval, so a shoe puts that depth between shoe − 200 ft and the shoe: about 345–545 ft for the median well and no deeper than 156 ft where the shallowest stands; the middle 80% spans more than the rule's 200 ft, so these wells did not all case to one depth by the plain rule (16 TAC §3.13(b)(1)(B)(i); RRC Wellbore Casing on the Texas Open Data Portal with surface points from the RRC GIS viewer, read 2026-10-29) — a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination: more casing for well control can be approved by field or area but less only well by well (§3.13(b)(1)(H)), so the no-deeper-than edge holds more widely than the other; the protection depth can take in brackish or salt zones tied to usable-quality water (§3.13(a)(2)(C)); a shoe answers to the determination in force when its well was drilled, which RRC's Permian disposal review notes can deepen later; and depths are as reported, from the kelly bushing or the ground",
+    "produced_water_chemistry": "produced-water chemistry: 106 USGS-compiled samples of water produced with oil or gas within 10 mi of the centroid, from 9 formations — San Andres 88 (median TDS 191,926 mg/L, chloride 114,535; 154–5,680 ft), unnamed formation 8 (median TDS 78,655 mg/L, chloride 46,124; 4,846–9,747 ft), Devonian 3 (median TDS 32,577 mg/L, chloride 17,304), and 6 more formations; sampled 1939–1974, none since 2010; 6 in the 1,000–9,999 mg/L band; the nearest 0.5 mi away, San Andres, TDS 68,621 mg/L (reported measured), sampled 1974-05-27; 9 more in Yoakum County are placed only at the county's centroid and not measured from (USGS National Produced Waters Geochemical Database v3.0, revised 2023-12-27; values as published, mg/L) — each is one sample from one well and formation on the date taken: not this parcel's produced water, not what a well drilled here would make, and not a treatment or disposal design",
+    "produced_water_permits": null,
+    "seismic_response_area": null,
+    "swd_screen": "disposal-site screen: the centroid lies in Yoakum County, RRC District 8A, where every new or amended disposal-well application has gone through the Permian Basin Disposal Well Review since 2025-06-01; 3 earthquakes located within 25 km, the largest M3.1 on 2026-02-19 — the guidelines send \"applications within 9.08 km to 25 km of historical seismic events\" to seismic review, which may limit permitted volumes; 19 disposal wells within 5 mi, 12 reporting 5,845,149 bbl on Form H-10 for August 2024 to July 2025 — how heavily the formations around are already used, as reported, not spare capacity; the half-mile review reads casing, cement and plugs for every penetration and treats an undocumented well as not compliant: 101 mapped bottom spots lie within it — 26 with a W-3 plugging record, 92 with casing on file (80 with a top of cement), 6 with neither; the 2-mile ring, which looks for unknown and orphaned wells, holds 1,271, of which 106 have no plugging or casing record in the digital files (13 mapped with no API number) — whether any penetrates the injection interval, or its cement is competent, is not answered here; no surface-pressure gradient above 0.50 psi/ft is granted administratively (RRC notice to operators of May 15, 2025 and its Permian Basin Disposal Well Review page, encoded in rrc_swd_rules.yaml) — what an application here would face, never whether a permit would be granted, at what volume or pressure, or that the site is suitable",
+    "daily_injection": "daily injection (TexNet): 3 disposal wells within 5 mi of the centroid report daily volume and pressure to the Railroad Commission through TexNet; for October 2025 to September 2026, 3 reported, 3 with a volume, 4,298,193 bbl in all; the nearest, UIC 000054994 (API 42-501-32540), 2.2 mi away, reported 365 days, 295 with a volume: 1,864,237 bbl in all, a median 5,229 bbl a day on those days and at most 32,768; set against its UIC permit in the Commission's records — 25,000 bbl a day, 3,000 psi at the surface — the median day's volume is 21% of the permitted volume and the largest day's 131%, the only day of 295 above it (TexNet Injection Volume Reporting Tool, summarized on TexNet's server, read 2026-10-30; the permit from the Railroad Commission's UIC records, read 2026-10-29) — what the operators reported, which TexNet does not verify: not a capacity or a permit; set against the permit, a reported figure against a permitted limit, never spare capacity; only the wells RRC's December 2023 notice brings in report here, so a well missing from TexNet is not a well that does not inject; and nearness is not a finding about the parcel's groundwater"
+   },
+   "stores": {
+    "oilfield_supply_wells": {
+     "data/overlays/gcd.geojson": "effe54d6bcd6c77f",
+     "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
+     "data/water/district_fees.json": "f894e5499ed1728a",
+     "data/water/district_rules.yaml": "0f05f6356fb6c94c",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
+     "data/water/sdr_tech/Yoakum.json.gz": "435ab28ef5b8f451"
+    },
+    "oilfield_demand": {
+     "data/mag/mag.meta.json": "d7415210bdca5dad",
+     "data/mag/mag_2021.csv": "852551f73d6b0d12",
+     "data/water/gw_pumpage.json": "2b4d575e2518af33",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
+     "data/water/swp_2027.json": "08c2ee9bba16adc8",
+     "data/water/water_use_sources.json": "5bf68585a375f1ea"
+    },
+    "oilfield_water_quality": {
+     "data/water/gw_contamination.json": "6a8b370ed43021f3",
+     "data/water/npdes_sics.json": "2ca36b20cd2b36a8",
+     "data/water/outfalls.json": "4b913cb06bfcf5f8"
+    },
+    "brackish_band": {
+     "data/water/bracs.json": "fd41ba2278354cc0",
+     "data/water/bracs_geology.json": "b41866c2ebe9706b"
+    },
+    "disposal_wells": {
+     "data/water/disposal_wells.json": "ec1d493a81808666",
+     "data/water/uic_tests.json": "1c24cae308ea17d4",
+     "data/water/uic_wells.json.gz": "519386700c76fbae"
+    },
+    "seismicity": {
+     "data/water/seismicity.json.gz": "988ad744964a5d8f"
+    },
+    "oil_gas_wellbores": {
+     "data/water/rrc_wellbores.json.gz": "603e27408c7a738c"
+    },
+    "usable_water_bound": {
+     "data/water/surface_casing.json.gz": "dba631e88124e626"
+    },
+    "produced_water_chemistry": {
+     "data/water/produced_water_chem.json.gz": "14ce70c71940409c"
+    },
+    "produced_water_permits": {
+     "data/water/produced_water_permits.json": "5ab17e9a27034746"
+    },
+    "seismic_response_area": {
+     "data/overlays/sra.geojson": "c36698fa7b50995f",
+     "data/overlays/sra.meta.json": "0ba5c5c1f5745b1d"
+    },
+    "swd_screen": {
+     "data/overlays/sra.geojson": "c36698fa7b50995f",
+     "data/overlays/sra.meta.json": "0ba5c5c1f5745b1d",
+     "data/water/rrc_swd_rules.yaml": "c29613f17b186e63",
+     "data/water/rrc_wellbores.json.gz": "603e27408c7a738c",
+     "data/water/seismicity.json.gz": "988ad744964a5d8f",
+     "data/water/uic_tests.json": "1c24cae308ea17d4",
+     "data/water/uic_wells.json.gz": "519386700c76fbae"
+    },
+    "daily_injection": {
+     "data/water/texnet_injection.json.gz": "7b0f8f0b295d54f7"
+    }
+   },
+   "checked": {
+    "oilfield_supply_wells": [
+     {
+      "text": "nearest 0.8 mi, rig supply, completed 2014-04-03",
+      "source": "TWDB Public/WellReports (queried 2026-10-30): 2 reports for oilfield water within 5 mi, both Rig Supply, 1 within 1 mi; the nearest report 358948, Yoakum, 33.053056 -102.763334, 0.80 mi, completed 2014-04-03, borehole 2,200 ft"
+     },
+     {
+      "text": "completed 2008–2014, none in the ten years to 2026; median borehole 1,185 ft; Yoakum County holds 43 such reports in all (rig supply 28, fracking supply 15)",
+      "source": "the same query: one report completed in 2008 and one in 2014, so no year stands out (the row said \"most in 2014 (1)\" before this check); the county's reports, Rig Supply 28 and Fracking Supply 15"
+     },
+     {
+      "text": "Sandy Land Underground Water Conservation District — Fracking 20, Oil/Gas 9, Water Flooding 9, Rig Supply 3 of 5,560 registered wells",
+      "source": "the District's register (Sandyland_Wells_PROD/MapServer/3, the layer its public map loads; the store's read of 2026-09-22, 5,575 rows, Yoakum County 5,560): counted live on 2026-10-30, 5,581 rows, Fracking 20, Oil/Gas 9, Water Flooding 9, Rig Supply 3. Water Flooding — supply for a waterflood's secondary recovery of oil — was left out before this check"
+     },
+     {
+      "text": "a well supplying a drilling rig is exempt on conditions (Rule 3.1(a)(2))",
+      "source": "Rules of the Sandy Land UWCD as amended December 14, 2022, Rule 3.1(a)(2): 'a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the permit is responsible for drilling and operating the water well and the water well is located on the same lease or field associated with the drilling rig'"
+     },
+     {
+      "text": "water for hydraulic fracturing needs a permit (Rule 3.1(b); Rule 5.0(a))",
+      "source": "the same rules, Rule 3.1(b): 'A well exempt under Subsection (a)(2) from permitting requirements does not include a well used to supply water for hydraulic fracturing purposes'; Rule 5.0(a): 'No person shall hereafter drill, equip, operate, or complete a well ... without having first applied to the District and been issued a permit to do so'"
+     }
+    ],
+    "oilfield_demand": [
+     {
+      "text": "TWDB estimates mining pumped 67 acre-ft of groundwater in 2024 (Edwards-Trinity (High Plains) 65 acre-ft, Ogallala 2 acre-ft), against 70 acre-ft in 2014; the peak was 20,838 acre-ft in 1980",
+      "source": "TWDB's Historical Groundwater Pumpage report (WU_REP/SumFinal_Groundwater_Pumpage), every year 1980 and 1984–2024 exported 2026-10-30: Yoakum, Mining — 2024 Edwards-Trinity-High Plains 65, Ogallala 2; 2014, 70; the largest year 1980, 20,838"
+     },
+     {
+      "text": "the water use survey puts mining's 2024 use at 311 acre-ft, 0% of the county's water use that year: 22% groundwater, 0% surface water, 78% reuse (244 acre-ft;",
+      "source": "TWDB's Water Use Survey county report with reuse (WU_REP/SumFinal_CountyReportWithReuse), 2024, exported 2026-10-30: Yoakum, Mining 311 (groundwater 67, surface water 0, reuse 244) of 150,802, 0.21%"
+     },
+     {
+      "text": "the 2027 plan's mining water user group (Mining, Yoakum) projects demand of 746 acre-ft/yr in 2030 and 746 acre-ft/yr in 2080, with no identified need",
+      "source": "TWDB's 2027 State Water Plan Data Summary workbook v1 (read 2026-10-30), sheets WUGPopulation&Demand and WUGSurplus&Need: Mining, Yoakum (Region O, Colorado basin), 746 in 2030 and 2080, existing supply 746, no need in any decade"
+     },
+     {
+      "text": "Ogallala and Edwards-Trinity (High Plains) 90,983 acre-ft/yr from 2030, changing by decade",
+      "source": "TWDB's GMA 2 MAGs by county, 2021 joint planning (GMA2_MAGsbyCounty_2021.pdf, sha256 a92aead99a789786…, read 2026-10-30): Ogallala and Edwards-Trinity (High Plains), Yoakum, Region O, Colorado, 90,983 in 2030 falling to 46,687 in 2080"
+     }
+    ],
+    "oilfield_water_quality": [
+     {
+      "text": "no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in Yoakum County (the county holds 10)",
+      "source": "TCEQ's Groundwater Contamination Viewer (GW_Contam_Viewer_PRD), layers 23 (active as of 2023) and 4 (inactive), queried 2026-10-30: 10 RRC cases in Yoakum County (5 active, 5 inactive), the nearest 4.6 mi from the centroid"
+     },
+     {
+      "text": "no TCEQ-mapped discharge permit within 5 mi whose ICIS-NPDES record carries an oil and gas industry code",
+      "source": "TCEQ's Wastewater Outfalls layer (OutfallsViewer_PRD/0) queried 2026-10-30 by envelope, distances measured apart: no outfall within 5 mi"
+     }
+    ],
+    "disposal_wells": [
+     {
+      "text": "nearest RRC-mapped injection/disposal well point 112 m of the centroid in Yoakum County (API 42-501-01254; 139 within 1 mi",
+      "source": "the RRC GIS viewer's Injection/Disposal points (layer 4), queried 2026-10-30: the nearest API 50101254 at 113 m, 139 within 1 mi (442 within 2 mi today, against the store's 440 of 2026-09-16); its Commercial Disposal points (layer 3): the nearest 3.14 mi"
+     },
+     {
+      "text": "the Commission's UIC records hold 19 disposal wells within 5 mi (10 W-14 into a nonproductive zone, 9 H-1 into a productive zone), 11 with an active permit, 3 marked commercial on at least one H-10 report; 12 reported on Form H-10 for August 2024 to July 2025, 5,845,149 bbl in all",
+      "source": "the Railroad Commission's RRC-UIC well location (data.texas.gov givw-z9t4) and H-10 monitoring (qq2j-f2zm) tables, read 2026-10-30: 19 type 1 and 2 records within 5 mi (10 and 9), 11 active and not plugged; 3 marked commercial on some H-10 report, 2 of them on one in the window; 12 filed for 2024-08 to 2025-07, 5,845,149 bbl. Before this check the row set the commercial count beside the window's reporters"
+     },
+     {
+      "text": "the nearest active is UIC 000057425 (API 42-501-32802) 992 m away, a W-14 disposal well (into a nonproductive zone), permitted 8,000 bbl/day at up to 6,350 psi into 12,794–13,472 ft; it reported zero barrels in each of the 12 months it filed for August 2024 to July 2025",
+      "source": "givw-z9t4: 000057425, API 50132802, type 1, 8,000 bbl, 6,350 psi, 12,794–13,472 ft, active, 992 m; qq2j-f2zm: twelve months, every vol_liq 0"
+     }
+    ],
+    "seismicity": [
+     {
+      "text": "3 earthquakes located within 25 km of the centroid in Yoakum County, all since 2017; the largest M3.1 on 2026-02-19, 10.4 km away; 1 of M3 or more",
+      "source": "USGS ComCat (fdsnws, 1900 to 2026-10-29, queried 2026-10-30): 3 events within 25 km, all since 2017; the largest tx2026dmspfw, M3.1 on 2026-02-19 at 10.4 km, the only one of M3 or more"
+     }
+    ],
+    "oil_gas_wellbores": [
+     {
+      "text": "101 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 400 within 1 mi (2 mapped with no API number); of the 1-mi ones, 82 with a W-3 plugging record, 361 with casing on file (326 with a top of cement), 22 with neither; the nearest 0.07 mi away, total depth 5,320 ft, with casing on file",
+      "source": "the Railroad Commission's well bottom locations (uumf-5r4y), plugging (wfzn-9fje) and casing (u9m4-xnh6) tables, read 2026-10-30: one bottom spot per API number, current records only, a top of cement counted where one is reported (0 is cement to surface): 101 within ½ mi and 400 within 1 mi (2 with the county code alone; 18 repeated APIs within 2 mi kept once); 82 with a W-3, 361 with casing, 326 with a top of cement, 22 with neither; the nearest API 50101254 at 0.07 mi, casing to 5,320 ft (2005), no W-3"
+     }
+    ],
+    "usable_water_bound": [
+     {
+      "text": "the nearest 0.1 mi away at 520 ft",
+      "source": "API 42-501-33548: its surface hole on the RRC GIS viewer's Horiz/Dir Surface Locations (layer 9) 0.07 mi away; u9m4-xnh6: 13.375 in. surface string at 520 ft from the ground, cemented to surface, completed 2018-08-25"
+     }
+    ],
+    "produced_water_chemistry": [
+     {
+      "text": "106 USGS-compiled samples of water produced with oil or gas within 10 mi of the centroid, from 9 formations",
+      "source": "USGS NPWGD v3.0: 110 samples with their own coordinates within 10 mi; four San Andres samples (IDUSGS 86097, 87607, 87613, 94587) lie 2.1–2.9 mi outside the county USGS gives them and are not measured from by the store's one-mile rule, leaving 106 from 9 formations, San Andres 88"
+     },
+     {
+      "text": "the nearest 0.5 mi away, San Andres, TDS 68,621 mg/L (reported measured), sampled 1974-05-27; 9 more in Yoakum County are placed only at the county's centroid",
+      "source": "USGS NPWGD v3.0, IDUSGS 95822: San Andres, 0.51 mi, TDS 68,621 reported measured, 1974-05-27; 9 Yoakum samples carry USGS's county-centroid location"
+     }
+    ],
+    "swd_screen": [
+     {
+      "text": "101 mapped bottom spots lie within it — 26 with a W-3 plugging record, 92 with casing on file (80 with a top of cement), 6 with neither; the 2-mile ring, which looks for unknown and orphaned wells, holds 1,271, of which 106 have no plugging or casing record in the digital files (13 mapped with no API number)",
+      "source": "the Railroad Commission's well bottom locations (uumf-5r4y), plugging (wfzn-9fje) and casing (u9m4-xnh6) tables, read 2026-10-30: one bottom spot per API number, current records only, a top of cement counted where one is reported (0 is cement to surface): within ½ mi 101 (26, 92, 80, 6); within 2 mi 1,271, 106 with neither, 13 with the county code alone"
+     }
+    ],
+    "daily_injection": [
+     {
+      "text": "3 disposal wells within 5 mi of the centroid report daily volume and pressure to the Railroad Commission through TexNet; for October 2025 to September 2026, 3 reported, 3 with a volume, 4,298,193 bbl in all",
+      "source": "TexNet's well layer (MapServer/0, envelope, distances measured apart, 2026-10-30): UICs 000054994 (2.20 mi), 000053887 (3.34 mi) and 000055987 (5.00 mi); TexNet's export of each well's daily rows (api/Export, October 2025 to September 2026, read 2026-10-30): 1,864,237 + 334,589 + 2,099,367 bbl"
+     },
+     {
+      "text": "the nearest, UIC 000054994 (API 42-501-32540), 2.2 mi away, reported 365 days, 295 with a volume: 1,864,237 bbl in all, a median 5,229 bbl a day on those days and at most 32,768",
+      "source": "TexNet's export of the daily rows (UIC 000054994, read 2026-10-30), recomputed apart from the server's summary: 365 daily rows 2025-10-01 to 2026-09-30, 295 above zero, 1,864,237 bbl, median 5,229, largest 32,768; every daily maximum pressure reported as zero, so the row gives none"
+     },
+     {
+      "text": "set against its UIC permit in the Commission's records — 25,000 bbl a day, 3,000 psi at the surface — the median day's volume is 21% of the permitted volume and the largest day's 131%, the only day of 295 above it",
+      "source": "givw-z9t4 (rows updated 2026-10-27, read 2026-10-30): UIC 000054994, API 50132540, bbl_vol_inj 25000, max_liq_inj_pressure 3000.0, active; the export's one day above 25,000 bbl is the 32,768"
+     }
+    ]
+   },
+   "always": {
+    "swd_screen": [
+     "Yoakum County, RRC District 8A"
+    ],
+    "oilfield_supply_wells": [
+     "Sandy Land UWCD's own rules on oilfield water"
+    ]
+   },
+   "silent": [
+    "brackish_band",
+    "produced_water_permits",
+    "seismic_response_area"
+   ],
+   "silent_checked": {
+    "brackish_band": "TWDB's BRACS Access tables and October 2026 GIS layers: no zone well, laboratory analysis or log-interpreted figure within 5 mi",
+    "produced_water_permits": "the nearest pending produced-water discharge application, WQ0005505000 in Midland County, is 99.1 mi away",
+    "seismic_response_area": "RRC's three area shapefiles read with pyshp and shapely: Gardendale's outermost ring 86 km away, Stanton's 113 km, Northern Culberson-Reeves's 151 km"
+   }
+  },
+  "reagan_midland_basin": {
+   "record": {
+    "location.lat": 31.3,
+    "location.lon": -101.55,
+    "parcel.county": "Reagan",
+    "parcel.gcd": "Santa Rita UWCD"
+   },
+   "stands_for": "Reagan County in the Midland Basin outside Martin County, under Santa Rita UWCD; RRC District 7C, inside the Permian review and outside every Seismic Response Area, 40.9 mi from the nearest pending produced-water discharge",
+   "lines": {
+    "oilfield_supply_wells": "oilfield supply wells: 180 driller's reports filed for oilfield water within 5 mi of the centroid in Reagan County (rig supply 156, fracking supply 24; 6 within 1 mi, 29 within 2 mi; nearest 0.8 mi, rig supply, completed 2012-03-04), completed 2007–2026, most in 2014 (57), 21 in the ten years to 2026; median borehole 470 ft; the SDR technical tables hold 177 of them: a depth to water recorded while drilling on 173 (median 275 ft — taken as each well was made, not today's level); 169 yield figures (124 estimated, 37 bailed, 6 pumping tests, 2 of an unrecorded kind), median 50 gpm over the figures stated as one number, 46 given as a band — what each hole gave during its test, never a sustained rate; most were not pumping tests; Reagan County holds 1,407 such reports in all (rig supply 998, fracking supply 409); Santa Rita Underground Water Conservation District's own rules on oilfield water (Santa Rita UWCD Rules, amended November 28, 2023, read by hand 2026-10-29): a well supplying a drilling rig is exempt on conditions (Rule 1B(b)(2)) — on the statute's terms, and the district may require a permit once the water no longer supplies the rig only (Rule 1B(d)(1)); water used in producing an oil or gas well needs a permit (Rule 1B(g)) — the district may not deny one that meets its rules; an exempt or oilfield well must be registered (Rule 1B(h)(1); Rule 5(d); Rule 6(a)) — preregistered and approved before drilling; moving the water out of the district is set inside the district's ordinary permit, not by a permit of its own (Rule 1E(b); Rule 2(d)) — the district weighs a proposed export on the statute's three factors (Rule 2(d)), and exempt water exported pays the production and export fees (Rule 1B(k)); silent on water for hydraulic fracturing, metering or reporting for such a well, a short-term permit class — the rules say nothing either way, which is not an exemption; the board decides each application (TWDB Submitted Drillers' Reports, ProposedUse Rig Supply and Fracking Supply, read 2026-10-30) — a driller's report says someone drilled for that use on that date: not a well producing today, a sale, a contract, or water available to this parcel; the digitised record effectively begins in 2000",
+    "oilfield_demand": "oilfield demand, Reagan County (1,407 driller's reports filed for rig or fracking supply name the county; the figures below are TWDB's mining category): TWDB estimates mining pumped 6,513 acre-ft of groundwater in 2024 (Dockum 6,269 acre-ft, Edwards-Trinity-Plateau 244 acre-ft), against 6,077 acre-ft in 2014; the peak was 11,210 acre-ft in 2018; the water use survey puts mining's 2024 use at 29,866 acre-ft, 59% of the county's water use that year: 21% groundwater, 0% surface water, 79% reuse (23,584 acre-ft; reuse is water used again after treatment, not a new supply, and the survey does not say whose water it was); the 2027 plan's mining water user group (Mining, Reagan) projects demand of 19,823 acre-ft/yr in 2030 and 6,608 acre-ft/yr in 2080, with no identified need — existing supply meets it in every decade under the plan's drought assumptions; modeled available groundwater (2021 joint planning) for the aquifers mining drew from: Edwards-Trinity (Plateau), Pecos Valley, and Trinity 68,233 acre-ft/yr from 2030, Dockum 302 acre-ft/yr from 2030 (TWDB historical groundwater pumpage, built 2026-10-30; water use survey county report with reuse, built 2026-10-30; 2027 State Water Plan workbook; MAG 2021) — TWDB's mining category is an estimate that covers frac sand, sand, gravel and quarrying as well as oil and gas; pumpage is where water was pumped, not where it was used; the plan's demand is a projection and the MAG a planning quantity, not an allocation or water available to this parcel",
+    "oilfield_water_quality": "oilfield water quality: no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in Reagan County (the county holds 10); no TCEQ-mapped discharge permit within 5 mi whose ICIS-NPDES record carries an oil and gas industry code (Texas Groundwater Protection Committee cases as of 2023, TCEQ viewer read 2026-09-16; EPA ICIS-NPDES SIC table read 2026-10-28, the four codes EPA named for its review of produced-water discharges) — a case is an agency file about a site on a date, not a measurement under this parcel, and an inactive case is closed or no longer reported, not shown clean",
+    "brackish_band": "brackish band (TWDB's slightly saline 1,000–2,999 mg/L and moderately saline 3,000–9,999 mg/L classes): the nearest laboratory analysis in the band 1.7 mi: 3,067 mg/L on 2014-01-21 (24 of 26 analyses within 5 mi fall in the band); the nearest log-interpreted TDS in the band 3.4 mi: 4,631 mg/L at 250 ft in the Trinity Group (Alger Harrison Method) — interpreted from a geophysical log, not a sample (10 of 12 interpreted figures within 5 mi fall in the band) (TWDB BRACS database, public release 2025-01-27; BRACS GIS release read 2026-10-30) — evidence and interpretation at those wells, not water under this parcel, not a yield and not a supply; salinity changes with depth and place, and a brackish supply is a test well's and a treatment design's question",
+    "disposal_wells": "disposal wells: nearest RRC-mapped injection/disposal well point 860 m of the centroid in Reagan County (API 42-383-37781; 1 within 1 mi, 1 within 2 mi); nearest commercial disposal facility point 4.3 mi (RRC public viewer, read 2026-09-16) — the Commission's map carries the API number and location only, not status, interval or volumes; the Commission's UIC records hold 31 disposal wells within 5 mi (29 W-14 into a nonproductive zone, 2 H-1 into a productive zone), 11 with an active permit, 4 marked commercial on at least one H-10 report; 14 reported on Form H-10 for August 2024 to July 2025, 11,923,950 bbl in all; the nearest active is UIC 000104695 (API 42-383-37781) 858 m away, a W-14 disposal well (into a nonproductive zone), permitted 18,000 bbl/day at up to 1,500 psi into 3,000–4,000 ft; it reported 400,283 bbl in the 12 months it filed for August 2024 to July 2025, an average 1,097 bbl a day over those months (6% of its permitted daily volume — a reported figure against a permit figure, not spare capacity), at up to 1,499 psi; of these disposal wells, 1 has filed a bottom-hole pressure test, its latest pressure gradient 0.48 psi/ft (measured 2015), against 0.433 psi/ft for a column of fresh water — pressures measured at those wells on those dates (RRC-UIC well location and H-10 monitoring, Texas Open Data Portal, read 2026-10-29) — permitted is not injected, and a month not reported is not a zero; nearness is not a finding about the parcel's groundwater",
+    "seismicity": "earthquakes: no earthquake located within 25 km of the centroid in Reagan County; the nearest of M3 or more 45.0 km away (M3.2, 2026-09-24) (USGS ComCat, TexNet among its contributors, read 2026-10-29) — a catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution of any event to a cause; before 2017 it holds mostly the larger events, so no event is not no earthquake",
+    "oil_gas_wellbores": "oil and gas wellbores: 6 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 53 within 1 mi; of the 1-mi ones, 21 with a W-3 plugging record, 40 with casing on file (26 with a top of cement), 12 with neither; the nearest 0.09 mi away, total depth 9,298 ft, with casing on file (RRC well bottom locations, W-3 plugging and G-1/W-2 casing tables on the Texas Open Data Portal, read 2026-10-29) — a bottom spot is where a hole ends, which for a horizontal well can be a mile or more from where it was drilled; a W-3 on file is a plugging report filed, not plugs found sound, and neither record may be paper older than the digital file",
+    "usable_water_bound": "usable-water bound from surface casing: 39 wells completed 2014–2025 within 2 mi of the centroid set surface casing at a median 673 ft (590–1,022 ft for the middle 80%, 521–1,042 ft in all), the nearest 0.1 mi away at 597 ft; Statewide Rule 13 has surface casing reach the protection depth the Railroad Commission's Groundwater Advisory Unit names for a well and stop within 200 ft below it without the district director's approval, so a shoe puts that depth between shoe − 200 ft and the shoe: about 473–673 ft for the median well; the middle 80% spans more than the rule's 200 ft, so these wells did not all case to one depth by the plain rule (16 TAC §3.13(b)(1)(B)(i); RRC Wellbore Casing on the Texas Open Data Portal with surface points from the RRC GIS viewer, read 2026-10-29) — a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination: more casing for well control can be approved by field or area but less only well by well (§3.13(b)(1)(H)), so the no-deeper-than edge holds more widely than the other; the protection depth can take in brackish or salt zones tied to usable-quality water (§3.13(a)(2)(C)); a shoe answers to the determination in force when its well was drilled, which RRC's Permian disposal review notes can deepen later; and depths are as reported, from the kelly bushing or the ground",
+    "produced_water_chemistry": "produced-water chemistry: 19 USGS-compiled samples of water produced with oil or gas within 10 mi of the centroid, from 5 formations — Ellenburger 9 (median TDS 112,746 mg/L, chloride 68,541; 8,344 ft), Spraberry 4 (median TDS 119,601 mg/L, chloride 72,350; 5,405–7,013 ft), Clear Fork 3 (median TDS 91,890 mg/L, chloride 53,250; 4,200–4,300 ft), and 2 more formations; sampled 1950–1978, none since 2010; the nearest 3.6 mi away, Clear Fork at 4,300 ft, TDS 92,825 mg/L (reported measured), sampled 1964-01-13; 21 more in Reagan County are placed only at the county's centroid and not measured from (USGS National Produced Waters Geochemical Database v3.0, revised 2023-12-27; values as published, mg/L) — each is one sample from one well and formation on the date taken: not this parcel's produced water, not what a well drilled here would make, and not a treatment or disposal design",
+    "produced_water_permits": "produced-water discharge applications: 1 pending application to discharge treated produced water within 50 mi of the centroid; the nearest, WQ0005505000 in Midland County, is 40.9 mi away (its site as the application states it): administratively complete 2026-01-26, not yet technically complete; discharge route, in the notice's words: \"from the plant site to Johnson Draw; thence to Mustang Draw; thence to Beals Creek; thence to Colorado River Below Lake J. B. Thomas\" (TCEQ pending TPDES applications, page modified 2026-10-21, read 2026-10-29; confirmed from each application's own notice package) — an application is not a permit and a pending permit is not a discharge; never a volume of water available to this parcel",
+    "seismic_response_area": null,
+    "swd_screen": "disposal-site screen: the centroid lies in Reagan County, RRC District 7C, where every new or amended disposal-well application has gone through the Permian Basin Disposal Well Review since 2025-06-01; no earthquake located within 25 km in the catalogue held; the review scores a new well's daily volume from the reservoir pressure where it is: 1 of the disposal wells within 5 mi has measured it, the latest at 0.48 psi/ft — at that well, not here; 31 disposal wells within 5 mi, 14 reporting 11,923,950 bbl on Form H-10 for August 2024 to July 2025 — how heavily the formations around are already used, as reported, not spare capacity; the half-mile review reads casing, cement and plugs for every penetration and treats an undocumented well as not compliant: 6 mapped bottom spots lie within it — 4 with a W-3 plugging record, 6 with casing on file (3 with a top of cement), every one with at least one; the 2-mile ring, which looks for unknown and orphaned wells, holds 188, of which 47 have no plugging or casing record in the digital files — whether any penetrates the injection interval, or its cement is competent, is not answered here; no surface-pressure gradient above 0.50 psi/ft is granted administratively (RRC notice to operators of May 15, 2025 and its Permian Basin Disposal Well Review page, encoded in rrc_swd_rules.yaml) — what an application here would face, never whether a permit would be granted, at what volume or pressure, or that the site is suitable",
+    "daily_injection": "daily injection (TexNet): 3 disposal wells within 5 mi of the centroid report daily volume and pressure to the Railroad Commission through TexNet; for October 2025 to September 2026, 1 reported, 1 with a volume, 251,387 bbl in all; the nearest, UIC 000125910 (API 42-383-41399), 2.5 mi away, reported 365 days, 27 with a volume: 251,387 bbl in all, a median 9,626 bbl a day on those days and at most 16,128; its daily maximum pressure 220 psig at the median and 1,175 at most, its median moving from 223 psig (October 2025 to March 2026) to 208 (April to September 2026); set against its UIC permit in the Commission's records — 25,000 bbl a day, 1,400 psi at the surface — the median day's volume is 39% of the permitted volume and the largest day's 65%, and the median daily maximum pressure is 16% of the permitted pressure and the largest 84% (TexNet Injection Volume Reporting Tool, summarized on TexNet's server, read 2026-10-30; the permit from the Railroad Commission's UIC records, read 2026-10-29) — what the operators reported, which TexNet does not verify: not a capacity or a permit; set against the permit, a reported figure against a permitted limit, never spare capacity; only the wells RRC's December 2023 notice brings in report here, so a well missing from TexNet is not a well that does not inject; and nearness is not a finding about the parcel's groundwater"
+   },
+   "stores": {
+    "oilfield_supply_wells": {
+     "data/overlays/gcd.geojson": "effe54d6bcd6c77f",
+     "data/water/district_fee_schedules.json": "1b90d1b9e85344dc",
+     "data/water/district_fees.json": "f894e5499ed1728a",
+     "data/water/district_rules.yaml": "0f05f6356fb6c94c",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
+     "data/water/sdr_tech/Reagan.json.gz": "517a2b71781d3472",
+     "data/water/sdr_tech/Upton.json.gz": "ef9253d552870397"
+    },
+    "oilfield_demand": {
+     "data/mag/mag.meta.json": "d7415210bdca5dad",
+     "data/mag/mag_2021.csv": "852551f73d6b0d12",
+     "data/water/gw_pumpage.json": "2b4d575e2518af33",
+     "data/water/oilfield_supply_wells.json.gz": "800db1c444bc351e",
+     "data/water/swp_2027.json": "08c2ee9bba16adc8",
+     "data/water/water_use_sources.json": "5bf68585a375f1ea"
+    },
+    "oilfield_water_quality": {
+     "data/water/gw_contamination.json": "6a8b370ed43021f3",
+     "data/water/npdes_sics.json": "2ca36b20cd2b36a8",
+     "data/water/outfalls.json": "4b913cb06bfcf5f8"
+    },
+    "brackish_band": {
+     "data/water/bgpz.json": "400f25a0e7db0130",
+     "data/water/bracs.json": "fd41ba2278354cc0",
+     "data/water/bracs_geology.json": "b41866c2ebe9706b"
+    },
+    "disposal_wells": {
+     "data/water/disposal_wells.json": "ec1d493a81808666",
+     "data/water/uic_tests.json": "1c24cae308ea17d4",
+     "data/water/uic_wells.json.gz": "519386700c76fbae"
+    },
+    "seismicity": {
+     "data/water/seismicity.json.gz": "988ad744964a5d8f"
+    },
+    "oil_gas_wellbores": {
+     "data/water/rrc_wellbores.json.gz": "603e27408c7a738c"
+    },
+    "usable_water_bound": {
+     "data/water/surface_casing.json.gz": "dba631e88124e626"
+    },
+    "produced_water_chemistry": {
+     "data/water/produced_water_chem.json.gz": "14ce70c71940409c"
+    },
+    "produced_water_permits": {
+     "data/water/produced_water_permits.json": "5ab17e9a27034746"
+    },
+    "seismic_response_area": {
+     "data/overlays/sra.geojson": "c36698fa7b50995f",
+     "data/overlays/sra.meta.json": "0ba5c5c1f5745b1d"
+    },
+    "swd_screen": {
+     "data/overlays/sra.geojson": "c36698fa7b50995f",
+     "data/overlays/sra.meta.json": "0ba5c5c1f5745b1d",
+     "data/water/rrc_swd_rules.yaml": "c29613f17b186e63",
+     "data/water/rrc_wellbores.json.gz": "603e27408c7a738c",
+     "data/water/seismicity.json.gz": "988ad744964a5d8f",
+     "data/water/uic_tests.json": "1c24cae308ea17d4",
+     "data/water/uic_wells.json.gz": "519386700c76fbae"
+    },
+    "daily_injection": {
+     "data/water/texnet_injection.json.gz": "7b0f8f0b295d54f7"
+    }
+   },
+   "checked": {
+    "oilfield_supply_wells": [
+     {
+      "text": "180 driller's reports filed for oilfield water within 5 mi of the centroid in Reagan County (rig supply 156, fracking supply 24; 6 within 1 mi, 29 within 2 mi; nearest 0.8 mi, rig supply, completed 2012-03-04), completed 2007–2026, most in 2014 (57), 21 in the ten years to 2026; median borehole 470 ft",
+      "source": "TWDB Public/WellReports (queried 2026-10-30): 180 reports within 5 mi (Rig Supply 156, Fracking Supply 24), 6 within 1 mi, 29 within 2 mi; the nearest report 281298, Reagan, 31.291389 -101.540834, 0.80 mi, completed 2012-03-04; completed 2007–2026, 57 in 2014, 21 since 2016; median borehole 470 ft"
+     },
+     {
+      "text": "Reagan County holds 1,407 such reports in all (rig supply 998, fracking supply 409)",
+      "source": "the same service: Reagan County, Rig Supply 998, Fracking Supply 409"
+     },
+     {
+      "text": "a well supplying a drilling rig is exempt on conditions (Rule 1B(b)(2)) — on the statute's terms, and the district may require a permit once the water no longer supplies the rig only (Rule 1B(d)(1))",
+      "source": "Santa Rita UWCD Rules, amended November 28, 2023 (the held text), Rule 1B(b)(2): 'drilling a water well used solely to supply water for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the Railroad Commission of Texas ...'; Rule 1B(d)(1): the District may require an exempt well to be permitted if 'the groundwater withdrawals that were exempted under Subsection (b)(2) are no longer used solely to supply water for a rig ...'"
+     },
+     {
+      "text": "water used in producing an oil or gas well needs a permit (Rule 1B(g)) — the district may not deny one that meets its rules",
+      "source": "the same rules, Rule 1B(g): 'A district may not deny an application for a permit to drill and produce water for hydrocarbon production activities if the application meets all applicable rules as promulgated by the district'"
+     }
+    ],
+    "oilfield_demand": [
+     {
+      "text": "TWDB estimates mining pumped 6,513 acre-ft of groundwater in 2024 (Dockum 6,269 acre-ft, Edwards-Trinity-Plateau 244 acre-ft), against 6,077 acre-ft in 2014; the peak was 11,210 acre-ft in 2018",
+      "source": "TWDB's Historical Groundwater Pumpage report, every year 1980 and 1984–2024 exported 2026-10-30: Reagan, Mining — 2024 Dockum 6,269, Edwards-Trinity-Plateau 244; 2014, 6,077; the largest year 2018, 11,210"
+     },
+     {
+      "text": "the water use survey puts mining's 2024 use at 29,866 acre-ft, 59% of the county's water use that year: 21% groundwater, 0% surface water, 79% reuse (23,584 acre-ft;",
+      "source": "TWDB's Water Use Survey county report with reuse, 2024, exported 2026-10-30: Reagan, Mining 29,866 (groundwater 6,282, surface water 0, reuse 23,584) of 50,257, 59.4%"
+     },
+     {
+      "text": "the 2027 plan's mining water user group (Mining, Reagan) projects demand of 19,823 acre-ft/yr in 2030 and 6,608 acre-ft/yr in 2080, with no identified need",
+      "source": "TWDB's 2027 State Water Plan Data Summary workbook v1 (read 2026-10-30): Mining, Reagan (Region F, Colorado basin), 19,823 in 2030 and 6,608 in 2080, existing supply equal to demand, no need in any decade"
+     },
+     {
+      "text": "Edwards-Trinity (Plateau), Pecos Valley, and Trinity 68,233 acre-ft/yr from 2030, Dockum 302 acre-ft/yr from 2030",
+      "source": "TWDB's GMA 7 MAGs by county, 2021 joint planning (GMA7_MAGsbyCounty_2021.pdf, sha256 15ff87c57086f3ac…, read 2026-10-30): Reagan, Region F — Edwards-Trinity (Plateau), Pecos Valley, and Trinity 68,205 (Colorado) + 28 (Rio Grande); Dockum 302 (Colorado) + 0 (Rio Grande), 2030–2070"
+     }
+    ],
+    "oilfield_water_quality": [
+     {
+      "text": "no groundwater contamination case the Railroad Commission reported within 2 mi of the centroid in Reagan County (the county holds 10)",
+      "source": "TCEQ's Groundwater Contamination Viewer, layers 23 and 4, queried 2026-10-30: 10 RRC cases in Reagan County (2 active, 8 inactive), the nearest 4.9 mi from the centroid"
+     },
+     {
+      "text": "no TCEQ-mapped discharge permit within 5 mi whose ICIS-NPDES record carries an oil and gas industry code",
+      "source": "TCEQ's Wastewater Outfalls layer queried 2026-10-30 by envelope, distances measured apart: no outfall within 5 mi"
+     }
+    ],
+    "brackish_band": [
+     {
+      "text": "the nearest laboratory analysis in the band 1.7 mi: 3,067 mg/L on 2014-01-21 (24 of 26 analyses within 5 mi fall in the band)",
+      "source": "TWDB's BRACS GIS release of 2026-10-28 read 2026-10-30, BRACS_measured_water_quality: the nearest analysis in the band 3,067 mg/L, 2014-01-21, 1.69 mi; 26 within 5 mi and 24 in the band on the store's coordinates, rounded to four decimals; at TWDB's own precision BRACS 56353 (1,469 mg/L) lies 5.002 mi out, not 4.999, which makes it 23 of 25"
+     },
+     {
+      "text": "the nearest log-interpreted TDS in the band 3.4 mi: 4,631 mg/L at 250 ft in the Trinity Group (Alger Harrison Method)",
+      "source": "the same release, BRACS_water_quality_calculations: 12 interpreted figures within 5 mi, 10 in the band; the nearest BRACS 56242 at 3.38 mi, 4,631 mg/L at 250 ft, Trinity Group, Alger Harrison Method"
+     }
+    ],
+    "disposal_wells": [
+     {
+      "text": "nearest RRC-mapped injection/disposal well point 860 m of the centroid in Reagan County (API 42-383-37781; 1 within 1 mi, 1 within 2 mi); nearest commercial disposal facility point 4.3 mi",
+      "source": "the RRC GIS viewer's Injection/Disposal points (layer 4), queried 2026-10-30: the nearest API 38337781 at 860 m, 1 within 1 mi and 2 mi; its Commercial Disposal points (layer 3): API 38333389 at 4.30 mi"
+     },
+     {
+      "text": "the Commission's UIC records hold 31 disposal wells within 5 mi (29 W-14 into a nonproductive zone, 2 H-1 into a productive zone), 11 with an active permit, 4 marked commercial on at least one H-10 report; 14 reported on Form H-10 for August 2024 to July 2025, 11,923,950 bbl in all",
+      "source": "the Railroad Commission's RRC-UIC well location (data.texas.gov givw-z9t4) and H-10 monitoring (qq2j-f2zm) tables, read 2026-10-30: 31 type 1 and 2 records within 5 mi (29 and 2), 11 active and not plugged; 4 marked commercial on some H-10 report, 2 of them on one in the window — the row set the 4 beside the window's 14 reporters before this check; 14 filed for 2024-08 to 2025-07, 11,923,950 bbl"
+     },
+     {
+      "text": "the nearest active is UIC 000104695 (API 42-383-37781) 858 m away, a W-14 disposal well (into a nonproductive zone), permitted 18,000 bbl/day at up to 1,500 psi into 3,000–4,000 ft; it reported 400,283 bbl in the 12 months it filed for August 2024 to July 2025, an average 1,097 bbl a day over those months",
+      "source": "givw-z9t4: 000104695, API 38337781, type 1, 18,000 bbl, 1,500 psi, 3,000–4,000 ft, active, 858 m; qq2j-f2zm: twelve months, 400,283 bbl, the highest pressure 1,499 psi; 400,283 over the window's 365 days is 1,096.7 (the row said 1,096, over twelve average months, before this check)"
+     },
+     {
+      "text": "1 has filed a bottom-hole pressure test, its latest pressure gradient 0.48 psi/ft (measured 2015)",
+      "source": "RRC-UIC Bottom Hole Pressure Test Results (qxfy-wcfs, read 2026-10-30): report 1268, UIC 000111637 (API 42-383-39219, 4.85 mi), conducted 2015-03-07, 1,505 psia at 3,118 ft, 0.477 psi/ft, San Andres; no step-rate test (h54t-xnbi) for any of the 31"
+     }
+    ],
+    "seismicity": [
+     {
+      "text": "no earthquake located within 25 km of the centroid in Reagan County; the nearest of M3 or more 45.0 km away (M3.2, 2026-09-24)",
+      "source": "USGS ComCat (fdsnws, 1900 to 2026-10-29, queried 2026-10-30): no event within 25 km; the nearest of M3 or more tx2026svwaxy, M3.2 on 2026-09-24, 45.0 km away"
+     }
+    ],
+    "oil_gas_wellbores": [
+     {
+      "text": "6 of the Railroad Commission's mapped bottom spots lie within ½ mi of the centroid and 53 within 1 mi; of the 1-mi ones, 21 with a W-3 plugging record, 40 with casing on file (26 with a top of cement), 12 with neither; the nearest 0.09 mi away, total depth 9,298 ft, with casing on file",
+      "source": "the Railroad Commission's well bottom locations (uumf-5r4y), plugging (wfzn-9fje) and casing (u9m4-xnh6) tables, read 2026-10-30: one bottom spot per API number, current records only, a top of cement counted where one is reported (0 is cement to surface): 6 within ½ mi and 53 within 1 mi; 21 with a W-3, 40 with casing, 26 with a top of cement, 12 with neither; the nearest API 38335931 at 0.09 mi, casing to 9,298 ft (2025), no W-3"
+     }
+    ],
+    "usable_water_bound": [
+     {
+      "text": "the nearest 0.1 mi away at 597 ft",
+      "source": "API 42-383-35931 (its bottom spot under the surface hole, a vertical well), 0.09 mi; u9m4-xnh6: 8.625 in. surface string at 597 ft from the ground, cemented to surface, completed 2025-01-10"
+     }
+    ],
+    "produced_water_chemistry": [
+     {
+      "text": "19 USGS-compiled samples of water produced with oil or gas within 10 mi of the centroid, from 5 formations — Ellenburger 9 (median TDS 112,746 mg/L",
+      "source": "USGS NPWGD v3.0: 19 samples with their own coordinates within 10 mi, from 5 formations, Ellenburger 9 (median 112,746), Spraberry 4 (119,601), Clear Fork 3 (91,890); 21 more placed at Reagan County's centroid"
+     },
+     {
+      "text": "the nearest 3.6 mi away, Clear Fork at 4,300 ft, TDS 92,825 mg/L (reported measured), sampled 1964-01-13",
+      "source": "USGS NPWGD v3.0, IDUSGS 95290: Clear Fork at 4,300 ft, 3.60 mi, TDS 92,825 reported measured, 1964-01-13"
+     }
+    ],
+    "produced_water_permits": [
+     {
+      "text": "the nearest, WQ0005505000 in Midland County, is 40.9 mi away",
+      "source": "the application's stated site 31.783869 -101.950844, 40.9 mi"
+     },
+     {
+      "text": "administratively complete 2026-01-26, not yet technically complete",
+      "source": "TCEQ's pending TPDES applications page, re-read 2026-10-30: WQ0005505000, Midland, 01/26/2026, technical completeness blank"
+     }
+    ],
+    "swd_screen": [
+     {
+      "text": "1 of the disposal wells within 5 mi has measured it, the latest at 0.48 psi/ft — at that well, not here",
+      "source": "qxfy-wcfs report 1268, UIC 000111637, 0.477 psi/ft (2015-03-07); the row said \"1 of the disposal wells within 5 mi have measured theirs\" before this check"
+     },
+     {
+      "text": "6 mapped bottom spots lie within it — 4 with a W-3 plugging record, 6 with casing on file (3 with a top of cement), every one with at least one; the 2-mile ring, which looks for unknown and orphaned wells, holds 188, of which 47 have no plugging or casing record in the digital files",
+      "source": "the Railroad Commission's well bottom locations (uumf-5r4y), plugging (wfzn-9fje) and casing (u9m4-xnh6) tables, read 2026-10-30: one bottom spot per API number, current records only, a top of cement counted where one is reported (0 is cement to surface): within ½ mi 6 (4, 6, 3, none with neither); within 2 mi 188, 47 with neither"
+     }
+    ],
+    "daily_injection": [
+     {
+      "text": "3 disposal wells within 5 mi of the centroid report daily volume and pressure to the Railroad Commission through TexNet; for October 2025 to September 2026, 1 reported, 1 with a volume, 251,387 bbl in all",
+      "source": "TexNet's well layer (envelope, distances measured apart, 2026-10-30): UICs 000125910 (2.47 mi), 000057437 (4.30 mi) and 000111637 (4.85 mi); TexNet's export (read 2026-10-30): daily rows in the window for 000125910 only"
+     },
+     {
+      "text": "the nearest, UIC 000125910 (API 42-383-41399), 2.5 mi away, reported 365 days, 27 with a volume: 251,387 bbl in all, a median 9,626 bbl a day on those days and at most 16,128; its daily maximum pressure 220 psig at the median and 1,175 at most, its median moving from 223 psig (October 2025 to March 2026) to 208 (April to September 2026)",
+      "source": "TexNet's export of the daily rows (UIC 000125910, read 2026-10-30), recomputed apart from the server's summary: 365 daily rows, 27 above zero, 251,387 bbl, median 9,625.72, largest 16,127.74; daily maximum pressure on all 365 days, median 220, largest 1,175; medians 223 before 2026-04-01 and 208 after"
+     },
+     {
+      "text": "set against its UIC permit in the Commission's records — 25,000 bbl a day, 1,400 psi at the surface — the median day's volume is 39% of the permitted volume and the largest day's 65%, and the median daily maximum pressure is 16% of the permitted pressure and the largest 84%",
+      "source": "givw-z9t4 (read 2026-10-30): UIC 000125910, API 38341399, bbl_vol_inj 25000, max_liq_inj_pressure 1400.0, active; no day above either limit"
+     }
+    ]
+   },
+   "always": {
+    "swd_screen": [
+     "Reagan County, RRC District 7C"
+    ],
+    "oilfield_supply_wells": [
+     "Santa Rita Underground Water Conservation District's own rules on oilfield water"
+    ]
+   },
+   "silent": [
+    "seismic_response_area"
+   ],
+   "silent_checked": {
+    "seismic_response_area": "RRC's three area shapefiles read with pyshp and shapely: Gardendale's outermost ring 75 km away, Stanton's 101 km, Northern Culberson-Reeves's 212 km"
+   }
   }
  }
 }

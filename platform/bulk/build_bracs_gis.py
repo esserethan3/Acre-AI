@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TWDB's BRACS GIS point datasets (July 2026 release) → data/water/bracs_geology.json:
+"""TWDB's BRACS GIS point datasets (October 2026 release) → data/water/bracs_geology.json:
 the aquifer geology under a location — formation tops and bottoms, lithologic
 intervals, salinity interpreted from geophysical logs, and measured chemistry —
 each kept as the different kind of evidence it is.
@@ -10,14 +10,16 @@ each kept as the different kind of evidence it is.
 WHAT THIS ADDS OVER data/water/bracs.json. That store was read from the BRACS
 Microsoft Access release of 2025-01-27 and carries 8,269 wells with a salinity
 record. TWDB also publishes the database as six GIS point datasets, updated
-quarterly, and the release dated 2026-07-29 carries far more of the geology:
+quarterly, and the release dated 2026-10-28 carries far more of the geology:
 
-    well locations                 88,978 rows   86,702 in Texas
-    stratigraphic interpretations 112,107 rows   formation top and bottom
-    lithologic interpretations    456,763 rows   lithology top and bottom
+    well locations                 89,121 rows   (88,978 in the 2026-07-29 release)
+    stratigraphic interpretations 112,359 rows   formation top and bottom
+    lithologic interpretations    459,050 rows   lithology top and bottom
     water quality calculations     49,206 rows   TDS INTERPRETED from a log
-    measured water quality          4,162 rows   TDS MEASURED in a laboratory
-    geophysical logs              104,569 rows   a reference to the log itself
+    measured water quality          4,183 rows   TDS MEASURED in a laboratory
+    geophysical logs               68,768 rows   a reference to the log itself (104,569 in
+                                                 July, when 35,399 wells' only "log" was TWDB's
+                                                 no-log notice; a link to that notice is refused)
 
 MEASURED, INTERPRETED AND MODELLED ARE THREE DIFFERENT CLAIMS and are never
 mixed. A row of `measured` is a laboratory analysis of a water sample, with the
@@ -87,6 +89,9 @@ POSITIVE_SENTINEL = 99999.0
 MAX_PLAUSIBLE_FT = 40000.0
 
 TEXAS = ("TX", "TEXAS")
+
+# The file TWDB links where a well has no log to show.
+NO_LOG_NOTICE = "TWDB_NoLogMessage.pdf"
 
 # The order the columnar `wells` rows are written in, and the contract the
 # render-time reader rebuilds them with.
@@ -438,8 +443,11 @@ def build() -> dict:
     del m
 
     # ---- geophysical log references ----------------------------------------
+    # A link to TWDB's "no log" notice is not a log. The July 2026 release
+    # carried one for 35,399 wells, mostly water wells, and this store counted
+    # them as wells with a log; the October release drops all but one.
     g = _read("BRACS_geophysical_logs", ["WELL_ID", "WEBLINK", "COUNTY", "DEPTHTOTAL"])
-    logs, log_orphans = {}, 0
+    logs, log_orphans, no_log_notices = {}, 0, 0
     for i in range(len(g["WELL_ID"])):
         if g["WELL_ID"][i] is None:
             log_orphans += 1
@@ -449,9 +457,12 @@ def build() -> dict:
             log_orphans += 1
             continue
         link = _txt(g["WEBLINK"][i])
-        if link:
+        if link and NO_LOG_NOTICE in link:
+            no_log_notices += 1
+        elif link:
             logs.setdefault(bid, []).append(link)
     ref.n["log_orphans"] = log_orphans
+    ref.n["no_log_notices"] = no_log_notices
     del g
 
     counties = sorted({w_["county"] for w_ in wells.values() if w_["county"]})
@@ -496,7 +507,7 @@ def build() -> dict:
         },
         "tables": {"formation": fmt.items, "lithology": lith.items,
                    "source": src.items, "study": study.items, "tds_method": method.items},
-        # COLUMNAR, NOT A LIST OF DICTS. 86,582 wells with fourteen named keys
+        # COLUMNAR, NOT A LIST OF DICTS. 86,724 wells with fourteen named keys
         # each repeats those names 1.2 million times and costs 25 MB of the
         # store; the same values under one declared field order cost a third of
         # that. `well_fields` is the contract the reader rebuilds them with.

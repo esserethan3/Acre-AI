@@ -69,7 +69,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-09-18 | 42 | 120 |
 | `bgpz.json` | FRESH | on designation | a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date | 2026-09-10 | 2026-09-21 | 39 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-09-16 | 44 | 365 |
-| `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-09-21 | 39 | 90 |
+| `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-10-30 | 0 | 90 |
 | `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 44 | 365 |
 | `district_aquifer_atlas.json` | FRESH | the atlas is redrawn yearly from the winter measurements; the study is a one-off | observed | — | 2026-09-22 | 38 | 200 |
 | `district_drilling_permits.json` | FRESH | edited as permits are filed; the service states no data-last-edited date | observed | — | 2026-09-22 | 38 | 180 |
@@ -106,7 +106,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gcd_counties.json` | FRESH | derived | derived | — | 2026-09-18 | 42 | 365 |
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-09-18 | 42 | 180 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-09-16 | 44 | 180 |
-| `gw_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 44 | 90 |
+| `gw_pumpage.json` | FRESH | annual | observed | 2026-10-29 | 2026-10-30 | 0 | 45 |
 | `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-10-27 | 3 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 45 | 365 |
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 42 | 180 |
@@ -135,7 +135,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `subsidence_wells.json` | FRESH | edited as permits are filed; each layer's own data-last-edited date is read from the service (HGSD 2026-04-24, FBSD 2025-08-07 at the first pull) | observed | — | 2026-09-22 | 38 | 180 |
 | `surface_casing.json.gz` | FRESH | the portal's casing copy is refreshed as RRC updates it, row updates recorded within the fortnight of reading; the GIS layer grows as wells are drilled | observed | — | 2026-10-29 | 1 | 90 |
 | `swp_2027.json` | FRESH | five-year planning cycle, revised within the cycle as regional plans are adopted | source states | — | 2026-09-29 | 31 | 120 |
-| `texnet_injection.json.gz` | FRESH | monthly: operators report each month's daily rows through the tool | observed | — | 2026-10-29 | 1 | 30 |
+| `texnet_injection.json.gz` | FRESH | monthly: operators report each month's daily rows through the tool | observed | — | 2026-10-30 | 0 | 30 |
 | `uic_tests.json` | FRESH | the portal's copies are refreshed as the UIC section receives reports; both were updated in October 2026 | observed | — | 2026-10-29 | 1 | 90 |
 | `uic_wells.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them; H-10 reports arrive after the fact, so the newest months fill in over the following year | observed | — | 2026-10-29 | 1 | 90 |
 | `usgs_aquifer_codes.json` | FRESH | a code list; changes rarely | observed | — | 2026-09-16 | 44 | 365 |
@@ -145,7 +145,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_loss.json` | FRESH | audits are filed on a statutory cycle; the published set grows each year | source states | — | 2026-09-16 | 44 | 180 |
 | `water_rights_use.json` | FRESH | closed | source states | — | 2026-09-18 | 42 | 365 |
 | `water_use.json` | FRESH | annual | observed | — | 2026-09-16 | 44 | 90 |
-| `water_use_sources.json` | FRESH | annual | observed | — | 2026-09-16 | 44 | 90 |
+| `water_use_sources.json` | FRESH | annual | observed | — | 2026-10-30 | 0 | 45 |
 | `wqp_results.json` | FRESH | continuous; agencies submit on their own schedules | source states | — | 2026-09-16 | 44 | 180 |
 | `wqp_stations.json` | FRESH | continuous | source states | — | 2026-09-16 | 44 | 180 |
 | `dfc_2021.json` | ONE_OFF | — | source states | — | 2026-09-16 | 44 | — |

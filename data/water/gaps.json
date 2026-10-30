@@ -35,7 +35,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-10-29",
+   "inventory_built": "2026-10-30",
    "stores": [
     "wells/wells.json"
    ],
@@ -1104,10 +1104,10 @@
    "label": "BRACS GIS wells with a measured or log-interpreted TDS in the 1,000\u20139,999 mg/L band",
    "store": "bracs_geology.json",
    "counties": 168,
-   "records": 3849,
+   "records": 3851,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "a measured or log-interpreted TDS exists where TWDB gathered a sample or read a log: 3,849 BRACS GIS wells in 168 counties carry one in the band. Elsewhere the record holds none, which says where BRACS has looked, not where the band is absent",
+   "why": "a measured or log-interpreted TDS exists where TWDB gathered a sample or read a log: 3,851 BRACS GIS wells in 168 counties carry one in the band (the October 2026 release; 3,849 in July's). Elsewhere the record holds none, which says where BRACS has looked, not where the band is absent",
    "next": null,
    "rendered_by": [
     "aquifergeology.py",
@@ -1298,6 +1298,7 @@
     "oilfieldlens.py",
     "sitelines.py",
     "swdscreen.py",
+    "texnetinjection.py",
     "uic.py"
    ],
    "stamped_by": null,
@@ -1319,6 +1320,7 @@
     "oilfieldlens.py",
     "sitelines.py",
     "swdscreen.py",
+    "texnetinjection.py",
     "uic.py"
    ],
    "stamped_by": null,

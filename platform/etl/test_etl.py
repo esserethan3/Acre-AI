@@ -25356,6 +25356,8 @@ _tnasked = []
 def _tnfake(layer, ctx, **p):
     """TexNet's map service as two wells and their daily table; a statistics output named for an SQL word is a 400 there."""
     _tnasked.append((layer, p.get("where", ""), p.get("outStatistics", "")))
+    if p.get("returnCountOnly"):
+        return {"count": 2 if "WellId = 7 AND VolumeInjectedBBL > 20000" in p["where"] else 0}
     if layer == 0:
         return {"features": [
             {"attributes": {"Id": 7, "UICNumber": "000126970", "APINumber": "13540441", "UICType": "1", "CountyName": "ECTOR",
@@ -25363,18 +25365,18 @@ def _tnfake(layer, ctx, **p):
                             "TotalBPDMax": 20000, "FormationName": "SAN ANDRES        ", "InjectionTopInterval": 5042,
                             "InjectionBottomInterval": 5234, "FirstInjection": 1735707600000, "LastInjection": 1790744400000,
                             "InjectionCount": 600, "LeaseName": "SOME LEASE 12", "OperatorId": 217012}},
-            {"attributes": {"Id": 9, "UICNumber": "000099999", "APINumber": "38912345", "CountyName": "REEVES",
+            {"attributes": {"Id": 9, "UICNumber": "999999998", "APINumber": "38999998", "CountyName": "REEVES",
                             "SurfaceLatitude": 32.02, "SurfaceLongitude": -102.37, "LeaseName": "OTHER LEASE"}}]}
     names = {s["outStatisticFieldName"] for s in json.loads(p["outStatistics"])}
     if names & _tnsql:
         raise RuntimeError("layer 1: {'code': 400, 'message': 'Unable to complete operation.'}")
     if "VolumeInjectedBBL > 0" in p["where"]:
-        return {"features": [{"attributes": {"WellId": 7, "days": 157, "bbl": 214953.0, "bbl_median": 1377.0, "bbl_max": 2236.0}}]}
+        return {"features": [{"attributes": {"WellId": 7, "days": 157, "bbl": 214953.0, "bbl_median": 1377.0, "bbl_max": 25000.0}}]}
     if "InjectionPressureMaxPSIG > 0" in p["where"]:
         half = p["where"].startswith("InjectionDate >= DATE '2026-04-01'")
         first = p["where"].startswith("InjectionDate >= DATE '2025-10-01'") and "< DATE '2026-04-01'" in p["where"]
         med = 450.0 if half else 1040.5 if first else 1000.0
-        return {"features": [{"attributes": {"WellId": 7, "psi_median": med, **({} if (half or first) else {"psi_max": 1180.0})}}]}
+        return {"features": [{"attributes": {"WellId": 7, "psi_median": med, **({} if (half or first) else {"psi_max": 1180.0, "days": 300})}}]}
     return {"features": [{"attributes": {"WellId": 7, "days": 365, "last_day": 1790744400000}}]}
 
 
@@ -25395,6 +25397,11 @@ check(_tnb[7]["days"] == 365 and _tnb[7]["days_with_volume"] == 157 and _tnb[7][
       "  each well carries the server's summary for the window, and a well with no rows in it carries zeros and no medians")
 check(_tnb[7]["off_county_mi"] == 0.0 and _tnb[9]["off_county_mi"] > 1 and _tnd["meta"]["placement"].get("outside_by_more_than_a_mile") == 1,
       "  a well whose point lies outside the county TexNet gives it is kept and flagged")
+check(_tnb[7]["permit_match"] == "uic" and _tnb[7]["permit_bbl_day"] == 20000 and _tnb[7]["permit_psi"] == 2455
+      and _tnb[7]["days_over_permit_bbl"] == 2 and _tnb[7]["days_over_permit_psi"] == 0 and _tnb[7]["psi_days"] == 300
+      and _tnb[9]["permit_match"] is None and _tnb[9]["days_over_permit_bbl"] is None
+      and _tnd["meta"]["permits"]["uic"] == 1 and _tnd["meta"]["permits"]["unmatched"] == 1 and _tnd["meta"]["permits"]["over_bbl_wells"] == 1,
+      "  each well carries its UIC permit, and for a largest day above it the server counts the days that went over")
 check(all(q[2] == "" or not ({s["outStatisticFieldName"] for s in json.loads(q[2])} & _tnsql) for q in _tnasked)
       and "SOME LEASE" not in json.dumps(_tnd) and "217012" not in json.dumps(_tnd),
       "  no statistics output is named for an SQL word, and no lease or operator reaches the store")
@@ -25408,6 +25415,36 @@ check(_slg.LINES["daily_injection"]({"location.lat": 30.89, "location.lon": -102
       "  and is silent where no TexNet well lies within 5 mi")
 check("daily_injection" in _pso.OILGAS_KEYS and _pso.clean_text(_tnl) is None,
       "  and leaves the developer presentation, by key and by sentence")
+# Round-2 step 18: the nearest well's reported figures against its UIC permit, joined at build time (uic.permit), never as
+# spare capacity; where the largest went over a limit, the days that did.
+_tnp = _tni.against_permit({"uic": "000124914", "permit_match": "uic", "permit_active": 1, "permit_bbl_day": 30000.0, "permit_psi": 2450.0,
+                            "days_over_permit_bbl": 0, "days_over_permit_psi": 0, "days": 120, "days_with_volume": 120,
+                            "bbl_median": 24624.5, "bbl_max": 29948.0, "psi_days": 120, "psi_median": 2450.0, "psi_max": 2450.0}) or ""
+check("30,000 bbl a day, 2,450 psi at the surface" in _tnp and "the median day's volume is 82% of the permitted volume" in _tnp
+      and "the largest day's 99.8%" in _tnp and "100% of the permitted pressure on every day it gave one" in _tnp and "spare" not in _tnp
+      and "above it" not in _tnp,
+      f"the nearest well's figures are set against its UIC permit, a largest day just under the limit reading 99.8%, not 100% ({_tnp})")
+_tnp2 = _tni.against_permit({"permit_match": "api", "permit_active": 1, "permit_bbl_day": 20000.0, "permit_psi": 3600.0, "days": 5,
+                             "days_with_volume": 0, "psi_days": 5, "psi_median": 900.0, "psi_max": 4500.0, "days_over_permit_psi": 1}) or ""
+_tnp3 = _tni.against_permit({"permit_match": "uic", "permit_active": 0, "permit_bbl_day": 10000.0, "days": 204, "days_with_volume": 204,
+                             "bbl_median": 9650.5, "bbl_max": 15000.0, "days_over_permit_bbl": 53}) or ""
+check("(matched by its API number)" in _tnp2 and "20,000 bbl a day, 3,600 psi at the surface" in _tnp2
+      and "the median daily maximum pressure is 25% of the permitted pressure and the largest 125%, the only day of 5 above it" in _tnp2
+      and "volume is" not in _tnp2 and "the largest day's 150%, on 53 of 204 days above it" in _tnp3 and "a permit the records mark not active" in _tnp3,
+      "  a largest figure above the limit says on how many days, so one entry is not read as the well's working level")
+check(_uic.permit("00012607") is None and (_uic.permit("000012607") or ({},))[0].get("api") == "00302214"
+      and (_uic.permit("00012607", "4203332638") or ({}, None))[1] == "api",
+      "  a UIC number a digit short is matched by its API number, never padded into the different well the padded number names")
+check(_tni.against_permit({"uic": "999999999", "days": 3, "psi_max": 1.0}) is None and _tni._pct(1, 100000) == "under 0.1%"
+      and _tni._pct(29948, 30000) == "99.8%" and _tni._pct(30060, 30000) == "100.2%" and _tni._pct(2450, 2450) == "100%"
+      and _tni._pct(1, 300) == "0.3%",
+      "  no permit, no comparison; a share never rounds to the limit, or to nothing, when it is neither")
+_tnpm = _tnm.get("permits") or {}
+check(_tnpm.get("uic", 0) + _tnpm.get("api", 0) + _tnpm.get("unmatched", 0) == len(_tnw) and _tnpm.get("uic", 0) > 1000
+      and "never padded" in _tnpm.get("rule", "") and "never spare capacity" in _tnl
+      and "the permit from the Railroad Commission's UIC records" in _tnl and "; set against its UIC permit" in _tnl,
+      f"  the store joins every TexNet well it can ({_tnpm.get('uic')} by UIC number, {_tnpm.get('api')} by API), and the line credits "
+      "the permit and says a report against a limit is never spare capacity")
 
 # ---------------------------------------------------------------- golden parcels: the oilfield rows at five places, checked by hand
 # Next-steps step 8: five parcel records whose twelve oilfield rows were read against their source records by hand

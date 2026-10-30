@@ -38,19 +38,53 @@ DAYS_PER_MONTH = 365.25 / 12
 
 
 @functools.lru_cache(maxsize=1)
-def _load():
-    """(meta, located wells as dicts, grid); ({}, [], {}) without the store."""
+def _rows():
+    """(meta, every UIC record as a dict, located or not); ({}, []) without the store."""
     if not os.path.exists(PATH):
-        return {}, [], {}
+        return {}, []
     with gzip.open(PATH, "rt", encoding="utf-8") as fh:
         d = json.load(fh) or {}
-    rows = [dict(zip(KEYS, r)) for r in d.get("wells") or []]
+    return d.get("meta") or {}, [dict(zip(KEYS, r)) for r in d.get("wells") or []]
+
+
+@functools.lru_cache(maxsize=1)
+def _load():
+    """(meta, located wells as dicts, grid); ({}, [], {}) without the store."""
+    m, rows = _rows()
+    if not m and not rows:
+        return {}, [], {}
     located = [r for r in rows if r["lat"] is not None and r["lon"] is not None]
-    return d.get("meta") or {}, located, grid(located)
+    return m, located, grid(located)
+
+
+@functools.lru_cache(maxsize=1)
+def _numbers():
+    """The records by UIC number, and by API number where exactly one record carries it."""
+    _m, rows = _rows()
+    by_api = {}
+    for r in rows:
+        if r["api"]:
+            by_api.setdefault(r["api"], []).append(r)
+    return {r["uic"]: r for r in rows}, {a: rs[0] for a, rs in by_api.items() if len(rs) == 1}
 
 
 def reload() -> None:
+    _rows.cache_clear()
     _load.cache_clear()
+    _numbers.cache_clear()
+
+
+def permit(uic_no=None, api10=None) -> tuple[dict, str] | None:
+    """A disposal well's record in the Commission's UIC tables, with how it was found: by its UIC number exactly as given,
+    else by its ten-digit API number when exactly one record carries it. Never padded: TexNet gives one well's number a
+    digit short, and the zero-padded number is a different well in another county."""
+    by_uic, by_api = _numbers()
+    if uic_no and uic_no in by_uic:
+        return by_uic[uic_no], "uic"
+    a = str(api10 or "")
+    if len(a) == 10 and a[2:] in by_api:
+        return by_api[a[2:]], "api"
+    return None
 
 
 def meta() -> dict:

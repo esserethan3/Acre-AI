@@ -2827,10 +2827,16 @@ def daily_injection_line(r: dict) -> str | None:
     in the last twelve full months and with a volume, the barrels in all; the
     nearest one's days, barrels, median and largest daily volume, daily
     maximum pressure and how its median moved from the first half of the
-    window to the second, summarized on TexNet's server. What operators
-    reported, which TexNet does not verify — not a capacity or a permit, and
-    only the wells RRC's December 2023 notice brings in report there. Silent
-    where none lies within 5 mi."""
+    window to the second, summarized on TexNet's server; then those figures
+    set against the well's UIC permit in the Commission's records, joined
+    when the store is built (uic.permit over data/water/uic_wells.json.gz, by
+    UIC number, else API number): the median and largest daily volume against
+    the daily volume it allows, the median and largest daily maximum pressure
+    against the surface pressure it allows, and where the largest went above
+    a limit, on how many days. What operators reported, which TexNet does not
+    verify — not a capacity or a permit, a ratio to a permitted limit and
+    never spare capacity, and only the wells RRC's December 2023 notice
+    brings in report there. Silent where none lies within 5 mi."""
     return texnetinjection.clause(r.get("location.lat"), r.get("location.lon"))
 
 

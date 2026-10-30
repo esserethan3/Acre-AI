@@ -40,7 +40,7 @@ The calls the round-2 plan (`oilfield-water-next-steps-2`, its section 3) asked 
 | oilfield water quality (`oilfield_water_quality`) | `platform/etl/oilfieldquality.py` | groundwater contamination cases the Railroad Commission reported within 1 and 2 mi, counted by the brine and hydrocarbon words in what was found; TCEQ-mapped outfalls within 5 mi whose ICIS-NPDES record carries an oil and gas SIC code (1311, 1381, 1382, 1389) | neither is near and the county holds neither |
 | brackish band (`brackish_band`) | `platform/etl/brackishband.py` | TWDB's slightly and moderately saline classes (1,000–9,999 mg/L): the band in the zone ladders within 5 mi with its depth and unit, the nearest laboratory analysis and log-interpreted TDS in it (kept apart by name), and a designated BGPZ under the centroid | BRACS holds nothing within 5 mi |
 | disposal wells (`disposal_wells`, extended) | `platform/etl/uic.py` | the Commission's UIC records for the disposal wells within 5 mi: how many W-14 and H-1, how many active and reporting, the barrels reported in the H-10 window, and the nearest active well's permitted bbl/day, psi and interval beside what it reported — the ratio named a report against a permit, never spare capacity; and the pressure and fracture gradients those wells' latest bottom-hole pressure and step-rate tests measured | no disposal well within 5 mi |
-| daily injection (`daily_injection`) | `platform/etl/texnetinjection.py` | the disposal wells within 5 mi that report daily volume and pressure to the Railroad Commission through TexNet (`data/water/texnet_injection.json.gz`, `build_texnet_injection.py`): how many reported in the last twelve full months and with a volume, the barrels in all; the nearest one's days, barrels, median and largest daily volume, its daily maximum pressure and how that median moved between the window's halves — what operators reported, which TexNet does not verify, and only the wells RRC's December 2023 notice brings in | no TexNet well within 5 mi |
+| daily injection (`daily_injection`) | `platform/etl/texnetinjection.py` | the disposal wells within 5 mi that report daily volume and pressure to the Railroad Commission through TexNet (`data/water/texnet_injection.json.gz`, `build_texnet_injection.py`): how many reported in the last twelve full months and with a volume, the barrels in all; the nearest one's days, barrels, median and largest daily volume, its daily maximum pressure and how that median moved between the window's halves; then those figures set against the well's UIC permit in the Commission's records (`uic.permit`, by UIC number, else API number): the median and largest daily volume against the daily volume it allows, the median and largest daily maximum pressure against the surface pressure it allows — what operators reported, which TexNet does not verify, a ratio to a permitted limit and never spare capacity, and only the wells RRC's December 2023 notice brings in | no TexNet well within 5 mi |
 | earthquakes (`seismicity`) | `platform/etl/seismicity.py` | earthquakes ComCat locates within 25 km (TexNet among its contributors): how many, how many since 2017, the largest and latest, how many of M3 or more, the nearest M3+ within 100 km; an absence is said | no point |
 | oil and gas wellbores (`oil_gas_wellbores`) | `platform/etl/wellbores.py` | the Commission's mapped bottom spots within ½ and 1 mi, how many carry a W-3 plugging record, casing on file (and a top of cement) or neither, how many were mapped with no API number, and the nearest one's total depth | none within 1 mi |
 | usable-water bound (`usable_water_bound`) | `platform/etl/surfacecasing.py` | the surface-casing shoes of the oil and gas wells completed since 2014 within 2 mi (`data/water/surface_casing.json.gz`): how many and when, the median shoe with the middle 80% and the range, the nearest, and Statewide Rule 13's reading — the protection depth between shoe − 200 ft and the shoe for the median well, no deeper than the shallowest shoe where it stands, and a note when the shoes span more than the rule's 200 ft; worded as "a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination" | no well completed since 2014 with a readable surface string lies within 2 mi |
@@ -173,7 +173,7 @@ districts' own rules and the export fee are held whatever a refresh brings.
 | McMullen County, Tilden (28.46, −98.55) | the export fee McMullen GCD's rules state | Rule 20(l): $0.025 per thousand gallons transported; UIC 000104698; APIs 42-311-35240 and 42-311-35782; TWDB report 286703; USGS sample 93801 |
 | Martin County, Stanton (32.13, −101.79) | between the Gardendale and Stanton areas, under Permian Basin UWCD (this test only: Martin County work stays paused) | UIC 000102607 (519,336 bbl); APIs 42-317-32597 and 42-317-40011; TWDB report 250378; WQ0005505000 (25.7 mi); ComCat's M4.6 of 2021-12-28; USGS samples 95253, 95496, 95590 and 191; both areas' rings |
 
-The thirteenth row, daily injection, came with TexNet's store. At Orla, Gardendale and Tilden it was checked against TexNet's own export of the daily rows for the nearest reporting well (UIC 000124914, 000126970 and 000097720), recomputed apart from the summary TexNet's server returns. Days, barrels, medians, maxima, both half-window pressure medians and the last day all agree. At Stanton the row is rendered and held to its text but not read by hand, since Martin County work is paused beyond this test; at Fort Stockton no TexNet well lies within 5 mi.
+The thirteenth row, daily injection, came with TexNet's store. At Orla, Gardendale and Tilden it was checked against TexNet's own export of the daily rows for the nearest reporting well (UIC 000124914, 000126970 and 000097720), recomputed apart from the summary TexNet's server returns. Days, barrels, medians, maxima, both half-window pressure medians and the last day all agree. At Stanton it was checked the same way on 2026-10-30 (UIC 000117418), under the Stanton golden-parcel exception Ethan confirmed in round 2; at Fort Stockton no TexNet well lies within 5 mi, and the row is held silent there.
 
 The sources were the Railroad Commission's UIC, H-10, wellbore, plugging and casing tables on the Texas Open Data Portal,
 TWDB's well-report service, TCEQ's pending-applications page (unchanged since the store's read, by its hash) and the
@@ -191,8 +191,9 @@ latest and nearest event matched. Four defects were found and fixed:
 - **An undated sample.** Fort Stockton's nearest USGS sample has no date in the database. The row left the date out
   silently; it now says the sample is undated.
 
-Read against the held store only, not a source: oilfield demand (TWDB's estimates as built), oilfield water quality (the
-groundwater-protection case list and the ICIS-NPDES codes) and the brackish band at Fort Stockton and Tilden.
+The three row types read only against the held store in round 1 (oilfield demand, oilfield water quality, and the
+brackish band at Fort Stockton and Tilden) were read against their sources in round 2 (step 16, below). Every one of
+the thirteen rows has now been checked against its source at all five parcels.
 
 ## The oilfield lens and the oilfield presentation (next-steps step 12)
 
@@ -310,6 +311,128 @@ The first run stopped on two pieces of bookkeeping, both fixed and recorded here
 - The gaps inventory had to be rebuilt with `--carry-absent-from` the last full build. This machine lacks the 191 MB
   well register (`data/wells/wells.json`, gitignored), and a plain rebuild drops its row.
 
+## Round 2, step 16: BRACS refreshed, and every golden row read against its source (2026-10-30)
+
+**The BRACS Access database is current.** TWDB's database page says "the date of the last update is embedded in the
+filename", so the release is 2025-01-27, the date in `dbBracs_Public_01272025.zip`. The served file is 126,941,515 bytes
+with sha256 `8d7b20fc4d2c56b6…`. Its server date (Last-Modified), its `.accdb` member and its ETag carry 2026-01-27,
+the date read in September. Rebuilt from today's file, `bracs.json` is identical to the store held, all 8,269 wells, so
+it is unchanged. No earlier hash was kept to compare. This one is recorded in `freshness.yaml` for the next read.
+
+**The GIS layers, re-issued 2026-10-28, were re-read** into `bracs_geology.json`. Against the 2026-07-29 release (Texas
+rows):
+
+| Layer | July 2026 | October 2026 |
+|---|---:|---:|
+| Wells | 86,582 | 86,724 |
+| Stratigraphic picks (on wells) | 106,707 (31,524) | 106,959 (31,638) |
+| Lithologic picks (on wells) | 453,858 (21,674) | 456,126 (21,737) |
+| Log-interpreted TDS | 49,101 | 49,101 |
+| Laboratory analyses (on wells) | 4,153 (2,678) | 4,173 (2,681) |
+| Wells with a geophysical log | 86,437 | 51,142 |
+
+- **The drop in logs is not a loss.** In July, 35,399 wells, mostly water wells, had only a link to TWDB's "no log"
+  notice (`TWDB_NoLogMessage.pdf`), and the store counted them as wells with a log. October drops all but one. Real log
+  references rose from 51,038 to 51,141. The builder now refuses a link to that notice and counts the refusals. No row
+  reads the log references.
+- **No new production zones.** The zone file TWDB serves today rebuilds to the same 35 zones as `bgpz.json`. The four
+  Southern Trinity zones designated 2026-09-10 are still the newest. That file is no longer nested in the stratigraphic
+  picks zip. TWDB serves it at `doc/BGPZ_20260910_GIS.zip`, but the GIS page does not link it.
+
+**The refresh flagged the five brackish-band rows.** Each changed only its read date. They were then read against TWDB's
+own records with a reader written apart from the builders:
+- zones by depth from the Access tables (`tblWell_Geology` with `tblWell_Location`);
+- laboratory analyses and log-interpreted TDS from the October layers' own attribute tables.
+
+| Parcel | Checked against TWDB's records |
+|---|---|
+| Orla | zone well 64971 at 1.08 mi, slightly saline 735–743 ft (Rustler); 12 of 12 analyses within 5 mi in the band, nearest 6,580 mg/L at 0.68 mi; the one log figure, 2,690 mg/L at 739 ft |
+| Fort Stockton | zone wells 64962 (1.33 mi, 1,339–1,346 ft) and 64987 (4.33 mi, 1,387–1,450 ft), median top 1,363 ft; 65 of 65 log figures in the band, nearest 4,574 mg/L at 1,342 ft; no analysis within 5 mi |
+| Tilden | four zone wells, nearest 59160 at 2.58 mi (4,195–4,284 ft), median top 3,897 ft (1,872–4,195); the one analysis, 974 mg/L, outside the band; 1 of 5 log figures in it, 2,198 mg/L at 5,025 ft |
+| Gardendale, Stanton | nothing within 5 mi, so the row is silent, and held silent |
+
+**Oilfield demand at all five parcels**, against TWDB's own products:
+- **The pumpage report,** exported for every year from 1980 and 1984 to 2024. Each 2024 and 2014 mining figure matches
+  by aquifer, and each peak named is the largest year: Ector 1991, Pecos 1984, McMullen 2014, Martin 2019. Reeves peaked
+  in 2024 itself, so its row names none.
+- **The 2027 State Water Plan workbook** matches every mining demand and need. Ector's is two basin splits that sum to
+  the row's 2,061 and 687; Martin's needs are 144 and 259 acre-ft.
+- **The 2024 water use survey** matches at four counties. At Ector it did not: TWDB's report gives mining 3,638 acre-ft
+  with 2,655 reuse, where the store's September read gave 5,495 and 4,508. TWDB revised 79 county-years of the survey
+  between the two reads (2015–2024, Midland's 2024 mining among them) and 25 county-aquifer-years of pumpage (none in
+  the five counties). Both stores were re-read, and Ector's row now gives the revised figure.
+- **The planning dashboard's workbook** behind `water_use.json` is unchanged since 2026-09-01. TWDB's two products now
+  differ for the revised counties, and each line names its own source.
+
+**Oilfield water quality at all five parcels**, against TCEQ's contamination viewer (active and inactive cases as of
+2023) and outfall layer, and EPA ECHO's facility reports:
+- The Railroad Commission's cases per county are 1, 11, 9 and 9 in Reeves, Ector, Pecos and Martin, and none in McMullen.
+  The nearest is 7.3 to 36.8 mi away, so "none within 2 mi" holds at every parcel.
+- Six TCEQ-mapped outfalls lie within 5 mi, five near Orla and one near Tilden. Three carry SIC 4952 (sewerage). The
+  other three are the pending produced-water applications near Orla, which carry no SIC code at all. None carries an oil
+  and gas code.
+- The pending applications cannot show on this row. The produced-water permits row is where they appear.
+- The plan named "the USGS produced-water samples" for this row, but they belong to the produced-water chemistry row,
+  checked in round 1.
+
+**Stanton's daily-injection row** matches TexNet's export for UIC 000117418 on every figure, under the Stanton exception:
+- 304 days to 2026-07-31, 271 with a volume, 1,227,339 bbl;
+- median 3,367 and largest 13,865 bbl a day;
+- pressure 1,470 and 2,162 psig, with half medians 955 → 1,594;
+- distance 1.07 mi.
+
+Each fact is in `golden/oilfield_parcels.json` with the source it was checked against. Four silences are held:
+- the brackish band at Gardendale and Stanton;
+- daily injection at Fort Stockton;
+- oilfield water quality at Tilden.
+
+## Round 2, step 18: daily injection against the permit (2026-10-30)
+
+When `build_texnet_injection.py` builds the store, it joins TexNet's wells to the Railroad Commission's UIC records
+(`uic.permit` over `uic_wells.json.gz`):
+- **1,096 of 1,097 by UIC number**, and TexNet and RRC agree on every one's API number. TexNet's own `TotalBPDMax` equals
+  the permit's daily volume for all 1,096.
+- **The last by API number.** TexNet gives its UIC number as `00012607`, a digit short of RRC's `000126073`. The
+  zero-padded `000012607` is a different well, plugged in 1986 in Andrews County, so numbers are never padded, and a test
+  holds to that.
+
+For the nearest reporting well, the row now sets two of its reported figures against its permit:
+- the median and largest daily volume against the daily volume the permit allows;
+- the median and largest daily maximum pressure against the surface pressure it allows (just one figure where every day
+  reported the same).
+
+The row words these as "a reported figure against a permitted limit, never spare capacity", and credits the permit to the
+Commission's UIC records. A share never rounds to the limit when it is not the limit: 29,948 of 30,000 bbl reads 99.8%,
+not 100%.
+
+**Why the row counts the days above a limit.** Across the store:
+- 106 of the 739 wells with a volume have a largest day above their permitted daily volume. Some are twenty times over,
+  and one has a median above it.
+- 93 have a largest daily maximum pressure above the permitted surface pressure.
+
+Some of that is injection, but much looks like entry error. One Yoakum County well's only day over is exactly 32,768 bbl
+(2¹⁵, the number a capped 16-bit field produces). Every other day it reported 12,911 bbl or less.
+
+So for each well whose largest figure went above a limit, the builder has TexNet's server count the days that did, and the
+row says so: "the largest day's 131%, the only day of 295 above it". Of the 106, 35 have exactly one such day and the most
+has 53 of 204. The row states the count, never a verdict; TexNet does not verify what operators report.
+
+At the golden parcels, each permit was checked against RRC's own dataset on the Texas Open Data Portal (`givw-z9t4`, rows
+updated 2026-10-27), and each figure against TexNet's export:
+
+| Parcel | Permit | Volume, median / largest | Pressure, median / largest |
+|---|---|---|---|
+| Orla, UIC 000124914 | 30,000 bbl/day, 2,450 psi | 82% / 99.8% | 100% on every day reported |
+| Gardendale, UIC 000126970 | 20,000 bbl/day, 2,455 psi | 7% / 11% | 41% / 48% |
+| Tilden, UIC 000097720 | 1,640 bbl/day, 2,925 psi | zero volume on all 365 days | 90% / 124%, the only day of 363 above it |
+| Stanton, UIC 000117418 | 30,000 bbl/day, 5,525 psi | 11% / 46% | 27% / 39% |
+
+**Tilden's 124% is one day.** On 2026-02-06 the well reported 3,638 psig. Every other day it reported 2,712 psig or less,
+93% of the permitted pressure. Nothing here is a finding of a violation.
+
+The store was rebuilt on 2026-10-30 for the join. Every field it held before is unchanged, so every figure checked on
+2026-10-29 still stands.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -324,10 +447,6 @@ The first run stopped on two pieces of bookkeeping, both fixed and recorded here
   Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); FracFocus
   once its zip is downloaded in a browser or on the VM and `build_fracfocus.py` is run; TCEQ's land-application permits once its SB 1145 rules take
   effect. The large pulls suit the `acre-work` VM (`platform/docs/google-cloud.md`) once it is connected.
-- **BRACS dates.** The Access database is labelled by the date in its file name (01272025), while the file TWDB serves
-  was last modified 2026-01-27; TWDB's page states neither. TWDB re-issued the BRACS GIS layers on 2026-10-28, after the
-  store's read of 2026-09-21 (the two records the golden check read are unchanged), so `bracs_geology.json` is due a
-  re-read.
 - **The lens's demand part** is thin until FracFocus's download is placed and RRC's permits and spud dates are built;
   it says so in its own not-held lines.
 

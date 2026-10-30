@@ -2,9 +2,9 @@
 what the rock is, and what the water in it was measured or interpreted to be.
 
 Read at render time from data/water/bracs_geology.json (build_bracs_gis.py),
-which holds TWDB's BRACS GIS point release of 2026-07-29: 86,582 Texas wells,
-106,707 stratigraphic picks, 453,858 lithologic picks, 49,101 TDS figures
-calculated from geophysical logs and 4,153 laboratory analyses.
+which holds TWDB's BRACS GIS point release of 2026-10-28: 86,724 Texas wells,
+106,959 stratigraphic picks, 456,126 lithologic picks, 49,101 TDS figures
+calculated from geophysical logs and 4,173 laboratory analyses.
 
 THREE KINDS OF EVIDENCE, NEVER MIXED. A parcel report that shows a salinity
 number is useless unless the reader can tell what kind of number it is:

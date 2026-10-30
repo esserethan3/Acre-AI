@@ -26,6 +26,14 @@ with one, the median and largest daily maximum pressure, the median daily maximu
 and the last day reported. Not read: operator, lease name, lease number, well number. A well whose point lies more than
 a mile outside the county TexNet gives it is kept and flagged, and never measured from.
 
+AGAINST THE PERMIT. Each well is joined to its UIC permit in the Commission's records (platform/etl/uic.py over
+data/water/uic_wells.json.gz): by its UIC number as TexNet gives it, else by its API number, never padded — TexNet gives
+one well's number a digit short, and the padded number is a different well. The permit's daily volume and surface
+pressure are kept beside the well, and for a well whose largest day went above either, TexNet's server counts the days
+that did. Read 2026-10-30, 106 of the 739 wells with a volume had a largest day above the permitted volume, some by
+twenty times and one with its median above it, which a day's injection is unlikely to be and an entry error can be: a
+count of the days says which it looks like, without this store deciding.
+
 WHAT IT IS NOT. What operators reported injecting on those days: not a capacity, not a permit, and not verified by TexNet.
 """
 from __future__ import annotations
@@ -57,7 +65,8 @@ NOT_READ = ("LeaseName", "LeaseNumber", "WellNumber", "OperatorId")
 FIELDS = ["well_id", "uic", "api10", "uic_type", "county", "district", "lat", "lon", "top_ft", "base_ft", "msip_psig",
           "total_bpd_max", "formation", "recent_top_ft", "recent_base_ft", "first_day", "last_day", "rows",
           "days", "days_with_volume", "bbl", "bbl_median", "bbl_max", "psi_median", "psi_max", "psi_median_first_half",
-          "psi_median_last_half", "window_last_day", "off_county_mi"]
+          "psi_median_last_half", "window_last_day", "off_county_mi", "psi_days", "permit_match", "permit_active",
+          "permit_bbl_day", "permit_psi", "days_over_permit_bbl", "days_over_permit_psi"]
 
 
 def _context() -> ssl.SSLContext:
@@ -142,6 +151,38 @@ def _stats(ctx, where: str, stats: list[tuple]) -> dict[int, dict]:
     return {int(r["WellId"]): r for r in rows if r.get("WellId") is not None}
 
 
+def _count(ctx, where: str) -> int:
+    """The daily rows matching a where clause, counted on the server."""
+    return int(_query(1, ctx, where=where, returnCountOnly="true").get("count") or 0)
+
+
+def permits(wells: list[dict], ctx, a: _dt.date, b: _dt.date) -> dict:
+    """Each well's UIC permit beside it (uic.permit), and for a well whose largest day went above the permitted daily
+    volume or surface pressure, the days in the window that did, counted on TexNet's server. Returns the join's tally."""
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    import uic                                                             # noqa: E402  (platform/etl)
+    tally = {"uic": 0, "api": 0, "unmatched": 0, "over_bbl_wells": 0, "over_psi_wells": 0}
+    for w in wells:
+        hit = uic.permit(w["uic"], w["api10"])
+        p, how = hit if hit else ({}, None)
+        tally[how or "unmatched"] += 1
+        w["permit_match"] = how
+        w["permit_active"] = (1 if p.get("active") and not p.get("plugged") else 0) if hit else None
+        w["permit_bbl_day"] = _num(p.get("permit_bbl_day")) or None
+        w["permit_psi"] = _num(p.get("permit_psi")) or None
+        w["days_over_permit_bbl"] = w["days_over_permit_psi"] = None
+        if w["permit_bbl_day"] and w["days_with_volume"]:
+            w["days_over_permit_bbl"] = (_count(ctx, _where(a, b, f"WellId = {int(w['well_id'])} AND VolumeInjectedBBL > {w['permit_bbl_day']:g}"))
+                                         if (w["bbl_max"] or 0) > w["permit_bbl_day"] else 0)
+            tally["over_bbl_wells"] += bool(w["days_over_permit_bbl"])
+        if w["permit_psi"] and w["psi_days"]:
+            w["days_over_permit_psi"] = (_count(ctx, _where(a, b, f"WellId = {int(w['well_id'])} AND InjectionPressureMaxPSIG > {w['permit_psi']:g}"))
+                                         if (w["psi_max"] or 0) > w["permit_psi"] else 0)
+            tally["over_psi_wells"] += bool(w["days_over_permit_psi"])
+    tally["uic_read"] = uic.meta().get("retrieved")
+    return tally
+
+
 def place(wells: list[dict]) -> dict:
     """Each well's miles outside the county TexNet names (0.0 inside); None where the county or point is unknown."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -171,7 +212,8 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
                    [("count", "Id", "days"), ("sum", "VolumeInjectedBBL", "bbl"), ("PERCENTILE_CONT", "VolumeInjectedBBL", "bbl_median"),
                     ("max", "VolumeInjectedBBL", "bbl_max")])
     w_psi = _stats(ctx, _where(a, b, "InjectionPressureMaxPSIG > 0"),
-                   [("PERCENTILE_CONT", "InjectionPressureMaxPSIG", "psi_median"), ("max", "InjectionPressureMaxPSIG", "psi_max")])
+                   [("count", "Id", "days"), ("PERCENTILE_CONT", "InjectionPressureMaxPSIG", "psi_median"),
+                    ("max", "InjectionPressureMaxPSIG", "psi_max")])
     w_p1 = _stats(ctx, _where(a, mid, "InjectionPressureMaxPSIG > 0"), [("PERCENTILE_CONT", "InjectionPressureMaxPSIG", "psi_median")])
     w_p2 = _stats(ctx, _where(mid, b, "InjectionPressureMaxPSIG > 0"), [("PERCENTILE_CONT", "InjectionPressureMaxPSIG", "psi_median")])
     wells = []
@@ -192,11 +234,12 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
             "first_day": _day(r.get("FirstInjection")), "last_day": _day(r.get("LastInjection")), "rows": r.get("InjectionCount"),
             "days": al.get("days") or 0, "days_with_volume": vo.get("days") or 0, "bbl": _num(vo.get("bbl")) or 0.0,
             "bbl_median": _num(vo.get("bbl_median")), "bbl_max": _num(vo.get("bbl_max")),
-            "psi_median": _num(ps.get("psi_median")), "psi_max": _num(ps.get("psi_max")),
+            "psi_median": _num(ps.get("psi_median")), "psi_max": _num(ps.get("psi_max")), "psi_days": ps.get("days") or 0,
             "psi_median_first_half": _num((w_p1.get(i) or {}).get("psi_median")),
             "psi_median_last_half": _num((w_p2.get(i) or {}).get("psi_median")),
             "window_last_day": _day(al.get("last_day"))})
     placed = place(wells)
+    joined = permits(wells, ctx, a, b)
     unmatched = sorted(set(w_all) - {w["well_id"] for w in wells})
     meta = {
         "version": "texnet-injection-1",
@@ -209,6 +252,10 @@ def build(months: int = 12, today: _dt.date | None = None) -> dict:
         "wells_injecting_in_window": sum(1 for w in wells if w["days_with_volume"]),
         "bbl_in_window": round(sum(w["bbl"] for w in wells)),
         "rows_for_unlisted_wells": len(unmatched), "placement": placed,
+        "permits": {**joined, "source": "the Railroad Commission's UIC records (data/water/uic_wells.json.gz)",
+                    "rule": "by UIC number as TexNet gives it, else by API number where one UIC record carries it; never padded",
+                    "days_over": ("counted on TexNet's server, for a well whose largest day went above its permitted daily "
+                                  "volume or surface pressure: the days in the window above the limit")},
         "statistics": ("summarized per well on TexNet's server: days reported, days with a volume above zero, barrels in "
                        "all, the median (PERCENTILE_CONT 0.5) and largest daily volume on the days with one; the median and "
                        "largest daily maximum pressure on days with one above zero, and that median in each half of the window"),

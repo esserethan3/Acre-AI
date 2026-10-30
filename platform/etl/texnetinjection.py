@@ -6,8 +6,16 @@ pressure to the Railroad Commission through TexNet, read at render time.
              window and with a volume, the barrels in all; then the nearest: its days reported and with a volume, the
              barrels, the median and largest daily volume, the median and largest daily maximum pressure, how that median
              moved from the first half of the window to the second, and its last day reported
+    permit   the nearest well's UIC permit in the Railroad Commission's records, joined at build time (uic.permit over
+             data/water/uic_wells.json.gz): the median and largest daily volume against the daily volume it allows, the
+             median and largest daily maximum pressure against the surface pressure it allows, and where the largest went
+             above a limit, the days that did, counted on TexNet's server
 
 WHERE A WELL IS. Only a well whose point lies inside, or within a mile of, the county TexNet gives it is measured from.
+
+AGAINST THE PERMIT. At build time TexNet's wells join the Commission's UIC records by UIC number as TexNet gives it,
+else by API number (read 2026-10-30: 1,096 of the 1,097 by number, every one agreeing on its API; the last one by API,
+its number a digit short in TexNet). A ratio is a reported figure set against a permitted limit, never spare capacity.
 
 WHAT A REPORT IS NOT. What the operator reported injecting on those days — TexNet "is unable to verify the accuracy" of
 it: not a capacity, not a permit and not a finding about the parcel's groundwater. Since RRC's notice of December 19,
@@ -107,6 +115,54 @@ def _halves(m: dict) -> tuple[str, str] | None:
     return span(a, last1), span(mid, b)
 
 
+def _pct(x, of) -> str:
+    """x as a share of a permitted limit, whole percent with halves up; a tenth more where the whole percent would read
+    as exactly the limit or nothing without being either (29,948 of 30,000 bbl is 99.8%, not 100%)."""
+    p = Decimal(str(x)) * 100 / Decimal(str(of))
+    if p == 100:
+        return "100%"
+    if 0 < p < Decimal("0.05"):
+        return "under 0.1%"
+    q = p.quantize(Decimal(1), rounding=ROUND_HALF_UP)
+    if q in (0, 100):
+        return f"{p.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)}%"
+    return f"{int(q):,}%"
+
+
+def _over(n, of) -> str:
+    """', the only day of 295 above it' / ', on 40 of 295 days above it' / ''."""
+    if not n:
+        return ""
+    return f", the only day of {of:,} above it" if n == 1 else f", on {n:,} of {of:,} days above it"
+
+
+def against_permit(w: dict) -> str | None:
+    """The nearest well's reported figures set against its UIC permit, as the build joined them (build_texnet_injection
+    .permits over uic.permit): the median and largest daily volume against the daily volume it allows, the median and
+    largest daily maximum pressure against the surface pressure it allows, and where the largest went above a limit, on how
+    many days. None where no permit was found or the well gave neither figure."""
+    pb, pp = w.get("permit_bbl_day"), w.get("permit_psi")
+    vol = bool(pb and w.get("days_with_volume") and w.get("bbl_median") is not None)
+    psi = bool(pp and w.get("psi_max") is not None)
+    if not w.get("permit_match") or not (vol or psi):
+        return None
+    limits = ([f"{_n(pb)} bbl a day"] if pb else []) + ([f"{_n(pp)} psi at the surface"] if pp else [])
+    said = []
+    if vol:
+        said.append(f"the median day's volume is {_pct(w['bbl_median'], pb)} of the permitted volume and the largest day's "
+                    f"{_pct(w['bbl_max'], pb)}" + _over(w.get("days_over_permit_bbl"), w.get("days_with_volume") or 0))
+    if psi and (w.get("psi_median") is None or _n(w["psi_median"]) == _n(w["psi_max"])):
+        said.append(f"the daily maximum pressure is {_pct(w['psi_max'], pp)} of the permitted pressure"
+                    + (" on every day it gave one" if w.get("psi_median") is not None else ""))
+    elif psi:
+        # the median beside the largest, and the days above: one day's spike is not the well's working pressure
+        said.append(f"the median daily maximum pressure is {_pct(w['psi_median'], pp)} of the permitted pressure and the "
+                    f"largest {_pct(w['psi_max'], pp)}" + _over(w.get("days_over_permit_psi"), w.get("psi_days") or 0))
+    return ("set against its UIC permit in the Commission's records" + (" (matched by its API number)" if w["permit_match"] == "api" else "")
+            + (", a permit the records mark not active" if w.get("permit_active") == 0 else "")
+            + f" — {', '.join(limits)} — " + ", and ".join(said))
+
+
 def clause(lat, lon) -> str | None:
     m = meta()
     if not m or lat is None or lon is None:
@@ -138,9 +194,15 @@ def clause(lat, lon) -> str | None:
             h, p1, p2 = _halves(m), w.get("psi_median_first_half"), w.get("psi_median_last_half")
             if h and p1 is not None and p2 is not None and _n(p1) != _n(p2):
                 nb += f", its median moving from {_n(p1)} psig ({h[0]}) to {_n(p2)} ({h[1]})"
+    lim = against_permit(w) if w.get("days") else None
+    if lim:
+        nb += "; " + lim
     bits.append(nb)
-    return ("daily injection (TexNet): " + "; ".join(bits)
-            + f" (TexNet Injection Volume Reporting Tool, summarized on TexNet's server, read {m.get('retrieved') or 'undated'})"
-            " — what the operators reported, which TexNet does not verify: not a capacity or a permit; only the wells RRC's "
-            "December 2023 notice brings in report here, so a well missing from TexNet is not a well that does not inject; and "
-            "nearness is not a finding about the parcel's groundwater")
+    src = f"TexNet Injection Volume Reporting Tool, summarized on TexNet's server, read {m.get('retrieved') or 'undated'}"
+    if lim:
+        src += f"; the permit from the Railroad Commission's UIC records, read {(m.get('permits') or {}).get('uic_read') or 'undated'}"
+    return ("daily injection (TexNet): " + "; ".join(bits) + f" ({src})"
+            " — what the operators reported, which TexNet does not verify: not a capacity or a permit"
+            + ("; set against the permit, a reported figure against a permitted limit, never spare capacity" if lim else "")
+            + "; only the wells RRC's December 2023 notice brings in report here, so a well missing from TexNet is not a well "
+            "that does not inject; and nearness is not a finding about the parcel's groundwater")

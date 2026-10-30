@@ -8,9 +8,12 @@
 # gets the smoke job: the fast suites, a few minutes in all. The full suite,
 # the ETL transform suite's 7,000-odd checks among them, runs on every push to
 # main, nightly, and on demand (Actions -> tests -> Run workflow, on any
-# branch). A commit that touches only Markdown or docs/ starts neither; a data
-# commit still starts the smoke job, because the suites read the committed
-# stores. A newer push to the same pull request cancels the run still going.
+# branch). A push to main that touches only Markdown or docs/ starts nothing;
+# data files are never filtered out, because the suites read the committed
+# stores. A pull request is filtered on its whole diff from the base branch,
+# not on its latest push, so once it touches code every push to it starts the
+# smoke job, a docs-only push included. A newer push to the same pull request
+# cancels the run still going.
 # Both jobs run on GitHub's ubuntu-24.04 runners, within Ethan's Actions budget.
 # The self-hosted runner once planned for the acre-work VM was dropped on
 # 2026-10-30 (oilfield round 3: no Google Cloud), and with it the TESTS_RUNNER

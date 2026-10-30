@@ -325,7 +325,8 @@ The round-2 plan asked for seven points to be confirmed or fixed.
 7. **The CI trim.** It has been in `tests.yml` since round-1 step 2, and now carries the golden check:
    - the smoke job runs on pull requests;
    - the full suites run on pushes to main, nightly at 09:23 UTC, and on demand;
-   - a commit touching only Markdown or `docs/` starts neither;
+   - a push to main touching only Markdown or `docs/` starts nothing. A pull request is filtered on its whole diff from
+     `main`, so every push to PR #2 starts the smoke job, a docs-only push included (step 24, below);
    - the runner came from the repository variable `TESTS_RUNNER` (dropped in round 3, with the self-hosted runner: both jobs run on GitHub's ubuntu-24.04).
 
    Jobs still cannot start until the account's Actions budget is set (the round-2 decision above).
@@ -689,6 +690,9 @@ written apart from it.
   - But the default branch, `main`, holds only its initial README. So no nightly run has ever fired (none is recorded),
     and "Run workflow" is not offered.
   - Until PR #2 merges, the full suites run only locally, in `platform/checks.sh` before each push.
+  - Every push to PR #2 starts the smoke job, a docs-only push included: GitHub filters a pull request on its whole
+    diff from `main`, not on the latest push. Round 3's first three pushes ran it in 3.0, 3.3 and 3.4 minutes (runs
+    3160–3162, all passed), the third on a commit that changed only this file.
 
 ### 3. FracFocus: the county key, WGS84, and the jobs with no volume
 
@@ -795,13 +799,19 @@ only day of 295 above it. TexNet's daily table, read row by row, bears that out:
 ## Round 3, step 26: scheduled refreshes on GitHub Actions (drafted 2026-10-30, awaiting Ethan)
 
 These are drafted, not committed, as the plan asks: Ethan sees the files and the minutes first.
-- The workflow is `.github/workflows/oilfield-refresh.yml`, with its driver `platform/refresh.sh` and a change check,
-  `platform/bulk/source_check.py`.
-- Each job runs one source's builders, regenerates freshness and county coverage, then runs the freshness and
-  golden-parcel checks.
-- When the source's stores changed, the job opens a pull request against the working branch from `refresh/<source>`, or
-  updates the one already open. The pull request names the golden rows left to re-read by hand. Nothing merges by
-  itself, and a failed builder or check fails the run.
+- The workflow is `.github/workflows/oilfield-refresh.yml`, with its driver `platform/refresh.sh`, a change check,
+  `platform/bulk/source_check.py`, and the change check's record, `data/water/source_checks.json`, declared in
+  `freshness.yaml` as derived.
+- Each job runs one source's builders and regenerates freshness and county coverage. Then come two checks:
+  - the source's own stores refreshed: one still MISSING or STALE fails the run, and other sources' STALE stores are
+    listed, never fatal;
+  - the golden parcels: a row whose store moved is listed to re-read, and a row that differs with its stores unchanged,
+    loses a lasting fact or stops being silent fails the run.
+- When the source's stores changed, the job opens a pull request against the working branch from `refresh/<source>`,
+  or rebuilds that branch and updates the one already open. The pull request names the golden rows left to re-read by
+  hand, and is opened before a failed check fails the run. A refresh branch carrying anyone else's commits is left
+  alone until its pull request merges. Nothing merges by itself.
+- A failed run opens an issue, "Oilfield refresh failing: SOURCE", or comments on the open one.
 
 **Where the schedules can run from.** GitHub fires a schedule only from the default branch, and `main` holds only its
 first README. So Ethan chooses one of two routes:
@@ -835,12 +845,46 @@ Either way:
 - RRC: 5 documents are unchanged. The 2025-05-15 notice has no hash recorded, so the check records today's. The two
   pages' linked documents are recorded as the baseline.
 
-**Minutes.** About 180 a month, about 120 of them the daily earthquake job; about 75 with earthquakes run weekly
-instead.
+**Reviewed after the first drafts were shown (2026-10-30), and fixed in them:**
+1. *Every job would have failed from 2026-11-13.* The freshness check failed the run when any store anywhere was
+   STALE. `drought.json`, the gauge conditions and `reservoirs.json` (7-day rechecks, refreshed outside this workflow)
+   turn STALE on 2026-11-13, and FracFocus, refreshed by hand, once more than 60 days pass after a read. Now only the
+   source's own stores can fail its job.
+2. *A failed golden check passed.* It ran behind `| tee`, and plain `sh` has no `pipefail`. Its status is now kept.
+3. *Each job's second run would have failed.* A shallow, single-branch checkout tracks no `refresh/` branch, so a bare
+   `--force-with-lease` refuses to replace one that exists ("stale info", reproduced). The lease now names the tip read
+   just before the push.
+4. *A re-read pushed to a refresh branch would have been overwritten* by the next run. Such a branch is now left alone,
+   and a failed GitHub API call stops the run instead of reading as "no one else's commits".
+5. *The failure email depended on authorship.* GitHub mails a scheduled run's failure to whoever it counts as the
+   schedule's author, and the commits made in these sessions are authored "Claude". The issue reaches Ethan as the
+   repository's owner.
+6. *The change check's record* needed a freshness declaration, without which `water_freshness.py` refuses to write.
+   Its dates are now `changed_on`, since the file is written only when a result moves. A document with no recorded
+   hash is compared with the hash first seen, and a host that does not answer keeps its last result instead of reading
+   as a change.
+7. *One bad answer from a host read as a revised rulebook.* On a re-run, Llano Estacado UWCD's host answered 7 KB once,
+   with HTTP 200, between full fetches of its 131 KB rulebook. A document now reads as changed only when it opens as
+   its kind (a PDF as a PDF) and two fetches agree on its new hash, and a page's list of documents only when two
+   fetches agree on it. A server built to answer badly on purpose holds the check to that, in eight cases.
+
+The baseline was re-run with all of this: 48 rulebooks the same and Mesa's by hand, and the RRC documents the same. Two
+runs in a row then wrote nothing, so the first scheduled run opens no pull request over a status word.
+
+Tested in a stand-in repository: the real driver with stub builders and checks, a stand-in for `gh`, and shallow
+single-branch clones as `actions/checkout` makes them. Eight cases behaved as intended: a first run, a second, a
+re-read on the branch, after a merge, a failed golden check, the source's own store stale, nothing changed, and the
+GitHub API down.
+
+**Minutes.** About 180 a month for the refresh jobs, about 120 of them the daily earthquake job; about 75 with
+earthquakes run weekly instead. Merging their pull requests adds about 40: about 220 in all, or 115.
 - Each job spends about 3 minutes on checkout, Python and the checks around its builder, and GitHub bills a job by the
   whole minute.
 - Measured on 2026-10-30: the earthquake builder 29 s, TCEQ's 6 s, TexNet's 2 min 45 s, the injection points 1 min 31 s.
 - RRC's larger sets, TWDB's and BRACS's are estimates until their first runs.
+- Merging a refresh pull request into the working branch is a push to PR #2, so it starts PR #2's smoke job: about 3.5
+  minutes, billed as 4. About ten merges a month (the earthquake pull request weekly, the rest as they come) make the
+  40.
 
 **Done when** Ethan approves the files and the route to `main`, each job has run once and passed, and this table is
 the schedule.
@@ -851,10 +895,10 @@ the schedule.
 |---|---|
 | FracFocus built from the real download and hand-checked | Done in round 2; its county rule and no-volume wording re-checked at all eight parcels in round 3 |
 | §7's permits in, or declined with a reason | Step 27, on Ethan's computer |
-| §9 has a bound or per-well depths | Met by the casing bound, re-read at all eight parcels in step 24; per-well depths if step 27 finds the segment |
+| §9 has a bound or per-well depths | Met by the casing bound, re-read at all eight parcels in step 24. The Full Wellbore file carries per-well depths (`WBFRESH`) and their builder is written (Part B); the store comes in step 27 |
 | BRACS current, and every golden row checked at source | Done (step 24): 112 rows, every figure re-read; the SDR technical tables' next read is due 2026-12-15 |
-| Refreshes scheduled; freshness and golden checks green | Drafted (step 26), awaiting Ethan's approval and the route to `main`; both checks green |
-| CI green on PR #2 | Green through run 3159; this round's push is checked when it runs |
+| Refreshes scheduled; freshness and golden checks green | Drafted (step 26) and revised after review, awaiting Ethan's approval and the route to `main`; both checks green |
+| CI green on PR #2 | Green: runs 3160–3162 passed on this round's pushes |
 | §12 recorded as paused | Done |
 
 ## Round 3, Part B: what RRC's manuals already answer (read 2026-10-30)

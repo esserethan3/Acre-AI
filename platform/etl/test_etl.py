@@ -12318,9 +12318,14 @@ if os.path.exists(_drq):
             _qt = " ".join(_fh.read().split())      # the letters are wrapped at 79 columns; a phrase may break across lines
         _mark = "3. WATER FOR HYDRAULIC FRACTURING" if q["joined_to_permit_register_letter"] else "DISTRICT RECORDS ON WATER FOR HYDRAULIC FRACTURING"
         if not (_qt.count(_mark) == 1 and "§ 36.117(b)(2)" in _qt and "552.2615" in _qt and "{REQUESTER NAME}" in _qt and "NOT SENT" in _qt
-                and q["district"] in _qt and "no provision on such a well was found" in _qt and str(q["rules_read_on"]) in _qt):
+                and q["district"] in _qt and "no provision on such a well was found" in _qt and str(q["rules_read_on"]) in _qt
+                # round 2: the Act reaches records that exist, not answers — the ask names the records, never a yes or no
+                and "existing records that govern a water well supplying water for the hydraulic fracturing" in _qt
+                and "any rule, board order or resolution, written policy or guidance, notice, or permit or registration form" in _qt
+                and " whether " not in " " + _qt.split("existing records that govern", 1)[-1].split("rig drilling an oil or gas well", 1)[0] + " "):
             _oq_bad.append(q["district"])
-    check(not _oq_bad, f"  each letter asks for existing records only, names the rules read and when, asks the estimate first and stays unsent ({_oq_bad[:3]})")
+    check(not _oq_bad, f"  each letter asks for the existing records that govern such a well (the rule, order, policy, notice or form), "
+          f"never a yes or no, names the rules read and when, asks the estimate first and stays unsent ({_oq_bad[:3]})")
     _rq = _drqd.get("rules_questions") or []
     _dvq = next((q for q in _rq if q["district"].startswith("Duval")), None)
     _dvt = " ".join(open(os.path.join(_REPO, _dvq["letter"]), encoding="utf-8").read().split()) if _dvq else ""

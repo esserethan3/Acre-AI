@@ -18,6 +18,18 @@ The four decisions the next-steps plan asked for (its section 4), as answered:
 | The oilfield lens | **Build it after steps 5–8**, kept out of the Readiness Water score | the lens section below |
 | Martin County | **Resumed for the step 8 golden-parcel test at Stanton only.** All other Martin County work, Permian Basin UWCD's rules and the title tracer stay paused | the golden parcels and §12 below |
 
+## Decisions, round 2 (Ethan, 2026-10-30)
+
+The calls the round-2 plan (`oilfield-water-next-steps-2`, its section 3) asked for, as answered:
+
+| Question | Decision | Where it shows |
+|---|---|---|
+| The FracFocus download | **Ethan downloaded it** in a browser, which accepts FracFocus's terms (option A above): `FracFocusCSV.zip`, the SQL Server copy `fracfocusdata.zip`, and the two non-oil-and-gas zips, which hold only their readmes. He put them in his Google Drive and **turns on link sharing for `FracFocusCSV.zip` alone** so this session can fetch it, then sets it back to Restricted. The SQL Server copy is not needed | §6 below |
+| The 32 frac letters and Duval's | **Reword every letter to ask only for existing records, and ready the oil set**: a send checklist for the eight districts with the most frac-supply reports (Santa Rita, Glasscock, Mesa, Wintergarden, Middle Pecos, Evergreen, Irion County, Pecan Valley) and Duval. The other 24 are held. Nothing is sent until Ethan says so | `records_requests/water/DISPATCH_MANIFEST.md`, the oil set |
+| CI | **Add a payment method and a small Actions budget** (Ethan, in GitHub's billing settings), so jobs run again now. Until a run is green, the full local run (`platform/checks.sh`) is the gate | `.github/workflows/tests.yml` |
+| Stanton's daily-injection row | **Hand-check it** under the Stanton golden-parcel exception | the golden parcels below |
+| Martin County otherwise | **Stays paused**: Permian Basin UWCD's rules and the title tracer | §12 below |
+
 ## The rows a site now carries
 
 | Row (`sitelines.LINES` key) | Reader | What it says | Silent when |
@@ -234,13 +246,79 @@ No part, reach, silence or label promises water, a permit or a buyer, and a test
 The presentation suite boots the app in the mode on a one-parcel index at Orla and checks four things: /api/me, the
 absence of score keys, the lead with the lens, and the memo.
 
+## Round 2, step 15: confirm and tidy (2026-10-30)
+
+The round-2 plan asked for seven points to be confirmed or fixed.
+
+1. **Where the daily-injection and frac rows reach.** TexNet's commit (`dbe65ab1`) put `daily_injection` on the lens's
+   disposal part, the map popup, the leads export and the portal's water section, and into `OILGAS_KEYS`, so the
+   developer presentation drops it by key and by sentence (both tested). The oilfield presentation lists it in the lens's
+   order. `frac_activity` reaches the same places. **One gap, fixed:** the lens card on the tract page had no name for
+   the daily-injection row and fell back to its key. It now reads "Daily injection (TexNet)", and the presentation suite
+   fails if any lens row lacks a name. Re-rendered at the five golden parcels, the lens holds **71 facts**: fourteen rows
+   at each parcel, plus Gardendale's absent district. **56** of them have a sentence; the frac row is silent until the
+   download, and Fort Stockton has no TexNet well within 5 mi. The 71 already counted the daily-injection row (66
+   before it), as the lens section above says.
+2. **The golden check in the suites.** It ran in the full local suites through the ETL suite. It now also runs as its own
+   step in CI's smoke job and in `platform/checks.sh`. Every store it reads is committed. On a clean export of
+   `platform/`, the root modules and its 37 traced stores, it found **65 rows as checked**.
+3. **§11 of `oilfield-water-new-sources.md`.** It is replaced by Ethan's corrected copy (sha256 `3f7be1d61ad638c8…`). The
+   "8.1 million bbl/day current use" line is now a dated correction: the figure is the consortium's forecast peak for frac
+   water. The consortium's 12 million and 15 million a day are added.
+4. **Round-1 steps 4 and 6.** Both were done on 2026-10-29.
+   - Step 4, the usable-water bound from casing, is new §9 "partly built (bound)" above (the `usable_water_bound` row,
+     `build_surface_casing.py`). It is one of the golden rows, so round-2 step 17 is not needed.
+   - Step 6 is the Reconciliations section above (commit `74099f4d`).
+5. **The four bookkeeping entries for both stores.**
+   - In place for both stores: the freshness cadence (TexNet monthly, rechecked every 30 days; FracFocus five days a
+     week, every 90), the site-fields entry, and the data-rights entry. TexNet's data-rights row names its public map
+     service.
+   - Missing for both: a `gaps.yaml` meaning. TexNet now has two county columns, declared NOT_APPLICABLE:
+     `texnet_injection_wells` (1,097 wells in 37 counties; 31 outside Districts 7C, 8 and 8A) and
+     `texnet_injection_reporting` (833 in 36). A county with none has no well under RRC's December 2023 notice, which is
+     not a county without disposal. The gaps inventory now counts 133 datasets.
+   - FracFocus's column comes with its build (§6).
+6. **The districts' reach.** The 49 districts read for oilfield water reach **173 of 254 counties**
+   (`district_oilfield_rules_read`). The 17 that answer frac water reach 80.
+7. **The CI trim.** It has been in `tests.yml` since round-1 step 2, and now carries the golden check:
+   - the smoke job runs on pull requests;
+   - the full suites run on pushes to main, nightly at 09:23 UTC, and on demand;
+   - a commit touching only Markdown or `docs/` starts neither;
+   - the runner comes from the repository variable `TESTS_RUNNER`.
+
+   Jobs still cannot start until the account's Actions budget is set (the round-2 decision above).
+
+**The full local run** (`platform/checks.sh`, now sixteen steps) passed on 2026-10-30:
+
+| Suite | Checks |
+|---|---:|
+| ETL transform | 7,458 |
+| Golden parcels | 65 rows as checked |
+| Map build | 428 |
+| Presentation | 80 |
+| Engine regression | 177 of 177 |
+| Develop-score dsl-2 | 50 |
+| The three deed suites | 97 |
+| Tax delinquency | 469 |
+| Portal | 633 |
+| Tenancy | 40 |
+| Land records | 71 |
+| Portal browser smoke | 92 |
+
+The first run stopped on two pieces of bookkeeping, both fixed and recorded here:
+- The freshness report had to be regenerated after the queue and coverage stores changed.
+- The gaps inventory had to be rebuilt with `--carry-absent-from` the last full build. This machine lacks the 191 MB
+  well register (`data/wells/wells.json`, gitignored), and a plain rebuild drops its row.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
   Permian Basin UWCD when Martin County work resumes; then, by wellbores and disposal wells, Gateway, Texana, Victoria
   County, Northern Trinity, Guadalupe County, San Patricio, Refugio, Kenedy County and Prairielands, whose rules are
-  held, and Brush Country and Garza County, whose rules are not. The 32 frac-water letters and Duval's are drafts; a
-  person decides whether each is sent.
+  held, and Brush Country and Garza County, whose rules are not. The 32 frac-water letters and Duval's are drafts,
+  reworded on 2026-10-30 to ask only for the records that govern a frac-supply well. The oil set (eight districts and
+  Duval) has a send checklist in `records_requests/water/DISPATCH_MANIFEST.md`, and the other 24 are held. Ethan decides
+  whether each is sent.
 - **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
   forward look at demand, and its bulk files, through RRC's GoAnywhere web client, which a build must drive — the Full
   Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); FracFocus

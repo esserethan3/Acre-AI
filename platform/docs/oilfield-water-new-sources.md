@@ -244,8 +244,10 @@ From RRC "Data Sets Available for Download":
 
 ## 11. Regional context (memo only, never a parcel line)
 
-- Texas does not require operators to report produced-water volumes. The Texas Produced Water Consortium's 2024 report put Permian oil and gas water use at about 8.1 million bbl/day, as summarized by Texas Tech.
-- GWPC's *Produced Water Volumes* (4th edition): Texas produced about 8.1 billion bbl of produced water in 2021.
+- Texas does not require operators to report produced-water volumes.
+- The Texas Produced Water Consortium's 2024 report: about 12 million bbl/day of produced water from horizontal wells in the Texas Permian, split roughly evenly between the Midland and Delaware basins, and 15 million a day in 2042 in its base case.
+- **Correction (2026-10-29):** an earlier version of this list gave "about 8.1 million bbl/day" as current Permian oil and gas water use, from Texas Tech's newsletter. That figure equals the consortium's forecast *peak* for frac water (381,000 acre-feet a year). It is not current use. Found by the repo's regional memo (`platform/docs/produced-water-context.md`).
+- GWPC's *Produced Water Volumes* (4th edition): Texas produced about 8.1 billion bbl of produced water in 2021, approximated from injection reports.
 - BEG / AAPG Bulletin (2024): Permian unconventional wells produced about 5 billion bbl of water in 2022, 70% of it in the Delaware Basin.
 
 ---
@@ -300,7 +302,7 @@ Each part reports facts with dates and distances. None promises water, a permit 
 - [FracFocus data download](https://www.fracfocus.org/data-download)
 - [AAPG Bulletin 2024: Permian produced water](https://archives.datapages.com/data/bulletns/2024/12dec/BLTN24025/bltn24025.html)
 - [USGS PWGD v3.0 (ScienceBase)](https://sciencebase.gov/catalog/item/64fa1e71d34ed30c2054ea11) · [USGS announcement](https://www.usgs.gov/news/technical-announcement/usgs-updates-database-oil-and-gas-and-other-energy-wastewaters-23-new)
-- [Texas Tech TAWC newsletter (TXPWC 2024 figures)](https://www.depts.ttu.edu/tawc/news/newsletter/SpringSummer25.pdf) · [Click2Houston: no produced-water reporting](https://www.click2houston.com/news/texas/2024/12/10/recycled-oilfield-water-could-aid-drought-stricken-west-texas/) · [GWPC Produced Water Volumes](https://gwpc.org/?p=1231)
+- [Texas Produced Water Consortium, 2024 report to the Legislature](https://www.depts.ttu.edu/research/tx-water-consortium/TXPWCFINALDRAFT.pdf) · [Texas Tech TAWC newsletter (source of the corrected 8.1 million figure)](https://www.depts.ttu.edu/tawc/news/newsletter/SpringSummer25.pdf) · [Click2Houston: no produced-water reporting](https://www.click2houston.com/news/texas/2024/12/10/recycled-oilfield-water-could-aid-drought-stricken-west-texas/) · [GWPC Produced Water Volumes](https://gwpc.org/?p=1231)
 
 **Groundwater protection**
 - [RRC Groundwater Advisory Unit](https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/groundwater-advisory-unit) · [GAU water classes](https://www.searchanddiscovery.com/abstracts/html/2012/90158gcags/abstracts/traylor.htm) · [Surface Casing Estimator (GSA abstract)](https://gsa.confex.com/gsa/2015SC/webprogram/Paper251855.html) · [BEG SCE page](https://www.beg.utexas.edu/sce)

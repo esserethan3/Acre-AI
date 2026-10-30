@@ -3,7 +3,7 @@ Authority: {DISTRICT NAME} (a groundwater conservation district under Chapter 36
 Office: the District's Public Information Officer / General Manager
 Contact: {from the district's own website — the locator store records the site read;
           this project stores no officer's name or address}
-Prepared: 2026-10-29
+Prepared: 2026-10-29; revised 2026-10-30 to ask only for existing records
 Prepared by ACRE AI for submission by a person. NOT SENT. A TEMPLATE: one copy
 per district whose rules, as read by hand into the oilfield: block of
 data/water/district_rules.yaml, say nothing either way about a well that
@@ -20,7 +20,8 @@ am requesting copies of {FRAC ASK}.
 
 The District's rules ({RULES READ}) were read and no provision on such a well
 was found in them. I am requesting EXISTING RECORDS. I am not asking the
-District to create a new document, give an opinion, or decide any application.
+District to answer a question, create a new document, give an opinion, or
+decide any application.
 If the District has no such record, saying so is a complete response. If the
 District already publishes such a record on its website, a link is a complete
 response and no copy is needed.

@@ -30,6 +30,8 @@ run "syntax of every module" \
     python3 -m compileall -q platform industrialscore.py landspec.py landingest.py \
         landtax.py landbacktest.py
 run "ETL transform suite"     python3 platform/etl/test_etl.py
+run "golden parcels (CI's smoke job; the ETL suite runs the same check)" \
+    python3 platform/etl/goldenparcels.py --check
 run "map build suite"         python3 platform/bulk/test_tx_map.py
 run "presentation suite"      python3 platform/portal/test_present.py
 run "app smoke"               python3 platform/bulk/smoke_app.py

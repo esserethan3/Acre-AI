@@ -11,7 +11,7 @@ it. Every letter asks for the charge estimate FIRST.
 | prepared_as_a_document | 1 | ready in prose rather than as a letter: `platform/docs/reclaimed-water-request.md` (Chapter 210 authorisations); its import path is built |
 | district_letters_prepared | 64 letters · 0 sent | one quote-first letter per authority under `districts/` (`prepare_district_requests.py`, from the template): the 58 the locator found without a published record (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE 7, NO_WEBSITE 7) and the six DATABASE_APP_ONLY districts, each reconciled against what public services have since supplied — readiness READY_TO_SEND 26, NEEDS_HUMAN_LOOK_FIRST 15, NEEDS_CONTACT_ROUTE 6, NARROWED 17 (see the table below) |
 | hand_prepared_district_letters | 1 · 0 sent | written by hand outside the template, because the ask is not the permit register: Kinney County GCD's monitor-well levels and rain-gauge readings (`districts/kinney_county_groundwater_conservation_district_water_level_request.txt`, 2026-09-23); the District publishes its permitted production, and its network's positions are already held |
-| district_oilfield_questions | 32 · 0 sent | the frac-water question (2026-10-29, `prepare_district_requests.py`): every district whose rules, read by hand into its `oilfield:` block, are SILENT on a well supplying water for hydraulic fracturing is asked for its existing records on such a well — inside its permit-register letter as item 3 where it has one (20), in a short letter of its own from `district_oilfield_question_TEMPLATE.txt` otherwise (12), so no district is written to twice; see the table below |
+| district_oilfield_questions | 32 · 0 sent | the frac-water question (2026-10-29, `prepare_district_requests.py`): every district whose rules, read by hand into its `oilfield:` block, are SILENT on a well supplying water for hydraulic fracturing is asked for its existing records on such a well — inside its permit-register letter as item 3 where it has one (20), in a short letter of its own from `district_oilfield_question_TEMPLATE.txt` otherwise (12), so no district is written to twice; reworded 2026-10-30 to ask only for the records that govern such a well, never a yes or no; the eight with the most frac-supply reports, with Duval, are readied as the oil set and the other 24 held (see the checklist below) |
 | district_rules_questions | 1 · 0 sent | Duval County GCD's rules as adopted (2026-10-29): its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, before Rule 13 on oil, gas and mining wells; asked as item 3 of its permit-register letter |
 | sent | 0 | already sent — awaiting a response |
 
@@ -105,7 +105,7 @@ The queue itself is `data/water/district_request_queue.json` (sent, fee_quoted a
 
 ## The frac-water question (32, none sent)
 
-Each district below has rules that, as read by hand, say nothing either way about a well that supplies water for hydraulic fracturing. SILENT is not NO: the statute's rig-supply exemption (Water Code § 36.117(b)(2)) is all such rules offer, and whether a frac-supply well fits it is the district's to say. The letter asks for an existing record — a board order or resolution, a written policy or guidance, a permit or registration form, or a notice — and accepts a statement that none exists, or a link, as a complete answer. The charge estimate comes first. An answer is read by hand into the district's `oilfield:` block with the record it rests on.
+Each district below has rules that, as read by hand, say nothing either way about a well that supplies water for hydraulic fracturing. SILENT is not NO: the statute's rig-supply exemption (Water Code § 36.117(b)(2)) is all such rules offer, and whether a frac-supply well fits it is the district's to say. The letter asks for the existing records that govern such a well — any rule, board order or resolution, written policy or guidance, notice, or permit or registration form that applies to it, including any record that applies or declines to apply the rig-supply exemption — and accepts a statement that none exists, or a link, as a complete answer. Reworded 2026-10-30 so that no letter asks a yes-or-no question: the Public Information Act reaches records that exist and does not require a district to answer questions or create information. The charge estimate comes first. An answer is read by hand into the district's `oilfield:` block with the record it rests on.
 
 | District | Asked in | Rules read | Letter |
 |---|---|---|---|
@@ -143,6 +143,50 @@ Each district below has rules that, as read by hand, say nothing either way abou
 | Wintergarden Groundwater Conservation District | a letter of its own | Wintergarden GCD Official District Rules and Regulations, adopted May 13, 2026 (read by hand 2026-10-29) | `wintergarden_groundwater_conservation_district_oilfield_water_question.txt` |
 
 Duval County GCD is asked for its rules as adopted, as item 3 of `duval_county_groundwater_conservation_district_permit_register_request.txt`.
+
+## The oil set: send checklist (prepared 2026-10-30; none sent)
+
+Ethan chose, on 2026-10-30, to ready the letters for the eight districts where oilfield water is most sought, and Duval
+County, and to hold the other 24 frac questions. **Nothing below has been sent, and nothing is sent until Ethan says so.**
+The districts are ordered by drillers' reports filed for frac supply since 2016 inside each district's mapped boundary
+(TWDB's submitted drillers' reports, ProposedUse Fracking Supply and Rig Supply, counted against TWDB's district map on
+2026-10-30). Those reports undercount frac water, which also comes from older wells and recycled produced water.
+
+| # | District | Frac / rig reports since 2016 (all years) | Letter | What else the letter asks | Readiness | Website on record |
+|---:|---|---|---|---|---|---|
+| 1 | Santa Rita UWCD | 249 / 263 (369 / 913) | `santa_rita_underground_water_conservation_district_permit_register_request.txt` | items 1–2: the permit register and five years of reported production; the frac question is item 3 | READY_TO_SEND | http://www.santaritauwcd.org/ |
+| 2 | Glasscock GCD | 161 / 331 (185 / 964) | `glasscock_groundwater_conservation_district_permit_register_request.txt` | the same, frac as item 3 | READY_TO_SEND | http://glasscock-groundwater.org/ |
+| 3 | Mesa UWCD | 105 / 94 (106 / 147) | `mesa_underground_water_conservation_district_permit_register_request.txt` | the same, frac as item 3 | READY_TO_SEND | https://www.mesauwcd.org/ |
+| 4 | Wintergarden GCD | 94 / 35 (157 / 517) | `wintergarden_groundwater_conservation_district_oilfield_water_question.txt` | nothing else: a letter of its own | — | https://wgcd.net/ |
+| 5 | Middle Pecos GCD | 65 / 43 (70 / 145) | `middle_pecos_groundwater_conservation_district_oilfield_water_question.txt` | nothing else; the Fort Stockton golden parcel lies under it, so an answer changes that row and it is re-checked by hand | — | https://www.middlepecosgcd.org/ |
+| 6 | Evergreen UWCD | 55 / 77 (161 / 580) | `evergreen_underground_water_conservation_district_oilfield_water_question.txt` | nothing else | — | http://www.evergreenuwcd.org |
+| 7 | Irion County WCD | 31 / 67 (130 / 264) | `irion_county_water_conservation_district_oilfield_water_question.txt` | nothing else | — | http://www.irionwcd.org/ |
+| 8 | Pecan Valley GCD | 31 / 61 (98 / 597) | `pecan_valley_groundwater_conservation_district_permit_register_request.txt` | permitted volumes and production only (its well register is already held from the Halff GMS layer); frac as item 3 | NARROWED | https://www.pvgcd.org/ |
+| 9 | Duval County GCD | 0 / 5 (0 / 40) | `duval_county_groundwater_conservation_district_permit_register_request.txt` | permitted volumes and production (its well register is already held); item 3 asks for its rules as adopted on July 29, 2026 with their effective date | NARROWED | http://www.duvalgcd.com/ |
+
+**Before any of these is sent, a person:**
+
+1. Confirms the recipient (the Public Information Officer or General Manager, and their e-mail or postal address) from
+   the district's own website, its TWDB directory entry and TCEQ's GCD contact list. This project stores no officer's name
+   or address.
+2. Replaces `{REQUESTER NAME}` and `{REQUESTER E-MAIL OR ADDRESS}` with the requester's own.
+3. Reads the letter once more. Each asks only for existing records; a statement that none exists, or a link, is a
+   complete answer; the itemised estimate is asked for first if the charge would exceed $40 (§ 552.2615).
+4. Sends it, and records the date in `data/water/district_request_queue.json` (`sent`), one row per letter.
+
+**Checked before this list was made (2026-10-30):** Ethan's Gmail holds no thread with any of the nine districts, by
+their web domains or by name beside "groundwater" or "water conservation district", and no earlier Public Information
+Act request about groundwater. None of them has been written to, so none would be asked twice.
+
+**When a district answers:** a charge estimate comes back to Ethan, and no charge is accepted without him. Records are
+read by hand into the district's `oilfield:` block in `data/water/district_rules.yaml`, with the record each answer rests
+on and its date; a statement that no record exists is kept as the district's statement, dated, apart from rule text, and
+the row stays SILENT. The response is noted in the queue (`response`, `fee_quoted`).
+
+**Held:** the other 24 frac questions — Bee, Brewster, Coastal Bend, Coastal Plains, Colorado, Crockett, Culberson,
+High Plains, Jeff Davis, Lipan-Kickapoo, Llano Estacado, Lone Wolf, Lost Pines, Lower Trinity, Mid-East Texas, Neches and
+Trinity Valleys, North Plains, North Texas, Panhandle, Pineywoods, South Plains, Southeast Texas, Sutton and Terrell —
+each with from 0 to 22 frac-supply reports since 2016.
 
 ## What arrives, and where it goes
 

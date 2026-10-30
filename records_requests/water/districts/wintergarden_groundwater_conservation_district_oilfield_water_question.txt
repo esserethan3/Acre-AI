@@ -4,7 +4,7 @@ Office: the District's Public Information Officer / General Manager
 Contact: the District's website (https://wgcd.net/), its TWDB directory entry (https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp) and TCEQ's GCD contact list
           (https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15) — a person confirms the officer and address from those before sending;
           this project stores no officer's name or address
-Prepared: 2026-10-29
+Prepared: 2026-10-29; revised 2026-10-30 to ask only for existing records
 Prepared by ACRE AI for submission by a person. NOT SENT. A TEMPLATE: one copy
 per district whose rules, as read by hand into the oilfield: block of
 data/water/district_rules.yaml, say nothing either way about a well that
@@ -28,20 +28,20 @@ On receipt: the answer is read by hand into the District's oilfield: block with 
 To the Public Information Officer:
 
 Under the Texas Public Information Act, Chapter 552 of the Government Code, I
-am requesting copies of any existing record — a board order or resolution, a
-written policy or guidance, a permit or registration form, or a notice —
-stating how the District treats a water well that supplies water for hydraulic
-fracturing of an oil or gas well, including whether it treats such a well as
-within the exemption in Water Code § 36.117(b)(2) for a well supplying a rig
-drilling an oil or gas well, or as needing a District permit or registration.
+am requesting copies of the District's existing records that govern a water
+well supplying water for the hydraulic fracturing of an oil or gas well: any
+rule, board order or resolution, written policy or guidance, notice, or permit
+or registration form that applies to such a well, including any such record
+that applies, or declines to apply, the exemption in Water Code § 36.117(b)(2)
+for a well supplying a rig drilling an oil or gas well.
 
 The District's rules (Wintergarden GCD Official District Rules and Regulations,
 adopted May 13, 2026, read by hand 2026-10-29) were read and no provision on
 such a well was found in them. I am requesting EXISTING RECORDS. I am not
-asking the District to create a new document, give an opinion, or decide any
-application. If the District has no such record, saying so is a complete
-response. If the District already publishes such a record on its website, a
-link is a complete response and no copy is needed.
+asking the District to answer a question, create a new document, give an
+opinion, or decide any application. If the District has no such record, saying
+so is a complete response. If the District already publishes such a record on
+its website, a link is a complete response and no copy is needed.
 
 The purpose is to state correctly, for land in the District, what the
 District's own records say about water for oil and gas operations. No well,

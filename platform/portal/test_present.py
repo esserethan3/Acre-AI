@@ -331,6 +331,14 @@ try:
     check("Martin" not in present._REGIONS["oilfield"][0] and present._REGIONS["oilfield"][2] == 640
           and present._REGIONS["developer"][1] == "Central Texas" and present._REGIONS["developer"][2] == 2500,
           "  its default region is the Permian Basin's Texas counties without Martin (paused), its smallest tract a section")
+    # A row added to the lens after the page was written (daily injection was) still needs its name on the lens card.
+    import re as _re
+    import oilfieldlens as _olz
+    _js = open(os.path.join(HERE, "static", "present.js"), encoding="utf-8").read()
+    _lab = set(_re.findall(r"(\w+): '", _js.split("const LENS_ROW = {", 1)[-1].split("};", 1)[0]))
+    _lrows = [k for _p, _t, _a, rows in _olz.PARTS for k, *_r in rows]
+    check(_lrows and not [k for k in _lrows if k not in _lab],
+          f"  every row the lens carries has its name on the tract page's lens card (missing: {[k for k in _lrows if k not in _lab]})")
 finally:
     present.MODE, present.OILFIELD = _was
 check(present.scrub_response({"user": {}}, "/api/me").get("presentation") == "developer"

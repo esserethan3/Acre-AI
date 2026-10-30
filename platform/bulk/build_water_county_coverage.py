@@ -149,6 +149,11 @@ DATASETS = (   # key, label, store file, how the county is found
     ("uic_disposal_reporting", "of those, reporting on Form H-10 in the store's twelve-month window", "uic_wells.json.gz", "point"),
     ("uic_disposal_pressure_tested", "of those, having filed a bottom-hole pressure or step-rate test with the Commission's UIC "
      "section", "uic_tests.json", "the disposal well's point"),
+    ("texnet_injection_wells", "disposal wells listed in TexNet's Injection Volume Reporting Tool, where the Railroad "
+     "Commission's December 2023 notice has Permian disposal wells report daily volume and pressure",
+     "texnet_injection.json.gz", "the county TexNet gives the well, else point"),
+    ("texnet_injection_reporting", "of those, reporting a day in the store's twelve-month window", "texnet_injection.json.gz",
+     "the county TexNet gives the well, else point"),
     ("district_oilfield_rules_read", "counties under a district whose own rules on oilfield water were read by hand into an "
      "oilfield: block (rig supply, frac and production water, registration, metering, export, short-term permits)",
      "district_rules.yaml", "the counties the district directory records for the district"),
@@ -634,6 +639,19 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("uic_disposal_pressure_tested", n)
     if not d:
         notes["uic_disposal_wells"] = "store absent"
+    # TexNet's daily reporters by the county TexNet gives each well; one well's county holds a field's name, so its point
+    # places it.
+    d = _load("texnet_injection.json.gz")
+    if d:
+        tf = (d.get("meta") or {}).get("fields") or []
+        for row in d.get("wells") or []:
+            w = dict(zip(tf, row))
+            n = cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon"))
+            add("texnet_injection_wells", n)
+            if w.get("days"):
+                add("texnet_injection_reporting", n)
+    else:
+        notes["texnet_injection_wells"] = "store absent"
     # THE DISTRICTS' OWN RULES ON OILFIELD WATER, read by hand into district_rules.yaml's oilfield: blocks
     # (districtoilfield.py). Counties come from the district directory's mapped boundary, joined on the directory's own
     # rules_key, as for the management plans. A county under a district whose rules were not read for oilfield water is

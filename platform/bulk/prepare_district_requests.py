@@ -72,11 +72,13 @@ RULES_ASKS = {
         "read_on": "2026-10-29"},
 }
 NUMBER_WORDS = {2: "two", 3: "three", 4: "four"}
-FRAC_ASK = ("any existing record — a board order or resolution, a written policy or guidance, a permit or registration "
-            "form, or a notice — stating how the District treats a water well that supplies water for hydraulic "
-            "fracturing of an oil or gas well, including whether it treats such a well as within the exemption in Water "
-            "Code § 36.117(b)(2) for a well supplying a rig drilling an oil or gas well, or as needing a District permit "
-            "or registration")
+# Records, never a question: the Public Information Act reaches records that exist and does not require a district to
+# answer a question or create information (round-2 review, 2026-10-30), so the ask names the kinds of record that would
+# govern such a well and leaves the reading of them to us.
+FRAC_ASK = ("the District's existing records that govern a water well supplying water for the hydraulic fracturing of an "
+            "oil or gas well: any rule, board order or resolution, written policy or guidance, notice, or permit or "
+            "registration form that applies to such a well, including any such record that applies, or declines to "
+            "apply, the exemption in Water Code § 36.117(b)(2) for a well supplying a rig drilling an oil or gas well")
 OUT_DIR = os.path.join(ROOT, "records_requests", "water", "districts")
 OUT = os.path.join(W, "district_request_queue.json")
 TCEQ_CONTACTS = "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf"

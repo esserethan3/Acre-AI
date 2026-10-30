@@ -1,15 +1,15 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-10-29",
-  "datasets": 131,
+  "built": "2026-10-30",
+  "datasets": 133,
   "by_state": {
-   "NOT_APPLICABLE": 47,
+   "NOT_APPLICABLE": 49,
    "MEASURE": 43,
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 134,
+  "stores_on_disk": 135,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -35,7 +35,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-09-22",
+   "inventory_built": "2026-10-29",
    "stores": [
     "wells/wells.json"
    ],
@@ -599,6 +599,7 @@
    "rendered_by": [
     "brackishband.py",
     "bracs.py",
+    "oilfieldlens.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -690,6 +691,7 @@
    "why": "a permitted outfall exists where somebody discharges; absence is the absence of a permitted discharger",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "outfalls.py",
     "wwcapacity.py"
    ],
@@ -968,6 +970,7 @@
    "next": null,
    "rendered_by": [
     "gwcontam.py",
+    "oilfieldlens.py",
     "oilfieldquality.py"
    ],
    "stamped_by": null,
@@ -987,6 +990,7 @@
    "next": null,
    "rendered_by": [
     "gwcontam.py",
+    "oilfieldlens.py",
     "oilfieldquality.py"
    ],
    "stamped_by": null,
@@ -1005,6 +1009,7 @@
    "why": "40,978 drillers' reports in 206 counties say where water was sought for rigs and fracs (TWDB ProposedUse Rig Supply and Fracking Supply), 2000 on. The count is the finding \u2014 where oilfield water was drawn \u2014 not coverage: a county without one had no such well reported, and the digitised record begins in 2000. Rendered on the oilfield supply wells line (oilfieldsupply.py)",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "oilfieldsupply.py",
     "sitelines.py"
    ],
@@ -1024,6 +1029,7 @@
    "why": "9,095 wells in 51 counties are listed under an oilfield use (the district's own word: rig, frac, oil and gas) on the registers the districts publish \u2014 25 districts. Most districts publish no register, so a county's absence here is usually the absence of a published register, not of oilfield wells. Middle Pecos's rows it flags Confidential are counted apart and not in this number: all 547 in Pecos County, 66 Rig Supply and 11 Fracking Supply among them (counts only, no row carried). Counted from the registers' county roll-ups; no row is carried.\n",
    "next": "Read the registers of the priority oilfield districts in platform/docs/oilfield-water-from-held-data.md \u00a74 wherever they publish one as a public layer (build_district_well_registers.py); a district that publishes none is a request to make, not a pull.\n",
    "rendered_by": [
+    "oilfieldlens.py",
     "oilfieldsupply.py",
     "sitelines.py"
    ],
@@ -1043,6 +1049,7 @@
    "why": "38 TCEQ-mapped outfalls under 14 permits in 9 counties carry one of the four oil and gas SIC codes on their ICIS-NPDES record. The number is the finding \u2014 how few mapped discharge permits are classed as oil and gas facilities \u2014 not a gap: most produced water in Texas is injected or recycled rather than discharged, which the disposal-well and water-use rows carry. Rendered on the oilfield water quality line",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "oilfieldquality.py"
    ],
    "stamped_by": null,
@@ -1063,6 +1070,7 @@
    "rendered_by": [
     "gwpumpage.py",
     "oilfielddemand.py",
+    "oilfieldlens.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -1083,6 +1091,7 @@
    "rendered_by": [
     "brackishband.py",
     "bracs.py",
+    "oilfieldlens.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -1103,6 +1112,7 @@
    "rendered_by": [
     "aquifergeology.py",
     "brackishband.py",
+    "oilfieldlens.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -1121,6 +1131,7 @@
    "why": "18,844 Texas samples of water produced with oil or gas in USGS's compilation (National Produced Waters Geochemical Database v3.0, revised 2023-12-27), 18,838 under 203 Texas counties; 6 carry a county no Texas county is named (De Soto, Richland, Socorro, Union, Washakie). Where they are is the finding \u2014 Starr 1,041, Pecos 781, Winkler 742 lead \u2014 not coverage: a county without one had none compiled, and most were sampled before 1970 (median year 1961). Rendered on the produced-water chemistry line (producedwater.py)",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "producedwater.py",
     "sitelines.py"
    ],
@@ -1140,6 +1151,7 @@
    "why": "14,402 of them, in 185 counties, are measured from: their own coordinate, inside or within a mile of the county USGS gives. 2,797 sit only at a county, field or basin centroid and 1,640 lie more than a mile outside their own county (a median 23.8 mi), which cannot be settled from the record; both are kept and counted, never measured from",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "producedwater.py",
     "sitelines.py"
    ],
@@ -1159,6 +1171,7 @@
    "why": "7 pending TPDES applications to discharge treated produced water, in 4 counties (Reeves 4, Culberson, Midland, Maverick), of the 1,314 on TCEQ's pending list: 313 are industrial, 91 of those are candidates (west of the 98th meridian, where 40 CFR 435 Subpart E allows the discharge, or named with an oilfield word), and 7 are confirmed by their own notice packages. A desalination plant whose package calls desalinated seawater 'produced water' is not. The count is the finding \u2014 how few such applications there are \u2014 not coverage. Rendered on the produced-water discharge applications line (producedwaterpermits.py)",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "producedwaterpermits.py",
     "sitelines.py"
    ],
@@ -1178,6 +1191,7 @@
    "why": "1,380,544 wellbores the Railroad Commission maps (its GIS bottom spots), 362,997 of them with no API number of their own; 1,378,212 fall in the 254 counties by the county code in their API number and 2,332 carry an offshore area code (600\u2013715). Wichita 47,132, Archer 40,123, Young 30,245, Andrews 27,710 and Ector 24,089 lead. Every county has some, so a count is context, not coverage. Rendered on the oil and gas wellbores line and in the disposal-site screen's half-mile and two-mile review (wellbores.py)",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "sitelines.py",
     "swdscreen.py",
     "wellbores.py"
@@ -1198,6 +1212,7 @@
    "why": "574,046 of them, in 253 counties, have neither a W-3 plugging record nor casing on file in the Commission's digital tables \u2014 the 362,997 mapped with no API number among them, since nothing can join to those. The count is the finding: these are the wells the Permian review's two-mile ring looks for as unknown, and the absence of a digital record is not proof of an unplugged hole, since much of the paper predates the digital file",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "sitelines.py",
     "swdscreen.py",
     "wellbores.py"
@@ -1218,6 +1233,7 @@
    "why": "126,462 oil and gas wells completed since 2014 whose casing record shows a surface string, placed at their surface hole (75,355 from the RRC GIS viewer's horizontal and directional surface locations, 51,107 at a vertical well's bottom spot), in 213 counties by the county code in their API number and 4 offshore; Midland 9,038, Martin 7,791, Reeves 5,935, Howard 5,073 and Andrews 4,954 lead. Casing records follow drilling: a county with no well completed since 2014 has none, and the usable-water bound is silent there. Of the 139,783 wells read, 13,311 are left out because no surface string could be read from the record (one string only 5,390, shallowest string deeper than 5,000 ft 4,863, shallowest no wider than the next 2,010, cement reported topping out below the surface 1,017, at or below total depth 31), 2 because the completion date lies after the reading date and 8 because neither a surface point nor a bottom spot places them, so a county's count is the wells read, not the wells drilled. Closes the usable-water bound line (surfacecasing.py)",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "sitelines.py",
     "surfacecasing.py"
    ],
@@ -1237,6 +1253,7 @@
    "why": "41,441 earthquakes located inside Texas counties (42,520 within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding \u2014 Culberson 16,820, Reeves 5,586 and Martin 5,292, then Frio, Karnes and Howard \u2014 not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "seismicity.py",
     "sitelines.py",
     "swdscreen.py"
@@ -1257,6 +1274,7 @@
    "why": "1,367 of them of M3 or more, in 69 counties; a county without one had none that size located. A count, not a hazard rating",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "seismicity.py",
     "sitelines.py",
     "swdscreen.py"
@@ -1277,6 +1295,7 @@
    "why": "34,996 located disposal wells (W-14 into a nonproductive zone, H-1 into a productive one) in the Commission's UIC records, in 215 counties; disposal follows oil and gas activity, and a county without production has none. Closes the disposal-wells line (uic.py)",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "sitelines.py",
     "swdscreen.py",
     "uic.py"
@@ -1297,6 +1316,7 @@
    "why": "10,599 of them reported on Form H-10 in the store's twelve-month window, in 202 counties; a disposal well not reporting is plugged, inactive or late, which the line says per well, and no report is never a zero",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "sitelines.py",
     "swdscreen.py",
     "uic.py"
@@ -1317,8 +1337,49 @@
    "why": "477 disposal wells have filed a bottom-hole pressure or step-rate test with the UIC section (581 bottom-hole reports since 2012, 337 step-rate since 2003, as the portal holds them), most in RRC Districts 8 and 6. The count is the finding: the Commission asks these tests of particular permits, so most disposal wells have none, and none is not an untested formation. Rendered on the disposal-wells line and in the disposal-site screen",
    "next": null,
    "rendered_by": [
+    "oilfieldlens.py",
     "sitelines.py",
     "uic.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "texnet_injection_wells",
+   "label": "disposal wells listed in TexNet's Injection Volume Reporting Tool, where the Railroad Commission's December 2023 notice has Permian disposal wells report daily volume and pressure",
+   "store": "texnet_injection.json.gz",
+   "counties": 37,
+   "records": 1097,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "1,097 disposal wells listed in TexNet's Injection Volume Reporting Tool, in 37 counties: 1,066 in RRC Districts 7C, 8 and 8A, the Permian wells the Railroad Commission's notice of December 19, 2023 brings in (new and amended disposal permits, and existing wells permitted at 5,000 bbl/day or more), and 31 elsewhere (Fisher 14, Karnes 7, Shelby 4, Gregg 2, Atascosa, Maverick, McMullen and Wilson one each). Martin 218, Howard 124, Midland 118, Reeves 99 and Culberson 78 lead. A county with none has no well under the notice, which is not a county without disposal: uic_disposal_wells counts those. One well's county field holds a field's name, Hobo (Pennsylvanian); its point places it in Borden. Closes the daily injection line (texnetinjection.py)",
+   "next": null,
+   "rendered_by": [
+    "oilfieldlens.py",
+    "sitelines.py",
+    "texnetinjection.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "texnet_injection_reporting",
+   "label": "of those, reporting a day in the store's twelve-month window",
+   "store": "texnet_injection.json.gz",
+   "counties": 36,
+   "records": 833,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "833 of them reported a day in the store's twelve-month window (October 2025 to September 2026), in 36 counties, 739 with a volume; a listed well not reporting is plugged, inactive, not yet injecting or late, which the line says of the nearest, and no report is never a zero",
+   "next": null,
+   "rendered_by": [
+    "oilfieldlens.py",
+    "sitelines.py",
+    "texnetinjection.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -1338,6 +1399,7 @@
    "rendered_by": [
     "districtoilfield.py",
     "districtorders.py",
+    "oilfieldlens.py",
     "oilfieldsupply.py"
    ],
    "stamped_by": [
@@ -1366,6 +1428,7 @@
    "rendered_by": [
     "districtoilfield.py",
     "districtorders.py",
+    "oilfieldlens.py",
     "oilfieldsupply.py"
    ],
    "stamped_by": [
@@ -1392,7 +1455,8 @@
    "why": "injection wells follow oil and gas activity; a county without production has none",
    "next": null,
    "rendered_by": [
-    "disposal.py"
+    "disposal.py",
+    "oilfieldlens.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -1640,6 +1704,7 @@
    "next": null,
    "rendered_by": [
     "gcdnames.py",
+    "oilfieldlens.py",
     "oilfieldsupply.py"
    ],
    "stamped_by": [
@@ -1663,6 +1728,7 @@
    "next": null,
    "rendered_by": [
     "gcdnames.py",
+    "oilfieldlens.py",
     "oilfieldsupply.py"
    ],
    "stamped_by": [
@@ -1686,6 +1752,7 @@
    "next": null,
    "rendered_by": [
     "gcdnames.py",
+    "oilfieldlens.py",
     "oilfieldsupply.py"
    ],
    "stamped_by": [
@@ -1709,7 +1776,8 @@
    "next": null,
    "rendered_by": [
     "districtfees.py",
-    "gcdnames.py"
+    "gcdnames.py",
+    "oilfieldlens.py"
    ],
    "stamped_by": [
     "read_district_fee_docs.py"
@@ -1730,7 +1798,8 @@
    "next": "THE SCANNED SCHEDULES HAVE NOW BEEN READ. Twelve documents across eight districts \u2014 Calhoun, Clearwater, Colorado, Hemphill, Kinney, Refugio, Texana and Victoria \u2014 went through the same page-at-a-time path ocr_mgmt_plans.py uses, and 22 volume-priced figures came out. NONE of them is published as a rate: they sit in rates_seen_in_the_ocr_text under the finding SCHEDULE_SCAN_READ_BY_OCR, are counted in their own matrix column, and never reach the site line, because a decimal point tesseract misread would be a wrong price for water under a district''s name. A person reads the page; this says which page. Note what those figures are: Calhoun, Refugio, Texana and Victoria each publish a structurally identical resolution \u2014 four different files under four domains with four different hashes, each headed with its own district''s initials \u2014 stating $20, $100 and $500 an acre-foot on production IN EXCESS OF an annual limit, and $67.12 an acre-foot on water transferred out. Those are surcharges and an export fee, not the price of permitted water, and the words that say so follow the figure rather than leading into it. Fayette County publishes its schedule as a WORD 97 DOCUMENT, and it is valid \u2014 file(1) reads its own property stream as \"DEPOSITS AND FEE SCHEDULE\", two pages, 378 words \u2014 but LibreOffice is installed in this environment without its Writer component (pdfimport.xcd and no writer.xcd in the registry; libreoffice-writer not among the installed packages), so it cannot open one. The document is retained and a person can read it; nothing scrapes the binary instead, because a garbled digit in a fee schedule is a wrong price for water. Six more schedules carry no volume-priced figure at all, which may be correct \u2014 a district can charge only flat permit fees \u2014 and needs a person to confirm rather than a wider pattern.\n",
    "rendered_by": [
     "districtfees.py",
-    "gcdnames.py"
+    "gcdnames.py",
+    "oilfieldlens.py"
    ],
    "stamped_by": [
     "read_district_fee_docs.py"
@@ -1751,7 +1820,8 @@
    "next": null,
    "rendered_by": [
     "districtfees.py",
-    "gcdnames.py"
+    "gcdnames.py",
+    "oilfieldlens.py"
    ],
    "stamped_by": [
     "read_district_fee_docs.py"

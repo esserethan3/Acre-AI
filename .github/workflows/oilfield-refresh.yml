@@ -34,12 +34,20 @@ on:
     - cron: "41 17 21 * *"          # monthly, the 21st: EPA ECHO's NPDES SIC table
     - cron: "59 17 22 2,5,8,11 *"   # quarterly: TCEQ's contamination cases and outfalls
     - cron: "17 18 23 1,5,9 *"      # every four months: the State Water Plan workbook
+    # Round 5, step 41: the stores round 4 refreshed by hand
+    - cron: "7 13 * * 5"            # weekly, Friday: drought (the Thursday map), reservoirs and gauge conditions
+    - cron: "19 13 1,15 * *"        # twice a month, the 1st and 15th: PWS water-use restrictions
+    - cron: "31 13 2 * *"           # monthly, the 2nd: TCEQ plan reviews (about 37 minutes)
+    - cron: "43 13 4 * *"           # monthly, the 4th: TWDB recorder wells and reservoir history
+    - cron: "13 14 10 * *"          # monthly, the 10th: the nClimDiv county series and GHCN-Daily precipitation
+    - cron: "53 15 24 * *"          # monthly, the 24th: EPA ECHO's ICIS-NPDES permits (the Texas rows)
   workflow_dispatch:
     inputs:
       source:
         description: which source to refresh
         type: choice
-        options: [earthquakes, texnet, rrc, tceq, twdb, bracs, sra, rulebooks, sdr, epa, tceq-quality, swp]
+        options: [earthquakes, texnet, rrc, tceq, twdb, bracs, sra, rulebooks, sdr, epa, tceq-quality, swp,
+                  conditions, pws, plan-reviews, levels, climate, npdes]
 
 permissions:
   contents: write
@@ -77,6 +85,12 @@ jobs:
             "41 17 21 * *")        s=epa ;;
             "59 17 22 2,5,8,11 *") s=tceq-quality ;;
             "17 18 23 1,5,9 *")    s=swp ;;
+            "7 13 * * 5")          s=conditions ;;
+            "19 13 1,15 * *")      s=pws ;;
+            "31 13 2 * *")         s=plan-reviews ;;
+            "43 13 4 * *")         s=levels ;;
+            "13 14 10 * *")        s=climate ;;
+            "53 15 24 * *")        s=npdes ;;
             *)                     s="$CHOSEN" ;;
           esac
           [ -n "$s" ] || { echo "no source for schedule '$SCHEDULE'" >&2; exit 1; }

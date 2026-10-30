@@ -25144,6 +25144,96 @@ check(_slg.LINES["usable_water_bound"]({"location.lat": 30.27, "location.lon": -
 check("usable_water_bound" in _pso.OILGAS_KEYS and _pso.clean_text(_scl) is None,
       "  and leaves the developer presentation, by key and by sentence")
 
+# ---------------------------------------------------------------- protection depths from RRC's Full Wellbore file (round 3, §9)
+# build_protection_depths.py was written from the wba091 manual before the file could be downloaded here (RRC's download
+# server refuses this environment), so it is held to records built to the manual's layout: a root (01) with the API number at
+# positions 3-10, and segment 11 (WBFRESH) with its letter date at 6-13, field-rule code at 14 and interval at 15-22.
+print("protection depths (Full Wellbore WBFRESH)")
+import gzip as _pdgz, tempfile as _pdtf                                    # noqa: E402
+import build_protection_depths as _bpd                                     # noqa: E402
+import protectiondepths as _pdr                                            # noqa: E402
+_pdd = _pdtf.mkdtemp()
+
+
+def _wbrec(rid, body):
+    return (rid + body).ljust(247)[:247]
+
+
+_pdrecs = [_wbrec("01", "38934347"), _wbrec("02", "SOME COMPLETION 9999"),
+           _wbrec("11", "001" + "19880304" + "N" + "0000" + "0400"), _wbrec("11", "002" + "19880304" + "N" + "0400" + "1150"),
+           _wbrec("01", "38900001"), _wbrec("11", "001" + "20140601" + "Y" + "0000" + "0900"),
+           _wbrec("11", "002" + "20140601" + "Y" + "00X0" + "0950"),
+           _wbrec("01", "38999999"), _wbrec("11", "001" + "00000000" + "N" + "0000" + "0500")]
+_pdfiles = {"fixed.dat": "".join(_pdrecs).encode("latin-1"), "lines.txt": ("\r\n".join(r.rstrip() for r in _pdrecs) + "\r\n").encode("latin-1"),
+            "ebcdic.dat": "".join(_pdrecs).encode("cp037")}
+for _n, _b in _pdfiles.items():
+    with open(os.path.join(_pdd, _n), "wb") as fh:
+        fh.write(_b)
+_pdcas, _pdwb = os.path.join(_pdd, "casing.json.gz"), os.path.join(_pdd, "wellbores.json.gz")
+with _pdgz.open(_pdcas, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "api": [38934347], "lat": [3182150], "lon": [-10392850], "shoe": [871], "year": [2014], "surface_point": [1]}, fh)
+with _pdgz.open(_pdwb, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {}, "api": [38934347, 38900001], "lat": [3182000, 3183000], "lon": [-10392000, -10394000],
+               "w3": [0, 0], "csg": [1, 1], "toc": [0, 0], "td": [0, 0]}, fh)
+_pd_cas0, _pd_wb0 = _bpd.CASING, _bpd.WELLBORES
+_bpd.CASING, _bpd.WELLBORES = _pdcas, _pdwb
+try:
+    _pdb = {n: _bpd.build(os.path.join(_pdd, n), "2026-11-02") for n in _pdfiles}
+finally:
+    _bpd.CASING, _bpd.WELLBORES = _pd_cas0, _pd_wb0
+_pdf = _pdb["fixed.dat"]
+_pdc = _pdf["meta"]["counts"]
+check(_pdf["api"] == [38900001, 38934347] and _pdc["roots"] == 3 and _pdc["wbfresh_records"] == 5 and _pdc["wbfresh_unreadable"] == 1
+      and _pdc["wells_with_an_interval"] == 3 and _pdc["placed"] == 2 and _pdc["unplaced"] == 1,
+      f"the root carries the API number and each WBFRESH record after it is that well's interval; an interval that is not "
+      f"digits is counted and dropped, and a well with no position is counted ({_pdc})")
+check(_pdf["intervals"][1] == [[0, 400, "1988-03-04", 0], [400, 1150, "1988-03-04", 0]] and _pdf["intervals"][0] == [[0, 900, "2014-06-01", 1]]
+      and _pdf["surface_point"] == [0, 1] and _pdf["lat"] == [3183000, 3182150] and _pdf["meta"]["letter_dates"] == ["1988-03-04", "2014-06-01"],
+      "  each interval keeps its top, bottom, letter date and field-rule flag; a well sits at its surface hole where the casing "
+      "store has one, else its bottom spot")
+check(all(_pdb[n]["intervals"] == _pdf["intervals"] and _pdb[n]["api"] == _pdf["api"] for n in _pdfiles)
+      and _pdb["ebcdic.dat"]["meta"]["counts"].get("encoding_ebcdic") == 1 and _pdb["lines.txt"]["meta"]["counts"].get("framing_lines") == 1,
+      "  the file reads the same as ASCII or EBCDIC, one record a line or fixed-length")
+check(_pdf["meta"]["manual"]["sha256"].startswith("71891d48") and _pdf["meta"]["retrieved"] == "2026-11-02"
+      and "not today's determination" in _pdf["meta"]["is_not"] and "SOME COMPLETION" not in json.dumps(_pdf),
+      "  the manual it follows is named by its hash, and nothing but the root and WBFRESH records is read")
+with open(os.path.join(_pdd, "notroot.dat"), "wb") as fh:
+    fh.write(_wbrec("02", "X").encode("latin-1"))
+with open(os.path.join(_pdd, "garbled.dat"), "wb") as fh:
+    fh.write("".join([_wbrec("01", "38934347")] + [_wbrec("11", "001" + "19880304" + "N" + "AB" + "CD") for _ in range(5)]).encode("latin-1"))
+_pdrefused = []
+for _n in ("notroot.dat", "garbled.dat"):
+    try:
+        _bpd.read(os.path.join(_pdd, _n))
+        _pdrefused.append("")
+    except SystemExit as _e:
+        _pdrefused.append(str(_e))
+check("is not a well-bore root (id 01)" in _pdrefused[0] and "do not read as wba091 lays them out" in _pdrefused[1]
+      and all("nothing is written" in x for x in _pdrefused) and _bpd.main(["--file", os.path.join(_pdd, "absent.dat")]) == 1,
+      "  a file that does not open on a root, or whose intervals do not read as the manual lays them out, is refused, never "
+      "misread; with no file placed the builder says where to put one")
+_pdout = os.path.join(_pdd, "protection_depths.json.gz")
+with _pdgz.open(_pdout, "wt", encoding="utf-8") as fh:
+    json.dump(_pdf, fh)
+_pd_path0 = _pdr.PATH
+_pdr.PATH = _pdout
+_pdr.reload()
+try:
+    _pdl = _slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or ""
+    _pdh = _pdr.clause(31.82, -103.93) or ""
+finally:
+    _pdr.PATH = _pd_path0
+    _pdr.reload()
+check(_pdl.startswith("usable-water protection on file: 2 wells within 2 mi of the centroid carry the Railroad Commission's protection depths")
+      and "to a median 1,025 ft (900–1,150 ft across the wells)" in _pdh and "by letters dated 1988–2014" in _pdh
+      and "field rules apply at 1 of them" in _pdh and "not today's determination" in _pdh
+      and "; usable-water bound from surface casing: " in _pdl,
+      f"the usable-water line leads with RRC's own protection depths where the file has been read, and keeps the casing bound "
+      f"after them ({_pdh[:160]})")
+check((_slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": -103.93}) or "").startswith("usable-water bound from surface casing: ")
+      and _pdr.clause(31.82, -103.93) is None,
+      "  and without the store the casing bound stands alone, as it reads today")
+
 # ---------------------------------------------------------------- produced-water chemistry (USGS PWGD v3.0)
 # platform/docs/oilfield-water-new-sources.md §8: the samples by formation within 10 mi, measured only from a sample's own
 # coordinate where it agrees with its county; one sample from one well on one date, never this parcel's produced water.

@@ -73,6 +73,7 @@ import seismicity                                                         # noqa
 import uic                                                                # noqa: E402
 import wellbores                                                          # noqa: E402
 import surfacecasing                                                      # noqa: E402
+import protectiondepths                                                   # noqa: E402
 import swdscreen                                                          # noqa: E402
 import sso as _sso
 import npdes                                                               # noqa: E402
@@ -3298,8 +3299,14 @@ def usable_water_bound_line(r: dict) -> str | None:
     shoe and spread, the nearest, and what Statewide Rule 13 makes of a shoe —
     the protection depth between shoe − 200 ft and the shoe where the well
     stands. A bound from the rule, not a Groundwater Advisory Unit
-    determination. Silent where no such well lies within 2 mi."""
-    return surfacecasing.clause(r.get("location.lat"), r.get("location.lon"))
+    determination. Where RRC's Full Wellbore file has been read
+    (protectiondepths.py over data/water/protection_depths.json.gz), the
+    Commission's own protection depths for the wells within 2 mi come first:
+    how many, the depth to which usable-quality water must be protected there
+    and the letters' dates. Silent where neither has a well within 2 mi."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    held, bound = protectiondepths.clause(lat, lon), surfacecasing.clause(lat, lon)
+    return f"{held}; {bound}" if held and bound else (held or bound)
 
 
 def produced_water_permits_line(r: dict) -> str | None:

@@ -656,6 +656,19 @@ stores:
     basis_note: "ComCat is the USGS real-time and reviewed earthquake catalogue; an event's status moves from automatic to reviewed"
     recheck_days: 30
     builder: "python3 platform/bulk/build_seismicity.py"
+  protection_depths.json.gz:
+    source: "Railroad Commission of Texas, the Full Wellbore data set (segment 11, WBFRESH: usable-quality water protection), ASCII or EBCDIC, from RRC's download server"
+    source_cadence: "weekly"
+    basis: source states
+    basis_note: "RRC's Data Sets Available for Download page, read 2026-10-30: Full Wellbore, 'Weekly Available by the Following Monday'"
+    recheck_days: 35
+    builder: "python3 platform/bulk/build_protection_depths.py"
+    note: >-
+      MISSING until oilfield round 3's step 27: RRC's download server refuses
+      the cloud session, so the file is downloaded on Ethan's computer and
+      built there by Claude Code, monthly by hand. The builder was written from
+      the wba091 manual on 2026-10-30 and is held to records built to its
+      layout until then.
   texnet_injection.json.gz:
     source: TexNet Injection Volume Reporting Tool (Bureau of Economic Geology for the Railroad Commission), its public map service
     source_cadence: "monthly: operators report each month's daily rows through the tool"

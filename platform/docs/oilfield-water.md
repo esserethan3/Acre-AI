@@ -658,7 +658,7 @@ written apart from it.
   - at Reagan, three reports (706212, 706216 and 729982: depths of 280, 285 and 220 ft, estimated yields of 15, 50 and
     35+ gpm).
 - The row now names the tables' own read date: "the SDR technical tables (read 2026-09-16) hold 98 of them".
-- The tables are not rebuilt tonight. Their recheck is 90 days (due 2026-12-15), and a rebuild rewrites 77 MB of county
+- The tables were not rebuilt on 2026-10-30. Their recheck is 90 days (due 2026-12-15), and a rebuild rewrites 77 MB of county
   shards after the 837,503-point well store is rebuilt first.
 
 ### 2. Step 15's points, answered
@@ -673,7 +673,7 @@ written apart from it.
   - Middle Pecos's 547 confidential rows are counted by use: 66 Rig Supply, 11 Fracking Supply.
 - **The bookkeeping for `daily_injection` and `frac_activity`** is all in place.
   - freshness: TexNet monthly, rechecked every 30 days; FracFocus five days a week, every 90.
-  - `site-fields.md`: an entry each, generated from the row's docstring and regenerated tonight.
+  - `site-fields.md`: an entry each, generated from the row's docstring and regenerated on 2026-10-30.
   - `data-rights.md`: a row each.
   - `gaps.yaml`: two NOT_APPLICABLE county columns each. `frac_jobs`'s note is updated for the county rule below.
 - **The 49 districts with oilfield blocks reach 173 of 254 counties** (`district_oilfield_rules_read`), and 80 counties
@@ -754,7 +754,7 @@ controls in step 19 (Yoakum's 106 of 110), and is held silent at Kendall.
 
 The survey's county report with reuse (`water_use_sources.json`), the product TWDB revised without notice, has been
 rechecked every 45 days since round 2 (2026-10-30). The same survey's planning workbook (`water_use.json`) moved from
-90 days to 45 tonight, beside the pumpage report.
+90 days to 45 on 2026-10-30, beside the pumpage report.
 
 The freshness check shows seven stores due and one missing, none of them oilfield:
 - due: precipitation (`ghcn_precip`), climate divisions (`nclimdiv_county`), `npdes_permits`, `reservoir_history` and
@@ -828,7 +828,7 @@ Either way:
 | FracFocus | monthly, by hand | Ethan's computer (step 28) | `build_fracfocus.py` |
 | Mesa UWCD's rulebook (published on Google Drive) | quarterly, by hand | a person | the change check lists it |
 
-**The change check was run tonight against the real sources.**
+**The change check was run on 2026-10-30 against the real sources.**
 - Rulebooks: 48 of the 49 oilfield blocks' documents still hash to the sha256 recorded beside them, and Mesa's is listed
   for a person. Gonzales County's Dropbox share is fetched in its direct-download form; the share page itself is HTML
   that differs on every load.
@@ -839,7 +839,7 @@ Either way:
 instead.
 - Each job spends about 3 minutes on checkout, Python and the checks around its builder, and GitHub bills a job by the
   whole minute.
-- Measured tonight: the earthquake builder 29 s, TCEQ's 6 s, TexNet's 2 min 45 s, the injection points 1 min 31 s.
+- Measured on 2026-10-30: the earthquake builder 29 s, TCEQ's 6 s, TexNet's 2 min 45 s, the injection points 1 min 31 s.
 - RRC's larger sets, TWDB's and BRACS's are estimates until their first runs.
 
 **Done when** Ethan approves the files and the route to `main`, each job has run once and passed, and this table is
@@ -873,16 +873,39 @@ themselves wait for Claude Code on Ethan's computer.
   - `WB-UQWP-FROM` and `WB-UQWP-TO`, the top and bottom of the usable-quality water interval, in four digits.
 
   The same file also carries the plugging segment's usable-water depths (`WB-PLUG-FRESH-WATER-DEPTH`, with the zone's
-  top and bottom) and the H-15 report's `WB-H15-BASE-USABLE-WATER`. So step 27 builds per-well protection depths from
-  `WBFRESH`, dated by its letter, and prefers them over the casing bound where a well has one. The letter dates will
-  show how much of it is the old Department of Water Resources' work rather than the Groundwater Advisory Unit's. The
-  file is ASCII or EBCDIC, weekly, and the manual mentions COMP fields, so packed decimals are checked before parsing.
+  top and bottom) and the H-15 report's `WB-H15-BASE-USABLE-WATER`. The letter dates will show how much of it is the
+  old Department of Water Resources' work rather than the Groundwater Advisory Unit's. The file is ASCII or EBCDIC,
+  weekly, and the manual mentions COMP fields in segments other than these two, so the first real file is checked
+  before the store is trusted.
+
+  **Built ahead, from the manual (2026-10-30):** `platform/bulk/build_protection_depths.py` reads the root and `WBFRESH`
+  records into `data/water/protection_depths.json.gz`.
+  - It handles ASCII or EBCDIC, one record a line or fixed 247-byte records, and a .zip or .gz as is.
+  - It places each well at its surface hole from the casing store, else its bottom spot.
+  - It refuses a file that does not open on a root record, or whose intervals are not digits.
+
+  `platform/etl/protectiondepths.py` puts the wells within 2 mi first on the usable-water line: how many, the depth to
+  which usable-quality water must be protected there (each well's deepest bottom, the median and range), and the
+  letters' dates. The casing bound follows. The ETL suite holds both to records built to the manual's layout, and
+  without the store the line reads as it does today.
+
+  **Step 27's checklist for §9**, on Ethan's computer:
+  1. Download the Full Wellbore file (ASCII) into `data/water/raw/rrc_wellbore/` and run the builder.
+  2. Read its counts: roots, `WBFRESH` records, unreadable intervals and letter dates. Check three wells' intervals
+     against RRC's own well records.
+  3. Add `data/water/protection_depths.json.gz` to the usable-water row's stores in `oilfieldlens.PARTS` (the suite's
+     lens check asks for it).
+  4. Re-read the golden parcels' usable-water rows at source and run `goldenparcels.py --write`.
+  5. Add a `data-rights.md` row, then commit the store.
 - **W-10/G-10: the files carry test water.**
   - The Oil Well Status file (OLA001: 26 months of W-10s, 110-byte fixed records, EBCDIC, zoned decimals) has
     `W10-DAILY-WATER`, "the barrels of water produced by the well" on the potential test. It sits beside the test date,
     the test's type (initial, retest or survey) and the daily oil.
   - The Gas Well Status file (GSA018) has `G10-DLY-WTR`, the daily water during the G-10 test.
   - Step 27 builds per-well test-day water rates by area, labelled as test-day rates and never annual volumes.
+  - A W-10 record is keyed by district, lease and well number, with no API number. Placing it needs the Full Wellbore
+    file's well-ID segment (21, `WBWELLID`: oil district at positions 4–5, lease at 6–10, well number at 11–16, under
+    each root's API number), so the W-10 build follows the Full Wellbore read.
 - **§7, drilling permits.** The Master and Trailer with latitudes and longitudes (OGA049M, sha256 `760a2536…`) carries
   the surface location in NAD27 (`DA-SURF-LOC-LONGITUDE`, `DA-SURF-LOC-LATITUDE`) and `DA-PERMIT-SPUD-DATE`, which the
   build moves to NAD83. It comes as an end-of-month file and a nightly file. The pending permits (with latitudes and

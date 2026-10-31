@@ -30,6 +30,8 @@ def envelope(layer, lat, lon, miles):
                     d = json.loads(r.read().decode())
                 break
             except OSError as e:
+                if getattr(e, "code", None) in (403, 407):           # a refusal is never retried (round 6's network rule)
+                    raise SystemExit(f"refused ({e.code}), not retried: {url[:200]}")
                 print("retry", e, file=sys.stderr); time.sleep(3 * (attempt + 1))
         if "error" in d:
             raise SystemExit(d["error"])

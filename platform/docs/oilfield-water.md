@@ -1898,6 +1898,125 @@ of "NWIS".
 39. That makes about 222 to 229 minutes a month in all, against 255; the daily earthquakes are 90 of them, at 3 billed
 minutes a day.
 
+## Round 6, step 54: a reader for every golden row, and a second completeness check (2026-10-31)
+
+**Ten new readers** (`platform/qa/`), one for each oilfield golden row that had none:
+- seismicity, oil_gas_wellbores, swd_screen, seismic_response_area, daily_injection;
+- oilfield_demand, oilfield_water_quality, produced_water_chemistry, produced_water_permits, brackish_band.
+
+Each reads the row's sources live, or the raw download where the row is built from one. None of them imports the
+platform's code. Each writes the row's figures as the row phrases them, and says for each parcel whether the rendered
+row carries every figure. They share `qa_common.py` (the parcel records, the network rule, distances, the comparison)
+and `qa_wells.py` (RRC's wellbores, for the wellbore and disposal-screen rows). `platform/qa/README.md` lists each one
+with its run command.
+- *Not re-read:* brackish_band's zones by depth. They are in the BRACS Access database, and no Access reader is
+  installed here (one is not installed for this). The golden file's sources still stand for them.
+- *Shared parts:* swd_screen's earthquakes and response area are the seismicity and SRA readers' work, not read twice.
+
+**All fifteen, run against the golden set on 2026-10-31**, from the repository root. The five older readers print what
+they read rather than compare it, so their figures were set against the golden rows by hand.
+
+| Row | Reader | Rows that agree | The difference, and its cause |
+|---|---|---|---|
+| seismicity | `seismicity_check.py` | 7 of 8 | Stanton: an event ComCat published after the store's read (below) |
+| oil_gas_wellbores | `wellbores_check.py` | 8 of 8 | |
+| swd_screen | `swd_screen_check.py` | 8 of 8 | |
+| seismic_response_area | `sra_check.py` | 8 of 8 | |
+| daily_injection | `daily_injection_check.py` | 8 of 8 | |
+| oilfield_demand | `demand_check.py` | 8 of 8 | |
+| oilfield_water_quality | `water_quality_check.py` | 8 of 8 | |
+| produced_water_chemistry | `pw_chemistry_check.py` | 8 of 8 | 14,407 Texas samples measured from |
+| produced_water_permits | `pw_permits_check.py` | 8 of 8 | 33 candidate applications read, 6 confirmed as produced water |
+| brackish_band | `brackish_check.py` | 7 of 8, on the GIS part | Reagan: a well at the 5-mile line (below) |
+| disposal_wells | `viewer_check.py` | 8 of 8 | Yoakum's nearest point prints 113 m against the row's 112 m: 112.62 m from RRC's position, 112.50 m from the store's five decimals, which rounds half to even |
+| usable_water_bound | `casing_check.py` | 8 of 8 | |
+| oilfield_supply_wells | `sdr_check.py` | 7 of 8 | Stanton: round 4's "80-40" (report 268609), which the reader takes as a band and the builder refuses, so 73 figures and 7 bands against 72 and 6 |
+| frac_activity | `fracfocus_check.py`, `rrc_loc_check.py` | 8 of 8 | Every figure the reader prints. The 78 jobs placed by API number lie within 0.68 m of RRC's own positions |
+| orphan_wells | `orphan_golden_check.py` | 7 of 8 | Reeves: a well at the 5-mile line (below) |
+
+**Stanton's earthquake count.**
+- The row counts 2,382 earthquakes within 25 km; ComCat now answers 2,383.
+- The one more is tx2026ungobm, M1.8 on 2026-10-18, 24.3 km away. ComCat last updated it at 2026-10-29 21:12 UTC,
+  after the store was read that day, and the store does not hold it.
+- So the source moved on. The next daily build takes it in, and the golden check will then flag the row for
+  re-reading.
+
+**Two wells at the 5-mile line: the platform measures on a sphere.**
+- *How each side measures.* The platform takes its distances on a sphere of the mean radius, 6,371,008.8 m
+  (`pointgrid.haversine_m`, and copies of it in other modules: 18 modules in `platform/etl` measure this way). Every
+  reader but one takes its distances on the same sphere. `orphan_golden_check.py` measures on the GRS80 ellipsoid, the
+  truer ground distance.
+- *What the sphere does here.* In Texas it makes north–south distances 0.20–0.37% too long and east–west ones about
+  0.2% too short: up to about 30 m at 5 mi. A point within about 30 m of a ring can fall on the wrong side of it.
+- *Reeves's orphan row.*
+  - Well 38932117 is 5.003 mi from the centroid on the sphere, so the row counts 23 within 5 mi.
+  - It is 4.997 mi on the ellipsoid, so the reader counts 24.
+  - The reader is right on the ground; the row is one short.
+- *Reagan's brackish row.*
+  - BRACS well 56353 is 4.987 mi from the centroid on the ellipsoid, at any precision.
+  - On the sphere, TWDB's own position (five decimals) puts it 5.002 mi away, and the reader, measuring on that
+    sphere, counts 23 of 25 analyses within 5 mi in the band.
+  - The store keeps four decimals, which put it 4.999 mi away on the sphere, so the row counts 24 of 26.
+  - The row is right on the ground, by a rounding that happens to offset the sphere. Keeping five decimals alone
+    would make it wrong, so the builders were left at four; the two belong together.
+- *Not changed here.* The fix is to measure on the ellipsoid (or with the local radii of curvature, which is as good
+  over 10 mi), in `pointgrid.py` and in the readers. It moves ring counts in every water layer that uses
+  `pointgrid`, not only the oilfield rows, so it waits for Ethan's go-ahead. If approved, the BRACS builders keep
+  five decimals in the same change, and every golden row it moves is re-read.
+
+**The network rule in the older readers.**
+- `casing_check.py` and `sdr_check.py` tried five times on any error, a 403 included. They now try four times at most
+  (three retries) and stop at once on a 403 or 407.
+- `viewer_check.py` and `ghcn_size_check.py` retried a refusal. They now stop on one.
+- `orphan_golden_check.py` and `rrc_loc_check.py` did not retry at all, and the orphan reader stopped on a reset from
+  RRC's GIS viewer in today's run. Both now keep the rule; the orphan reader then ran through.
+- `fracfocus_check.py` already kept the rule.
+
+**The second completeness check.**
+- *Why.* Since round 5, step 42, a body short of its stated Content-Length fails the build. The survey on 2026-10-31,
+  one request each to every host a builder reads, found which hosts state no length at all:
+  - The Texas Open Data Portal and USGS's ComCat send every answer chunked.
+  - So do NCEI's climate-division listing, RRC's orphan-well page and RRC's Seismicity Response page.
+  - The rest state one: RRC's GIS viewer, TexNet's map service, TCEQ's ArcGIS queries, TCEQ's plan-review listing,
+    TWDB's pages and well CSVs, NCEI's GHCN files, and every zip.
+- *The risk.* A dropped connection still raises. But a stream the server ends early, and cleanly, does not. A CSV cut
+  at a line reads as whole, and so does a listing cut before its last entry.
+  - JSON cannot be cut that way: a cut page does not parse.
+  - A zip cannot either: its directory is at the end, and each member carries a CRC.
+- *Now* (`platform/bulk/netrule.py`, new):
+  - **The portal** (`build_uic.py`, `build_uic_tests.py`, `build_rrc_wellbores.py`, `build_surface_casing.py`). The
+    rows a paged read collects are held to the count the portal publishes for the same query. That is `count(*)`, or
+    for a grouped query its distinct keys, plus one where some rows carry no key. Each page parses whole, so this is
+    the check that catches a read that ends early, or skips rows.
+  - **ComCat** (`build_seismicity.py`). Each window's CSV rows are held to ComCat's count method for the same query.
+    A disagreement is asked again, up to four times, before the build fails, because ComCat changes by the minute.
+  - **NCEI's listing** (`build_nclimdiv_county.py`). It is fetched twice, and the two must name the same latest files.
+  - **RRC's orphan page** (`build_orphan_wells.py`). It is fetched twice, and the two must give the same zip link and
+    the same "last updated" date. A cut page would lose the date without a word.
+  - **RRC's Seismicity Response page** is not read by `build_sra.py`, which fetches its three zips by their own
+    addresses.
+- *One more fix found on the way.* `build_nclimdiv_county.py` reads NCEI's file line by line, and `http.client` ends a
+  cut body quietly when read that way, whatever length was stated. Its bytes are now counted against the length.
+- *Tested.*
+  - The rule: a 403 stops at the first call; a reset is tried three more times; a fourth failure is raised.
+  - The portal's count queries.
+  - A paged read of five rows against a count of six fails, and writes nothing.
+  - A ComCat window of two rows against a count of three fails.
+  - Two fetches that disagree fail. RRC's orphan page cut before its date fails before anything is downloaded.
+- *Run live once, on 2026-10-31:*
+  - every UIC well (126,780 rows over 127 pages) held to `count(*)`;
+  - a grouped H-10 read for June 2026 (6,310 permits) held to its distinct keys;
+  - ComCat's September 2026 window over the Texas box (1,029 events) held to its count;
+  - NCEI's listing, whose two fetches agreed on the twelve latest files;
+  - RRC's orphan page, whose two fetches agreed on the September list (`orphanwells-09-26.zip`, page updated
+    2026-10-01).
+
+**A slip, recorded.**
+- While probing TCEQ's outfalls layer for its field names, a filter for columns containing "PERMIT" also matched
+  PERMITTEE, and permittees' names were printed to this session's console.
+- Nothing was written to a file or committed.
+- The water-quality reader asks that layer for named fields only, and never for every field.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -1918,6 +2037,11 @@ minutes a day.
   is dispatched once and its minutes recorded; until then, step 41's by-hand dates stand. RRC's inactive-well list goes
   to Ethan's computer with the other RRC queries (step 47.4), as do the 23 FracFocus jobs and 197 orphan wells that
   RRC's public map gives no position (step 47.5).
+- **Distances on the ellipsoid** (round 6, step 54), for Ethan to decide: the platform measures on a sphere, which in
+  Texas is up to about 30 m out at 5 mi. Two golden rows sit within that of a ring: Reeves's orphan row is one well
+  short on the ground, and Reagan's brackish row is right only because of a rounding. Measuring on the ellipsoid moves
+  ring counts in every water layer that uses `pointgrid`. If approved, the BRACS builders keep five decimals in the same
+  change, and every golden row it moves is re-read.
 - **USGS's statistics service** (round 6, step 52): `build_flow_stats.py` and gauge_conditions' percentiles move to the
   Statistics API by 2027-01-15, or sooner if it publishes the statistics period.
 - **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud

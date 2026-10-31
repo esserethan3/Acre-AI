@@ -26671,6 +26671,142 @@ check(all(_bral.urllib.parse.parse_qs(u.split("?", 1)[1])["outFields"] == ["API,
 check(_ref44 is not None and "refused (403)" in _ref44 and len(_calls44) == 1,
       f"  a 403 from the viewer stops the build at once, never retried and never worked around ({_ref44})")
 
+# ---------------------------------------------------------------- round 6, step 54: the network rule, and the second completeness check
+print("netrule: a refusal never retried; rows held to the count the source publishes")
+import netrule as _nr54                                                   # noqa: E402
+import build_uic as _bu54                                                 # noqa: E402
+import build_seismicity as _bs54                                          # noqa: E402
+import urllib.error as _ue54                                              # noqa: E402
+_calls54 = []
+
+
+def _raiser54(exc, then=None, n=99):
+    def f():
+        _calls54.append(1)
+        if len(_calls54) <= n:
+            raise exc
+        return then
+    return f
+
+
+_calls54.clear()
+try:
+    _nr54.retry(_raiser54(_ue54.HTTPError("https://x", 403, "Forbidden", {}, None)), "x", pause=0)
+    _r54a = None
+except _nr54.Refused as e:
+    _r54a = str(e)
+_n54a = len(_calls54)
+_calls54.clear()
+try:
+    _nr54.retry(_raiser54(_ue54.HTTPError("https://x", 404, "Not Found", {}, None)), "x", pause=0)
+    _r54b = None
+except RuntimeError as e:
+    _r54b = str(e)
+_n54b = len(_calls54)
+_calls54.clear()
+_r54c = _nr54.retry(_raiser54(ConnectionResetError("reset"), then="ok", n=3), "x", pause=0)
+_n54c = len(_calls54)
+_calls54.clear()
+try:
+    _nr54.retry(_raiser54(TimeoutError("timed out")), "x", pause=0)
+    _r54d = None
+except RuntimeError as e:
+    _r54d = str(e)
+_n54d = len(_calls54)
+check(_r54a and "403" in _r54a and _n54a == 1 and _r54b and "404" in _r54b and _n54b == 1 and _r54c == "ok" and _n54c == 4 and _r54d and _n54d == 4,
+      f"the rule: a 403 stops at the first call, a 404 at once, a reset is tried three more times and a fourth failure is raised ({_n54a}, {_n54b}, {_n54c}, {_n54d})")
+_q54 = []
+
+
+def _soda54(dataset, q):
+    _q54.append(q)
+    sel = q.get("$select", "")
+    if sel.startswith("count(distinct"):
+        return [{"n": "7"}]
+    if "IS NULL" in q.get("$where", ""):
+        return [{"n": "2"}]
+    return [{"n": "5"}]
+
+
+check(_nr54.portal_count(_soda54, "x", {"$select": "a,b", "$where": "a > 1"}) == 5 and _q54[-1] == {"$select": "count(*) as n", "$where": "a > 1"}
+      and _nr54.portal_count(_soda54, "x", {"$select": "k, count(*) as n", "$group": "k", "$where": "a > 1"}) == 8
+      and _q54[-2]["$select"] == "count(distinct k) as n" and _q54[-1]["$where"] == "(a > 1) AND k IS NULL",
+      "the portal's own count: count(*) for a plain query; for a grouped one its distinct keys, and one more where some rows carry none")
+_page54, _rows54 = _bu54.PAGE, [{"id": i} for i in range(5)]
+_bu54.PAGE = 2
+_soda54_was = _bu54.soda
+_counts54 = {"n": 5}
+
+
+def _bu_soda54(dataset, params, tries=5):
+    if params.get("$select", "").startswith("count("):
+        return [{"n": str(_counts54["n"])}]
+    off = params.get("$offset", 0)
+    return _rows54[off: off + params["$limit"]]
+
+
+_bu54.soda = _bu_soda54
+_sleep54 = _bu54.time.sleep
+_bu54.time.sleep = lambda s: None
+try:
+    _ok54 = len(_bu54.paged("w", {"$select": "id"}, "id")) == 5
+    _counts54["n"] = 6
+    try:
+        _bu54.paged("w", {"$select": "id"}, "id")
+        _cut54 = None
+    except RuntimeError as e:
+        _cut54 = str(e)
+finally:
+    _bu54.soda, _bu54.PAGE, _bu54.time.sleep = _soda54_was, _page54, _sleep54
+check(_ok54 and _cut54 and "5 rows read against the 6 the source counts" in _cut54,
+      f"a portal read is held to the portal's count: five pages' rows against a count of six fails the build, nothing written ({_cut54})")
+_get54_was, _sl54 = _bs54._get, _bs54.time.sleep
+_answers54 = {"n": 2}
+
+
+def _bs_get54(params, tries=4, service=_bs54.SERVICE):
+    if service == _bs54.COUNT:
+        return json.dumps({"count": _answers54["n"]})
+    return "time,latitude,longitude,mag\n2026-01-01T00:00:00Z,31.0,-103.0,2.1\n2026-01-02T00:00:00Z,31.1,-103.1,1.4\n"
+
+
+_bs54._get, _bs54.time.sleep = _bs_get54, (lambda s: None)
+try:
+    _w54ok = _bs54._window({"format": "csv", "starttime": "2026-01-01", "endtime": "2026-02-01", "orderby": "time-asc", "limit": 20000})
+    _answers54["n"] = 3
+    try:
+        _bs54._window({"format": "csv", "starttime": "2026-01-01", "endtime": "2026-02-01", "orderby": "time-asc", "limit": 20000})
+        _w54cut = None
+    except RuntimeError as e:
+        _w54cut = str(e)
+finally:
+    _bs54._get, _bs54.time.sleep = _get54_was, _sl54
+check(_w54ok.count("\n") == 3 and _w54cut and "2 rows read against the 3" in _w54cut,
+      f"a ComCat window is held to ComCat's count of the same query, asked again before the build fails ({_w54cut})")
+_flip54 = iter(["a", "b"])
+try:
+    _nr54.agree(lambda: next(_flip54), lambda b: b, "x")
+    _dis54 = None
+except RuntimeError as e:
+    _dis54 = str(e)
+check(_nr54.agree(lambda: "a", lambda b: b, "x") == "a" and _dis54 and "two fetches disagree" in _dis54,
+      "two fetches that agree give what they agree on; two that disagree fail the build")
+import build_orphan_wells as _bow54                                       # noqa: E402
+import tempfile as _tf54                                                  # noqa: E402
+_pages54 = iter(['<a href="/media/x/orphanwells-09-26.zip">list</a> last updated on: Thursday, October 1, 2026',
+                 '<a href="/media/x/orphanwells-09-26.zip">list</a> last upd'])
+_bow54_get, _bow54_tmp = _bow54._get, _tf54.mkdtemp()
+_bow54._get = lambda url, timeout=180: next(_pages54).encode()
+try:
+    _bow54.fetch(_bow54_tmp)
+    _ocut54 = None
+except RuntimeError as e:
+    _ocut54 = str(e)
+finally:
+    _bow54._get = _bow54_get
+check(_ocut54 and "two fetches disagree" in _ocut54 and os.listdir(_bow54_tmp) == [],
+      f"RRC's orphan page, chunked: a second fetch cut before the date fails the build before anything is downloaded ({_ocut54})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -13,7 +13,7 @@ NAD83 position only), else the Commission's bottom spot (uumf-5r4y), kept only w
 or the one its API number codes (data/boundaries/tx_counties.geojson, measured in Texas Centric Albers, EPSG:3083).
 
     python3 platform/qa/orphan_golden_check.py data/water/raw/rrc_orphan/<zip> platform/etl/golden/oilfield_parcels.json OUT.json"""
-import json, re, sys, urllib.parse, urllib.request, zipfile
+import json, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from pyproj import Geod, Transformer
 from shapely.geometry import Point, shape
@@ -26,10 +26,26 @@ geod = Geod(ellps="GRS80")
 to83 = Transformer.from_crs("EPSG:4267", "EPSG:4269", always_xy=True)
 
 
+def fetch(url):
+    """Round 6's network rule: a reset, a timeout, a 429 or a 5xx is tried three more times at most; a 403 or 407 stops
+    the reader at once, never retried."""
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ACRE AI golden check"}), timeout=120) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 407):
+                raise SystemExit(f"refused ({e.code}), not retried: {url[:200]}")
+            if (e.code != 429 and e.code < 500) or i == 3:
+                raise
+        except OSError:
+            if i == 3:
+                raise
+        time.sleep(2 ** (i + 1))
+
+
 def portal(dataset, params):
-    url = f"https://data.texas.gov/resource/{dataset}.json?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ACRE AI golden check"}), timeout=120) as r:
-        return json.loads(r.read().decode())
+    return fetch(f"https://data.texas.gov/resource/{dataset}.json?" + urllib.parse.urlencode(params))
 
 
 VIEWER = "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/{}/query"
@@ -43,12 +59,10 @@ def viewer(layer, apis):
         q = urllib.parse.urlencode({"where": "API IN (" + ",".join(f"'{a}'" for a in part) + ")",
                                     "outFields": "API,GIS_LAT83,GIS_LONG83", "orderByFields": "OBJECTID",
                                     "returnGeometry": "false", "f": "json"})
-        req = urllib.request.Request(VIEWER.format(layer) + "?" + q, headers={"User-Agent": "ACRE AI golden check"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            for f in json.loads(r.read().decode()).get("features") or []:
-                a = f["attributes"]
-                if a.get("API") in part and a["API"] not in out and a.get("GIS_LAT83") and a.get("GIS_LONG83"):
-                    out[a["API"]] = (float(a["GIS_LAT83"]), float(a["GIS_LONG83"]))
+        for f in fetch(VIEWER.format(layer) + "?" + q).get("features") or []:
+            a = f["attributes"]
+            if a.get("API") in part and a["API"] not in out and a.get("GIS_LAT83") and a.get("GIS_LONG83"):
+                out[a["API"]] = (float(a["GIS_LAT83"]), float(a["GIS_LONG83"]))
     return out
 
 

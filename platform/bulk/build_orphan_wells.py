@@ -43,6 +43,8 @@ import sys
 import urllib.parse
 import urllib.request
 import zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
 
 VERSION = "orphan-1"
 UA = "ACRE AI (oilfield water: the Railroad Commission's orphan well list)"
@@ -85,8 +87,10 @@ def find_download(page: str) -> tuple[str, str | None]:
 
 def fetch(raw_dir: str = RAW_DIR) -> dict:
     """Fetch the page and its zip; the zip is written as served. {'zip': path, 'url', 'page_updated'}."""
-    page = _get(PAGE_URL).decode("utf-8", "replace")
-    url, when = find_download(page)
+    # The page comes chunked with no length (measured 2026-10-31). A cut one loses the zip's link, which fails below, or
+    # only the "last updated" date, which would not; so it is fetched twice, and the two must give the same link and date
+    # (round 6, step 54).
+    url, when = netrule.agree(lambda: _get(PAGE_URL).decode("utf-8", "replace"), find_download, "RRC's orphan-well page")
     os.makedirs(raw_dir, exist_ok=True)
     path = os.path.join(raw_dir, os.path.basename(urllib.parse.urlparse(url).path))
     body = _get(url)

@@ -10,11 +10,13 @@ LAYER = "https://services.twdb.texas.gov/arcgis/rest/services/Public/WellReports
 
 
 def get(url):
-    for i in range(5):
+    for i in range(4):                  # three retries at most; a 403 or 407 is never retried (round 6's network rule)
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ACRE AI golden check"}), timeout=300) as r:
                 return json.loads(r.read().decode())
         except OSError as e:
+            if getattr(e, "code", None) in (403, 407):
+                raise SystemExit(f"refused ({e.code}), not retried: {url[:200]}")
             print("retry", e, file=sys.stderr); time.sleep(2 ** (i + 1))
     raise SystemExit("no answer")
 

@@ -24,15 +24,32 @@ file (`platform/etl/golden/oilfield_parcels.json`) for the parcel records, and w
 | `frac_activity` | `fracfocus_check.py` | FracFocus's `DisclosureList_1.csv` and `WaterSource_1.csv` in the zip; the county polygons; RRC's casing store, for the jobs placed by API number, and since round 5 RRC's GIS viewer (layers 9 and 1) and bottom locations (`uumf-5r4y`) read live for the wells that store lacks | `python3 platform/qa/fracfocus_check.py data/water/raw/fracfocus/FracFocusCSV.zip data/boundaries/tx_counties.geojson data/water/surface_casing.json.gz PLACED.json` |
 | `frac_activity` (the jobs placed by API number) | `rrc_loc_check.py` | the jobs in `PLACED.json` against RRC's GIS viewer (layer 9) and RRC-Well Bottom Location (`uumf-5r4y`) | `python3 platform/qa/rrc_loc_check.py PLACED.json` |
 | `orphan_wells` | `orphan_golden_check.py` | RRC's orphan-list zip, read as sheet XML, the name columns never touched; RRC's bottom spots (`uumf-5r4y`) and W-3 records (`wfzn-9fje`); since round 5, RRC's GIS viewer (layers 9 and 1) read live for the wells the list gives no position, kept within a mile of a county they name | `python3 platform/qa/orphan_golden_check.py data/water/raw/rrc_orphan/<zip> platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `seismicity` | `seismicity_check.py` | USGS ComCat's FDSN event service: every earthquake within 25 km (1900 to the day after the row's read), and those of M3 or more within 100 km; each answer held to ComCat's own count of the same query | `python3 platform/qa/seismicity_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `oil_gas_wellbores` | `wellbores_check.py` | RRC's bottom locations (`uumf-5r4y`), W-3 plugging (`wfzn-9fje`) and casing (`u9m4-xnh6`) on the Texas Open Data Portal, live, by `qa_wells.py` | `python3 platform/qa/wellbores_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `swd_screen` | `swd_screen_check.py` | the county's RRC district and the disposal wells within 5 mi (`givw-z9t4`), their H-10 months (`qq2j-f2zm`) over the row's window, their latest bottom-hole pressure gradients (`qxfy-wcfs`), and the ½- and 2-mi wellbores (`qa_wells.py`); the row's earthquakes and response area are `seismicity_check.py`'s and `sra_check.py`'s | `python3 platform/qa/swd_screen_check.py platform/etl/golden/oilfield_parcels.json data/boundaries/tx_counties.geojson OUT.json` |
+| `seismic_response_area` | `sra_check.py` | RRC's three Seismic Response Area zips, read with pyshp, each ring closed in EPSG:3083 | `python3 platform/qa/sra_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `daily_injection` | `daily_injection_check.py` | TexNet's wells (layer 0) within 5 mi and every daily row (table 1) of each in the row's window, recomputed apart from the server's summaries; the permit from `givw-z9t4` | `python3 platform/qa/daily_injection_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `oilfield_demand` | `demand_check.py` | TWDB's pumpage and water-use-survey reports, exported from its SSRS viewer a year at a time; the 2027 plan workbook's demand and need sheets; TWDB's WellReports count of rig and fracking supply reports | `python3 platform/qa/demand_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `oilfield_water_quality` | `water_quality_check.py` | TCEQ's contamination viewer (layers 23 and 4, RRC's cases), TCEQ's outfalls layer, and EPA ECHO's detailed facility report for each permit's SIC codes | `python3 platform/qa/water_quality_check.py platform/etl/golden/oilfield_parcels.json OUT.json` |
+| `produced_water_chemistry` | `pw_chemistry_check.py` | USGS's NPWGD v3.0 workbook as downloaded, its Texas samples; the county polygons for the one-mile conflict rule | `python3 platform/qa/pw_chemistry_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/pwgd/USGS_NPWGDv3_excel.xlsx data/boundaries/tx_counties.geojson OUT.json` |
+| `produced_water_permits` | `pw_permits_check.py` | TCEQ's Pending TPDES Applications page, live (number, county, dates and package links only), and each candidate's packages, downloaded to a temporary directory and read with pdftotext | `python3 platform/qa/pw_permits_check.py platform/etl/golden/oilfield_parcels.json data/boundaries/tx_counties.geojson OUT.json` |
+| `brackish_band` | `brackish_check.py` | TWDB's BRACS GIS release: the well positions, the laboratory analyses and the log-interpreted TDS. Not the zones by depth: those are in the BRACS Access database, which this reader does not open (no Access reader is installed here, and one is not installed for it), so they are still re-read by the golden file's sources | `python3 platform/qa/brackish_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/bracs_gis OUT.json` |
 
-**The other ten rows have no reader here yet:**
-- `seismicity`, `oil_gas_wellbores`, `produced_water_permits`, `produced_water_chemistry`, `brackish_band`;
-- `seismic_response_area`, `swd_screen`, `daily_injection`;
-- `oilfield_demand`, `oilfield_water_quality`.
+The ten readers added in round 6, step 54 share `qa_common.py` (the parcel records, the network rule, distances, and the
+comparison) and, for the wellbores, `qa_wells.py`. Each writes the row's figures as the row phrases them, and says for
+each parcel whether the row as rendered carries every one, and which it does not. A difference is for a person to read: a
+source that moved on since its store was built is a difference with a cause, not a failure to hide.
 
-Each was re-read by hand, by queries run in the session. The golden file names the query behind every checked fact, in
-its `source` text, for example "USGS ComCat tx2022wmmd" or "data.texas.gov givw-z9t4". So a fresh session repeats them
-from there.
+**The network rule, in every reader** (since round 6, step 54, the older ones too). A reset, a timeout, a rate limit
+or a server error is tried again, three more times at most. A 403 or 407 stops the reader at once, never retried and
+never worked around. Certificate checks stay on (TexNet's chain ends at a root in certifi's Mozilla list, which
+`qa_common.mozilla_context()` adds to the proxy's CA). The portal and ComCat send their answers with no stated length,
+so their rows are held to the count each publishes.
+
+**Distances.** Every reader but `orphan_golden_check.py` measures on the same sphere as the platform (mean radius
+6,371,008.8 m), so it checks the sources' data, not the distance model. The orphan reader measures on the GRS80
+ellipsoid, and so can disagree with a row over a well within about 30 m of a ring: in Texas the sphere is up to that
+far out at 5 mi (round 6, step 54, in `platform/docs/oilfield-water.md`).
 
 ## Internal checks behind recorded results
 

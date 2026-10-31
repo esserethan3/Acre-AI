@@ -29,6 +29,8 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "uic_tests.json")
@@ -39,16 +41,17 @@ UA = "ACRE AI (reading the Railroad Commission's open data)"
 
 def soda(dataset: str, params: dict, tries: int = 5) -> list:
     url = f"{HOST}/resource/{dataset}.json?" + urllib.parse.urlencode(params)
-    last = None
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=300) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except Exception as e:
-            last = e
-            time.sleep(2 ** (i + 1))
-    raise SystemExit(f"the portal did not answer {url[:200]}: {last}")
+
+    def once():
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.loads(r.read().decode("utf-8"))
+    try:                                                     # a refusal is never retried (round 6's network rule)
+        return netrule.retry(once, f"the portal ({dataset})", tries=min(tries, netrule.RETRIES + 1))
+    except netrule.Refused:
+        raise
+    except RuntimeError as e:
+        raise SystemExit(f"the portal did not answer {url[:200]}: {e}") from e
 
 
 def view_meta(dataset: str) -> dict:
@@ -73,6 +76,8 @@ def build(out_path: str = OUT) -> dict:
                                 "isip_psig,formation_frac_press_psig,fracture_gradient_psi_ft", "$limit": 50000, "$order": "report_id"})
     if len(bhp) >= 50000 or len(srt) >= 50000:
         raise SystemExit("a table reached one page; page it. Nothing is written")
+    netrule.counted(len(bhp), netrule.portal_count(soda, BHP, {}), BHP)          # the portal sends no length (round 6, step 54)
+    netrule.counted(len(srt), netrule.portal_count(soda, SRT, {}), SRT)
     for rows in (bhp, srt):
         sha.update(json.dumps(rows, sort_keys=True).encode("utf-8"))
     wells: dict = {}

@@ -1,12 +1,26 @@
-"""The 36 FracFocus jobs within 10 mi of a golden parcel that are placed by RRC's location for their API number, checked
+"""The FracFocus jobs within 10 mi of a golden parcel that are placed by RRC's location for their API number (36 in round 4,
+78 since round 5, step 44), checked
 against RRC itself: the GIS viewer's Horiz/Dir Surface Locations (layer 9) for a horizontal or directional well, else
 RRC-Well Bottom Location on the Texas Open Data Portal for a vertical one."""
-import json, math, sys, urllib.parse, urllib.request
+import json, math, sys, time, urllib.error, urllib.parse, urllib.request
 rec = json.load(open(sys.argv[1]))
 UA = {"User-Agent": "ACRE AI golden check"}
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-        return json.loads(r.read().decode())
+    """Round 6's network rule: a reset, a timeout, a 429 or a 5xx is tried three more times at most; a 403 or 407 stops
+    the reader at once, never retried."""
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 407):
+                raise SystemExit(f"refused ({e.code}), not retried: {url[:200]}")
+            if (e.code != 429 and e.code < 500) or i == 3:
+                raise
+        except OSError:
+            if i == 3:
+                raise
+        time.sleep(2 ** (i + 1))
 def hav(a, b, c, d):
     p1, p2 = math.radians(a), math.radians(c)
     h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(d - b) / 2) ** 2

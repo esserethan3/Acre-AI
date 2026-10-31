@@ -51,6 +51,8 @@ import statistics
 import sys
 import time
 import urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "water", "nclimdiv_county.json.gz")
@@ -132,12 +134,18 @@ def stream_texas(url: str, path: str, download: bool) -> str:
         raise FileNotFoundError(path)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": "acre-ai water/1.0"})
-    kept = []
+    kept, got = [], 0
     with urllib.request.urlopen(req, timeout=600) as r:
+        length = r.headers.get("Content-Length")
         for raw in r:
+            got += len(raw)
             ln = raw.decode("ascii", "replace")
             if ln.startswith(STATE):
                 kept.append(ln.rstrip("\r\n") + "\n")
+    # Reading line by line, http.client ends a cut-off body quietly rather than raising, so the bytes are counted against
+    # the length NCEI states (round 6, step 54); a cut would otherwise drop Texas's later rows without a word.
+    if length is not None and got != int(length):
+        raise OSError(f"{url}: {got:,} of {int(length):,} bytes arrived")
     text = "".join(kept)
     with open(path + ".part", "w", encoding="utf-8") as fh:
         fh.write(text)
@@ -287,7 +295,11 @@ def _index(download: bool) -> str:
             return fh.read()
     if not download:
         raise FileNotFoundError(idx_path)
-    html = _get(INDEX_URL).decode("utf-8", "replace")
+    # The listing comes chunked with no length (measured 2026-10-31), and a cut one would name an older release as the
+    # latest; so it is fetched twice, and the two must name the same latest files (round 6, step 54).
+    pages = []
+    netrule.agree(lambda: pages.append(_get(INDEX_URL).decode("utf-8", "replace")) or pages[-1], latest_files, "NCEI's climate-division listing")
+    html = pages[0]
     with open(idx_path, "w", encoding="utf-8") as fh:
         fh.write(html)
     return html

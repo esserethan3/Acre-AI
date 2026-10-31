@@ -34,12 +34,15 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
 from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "seismicity.json.gz")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 SERVICE = "https://earthquake.usgs.gov/fdsnws/event/1/query"
+COUNT = "https://earthquake.usgs.gov/fdsnws/event/1/count"
 BBOX = {"minlatitude": 25.5, "maxlatitude": 36.8, "minlongitude": -107.0, "maxlongitude": -93.2}
 NEAR_M = 25_000
 MAX_PER_QUERY = 20_000
@@ -47,18 +50,36 @@ FIRST_YEAR_ALONE = 2017            # one request reaches back to 1900 for the sp
 UA = "ACRE AI (reading the USGS earthquake catalogue)"
 
 
-def _get(params: dict, tries: int = 4) -> str:
-    url = SERVICE + "?" + urllib.parse.urlencode(params)
-    last = None
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=180) as r:
-                return r.read().decode("utf-8")
-        except Exception as e:                                   # a 503 under load is ComCat's answer to wait
-            last = e
-            time.sleep(2 ** (i + 1))
-    raise SystemExit(f"ComCat did not answer {url}: {last}")
+def _get(params: dict, tries: int = 4, service: str = SERVICE) -> str:
+    url = service + "?" + urllib.parse.urlencode(params)
+
+    def once():
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return r.read().decode("utf-8")
+    try:                                                     # a 503 under load is ComCat's answer to wait; a 403 is never retried
+        return netrule.retry(once, "ComCat", tries=min(tries, netrule.RETRIES + 1))
+    except netrule.Refused:
+        raise
+    except RuntimeError as e:
+        raise SystemExit(f"ComCat did not answer {url}: {e}") from e
+
+
+def _window(params: dict) -> str:
+    """One window's CSV, held to ComCat's own count of the same query (round 6, step 54): ComCat sends its answers
+    chunked with no length, so a body cut at a line would otherwise read as fewer events. An event added between the two
+    calls is a real difference, so the pair is asked again, three more times at most, before the build fails."""
+    q = {k: v for k, v in params.items() if k not in ("format", "orderby", "limit")}
+    for i in range(netrule.RETRIES + 1):
+        body = _get(params)
+        n = int(json.loads(_get({**q, "format": "geojson"}, service=COUNT))["count"])
+        read = len(list(csv.DictReader(io.StringIO(body))))
+        if read == n:
+            return body
+        if i < netrule.RETRIES:
+            time.sleep(10)
+    netrule.counted(read, n, f"ComCat {params.get('starttime')}–{params.get('endtime')}")
+    return body
 
 
 def windows(today: _dt.date) -> list[tuple[str, str]]:
@@ -104,8 +125,8 @@ def build(out_path: str = OUT) -> dict:
     events, read, sha = [], 0, hashlib.sha256()
     per_window = []
     for a, b in windows(today):
-        body = _get({"format": "csv", "starttime": a, "endtime": b, "eventtype": "earthquake", "orderby": "time-asc",
-                     "limit": MAX_PER_QUERY, **BBOX})
+        body = _window({"format": "csv", "starttime": a, "endtime": b, "eventtype": "earthquake", "orderby": "time-asc",
+                        "limit": MAX_PER_QUERY, **BBOX})
         sha.update(body.encode("utf-8"))
         rows = list(csv.DictReader(io.StringIO(body)))
         if len(rows) >= MAX_PER_QUERY:

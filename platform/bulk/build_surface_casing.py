@@ -49,6 +49,8 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netrule  # noqa: E402  (platform/bulk: round 6's network rule and completeness checks)
 from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -93,16 +95,17 @@ RULE = {
 
 
 def _get(url: str, tries: int = 5, timeout: int = 600):
-    last = None
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except Exception as e:                                             # noqa: BLE001 — retried, then reported
-            last = e
-            time.sleep(2 ** (i + 1))
-    raise SystemExit(f"no answer from {url[:200]}: {last}")
+
+    def once():
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8"))
+    try:                                                     # a refusal is never retried (round 6's network rule)
+        return netrule.retry(once, url[:120], tries=min(tries, netrule.RETRIES + 1))
+    except netrule.Refused:
+        raise
+    except RuntimeError as e:
+        raise SystemExit(f"no answer from {url[:200]}: {e}") from e
 
 
 def soda(params: dict) -> list:
@@ -137,9 +140,11 @@ def casing_rows(sha) -> list:
         sha.update(json.dumps(rows, sort_keys=True).encode("utf-8"))
         out += rows
         if len(rows) < PAGE:
-            return out
+            break
         off += PAGE
         time.sleep(0.5)
+    netrule.counted(len(out), netrule.portal_count(lambda _d, q: soda(q), CASING, {"$where": where}), CASING)   # round 6, step 54
+    return out
 
 
 def surface_points(sha) -> tuple[dict, int]:

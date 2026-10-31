@@ -31,6 +31,8 @@ def head(s):
                         "server": int(r.headers.get("Content-Length") or -1), "last_modified": r.headers.get("Last-Modified")}
         except Exception as e:  # noqa: BLE001
             err = repr(e)
+            if getattr(e, "code", None) in (403, 407):            # a refusal is never retried (round 6's network rule)
+                break
             time.sleep(3 * (i + 1))
     return {"id": s["id"], "have": s["csv"]["bytes"], "error": err}
 

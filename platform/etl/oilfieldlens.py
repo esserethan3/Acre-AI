@@ -63,6 +63,9 @@ PARTS = (
         ("brackish_band", "within 5 mi of the centroid",
          ("data/water/bracs.json", "data/water/bracs_geology.json", "data/water/bgpz.json"),
          "TWDB's BRACS database holds nothing within 5 mi"),
+        ("desal_plant", "the nearest public water supply desalination plant on TWDB's map, however far",
+         ("data/water/desal_supply.json",),
+         "TWDB's desalination map holds no plant"),
     )),
     ("demand", "Demand", "water oilfield work takes near here", (
         ("frac_activity", "within 5 and 10 mi of the centroid, and the county",
@@ -78,6 +81,10 @@ PARTS = (
         ("disposal_wells", "within 5 mi of the centroid",
          ("data/water/disposal_wells.json", "data/water/uic_wells.json.gz", "data/water/uic_tests.json"),
          "no disposal well within 5 mi"),
+        ("commercial_waste_sites", "the nearest site on RRC's map of commercial waste disposal sites, however far, and "
+         "within 5 and 10 mi of the centroid, by RRC's permit type",
+         ("data/water/rrc_waste_sites.json",),
+         "RRC's map holds no commercial waste disposal site"),
         ("daily_injection", "within 5 mi of the centroid",
          ("data/water/texnet_injection.json.gz",),
          "no well within 5 mi reports daily injection to TexNet"),

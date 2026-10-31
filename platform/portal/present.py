@@ -82,7 +82,10 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          # the wells the Commission lists as orphaned (inactive, the operator's P-5 delinquent)
                          "orphan_wells",
                          # the frac jobs operators disclosed to FracFocus, and the daily injection operators report to TexNet
-                         "frac_activity", "daily_injection"})
+                         "frac_activity", "daily_injection",
+                         # round 6, step 55: RRC's commercial waste disposal sites by type, and the oilfield supply part's
+                         # nearest desalination plant (the water-system line keeps its own plant clause)
+                         "commercial_waste_sites", "desal_plant"})
 OILGAS = re.compile(
     r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
     r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b|"

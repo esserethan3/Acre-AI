@@ -4,6 +4,8 @@ written date for them (Gov't Code § 552.221(d)), and a ruling request for anyth
 
     python3 records_requests/water/pia_due.py 2026-11-02        # → 2026-11-17
     python3 records_requests/water/pia_due.py --log             # fills reply_due in oil_set_reply_log.csv from sent
+    python3 records_requests/water/pia_due.py --log CSV         # ...or in another request log with sent and reply_due
+                                                                # columns (tceq_reclaimed_request_log.csv, round 6)
 
 Business days as § 552.0031 counts them: not a Saturday or Sunday, a national holiday under § 662.003(a) or a state
 holiday under § 662.003(b). The count starts the day after the request is sent, taking an e-mail as received that day.
@@ -57,8 +59,9 @@ def fill_log(path: str = LOG) -> int:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--log"]:
-        print(f"{fill_log()} row(s) given a reply date in {LOG}")
+    if sys.argv[1:2] == ["--log"] and len(sys.argv) <= 3:
+        path = sys.argv[2] if len(sys.argv) == 3 else LOG
+        print(f"{fill_log(path)} row(s) given a reply date in {path}")
     elif len(sys.argv) == 2:
         print(due(dt.date.fromisoformat(sys.argv[1])).isoformat())
     else:

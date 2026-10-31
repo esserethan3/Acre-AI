@@ -612,6 +612,28 @@ stores:
     basis_note: "the portal recorded rows updated 2026-10-22 (bottom location) and in late October 2026 (plugging and casing) when read on 2026-10-29"
     recheck_days: 90
     builder: "python3 platform/bulk/build_rrc_wellbores.py"
+  rrc_waste_sites.json:
+    source: Railroad Commission of Texas — public GIS viewer, Commercial Waste Disposal Sites (layer 36), by permit type only
+    source_cadence: undeclared
+    basis: undeclared
+    basis_note: "the layer states no edit date; RRC's own lists of commercial facility permits, two PDFs, were updated monthly when read in round 5 (2026-09-08)"
+    recheck_days: 45
+    builder: "python3 platform/bulk/build_rrc_waste_sites.py"
+    note: >-
+      Read by named fields: the permit type, county, district office and point. The operator, facility-name,
+      permit-number and permit-URL columns are never asked for (round 6, step 55). Refreshed monthly with the other RRC
+      stores (platform/refresh.sh rrc).
+  desal_supply.json:
+    source: TWDB desalination plants (Operational map service), read without plant names
+    source_cadence: undeclared
+    basis: undeclared
+    basis_note: "TWDB's Desalination Plant Database, which the service draws on, was last updated in 2024 (its page, read 2026-10-31)"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_desal_supply.py"
+    note: >-
+      The oilfield supply row's copy of the same plants desal_plants.json holds: no PlantName asked for, and the position
+      from the layer's six-decimal Latitude and Longitude fields, where desal_plants.json keeps the 0.01-degree point
+      (round 6, step 55). Refreshed every four months with the State Water Plan workbook (platform/refresh.sh swp).
   orphan_wells.json.gz:
     source: Railroad Commission of Texas — Orphan Wells with Delinquent P-5 Greater Than 12 Months, the Excel list linked from its page
     source_cadence: "monthly: the page offers the list 'for the current month'"

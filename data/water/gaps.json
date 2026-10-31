@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-10-31",
-  "datasets": 136,
+  "datasets": 137,
   "by_state": {
-   "NOT_APPLICABLE": 51,
+   "NOT_APPLICABLE": 52,
    "MEASURE": 44,
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 140,
+  "stores_on_disk": 142,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1452,6 +1452,26 @@
    "freshness": "FRESH"
   },
   {
+   "key": "rrc_waste_sites",
+   "label": "commercial waste disposal sites on the Railroad Commission's map, by permit type (reclamation plants and stationary treatment facilities)",
+   "store": "rrc_waste_sites.json",
+   "counties": 43,
+   "records": 88,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "88 commercial waste disposal sites on the Railroad Commission's map (46 reclamation plants, 42 stationary treatment facilities), in 43 counties by the county the layer names; Reeves 11, Ector 6, Glasscock and Martin 5 each lead. Commercial sites follow oilfield activity, and a county with none has none on RRC's map. Read by type only. Closes the commercial waste sites line (wastesites.py)",
+   "next": null,
+   "rendered_by": [
+    "oilfieldlens.py",
+    "sitelines.py",
+    "wastesites.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "UNDECLARED"
+  },
+  {
    "key": "district_oilfield_rules_read",
    "label": "counties under a district whose own rules on oilfield water were read by hand into an oilfield: block (rig supply, frac and production water, registration, metering, export, short-term permits)",
    "store": "district_rules.yaml",
@@ -1714,6 +1734,7 @@
    "why": "59 plants exist in Texas and the other 211 counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement.",
    "next": null,
    "rendered_by": [
+    "desalsupply.py",
     "waterinfra.py"
    ],
    "stamped_by": null,
@@ -1732,6 +1753,7 @@
    "why": "52 of the 59 are operating; the rest are idle and the clause names the status, because it is what decides whether a plant is evidence of anything",
    "next": null,
    "rendered_by": [
+    "desalsupply.py",
     "waterinfra.py"
    ],
    "stamped_by": null,
@@ -2693,6 +2715,10 @@
   }
  ],
  "stores_without_a_coverage_row": {
+  "desal_supply.json": {
+   "state": "NOT_APPLICABLE",
+   "why": "The same 59 plants as desal_plants.json, which the desal_plants and desal_plants_operating rows count, read without the plant names and at TWDB's six-decimal positions (build_desal_supply.py, round 6, step 55). The desalination plant line (desalsupply.py) reads it for the oilfield lens's supply part.\n"
+  },
   "usgs_statistics_periods.json": {
    "state": "NOT_APPLICABLE",
    "why": "USGS's statistics period for 564 Texas gauges and springs, as the legacy statistics service gave it on 2026-09-16 (build_usgs_statistics_periods.py from flow_stats.json; round 6, step 52): the first and last water year a site's day-of-year statistics stand on, which at a regulated river starts once the dam closed. No row reads it: build_gauges.py counts a gauge's annual means from the period's first water year, as the service did, because the Water Data Statistics API that replaces the service publishes no period. The gauges row reports what gauges.json holds.\n"
@@ -2883,7 +2909,9 @@
     "mag.py",
     "oilfielddemand.py"
    ],
-   "stamped_by": null,
+   "stamped_by": [
+    "source_check.py"
+   ],
    "reaches_a_reader": true
   },
   {

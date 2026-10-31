@@ -2035,6 +2035,25 @@ refresh runs already kept the rule: `usgs_waterdata.py`, `build_rrc_api_location
 
 ## Round 6, step 55: more data, and the requests (2026-10-31)
 
+**1. RRC's commercial waste sites, by type only.**
+- *Source.* RRC's GIS viewer, layer 36, "Commercial Waste Disposal Sites": 88 sites on 2026-10-31, in 43 counties. RRC
+  gives each one of two permit types: "RECLAMATION_PLANT" (46) or "STATIONARY TREATMENT FACILITY" (42). Its discharge-type
+  and permit-expiration columns are empty on every site.
+- *Read by type only* (`build_rrc_waste_sites.py` → `data/water/rrc_waste_sites.json`). The query names its fields: the
+  permit type, county, district office and point. The operator, facility-name, permit-number and permit-URL columns are
+  never asked for. The read is held to the layer's own count.
+- *The row* (`commercial_waste_sites`, `wastesites.py`) gives:
+  - the nearest site on RRC's map, however far, as RRC's type;
+  - the counts within 5 and 10 mi, by type;
+  - the statewide count.
+
+  It says the map gives each site's type and position only: not what a site takes, treats or holds, its capacity, or
+  whether it is operating. No site is worded as recycling, and a test holds the row to that.
+- *Placed* in the lens's disposal part, after the disposal wells. It stays out of the developer presentation, like the
+  other oilfield rows.
+- *Scheduled* monthly with the other RRC stores (the `rrc` refresh), recheck 45 days.
+- *Golden rows:* all eight re-read at source by `waste_sites_check.py` on 2026-10-31, and every figure agreed (64 facts across both new rows recorded as checked). Reeves lies 1.1 mi from a stationary treatment facility, with 3 sites within 5 mi and 4 within 10. Martin's nearest is 2.3 mi off, with 2 and 7. Pecos, Yoakum and Kendall have none within 10 mi (21.3, 25.1 and 51.0 mi to the nearest).
+
 **2. TWDB's MAGs: a quarterly change check.**
 - *Why.* `data/mag/mag_2021.csv` is parsed from the 2021 joint-planning cycle's summaries of modeled available groundwater
   by county, one per groundwater management area. The oilfield demand row reads it.
@@ -2052,6 +2071,54 @@ refresh runs already kept the rule: `usgs_waterdata.py`, `build_rrc_api_location
 - *Scheduled* with the rulebooks' quarterly check (the 18th of February, May, August and November), in the same
   refresh job, so the workflow on `main` is unchanged.
 - *First run, 2026-10-31:* all 15 summaries the same; the page's 56 documents recorded.
+
+**3. TWDB's desalination plants.**
+- *Does TWDB's desal app serve its list?* The Desalination Plant Database (https://www3.twdb.texas.gov/apps/desal/)
+  is an ASP.NET application driven by postbacks, with no list to fetch. Its list is served as TWDB's Operational map
+  service, Desalination Plants: 59 plants on 2026-10-31, the count the application gives.
+- *A name-free store* (`build_desal_supply.py` → `data/water/desal_supply.json`):
+  - The platform already held these plants in `desal_plants.json` (2026-09-17), for the water-system line, which names
+    each plant. Rebuilding that store would read the names.
+  - Its positions are the layer's point geometry, rounded to 0.01 degrees (about a kilometre). The layer's own Latitude
+    and Longitude fields carry six decimals.
+  - So the oilfield row reads its own copy: the county, source water, status, process, raw-water TDS as published, the
+    PlantProduction figure, and the six-decimal position (kept to five). PlantName is never asked for, and none of the
+    59 names held in `desal_plants.json` appears in it.
+- *The row* (`desal_plant`, `desalsupply.py`, in the lens's supply part) gives the nearest plant, however far:
+  - its county where it is not the parcel's, its status, the water it treats and by what process, and its raw water's
+    TDS;
+  - TWDB's figure in MGD, with its acre-feet a year. TWDB calls that figure both production and design capacity, and
+    the row says so.
+
+  It says the plant serves its own system, under its own permits: not water available to the parcel, spare capacity or
+  a buyer. (The ETL suite holds every exported line free of the word "owner", so the row never uses it.)
+- *Scheduled* every four months with the State Water Plan workbook (the `swp` refresh), recheck 180 days.
+- *Golden rows:* all eight re-read at source by `desal_check.py`, and every figure agreed. Fort Stockton lies 2.1 mi from an operating 7 MGD groundwater plant. Gardendale's nearest, 16.1 mi off in Midland County, is idle. The farthest is Reagan's, 53.6 mi. The golden check reads all 136 rows as checked.
+
+**4. The oil set's log.** No send dates yet.
+- Ethan's Gmail holds no thread to or from a groundwater conservation district since 2026-10-25: not the letters, and
+  no reply.
+- `oil_set_reply_log.csv` stays as it is until Ethan gives his dates; `pia_due.py --log` then sets each reply date.
+
+**5. TCEQ's reclaimed-water request: the packet is built** (`records_requests/water/TCEQ_RECLAIMED_WATER_PACKET.md`).
+Nothing is sent: Ethan sends it.
+- *Not asked before.* Ethan's Gmail holds no thread with TCEQ's public information office, and none about Chapter 210
+  or reclaimed water, in the last 180 days.
+- *The channel* is TCEQ's own designation, read 2026-10-31: its online form, or a written request by e-mail to
+  openrecs@tceq.texas.gov, fax, mail or hand delivery. Under § 552.234(d) TCEQ need not answer a request sent any other
+  way. The packet suggests e-mail, so the whole exchange stays in one thread.
+- *TCEQ's charges:* free under $15, invoiced from $15 to $40, an estimate to accept in writing at $40 or more, and a
+  50% deposit at $100. So the letter asks for an itemized estimate before any charge at all, and only Ethan accepts one.
+- *The letter* asks for TCEQ's list of Chapter 210 authorizations, or a statement that none is kept and where they are
+  filed; never the reuse contracts.
+- *Logged in* `tceq_reclaimed_request_log.csv` (drafted 2026-10-31). `pia_due.py --log <file>` now takes any log, and
+  sets the reply date once Ethan gives the send date.
+- *Why not the clerk tracker.* `EMAIL_RULES.md`'s sending rules are kept: draft only, no portal submission, no charge.
+  But its tracker, `clerk_replies_tracker.csv`, is the county campaign's, and the portal's records status reads it
+  county by county. So this request is logged with the other water requests, as the oil set's letters are.
+
+**6. The other 24 letters: not yet.** Their packet waits for 2026-11-20 and for the oil set's first replies. Neither
+has come: it is 2026-10-31, and the oil set has not been sent.
 
 ## Still to do
 
@@ -2078,6 +2145,8 @@ refresh runs already kept the rule: `usgs_waterdata.py`, `build_rrc_api_location
   short on the ground, and Reagan's brackish row is right only because of a rounding. Measuring on the ellipsoid moves
   ring counts in every water layer that uses `pointgrid`. If approved, the BRACS builders keep five decimals in the same
   change, and every golden row it moves is re-read.
+- **TCEQ's reclaimed-water request** (round 6, step 55): the packet is built, for the channels TCEQ designates. Ethan
+  sends it, and tells Claude Code the date for the log.
 - **USGS's statistics service** (round 6, step 52): `build_flow_stats.py` and gauge_conditions' percentiles move to the
   Statistics API by 2027-01-15, or sooner if it publishes the statistics period.
 - **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud

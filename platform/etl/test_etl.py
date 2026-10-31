@@ -26311,6 +26311,7 @@ while _olq:
     if _p:
         _olq += sorted(_olimports(_p) - _olseen)
 _oloil = {"oilfieldlens", "oilfieldsupply", "oilfielddemand", "oilfieldquality", "fracfocus", "producedwater", "producedwaterpermits",
+          "wastesites", "desalsupply",
           "uic", "seismicity", "wellbores", "surfacecasing", "swdscreen", "brackishband", "districtoilfield", "sitelines"}
 check(len(_olseen) > 10 and not (_olseen & _oloil),
       f"  and the readiness engines (readiness.py, landscore.py) reach none of it through {len(_olseen)} modules they import")
@@ -26906,6 +26907,76 @@ check(_r55b[_k55]["status"] == "same" and _r55c[_k55]["status"] == "changed"
       f"a MAG document added to the page, and a summary whose hash moved on two fetches, read as changed ({_r55c[_k55].get('added')})")
 check(_r55d[_k55]["status"] == "unreachable",
       f"a page whose MAG documents read as changed once and not on a second fetch is not a change ({_r55d[_k55]['status']})")
+
+# ---------------------------------------------------------------- round 6, step 55: RRC's waste sites by type, and the nearest desalination plant
+print("the waste-site and desalination rows: RRC's types never worded as recycling, and no plant named")
+import build_rrc_waste_sites as _bws55                                    # noqa: E402
+import wastesites as _ws55                                                # noqa: E402
+import build_desal_supply as _bds55                                       # noqa: E402
+import desalsupply as _dsp55                                              # noqa: E402
+_wfe55 = [{"attributes": {"PERMIT_TYPE": "RECLAMATION_PLANT", "COUNTY": "Reeves", "RRC_DISTRICT_OFFICE": "08", "OPERATOR_NAME": "AN OPERATOR",
+                          "DISCHARGE_TYPE": None, "PERMIT_EXPIRATION": None}, "geometry": {"x": -103.9, "y": 31.85}},
+          {"attributes": {"PERMIT_TYPE": "STATIONARY TREATMENT FACILITY", "COUNTY": "REEVES", "RRC_DISTRICT_OFFICE": "08"},
+           "geometry": {"x": -103.95, "y": 31.9}},
+          {"attributes": {"PERMIT_TYPE": "RECLAMATION_PLANT", "COUNTY": "WARD"}, "geometry": {"x": -103.1, "y": 31.6}},
+          {"attributes": {"PERMIT_TYPE": "RECLAMATION_PLANT", "COUNTY": "LAS ANIMAS"}, "geometry": {"x": -104.2, "y": 37.4}},
+          {"attributes": {"PERMIT_TYPE": "", "COUNTY": "REEVES"}, "geometry": {"x": -103.9, "y": 31.8}}]
+_wpath55 = os.path.join(_tf54b.mkdtemp(), "rrc_waste_sites.json")
+_wm55 = _bws55.build(_wpath55, feats=_wfe55)
+_wd55 = json.load(open(_wpath55, encoding="utf-8"))
+check(_wm55["sites"] == 3 and _wm55["by_type"] == {"RECLAMATION_PLANT": 2, "STATIONARY TREATMENT FACILITY": 1}
+      and _wm55["dropped"] == {"outside Texas": 1, "no permit type": 1} and "AN OPERATOR" not in json.dumps(_wd55)
+      and "OPERATOR_NAME" in _wm55["fields_not_read"] and "OPERATOR_NAME" not in _bws55.FIELDS
+      and all(set(x) <= {"type", "lat", "lon", "county", "district", "discharge", "expires"} for x in _wd55["sites"]),
+      f"the waste-site builder keeps RRC's type, county, district and point, drops an unplaced or untyped site, and asks for no name ({_wm55['by_type']})")
+_ws55_path = _ws55.PATH
+_ws55.PATH = _wpath55; _ws55.reload()
+try:
+    _wl55 = _slg.LINES["commercial_waste_sites"]({"location.lat": 31.85, "location.lon": -103.92, "parcel.county": "Reeves"})
+    _wl55far = _slg.LINES["commercial_waste_sites"]({"location.lat": 30.0, "location.lon": -99.0, "parcel.county": "Kendall"})
+finally:
+    _ws55.PATH = _ws55_path; _ws55.reload()
+check(_wl55.startswith("commercial waste sites: the nearest site on the Railroad Commission's map of commercial waste disposal sites lies ")
+      and "a reclamation plant by RRC's permit type;" in _wl55
+      and "2 within 5 mi and 2 within 10 mi (1 reclamation plant, 1 stationary treatment facility)" in _wl55
+      and "the map holds 3 such sites statewide (2 reclamation plants, 1 stationary treatment facility)" in _wl55
+      and "none within 10 mi" in _wl55far and "a reclamation plant by RRC's permit type, in Ward County;" in _wl55far,
+      f"the waste-site row: the nearest by RRC's type, counts within 5 and 10 mi by type, the statewide count, and the site's county where it is not the parcel's ({_wl55[:160]})")
+check(not _re.search(r"(?i)recycl", _wl55 + _wl55far),
+      "  and no site is ever worded as recycling: the row says RRC's types and what the map leaves out")
+_dfe55 = [{"attributes": {"ObjectId": 1, "County": "Pecos", "WaterSource": "Groundwater", "OperationalStatus": "Operating",
+                          "ProcessTypes": "Reverse Osmosis; Other", "TotalDissolvedSolids": "1,500 - 3,000", "PlantProduction": "1.2",
+                          "Latitude": 30.88123456, "Longitude": -102.87987654, "PlantName": "A PLANT"}},
+          {"attributes": {"ObjectId": 2, "County": "El Paso", "WaterSource": "Groundwater", "OperationalStatus": "Idle",
+                          "ProcessTypes": "Reverse Osmosis", "TotalDissolvedSolids": "No Data", "PlantProduction": "27.5",
+                          "Latitude": 31.8, "Longitude": -106.33}},
+          {"attributes": {"ObjectId": 3, "County": "Nowhere", "Latitude": None, "Longitude": None}}]
+_dpath55 = os.path.join(_tf54b.mkdtemp(), "desal_supply.json")
+_dm55 = _bds55.build(_dpath55, feats=_dfe55)
+_dd55 = json.load(open(_dpath55, encoding="utf-8"))
+check(_dm55["plants"] == 2 and _dm55["dropped"] == {"no Texas position": 1} and "A PLANT" not in json.dumps(_dd55)
+      and "PlantName" not in _bds55.FIELDS and _dm55["fields_not_read"] == ["PlantName"]
+      and _dd55["plants"][1]["lat"] == 30.88123 and _dd55["plants"][1]["raw_water_tds"] == {"as_published": "1,500 - 3,000", "low": 1500.0, "high": 3000.0}
+      and _dd55["plants"][0]["raw_water_tds"] == {"as_published": "No Data"} and _dd55["plants"][1]["af_yr_converted"] == 1344,
+      f"the desalination builder reads no plant name, takes the position from TWDB's six-decimal fields, and keeps TDS as published ({_dd55['plants'][1]})")
+_dsp55_path = _dsp55.PATH
+_dsp55.PATH = _dpath55; _dsp55.reload()
+try:
+    _dl55 = _slg.LINES["desal_plant"]({"location.lat": 31.0, "location.lon": -102.9, "parcel.county": "Pecos"})
+    _dl55b = _slg.LINES["desal_plant"]({"location.lat": 31.7, "location.lon": -106.3, "parcel.county": "Hudspeth"})
+finally:
+    _dsp55.PATH = _dsp55_path; _dsp55.reload()
+check(_dl55.startswith("desalination plant: the nearest public water supply desalination plant TWDB tracks lies ")
+      and ": operating, treating groundwater by reverse osmosis and another process, its raw water published at 1,500–3,000 mg/L TDS;" in _dl55
+      and "rated 1.2 MGD (about 1,344 acre-feet a year) as TWDB publishes the figure, which it calls both the plant's production and its design capacity" in _dl55
+      and "not water available to the parcel, spare capacity or a buyer" in _dl55 and "A PLANT" not in _dl55
+      and ", in El Paso County: idle, treating groundwater by reverse osmosis; rated 27.5 MGD" in _dl55b,
+      f"the desalination row: the nearest plant's status, source water, process, raw-water TDS and TWDB's figure, said as TWDB's, its county where it is not the parcel's, and no name ({_dl55[:200]})")
+_l55 = _olz.lens(_gpf["parcels"]["reeves_orla"]["record"])
+_l55rows = {pt["part"]: [f["row"] for f in pt["facts"]] for pt in _l55["parts"]}
+check("desal_plant" in _l55rows["supply"] and "commercial_waste_sites" in _l55rows["disposal"]
+      and "commercial_waste_sites" in _pso.OILGAS_KEYS and "desal_plant" in _pso.OILGAS_KEYS,
+      f"  the lens carries the desalination plant in its supply part and the waste sites in its disposal part, and the developer presentation leaves both out ({_l55rows})")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -1,5 +1,11 @@
 # Reclaimed water under 30 TAC Chapter 210 — one records request, not sent
 
+**Round 6, step 55 (2026-10-31): the send packet is built**, for the channels TCEQ designates for public information
+requests, read that day: `records_requests/water/TCEQ_RECLAIMED_WATER_PACKET.md`, logged in
+`records_requests/water/tceq_reclaimed_request_log.csv`. Ethan sends it; nothing has been sent. The packet's letter
+follows this page's asks, and asks for an itemized estimate before any charge at all, because TCEQ fills a request
+costing $15 to $40 and invoices it unless an estimate is asked for.
+
 Prepared 2026-09-18. **Nothing here has been sent.** There is no mailer, no
 address book and no transport behind this page; it exists so that a person can
 decide whether to ask, and so that the search which made the request necessary

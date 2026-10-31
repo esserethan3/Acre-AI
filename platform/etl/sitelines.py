@@ -73,6 +73,8 @@ import seismicity                                                         # noqa
 import uic                                                                # noqa: E402
 import wellbores                                                          # noqa: E402
 import orphanwells                                                        # noqa: E402
+import wastesites                                                         # noqa: E402
+import desalsupply                                                        # noqa: E402
 import surfacecasing                                                      # noqa: E402
 import protectiondepths                                                   # noqa: E402
 import swdscreen                                                          # noqa: E402
@@ -3321,6 +3323,34 @@ def orphan_wells_line(r: dict) -> str | None:
     return orphanwells.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
 
 
+def commercial_waste_sites_line(r: dict) -> str | None:
+    """The Railroad Commission's commercial waste disposal sites near the
+    centroid, by permit type only (wastesites.py over
+    data/water/rrc_waste_sites.json, read at render time from location.lat,
+    location.lon; the county named from parcel.county): the nearest site on
+    RRC's map, however far, with RRC's permit type for it (a reclamation plant,
+    or a stationary treatment facility), how many lie within 5 and 10 mi by
+    type, and the map's statewide count. Each site is worded as RRC's type and
+    nothing more: the map gives no name here, and says nothing of what a site
+    takes, treats or holds, its capacity or whether it is operating, so no
+    site is called a recycling site, an outlet or a buyer. Silent only without
+    a point or the store."""
+    return wastesites.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
+
+
+def desal_plant_line(r: dict) -> str | None:
+    """The public water supply desalination plant TWDB tracks nearest the
+    centroid, without its name (desalsupply.py over data/water/desal_supply.json,
+    read at render time from location.lat, location.lon; the county named from
+    parcel.county): how far, its county, its status, the water it treats and
+    by what process, its raw water's TDS as TWDB publishes it, and TWDB's
+    PlantProduction figure in MGD with its acre-feet a year — a figure TWDB
+    calls both the plant's production and its design capacity, said so. A
+    plant serves its own system: not water available to the parcel, spare
+    capacity or a buyer. Silent only without a point or the store."""
+    return desalsupply.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
+
+
 def usable_water_bound_line(r: dict) -> str | None:
     """A bound on the protection depth near the centroid from the surface
     casing of the oil and gas wells completed since 2014 within 2 mi
@@ -3764,6 +3794,7 @@ LINES = {
     "frac_activity": frac_activity_line,
     "oilfield_water_quality": oilfield_water_quality_line,
     "brackish_band": brackish_band_line,
+    "desal_plant": desal_plant_line,
     "produced_water_chemistry": produced_water_chemistry_line,
     "produced_water_permits": produced_water_permits_line,
     "seismicity": seismicity_line,
@@ -3771,6 +3802,7 @@ LINES = {
     "swd_screen": swd_screen_line,
     "oil_gas_wellbores": oil_gas_wellbores_line,
     "orphan_wells": orphan_wells_line,
+    "commercial_waste_sites": commercial_waste_sites_line,
     "usable_water_bound": usable_water_bound_line,
     "groundwater_model": gam_line,
     "streams": streams_line,

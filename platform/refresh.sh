@@ -35,10 +35,11 @@ case "$SOURCE" in
   rrc)         # The orphan list checks its positions against the wellbore store's bottom spots, so it is built after them.
                # Then RRC's positions for the wells the list (and FracFocus) leave unplaced, and the orphans again from the
                # same list with those positions (round 5, step 44).
-               STORES="data/water/uic_wells.json.gz data/water/uic_tests.json data/water/rrc_wellbores.json.gz data/water/surface_casing.json.gz data/water/disposal_wells.json data/water/orphan_wells.json.gz data/water/rrc_api_locations.json"
+               # RRC's commercial waste disposal sites, by type, since round 6, step 55.
+               STORES="data/water/uic_wells.json.gz data/water/uic_tests.json data/water/rrc_wellbores.json.gz data/water/surface_casing.json.gz data/water/disposal_wells.json data/water/rrc_waste_sites.json data/water/orphan_wells.json.gz data/water/rrc_api_locations.json"
                build() { $PY platform/bulk/build_uic.py && $PY platform/bulk/build_uic_tests.py && \
                          $PY platform/bulk/build_rrc_wellbores.py && $PY platform/bulk/build_surface_casing.py && \
-                         $PY platform/bulk/build_disposal.py && $PY platform/bulk/build_orphan_wells.py && \
+                         $PY platform/bulk/build_disposal.py && $PY platform/bulk/build_rrc_waste_sites.py && $PY platform/bulk/build_orphan_wells.py && \
                          $PY platform/bulk/build_rrc_api_locations.py && $PY platform/bulk/build_orphan_wells.py --no-download; } ;;
   tceq)        STORES="data/water/produced_water_permits.json"
                build() { $PY platform/bulk/build_produced_water_permits.py; } ;;
@@ -68,8 +69,9 @@ case "$SOURCE" in
                build() { $PY platform/bulk/build_npdes_sics.py; } ;;
   tceq-quality) STORES="data/water/gw_contamination.json data/water/outfalls.json"
                build() { $PY platform/bulk/build_gw_contamination.py && $PY platform/bulk/build_outfalls.py; } ;;
-  swp)         STORES="data/water/swp_2027.json"
-               build() { $PY platform/bulk/build_swp_workbook.py --cycle 2027; } ;;
+  swp)         # With it, TWDB's desalination plants by source water and capacity, without names (round 6, step 55).
+               STORES="data/water/swp_2027.json data/water/desal_supply.json"
+               build() { $PY platform/bulk/build_swp_workbook.py --cycle 2027 && $PY platform/bulk/build_desal_supply.py; } ;;
   # Round 5, step 41: the stores round 4 refreshed by hand. The ETL suite reads frozen copies of the ones whose figures
   # it pins (platform/etl/frozen/), so a refresh here changes the stores and the rows, never the suite's answer.
   conditions)  STORES="data/water/drought.json data/water/reservoirs.json data/water/gauge_conditions.json.gz data/water/gauge_conditions_rows.json.gz"

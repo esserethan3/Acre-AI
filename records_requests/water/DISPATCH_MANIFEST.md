@@ -146,6 +146,11 @@ Duval County GCD is asked for its rules as adopted, as item 3 of `duval_county_g
 
 ## The oil set: send checklist (prepared 2026-10-30; none sent)
 
+**The send packet** is `OIL_SET_SEND_PACKET.md` (round 5, step 45, 2026-10-31): for each of the nine, the District's
+office contact as its own website published it, its TWDB and TCEQ entries, a subject line, and the letter as
+ready-to-send text, written from the letter files by `make_oil_set_packet.py`. Replies go in `oil_set_reply_log.csv`,
+apart from rule text; `pia_due.py --log` sets each reply date, ten business days after the send.
+
 Ethan chose, on 2026-10-30, to ready the letters for the eight districts where oilfield water is most sought, and Duval
 County, and to hold the other 24 frac questions. **Nothing below has been sent, and nothing is sent until Ethan says so.**
 The districts are ordered by drillers' reports filed for frac supply since 2016 inside each district's mapped boundary
@@ -176,7 +181,9 @@ The districts are ordered by drillers' reports filed for frac supply since 2016 
 
 **Checked before this list was made (2026-10-30):** Ethan's Gmail holds no thread with any of the nine districts, by
 their web domains or by name beside "groundwater" or "water conservation district", and no earlier Public Information
-Act request about groundwater. None of them has been written to, so none would be asked twice.
+Act request about groundwater. None of them has been written to, so none would be asked twice. Checked again on
+2026-10-31 for the packet: still none (the threads the names turn up are the county clerks' deed-records campaign, a
+different office).
 
 **When a district answers:** a charge estimate comes back to Ethan, and no charge is accepted without him. Records are
 read by hand into the district's `oilfield:` block in `data/water/district_rules.yaml`, with the record each answer rests

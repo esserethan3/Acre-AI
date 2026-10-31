@@ -1685,25 +1685,66 @@ unplaced.
 So RRC publishes no list of commercial produced-water recycling facilities that can be read without names. The lens's
 supply part gets no recycling row.
 
+## Round 5, step 45: the oil set's send packet (2026-10-31)
+
+**Nothing has been sent.** Ethan sends the nine letters from his own e-mail: the eight districts with the most frac-supply
+reports, and Duval.
+
+**The packet,** `records_requests/water/OIL_SET_SEND_PACKET.md`, gives for each letter:
+- the District's office contact, as its own website published it on 2026-10-31, with its TWDB directory entry and
+  TCEQ's contact list;
+- a subject line;
+- the letter as ready-to-send text, the requester's name filled in, and the address Ethan sends from left for him.
+
+`make_oil_set_packet.py` writes it from the letter files, so the two cannot differ. It keeps no officer's name or
+personal address, as the manifest requires.
+
+**The contacts:**
+- *Seven sites answered.*
+  - Wintergarden, Middle Pecos, Evergreen and Mesa publish a general e-mail address.
+  - Santa Rita publishes none, but its contact form takes a message with an attachment.
+  - Glasscock's address sits behind an obfuscated link, so a browser shows it.
+  - Irion publishes only a staff member's, which is not kept.
+- *Two districts have their own request forms:* Mesa (its Public Information Act notice) and Irion (an open-records
+  form). The packet's first step says to send to the address a district designates, as Gov't Code § 552.234 requires.
+- *Two sites did not answer this reader.* Pecan Valley served a "request is being verified" page, which was not worked
+  around. Duval answered 503 over http and https. For those two, TWDB's directory, TCEQ's list or a browser is the
+  route.
+
+**Checked first:** Ethan's Gmail, again on 2026-10-31, holds no thread with any of the nine. The threads their names turn
+up belong to the county clerks' deed-records campaign, a different office. So none of the nine would be asked twice.
+
+**The reply log,** `records_requests/water/oil_set_reply_log.csv`, is one row a letter, kept apart from rule text. Its
+columns are sent, reply_due, reply_received, reply_kind, fee_quoted and notes.
+- `pia_due.py --log` sets reply_due to the tenth business day after the send. By then the Public Information Act expects
+  the records, or a written date for them (§ 552.221(d)).
+- Business days are counted as § 552.0031 counts them: weekends, and § 662.003's national and state holidays from
+  November 2026 to December 2027, are skipped. A letter sent on 2026-11-02 is due on 2026-11-17, and one sent on 11-16 is
+  due on 12-02, after Thanksgiving.
+
+**Next:** Ethan tells Claude Code the dates he sends, and they go in the log and the request queue. On or after
+2026-11-20, if the first replies raise no problem, the other 24 frac questions are readied the same way.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
   Permian Basin UWCD when Martin County work resumes; then, by wellbores and disposal wells, Gateway, Texana, Victoria
   County, Northern Trinity, Guadalupe County, San Patricio, Refugio, Kenedy County and Prairielands, whose rules are
-  held, and Brush Country and Garza County, whose rules are not. The 32 frac-water letters and Duval's are drafts,
-  reworded on 2026-10-30 to ask only for the records that govern a frac-supply well. The oil set (eight districts and
-  Duval) has a send checklist in `records_requests/water/DISPATCH_MANIFEST.md`, and the other 24 are held. Ethan decides
-  whether each is sent.
+  held, and Brush Country and Garza County, whose rules are not. The 32 frac-water letters and Duval's were reworded on
+  2026-10-30 to ask only for the records that govern a frac-supply well. The oil set (eight districts and Duval) is
+  approved, and Ethan sends it himself from step 45's packet. The other 24 are readied on or after 2026-11-20 if the
+  first replies raise no problem, and Ethan decides whether they are sent.
 - **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
   forward look at demand, and its bulk files, through RRC's GoAnywhere web client, which a build must drive — the Full
   Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); TCEQ's
   land-application permits once its SB 1145 rules take effect. FracFocus is built (below); its next download is
   Ethan's, in a browser on his own computer, monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on
   Ethan's computer (round 3, step 27), not on a VM: this work uses no Google Cloud (round 3, below).
-- **Round 4 (above):** the refresh workflow waits for Ethan's route, cadence and approval (step 32); the stores outside
-  it are refreshed by hand by the dates in step 30's table; RRC's inactive-well list goes to Ethan's computer with the
-  other RRC queries (step 36); and the recorder wells, GHCN and the climate divisions need their ETL pins re-read
-  before a refresh of them is kept.
+- **Round 5 (above):** the refresh workflow is on `main`, and the ETL suite no longer pins the stores it rewrites (step
+  41). Its refresh pull requests wait on a repository setting only Ethan can turn on (issue #5). Once it is on, each job
+  is dispatched once and its minutes recorded; until then, step 41's by-hand dates stand. RRC's inactive-well list goes
+  to Ethan's computer with the other RRC queries (step 47.4), as do the 23 FracFocus jobs and 197 orphan wells that
+  RRC's public map gives no position (step 47.5).
 - **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud
   dates are built, and says so in its own not-held line.
 

@@ -3233,7 +3233,9 @@ def frac_activity_line(r: dict) -> str | None:
     credited to FracFocus, a job disclosed more than once counted once, and
     measured from where its point lies within a mile of the county filed with
     it or the county its API number codes, else from the Railroad Commission's
-    location for its API number where that does (the line says how many). A
+    location for its API number where that does, set when the store is built
+    from the casing store (data/water/surface_casing.json.gz), else RRC's GIS
+    viewer (data/water/rrc_api_locations.json); the line says how many. A
     disclosure is what an operator reported pumping into one well, and a
     water source the category it chose — not water available, not a measured
     quality. Silent where no job lies within 10 mi, or before the download is
@@ -3301,10 +3303,14 @@ def orphan_wells_line(r: dict) -> str | None:
     counts its operator's P-5 inactive, whether the Commission's tables hold
     a W-3 plugging report for it (data/water/rrc_wellbores.json.gz), how many
     lie within 1, 2 and 5 mi, and how many the list places in the county.
-    The list's own definition is said; a listed well is not one found
-    leaking or scheduled for plugging, and nearness is not a finding about
-    the parcel's groundwater. Says an absence within 5 mi as one; silent
-    only without a point or the store."""
+    A well the list gives no position is placed, when the store is built, at
+    RRC's map position for its API number (data/water/rrc_api_locations.json)
+    where that lies within a mile of the county the list names or its API
+    number codes; the line says how many are so placed, in the county's count
+    and when the nearest is one. The list's own definition is said; a listed
+    well is not one found leaking or scheduled for plugging, and nearness is
+    not a finding about the parcel's groundwater. Says an absence within 5 mi
+    as one; silent only without a point or the store."""
     return orphanwells.clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
 
 

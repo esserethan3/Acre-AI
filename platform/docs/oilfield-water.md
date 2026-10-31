@@ -1410,6 +1410,8 @@ branch and opens the pull request, and the issue is closed once a run passes.
 
 `water_use.json` joins the monthly `twdb` job: it has a 45-day recheck and was on no schedule.
 
+The six schedules went to `main` alone, as PR #6, merged as `59931ca2` on 2026-10-30. The workflow now holds 18.
+
 **`npdes_permits.json` needed a fetch.** Its builder read a Texas extract cut by hand from EPA's 358 MB zip.
 - *What `--fetch` does.*
   - It streams `ICIS_PERMITS.csv` (101.6 MB compressed) by range requests.
@@ -1439,8 +1441,9 @@ minutes a month:
   batch at the end of this file under "Weekly refresh merges".
 - It never touches `main` or PR #2, and posts nothing.
 - *Its approval setting:* its sessions run in auto permission mode, so no tool call waits for Ethan.
-- *Two limits, seen on a test firing:* it carries no connectors (this session had none to pass on), and its sessions
-  start with no repository attached, so each run attaches and clones the repository itself.
+- *Two limits, seen on a test firing:* it carries no connectors (scheduled tasks in this organization can't be given a
+  connector list), and its sessions start with no repository attached, so each run attaches and clones the repository
+  itself.
   - The test ran 26 s, and its answer can't be read from here. Ethan can open it in claude.ai, as "Weekly oilfield
     refresh merge".
   - If a run can't reach the repository, the task can be made again from claude.ai's routines page with the repository
@@ -1644,6 +1647,8 @@ unplaced.
   (`RUN.md`), so the new jobs' wells are looked up.
 - *Registered:* `freshness.yaml` (recheck 45 days), `gaps.yaml` (a store no row reads), data-rights and `RUN.md`. The
   ETL suite holds the lookup order, the fields asked for, the refusal on a 403, and both placements.
+  - The frac and orphan rows' entries in `site-fields.md` now name the store and the placement. Step 44's commit left
+    them out; they were added on 2026-10-31, after it, from the two rows' docstrings.
 
 **3–4. The basin label, over the whole Permian and the Eagle Ford: built.**
 - *The province.* `permian_aus.geojson` adds USGS's 2008 assessment of the Permian Basin Province (doi:10.5066/P19COBRF):

@@ -8,10 +8,10 @@ it. Every letter asks for the charge estimate FIRST.
 | Bin | Requests | Meaning |
 |---|---:|---|
 | quote_first | 2 | ready: a recipient is on file, no fee has been quoted, the letter asks for the estimate first (the TCEQ crosswalk letter of 2026-09-21 is withdrawn and replaced by the PUCT letter — see the table) |
-| prepared_as_a_document | 1 | ready in prose rather than as a letter: `platform/docs/reclaimed-water-request.md` (Chapter 210 authorisations); its import path is built. Since round 6, step 55 (2026-10-31), a send packet for the channel TCEQ designates: `TCEQ_RECLAIMED_WATER_PACKET.md`, logged in `tceq_reclaimed_request_log.csv`; not sent, Ethan sends it |
+| prepared_as_a_document | 1 | ready in prose rather than as a letter: `platform/docs/reclaimed-water-request.md` (Chapter 210 authorisations); its import path is built. Since round 6, step 55 (2026-10-31), a send packet for the channel TCEQ designates: `TCEQ_RECLAIMED_WATER_PACKET.md`, logged in `tceq_reclaimed_request_log.csv`. **Sent 2026-10-31** by e-mail to openrecs@tceq.texas.gov, by Claude Code from Ethan's Gmail at his instruction (the text sent: `sent/2026-10-31/`); reply due 2026-11-17 |
 | district_letters_prepared | 64 letters · 0 sent | one quote-first letter per authority under `districts/` (`prepare_district_requests.py`, from the template): the 58 the locator found without a published record (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE 7, NO_WEBSITE 7) and the six DATABASE_APP_ONLY districts, each reconciled against what public services have since supplied — readiness READY_TO_SEND 26, NEEDS_HUMAN_LOOK_FIRST 15, NEEDS_CONTACT_ROUTE 6, NARROWED 17 (see the table below) |
 | hand_prepared_district_letters | 1 · 0 sent | written by hand outside the template, because the ask is not the permit register: Kinney County GCD's monitor-well levels and rain-gauge readings (`districts/kinney_county_groundwater_conservation_district_water_level_request.txt`, 2026-09-23); the District publishes its permitted production, and its network's positions are already held |
-| district_oilfield_questions | 32 · 0 sent | the frac-water question (2026-10-29, `prepare_district_requests.py`): every district whose rules, read by hand into its `oilfield:` block, are SILENT on a well supplying water for hydraulic fracturing is asked for its existing records on such a well — inside its permit-register letter as item 3 where it has one (20), in a short letter of its own from `district_oilfield_question_TEMPLATE.txt` otherwise (12), so no district is written to twice; reworded 2026-10-30 to ask only for the records that govern such a well, never a yes or no; the eight with the most frac-supply reports, with Duval, are readied as the oil set and the other 24 held (see the checklist below) |
+| district_oilfield_questions | 32 · 8 sent (2026-10-31) | the frac-water question (2026-10-29, `prepare_district_requests.py`): every district whose rules, read by hand into its `oilfield:` block, are SILENT on a well supplying water for hydraulic fracturing is asked for its existing records on such a well — inside its permit-register letter as item 3 where it has one (20), in a short letter of its own from `district_oilfield_question_TEMPLATE.txt` otherwise (12), so no district is written to twice; reworded 2026-10-30 to ask only for the records that govern such a well, never a yes or no; the eight with the most frac-supply reports, with Duval, are readied as the oil set and the other 24 held (see the checklist below) |
 | district_rules_questions | 1 · 0 sent | Duval County GCD's rules as adopted (2026-10-29): its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, before Rule 13 on oil, gas and mining wells; asked as item 3 of its permit-register letter |
 | sent | 0 | already sent — awaiting a response |
 
@@ -144,7 +144,12 @@ Each district below has rules that, as read by hand, say nothing either way abou
 
 Duval County GCD is asked for its rules as adopted, as item 3 of `duval_county_groundwater_conservation_district_permit_register_request.txt`.
 
-## The oil set: send checklist (prepared 2026-10-30; none sent)
+## The oil set: send checklist (prepared 2026-10-30; sent 2026-10-31)
+
+**Sent on 2026-10-31**, all nine, by Claude Code from Ethan's Gmail (esserethan3@gmail.com) at his instruction that day: "gather
+the drafts and send the emails ... I want them to provide everything." The texts sent, each recipient, where its address came
+from and the Gmail id are in `sent/2026-10-31/`; the replies are due 2026-11-17 (`oil_set_reply_log.csv`). The other 24 frac
+questions are still held. The paragraph below is the checklist as prepared.
 
 **The send packet** is `OIL_SET_SEND_PACKET.md` (round 5, step 45, 2026-10-31): for each of the nine, the District's
 office contact as its own website published it, its TWDB and TCEQ entries, a subject line, and the letter as

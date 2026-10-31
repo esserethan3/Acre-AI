@@ -2142,13 +2142,26 @@ refresh runs already kept the rule: `usgs_waterdata.py`, `build_rrc_api_location
 - *Scheduled* every four months with the State Water Plan workbook (the `swp` refresh), recheck 180 days.
 - *Golden rows:* all eight re-read at source by `desal_check.py`, and every figure agreed. Fort Stockton lies 2.1 mi from an operating 7 MGD groundwater plant. Gardendale's nearest, 16.1 mi off in Midland County, is idle. The farthest is Reagan's, 53.6 mi. The golden check reads all 136 rows as checked.
 
-**4. The oil set's log.** No send dates yet.
-- Ethan's Gmail holds no thread to or from a groundwater conservation district since 2026-10-25: not the letters, and
-  no reply.
-- `oil_set_reply_log.csv` stays as it is until Ethan gives his dates; `pia_due.py --log` then sets each reply date.
+**4. The oil set: sent on 2026-10-31.** On 2026-10-31 Ethan asked Claude Code to send the requests itself ("gather the
+drafts and send the emails ... I want them to provide everything"). All nine went that afternoon from his Gmail
+(esserethan3@gmail.com), one e-mail each.
+- *Checked first:* his Gmail held no thread with any of the nine, or with TCEQ, since 2026-10-20, and none about a
+  public information request but the county clerks'. So none was asked twice.
+- *The addresses:* each district's own published address, cross-checked against TCEQ's GCD contact list. Santa Rita's
+  site publishes no e-mail and Pecan Valley's served a verification page (not worked around), so those two went to the
+  address in TCEQ's list. Irion's went to the address its own request form names, Glasscock's to the new address its
+  home page gives, and Duval's, whose site answered again, to the addresses it lists. No officer's name is kept.
+- *The texts* are the packet's letters, with the sign-off filled in, and asking for copies of the records themselves as
+  e-mail attachments, even where posted online, so nothing is left to fetch. Each is kept exactly as sent, with its
+  recipients and Gmail id, in `records_requests/water/sent/2026-10-31/`.
+- *Replies are due 2026-11-17* (`oil_set_reply_log.csv`; `pia_due.py` now counts a request sent on a weekend from the
+  next business day). An estimate above $40 comes to Ethan, and none is accepted without him.
+- `data/water/district_request_queue.json` still shows none sent: its tests hold the prepared queue to that, and the
+  logs are the record of what went.
 
-**5. TCEQ's reclaimed-water request: the packet is built** (`records_requests/water/TCEQ_RECLAIMED_WATER_PACKET.md`).
-Nothing is sent: Ethan sends it.
+**5. TCEQ's reclaimed-water request: sent on 2026-10-31**, by e-mail to openrecs@tceq.texas.gov, with the oil set and at
+the same instruction (`records_requests/water/TCEQ_RECLAIMED_WATER_PACKET.md`; the text sent is in
+`records_requests/water/sent/2026-10-31/`). The reply is due 2026-11-17.
 - *Not asked before.* Ethan's Gmail holds no thread with TCEQ's public information office, and none about Chapter 210
   or reclaimed water, in the last 180 days.
 - *The channel* is TCEQ's own designation, read 2026-10-31: its online form, or a written request by e-mail to
@@ -2156,16 +2169,23 @@ Nothing is sent: Ethan sends it.
   way. The packet suggests e-mail, so the whole exchange stays in one thread.
 - *TCEQ's charges:* free under $15, invoiced from $15 to $40, an estimate to accept in writing at $40 or more, and a
   50% deposit at $100. So the letter asks for an itemized estimate before any charge at all, and only Ethan accepts one.
-- *The letter* asks for TCEQ's list of Chapter 210 authorizations, or a statement that none is kept and where they are
-  filed; never the reuse contracts.
-- *Logged in* `tceq_reclaimed_request_log.csv` (drafted 2026-10-31). `pia_due.py --log <file>` now takes any log, and
-  sets the reply date once Ethan gives the send date.
+- *The letter* asks for TCEQ's list of Chapter 210 authorizations, as an export where one is kept. So that TCEQ
+  provides everything, the text sent also asks:
+  - for the authorizations themselves, if no list is kept;
+  - for the reclaimed-water volume reports that providers and producers file under 30 TAC § 210.36 (monthly, by its
+    text as found on 2026-10-31): five years as an export, or the last twelve months of reports;
+  - for the reclaimed water production facility authorizations under 30 TAC Chapter 321, Subchapter P.
+
+  It never asks for the reuse contracts, which would bring third-party notices and a ruling. It asks for an itemized
+  estimate before any charge, and which part drives the cost.
+- *Logged in* `tceq_reclaimed_request_log.csv`: sent 2026-10-31, reply due 2026-11-17. `pia_due.py --log <file>` takes
+  any log.
 - *Why not the clerk tracker.* `EMAIL_RULES.md`'s sending rules are kept: draft only, no portal submission, no charge.
   But its tracker, `clerk_replies_tracker.csv`, is the county campaign's, and the portal's records status reads it
   county by county. So this request is logged with the other water requests, as the oil set's letters are.
 
-**6. The other 24 letters: not yet.** Their packet waits for 2026-11-20 and for the oil set's first replies. Neither
-has come: it is 2026-10-31, and the oil set has not been sent.
+**6. The other 24 letters: not yet.** Their packet waits for 2026-11-20 and for the oil set's first replies, due
+2026-11-17, unless Ethan says to send them sooner.
 
 **A size, corrected later.** This step's commit wrote `freshness.json` before the gaps inventory's last rebuild, so it
 gave `gaps.json` as 187,519 bytes; the file is 187,857. No check reads that figure. It was regenerated with the round-6
@@ -2177,9 +2197,9 @@ account.
   Permian Basin UWCD when Martin County work resumes; then, by wellbores and disposal wells, Gateway, Texana, Victoria
   County, Northern Trinity, Guadalupe County, San Patricio, Refugio, Kenedy County and Prairielands, whose rules are
   held, and Brush Country and Garza County, whose rules are not. The 32 frac-water letters and Duval's were reworded on
-  2026-10-30 to ask only for the records that govern a frac-supply well. The oil set (eight districts and Duval) is
-  approved, and Ethan sends it himself from step 45's packet. The other 24 are readied on or after 2026-11-20 if the
-  first replies raise no problem, and Ethan decides whether they are sent.
+  2026-10-30 to ask only for the records that govern a frac-supply well. The oil set (eight districts and Duval) was
+  sent on 2026-10-31 at Ethan's instruction; replies are due 2026-11-17. The other 24 are readied on or after
+  2026-11-20 if the first replies raise no problem, and Ethan decides whether they are sent.
 - **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
   forward look at demand, and its bulk files, through RRC's GoAnywhere web client, which a build must drive — the Full
   Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); TCEQ's
@@ -2193,15 +2213,15 @@ account.
   RRC's public map gives no position (step 47.5).
 - **The refreshes** (round 6, step 51): the Actions setting is off. Both runs so far, by hand and the first scheduled
   one, were refused at the pull request. If the setting is not on by 2026-11-01, the schedules are paused with a
-  workflow-only pull request to `main` until Ethan says it is, then restored the same way. After that each job runs once, issue #5 closes, the first
-  batch merges, and the weekly merge task shows a batch of its own.
+  workflow-only pull request to `main` until Ethan says it is, then restored the same way. After that each job runs
+  once, issue #5 closes, the first batch merges, and the weekly merge task shows a batch of its own.
 - **Distances on the ellipsoid** (round 6, step 54), for Ethan to decide: the platform measures on a sphere, which in
   Texas is up to about 30 m out at 5 mi. Two golden rows sit within that of a ring: Reeves's orphan row is one well
   short on the ground, and Reagan's brackish row is right only because of a rounding. Measuring on the ellipsoid moves
   ring counts in every water layer that uses `pointgrid`. If approved, the BRACS builders keep five decimals in the same
   change, and every golden row it moves is re-read.
-- **TCEQ's reclaimed-water request** (round 6, step 55): the packet is built, for the channels TCEQ designates. Ethan
-  sends it, and tells Claude Code the date for the log.
+- **TCEQ's reclaimed-water request** (round 6, step 55): sent 2026-10-31; the reply is due 2026-11-17. A list goes in
+  with `import_reclaimed_auth.py`; the volume reports and production facilities, if sent, are read by hand first.
 - **USGS's statistics service** (round 6, step 52): `build_flow_stats.py` and gauge_conditions' percentiles move to the
   Statistics API by 2027-01-15, or sooner if it publishes the statistics period.
 - **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud

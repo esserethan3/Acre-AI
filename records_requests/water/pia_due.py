@@ -8,7 +8,9 @@ written date for them (Gov't Code § 552.221(d)), and a ruling request for anyth
                                                                 # columns (tceq_reclaimed_request_log.csv, round 6)
 
 Business days as § 552.0031 counts them: not a Saturday or Sunday, a national holiday under § 662.003(a) or a state
-holiday under § 662.003(b). The count starts the day after the request is sent, taking an e-mail as received that day.
+holiday under § 662.003(b). The count starts the day after the request is received: an e-mail sent on a business day is
+taken as received that day, and one sent on a weekend or holiday as received on the next business day, the later and
+safer date to wait for (the oil set and TCEQ's request went on Saturday, 2026-10-31).
 A district may also close on an optional holiday (§ 662.003(c)) or on a day it designates under § 552.0031(d), which
 moves its date later; the district's own written date, if it gives one, is the one kept.
 """
@@ -29,13 +31,20 @@ HOLIDAYS = {dt.date.fromisoformat(d) for d in (
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "oil_set_reply_log.csv")
 
 
+def business(d: dt.date) -> bool:
+    return d.weekday() < 5 and d not in HOLIDAYS
+
+
 def due(sent: dt.date, days: int = 10) -> dt.date:
-    if not (dt.date(2026, 11, 1) <= sent <= dt.date(2027, 12, 1)):
+    # every day counted is 2026-11-01 or later, so a request sent on 2026-10-31 is inside the holiday list
+    if not (dt.date(2026, 10, 31) <= sent <= dt.date(2027, 12, 1)):
         raise SystemExit(f"{sent}: the holiday list covers November 2026 to December 2027; extend it first")
     d, n = sent, 0
+    while not business(d):          # sent on a weekend or holiday: received on the next business day
+        d += dt.timedelta(days=1)
     while n < days:
         d += dt.timedelta(days=1)
-        if d.weekday() < 5 and d not in HOLIDAYS:
+        if business(d):
             n += 1
     return d
 

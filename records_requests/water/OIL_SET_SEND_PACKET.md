@@ -1,7 +1,13 @@
 # The oil set: send packet (round 5, step 45)
 
-**Nothing here has been sent.** Ethan sends each letter from his own e-mail; Claude Code sends nothing. Prepared
-2026-10-31 from the letters under `districts/` and the checklist in `DISPATCH_MANIFEST.md`.
+**Sent on 2026-10-31.** At Ethan's instruction that day, Claude Code e-mailed all nine from his Gmail
+(esserethan3@gmail.com). The texts sent are in `sent/2026-10-31/`, with each recipient, where its address came from and the
+Gmail id: they are the letters below, with the sign-off filled in, and asking for the records themselves as e-mail
+attachments rather than a link. Replies are due 2026-11-17 (`oil_set_reply_log.csv`). Santa Rita's and Pecan Valley's went
+to the address in TCEQ's GCD contact list (Santa Rita's site publishes no e-mail; Pecan Valley's site served a
+verification page, not worked around). Irion's went to the address its own request form names, Glasscock's to the new
+address its home page gives, and Duval's to the addresses its site, readable again, lists. What follows is the packet as
+prepared on 2026-10-31.
 
 **Checked on 2026-10-31, before this packet:** Ethan's Gmail holds no thread with any of the nine districts, by
 their web domains, by name beside "groundwater", "water conservation district" or "public information", or as a

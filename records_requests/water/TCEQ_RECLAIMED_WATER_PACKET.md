@@ -1,7 +1,10 @@
 # TCEQ's reclaimed-water authorizations: send packet (round 6, step 55)
 
-**Nothing here has been sent.** Ethan sends it, by one of the channels TCEQ designates below. Claude Code sends nothing
-and submits no form. Prepared 2026-10-31 from `platform/docs/reclaimed-water-request.md` (2026-09-18), which sets out
+**Sent on 2026-10-31** by e-mail to openrecs@tceq.texas.gov, by Claude Code from Ethan's Gmail at his instruction (no form
+was submitted). The text sent is `sent/2026-10-31/10_texas_commission_on_environmental_quality_public_information_officer.txt`:
+the letter below, signed, and asking also for the authorizations themselves if no list is kept, the reclaimed-water volume
+reports under 30 TAC § 210.36, and the reclaimed water production facility authorizations under Chapter 321, Subchapter P.
+The reply is due 2026-11-17. What follows is the packet as prepared. Prepared 2026-10-31 from `platform/docs/reclaimed-water-request.md` (2026-09-18), which sets out
 why the request is needed: TCEQ's reclaimed-water page and its two data indexes publish no list of who holds a Chapter
 210 authorization.
 

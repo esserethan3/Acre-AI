@@ -77,6 +77,8 @@ def _get(url: str, tries: int = 4, timeout: int = 300) -> bytes:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "acre-ai water/1.0"}), timeout=timeout) as r:
                 return r.read()
         except Exception as e:                            # noqa: BLE001
+            if getattr(e, "code", None) in (403, 407):     # a refusal is never retried (round 6's network rule)
+                raise RuntimeError(f"{url}: refused ({e.code}), not retried") from e
             last = e
             time.sleep(4 * (i + 1))
     raise RuntimeError(f"{url}: {last}")
@@ -282,6 +284,8 @@ def fetch_fold(sid: str, refetch: bool, download: bool) -> dict:
                 folded["url"] = url
                 break
         except Exception as e:                            # noqa: BLE001
+            if getattr(e, "code", None) in (403, 407):     # a refusal is never retried (round 6's network rule)
+                raise RuntimeError(f"{url}: refused ({e.code}), not retried") from e
             last = e
             time.sleep(5 * (i + 1))
     else:

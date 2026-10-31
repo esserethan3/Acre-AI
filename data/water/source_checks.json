@@ -1,7 +1,162 @@
 {
  "changed_on": {
+  "mag": "2026-10-31",
   "rrc": "2026-10-30",
   "rulebooks": "2026-10-30"
+ },
+ "mag": {
+  "GMA 10: GMA10_MAGsbyCounty_2021.pdf": {
+   "bytes": 178253,
+   "sha256_now": "87ec293db6cb7eefdee6b7ee60207f12da374ca8c3d9a2bcfbfb1d23ee6d9cef",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA10_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 11: GMA11_MAGsbyCounty_2021.pdf": {
+   "bytes": 213067,
+   "sha256_now": "0bc74ba669948221cffaaed2aab390d49e5ffd318a871e4ac773f3c50b6ebca1",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA11_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 12: GMA12_MAGsbyCounty_2021.pdf": {
+   "bytes": 202958,
+   "sha256_now": "75b2507374be04b1972c72d995339e8fc81626b2afcc0c86e1268f1dc96c3b27",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA12_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 13: GMA13_MAGsbyCounty_2021.pdf": {
+   "bytes": 167881,
+   "sha256_now": "ca1ce1255e9778fb15af1dbe92b86eb32b16aded4f5a31a60487376a1b721713",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA13_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 14: GMA14_MAGsbyCounty_2021.pdf": {
+   "bytes": 154281,
+   "sha256_now": "e9e35f29714a645832491173d7859908b836ffe6776b4568db3906f2c322e28e",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA14_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 15: GMA15_MAGsbyCounty_2021.pdf": {
+   "bytes": 434767,
+   "sha256_now": "11f2e1ef38ca7cb06cfa0bbbc36c4ed0ca526a3e281077a85115e49f3c9b9291",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA15_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 16: GMA16_MAGsbyCounty_2021.pdf": {
+   "bytes": 135687,
+   "sha256_now": "8ba227a68096e281f531dfe3a47aa35aba57a9b1fa599acbdd87953db06957ac",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA16_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 1: GMA1_MAGsbyCounty_2021.pdf": {
+   "bytes": 142199,
+   "sha256_now": "f17ddcfb1f550b3a787b084042b75ff964de8f90faeb2dc27fa3db276f8492ea",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA1_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 2: GMA2_MAGsbyCounty_2021.pdf": {
+   "bytes": 180395,
+   "sha256_now": "a92aead99a789786d1c565ad412faa6c114e67110cc0a99b46b462ad977d340b",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA2_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 3: GMA3_MAGsbyCounty_2021.pdf": {
+   "bytes": 132425,
+   "sha256_now": "8cda0398cd2cab02ed8b77469cd8e5a6964d0eb5c84aeb8b72362676b6d44d29",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA3_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 4: GMA4_MAGsbyCounty_2021.pdf": {
+   "bytes": 123550,
+   "sha256_now": "7b386d5ae0740491b6d627879bcafd322050df6a46c9e249679143b3152379c5",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA4_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 6: GMA6_MAGsbyCounty_2021.pdf": {
+   "bytes": 137685,
+   "sha256_now": "a3c6eb079eceb9e679f04722653d66b3ec98fe6ce7482afb729a96261de5ab06",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA6_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 7: GMA7_MAGsbyCounty_2021.pdf": {
+   "bytes": 180395,
+   "sha256_now": "15ff87c57086f3acf3f1865e42eddb80f4b9868a3b48cbb6c8b0493302ad9c3f",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA7_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 8: GMA8_MAGsbyCounty_2021.pdf": {
+   "bytes": 386318,
+   "sha256_now": "07f2935fd65a9c308ffc57530f5d5176d22f1727b7ecfa89e61eef1d064641f5",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA8_MAGsbyCounty_2021.pdf"
+  },
+  "GMA 9: GMA9_MAGsbyCounty_2021.pdf": {
+   "bytes": 137449,
+   "sha256_now": "00488eba7089d6de5d790b993a243297de3498f8d312bb5068466b76868a1d13",
+   "status": "same",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA9_MAGsbyCounty_2021.pdf"
+  },
+  "TWDB 2026 joint planning: the MAG documents it links": {
+   "documents": [
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_1/2021_Model_Files_GMA1.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_12/2021_Model_Files_GMA12.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_15/2021_GMA15_ModelFiles.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_16/2021_GMA_16_MAG_ModelandGrid.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_2/2021_GMA2_model_files.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_3/2021_Model_Files_GMA3.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_4/2021_Model_Files_GMA4.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_6/2021_Model_Files_GMA6.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_7/2021_Model_Files_GMA7.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_8/8_Model_Files_GMA8.zip",
+    "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_9/2021_GMA9_ModelFiles.zip",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA10_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA10_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA11_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA11_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA12_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA12_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA13_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA13_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA14_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA14_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA15_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA15_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA16_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA16_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA1_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA1_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA2_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA2_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA3_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA3_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA4_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA4_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA6_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA6_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA7_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA7_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA8_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA8_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA9_MAGsbyCounty_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA9_MAGsbyGCD_2021.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-007_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-008_MAG_addendum.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-009_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-010_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-011_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-012_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-013_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-014_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-015_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-016_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-017_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-018_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-019_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-020_MAG.pdf",
+    "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-021_MAG.pdf"
+   ],
+   "status": "first look: its documents recorded",
+   "url": "https://www.twdb.texas.gov/groundwater/dfc/2026jointplanning.asp"
+  }
  },
  "rrc": {
   "gardendale_orp_2023_08_18": {

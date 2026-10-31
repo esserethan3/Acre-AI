@@ -90,6 +90,8 @@ def _get(url: str, data: bytes | None = None, tries: int = 3) -> str:
             with urllib.request.urlopen(req, timeout=120) as r:
                 return r.read().decode("utf-8", "replace")
         except OSError as e:                     # document 368958 dropped its connection once on 2026-10-30; a re-run read it
+            if getattr(e, "code", None) in (403, 407):               # a refusal is never retried (round 6's network rule)
+                raise RuntimeError(f"{url}: refused ({e.code}), not retried") from e
             last = e
             time.sleep(5 * (i + 1))
     raise OSError(f"{url}: {last}")

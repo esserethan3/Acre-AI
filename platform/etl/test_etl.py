@@ -26807,6 +26807,106 @@ finally:
 check(_ocut54 and "two fetches disagree" in _ocut54 and os.listdir(_bow54_tmp) == [],
       f"RRC's orphan page, chunked: a second fetch cut before the date fails the build before anything is downloaded ({_ocut54})")
 
+# ---------------------------------------------------------------- round 6, step 54b: the rule in the refresh's other clients
+print("the refresh's clients: a 403 is never retried, a reset three more times at most")
+import urllib.request as _ur54b                                           # noqa: E402
+import time as _tm54b                                                     # noqa: E402
+import arcgis_pull as _ap54b                                              # noqa: E402
+import restpull as _rp54b                                                 # noqa: E402
+import build_disposal as _bd54b                                           # noqa: E402
+import build_ghcn_precip as _bg54b                                        # noqa: E402
+import build_twdb_recorder_wells as _bt54b                                # noqa: E402
+import build_plan_reviews as _bp54b                                       # noqa: E402
+import build_reservoir_history as _br54b                                  # noqa: E402
+import build_texnet_injection as _bx54b                                   # noqa: E402
+import tempfile as _tf54b                                                 # noqa: E402
+_calls54b = []
+
+
+def _open54b(exc):
+    def f(*a, **k):
+        _calls54b.append(1)
+        raise exc
+    return f
+
+
+_cases54b = {
+    "arcgis_pull.pull": lambda: _ap54b.pull("https://x/MapServer/0", _tf54b.mkdtemp(), True),
+    "restpull.fetch": lambda: _rp54b.fetch("https://x/a"),
+    "build_disposal.pull": lambda: _bd54b.pull(4, _tf54b.mkdtemp(), True),
+    "build_ghcn_precip._get": lambda: _bg54b._get("https://x/a"),
+    "build_twdb_recorder_wells._get": lambda: _bt54b._get("https://x/a"),
+    "build_plan_reviews._get": lambda: _bp54b._get("https://x/a"),
+    "build_reservoir_history._get": lambda: _br54b._get("https://x/a"),
+    "build_texnet_injection._query": lambda: _bx54b._query(0, None, where="1=1"),
+}
+_urlopen54b, _sleep54b = _ur54b.urlopen, _tm54b.sleep
+_tm54b.sleep = lambda s: None
+_refused54b, _reset54b = {}, {}
+try:
+    for _n, _call in _cases54b.items():
+        for _exc, _into in ((_ue54.HTTPError("https://x", 403, "Forbidden", {}, None), _refused54b),
+                            (_ue54.URLError(ConnectionResetError(104, "reset")), _reset54b)):
+            _calls54b.clear()
+            _ur54b.urlopen = _open54b(_exc)
+            try:
+                _call()
+                _raised = None
+            except (Exception, SystemExit) as e:                        # noqa: BLE001
+                _raised = type(e).__name__
+            _into[_n] = (len(_calls54b), _raised)
+finally:
+    _ur54b.urlopen, _tm54b.sleep = _urlopen54b, _sleep54b
+check(all(n == 1 and r for n, r in _refused54b.values()),
+      f"each refresh client stops at the first 403, never retried: {_refused54b}")
+check(all(1 < n <= 4 and r for n, r in _reset54b.values()),
+      f"each tries a reset again, four calls at most, then fails: {_reset54b}")
+
+# ---------------------------------------------------------------- round 6, step 55: the MAG change check
+print("source_check mag: the 2021 summaries against their hashes, and the next cycle's MAG documents appearing")
+import hashlib as _hl55                                                   # noqa: E402
+import source_check as _sc55                                              # noqa: E402
+_pdf55 = b"%PDF-1.4 a 2021 summary"
+_dir55 = _tf54b.mkdtemp()
+_meta55 = os.path.join(_dir55, "mag.meta.json")
+with open(_meta55, "w", encoding="utf-8") as _fh:
+    json.dump({"source_base": "https://twdb.example/summary/", "gmas": {
+        "1": {"mag_file": "GMA1_MAGsbyCounty_2021.pdf", "mag_sha256": _hl55.sha256(_pdf55).hexdigest()},
+        "5": {"status": "missing"}}}, _fh)
+_page55 = {"body": '<a href="docs/GR21-007_MAG.pdf">r</a><a href="docs/GMA1_DFC_2021.pdf">d</a><a href="x/GMA1_MAGsbyCounty_2021.pdf">s</a>'}
+_files55 = {"https://twdb.example/summary/GMA1_MAGsbyCounty_2021.pdf": _pdf55}
+
+
+def _get55(url, tries=3, timeout=180):
+    return (200, _page55["body"].encode()) if url == _sc55.MAG_PAGE else (200, _files55[url])
+
+
+_sc55_was = (_sc55._get, _sc55.MAG_META, _sc55.time.sleep)
+_sc55._get, _sc55.MAG_META, _sc55.time.sleep = _get55, _meta55, (lambda s: None)
+try:
+    _r55a = _sc55.mag({})
+    _k55 = "TWDB 2026 joint planning: the MAG documents it links"
+    _first55 = _r55a[_k55]
+    _r55b = _sc55.mag({"mag": _r55a})
+    _page55["body"] += '<a href="docs/GR26-001_MAG.pdf">new</a>'
+    _files55["https://twdb.example/summary/GMA1_MAGsbyCounty_2021.pdf"] = b"%PDF-1.4 revised"
+    _r55c = _sc55.mag({"mag": _r55b})
+    _flip55 = iter([_page55["body"], _page55["body"].replace('<a href="docs/GR26-001_MAG.pdf">new</a>', "")])
+    _sc55._get = lambda url, tries=3, timeout=180: ((200, next(_flip55).encode()) if url == _sc55.MAG_PAGE else _get55(url))
+    _r55d = _sc55.mag({"mag": _r55b})
+finally:
+    _sc55._get, _sc55.MAG_META, _sc55.time.sleep = _sc55_was
+check(_first55["status"].startswith("first look") and len(_first55["documents"]) == 2
+      and not any("DFC" in d for d in _first55["documents"]) and set(_r55a) == {_k55, "GMA 1: GMA1_MAGsbyCounty_2021.pdf"}
+      and _r55a["GMA 1: GMA1_MAGsbyCounty_2021.pdf"]["status"] == "same",
+      f"a first look records the page's MAG documents only (not its DFC files), and a summary matching its hash is the same ({_first55})")
+check(_r55b[_k55]["status"] == "same" and _r55c[_k55]["status"] == "changed"
+      and _r55c[_k55]["added"] == ["https://www.twdb.texas.gov/groundwater/dfc/docs/GR26-001_MAG.pdf"]
+      and _r55c["GMA 1: GMA1_MAGsbyCounty_2021.pdf"]["status"] == "changed",
+      f"a MAG document added to the page, and a summary whose hash moved on two fetches, read as changed ({_r55c[_k55].get('added')})")
+check(_r55d[_k55]["status"] == "unreachable",
+      f"a page whose MAG documents read as changed once and not on a second fetch is not a change ({_r55d[_k55]['status']})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

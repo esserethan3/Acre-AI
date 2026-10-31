@@ -163,7 +163,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 45 | — |
 | `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-10-31 | 0 | — |
 | `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 31 | — |
-| `source_checks.json` | DERIVED | — | not a source — each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly and the rulebooks quarterly | — | — | — | — |
+| `source_checks.json` | DERIVED | — | not a source — each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly, and the rulebooks and the MAGs quarterly | — | — | — | — |
 
 ## Closed archives, and what would supersede them
 
@@ -363,5 +363,5 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `water_plan.json` | `python3 platform/bulk/build_water_plan.py` |
 | `county_coverage.json` | `python3 platform/bulk/build_water_county_coverage.py` |
 | `provider_links.json` | `python3 platform/bulk/build_provider_links.py` |
-| `source_checks.json` | `python3 platform/bulk/source_check.py rrc && python3 platform/bulk/source_check.py rulebooks` |
+| `source_checks.json` | `python3 platform/bulk/source_check.py rrc && python3 platform/bulk/source_check.py rulebooks && python3 platform/bulk/source_check.py mag` |
 

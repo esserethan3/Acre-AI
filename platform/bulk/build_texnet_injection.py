@@ -96,9 +96,15 @@ def _query(layer: int, ctx, **params) -> dict:
             with urllib.request.urlopen(req, context=ctx, timeout=300) as r:
                 out = json.load(r)
             if "error" in out:
+                if (out["error"] or {}).get("code") in (403, 407):
+                    raise PermissionError(f"layer {layer}: refused ({out['error'].get('code')}), not retried")
                 raise RuntimeError(f"layer {layer}: {out['error']}")
             return out
-        except (OSError, RuntimeError):
+        except PermissionError:
+            raise
+        except (OSError, RuntimeError) as e:
+            if getattr(e, "code", None) in (403, 407):     # a refusal is never retried (round 6's network rule)
+                raise
             if attempt == 3:
                 raise
             time.sleep(2 ** (attempt + 1))

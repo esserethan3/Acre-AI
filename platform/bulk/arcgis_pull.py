@@ -38,13 +38,17 @@ def pull(layer_url: str, raw_dir: str, do_download: bool, *, out_fields: str = "
             if order_by:
                 q["orderByFields"] = order_by
             d = None
-            for attempt in range(5):
+            for attempt in range(4):                     # three retries at most (round 6's network rule)
                 try:
                     d = get_json(layer_url + "/query?" + urllib.parse.urlencode(q))
                     if "error" not in d:
                         break
+                    if (d.get("error") or {}).get("code") in (403, 407):
+                        raise RuntimeError(f"{layer_url}: refused ({d['error'].get('code')}), not retried")
                     print(f"  {layer_url} offset {offset}: {d['error']}; retry {attempt + 1}", file=sys.stderr)
                 except (OSError, ValueError) as exc:
+                    if getattr(exc, "code", None) in (403, 407):           # a refusal is never retried
+                        raise RuntimeError(f"{layer_url}: refused ({exc.code}), not retried") from exc
                     print(f"  {layer_url} offset {offset}: {exc}; retry {attempt + 1}", file=sys.stderr)
                 time.sleep(3.0 * (attempt + 1))
             if d is None or "error" in d:

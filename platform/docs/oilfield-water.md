@@ -1972,6 +1972,22 @@ they read rather than compare it, so their figures were set against the golden r
   RRC's GIS viewer in today's run. Both now keep the rule; the orphan reader then ran through.
 - `fracfocus_check.py` already kept the rule.
 
+**The rule in the refresh's other clients** (step 54, continued). An audit of every network loop the refresh runs found
+eight clients that retried a refusal, most of them five times:
+- the shared ArcGIS pager `arcgis_pull.py` (TCEQ's contamination cases and outfalls) and `restpull.py` (the supply
+  wells);
+- `build_disposal.py`, `build_ghcn_precip.py` (two loops), `build_twdb_recorder_wells.py` (two loops),
+  `build_plan_reviews.py`, `build_reservoir_history.py` and `build_texnet_injection.py`.
+
+Each now stops at the first 403 or 407, whether HTTP's or in an ArcGIS error body, and tries a reset at most three more
+times. A test drives all eight into a 403 (one call each) and into a reset (four calls at most). The other clients the
+refresh runs already kept the rule: `usgs_waterdata.py`, `build_rrc_api_locations.py`, `source_check.py` and
+`netrule.py`'s users.
+- *A note on names, not changed.* `arcgis_pull.py` asks a layer for every field unless told otherwise, and the outfall
+  and contamination builders take its default. Those layers carry permittees' and sites' names, which the general
+  outfall and contamination rows have named since 2026-09-16. The oilfield rows never print them: the oilfield
+  water-quality row leaves the permittee to the outfall row.
+
 **The second completeness check.**
 - *Why.* Since round 5, step 42, a body short of its stated Content-Length fails the build. The survey on 2026-10-31,
   one request each to every host a builder reads, found which hosts state no length at all:
@@ -2016,6 +2032,26 @@ they read rather than compare it, so their figures were set against the golden r
   PERMITTEE, and permittees' names were printed to this session's console.
 - Nothing was written to a file or committed.
 - The water-quality reader asks that layer for named fields only, and never for every field.
+
+## Round 6, step 55: more data, and the requests (2026-10-31)
+
+**2. TWDB's MAGs: a quarterly change check.**
+- *Why.* `data/mag/mag_2021.csv` is parsed from the 2021 joint-planning cycle's summaries of modeled available groundwater
+  by county, one per groundwater management area. The oilfield demand row reads it.
+- *What TWDB shows now.* Its 2026 joint-planning page, read 2026-10-31, still lists the 2021 cycle's adopted DFCs (13
+  adopted in 2021, 2 in 2022), and links 56 MAG documents, every one from the 2021 cycle:
+  - the GR21 GAM runs and the `_2021` summaries by county and by district;
+  - eleven model-file archives.
+- *The check* (`source_check.py mag`):
+  - each of the 15 summaries the table was parsed from is hashed against the sha256 `mag.meta.json` records (GMA 5 has
+    none);
+  - the 2026 page's MAG documents are compared with the list the last check saw.
+
+  A MAG document added there is the next cycle's MAGs appearing, the cue to rebuild `data/mag/` (`build_mag.py`) and
+  re-read the demand row.
+- *Scheduled* with the rulebooks' quarterly check (the 18th of February, May, August and November), in the same
+  refresh job, so the workflow on `main` is unchanged.
+- *First run, 2026-10-31:* all 15 summaries the same; the page's 56 documents recorded.
 
 ## Still to do
 

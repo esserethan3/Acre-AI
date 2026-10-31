@@ -53,8 +53,10 @@ case "$SOURCE" in
                          $PY platform/bulk/build_bracs.py --zip data/water/raw/bracs/bracs.zip && $PY platform/bulk/build_bracs_gis.py --fetch; } ;;
   sra)         STORES="data/overlays/sra.geojson data/overlays/sra.meta.json data/water/source_checks.json"
                build() { $PY platform/bulk/build_sra.py && $PY platform/bulk/source_check.py rrc; } ;;
-  rulebooks)   STORES="data/water/source_checks.json"
-               build() { $PY platform/bulk/source_check.py rulebooks; } ;;
+  rulebooks)   # With them, quarterly, TWDB's MAGs: a MAG document the 2026 joint-planning page adds is the next cycle's,
+               # the cue to rebuild data/mag/ (round 6, step 55).
+               STORES="data/water/source_checks.json"
+               build() { $PY platform/bulk/source_check.py rulebooks && $PY platform/bulk/source_check.py mag; } ;;
   # Round 4, step 31: the oilfield rows' other inputs.
   sdr)         # The SDR technical tables place each report through the well-point store, which is gitignored, so it is
                # rebuilt first; then TWDB's nightly export, then the Rig Supply and Fracking Supply reports.

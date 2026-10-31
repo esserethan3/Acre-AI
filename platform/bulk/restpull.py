@@ -30,6 +30,8 @@ def fetch(url: str, timeout: int = 180, tries: int = 4) -> bytes:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=timeout, context=ctx) as r:
                 return r.read()
         except OSError as e:
+            if getattr(e, "code", None) in (403, 407):                   # a refusal is never retried (round 6's network rule)
+                raise SystemExit(f"{url}: refused ({e.code}), not retried")
             last = e
             time.sleep(2 * (attempt + 1))
     raise SystemExit(f"{url}: {last}")

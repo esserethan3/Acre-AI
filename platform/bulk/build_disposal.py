@@ -64,11 +64,13 @@ def pull(layer: int, raw_dir: str, do_download: bool) -> list[dict]:
             q = {"where": "1=1", "outFields": "OBJECTID,API", "returnGeometry": "true", "outSR": "4326", "orderByFields": "OBJECTID",
                  "resultOffset": str(offset), "resultRecordCount": str(PAGE), "geometryPrecision": "5", "f": "json"}
             d = None
-            for attempt in range(5):
+            for attempt in range(4):                     # three retries at most (round 6's network rule)
                 try:
                     d = _get(BASE.format(layer=layer) + "?" + urllib.parse.urlencode(q))
                     break
                 except (OSError, ValueError) as exc:
+                    if getattr(exc, "code", None) in (403, 407):           # a refusal is never retried
+                        raise RuntimeError(f"layer {layer}: refused ({exc.code}), not retried") from exc
                     print(f"  layer {layer} offset {offset}: {exc}; retry {attempt + 1}", file=sys.stderr)
                     time.sleep(3.0 * (attempt + 1))
             if d is None or "error" in d:

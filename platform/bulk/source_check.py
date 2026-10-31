@@ -4,6 +4,8 @@
     python3 platform/bulk/source_check.py rulebooks     # each district's rulebook its oilfield block was read from
     python3 platform/bulk/source_check.py rrc           # the Railroad Commission's documents and pages behind the
                                                         # disposal-site screen and the Seismic Response Areas
+    python3 platform/bulk/source_check.py mag           # TWDB's modeled available groundwater: the 2021 summaries
+                                                        # data/mag/ was parsed from, and the next cycle's appearing
 
 WHY. A district's oilfield answers (data/water/district_rules.yaml, the `oilfield:` blocks) and the Commission's Permian
 disposal guidelines (data/water/rrc_swd_rules.yaml) were read by hand from documents whose sha256 each records. A rebuild
@@ -16,6 +18,12 @@ last check saw; the first check of a page records its list. Nothing is rebuilt a
 WHAT IT DOES NOT DO. A document hosted on Google Drive is not fetched (the oilfield work reads nothing from Google since
 2026-10-30, round 3) and is listed for a person to check instead. A host that refuses is reported with its status, never
 worked around. Certificate checks stay on.
+
+THE MAG SET (round 6, step 55). data/mag/mag_2021.csv is parsed from TWDB's 2021 joint-planning summaries of modeled
+available groundwater by county, each with its sha256 in data/mag/mag.meta.json. The check hashes each against that, and
+lists the MAG documents TWDB's 2026 joint-planning page links: on 2026-10-31 they were all the 2021 cycle's (the GR21 GAM
+runs and the _2021 summaries). A MAG document added there is the next cycle's MAGs appearing, the cue to rebuild data/mag/
+from them (build_mag.py) and re-read the rows that read it. It runs quarterly, with the rulebooks (platform/refresh.sh).
 
 The state file keeps each page's linked documents and the last result per source; the scheduled refresh opens a pull
 request only when something changed (a hash, or a page's documents), never for the check's date alone.
@@ -121,20 +129,24 @@ def _linked(url: str, body: bytes) -> list[str]:
     return sorted({urllib.parse.urljoin(url, h) for h in DOC.findall(body.decode("utf-8", "replace"))})
 
 
-def _page(url: str, seen: list | None) -> dict:
+def _page(url: str, seen: list | None, only: "re.Pattern | None" = None) -> dict:
+    """A page's linked documents against the list the last check saw; with `only`, just the documents whose address it
+    matches."""
+    def linked(body):
+        return [d for d in _linked(url, body) if only is None or only.search(d)]
     try:
         code, body = _get(url)
     except (OSError, ValueError) as e:
         return {"url": url, "status": "unreachable", "detail": str(e)[:200], "documents": seen or []}
     if code != 200:
         return {"url": url, "status": f"refused (HTTP {code})", "documents": seen or []}
-    docs = _linked(url, body)
+    docs = linked(body)
     if seen is None:
         return {"url": url, "status": "first look: its documents recorded", "documents": docs}
     added, gone = sorted(set(docs) - set(seen)), sorted(set(seen) - set(docs))
     if added or gone:
         again = _again(url)
-        if again is None or _linked(url, again) != docs:
+        if again is None or linked(again) != docs:
             return {"url": url, "status": "unreachable", "detail": "its documents read as changed once, and not on a second fetch",
                     "documents": seen}
     return {"url": url, "status": "changed" if (added or gone) else "same", "documents": docs, "added": added, "gone": gone}
@@ -178,20 +190,40 @@ def rrc(state: dict) -> dict:
     return out
 
 
+MAG_META = os.path.join(ROOT, "data", "mag", "mag.meta.json")
+MAG_PAGE = "https://www.twdb.texas.gov/groundwater/dfc/2026jointplanning.asp"
+MAG_DOC = re.compile(r"(?i)MAG")          # the GAM runs' MAG reports and the summaries by county and by district
+
+
+def mag(state: dict) -> dict:
+    """The 2021 summaries data/mag/ was parsed from, against their recorded hashes; and the MAG documents the 2026
+    joint-planning page links, against the list the last check saw."""
+    with open(MAG_META, encoding="utf-8") as fh:
+        m = json.load(fh)
+    prev = (state.get("mag") or {})
+    key = "TWDB 2026 joint planning: the MAG documents it links"
+    out = {key: _page(MAG_PAGE, (prev.get(key) or {}).get("documents"), only=MAG_DOC)}
+    for gma, g in sorted((m.get("gmas") or {}).items(), key=lambda kv: int(kv[0])):
+        if g.get("mag_file"):
+            name = f"GMA {gma}: {g['mag_file']}"
+            out[name] = _file(m["source_base"] + g["mag_file"], g.get("mag_sha256"), (prev.get(name) or {}).get("sha256_now"))
+    return out
+
+
 def changed(report: dict) -> list[str]:
     return [k for k, v in report.items() if v.get("status") == "changed"]
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("which", choices=("rulebooks", "rrc"))
+    ap.add_argument("which", choices=("rulebooks", "rrc", "mag"))
     ap.add_argument("--state", default=STATE)
     a = ap.parse_args(argv)
     state = {}
     if os.path.exists(a.state):
         with open(a.state, encoding="utf-8") as fh:
             state = json.load(fh)
-    report = (rulebooks if a.which == "rulebooks" else rrc)(state)
+    report = {"rulebooks": rulebooks, "rrc": rrc, "mag": mag}[a.which](state)
     prev = state.get(a.which) or {}
     for k, v in report.items():
         if v["status"] == "unreachable" and k in prev:

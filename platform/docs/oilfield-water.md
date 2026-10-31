@@ -1730,6 +1730,44 @@ columns are sent, reply_due, reply_received, reply_kind, fee_quoted and notes.
 **Next:** Ethan tells Claude Code the dates he sends, and they go in the log and the request queue. On or after
 2026-11-20, if the first replies raise no problem, the other 24 frac questions are readied the same way.
 
+## Round 6, step 51: the refreshes, waiting on the Actions setting (2026-10-31)
+
+**The setting is not shown to be on.**
+- The refresh workflow has run once: run 1, dispatched by hand on 2026-10-30. It failed at its pull request ("GitHub
+  Actions is not permitted to create or approve pull requests"). Issue #5 has had no comment since.
+- The first scheduled run, earthquakes at 11:17 UTC on 2026-10-31, did not start. At 15:46 UTC GitHub listed no run but
+  run 1.
+  - The workflow is active, on `main`, the repository's default branch. Ethan's account merged its last change (PR #6).
+  - GitHub says a scheduled run can be delayed, and dropped under heavy load. The daily check-in looks again each day.
+- So no run shows whether the setting is on. Testing it means dispatching a job by hand, which, with the setting off,
+  spends its minutes failing at the same step. That waits for Ethan to say the setting is on.
+
+**If it is not on by 2026-11-01** (round 6's decision), the schedules are paused with a workflow-only pull request to
+`main` that keeps `workflow_dispatch`, so failing runs stop billing. They are restored the same way once Ethan says the
+setting is on. The daily check-in does this on 2026-11-01, and records it here.
+
+**Not done, waiting on the setting:**
+- each of the 18 jobs run once, with its minutes;
+- issue #5 closed;
+- the first batch of refresh pull requests, re-read and merged before 2026-11-13.
+
+**Round 5's by-hand dates hold meanwhile** (step 41). With no refresh, drought and reservoirs go STALE on 2026-11-14,
+gauge conditions by 11-20 and the PWS restrictions by 12-01. So until a refresh run passes, the daily check-in refreshes
+the weekly stores by hand on the working branch on 2026-11-12 and every 7 days after, the PWS restrictions on 11-26, and
+the nClimDiv county series (already DUE: read 2026-09-22, rechecked every 35 days) by 12-01, and records each here.
+
+**The weekly merge task** ("Weekly oilfield refresh merge") is enabled: Mondays at 18:23 UTC, first on 2026-11-02. With
+no refresh pull request open it does nothing, so it can show that it merges only once a refresh opens one. The check-in
+on the Tuesday after confirms its batch here, or asks Ethan to recreate the task with the repository attached.
+
+**"Re-check PR #2 state", from hourly to daily.**
+- On 2026-10-31 the hourly check became a daily one at 11:47 UTC, half an hour after the earthquake schedule.
+- It was a one-time check, set again after each firing. Its first daily firing, at 11:48 UTC, could not set the next
+  one: the scheduling tools are not offered inside a check-in's turn. A daily schedule on the same task was refused
+  (`missing_worker_target`: it named no environment).
+- So a new task, "Re-check PR #2 state (daily)", runs every day at 11:47 UTC from 2026-11-01. The old one has fired its
+  last and is off. Once PR #2 merges or closes, the check-in asks Ethan to delete the new one.
+
 ## Round 6, step 52: off USGS WaterServices (2026-10-31)
 
 **Why.** USGS retires its legacy WaterServices (`waterservices.usgs.gov`: the site, statistics and daily-values services)
@@ -1892,7 +1930,9 @@ of "NWIS".
 - Run 1 also missed the Python cache (14 s of installing), and could not save it: the cache is saved only when a job
   passes. The first passing run saves it.
 
-**The daily earthquake run** is re-measured from today's 11:17 UTC run, below.
+**The daily earthquake run** is not re-measured yet. Its first scheduled run, at 11:17 UTC on 2026-10-31, did not start
+(step 51), so its figures come from the first scheduled run that does. Until then the estimate below keeps run 1's 3
+billed minutes.
 
 **The monthly estimate.** The plan-review job now bills about 6 minutes at the earlier speed and 13 at today's, against
 39. That makes about 222 to 229 minutes a month in all, against 255; the daily earthquakes are 90 of them, at 3 billed
@@ -2120,6 +2160,10 @@ Nothing is sent: Ethan sends it.
 **6. The other 24 letters: not yet.** Their packet waits for 2026-11-20 and for the oil set's first replies. Neither
 has come: it is 2026-10-31, and the oil set has not been sent.
 
+**A size, corrected later.** This step's commit wrote `freshness.json` before the gaps inventory's last rebuild, so it
+gave `gaps.json` as 187,519 bytes; the file is 187,857. No check reads that figure. It was regenerated with the round-6
+account.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -2140,6 +2184,10 @@ has come: it is 2026-10-31, and the oil set has not been sent.
   is dispatched once and its minutes recorded; until then, step 41's by-hand dates stand. RRC's inactive-well list goes
   to Ethan's computer with the other RRC queries (step 47.4), as do the 23 FracFocus jobs and 197 orphan wells that
   RRC's public map gives no position (step 47.5).
+- **The refreshes** (round 6, step 51): no run yet shows the Actions setting on, and the first scheduled run did not
+  start. If the setting is not shown on by 2026-11-01, the schedules are paused with a workflow-only pull request to
+  `main` until Ethan says it is, then restored the same way. After that each job runs once, issue #5 closes, the first
+  batch merges, and the weekly merge task shows a batch of its own.
 - **Distances on the ellipsoid** (round 6, step 54), for Ethan to decide: the platform measures on a sphere, which in
   Texas is up to about 30 m out at 5 mi. Two golden rows sit within that of a ring: Reeves's orphan row is one well
   short on the ground, and Reagan's brackish row is right only because of a rounding. Measuring on the ellipsoid moves

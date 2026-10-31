@@ -1,16 +1,16 @@
 {
  "meta": {
   "version": "plan-reviews-1",
-  "built": "2026-10-30",
-  "retrieved": "2026-10-30",
+  "built": "2026-10-31",
+  "retrieved": "2026-10-31",
   "source": "TCEQ Water District Database — List Documents by Type: WATER SYSTEM PLAN REVIEW, and the PTR Plan Review Report",
   "source_url": "https://www14.tceq.texas.gov/iwud/document/index.cfm?fuseaction=listdocumentsbytype&Command=LIST",
-  "pending_report_date": "2026-10-30",
+  "pending_report_date": "2026-10-31",
   "systems": 16,
   "documents": 920,
   "chains": 858,
-  "pending_for_these_systems": 11,
-  "pending_statewide": 366,
+  "pending_for_these_systems": 10,
+  "pending_statewide": 343,
   "coverage": {
    "TX0150018": {
     "jumped_to": "SAN ANTONIO WATER SYSTEM",
@@ -110,8 +110,11 @@
    }
   },
   "problems": [],
-  "raw_files": 948,
-  "raw_sha256": "e8f1027a01c89032b2191243bb8c6b7aa9c0c5609578d19a51e037a0f2cf22e6",
+  "documents_read": 86,
+  "documents_carried": 834,
+  "incremental": "every listing page and the pending report are read; a document page is fetched only when the document is new, its listing row differs from the store's, it is still open, or its id falls in this month's twelfth of a yearly re-read; every other document is carried from the previous store with the day its page was read",
+  "raw_files": 114,
+  "raw_sha256": "e66b3fd2345f63e31594e389e74bdad7f90ed6ec25ce16c83610b982c55d5c5a",
   "scope": "the PWS IDs of the providers with curated charges in provider_costs.yaml plus the extra pilot systems named in the builder — not statewide",
   "codes": "review type and status codes are TCEQ's; their legend is not published with the record, so they are carried raw",
   "not": "a plan review is TCEQ checking a design before it is built: not a capacity figure, not what is built or in service, not available connections, and not an approval to serve any tract; sizes are kept only where a description states one, as the size of a submitted design"
@@ -146,7 +149,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500649",
@@ -170,7 +174,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "498024",
@@ -194,7 +199,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "497685",
@@ -216,7 +222,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "496705",
@@ -238,7 +245,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "495738",
@@ -262,7 +270,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "488345",
@@ -286,7 +295,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "483667",
@@ -308,7 +318,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "483531",
@@ -332,7 +343,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482589",
@@ -354,7 +366,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "481118",
@@ -378,7 +391,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479917",
@@ -402,7 +416,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479458",
@@ -426,7 +441,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "479264",
@@ -450,7 +466,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "478896",
@@ -474,7 +491,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "474786",
@@ -498,7 +516,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "473561",
@@ -520,7 +539,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "472556",
@@ -544,7 +564,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "472327",
@@ -568,7 +589,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471395",
@@ -594,7 +616,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471139",
@@ -616,7 +639,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "470479",
@@ -640,7 +664,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "469327",
@@ -664,7 +689,8 @@
      "stated_sizes": [],
      "description_words": [
       "standpipe"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "469050",
@@ -688,7 +714,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "468871",
@@ -719,7 +746,8 @@
      ],
      "description_words": [
       "standpipe"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "448363",
@@ -743,7 +771,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "447978",
@@ -767,7 +796,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "445837",
@@ -791,7 +821,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "445664",
@@ -816,7 +847,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "441553",
@@ -838,7 +870,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "440626",
@@ -863,7 +896,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "439133",
@@ -885,7 +919,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "437300",
@@ -907,7 +942,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "435987",
@@ -931,7 +967,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "435240",
@@ -956,7 +993,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "435060",
@@ -980,7 +1018,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434808",
@@ -1005,7 +1044,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434798",
@@ -1030,7 +1070,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434748",
@@ -1055,7 +1096,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434713",
@@ -1080,7 +1122,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434491",
@@ -1104,7 +1147,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434194",
@@ -1126,7 +1170,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "433418",
@@ -1150,7 +1195,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430348",
@@ -1181,7 +1227,8 @@
      ],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428931",
@@ -1205,7 +1252,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428677",
@@ -1231,7 +1279,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428662",
@@ -1255,7 +1304,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "428522",
@@ -1279,7 +1329,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428409",
@@ -1301,7 +1352,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "427869",
@@ -1325,7 +1377,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "427709",
@@ -1347,7 +1400,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "427067",
@@ -1371,7 +1425,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "426454",
@@ -1395,7 +1450,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "426110",
@@ -1419,7 +1475,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "425794",
@@ -1443,7 +1500,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "425783",
@@ -1467,7 +1525,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "425716",
@@ -1491,7 +1550,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "419361",
@@ -1513,7 +1573,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "419305",
@@ -1538,7 +1599,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418979",
@@ -1562,7 +1624,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418809",
@@ -1584,7 +1647,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418272",
@@ -1610,7 +1674,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418177",
@@ -1634,7 +1699,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "417995",
@@ -1658,7 +1724,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "417743",
@@ -1682,7 +1749,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "416710",
@@ -1704,7 +1772,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "413651",
@@ -1728,7 +1797,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "408225",
@@ -1754,7 +1824,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "405635",
@@ -1779,7 +1850,8 @@
      "description_words": [
       "well",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "405127",
@@ -1803,7 +1875,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "404975",
@@ -1827,7 +1900,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "403182",
@@ -1849,7 +1923,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "402107",
@@ -1873,7 +1948,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "401316",
@@ -1897,7 +1973,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "397396",
@@ -1921,7 +1998,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "396584",
@@ -1945,7 +2023,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "396322",
@@ -1967,7 +2046,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "394918",
@@ -1989,7 +2069,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "394478",
@@ -2011,7 +2092,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "394472",
@@ -2035,7 +2117,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "394422",
@@ -2057,7 +2140,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "394328",
@@ -2083,7 +2167,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "393713",
@@ -2108,7 +2193,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "393256",
@@ -2130,7 +2216,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "392957",
@@ -2154,7 +2241,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "392130",
@@ -2176,7 +2264,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "390300",
@@ -2200,7 +2289,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "382328",
@@ -2224,7 +2314,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "381909",
@@ -2246,7 +2337,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "381326",
@@ -2270,7 +2362,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "379387",
@@ -2295,7 +2388,8 @@
      "description_words": [
       "well",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "378738",
@@ -2319,7 +2413,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "374987",
@@ -2343,7 +2438,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "369033",
@@ -2367,7 +2463,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "368958",
@@ -2389,7 +2486,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "368872",
@@ -2411,7 +2509,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "368442",
@@ -2435,7 +2534,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "367844",
@@ -2459,7 +2559,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "367415",
@@ -2483,7 +2584,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "366991",
@@ -2507,7 +2609,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "366308",
@@ -2529,7 +2632,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "364974",
@@ -2553,7 +2657,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "364667",
@@ -2575,7 +2680,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "363331",
@@ -2599,7 +2705,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "363276",
@@ -2623,7 +2730,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "362981",
@@ -2647,7 +2755,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "362843",
@@ -2673,7 +2782,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "362841",
@@ -2699,7 +2809,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "362437",
@@ -2721,7 +2832,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "360634",
@@ -2743,7 +2855,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "357614",
@@ -2767,7 +2880,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "357398",
@@ -2789,7 +2903,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "354668",
@@ -2811,7 +2926,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "352806",
@@ -2835,7 +2951,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "344789",
@@ -2859,7 +2976,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "344015",
@@ -2883,7 +3001,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "343840",
@@ -2907,7 +3026,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "343125",
@@ -2929,7 +3049,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "341756",
@@ -2951,7 +3072,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "341317",
@@ -2976,7 +3098,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "341313",
@@ -3001,7 +3124,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "341032",
@@ -3023,7 +3147,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "339073",
@@ -3047,7 +3172,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "335761",
@@ -3071,7 +3197,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "335550",
@@ -3093,7 +3220,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "335549",
@@ -3117,7 +3245,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "335551",
@@ -3139,7 +3268,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "334967",
@@ -3163,7 +3293,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "334794",
@@ -3187,7 +3318,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "334649",
@@ -3211,7 +3343,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "331066",
@@ -3235,7 +3368,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "330988",
@@ -3261,7 +3395,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "330902",
@@ -3285,7 +3420,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "330679",
@@ -3307,7 +3443,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "327821",
@@ -3331,7 +3468,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "324580",
@@ -3356,7 +3494,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "321173",
@@ -3380,7 +3519,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "320786",
@@ -3404,7 +3544,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "315745",
@@ -3428,7 +3569,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "315637",
@@ -3452,7 +3594,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "310577",
@@ -3474,7 +3617,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "310432",
@@ -3506,7 +3650,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "309025",
@@ -3528,7 +3673,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "308246",
@@ -3550,7 +3696,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "305616",
@@ -3574,7 +3721,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "305175",
@@ -3596,7 +3744,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "304825",
@@ -3622,7 +3771,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "304752",
@@ -3648,7 +3798,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "299710",
@@ -3670,7 +3821,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "299099",
@@ -3694,7 +3846,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "293469",
@@ -3716,7 +3869,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "285208",
@@ -3738,7 +3892,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "285177",
@@ -3760,7 +3915,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "277800",
@@ -3784,7 +3940,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "277646",
@@ -3808,7 +3965,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "272400",
@@ -3833,7 +3991,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "271595",
@@ -3857,7 +4016,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "270795",
@@ -3879,7 +4039,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "270809",
@@ -3903,7 +4064,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "270048",
@@ -3927,7 +4089,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "263284",
@@ -3949,7 +4112,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "260272",
@@ -3973,7 +4137,8 @@
      "stated_sizes": [],
      "description_words": [
       "transmission line"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "256835",
@@ -3998,7 +4163,8 @@
      "description_words": [
       "well",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "255677",
@@ -4022,7 +4188,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "255144",
@@ -4046,7 +4213,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "254348",
@@ -4075,7 +4243,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "250039",
@@ -4099,7 +4268,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "249455",
@@ -4123,7 +4293,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "249064",
@@ -4147,7 +4318,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "247450",
@@ -4171,7 +4343,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "246316",
@@ -4195,7 +4368,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "245864",
@@ -4219,7 +4393,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "245848",
@@ -4243,7 +4418,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "245353",
@@ -4267,7 +4443,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "245319",
@@ -4291,7 +4468,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "245360",
@@ -4313,7 +4491,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "243223",
@@ -4337,7 +4516,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "243126",
@@ -4361,7 +4541,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "243120",
@@ -4386,7 +4567,8 @@
      "description_words": [
       "well",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "242774",
@@ -4410,7 +4592,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "242169",
@@ -4434,7 +4617,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "240690",
@@ -4456,7 +4640,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "237017",
@@ -4480,7 +4665,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "234521",
@@ -4504,7 +4690,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "232877",
@@ -4528,7 +4715,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "232490",
@@ -4550,7 +4738,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "231804",
@@ -4572,7 +4761,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "225430",
@@ -4596,7 +4786,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "224714",
@@ -4620,7 +4811,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "211430",
@@ -4644,7 +4836,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "210789",
@@ -4666,7 +4859,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "209472",
@@ -4690,7 +4884,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "208538",
@@ -4712,7 +4907,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "205583",
@@ -4736,7 +4932,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "205820",
@@ -4758,7 +4955,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "203848",
@@ -4783,7 +4981,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "203437",
@@ -4807,7 +5006,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "198852",
@@ -4831,7 +5031,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "196376",
@@ -4855,7 +5056,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "194770",
@@ -4877,7 +5079,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "193248",
@@ -4899,7 +5102,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "192362",
@@ -4923,7 +5127,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "183151",
@@ -4947,7 +5152,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "187718",
@@ -4969,7 +5175,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "220326",
@@ -4991,7 +5198,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "169218",
@@ -5013,7 +5221,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168784",
@@ -5035,7 +5244,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168716",
@@ -5059,7 +5269,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168696",
@@ -5083,7 +5294,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168430",
@@ -5107,7 +5319,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "168310",
@@ -5131,7 +5344,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "168351",
@@ -5155,7 +5369,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168208",
@@ -5179,7 +5394,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168039",
@@ -5201,7 +5417,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "167404",
@@ -5225,7 +5442,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "167385",
@@ -5247,7 +5465,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "166866",
@@ -5269,7 +5488,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "166721",
@@ -5293,7 +5513,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "166062",
@@ -5315,7 +5536,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165971",
@@ -5337,7 +5559,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165970",
@@ -5359,7 +5582,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "165643",
@@ -5383,7 +5607,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165601",
@@ -5407,7 +5632,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165433",
@@ -5431,7 +5657,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165072",
@@ -5455,7 +5682,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165028",
@@ -5479,7 +5707,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "164617",
@@ -5503,7 +5732,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "164463",
@@ -5527,7 +5757,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "178818",
@@ -5551,7 +5782,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "178586",
@@ -5575,7 +5807,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "178583",
@@ -5599,7 +5832,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "177977",
@@ -5623,7 +5857,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "177711",
@@ -5648,7 +5883,8 @@
      "description_words": [
       "transmission line",
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "177613",
@@ -5673,7 +5909,8 @@
      "description_words": [
       "transmission line",
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "177415",
@@ -5697,7 +5934,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "176432",
@@ -5722,7 +5960,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "176315",
@@ -5746,7 +5985,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "176052",
@@ -5770,7 +6010,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "175887",
@@ -5794,7 +6035,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "175769",
@@ -5816,7 +6058,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "175407",
@@ -5838,7 +6081,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "175240",
@@ -5862,7 +6106,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174799",
@@ -5886,7 +6131,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174739",
@@ -5910,7 +6156,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174561",
@@ -5934,7 +6181,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174400",
@@ -5958,7 +6206,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "172618",
@@ -5980,7 +6229,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "171884",
@@ -6004,7 +6254,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "171573",
@@ -6033,7 +6284,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "171386",
@@ -6055,7 +6307,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "171119",
@@ -6077,7 +6330,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "170672",
@@ -6101,7 +6355,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "170360",
@@ -6125,7 +6380,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "170267",
@@ -6156,7 +6412,8 @@
      ],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 234,
@@ -6262,7 +6519,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "440454",
@@ -6286,7 +6544,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "401424",
@@ -6310,7 +6569,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "305472",
@@ -6337,7 +6597,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "296284",
@@ -6363,7 +6624,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "291431",
@@ -6387,7 +6649,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168236",
@@ -6411,7 +6674,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "167445",
@@ -6435,7 +6699,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "173203",
@@ -6457,7 +6722,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "172917",
@@ -6479,7 +6745,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     }
    ],
    "chains": 8,
@@ -6508,10 +6775,10 @@
      "description": "MORNINGSIDE PRESSURE ZONE WATER LINE",
      "reference_logs": [],
      "review_type_code": "31",
-     "status_code": null,
-     "document_status": "Plans Picked up for Review",
+     "status_code": "AK",
+     "document_status": "Review Completed",
      "received": "2026-10-13",
-     "final_action": null,
+     "final_action": "2026-10-30",
      "pe_cover_letter": "2026-10-13",
      "reviewer_assigned": "2026-10-13",
      "letterhead": null,
@@ -6522,7 +6789,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "501883",
@@ -6544,7 +6812,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "500047",
@@ -6568,7 +6837,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "497774",
@@ -6592,7 +6862,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "497772",
@@ -6616,7 +6887,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "496793",
@@ -6640,7 +6912,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "496178",
@@ -6664,7 +6937,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "495251",
@@ -6690,7 +6964,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "494677",
@@ -6712,7 +6987,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "493291",
@@ -6734,7 +7010,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "493290",
@@ -6758,7 +7035,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "493286",
@@ -6780,7 +7058,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "493259",
@@ -6804,7 +7083,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "492243",
@@ -6826,7 +7106,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "489128",
@@ -6850,7 +7131,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "488647",
@@ -6874,7 +7156,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "487552",
@@ -6899,7 +7182,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "486442",
@@ -6923,7 +7207,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "485713",
@@ -6947,7 +7232,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "485307",
@@ -6971,7 +7257,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "485254",
@@ -6993,7 +7280,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "485253",
@@ -7015,7 +7303,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "485208",
@@ -7039,7 +7328,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "485206",
@@ -7063,7 +7353,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "485205",
@@ -7085,7 +7376,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "485204",
@@ -7109,7 +7401,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "483006",
@@ -7133,7 +7426,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "483005",
@@ -7157,7 +7451,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482840",
@@ -7181,7 +7476,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482752",
@@ -7205,7 +7501,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482706",
@@ -7229,7 +7526,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479457",
@@ -7253,7 +7551,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479421",
@@ -7277,7 +7576,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479318",
@@ -7299,7 +7599,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "478994",
@@ -7321,7 +7622,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "473065",
@@ -7345,7 +7647,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471869",
@@ -7369,7 +7672,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471868",
@@ -7393,7 +7697,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "469705",
@@ -7415,7 +7720,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "469658",
@@ -7439,7 +7745,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "468922",
@@ -7463,7 +7770,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "468921",
@@ -7487,7 +7795,8 @@
      "stated_sizes": [],
      "description_words": [
       "standpipe"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "459989",
@@ -7511,7 +7820,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "457623",
@@ -7536,7 +7846,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "456846",
@@ -7558,7 +7869,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "455425",
@@ -7580,7 +7892,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "455296",
@@ -7604,7 +7917,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "455139",
@@ -7628,7 +7942,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "449183",
@@ -7652,7 +7967,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "445820",
@@ -7674,7 +7990,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "445572",
@@ -7698,7 +8015,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "445569",
@@ -7722,7 +8040,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "441190",
@@ -7744,7 +8063,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "440435",
@@ -7768,7 +8088,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "438351",
@@ -7793,7 +8114,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "438061",
@@ -7818,7 +8140,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "436744",
@@ -7843,7 +8166,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "436726",
@@ -7868,7 +8192,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "435318",
@@ -7893,7 +8218,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "435316",
@@ -7918,7 +8244,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "435315",
@@ -7943,7 +8270,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "435314",
@@ -7968,7 +8296,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434598",
@@ -7993,7 +8322,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434597",
@@ -8018,7 +8348,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434592",
@@ -8043,7 +8374,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434589",
@@ -8068,7 +8400,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434587",
@@ -8093,7 +8426,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434584",
@@ -8118,7 +8452,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434583",
@@ -8143,7 +8478,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434581",
@@ -8168,7 +8504,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434580",
@@ -8193,7 +8530,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434579",
@@ -8218,7 +8556,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434571",
@@ -8243,7 +8582,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434566",
@@ -8268,7 +8608,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "434573",
@@ -8293,7 +8634,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434564",
@@ -8318,7 +8660,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434560",
@@ -8342,7 +8685,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434531",
@@ -8367,7 +8711,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434475",
@@ -8391,7 +8736,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434474",
@@ -8415,7 +8761,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434471",
@@ -8439,7 +8786,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434413",
@@ -8463,7 +8811,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "433362",
@@ -8487,7 +8836,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430560",
@@ -8513,7 +8863,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428970",
@@ -8544,7 +8895,8 @@
      ],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428579",
@@ -8568,7 +8920,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428443",
@@ -8592,7 +8945,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428441",
@@ -8616,7 +8970,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428440",
@@ -8640,7 +8995,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428032",
@@ -8665,7 +9021,8 @@
      "description_words": [
       "well",
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "427083",
@@ -8689,7 +9046,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "426822",
@@ -8715,7 +9073,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "424844",
@@ -8737,7 +9096,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "424191",
@@ -8761,7 +9121,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "423600",
@@ -8785,7 +9146,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "419881",
@@ -8809,7 +9171,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "419693",
@@ -8833,7 +9196,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418877",
@@ -8862,7 +9226,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "416711",
@@ -8886,7 +9251,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "413553",
@@ -8908,7 +9274,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "413140",
@@ -8932,7 +9299,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412678",
@@ -8956,7 +9324,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "409677",
@@ -8980,7 +9349,8 @@
      "stated_sizes": [],
      "description_words": [
       "transmission line"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "409672",
@@ -9004,7 +9374,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "407527",
@@ -9026,7 +9397,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "406143",
@@ -9048,7 +9420,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "405715",
@@ -9072,7 +9445,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "405317",
@@ -9096,7 +9470,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "404672",
@@ -9120,7 +9495,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "402475",
@@ -9144,7 +9520,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "400501",
@@ -9168,7 +9545,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "396816",
@@ -9192,7 +9570,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "393529",
@@ -9216,7 +9595,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "392478",
@@ -9240,7 +9620,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "391423",
@@ -9264,7 +9645,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "390209",
@@ -9288,7 +9670,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "388823",
@@ -9310,7 +9693,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "386316",
@@ -9332,7 +9716,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "386297",
@@ -9354,7 +9739,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "383712",
@@ -9378,7 +9764,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "383036",
@@ -9403,7 +9790,8 @@
      "description_words": [
       "well",
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "378239",
@@ -9425,7 +9813,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "353427",
@@ -9451,7 +9840,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "353056",
@@ -9477,7 +9867,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "352946",
@@ -9503,7 +9894,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "352822",
@@ -9529,7 +9921,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "346712",
@@ -9551,7 +9944,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "344260",
@@ -9576,7 +9970,8 @@
      "description_words": [
       "well",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "343453",
@@ -9601,7 +9996,8 @@
      "description_words": [
       "ground storage",
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "339747",
@@ -9627,7 +10023,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "331064",
@@ -9651,7 +10048,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "329598",
@@ -9673,7 +10071,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "320657",
@@ -9699,7 +10098,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "314957",
@@ -9721,7 +10121,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "313115",
@@ -9743,7 +10144,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "312658",
@@ -9767,7 +10169,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "310580",
@@ -9789,7 +10192,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "191484",
@@ -9811,7 +10215,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "166537",
@@ -9835,7 +10240,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "178232",
@@ -9859,7 +10265,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "177962",
@@ -9883,7 +10290,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "177398",
@@ -9907,7 +10315,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "177073",
@@ -9931,7 +10340,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 127,
@@ -9983,14 +10393,6 @@
     {
      "system": "NEW BRAUNFELS UTILITIES",
      "pwsid": "TX0460001",
-     "log": "P-10132026-105",
-     "reviewer": "CHRISTIAN GUY",
-     "received": "2026-10-13",
-     "estimated_review": "Dec 12, 2026"
-    },
-    {
-     "system": "NEW BRAUNFELS UTILITIES",
-     "pwsid": "TX0460001",
      "log": "P-08172026-121",
      "reviewer": "ASMEROM RUSSOM",
      "received": "2026-08-17",
@@ -10026,7 +10428,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "503453",
@@ -10050,7 +10453,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "502534",
@@ -10072,7 +10476,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "500877",
@@ -10097,7 +10502,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499977",
@@ -10119,7 +10525,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499877",
@@ -10141,7 +10548,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499614",
@@ -10163,7 +10571,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "497720",
@@ -10188,7 +10597,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "494149",
@@ -10212,7 +10622,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "488170",
@@ -10236,7 +10647,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "487238",
@@ -10260,7 +10672,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "486014",
@@ -10284,7 +10697,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482692",
@@ -10313,7 +10727,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479742",
@@ -10337,7 +10752,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479689",
@@ -10363,7 +10779,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479306",
@@ -10387,7 +10804,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479304",
@@ -10411,7 +10829,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479298",
@@ -10435,7 +10854,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "474871",
@@ -10459,7 +10879,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "472362",
@@ -10484,7 +10905,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471301",
@@ -10508,7 +10930,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "465106",
@@ -10532,7 +10955,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "464252",
@@ -10557,7 +10981,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "458285",
@@ -10583,7 +11008,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "456674",
@@ -10607,7 +11033,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "447302",
@@ -10631,7 +11058,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "441637",
@@ -10653,7 +11081,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "440282",
@@ -10679,7 +11108,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "437981",
@@ -10716,7 +11146,8 @@
      ],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "436578",
@@ -10738,7 +11169,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434943",
@@ -10760,7 +11192,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434708",
@@ -10784,7 +11217,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434507",
@@ -10809,7 +11243,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434505",
@@ -10834,7 +11269,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434503",
@@ -10859,7 +11295,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434500",
@@ -10884,7 +11321,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434499",
@@ -10909,7 +11347,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430439",
@@ -10934,7 +11373,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430438",
@@ -10959,7 +11399,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "427286",
@@ -10985,7 +11426,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "427094",
@@ -11009,7 +11451,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "424659",
@@ -11033,7 +11476,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "423418",
@@ -11064,7 +11508,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "420331",
@@ -11089,7 +11534,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "420213",
@@ -11120,7 +11566,8 @@
      ],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418743",
@@ -11146,7 +11593,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418543",
@@ -11172,7 +11620,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "416236",
@@ -11196,7 +11645,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "415966",
@@ -11220,7 +11670,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "414486",
@@ -11242,7 +11693,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "413141",
@@ -11266,7 +11718,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "405640",
@@ -11290,7 +11743,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "401423",
@@ -11314,7 +11768,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "379506",
@@ -11338,7 +11793,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "367370",
@@ -11360,7 +11816,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "366531",
@@ -11384,7 +11841,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "360424",
@@ -11408,7 +11866,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "360330",
@@ -11430,7 +11889,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "355545",
@@ -11452,7 +11912,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "336851",
@@ -11476,7 +11937,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "333942",
@@ -11500,7 +11962,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "331053",
@@ -11524,7 +11987,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "329735",
@@ -11548,7 +12012,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "312120",
@@ -11570,7 +12035,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "311904",
@@ -11592,7 +12058,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "311142",
@@ -11616,7 +12083,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "297066",
@@ -11640,7 +12108,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "292222",
@@ -11664,7 +12133,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "289323",
@@ -11689,7 +12159,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "283713",
@@ -11718,7 +12189,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "261319",
@@ -11742,7 +12214,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "260033",
@@ -11766,7 +12239,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "254318",
@@ -11788,7 +12262,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "234214",
@@ -11812,7 +12287,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "233026",
@@ -11836,7 +12312,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "223578",
@@ -11860,7 +12337,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "223223",
@@ -11884,7 +12362,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "212924",
@@ -11906,7 +12385,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "192165",
@@ -11930,7 +12410,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "182075",
@@ -11954,7 +12435,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "169404",
@@ -11978,7 +12460,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "169012",
@@ -12002,7 +12485,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168184",
@@ -12026,7 +12510,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "167954",
@@ -12050,7 +12535,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "167114",
@@ -12072,7 +12558,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     }
    ],
    "chains": 78,
@@ -12153,7 +12640,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "502476",
@@ -12177,7 +12665,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "502237",
@@ -12201,7 +12690,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "501860",
@@ -12223,7 +12713,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "499998",
@@ -12247,7 +12738,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499996",
@@ -12271,7 +12763,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499995",
@@ -12295,7 +12788,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499994",
@@ -12319,7 +12813,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499993",
@@ -12343,7 +12838,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499763",
@@ -12369,7 +12865,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499266",
@@ -12395,7 +12892,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "496398",
@@ -12419,7 +12917,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "495680",
@@ -12443,7 +12942,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "494497",
@@ -12467,7 +12967,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "487707",
@@ -12489,7 +12990,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "487706",
@@ -12511,7 +13013,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "487705",
@@ -12533,7 +13036,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "487697",
@@ -12557,7 +13061,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "487536",
@@ -12586,7 +13091,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "481246",
@@ -12610,7 +13116,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "480357",
@@ -12632,7 +13139,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "478625",
@@ -12658,7 +13166,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "473492",
@@ -12682,7 +13191,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "472735",
@@ -12704,7 +13214,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471230",
@@ -12726,7 +13237,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "457565",
@@ -12748,7 +13260,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "449875",
@@ -12772,7 +13285,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "449873",
@@ -12796,7 +13310,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "436580",
@@ -12818,7 +13333,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "436579",
@@ -12840,7 +13356,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "435226",
@@ -12864,7 +13381,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "434944",
@@ -12886,7 +13404,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434942",
@@ -12908,7 +13427,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430549",
@@ -12932,7 +13452,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428660",
@@ -12954,7 +13475,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428657",
@@ -12976,7 +13498,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428490",
@@ -13000,7 +13523,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428192",
@@ -13024,7 +13548,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "417639",
@@ -13049,7 +13574,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412890",
@@ -13071,7 +13597,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412685",
@@ -13096,7 +13623,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412684",
@@ -13121,7 +13649,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412683",
@@ -13146,7 +13675,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412682",
@@ -13171,7 +13701,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412681",
@@ -13196,7 +13727,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "410154",
@@ -13218,7 +13750,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "408705",
@@ -13242,7 +13775,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "407441",
@@ -13266,7 +13800,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "401421",
@@ -13288,7 +13823,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "396346",
@@ -13312,7 +13848,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "370212",
@@ -13336,7 +13873,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "356679",
@@ -13362,7 +13900,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "354762",
@@ -13388,7 +13927,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "354183",
@@ -13414,7 +13954,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "352074",
@@ -13436,7 +13977,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "351620",
@@ -13460,7 +14002,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "295843",
@@ -13485,7 +14028,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "251129",
@@ -13510,7 +14054,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "247873",
@@ -13532,7 +14077,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "245355",
@@ -13554,7 +14100,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "244252",
@@ -13578,7 +14125,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "236025",
@@ -13603,7 +14151,8 @@
      "description_words": [
       "distribution system",
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "235004",
@@ -13627,7 +14176,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "227207",
@@ -13651,7 +14201,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "226679",
@@ -13675,7 +14226,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "223522",
@@ -13699,7 +14251,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "220277",
@@ -13721,7 +14274,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "179363",
@@ -13745,7 +14299,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "166465",
@@ -13769,7 +14324,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165924",
@@ -13793,7 +14349,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165388",
@@ -13815,7 +14372,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "164995",
@@ -13839,7 +14397,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "164967",
@@ -13863,7 +14422,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "164721",
@@ -13887,7 +14447,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "164704",
@@ -13912,7 +14473,8 @@
      "description_words": [
       "transmission line",
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "164458",
@@ -13936,7 +14498,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "179136",
@@ -13960,7 +14523,8 @@
      "stated_sizes": [],
      "description_words": [
       "transmission line"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "178557",
@@ -13984,7 +14548,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "178283",
@@ -14008,7 +14573,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174726",
@@ -14032,7 +14598,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174296",
@@ -14054,7 +14621,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174046",
@@ -14078,7 +14646,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "173622",
@@ -14100,7 +14669,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     }
    ],
    "chains": 77,
@@ -14174,7 +14744,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     }
    ],
    "chains": 1,
@@ -14213,7 +14784,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "324245",
@@ -14237,7 +14809,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "279854",
@@ -14261,7 +14834,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 2,
@@ -14304,7 +14878,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "503452",
@@ -14326,7 +14901,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "499745",
@@ -14351,7 +14927,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "454731",
@@ -14376,7 +14953,8 @@
      "description_words": [
       "pump station",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418378",
@@ -14398,7 +14976,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "225545",
@@ -14420,7 +14999,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "191653",
@@ -14444,7 +15024,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "176952",
@@ -14469,7 +15050,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 8,
@@ -14523,7 +15105,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "263813",
@@ -14547,7 +15130,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "263812",
@@ -14571,7 +15155,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "263811",
@@ -14595,7 +15180,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "263810",
@@ -14619,7 +15205,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "220894",
@@ -14641,7 +15228,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "197593",
@@ -14665,7 +15253,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "197482",
@@ -14690,7 +15279,8 @@
      "description_words": [
       "plant",
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "191431",
@@ -14714,7 +15304,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 9,
@@ -14751,7 +15342,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "474034",
@@ -14775,7 +15367,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "439409",
@@ -14799,7 +15392,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418625",
@@ -14823,7 +15417,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412600",
@@ -14847,7 +15442,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "407256",
@@ -14878,7 +15474,8 @@
      ],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "392568",
@@ -14903,7 +15500,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "374413",
@@ -14929,7 +15527,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "369643",
@@ -14953,7 +15552,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "368956",
@@ -14977,7 +15577,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "352804",
@@ -15001,7 +15602,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "349926",
@@ -15025,7 +15627,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "345848",
@@ -15049,7 +15652,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "344555",
@@ -15073,7 +15677,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "275586",
@@ -15100,7 +15705,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "248917",
@@ -15124,7 +15730,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "212585",
@@ -15146,7 +15753,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "213000",
@@ -15168,7 +15776,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "209967",
@@ -15192,7 +15801,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "164664",
@@ -15216,7 +15826,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "173592",
@@ -15240,7 +15851,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "173555",
@@ -15264,7 +15876,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "172311",
@@ -15286,7 +15899,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "171252",
@@ -15310,7 +15924,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "169747",
@@ -15334,7 +15949,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 24,
@@ -15374,7 +15990,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500232",
@@ -15398,7 +16015,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500231",
@@ -15422,7 +16040,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500230",
@@ -15446,7 +16065,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "500228",
@@ -15470,7 +16090,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500226",
@@ -15494,7 +16115,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500224",
@@ -15518,7 +16140,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500221",
@@ -15542,7 +16165,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500218",
@@ -15566,7 +16190,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "500215",
@@ -15590,7 +16215,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500213",
@@ -15614,7 +16240,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500210",
@@ -15638,7 +16265,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500185",
@@ -15662,7 +16290,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500184",
@@ -15686,7 +16315,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "500183",
@@ -15710,7 +16340,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "498950",
@@ -15735,7 +16366,8 @@
      "description_words": [
       "ground storage",
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "498938",
@@ -15759,7 +16391,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "494260",
@@ -15783,7 +16416,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "490287",
@@ -15807,7 +16441,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "486015",
@@ -15831,7 +16466,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "485746",
@@ -15855,7 +16491,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "482513",
@@ -15879,7 +16516,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "480688",
@@ -15903,7 +16541,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "478821",
@@ -15927,7 +16566,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "478596",
@@ -15951,7 +16591,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "472503",
@@ -15976,7 +16617,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471903",
@@ -16000,7 +16642,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471641",
@@ -16024,7 +16667,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "470349",
@@ -16048,7 +16692,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "466872",
@@ -16072,7 +16717,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "466070",
@@ -16096,7 +16742,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "447503",
@@ -16120,7 +16767,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "447030",
@@ -16144,7 +16792,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "445209",
@@ -16169,7 +16818,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "442234",
@@ -16198,7 +16848,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "440661",
@@ -16222,7 +16873,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "439514",
@@ -16247,7 +16899,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "438127",
@@ -16271,7 +16924,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "437969",
@@ -16296,7 +16950,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "437968",
@@ -16321,7 +16976,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "436813",
@@ -16346,7 +17002,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "434705",
@@ -16370,7 +17027,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430393",
@@ -16396,7 +17054,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428814",
@@ -16418,7 +17077,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "425462",
@@ -16442,7 +17102,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "425434",
@@ -16466,7 +17127,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "420304",
@@ -16490,7 +17152,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "420303",
@@ -16514,7 +17177,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418008",
@@ -16539,7 +17203,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412614",
@@ -16564,7 +17229,8 @@
      "description_words": [
       "elevated storage",
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "412613",
@@ -16589,7 +17255,8 @@
      "description_words": [
       "elevated storage",
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "400698",
@@ -16613,7 +17280,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "395207",
@@ -16637,7 +17305,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "394951",
@@ -16661,7 +17330,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "391403",
@@ -16685,7 +17355,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "383553",
@@ -16709,7 +17380,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "383159",
@@ -16733,7 +17405,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "381661",
@@ -16757,7 +17430,8 @@
      "stated_sizes": [],
      "description_words": [
       "transmission line"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "381659",
@@ -16781,7 +17455,8 @@
      "stated_sizes": [],
      "description_words": [
       "transmission line"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "379344",
@@ -16805,7 +17480,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "340224",
@@ -16831,7 +17507,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "331173",
@@ -16855,7 +17532,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "324956",
@@ -16881,7 +17559,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "321186",
@@ -16907,7 +17586,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "307576",
@@ -16934,7 +17614,8 @@
      "description_words": [
       "well",
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "305184",
@@ -16959,7 +17640,8 @@
      "description_words": [
       "well",
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "287864",
@@ -16990,7 +17672,8 @@
      ],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "283865",
@@ -17019,7 +17702,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "271063",
@@ -17041,7 +17725,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "258141",
@@ -17065,7 +17750,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "258139",
@@ -17089,7 +17775,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "213346",
@@ -17114,7 +17801,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "211317",
@@ -17139,7 +17827,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "210845",
@@ -17163,7 +17852,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "210844",
@@ -17188,7 +17878,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "208941",
@@ -17212,7 +17903,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "199886",
@@ -17236,7 +17928,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "198737",
@@ -17261,7 +17954,8 @@
      "description_words": [
       "distribution system",
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "197189",
@@ -17285,7 +17979,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "197100",
@@ -17309,7 +18004,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "192131",
@@ -17334,7 +18030,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "191466",
@@ -17358,7 +18055,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "191467",
@@ -17382,7 +18080,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "188766",
@@ -17407,7 +18106,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "185748",
@@ -17431,7 +18131,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "184857",
@@ -17455,7 +18156,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "180963",
@@ -17480,7 +18182,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "180962",
@@ -17505,7 +18208,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "169319",
@@ -17529,7 +18233,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "169318",
@@ -17553,7 +18258,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "167065",
@@ -17575,7 +18281,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "177544",
@@ -17599,7 +18306,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174719",
@@ -17623,7 +18331,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174718",
@@ -17648,7 +18357,8 @@
      "description_words": [
       "pump station",
       "plant"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "172901",
@@ -17670,7 +18380,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "172358",
@@ -17694,7 +18405,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "170321",
@@ -17718,7 +18430,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 92,
@@ -17767,7 +18480,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "494150",
@@ -17789,7 +18503,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "490157",
@@ -17811,7 +18526,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482039",
@@ -17835,7 +18551,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "474045",
@@ -17861,7 +18578,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "467230",
@@ -17883,7 +18601,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "464772",
@@ -17905,7 +18624,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "442421",
@@ -17929,7 +18649,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "441699",
@@ -17953,7 +18674,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430222",
@@ -17975,7 +18697,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "412781",
@@ -17997,7 +18720,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "406411",
@@ -18021,7 +18745,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "376184",
@@ -18045,7 +18770,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "256517",
@@ -18067,7 +18793,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "254310",
@@ -18091,7 +18818,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "234210",
@@ -18120,7 +18848,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "234139",
@@ -18144,7 +18873,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "222921",
@@ -18175,7 +18905,8 @@
      ],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "207104",
@@ -18199,7 +18930,8 @@
      "stated_sizes": [],
      "description_words": [
       "transmission line"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "205594",
@@ -18223,7 +18955,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "205168",
@@ -18247,7 +18980,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "196918",
@@ -18271,7 +19005,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "196289",
@@ -18295,7 +19030,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "187372",
@@ -18319,7 +19055,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "186424",
@@ -18341,7 +19078,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "169310",
@@ -18363,7 +19101,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "167538",
@@ -18388,7 +19127,8 @@
      "description_words": [
       "plant",
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "167470",
@@ -18410,7 +19150,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "167038",
@@ -18432,7 +19173,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "178925",
@@ -18456,7 +19198,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "176141",
@@ -18487,7 +19230,8 @@
      ],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 30,
@@ -18529,7 +19273,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "501792",
@@ -18553,7 +19298,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "501332",
@@ -18577,7 +19323,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "501146",
@@ -18602,7 +19349,8 @@
      "description_words": [
       "transmission line",
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499759",
@@ -18626,7 +19374,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499757",
@@ -18650,7 +19399,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499252",
@@ -18674,7 +19424,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "485057",
@@ -18698,7 +19449,8 @@
      "stated_sizes": [],
      "description_words": [
       "transmission line"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482209",
@@ -18722,7 +19474,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482208",
@@ -18746,7 +19499,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482207",
@@ -18770,7 +19524,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482201",
@@ -18794,7 +19549,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482200",
@@ -18818,7 +19574,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482197",
@@ -18842,7 +19599,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "479289",
@@ -18864,7 +19622,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "473563",
@@ -18888,7 +19647,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "472087",
@@ -18912,7 +19672,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "470353",
@@ -18937,7 +19698,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "463494",
@@ -18959,7 +19721,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "460761",
@@ -18988,7 +19751,8 @@
        "basis": "stated in TCEQ's description of a submitted plan — the size of a design under review, not an as-built, operating or available capacity"
       }
      ],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "454727",
@@ -19012,7 +19776,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "449671",
@@ -19036,7 +19801,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "436168",
@@ -19058,7 +19824,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "435172",
@@ -19083,7 +19850,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430472",
@@ -19108,7 +19876,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430471",
@@ -19132,7 +19901,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "430433",
@@ -19157,7 +19927,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428803",
@@ -19182,7 +19953,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428115",
@@ -19207,7 +19979,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428114",
@@ -19232,7 +20005,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "428113",
@@ -19257,7 +20031,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "420535",
@@ -19281,7 +20056,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "419495",
@@ -19306,7 +20082,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "419396",
@@ -19331,7 +20108,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "418398",
@@ -19355,7 +20133,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "407589",
@@ -19379,7 +20158,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "404954",
@@ -19404,7 +20184,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "404953",
@@ -19428,7 +20209,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "394269",
@@ -19453,7 +20235,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "391568",
@@ -19475,7 +20258,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "391349",
@@ -19499,7 +20283,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "389062",
@@ -19524,7 +20309,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "389061",
@@ -19549,7 +20335,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "386140",
@@ -19574,7 +20361,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "376494",
@@ -19599,7 +20387,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "363950",
@@ -19624,7 +20413,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "363923",
@@ -19649,7 +20439,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "362869",
@@ -19673,7 +20464,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "357449",
@@ -19698,7 +20490,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "356533",
@@ -19723,7 +20516,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "270982",
@@ -19747,7 +20541,8 @@
      "stated_sizes": [],
      "description_words": [
       "interconnect"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "264786",
@@ -19771,7 +20566,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "257282",
@@ -19793,7 +20589,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "257281",
@@ -19817,7 +20614,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "249894",
@@ -19841,7 +20639,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "230739",
@@ -19865,7 +20664,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "219009",
@@ -19889,7 +20689,8 @@
      "stated_sizes": [],
      "description_words": [
       "transmission line"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "216529",
@@ -19913,7 +20714,8 @@
      "stated_sizes": [],
      "description_words": [
       "elevated storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "195591",
@@ -19935,7 +20737,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "181762",
@@ -19959,7 +20762,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "169385",
@@ -19981,7 +20785,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "166022",
@@ -20005,7 +20810,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165208",
@@ -20027,7 +20833,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "176474",
@@ -20049,7 +20856,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "175222",
@@ -20073,7 +20881,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "175048",
@@ -20097,7 +20906,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174207",
@@ -20121,7 +20931,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "174024",
@@ -20145,7 +20956,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "173762",
@@ -20170,7 +20982,8 @@
      "description_words": [
       "elevated storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "173685",
@@ -20194,7 +21007,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 69,
@@ -20253,7 +21067,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499257",
@@ -20275,7 +21090,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "498469",
@@ -20299,7 +21115,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "496399",
@@ -20323,7 +21140,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "487717",
@@ -20347,7 +21165,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482697",
@@ -20371,7 +21190,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "482311",
@@ -20395,7 +21215,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "480473",
@@ -20419,7 +21240,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "478334",
@@ -20444,7 +21266,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471740",
@@ -20468,7 +21291,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "471292",
@@ -20493,7 +21317,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "470006",
@@ -20517,7 +21342,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "470005",
@@ -20541,7 +21367,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "465061",
@@ -20565,7 +21392,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "463367",
@@ -20589,7 +21417,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "457608",
@@ -20611,7 +21440,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "453079",
@@ -20635,7 +21465,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "448816",
@@ -20657,7 +21488,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "447323",
@@ -20681,7 +21513,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "446012",
@@ -20705,7 +21538,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "440855",
@@ -20730,7 +21564,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "438187",
@@ -20755,7 +21590,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "414653",
@@ -20779,7 +21615,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "413170",
@@ -20804,7 +21641,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "408648",
@@ -20829,7 +21667,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "401167",
@@ -20854,7 +21693,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "381666",
@@ -20878,7 +21718,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "380515",
@@ -20902,7 +21743,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "380235",
@@ -20926,7 +21768,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "376638",
@@ -20948,7 +21791,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "370264",
@@ -20970,7 +21814,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "361374",
@@ -20995,7 +21840,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "345800",
@@ -21022,7 +21868,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "342899",
@@ -21047,7 +21894,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "342441",
@@ -21072,7 +21920,8 @@
      "description_words": [
       "distribution system",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "293864",
@@ -21096,7 +21945,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "261099",
@@ -21121,7 +21971,8 @@
      "description_words": [
       "pump station",
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "208495",
@@ -21145,7 +21996,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "194155",
@@ -21167,7 +22019,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "169162",
@@ -21189,7 +22042,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "165128",
@@ -21213,7 +22067,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "171647",
@@ -21237,7 +22092,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "169912",
@@ -21259,7 +22115,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     }
    ],
    "chains": 42,
@@ -21299,7 +22156,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "503020",
@@ -21323,7 +22181,8 @@
      "stated_sizes": [],
      "description_words": [
       "standpipe"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "502547",
@@ -21347,7 +22206,8 @@
      "stated_sizes": [],
      "description_words": [
       "ground storage"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "499615",
@@ -21369,7 +22229,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "465104",
@@ -21391,7 +22252,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "392343",
@@ -21415,7 +22277,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "378446",
@@ -21440,7 +22303,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "376799",
@@ -21464,7 +22328,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "374912",
@@ -21486,7 +22351,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "370334",
@@ -21510,7 +22376,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "369921",
@@ -21534,7 +22401,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "353441",
@@ -21558,7 +22426,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "326057",
@@ -21582,7 +22451,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "312999",
@@ -21604,7 +22474,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "177993",
@@ -21628,7 +22499,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "175786",
@@ -21652,7 +22524,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "173838",
@@ -21677,7 +22550,8 @@
      "description_words": [
       "well",
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "173610",
@@ -21702,7 +22576,8 @@
      "description_words": [
       "well",
       "transmission line"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "170945",
@@ -21726,7 +22601,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     }
    ],
    "chains": 19,
@@ -21770,7 +22646,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "490152",
@@ -21794,7 +22671,8 @@
      "stated_sizes": [],
      "description_words": [
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "486287",
@@ -21819,7 +22697,8 @@
      "description_words": [
       "ground storage",
       "pump station"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "483483",
@@ -21841,7 +22720,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "457961",
@@ -21863,7 +22743,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "450871",
@@ -21887,7 +22768,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "436196",
@@ -21911,7 +22793,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "426257",
@@ -21935,7 +22818,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "400612",
@@ -21959,7 +22843,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "396886",
@@ -21983,7 +22868,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "313060",
@@ -22009,7 +22895,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "276193",
@@ -22031,7 +22918,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "269519",
@@ -22055,7 +22943,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "269529",
@@ -22079,7 +22968,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "264355",
@@ -22103,7 +22993,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "258605",
@@ -22125,7 +23016,8 @@
      "proposed_tanks_pumps": "0",
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "249743",
@@ -22147,7 +23039,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "246826",
@@ -22169,7 +23062,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "236840",
@@ -22193,7 +23087,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "233065",
@@ -22217,7 +23112,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "226392",
@@ -22242,7 +23138,8 @@
      "description_words": [
       "elevated storage",
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "198892",
@@ -22266,7 +23163,8 @@
      "stated_sizes": [],
      "description_words": [
       "plant"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "197468",
@@ -22288,7 +23186,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "182249",
@@ -22310,7 +23209,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168990",
@@ -22334,7 +23234,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168199",
@@ -22358,7 +23259,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "168031",
@@ -22380,7 +23282,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "167570",
@@ -22404,7 +23307,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "166970",
@@ -22426,7 +23330,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "166885",
@@ -22450,7 +23355,8 @@
      "stated_sizes": [],
      "description_words": [
       "subdivision unit or phase"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165384",
@@ -22474,7 +23380,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165383",
@@ -22498,7 +23405,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165188",
@@ -22522,7 +23430,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165071",
@@ -22546,7 +23455,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "165070",
@@ -22570,7 +23480,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "164818",
@@ -22594,7 +23505,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-31"
     },
     {
      "doc_id": "176971",
@@ -22618,7 +23530,8 @@
      "stated_sizes": [],
      "description_words": [
       "distribution system"
-     ]
+     ],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "175397",
@@ -22640,7 +23553,8 @@
      "proposed_tanks_pumps": null,
      "wastewater_review_needed": null,
      "stated_sizes": [],
-     "description_words": []
+     "description_words": [],
+     "read": "2026-10-30"
     },
     {
      "doc_id": "175390",
@@ -22664,7 +23578,8 @@
      "stated_sizes": [],
      "description_words": [
       "well"
-     ]
+     ],
+     "read": "2026-10-31"
     }
    ],
    "chains": 38,

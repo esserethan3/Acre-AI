@@ -3,15 +3,29 @@ latest daily mean discharge set against USGS's own percentiles for that
 day of the year, the last thirty days, and the water year so far.
 
 Three USGS routes, all public and keyless:
-  * the Water Data OGC API's `daily` collection — every daily mean discharge
-    (parameter 00060, statistic 00003) at a Texas site since the water year
-    began (WY_START), ten thousand features a page by the API's next links;
+  * the Water Data OGC API's `daily` collection (v1) — every daily mean
+    discharge (parameter 00060, statistic 00003) at a Texas site since the
+    water year began (WY_START), ten thousand features a page by the API's
+    next links;
   * its `latest-daily` collection — the newest daily value per series, read
     as a check (the newest day pulled for a site must be the day it names);
   * the legacy statistics service — USGS's day-of-year percentiles of daily
     mean discharge (p05 … p95 and the mean, with the years behind each day)
     for the gauge store's flow sites, ten sites a request, the same route
     build_flow_stats.py reads and the same series-choice rule.
+
+The statistics service is the one WaterServices call left (round 6, step
+52). USGS retires it in the first quarter of 2027, but its replacement, the
+Water Data Statistics API, computes day-of-year statistics over a site's
+whole approved record and cannot be limited to years, where the service
+uses USGS's statistics period: the years after a dam closed, at about one
+gauge in six (61 years from 1965 at the Canadian near Canadian, below Lake
+Meredith, against the API's 88 from 1938). So the service is read while it
+answers. When it does not — its retirement campaign slows it and takes it
+down from November 2026 — the percentile tables of the last build are
+carried forward, and the store says when they were read
+(meta.percentiles_read). It moves by 2027-01-15, or sooner if the
+Statistics API publishes the statistics period.
 
     python3 platform/bulk/build_gauge_conditions.py [--no-download] [--out PATH] [--rows-out PATH]
 
@@ -40,7 +54,9 @@ import statistics
 import sys
 import time
 import urllib.parse
-import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import usgs_waterdata as uw  # noqa: E402  (platform/bulk)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "water", "gauge_conditions.json.gz")
@@ -48,8 +64,8 @@ ROWS_OUT = os.path.join(ROOT, "data", "water", "gauge_conditions_rows.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "gauge_conditions")
 GAUGES = os.path.join(ROOT, "data", "water", "gauges.json")
 FLOW_STATS = os.path.join(ROOT, "data", "water", "flow_stats.json")
-API = "https://api.waterdata.usgs.gov/ogcapi/v0/collections"
-STAT_URL = "https://waterservices.usgs.gov/nwis/stat/"
+API = uw.OGC
+STAT_URL = "https://waterservices.usgs.gov/nwis/stat/"   # recorded in round 6, step 52: moves by 2027-01-15 (see the docstring)
 # The current water year's first day: the latest 1 October, worked out from the build date. It was written down by hand,
 # and a rebuild on 2026-10-29 still read the water year from 1 October 2025, a year and four weeks long.
 _BUILT = dt.date.today()
@@ -58,7 +74,7 @@ PARAM, STAT_MEAN = "00060", "00003"
 PCTS = ("p05", "p10", "p25", "p50", "p75", "p95")   # the daily-statistics service publishes NO 90th percentile (its p90 column is empty for every day at every Texas site), so none is asked for
 STAT_TYPES = ",".join(PCTS + ("mean",))
 WINDOW_DAYS = 30
-VERSION = "gauge-conditions-1"
+VERSION = "gauge-conditions-2"
 # USGS WaterWatch's classes of a day's flow against the day-of-year percentiles, in its words — except that WaterWatch splits the top at the 90th
 # percentile and the statistics service publishes none, so everything above the 75th is 'above normal' here and the 95th is named where exceeded
 CLASSES = (("much below normal", None, 10), ("below normal", 10, 25), ("normal", 25, 75), ("above normal", 75, None))
@@ -74,19 +90,16 @@ def daily_url(wy_start: str = WY_START) -> str:
 LATEST_URL = f"{API}/latest-daily/items?state_code=48&parameter_code={PARAM}&f=json&limit=10000"
 
 
-def _get(url: str, tries: int = 4) -> bytes:
-    last: Exception | None = None
-    for i in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "acre-ai water/1.0"}), timeout=300) as r:
-                body = r.read()
-            if b"Error report" in body[:600]:
-                raise RuntimeError("service error page")
-            return body
-        except Exception as e:                            # noqa: BLE001
-            last = e
-            time.sleep(5 * 2 ** i)
-    raise RuntimeError(f"{url}: {last}")
+def _page(body: bytes) -> bytes:
+    if b"Error report" in body[:600]:
+        raise ValueError("service error page")          # retried, as a short body is
+    return body
+
+
+def _get(url: str) -> bytes:
+    """A body, whole, under usgs_waterdata's rules: a reset, a timeout, a server error or a service error page tried again
+    three more times; a 403 or 407 refused at once."""
+    return uw.get_bytes(url, check=_page)
 
 
 def _wgz(path: str, body: bytes) -> None:
@@ -118,17 +131,28 @@ def fetch(sites: list[str], pause: float = 0.5, log=print) -> dict:
         url = next((ln["href"] for ln in d.get("links") or [] if ln.get("rel") == "next"), None)
         log(f"daily page {n}: {d.get('numberReturned')} features; next={'yes' if url else 'no'}")
     _wgz(os.path.join(RAW, "latest_daily.json.gz"), _get(LATEST_URL))
+    for p in glob.glob(os.path.join(RAW, "stats_*.rdb")):
+        os.remove(p)
+    carried = None
     for i in range(0, len(sites), STATS_PER_REQUEST):
         batch = sites[i:i + STATS_PER_REQUEST]
         path = os.path.join(RAW, f"stats_{batch[0]}.rdb")
         q = urllib.parse.urlencode({"format": "rdb", "sites": ",".join(batch), "statReportType": "daily", "statTypeCd": STAT_TYPES, "parameterCd": PARAM})
-        body = _get(STAT_URL + "?" + q)
+        try:
+            body = _get(STAT_URL + "?" + q)
+        except (RuntimeError, uw.Refused) as e:          # the retiring service did not answer: the last build's tables are carried
+            carried = f"{type(e).__name__}: {str(e)[-300:]}"
+            for p in glob.glob(os.path.join(RAW, "stats_*.rdb")):
+                os.remove(p)
+            log(f"statistics service did not answer ({carried}); the last build's percentile tables are carried forward")
+            break
         with open(path + ".part", "wb") as fh:
             fh.write(body)
         os.replace(path + ".part", path)
         log(f"stats {i // STATS_PER_REQUEST + 1}/{(len(sites) + STATS_PER_REQUEST - 1) // STATS_PER_REQUEST}")
         time.sleep(pause)
-    manifest = {"retrieved": dt.date.today().isoformat(), "daily_pages": n, "wy_start": WY_START, "stat_sites": len(sites), "daily_url": daily_url(), "latest_url": LATEST_URL, "stat_url": STAT_URL}
+    manifest = {"retrieved": dt.date.today().isoformat(), "daily_pages": n, "wy_start": WY_START, "stat_sites": len(sites), "daily_url": daily_url(), "latest_url": LATEST_URL, "stat_url": STAT_URL,
+                "statistics": "carried" if carried else "read", "statistics_failure": carried}
     with open(os.path.join(RAW, "manifest.json"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=1)
     return manifest
@@ -261,7 +285,20 @@ def summarise(no: str, daily: dict | None, table: dict | None, as_of: str, wy_st
     return facts
 
 
-def build(download: bool = True, log=print) -> tuple[dict, dict]:
+def carried_tables(rows_path: str = ROWS_OUT) -> tuple[dict, dict, str]:
+    """The last build's percentile tables, their series and the date they were read, from its rows and facts stores: what
+    a build carries forward when the statistics service does not answer. Without them the build fails, and the stores on
+    disk are kept."""
+    if not os.path.exists(rows_path) or not os.path.exists(rows_path.replace("_rows", "")):
+        raise RuntimeError("the statistics service did not answer and no earlier tables are held to carry forward")
+    rows, facts = _rgz(rows_path), _rgz(rows_path.replace("_rows", ""))
+    read = (facts.get("meta") or {}).get("percentiles_read") or (facts.get("meta") or {}).get("retrieved")
+    series = {s["no"]: s.get("percentile_series") for s in facts.get("sites") or []}
+    tables = {r["no"]: r["percentiles_by_day"] for r in rows.get("sites") or [] if r.get("percentiles_by_day")}
+    return tables, {no: series[no] for no in tables if series.get(no)}, read
+
+
+def build(download: bool = True, log=print, rows_path: str = ROWS_OUT) -> tuple[dict, dict]:
     gs = gauge_sites()
     site_nos = [g["no"] for g in gs]
     if download:
@@ -285,7 +322,10 @@ def build(download: bool = True, log=print) -> tuple[dict, dict]:
             flow_stats = json.load(fh).get("sites") or {}
     tables: dict[str, dict] = {}
     table_meta: dict[str, dict] = {}
-    for p in sorted(glob.glob(os.path.join(RAW, "stats_*.rdb"))):
+    percentiles_read = manifest["retrieved"]
+    if manifest.get("statistics") == "carried":
+        tables, table_meta, percentiles_read = carried_tables(rows_path)
+    for p in sorted(glob.glob(os.path.join(RAW, "stats_*.rdb"))) if manifest.get("statistics") != "carried" else []:
         with open(p, encoding="utf-8", errors="replace") as fh:
             rows = parse_rdb(fh.read())
         by_site: dict[str, list] = {}
@@ -339,6 +379,7 @@ def build(download: bool = True, log=print) -> tuple[dict, dict]:
     dates = [s["latest"]["date"] for s in sites if s["latest"]]
     meta = {
         "version": VERSION, "built": dt.date.today().isoformat(), "retrieved": as_of, "water_year_start": WY_START, "window_days": WINDOW_DAYS,
+        "percentiles_read": percentiles_read, "percentiles": "read from the statistics service" if manifest.get("statistics") != "carried" else f"carried forward from the build of {percentiles_read}: the statistics service did not answer ({manifest.get('statistics_failure')})",
         "publisher": "U.S. Geological Survey — Water Data OGC API (daily, latest-daily) and the NWIS statistics service (daily statistics)",
         "urls": {"daily": daily_url(), "latest": LATEST_URL, "statistics": STAT_URL + "?format=rdb&sites=…&statReportType=daily&statTypeCd=" + STAT_TYPES + "&parameterCd=" + PARAM},
         "public_evidence": "USGS's own services, read without a key; the daily query names Texas, discharge, the daily mean and the water year's first day, and every page is followed by the API's own next link; the statistics service is asked ten sites at a time",
@@ -374,7 +415,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--rows-out", default=ROWS_OUT)
     a = ap.parse_args(argv)
-    store, rows = build(download=not a.no_download)
+    store, rows = build(download=not a.no_download, rows_path=a.rows_out)
     write(store, rows, a.out, a.rows_out)
     c = store["meta"]["counts"]
     print(f"{c['gauges']} gauges: {c['with_a_daily_value_this_water_year']} with a daily value this water year ({c['latest_within_7_days']} within 7 days of {store['meta']['retrieved']}), "

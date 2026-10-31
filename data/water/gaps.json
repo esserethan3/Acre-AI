@@ -9,7 +9,7 @@
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 139,
+  "stores_on_disk": 140,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -17,6 +17,7 @@
    "gaps.json",
    "gcd_counties.json",
    "rrc_api_locations.json",
+   "usgs_statistics_periods.json",
    "wam.json"
   ],
   "stores_unread_and_recorded_as_a_rendering_gap": [],
@@ -36,7 +37,7 @@
    "overlays": []
   },
   "carried_from_a_full_build": {
-   "inventory_built": "2026-10-30",
+   "inventory_built": "2026-10-31",
    "stores": [],
    "overlays": [
     "districts",
@@ -370,11 +371,11 @@
    "key": "gauge_conditions",
    "label": "gauges with a daily mean this water year set against USGS's day-of-year percentiles (current conditions \u2014 the record is gauges.json, the climatology flow_stats.json)",
    "store": "gauge_conditions.json.gz",
-   "counties": 174,
-   "records": 509,
+   "counties": 173,
+   "records": 510,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "the gauge store's 549 flow sites (active stream gauges with a complete water year of daily flow), 512 of them with a daily mean since the water year began on 2026-10-01 and 509 classed against USGS's percentiles for the date; a county without one has no such gauge, which the gauges row already says \u2014 the class is a reading of the day against the site's own record, not coverage of the county",
+   "why": "the gauge store's 545 flow sites (active stream gauges with a complete water year of daily flow), 513 of them with a daily mean since the water year began on 2026-10-01 and 510 classed against USGS's percentiles for the date; a county without one has no such gauge, which the gauges row already says \u2014 the class is a reading of the day against the site's own record, not coverage of the county",
    "next": null,
    "rendered_by": [
     "gaugeconditions.py"
@@ -835,8 +836,8 @@
    "key": "gauges",
    "label": "USGS stream gauges",
    "store": "gauges.json",
-   "counties": 194,
-   "records": 799,
+   "counties": 192,
+   "records": 788,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "USGS gauges sit on streams worth gauging; absence is the absence of a gauged stream, not of data",
@@ -854,7 +855,7 @@
    "label": "gauges holding enough record to fit a flow trend",
    "store": "gauges.json",
    "counties": 152,
-   "records": 343,
+   "records": 339,
    "state": "MEASURE",
    "gap": null,
    "why": "a gauge earns a slope only with enough years; 152 counties have one that does",
@@ -871,11 +872,11 @@
    "key": "gauges_trend_detectable",
    "label": "gauges whose flow direction is detectable after FDR",
    "store": "gauges.json",
-   "counties": 17,
-   "records": 19,
+   "counties": 15,
+   "records": 15,
    "state": "MEASURE",
    "gap": null,
-   "why": "17 counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 237 as a gap would recast a null result as missing data",
+   "why": "15 counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 239 as a gap would recast a null result as missing data",
    "next": null,
    "rendered_by": [
     "gauges.py"
@@ -2692,6 +2693,10 @@
   }
  ],
  "stores_without_a_coverage_row": {
+  "usgs_statistics_periods.json": {
+   "state": "NOT_APPLICABLE",
+   "why": "USGS's statistics period for 564 Texas gauges and springs, as the legacy statistics service gave it on 2026-09-16 (build_usgs_statistics_periods.py from flow_stats.json; round 6, step 52): the first and last water year a site's day-of-year statistics stand on, which at a regulated river starts once the dam closed. No row reads it: build_gauges.py counts a gauge's annual means from the period's first water year, as the service did, because the Water Data Statistics API that replaces the service publishes no period. The gauges row reports what gauges.json holds.\n"
+  },
   "rrc_api_locations.json": {
    "state": "NOT_APPLICABLE",
    "why": "RRC's map position, by API number, for the wells FracFocus's jobs and the orphan list leave unplaced (build_rrc_api_locations.py, round 5, step 44): the RRC GIS viewer's horizontal and directional surface holes, then its well locations, then a bottom spot held. No row reads it: build_fracfocus.py and build_orphan_wells.py place their jobs and wells from it, and the frac jobs and orphan wells lines report what those stores hold, saying when a job or well is placed this way.\n"

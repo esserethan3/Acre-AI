@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """USGS-listed springs in Texas → data/water/springs.json.
 
-What. The NWIS site service lists every Texas site of type SP (spring) the
-USGS has ever registered — 2,149 on 2026-09-15 — with its site number, name,
-coordinates and their datum, the county code, the hydrologic unit, and the
-local aquifer code where one was assigned (218EDRDA for the Edwards, 121OGLL
-for the Ogallala, …). USGS's aquifer-code reference names the codes; where
-it cannot be read the code is kept as the code.
+What. USGS's site file lists every Texas site of type SP (spring) the USGS
+has ever registered — 2,149 on 2026-09-15 — with its site number, name,
+coordinates, the county code, the hydrologic unit, and the local aquifer
+code where one was assigned (218EDRDA for the Edwards, 121OGLL for the
+Ogallala, …). The codes are kept as codes; the springs line names them at
+render time from usgs_aquifer_codes.json (build_usgs_aquifer_codes.py).
 
 What it is not. A listed spring is a point the USGS registered, at the
 coordinates it recorded; the list says nothing about whether the spring
@@ -15,9 +15,10 @@ mark where groundwater rules bite hardest (the Edwards Aquifer Authority's
 springflow protection, for one), which is context for a well question and
 not an answer to it. The site line (springs.py) says so.
 
-Sources (read 2026-09-15):
-  https://waterservices.usgs.gov/nwis/site/?format=rdb&stateCd=tx&siteType=SP&siteOutput=expanded
-  https://help.waterdata.usgs.gov/code/aqfr_cd_query?fmt=rdb  (aquifer code names)
+Source (round 6, step 52; the legacy site service, which USGS retires in
+2027, and the NWISWeb aquifer-code page are no longer read): the USGS Water
+Data OGC API's monitoring-locations collection, Texas, site type SP,
+USGS's own sites. Its coordinates are USGS's NAD83 decimal coordinates.
 
 Usage:
   python3 platform/bulk/build_springs.py [--no-download]
@@ -29,91 +30,55 @@ import datetime as _dt
 import json
 import os
 import sys
-import urllib.request
+import time
 
-VERSION = "springs-1"
-UA = "Mozilla/5.0 (ACRE AI; springs)"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import usgs_waterdata as uw  # noqa: E402  (platform/bulk)
+
+VERSION = "springs-2"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "springs.json")
 RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "usgs")
-SITES_URL = "https://waterservices.usgs.gov/nwis/site/?format=rdb&stateCd=tx&siteType=SP&siteOutput=expanded"
-CODES_URL = "https://help.waterdata.usgs.gov/code/aqfr_cd_query?fmt=rdb"
+SITES_URL = f"{uw.OGC}/monitoring-locations/items?state_code=48&site_type_code=SP"
+FIELDS = "monitoring_location_name,county_code,hydrologic_unit_code,aquifer_code,altitude,vertical_datum"
+REUSE_DAYS = 3             # a cached answer is reused within three days only (round 5, step 42)
 
 
-def _get(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return resp.read().decode("utf-8", "replace")
-
-
-def _cached(path: str, url: str, do_download: bool) -> str:
-    if os.path.exists(path) and os.path.getsize(path) > 0:
+def fetch(raw_dir: str = RAW_DIR, do_download: bool = True) -> list[dict]:
+    """Texas spring sites from monitoring-locations, cached whole; a failed fetch raises, and the store on disk is kept."""
+    path = os.path.join(raw_dir, "springs.json")
+    if os.path.exists(path) and (not do_download or time.time() - os.path.getmtime(path) < REUSE_DAYS * 86400):
         with open(path, encoding="utf-8") as fh:
-            return fh.read()
+            return json.load(fh)
     if not do_download:
-        return ""
-    try:
-        text = _get(url)
-    except (OSError, ValueError) as exc:
-        print(f"  {url[:60]}…: download failed ({exc})", file=sys.stderr)
-        return ""
-    if text.lstrip().startswith("<"):
-        # USGS answered with a web page, not the RDB table (the aquifer-code
-        # query did so on 2026-09-16): not cached, and the codes stay codes.
-        print(f"  {url[:60]}…: answered HTML, not RDB; not cached", file=sys.stderr)
-        return ""
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+        raise FileNotFoundError(path)
+    feats = uw.ogc_items("monitoring-locations", [("state_code", "48"), ("site_type_code", "SP"), ("limit", "10000"), ("properties", FIELDS)])
+    os.makedirs(raw_dir, exist_ok=True)
     with open(path + ".part", "w", encoding="utf-8") as fh:
-        fh.write(text)
+        json.dump(feats, fh, separators=(",", ":"))
     os.replace(path + ".part", path)
-    return text
+    return feats
 
 
-def parse_rdb(text: str) -> list[dict]:
-    rows, hdr = [], None
-    for line in text.splitlines():
-        if not line or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        if hdr is None:
-            hdr = parts
-            continue
-        if all(p[-1:] in ("s", "n", "d") and p[:-1].isdigit() for p in parts if p):
-            continue
-        rows.append(dict(zip(hdr, parts)))
-    return rows
-
-
-def aquifer_names(text: str) -> dict[str, str]:
-    """{aqfr_cd: name} from USGS's reference table, whatever its column names."""
-    out = {}
-    for r in parse_rdb(text):
-        code = r.get("aqfr_cd") or r.get("Aqfr_cd") or r.get("code")
-        name = r.get("aqfr_nm") or r.get("Aqfr_nm") or r.get("name")
-        if code and name:
-            out[code.strip()] = name.strip()
-    return out
-
-
-def springs(text: str, names: dict[str, str]) -> list[dict]:
+def springs(feats: list[dict]) -> list[dict]:
     out = []
-    for r in parse_rdb(text):
-        try:
-            lat, lon = float(r["dec_lat_va"]), float(r["dec_long_va"])
-        except (KeyError, ValueError):
+    for f in feats:
+        if not str(f.get("id") or "").startswith("USGS-") or not (f.get("geometry") or {}).get("coordinates"):
             continue
-        code = (r.get("aqfr_cd") or "").strip()
-        e = {"no": r.get("site_no", "").strip(), "name": r.get("station_nm", "").strip(), "lat": lat, "lon": lon,
-             "datum": r.get("dec_coord_datum_cd", "").strip(), "county_cd": r.get("county_cd", "").strip(), "huc": r.get("huc_cd", "").strip()}
+        p = f["properties"]
+        lon, lat = f["geometry"]["coordinates"][:2]
+        huc = (p.get("hydrologic_unit_code") or "").strip()
+        e = {"no": uw.site_no(f["id"]), "name": (p.get("monitoring_location_name") or "").strip(), "lat": lat, "lon": lon,
+             "datum": "NAD83", "county_cd": (p.get("county_code") or "").strip(), "huc": huc[:8]}
+        if len(huc) == 12:
+            e["huc12"] = huc
+        code = (p.get("aquifer_code") or "").strip()
         if code:
             e["aquifer_cd"] = code
-            if code in names:
-                e["aquifer"] = names[code]
-        alt = r.get("alt_va", "").strip()
-        if alt:
+        if p.get("altitude") is not None:
             try:
-                e["alt_ft"] = float(alt)
-            except ValueError:
+                e["alt_ft"] = float(p["altitude"])
+            except (TypeError, ValueError):
                 pass
         out.append(e)
     out.sort(key=lambda e: e["no"])
@@ -121,10 +86,10 @@ def springs(text: str, names: dict[str, str]) -> list[dict]:
 
 
 def build(out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = True) -> dict:
-    names = aquifer_names(_cached(os.path.join(raw_dir, "aqfr_codes.rdb"), CODES_URL, do_download))
-    sp = springs(_cached(os.path.join(raw_dir, "springs.rdb"), SITES_URL, do_download), names)
-    meta = {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "sites_url": SITES_URL, "codes_url": CODES_URL,
-            "springs": len(sp), "with_aquifer_code": sum(1 for e in sp if e.get("aquifer_cd")), "codes_named": sum(1 for e in sp if e.get("aquifer")),
+    sp = springs(fetch(raw_dir, do_download))
+    meta = {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "sites_url": SITES_URL, "fields": FIELDS,
+            "springs": len(sp), "with_aquifer_code": sum(1 for e in sp if e.get("aquifer_cd")), "codes_named": 0,
+            "codes": "kept as USGS's codes; the springs line names them at render time from usgs_aquifer_codes.json",
             "note": "a registered site at its recorded coordinates; nothing here says whether it flows today"}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:

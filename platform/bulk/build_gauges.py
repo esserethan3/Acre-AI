@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """USGS stream gauges in Texas with their measured flow → data/water/gauges.json.
 
-What. The active USGS stream-gauging stations in Texas (NWIS site service:
-site type ST, active, with instantaneous data) and, per station, the
-annual mean discharge by water year from the NWIS statistics service
-(parameter 00060, cubic feet per second), summarised: the complete water
-years (at least 300 daily values), their span, and the median, lowest and
-highest annual mean. The summary is a gauge's own record of the river that
-runs past it — measured, dated, and at the gauge.
+What. The active USGS stream-gauging stations in Texas (site types stream,
+canal, ditch and tidal stream, with a continuous record that has a value in
+the last 183 days, USGS's own test of an active time-series site) and, per
+station, the annual mean discharge by water year (parameter 00060, cubic
+feet per second), summarised: the complete water years (at least 300 daily
+values), their span, and the median, lowest and highest annual mean. The
+summary is a gauge's own record of the river that runs past it — measured,
+dated, and at the gauge.
 
 What it is not. A gauge some miles from a parcel says nothing about water
 available to the parcel: the river may not be the parcel's stream, its
@@ -15,12 +16,19 @@ flow is already appropriated to the rights TCEQ lists (see
 water_rights.json), and the amount an applicant could divert is a Water
 Availability Model question. The site line (gauges.py) says all three.
 
-Sources (read 2026-09-15):
-  https://waterservices.usgs.gov/nwis/site/?format=rdb&stateCd=tx&siteType=ST&siteStatus=active&hasDataTypeCd=iv
-  https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=<up to 10>&statReportType=annual&parameterCd=00060
-The statistics service accepts ten sites per call and answers 400 above
-that (its own error text, seen 2026-09-15), so the pull is batched and each
-batch cached under data/water/raw/usgs/ so a rerun resumes.
+Sources (round 6, step 52; the legacy site and statistics services, which
+USGS retires in 2027, are no longer read):
+  the Water Data OGC API's latest-continuous collection (which Texas stream
+  sites hold a current continuous record) and monitoring-locations (their
+  names, coordinates and hydrologic units), and the Water Data Statistics
+  API's observationIntervals (each water year's mean of daily means and the
+  days behind it), ten sites a request, each answer cached under
+  data/water/raw/usgs/gauges/ for three days so a stopped run resumes.
+
+Until 2026-10-31 the annual means came from the retired statistics service
+asked without a year type, which answers calendar years; they were stored
+and described as water years. They are water years now, as the builder, the
+store and the gauge line always said.
 
 Usage:
   python3 platform/bulk/build_gauges.py [--no-download] [--limit N]
@@ -36,16 +44,22 @@ import re
 import statistics
 import sys
 import time
-import urllib.request
 
-VERSION = "gauges-1"
-UA = "Mozilla/5.0 (ACRE AI; stream gauges)"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import usgs_waterdata as uw  # noqa: E402  (platform/bulk)
+
+VERSION = "gauges-2"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "gauges.json")
-RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "usgs")
-SITES_URL = "https://waterservices.usgs.gov/nwis/site/?format=rdb&stateCd=tx&siteType=ST&siteStatus=active&hasDataTypeCd=iv"
-STAT_URL = "https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites={sites}&statReportType=annual&parameterCd=00060"
-BATCH = 10                 # the statistics service's own cap per call
+RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "usgs", "gauges")
+LATEST_URL = f"{uw.OGC}/latest-continuous/items?state_code=48&site_type_code={{type}}"
+SITES_URL = f"{uw.OGC}/monitoring-locations/items?state_code=48&site_type_code={{type}}"
+STAT_URL = f"{uw.STATS}/observationIntervals"
+INTERVALS_QUERY = (("parameter_code", "00060"), ("interval_type", "WY"), ("computation_type", "arithmetic_mean"))
+PERIODS = os.path.join(ROOT, "data", "water", "usgs_statistics_periods.json")
+ACTIVE_DAYS = 183          # USGS's test of an active time-series site: data collected within the last 183 days
+REUSE_DAYS = 3             # a cached answer is reused within three days, so a stopped run resumes (round 5, step 42)
+BATCH = uw.STATS_BATCH
 COMPLETE_DAYS = 300        # a water year counts when at least this many daily values went into its mean
 PARAM_FLOW = "00060"
 
@@ -75,63 +89,47 @@ PCT_MIN_CFS = 10.0
 CONVEYANCE = re.compile(r"\b(canal|ditch|diversion|flume|aqueduct|wasteway|siphon)\b", re.I)
 
 
-def _get(url: str, tries: int = 4) -> str:
-    delay = 2.0
-    for attempt in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                return resp.read().decode("utf-8", "replace")
-        except (OSError, ValueError) as exc:
-            if attempt == tries - 1:
-                raise
-            print(f"  retry in {delay:.0f}s: {exc}", file=sys.stderr)
-            time.sleep(delay)
-            delay = min(delay * 2, 30)
-    return ""
-
-
-def parse_rdb(text: str) -> list[dict]:
-    """USGS RDB: comment lines, a header row, a format row, then data."""
-    rows = []
-    hdr = None
-    for line in text.splitlines():
-        if not line or line.startswith("#"):
-            continue
-        parts = line.split("\t")
-        if hdr is None:
-            hdr = parts
-            continue
-        if all(p[-1:] in ("s", "n", "d") and p[:-1].isdigit() for p in parts if p):
-            continue                                        # the "5s 15s 50s" format row
-        rows.append(dict(zip(hdr, parts)))
-    return rows
-
-
-def _cached(path: str, url: str, do_download: bool) -> str:
-    if os.path.exists(path) and os.path.getsize(path) > 0:
+def _cached(path: str, fetch, do_download: bool):
+    """A cached answer younger than REUSE_DAYS, else a fresh one (written whole before it is used); without a download, the
+    cache as it is. A failed fetch raises, so the build fails and the store on disk is kept."""
+    fresh = os.path.exists(path) and time.time() - os.path.getmtime(path) < REUSE_DAYS * 86400
+    if os.path.exists(path) and (fresh or not do_download):
         with open(path, encoding="utf-8") as fh:
-            return fh.read()
+            return json.load(fh)
     if not do_download:
-        return ""
-    text = _get(url)
+        raise FileNotFoundError(path)
+    obj = fetch()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".part", "w", encoding="utf-8") as fh:
-        fh.write(text)
+        json.dump(obj, fh, separators=(",", ":"))
     os.replace(path + ".part", path)
-    return text
+    return obj
 
 
-def sites(do_download: bool) -> list[dict]:
-    text = _cached(os.path.join(RAW_DIR, "sites.rdb"), SITES_URL, do_download)
+def sites(do_download: bool, today: _dt.date | None = None) -> list[dict]:
+    """The active USGS stream sites in Texas: a continuous value within ACTIVE_DAYS of today, at a stream, canal, ditch or
+    tidal-stream site, with its name, coordinates (USGS's NAD83 decimal coordinates) and hydrologic unit."""
+    latest: dict[str, str] = {}
+    located: dict[str, dict] = {}
+    for t in uw.STREAM_TYPES:
+        for f in _cached(os.path.join(RAW_DIR, f"latest_continuous_{t}.json"),
+                         lambda t=t: uw.ogc_items("latest-continuous", [("state_code", "48"), ("site_type_code", t), ("limit", "10000"), ("properties", "monitoring_location_id,time")]), do_download):
+            p = f["properties"]
+            if p["monitoring_location_id"].startswith("USGS-"):
+                no = uw.site_no(p["monitoring_location_id"])
+                latest[no] = max(latest.get(no, ""), p.get("time") or "")
+        for f in _cached(os.path.join(RAW_DIR, f"monitoring_locations_{t}.json"),
+                         lambda t=t: uw.ogc_items("monitoring-locations", [("state_code", "48"), ("site_type_code", t), ("limit", "10000"), ("properties", "monitoring_location_name,hydrologic_unit_code")]), do_download):
+            if f["id"].startswith("USGS-"):
+                located[uw.site_no(f["id"])] = f
+    cut = ((today or _dt.date.today()) - _dt.timedelta(days=ACTIVE_DAYS)).isoformat()
     out = []
-    for r in parse_rdb(text):
-        try:
-            lat, lon = float(r["dec_lat_va"]), float(r["dec_long_va"])
-        except (KeyError, ValueError):
-            continue
-        out.append({"no": r["site_no"], "name": r.get("station_nm", "").strip(), "lat": lat, "lon": lon,
-                    "huc": r.get("huc_cd", ""), "datum": r.get("dec_coord_datum_cd", "")})
+    for no in sorted(n for n, t in latest.items() if t[:10] >= cut and n in located):
+        f = located[no]
+        lon, lat = f["geometry"]["coordinates"][:2]
+        huc = f["properties"].get("hydrologic_unit_code") or ""
+        out.append({"no": no, "name": (f["properties"].get("monitoring_location_name") or "").strip(), "lat": lat, "lon": lon,
+                    "huc": huc[:8], "huc12": huc if len(huc) == 12 else None, "datum": "NAD83"})
     return out
 
 
@@ -207,31 +205,60 @@ def annual_trend(pts: list[tuple[int, float]], lo: int) -> dict | None:
             "mk_s": s, "p": round(p, 6)}
 
 
-def summarize_annual(rows: list[dict], keep_series: bool = False) -> dict[str, dict]:
-    """Per site: the complete water years' annual means, summarised. With
-    keep_series the annual pairs ride along under "_series" so build() can fit a
-    trend; it is off by default so the summary's shape stays what it has always
-    been, and build() drops the key before the store is written."""
-    by: dict[str, list[tuple[int, float]]] = {}
-    for r in rows:
-        if r.get("parameter_cd") != PARAM_FLOW:
-            continue
-        try:
-            n = int(r.get("count_nu") or 0)
-            yr = int(r["year_nu"])
-            v = float(r["mean_va"])
-        except (KeyError, ValueError):
-            continue
-        if n < COMPLETE_DAYS:
-            continue
-        by.setdefault(r["site_no"], []).append((yr, v))
+def statistics_periods(path: str = PERIODS) -> dict[str, int]:
+    """{site_no: the first water year of USGS's statistics period} (build_usgs_statistics_periods.py), empty without it."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return {no: s["from_wy"] for no, s in (json.load(fh).get("sites") or {}).items() if s.get("from_wy")}
+
+
+def summarize_annual(stats: dict[str, dict], keep_series: bool = False, periods: dict[str, int] | None = None) -> dict[str, dict]:
+    """Per site: the complete water years' annual means, summarised. One value a water year: where the site publishes
+    more than one daily-mean series (a record re-established, or a second gauging point), the year's value comes from the
+    series with the most days that year, then the one running latest — a year is never counted twice (until 2026-10-31 a
+    site's series were pooled, so a year counted once per series: three times at 08188590). With keep_series the annual
+    pairs ride along under "_series" so build() can fit a trend; build() drops the key before the store is written.
+    A water year before the site's statistics period (`periods`: USGS's first water year, from the retired statistics
+    service — after a dam closed, at a regulated river) is not counted in the series running latest, the one that period
+    was USGS's for; an earlier series that had ended counts in full, as the service reported it.
+    Where the site's daily maximum and minimum series hold complete water years its daily means lack, for more than half
+    of theirs, the Statistics API's daily-mean intervals there are incomplete, not the river's record: the summary is
+    marked "api_intervals_incomplete" and the gauge line gives no figure from it (San Miguel Creek near Tilden on
+    2026-10-31: two water years of the mean's against 25 of the maximum's, where the retired service held 33)."""
     out = {}
-    for no, pts in by.items():
-        pts.sort()
+    for no, props in stats.items():
+        first = (periods or {}).get(no)
+        means = [e for e in props.get("data") or [] if e.get("parameter_code") == PARAM_FLOW and e.get("parent_statistic_id") == uw.MEAN]
+        ends = {id(e): max((x["end"] for x in uw.intervals(e, "water_year", "arithmetic_mean")), default="") for e in means}
+        current = max(means, key=lambda e: (ends[id(e)], e.get("parent_time_series_id") or "")) if means else None
+        by_year: dict[int, tuple] = {}
+        for e in means:
+            wys = uw.intervals(e, "water_year", "arithmetic_mean")
+            last = ends[id(e)]
+            for x in wys:
+                if (x["days"] or 0) < COMPLETE_DAYS:
+                    continue
+                y = int(x["end"][:4])                         # a water year is named for the year it ends in
+                if first and y < first and e is current:
+                    continue
+                cand = (x["days"], last, e.get("parent_time_series_id") or "", x["value"])
+                if y not in by_year or cand[:3] > by_year[y][:3]:
+                    by_year[y] = cand
+        if not by_year:
+            continue
+        others = set()                                       # complete water years of the site's daily maximum and minimum
+        for e in props.get("data") or []:
+            if e.get("parameter_code") == PARAM_FLOW and e.get("parent_statistic_id") in ("00001", "00002"):
+                others |= {int(x["end"][:4]) for x in uw.intervals(e, "water_year", "arithmetic_mean") if (x["days"] or 0) >= COMPLETE_DAYS}
+        lacking = others - set(by_year)
+        pts = sorted((y, c[3]) for y, c in by_year.items())
         vals = [v for _, v in pts]
         out[no] = {"years": len(pts), "from": pts[0][0], "to": pts[-1][0], "median_cfs": round(statistics.median(vals), 1),
                    "min_cfs": round(min(vals), 1), "max_cfs": round(max(vals), 1), "latest_year": pts[-1][0], "latest_cfs": round(pts[-1][1], 1),
-                   }
+                   "series": sorted({c[2] for c in by_year.values()}), "series_at_site": len(means), "statistics_period_from": first}
+        if others and len(lacking) * 2 > len(others):
+            out[no]["api_intervals_incomplete"] = {"mean_years": len(pts), "max_min_years": len(others), "lacking": len(lacking)}
         if keep_series:
             # kept only until build() has fitted the trend, then dropped: 549
             # gauges x 90 years is a file nobody reads
@@ -244,22 +271,21 @@ def build(out_path: str = OUT_PATH, do_download: bool = True, limit: int | None 
     if limit:
         st = st[:limit]
     stats: dict[str, dict] = {}
+    periods = statistics_periods()
     fetched = 0
     for i in range(0, len(st), BATCH):
         batch = [s["no"] for s in st[i:i + BATCH]]
-        path = os.path.join(RAW_DIR, "stat", f"annual_{batch[0]}_{batch[-1]}.rdb")
-        text = _cached(path, STAT_URL.format(sites=",".join(batch)), do_download)
-        if not text:
-            continue
+        got = _cached(os.path.join(RAW_DIR, "intervals", f"wy_{batch[0]}_{batch[-1]}.json"),
+                      lambda batch=batch: uw.stats_features("observationIntervals", INTERVALS_QUERY, sites=batch, pause=0), do_download)
         fetched += 1
-        stats.update(summarize_annual(parse_rdb(text), keep_series=True))
+        stats.update(summarize_annual(got, keep_series=True, periods=periods))
     # ---- trends over one common window, fitted across every gauge at once so
     # the false-discovery correction sees the whole family of tests.
     last_year = max((f["to"] for f in stats.values()), default=0)
     lo = last_year - TREND_WINDOW_Y
     trends, pvals = {}, {}
     for no, f in stats.items():
-        t = annual_trend(f.pop("_series", []), lo)
+        t = None if f.get("api_intervals_incomplete") else annual_trend(f.pop("_series", []), lo)
         if t:
             trends[no] = t
             pvals[no] = t["p"]
@@ -282,8 +308,16 @@ def build(out_path: str = OUT_PATH, do_download: bool = True, limit: int | None 
         gauges.append(g)
     fitted = sum(1 for g in gauges if (g.get("flow") or {}).get("trend"))
     det = [g for g in gauges if ((g.get("flow") or {}).get("trend") or {}).get("detectable")]
-    doc = {"meta": {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "sites_url": SITES_URL, "stat_url": STAT_URL,
+    doc = {"meta": {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "latest_url": LATEST_URL, "sites_url": SITES_URL, "stat_url": STAT_URL,
+                    "stat_query": [list(q) for q in INTERVALS_QUERY], "active_rule": f"a continuous value within the last {ACTIVE_DAYS} days, at a stream, canal, ditch or tidal-stream site",
+                    "annual_means_before_2026_10_31": "calendar years from the retired statistics service, stored as water years; water years since",
+                    "statistics_period": ("a gauge's water years are counted from the first year of USGS's statistics period, as the retired statistics service counted them "
+                                          f"(usgs_statistics_periods.json, {len(periods)} sites; after a dam closed, at a regulated river); a gauge it does not hold is counted over its whole approved record"),
                     "sites": len(gauges), "with_flow": sum(1 for g in gauges if "flow" in g), "batches_read": fetched,
+                    "api_intervals_incomplete": sorted(g["no"] for g in gauges if (g.get("flow") or {}).get("api_intervals_incomplete")),
+                    "api_intervals_incomplete_rule": ("a gauge whose daily maximum and minimum series hold complete water years its daily mean's lack, for more "
+                                                      "than half of theirs: the Statistics API's daily-mean intervals there are incomplete, so the gauge line "
+                                                      "gives no annual-mean figure and no trend is fitted"),
                     "complete_year_rule": f"a water year counts when at least {COMPLETE_DAYS} daily values went into its mean",
                     "unit": "cubic feet per second, annual mean of daily mean discharge (USGS parameter 00060)",
                     "trend_window": [lo, last_year] if last_year else None,

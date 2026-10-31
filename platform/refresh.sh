@@ -74,7 +74,7 @@ case "$SOURCE" in
                build() { $PY platform/bulk/build_drought.py && $PY platform/bulk/build_reservoirs.py && $PY platform/bulk/build_gauge_conditions.py; } ;;
   pws)         STORES="data/water/pws_restrictions.json"
                build() { $PY platform/bulk/build_pws_restrictions.py; } ;;
-  plan-reviews) STORES="data/water/plan_reviews.json"        # about 37 minutes: every document page is fetched again
+  plan-reviews) STORES="data/water/plan_reviews.json"        # about 4 to 11 minutes since round 6, step 53: new, changed and open documents, and a twelfth of the rest
                build() { $PY platform/bulk/build_plan_reviews.py; } ;;
   levels)      STORES="data/water/twdb_recorder_wells.json.gz data/water/reservoir_history.json"
                build() { $PY platform/bulk/build_twdb_recorder_wells.py && $PY platform/bulk/build_reservoir_history.py; } ;;

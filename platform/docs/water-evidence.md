@@ -313,6 +313,13 @@ builder against the 2026 summaries, once published, is the refresh.
 
 ## Stream gauges (USGS NWIS) — nearest gauge and its record
 
+**Since 2026-10-31 (oilfield-water round 6, step 52)** `build_gauges.py` reads USGS's Water Data APIs, because USGS
+retires WaterServices in 2027: the active sites from `latest-continuous` and `monitoring-locations` (stream, canal, ditch
+and tidal-stream sites with a continuous value in the last 183 days, USGS's own test) and each site's water-year means from
+the Statistics API's `observationIntervals`, counted from USGS's statistics period (`usgs_statistics_periods.json`). The
+retired service's annual report, read until then, gave **calendar** years, which this store called water years; the
+comparison is in `platform/docs/oilfield-water.md`, round 6, step 52. The text below is the 2026-09-15 build's.
+
 `build_gauges.py` reads the active USGS stream-gauging stations in Texas
 (NWIS site service: type ST, active, with instantaneous data) and, ten
 sites per call as the statistics service allows, each station's annual
@@ -348,6 +355,12 @@ from a different gauge nearby. Stages are gauge datum feet, not elevations.
 
 
 ### What a normal and a dry year look like there
+
+**Still the legacy statistics service (round 6, step 52, 2026-10-31).** Its "whole period of record" below is USGS's
+*statistics period*, which at a regulated river starts once the dam closed (water year 1965 on the Canadian below Lake
+Meredith, 1992 on the South Sulphur below Cooper Lake, 1960 on the Red at Arthur City). The Water Data Statistics API that
+replaces the service computes over the whole approved record and publishes no period, so moving these figures would change
+them at every regulated river; they move by 2027-01-15, or sooner if the API publishes the period.
 
 **Source.** The USGS statistics service
 (`https://waterservices.usgs.gov/nwis/stat/`, `statReportType=daily`,
@@ -472,6 +485,10 @@ area's letter and name join the modeled-available-groundwater line's head
 ("regional water planning area K (Lower Colorado)"). No score reads either.
 
 ## Springs (USGS NWIS) — nearest registered spring
+
+**Since 2026-10-31 (round 6, step 52)** `build_springs.py` reads the Water Data OGC API's `monitoring-locations`, site
+type SP, in place of the retired NWIS site service: the same 2,149 springs, coordinates within a ten-millionth of a
+degree, the hydrologic unit kept to eight digits with the twelve beside it. The text below is the 2026-09-15 build's.
 
 `build_springs.py` reads every Texas site of type SP the USGS has
 registered (2,149 on 2026-09-15) with its site number, name, coordinates,
@@ -1719,6 +1736,10 @@ indicators. Not an instrument reading, not a measurement at any parcel, and it
 says nothing about a particular well, right or reservoir.
 
 ## Streamflow trend — whether the river is carrying less than it used to
+
+**Since 2026-10-31 (round 6, step 52)** the trend is fitted from the Statistics API's water-year means: 341 of 545
+gauges over 1996–2026, 15 detectable (13 falling, 2 rising). The figures below are the 2026-09-18 build's, fitted from
+the retired service's calendar-year means.
 
 **Source.** The same USGS NWIS annual-statistics pull that already backed the
 gauge's flow record (parameter 00060, annual mean of daily means by water

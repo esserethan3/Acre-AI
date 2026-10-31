@@ -2202,7 +2202,9 @@ def gauge_line(r: dict) -> str | None:
     """The nearest active USGS stream gauge (gauges.py, read at render time
     from the centroid: location.lat, location.lon) and its own flow record —
     the median, lowest and highest annual mean discharge over its complete
-    water years, USGS's day-of-year statistics for normal and dry years
+    water years (USGS's Water Data APIs, counted from USGS's statistics period
+    as build_usgs_statistics_periods.py kept it from the retired statistics
+    service), USGS's day-of-year statistics for normal and dry years
     (flowstats.py), and the latest daily mean set against them with the last
     thirty days and the water year so far (gaugeconditions.py). The river's
     measured flow at the gauge, which may not be
@@ -2216,7 +2218,7 @@ def gauge_line(r: dict) -> str | None:
     if hit is None:
         if not gauges.meta():
             return None
-        return f"no active USGS stream gauge within {gauges.RADIUS_M / 1609.344:,.0f} mi of the centroid (USGS NWIS, list read {vint}) — the nearest stream is the streams line's; no measured flow nearby"
+        return f"no active USGS stream gauge within {gauges.RADIUS_M / 1609.344:,.0f} mi of the centroid (USGS Water Data, list read {vint}) — the nearest stream is the streams line's; no measured flow nearby"
     g, m = hit["gauge"], hit["m"]
     head = f"nearest USGS stream gauge {g['no']} {g['name']} {_dist(m)}"
     fl = g.get("flow")
@@ -2224,6 +2226,11 @@ def gauge_line(r: dict) -> str | None:
         span = f"{fl['from']}–{fl['to']}" if fl["from"] != fl["to"] else str(fl["from"])
         body = (f": median annual mean flow {fl['median_cfs']:,.0f} cfs over {fl['years']} complete water year{'s' if fl['years'] != 1 else ''} ({span}; "
                 f"lowest {fl['min_cfs']:,.0f}, highest {fl['max_cfs']:,.0f}; {fl['latest_year']}: {fl['latest_cfs']:,.0f})")
+        gap = fl.get("api_intervals_incomplete")             # USGS's Statistics API missing the daily mean's years here (build_gauges.py)
+        if gap:
+            body = (f": no annual mean flow figure — USGS's Statistics API holds daily-mean statistics for {gap['mean_years']} complete water "
+                    f"year{'s' if gap['mean_years'] != 1 else ''} here against {gap['max_min_years']} of the gauge's own daily maximum and minimum, "
+                    "so the annual means it serves are incomplete, not the river's record")
         # WHAT THE RECORD HAS BEEN, THEN WHETHER IT IS CHANGING, THEN THE DRY
         # YEARS — three different questions in that order. The trend clause sits
         # before the day-of-year statistics because it says so in its own words.
@@ -2234,7 +2241,7 @@ def gauge_line(r: dict) -> str | None:
         body = ": active, but no complete water year of daily flow in its record, so no flow figure"
     near = r.get("parcel.stream_name")                      # the streams line's reach, so the reader can see whether the gauge sits on it
     whose = f"which may not be the parcel's stream ({near} is the nearest mapped reach)" if _named(near) else "which may not be the parcel's stream (the streams line names that)"
-    out = (head + body + f" (USGS NWIS, read {vint}) — the river's measured flow at the gauge, {whose} "
+    out = (head + body + f" (USGS Water Data, read {vint}) — the river's measured flow at the gauge, {whose} "
            "and is already appropriated to the rights TCEQ lists; not water available to this parcel, and not a right to divert")
     nws = floodstages.describe(floodstages.for_usgs(g.get("no")))
     if nws:
@@ -2414,7 +2421,7 @@ def springs_line(r: dict) -> str | None:
     if hit is None:
         if not m_:
             return None
-        return f"no USGS-registered spring within {springs.RADIUS_M / 1609.344:,.0f} mi of the centroid (NWIS site list, read {m_.get('retrieved') or 'undated'}) — a statement about the register, not about water here" + springmeasure.clause(lat, lon) + springflow.clause(lat, lon)
+        return f"no USGS-registered spring within {springs.RADIUS_M / 1609.344:,.0f} mi of the centroid (USGS site list, read {m_.get('retrieved') or 'undated'}) — a statement about the register, not about water here" + springmeasure.clause(lat, lon) + springflow.clause(lat, lon)
     sp, m, n = hit["spring"], hit["m"], hit["within"]
     aq = f", USGS local aquifer {sp['aquifer']} ({sp['aquifer_cd']})" if sp.get("aquifer") else (f", USGS local aquifer code {sp['aquifer_cd']}" if sp.get("aquifer_cd") else "")
     more = f"; {n - 1} other registered spring{'s' if n - 1 != 1 else ''} within {springs.RADIUS_M / 1609.344:,.0f} mi" if n > 1 else ""
@@ -2423,7 +2430,7 @@ def springs_line(r: dict) -> str | None:
     flow = flowstats.clause(sp.get("no"), "this spring")
     visits = springmeasure.clause(lat, lon, sp.get("no"))   # USGS's field measurements at this spring, else the nearest measured spring within 10 mi (springmeasure.py)
     daily = springflow.clause(lat, lon, sp.get("no"))       # the nearest GAUGED spring's daily record (springflow.py), which may be another spring
-    return (f"nearest USGS-registered spring: {sp.get('name') or 'unnamed'} (site {sp.get('no')}) {_dist(m)}{aq}{more} (NWIS, read {m_.get('retrieved') or 'undated'}){who}"
+    return (f"nearest USGS-registered spring: {sp.get('name') or 'unnamed'} (site {sp.get('no')}) {_dist(m)}{aq}{more} (USGS site list, read {m_.get('retrieved') or 'undated'}){who}"
             + flow + visits + " — a registered point at its recorded coordinates; whether it flows today is unread"
             + (", though the record above says what it has done" if flow else (", though the visits above say what USGS found when it came" if visits else "")) + ", and it says nothing about water under this parcel" + daily)
 
@@ -3235,7 +3242,7 @@ def frac_activity_line(r: dict) -> str | None:
     it or the county its API number codes, else from the Railroad Commission's
     location for its API number where that does, set when the store is built
     from the casing store (data/water/surface_casing.json.gz), else RRC's GIS
-    viewer (data/water/rrc_api_locations.json); the line says how many. A
+    viewer (build_rrc_api_locations.py); the line says how many. A
     disclosure is what an operator reported pumping into one well, and a
     water source the category it chose — not water available, not a measured
     quality. Silent where no job lies within 10 mi, or before the download is
@@ -3304,7 +3311,7 @@ def orphan_wells_line(r: dict) -> str | None:
     a W-3 plugging report for it (data/water/rrc_wellbores.json.gz), how many
     lie within 1, 2 and 5 mi, and how many the list places in the county.
     A well the list gives no position is placed, when the store is built, at
-    RRC's map position for its API number (data/water/rrc_api_locations.json)
+    RRC's map position for its API number (build_rrc_api_locations.py)
     where that lies within a mile of the county the list names or its API
     number codes; the line says how many are so placed, in the county's count
     and when the nearest is one. The list's own definition is said; a listed

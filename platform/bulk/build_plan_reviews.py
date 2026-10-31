@@ -32,8 +32,18 @@ for the same PWS is missed, and the meta says which names were used.
 Scope: the PWS IDs of the providers in data/water/provider_costs.yaml plus
 the extra pilot systems named below — not statewide.
 
+Incremental (round 6, step 53). A refresh reads every listing page and the
+pending report, the only places a new or changed document shows, and fetches
+a document page only when the document is new, its listing row (site,
+received date, final action) differs from the store's, it is still open (no
+final action, or its review not completed), or it falls in this month's
+twelfth of a yearly re-read by document id. Every other document is carried
+from the store on disk, with the day its page was read ("read"). Between the
+2026-09-30 and 2026-10-30 builds, which read every document, the only
+documents that changed were four still open. --full reads every document.
+
 Usage:
-  python3 platform/bulk/build_plan_reviews.py [--no-download]
+  python3 platform/bulk/build_plan_reviews.py [--no-download] [--full]
 """
 from __future__ import annotations
 
@@ -69,6 +79,7 @@ WORDS = (("elevated storage", r"\bELEV(?:ATED)?\b"), ("ground storage", r"\bGST\
 
 
 REUSE_DAYS = 3   # a listing page fetched within three days is reused, so a stopped run resumes; an older one is fetched again
+ROTATION = 12    # a settled document is read again once a year: the twelfth of them whose id falls on this month
 
 
 def _get(url: str, data: bytes | None = None, tries: int = 3) -> str:
@@ -84,11 +95,12 @@ def _get(url: str, data: bytes | None = None, tries: int = 3) -> str:
     raise OSError(f"{url}: {last}")
 
 
-def _cached(name: str, url: str, download: bool, data: bytes | None = None) -> str | None:
+def _cached(name: str, url: str, download: bool, data: bytes | None = None, force: bool = False) -> str | None:
     """A page from the cache or the site. A document page, fixed by its id, is reused; a listing or report page changes,
-    so downloading, one older than REUSE_DAYS is fetched again (round 5, step 42)."""
+    so downloading, one older than REUSE_DAYS is fetched again (round 5, step 42). `force` fetches a document page an
+    incremental build has to read again, whatever the cache holds."""
     path = os.path.join(RAW, name)
-    stale = download and not name.startswith("doc_") and os.path.exists(path) and time.time() - os.path.getmtime(path) >= REUSE_DAYS * 86400
+    stale = download and os.path.exists(path) and (force or (not name.startswith("doc_") and time.time() - os.path.getmtime(path) >= REUSE_DAYS * 86400))
     if os.path.exists(path) and not stale:
         with open(path, encoding="utf-8") as fh:
             return fh.read()
@@ -198,6 +210,29 @@ def pending_report(s: str) -> list[dict]:
     return out
 
 
+def previous(out_path: str = OUT) -> tuple[dict[str, dict], str | None]:
+    """The documents the store on disk holds, by id, and the day its pages were read: what an incremental build carries.
+    Nothing from a store of another version."""
+    try:
+        with open(out_path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        return {}, None
+    m = d.get("meta") or {}
+    if m.get("version") != VERSION:
+        return {}, None
+    return {x["doc_id"]: x for v in (d.get("by_pws") or {}).values() for x in v.get("documents") or []}, m.get("retrieved")
+
+
+def settled(old: dict, row: dict, today: _dt.date) -> bool:
+    """A document the listing shows as it was when read, closed (a final action, its review completed) and outside this
+    month's twelfth of the yearly re-read: carried from the store rather than fetched again."""
+    return (old.get("site") == row["site"] and old.get("pwsid") == row["pwsid"] and old.get("received") == _iso(row["received"])
+            and old.get("final_action") == _iso(row["final_action"]) and bool(old.get("final_action"))
+            and old.get("document_status") == "Review Completed"
+            and int(re.sub(r"\D", "", str(row["doc_id"])) or 0) % ROTATION != today.month % ROTATION)
+
+
 def targets() -> dict[str, str]:
     import yaml
     with open(COSTS, encoding="utf-8") as fh:
@@ -216,9 +251,12 @@ def targets() -> dict[str, str]:
     return dict(sorted(out.items()))
 
 
-def build(download: bool = True, out_path: str = OUT) -> dict:
+def build(download: bool = True, out_path: str = OUT, full: bool = False) -> dict:
     tg = targets()
     by_pws, coverage, problems = {}, {}, []
+    today = _dt.date.today()
+    prev, prev_read = ({}, None) if full or not download else previous(out_path)
+    read_now = carried = 0
     for pid, name in tg.items():
         slug = re.sub(r"[^A-Z0-9]+", "_", name.upper())
         url = f"{WDD}/document/index.cfm?" + urllib.parse.urlencode({
@@ -242,17 +280,24 @@ def build(download: bool = True, out_path: str = OUT) -> dict:
         pages = n
         docs = []
         for row in rows:
+            old = prev.get(row["doc_id"])
+            if old and settled(old, row, today):
+                docs.append({**old, "read": old.get("read") or prev_read})
+                carried += 1
+                continue
             durl = f"{WDD}/document/index.cfm?" + urllib.parse.urlencode({"fuseaction": "DetailDocuments", "ID": row["doc_id"], "command": "LIST",
                                                                         "name": row["site"], "code": DOC_TYPE, "utilDistPwsNumber": ""})
             try:
-                s = _cached(f"doc_{row['doc_id']}.html", durl, download)
+                s = _cached(f"doc_{row['doc_id']}.html", durl, download, force=bool(prev))
             except Exception as exc:                        # noqa: BLE001
                 problems.append(f"{pid}: document {row['doc_id']} failed: {exc}")
                 continue
             if s is None or "WDD Runtime Error" in s:
                 problems.append(f"{pid}: document {row['doc_id']} not read")
                 continue
-            docs.append(document(row, s))
+            page = os.path.join(RAW, f"doc_{row['doc_id']}.html")
+            docs.append({**document(row, s), "read": (_dt.date.fromtimestamp(os.path.getmtime(page)) if os.path.exists(page) else today).isoformat()})
+            read_now += 1
         docs.sort(key=lambda d: (d.get("received") or "", d["doc_id"]), reverse=True)
         ch = chains(docs)
         by_pws[pid] = {"name_used": name, "sites": sorted({d["site"] for d in docs}), "documents": docs, "chains": len(ch),
@@ -300,6 +345,10 @@ def build(download: bool = True, out_path: str = OUT) -> dict:
             "systems": len(by_pws), "documents": sum(len(v["documents"]) for v in by_pws.values()),
             "chains": sum(v["chains"] for v in by_pws.values()), "pending_for_these_systems": sum(len(v["pending"]) for v in by_pws.values()),
             "pending_statewide": len(pend), "coverage": coverage, "problems": problems,
+            "documents_read": read_now, "documents_carried": carried,
+            "incremental": ("every listing page and the pending report are read; a document page is fetched only when the document is new, its "
+                            "listing row differs from the store's, it is still open, or its id falls in this month's twelfth of a yearly re-read; "
+                            "every other document is carried from the previous store with the day its page was read"),
             "raw_files": len(raw_files), "raw_sha256": digest.hexdigest(),
             "scope": "the PWS IDs of the providers with curated charges in provider_costs.yaml plus the extra pilot systems named in the builder — not statewide",
             "codes": "review type and status codes are TCEQ's; their legend is not published with the record, so they are carried raw",
@@ -315,9 +364,11 @@ def build(download: bool = True, out_path: str = OUT) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--no-download", action="store_true")
+    ap.add_argument("--full", action="store_true", help="read every document page again, carrying nothing from the store")
     a = ap.parse_args(argv)
-    m = build(download=not a.no_download)
-    print(f"plan reviews: {m['systems']} systems, {m['documents']} documents in {m['chains']} chains, {m['pending_for_these_systems']} pending → {OUT}")
+    m = build(download=not a.no_download, full=a.full)
+    print(f"plan reviews: {m['systems']} systems, {m['documents']} documents in {m['chains']} chains ({m['documents_read']} read, "
+          f"{m['documents_carried']} carried), {m['pending_for_these_systems']} pending → {OUT}")
     for p in m["problems"][:20]:
         print("  " + p)
     return 0

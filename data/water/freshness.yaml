@@ -451,7 +451,7 @@ stores:
     recheck_days: 90
     builder: "python3 platform/bulk/build_usgs_gwlevels.py"
   spring_flow.json.gz:
-    source: USGS NWIS daily values service — daily mean discharge (parameter 00060) at every Texas spring site the series catalog lists with one
+    source: "USGS Water Data OGC API — time-series-metadata (every daily mean discharge series, parameter 00060, at a Texas spring site, plus two spring records USGS files as stream sites) and daily (the values); read from the NWIS daily values service until 2026-10-31 (round 6, step 52)"
     source_cadence: "a day is added each day; provisional days are revised when USGS approves them"
     basis: observed
     recheck_days: 90
@@ -463,7 +463,7 @@ stores:
     recheck_days: 90
     builder: "python3 platform/bulk/build_usgs_spring_measurements.py"
   gauge_conditions.json.gz:
-    source: USGS Water Data OGC API daily and latest-daily collections (every Texas daily mean discharge since the water year began) with the NWIS daily-statistics service's day-of-year percentiles for the gauge store's flow sites
+    source: "USGS Water Data OGC API daily and latest-daily collections (every Texas daily mean discharge since the water year began) with the legacy NWIS daily-statistics service's day-of-year percentiles for the gauge store's flow sites; the percentiles move to the Water Data Statistics API by 2027-01-15, and a build the service does not answer carries the previous build's tables and says so"
     source_cadence: "a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October"
     basis: observed
     recheck_days: 7
@@ -480,6 +480,21 @@ stores:
     basis: observed
     recheck_days: 365
     builder: "python3 platform/bulk/build_flow_stats.py"
+    note: >-
+      Still read from the legacy statistics service (waterservices.usgs.gov),
+      which USGS retires in 2027. It moves to the Water Data Statistics API by
+      2027-01-15, or sooner if that API publishes the statistics period: the
+      service computes a site's day-of-year statistics over USGS's statistics
+      period, which starts once a dam closed at a regulated river, and the API
+      computes over the whole approved record and publishes no period (round 6,
+      step 52).
+  usgs_statistics_periods.json:
+    source: "USGS's statistics period per Texas gauge and spring, as the legacy statistics service gave it to build_flow_stats.py on 2026-09-16 (read from flow_stats.json)"
+    one_off: true
+    superseded_by: "the Water Data Statistics API publishing each site's statistics period; until then the service's last periods stand"
+    basis: observed
+    basis_note: "built once while the service still answers; build_usgs_statistics_periods.py refuses a flow_stats.json the service did not build"
+    builder: "python3 platform/bulk/build_usgs_statistics_periods.py"
   usgs_aquifer_codes.json:
     source: USGS Water Data OGC API — aquifer codes
     source_cadence: "a code list; changes rarely"
@@ -1034,7 +1049,7 @@ stores:
     recheck_days: 180
     builder: "python3 platform/bulk/build_swqm_stations.py"
   springs.json:
-    source: TWDB and USGS spring inventory
+    source: "USGS Water Data OGC API — monitoring-locations, site type SP: every Texas spring USGS has registered (read from the NWIS site service until 2026-10-31)"
     source_cadence: undeclared
     basis: undeclared
     recheck_days: 365
@@ -1046,7 +1061,7 @@ stores:
     recheck_days: 365
     builder: "python3 platform/bulk/build_soil_water.py"
   gauges.json:
-    source: USGS stream gauges in Texas
+    source: "USGS Water Data OGC API — latest-continuous and monitoring-locations (Texas stream, canal, ditch and tidal-stream sites with a continuous value in the last 183 days), with each site's water-year mean discharge from the Water Data Statistics API's observationIntervals, counted from USGS's statistics period (usgs_statistics_periods.json); read from NWIS WaterServices until 2026-10-31"
     source_cadence: "sites are added and discontinued continuously"
     basis: observed
     recheck_days: 180

@@ -1,14 +1,17 @@
 """USGS daily springflow records for the Texas springs the USGS gauges.
 
-The NWIS site service's series catalog (siteType=SP, outputDataTypeCd=dv)
-names every Texas spring site with a daily-value series; the daily values
-service then gives each site's daily MEAN discharge (parameter 00060,
-statistic 00003) over its whole period of record, each day carrying USGS's
-own qualifiers (A approved, P provisional, e estimated). Fifteen SP sites
-hold a discharge series; four hold only temperature, conductance or pH and
-are listed, not read. Two spring records USGS files under a stream site
-type (San Marcos Springs; Las Moras Springs below its pool) are named in
-EXTRA_SITES on the evidence of USGS's own names and carried as ST.
+The Water Data OGC API's latest-daily collection names every Texas spring
+site (site type SP) holding a daily-value series; its time-series-metadata
+lists each site's daily series with their windows, and its daily collection
+gives each site's daily MEAN discharge (parameter 00060, statistic 00003)
+over its whole period of record, each day carrying USGS's approval and
+qualifiers (A approved, P provisional, e estimated). Fifteen SP sites hold a
+discharge series; four hold only temperature, conductance or pH and are
+listed, not read. Two spring records USGS files under a stream site type
+(San Marcos Springs; Las Moras Springs below its pool) are named in
+EXTRA_SITES on the evidence of USGS's own names and carried as ST. (Round 6,
+step 52: the legacy site and daily-values services, which USGS retires in
+2027, are no longer read.)
 
     python3 platform/bulk/build_spring_flow.py [--no-download] [--out PATH]
 
@@ -17,8 +20,9 @@ arrays (dates, cfs, qualifier), water-year means marked complete when at
 least COMPLETE_DAYS daily values went into them (the gauges store's rule),
 monthly means marked complete only when every day of the month has a value,
 zero-flow days, record low and high with their dates, and the latest day.
-Raw responses are cached under data/water/raw/spring_flow/ (git-ignored,
-re-fetchable). County by point in the county polygons.
+Raw answers are cached under data/water/raw/spring_flow/ (git-ignored,
+re-fetchable), reused for three days so a stopped run resumes. County by
+point in the county polygons.
 
 A gauged spring's discharge is USGS's measurement at the gauging point —
 regional evidence of the aquifer's condition. It is not water at any
@@ -35,12 +39,16 @@ import os
 import statistics
 import sys
 import time
-import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import usgs_waterdata as uw  # noqa: E402  (platform/bulk)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "water", "spring_flow.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "spring_flow")
-CATALOG_URL = "https://waterservices.usgs.gov/nwis/site/?format=rdb&stateCd=tx&siteType=SP&seriesCatalogOutput=true&outputDataTypeCd=dv"
+CATALOG_URL = f"{uw.OGC}/latest-daily/items?state_code=48&site_type_code=SP"
+SERIES_URL = f"{uw.OGC}/time-series-metadata/items?monitoring_location_id=USGS-{{site}}"
+SITE_URL = f"{uw.OGC}/monitoring-locations/items/USGS-{{site}}"
 # Spring-named records USGS files under a STREAM site type (ST): named here on the evidence of USGS's own site name, read
 # through a second catalog call over these numbers, and carried with site_type "ST" so they are never mistaken for the SP
 # inventory or read as an orifice measurement — a downstream gauge is a gauge on the reach, and what it measures is USGS's
@@ -49,65 +57,80 @@ EXTRA_SITES = {
     "08170000": "a site USGS files as a stream (ST) and names 'San Marcos Spgs at San Marcos' (daily since 1956), absent from the SP catalog: kept as a spring-named stream gauge whose record USGS attributes to the springs by its name; whether the gauge measures the springs' discharge alone or the reach above it as well is USGS's to state and is not asserted here",
     "08456310": "a site USGS files as a stream (ST) and names 'Las Moras Spgs Dws of pool at Brackettville' (daily since 2014): a gauging point downstream of the pool, kept as a separate station with its own record — not merged with the SP site whose series ended in 2014, and not read as a direct measurement of the springs' orifice discharge",
 }
-CATALOG_EXTRA_URL = "https://waterservices.usgs.gov/nwis/site/?format=rdb&sites=" + ",".join(sorted(EXTRA_SITES)) + "&seriesCatalogOutput=true&outputDataTypeCd=dv&siteStatus=all"
-DV_URL = "https://waterservices.usgs.gov/nwis/dv/?format=json&sites={site}&parameterCd=00060&startDT=1900-01-01&endDT={today}&siteStatus=all"
-VERSION = "spring-flow-1"
+VALUES_URL = f"{uw.OGC}/daily/items?monitoring_location_id=USGS-{{site}}&parameter_code=00060&statistic_id=00003"
+VERSION = "spring-flow-2"
+REUSE_DAYS = 3               # a cached answer is reused within three days, so a stopped run resumes (round 5, step 42)
 COMPLETE_DAYS = 300          # a water year counts when at least this many daily values went into its mean (build_gauges.py's rule)
 PARAM = "00060"
 STAT_MEAN = "00003"
 QUALIFIERS = {"A": "approved for publication (processing and review completed)", "P": "provisional, subject to revision", "e": "estimated by USGS"}
+# USGS statistic codes, named as the retired service named them
+STAT_NAMES = {"00001": "Maximum", "00002": "Minimum", "00003": "Mean", "00008": "Median", "31200": "Observation at 12:00"}
 
 
-def _get(url: str, tries: int = 4) -> bytes:
-    last: Exception | None = None
-    for i in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "acre-ai water/1.0"}), timeout=180) as r:
-                body = r.read()
-            if b"Error report" in body[:600]:           # the service answers 503 as an HTML page now and then
-                raise RuntimeError("service error page")
-            return body
-        except Exception as e:                            # noqa: BLE001
-            last = e
-            time.sleep(3 * (i + 1))
-    raise RuntimeError(f"{url}: {last}")
-
-
-def _cached(path: str, url: str, download: bool) -> bytes:
-    if os.path.exists(path) and os.path.getsize(path) > 0:
-        with open(path, "rb") as fh:
-            body = fh.read()
-        if b"Error report" not in body[:600]:            # a cached error page is not a cache hit
-            return body
+def _cached(path: str, fetch, download: bool):
+    """A cached answer younger than REUSE_DAYS, else a fresh one written whole; without a download, the cache as it is. A
+    failed fetch raises, so the build fails and the store on disk is kept."""
+    if os.path.exists(path) and (not download or time.time() - os.path.getmtime(path) < REUSE_DAYS * 86400):
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
     if not download:
         raise FileNotFoundError(path)
-    body = _get(url)
+    obj = fetch()
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path + ".part", "wb") as fh:
-        fh.write(body)
+    with gzip.open(path + ".part", "wt", encoding="utf-8") as fh:
+        json.dump(obj, fh, separators=(",", ":"))
     os.replace(path + ".part", path)
-    return body
+    return obj
 
 
-def parse_rdb(text: str) -> list[dict]:
-    rows = [ln for ln in text.splitlines() if ln and not ln.startswith("#")]
-    if len(rows) < 2:
-        return []
-    head = rows[0].split("\t")
-    return [dict(zip(head, ln.split("\t"))) for ln in rows[2:]]
-
-
-def catalog(text: str) -> dict[str, dict]:
-    """{site_no: {name, lat, lon, alt_ft, alt_datum, huc, series: [{parm, stat, begin, end, count}]}} for the daily-value series."""
+def catalog(download: bool) -> tuple[dict[str, dict], int]:
+    """{site_no: {name, site_type, lat, lon, alt_ft, alt_datum, huc, series: [{parm, stat, name, begin, end, count, id}]}}
+    for the daily-value series at every Texas SP site holding one and at the EXTRA_SITES, and how many SP sites hold one.
+    The metadata does not publish a series' day count, so count is None."""
+    latest = _cached(os.path.join(RAW, "latest_daily_sp.json.gz"),
+                     lambda: uw.ogc_items("latest-daily", [("state_code", "48"), ("site_type_code", "SP"), ("limit", "10000"), ("properties", "monitoring_location_id")]), download)
+    sp = sorted({uw.site_no(f["properties"]["monitoring_location_id"]) for f in latest if f["properties"]["monitoring_location_id"].startswith("USGS-")})
     out: dict[str, dict] = {}
-    for r in parse_rdb(text):
-        if r.get("data_type_cd") != "dv":
+    for no in sp + sorted(set(EXTRA_SITES) - set(sp)):
+        loc = _cached(os.path.join(RAW, f"site_{no}.json.gz"), lambda no=no: uw.get_json(SITE_URL.format(site=no) + "?f=json"), download)
+        tsm = _cached(os.path.join(RAW, f"series_{no}.json.gz"),
+                      lambda no=no: uw.ogc_items("time-series-metadata", [("monitoring_location_id", f"USGS-{no}"), ("limit", "1000")]), download)
+        p = loc["properties"]
+        lon, lat = loc["geometry"]["coordinates"][:2]
+        series = sorted(({"parm": q["parameter_code"], "stat": q.get("statistic_id"), "name": STAT_NAMES.get(q.get("statistic_id") or "") or q.get("computation_identifier"),
+                          "begin": (q.get("begin") or "")[:10], "end": (q.get("end") or "")[:10], "count": None, "id": q["id"]}
+                         for f in tsm for q in [f["properties"]] if q.get("computation_period_identifier") == "Daily"), key=lambda x: (x["parm"], x["stat"] or "", x["begin"]))
+        out[no] = {"no": no, "name": (p.get("monitoring_location_name") or "").strip(), "site_type": p.get("site_type_code") or "", "lat": lat, "lon": lon,
+                   "alt_ft": float(p["altitude"]) if p.get("altitude") is not None else None, "alt_datum": p.get("vertical_datum") or None,
+                   "huc": (p.get("hydrologic_unit_code") or "")[:8], "series": series}
+    return out, len(sp)
+
+
+def daily_values(no: str, download: bool) -> list[dict]:
+    """Every daily mean discharge USGS publishes for the site, all its daily-mean series, as the API's features."""
+    return _cached(os.path.join(RAW, f"daily_{no}.json.gz"),
+                   lambda: uw.ogc_items("daily", [("monitoring_location_id", f"USGS-{no}"), ("parameter_code", PARAM), ("statistic_id", STAT_MEAN), ("limit", "50000"),
+                                                  ("properties", "time_series_id,time,value,unit_of_measure,approval_status,qualifier")]), download)
+
+
+def records(features: list[dict], order: list[str]) -> list[tuple[str, float, str, str]]:
+    """(date, cfs, qualifier code, series id) per day, the series in catalogue order (earliest first); USGS's approval
+    and qualifiers coded as the retired service coded them: A approved or P provisional, prefixed e where estimated."""
+    rank = {ts: i for i, ts in enumerate(order)}
+    out = []
+    for f in features:
+        p = f["properties"]
+        if p.get("unit_of_measure") not in (None, "ft^3/s"):
+            raise ValueError(f"daily value in {p.get('unit_of_measure')}")
+        try:
+            x = float(p["value"])
+        except (TypeError, ValueError):
             continue
-        s = out.setdefault(r["site_no"], {"no": r["site_no"], "name": r["station_nm"].strip(), "site_type": r.get("site_tp_cd", "").strip(), "lat": float(r["dec_lat_va"]), "lon": float(r["dec_long_va"]),
-                                          "alt_ft": float(r["alt_va"]) if r.get("alt_va", "").strip() else None, "alt_datum": r.get("alt_datum_cd", "").strip() or None,
-                                          "huc": r.get("huc_cd", "").strip(), "series": []})
-        s["series"].append({"parm": r["parm_cd"], "stat": r["stat_cd"], "begin": r["begin_date"], "end": r["end_date"], "count": int(r["count_nu"] or 0)})
-    return out
+        q = p.get("qualifier") or []
+        ap = {"Approved": "A", "Provisional": "P"}.get(p.get("approval_status") or "", "?")
+        out.append((p["time"][:10], x, ("e" if "ESTIMATED" in q else "") + ap, p.get("time_series_id") or ""))
+    return sorted(out, key=lambda r: (rank.get(r[3], len(rank)), r[0]))
 
 
 def _water_year(d: str) -> int:
@@ -119,46 +142,22 @@ def _days_in_month(y: int, m: int) -> int:
     return (dt.date(y + (m == 12), (m % 12) + 1, 1) - dt.date(y, m, 1)).days
 
 
-def mean_series(doc: dict) -> tuple[dict | None, list[str]]:
-    """The daily MEAN discharge series out of a dv response, and the names of the other statistics published there."""
-    others: list[str] = []
-    mean = None
-    for ts in doc["value"]["timeSeries"]:
-        if ts["variable"]["variableCode"][0]["value"] != PARAM:
-            continue
-        opt = ts["variable"]["options"]["option"][0]
-        if opt.get("optionCode") == STAT_MEAN or opt.get("value") == "Mean":
-            mean = ts
-        else:
-            others.append(opt.get("value") or opt.get("optionCode"))
-    return mean, others
-
-
-def fold(ts: dict) -> dict:
-    """Daily values as parallel arrays plus the derived water-year, month and record facts."""
-    nodata = float(ts["variable"].get("noDataValue", -999999))
+def fold(recs: list[tuple[str, float, str, str]]) -> dict:
+    """Daily values as parallel arrays plus the derived water-year, month and record facts; a day a later series repeats
+    is counted once, from the earlier series."""
     dates: list[str] = []
     cfs: list[float] = []
     qual: list[str] = []
     seen: set[str] = set()
     dup = 0
-    for blk in ts["values"]:                                # a site can publish the statistic under more than one method block
-        for v in blk["value"]:
-            d = v["dateTime"][:10]
-            if d in seen:
-                dup += 1
-                continue
-            try:
-                x = float(v["value"])
-            except (TypeError, ValueError):
-                continue
-            if x == nodata:
-                continue
-            seen.add(d)
-            dates.append(d)
-            cfs.append(x)
-            q = v.get("qualifiers") or []
-            qual.append(("e" if "e" in q else "") + ("P" if "P" in q else "A" if "A" in q else "?"))
+    for d, x, q, _ts in recs:
+        if d in seen:
+            dup += 1
+            continue
+        seen.add(d)
+        dates.append(d)
+        cfs.append(x)
+        qual.append(q)
     order = sorted(range(len(dates)), key=lambda i: dates[i])
     dates = [dates[i] for i in order]
     cfs = [cfs[i] for i in order]
@@ -194,13 +193,11 @@ def fold(ts: dict) -> dict:
     }
 
 
-def build(download: bool = True, pause: float = 1.0) -> dict:
-    cat = catalog(_cached(os.path.join(RAW, "catalog.rdb"), CATALOG_URL, download).decode("utf-8"))
-    sp_sites = len(cat)
-    extra = catalog(_cached(os.path.join(RAW, "catalog_extra.rdb"), CATALOG_EXTRA_URL, download).decode("utf-8"))
+def build(download: bool = True, pause: float = 0.5) -> dict:
+    cat, sp_sites = catalog(download)
     for no, why in EXTRA_SITES.items():
-        if no in extra and no not in cat:
-            cat[no] = {**extra[no], "included_because": why}
+        if no in cat:
+            cat[no]["included_because"] = why
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from build_water_county_coverage import Counties  # noqa: PLC0415
     cs = Counties()
@@ -214,36 +211,21 @@ def build(download: bool = True, pause: float = 1.0) -> dict:
             without.append({"no": no, "name": s["name"], "parameters_published": sorted({x["parm"] for x in s["series"]})})
             continue
         listed = sorted((x for x in disch if x["stat"] == STAT_MEAN), key=lambda x: x["begin"])
-        # One request per catalogued mean series: a site with two (San Solomon Springs, 1931–1965 and 2017 on) answers a
-        # whole-record request with the older series alone, so each series is asked for over its own catalogued window.
-        docs = []
-        for k, x in enumerate(listed):
-            path = os.path.join(RAW, f"{no}.json" if len(listed) == 1 else f"{no}_{x['begin']}.json")
-            url = DV_URL.format(site=no, today=today) if len(listed) == 1 else DV_URL.format(site=no, today=today).replace("startDT=1900-01-01", f"startDT={x['begin']}").replace(f"endDT={today}", f"endDT={x['end']}")
-            docs.append(json.loads(_cached(path, url, download)))
-            if download and k + 1 < len(listed):
-                time.sleep(pause)
-        ts, others = None, []
-        for doc in docs:
-            t, o = mean_series(doc)
-            others = sorted(set(others) | set(o))
-            if t is None:
-                continue
-            if ts is None:
-                ts = t
-            else:                                            # the later series' blocks appended; fold() drops any day already seen
-                ts["values"].extend(t["values"])
-        if ts is None:
+        others = sorted({x["name"] for x in disch if x["stat"] != STAT_MEAN and x["name"]})
+        # One request per site for its daily means: the daily collection answers every daily-mean series a site publishes
+        # (San Solomon Springs has two, 1931–1965 and 2017 on), and records() orders them by the catalogue's windows.
+        feats = daily_values(no, download) if listed else []
+        recs = records(feats, [x["id"] for x in listed])
+        if not recs:
             without.append({"no": no, "name": s["name"], "parameters_published": sorted({x["parm"] for x in s["series"]}), "note": "discharge listed but no daily MEAN series returned"})
             continue
-        f = fold(ts)
-        listed_days = sum(x["count"] for x in listed)
-        checks.append({"no": no, "catalog_mean_series": len(listed), "catalog_days": listed_days, "days_read": f["series"]["days"],
+        f = fold(recs)
+        checks.append({"no": no, "catalog_mean_series": len(listed), "catalog_days": None, "days_read": f["series"]["days"],
                        "catalog_begin": min(x["begin"] for x in listed) if listed else None, "catalog_end": max(x["end"] for x in listed) if listed else None,
                        "read_from": f["series"]["from"], "read_to": f["series"]["to"]})
         sites.append({"no": no, "name": s["name"], "site_type": s.get("site_type") or "SP", "included_because": s.get("included_because") or "a spring site (SP) in USGS's Texas catalog with a daily discharge series",
                       "lat": s["lat"], "lon": s["lon"], "county": cs.at(s["lat"], s["lon"]), "huc": s["huc"], "alt_ft": s["alt_ft"], "alt_datum": s["alt_datum"],
-                      "other_discharge_statistics_published": others, "catalog": listed, **f})
+                      "other_discharge_statistics_published": others, "catalog": [{k: x[k] for k in ("parm", "stat", "begin", "end", "count")} for x in listed], **f})
         if download:
             time.sleep(pause)
     totals = {"daily_values": sum(x["series"]["days"] for x in sites), "approved": sum(x["series"]["approved_days"] for x in sites), "provisional": sum(x["series"]["provisional_days"] for x in sites),
@@ -252,11 +234,11 @@ def build(download: bool = True, pause: float = 1.0) -> dict:
               "complete_months": sum(1 for x in sites for m in x["months"] if m["complete"])}
     meta = {
         "version": VERSION, "built": today, "retrieved": today,
-        "publisher": "U.S. Geological Survey, National Water Information System (NWIS) — daily values service",
-        "catalog_url": CATALOG_URL, "values_url": DV_URL,
-        "public_evidence": "USGS's own web services, read without login; the catalog names which Texas spring sites (siteType SP) hold a daily-value series and the daily values service returns each site's whole record",
+        "publisher": "U.S. Geological Survey — Water Data OGC API (latest-daily, time-series-metadata, monitoring-locations, daily)",
+        "catalog_url": CATALOG_URL, "series_url": SERIES_URL, "site_url": SITE_URL, "values_url": VALUES_URL,
+        "public_evidence": "USGS's own API, read without a key; latest-daily names which Texas spring sites (site type SP) hold a daily-value series, time-series-metadata gives each series' window, and the daily collection returns each site's whole record",
         "sites_in_catalog_with_daily_values": sp_sites, "sites_with_daily_discharge": len(sites), "sites_without_discharge": without,
-        "stream_typed_spring_sites": {no: why for no, why in EXTRA_SITES.items() if any(x["no"] == no for x in sites)}, "catalog_extra_url": CATALOG_EXTRA_URL,
+        "stream_typed_spring_sites": {no: why for no, why in EXTRA_SITES.items() if any(x["no"] == no for x in sites)},
         "parameter": f"{PARAM} discharge, cubic feet per second, the daily MEAN (statistic {STAT_MEAN}); a site's daily maximum and minimum series, and Barton Springs' 'observation at 12:00' series 1978–2000, are named per site and not kept",
         "qualifiers": QUALIFIERS,
         "counts": totals,
@@ -265,7 +247,7 @@ def build(download: bool = True, pause: float = 1.0) -> dict:
         "what_is_derived": {"water_year_mean": f"the mean of that water year's (October–September) daily means, complete when the water year has ended and at least {COMPLETE_DAYS} daily values went into it; the median of complete water years is the record's typical year",
                             "month_mean": "the mean of the month's daily means, complete only when every day of the month has a value",
                             "county": "by point in the county polygons"},
-        "checks": {"per_site": checks, "rule": "days read equals the catalog's count over its mean series (each series asked for over its own catalogued window), and the read span equals the catalog's",
+        "checks": {"per_site": checks, "rule": "the read span equals the span time-series-metadata gives the site's mean series (the metadata publishes no day count, so catalog_days is null)",
                    "duplicate_days_dropped": sum(x["series"]["duplicate_days_dropped"] for x in sites)},
         "is_not": "not water at any parcel, not a yield, not a recharge estimate, not an entitlement and not a finding about the aquifer under a parcel: regional evidence of the aquifer's condition at the gauged spring, read at render time by the springs line; the day-of-year climatology stays in flow_stats.json and the springs register in springs.json",
         "retention": "none needed — USGS site numbers, names and coordinates only",

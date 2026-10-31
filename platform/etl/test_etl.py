@@ -8634,26 +8634,61 @@ if _cr.table():
 print("build_gauges / gauges: USGS annual means summarised, nearest gauge at render time")
 import build_gauges as _bg                                           # noqa: E402
 import gauges as _gg                                                 # noqa: E402
-_RDB = """# comment
-agency_cd\tsite_no\tparameter_cd\tts_id\tloc_web_ds\tyear_nu\tmean_va\tcount_nu
-5s\t15s\t5s\t10n\t15s\t4s\t12n\t8n
-USGS\t08114000\t00060\t1\t\t2020\t5000.0\t366
-USGS\t08114000\t00060\t1\t\t2021\t9000.0\t365
-USGS\t08114000\t00060\t1\t\t2022\t1000.0\t120
-USGS\t08114000\t00060\t1\t\t2023\t7000.0\t365
-USGS\t08114000\t00065\t2\t\t2023\t3.2\t365
-USGS\t08999999\t00060\t3\t\t2023\t12.0\t200
-"""
-_rows = _bg.parse_rdb(_RDB)
-check(len(_rows) == 6 and _rows[0]["site_no"] == "08114000" and _rows[0]["mean_va"] == "5000.0", "the RDB reader skips comments and the format row and keys by the header")
-_sa = _bg.summarize_annual(_rows)
-check(_sa["08114000"] == {"years": 3, "from": 2020, "to": 2023, "median_cfs": 7000.0, "min_cfs": 5000.0, "max_cfs": 9000.0, "latest_year": 2023, "latest_cfs": 7000.0} and "08999999" not in _sa,
-      f"a year under 300 daily values is left out, another parameter is ignored, and a site with no complete year has no summary ({_sa})")
+def _wy(a, b, v, n, comp="arithmetic_mean"):
+    return {"start_date": a, "end_date": b, "interval_type": "water_year", "value": str(v), "sample_count": n, "computation": comp}
+_IV = {"08114000": {"data": [
+    {"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "A",
+     "values": [_wy("2019-10-01", "2020-09-30", 5000.0, 366), _wy("2020-10-01", "2021-09-30", 9000.0, 365), _wy("2021-10-01", "2022-09-30", 1000.0, 120), _wy("2022-10-01", "2023-09-30", 7000.0, 365)]},
+    {"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "OLD", "values": [_wy("1950-10-01", "1951-09-30", 1.0, 200)]},
+    {"parameter_code": "00060", "parent_statistic_id": "00001", "parent_time_series_id": "MAX", "values": [_wy("2022-10-01", "2023-09-30", 99999.0, 365)]},
+    {"parameter_code": "00065", "parent_statistic_id": "00003", "parent_time_series_id": "GH", "values": [_wy("2022-10-01", "2023-09-30", 3.2, 365)]}]},
+    "08999999": {"data": [{"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "C", "values": [_wy("2022-10-01", "2023-09-30", 12.0, 200)]}]}}
+_sa = _bg.summarize_annual(_IV)
+check(_sa["08114000"] == {"years": 3, "from": 2020, "to": 2023, "median_cfs": 7000.0, "min_cfs": 5000.0, "max_cfs": 9000.0, "latest_year": 2023, "latest_cfs": 7000.0, "series": ["A"], "series_at_site": 2,
+                          "statistics_period_from": None}
+      and "08999999" not in _sa,
+      f"a water year named for the year it ends in, a year under 300 daily values left out (in either series), the daily maximum and another parameter ignored, and a site with no complete year has no summary ({_sa})")
+_IV3 = {"2": {"data": [{"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "NEW", "values": [_wy("2022-10-01", "2023-09-30", 70.0, 365)]},
+                       {"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "OLD", "values": [_wy("1950-10-01", "1951-09-30", 10.0, 365)]}]}}
+_sa3 = _bg.summarize_annual(_IV3)["2"]
+check(_sa3["years"] == 2 and _sa3["from"] == 1951 and _sa3["latest_year"] == 2023 and _sa3["latest_cfs"] == 70.0 and _sa3["series"] == ["NEW", "OLD"] and _sa3["series_at_site"] == 2,
+      f"an old record re-established adds its own water years to the site's ({_sa3})")
+_IV4 = {"3": {"data": [{"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "M", "values": [_wy("1964-10-01", "1965-09-30", 46.6, 364), _wy("2025-10-01", "2026-09-30", 9.0, 299)]},
+                       {"parameter_code": "00060", "parent_statistic_id": "00001", "parent_time_series_id": "X",
+                        "values": [_wy(f"{y - 1}-10-01", f"{y}-09-30", 99.0, 365) for y in (2022, 2023, 2024, 2025)]}]}}
+_sa4 = _bg.summarize_annual(_IV4)["3"]
+check(_sa4["years"] == 1 and _sa4["api_intervals_incomplete"] == {"mean_years": 1, "max_min_years": 4, "lacking": 4} and "api_intervals_incomplete" not in _sa["08114000"]
+      and "api_intervals_incomplete" not in _bg.summarize_annual({"4": {"data": _IV4["3"]["data"][1:] + [{"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "M2",
+                                                                                                          "values": [_wy(f"{y - 1}-10-01", f"{y}-09-30", 9.0, 365) for y in (2023, 2024, 2025)]}]}})["4"],
+      f"where the site's daily maximum and minimum hold more than twice the daily mean's complete water years, the Statistics API's mean intervals are marked incomplete (San Miguel Creek, 2026-10-31); a mean lacking one year of four is not ({_sa4})")
+_IV2 = {"1": {"data": [{"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "P", "values": [_wy("2022-10-01", "2023-09-30", 10.0, 365)]},
+                       {"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "Q", "values": [_wy("2022-10-01", "2023-09-30", 99.0, 300), _wy("2023-10-01", "2024-09-30", 20.0, 366)]}]}}
+_sa2 = _bg.summarize_annual(_IV2)["1"]
+check(_sa2["years"] == 2 and _sa2["median_cfs"] == 15.0 and _sa2["series"] == ["P", "Q"],
+      f"where two series hold the same water year it counts once, from the series with more days that year ({_sa2})")
+_GRAW = tempfile.mkdtemp(); _gbraw = _bg.RAW_DIR; _bg.RAW_DIR = _GRAW
+for _t in _bg.uw.STREAM_TYPES:
+    _lc = [{"properties": {"monitoring_location_id": "USGS-08114000", "time": "2026-10-30T07:00:00+00:00"}}, {"properties": {"monitoring_location_id": "USGS-08114000", "time": "2019-01-01T00:00:00+00:00"}},
+           {"properties": {"monitoring_location_id": "USGS-08000001", "time": "2026-01-01T00:00:00+00:00"}}, {"properties": {"monitoring_location_id": "TX003-08076997", "time": "2026-10-30T00:00:00+00:00"}}] if _t == "ST" else \
+          [{"properties": {"monitoring_location_id": "USGS-08030530", "time": "2026-10-29T00:00:00+00:00"}}] if _t == "ST-TS" else []
+    _ml = [{"id": "USGS-08114000", "properties": {"monitoring_location_name": "Brazos Rv at Richmond, TX", "hydrologic_unit_code": "120701040805"}, "geometry": {"type": "Point", "coordinates": [-95.7578, 29.5825]}},
+           {"id": "USGS-08000001", "properties": {"monitoring_location_name": "Old Ck, TX", "hydrologic_unit_code": "12070104"}, "geometry": {"type": "Point", "coordinates": [-95.7, 29.6]}},
+           {"id": "TX003-08076997", "properties": {"monitoring_location_name": "TCEQQW Clear Ck", "hydrologic_unit_code": "120402040100"}, "geometry": {"type": "Point", "coordinates": [-95.3, 29.6]}}] if _t == "ST" else \
+          [{"id": "USGS-08030530", "properties": {"monitoring_location_name": "Sabine Rv at I-10 nr Orange, TX", "hydrologic_unit_code": "12010005"}, "geometry": {"type": "Point", "coordinates": [-93.7, 30.1]}}] if _t == "ST-TS" else []
+    for _nm, _obj in ((f"latest_continuous_{_t}.json", _lc), (f"monitoring_locations_{_t}.json", _ml)):
+        with open(os.path.join(_GRAW, _nm), "w", encoding="utf-8") as fh:
+            json.dump(_obj, fh)
+_gst = _bg.sites(False, _dt.date(2026, 10, 31))
+_bg.RAW_DIR = _gbraw
+check([g["no"] for g in _gst] == ["08030530", "08114000"] and _gst[1]["huc"] == "12070104" and _gst[1]["huc12"] == "120701040805" and _gst[0]["huc12"] is None
+      and _gst[1]["lat"] == 29.5825 and _gst[1]["datum"] == "NAD83",
+      f"an active site has a continuous value within 183 days (USGS's test), a tidal stream counts as a stream, another agency's site and a site last read in January are not active, and the hydrologic unit is kept to 8 digits with the 12 beside it ({_gst})")
 _GTMP = tempfile.mkdtemp(); _gpath = os.path.join(_GTMP, "gauges.json")
 with open(_gpath, "w", encoding="utf-8") as fh:
     json.dump({"meta": {"retrieved": "2026-09-15"}, "gauges": [
         {"no": "08114000", "name": "Brazos Rv at Richmond, TX", "lat": 29.5825, "lon": -95.7578, "huc": "12070104", "flow": _sa["08114000"]},
-        {"no": "08999999", "name": "Dry Ck nr Nowhere, TX", "lat": 29.60, "lon": -95.70, "huc": "12070104"}]}, fh)
+        {"no": "08999999", "name": "Dry Ck nr Nowhere, TX", "lat": 29.60, "lon": -95.70, "huc": "12070104"},
+        {"no": "08999998", "name": "Gap Ck nr Somewhere, TX", "lat": 31.0, "lon": -97.5, "huc": "12070201", "flow": _sa4}]}, fh)
 _gg_path = _gg.PATH; _gg.PATH = _gpath; _gg.reload()
 _n = _gg.nearest(29.59, -95.75)
 check(_n and _n["gauge"]["no"] == "08114000" and 800 < _n["m"] < 1300 and "_lat" not in _n["gauge"], f"the nearest gauge by great-circle distance, without the cached radians ({_n})")
@@ -8663,12 +8698,116 @@ check(_g1.startswith("nearest USGS stream gauge 08114000 Brazos Rv at Richmond, 
       and "may not be the parcel's stream" in _g1 and "not water available to this parcel" in _g1, f"the line reads the record and says whose water it is not: {_g1}")
 _g2 = _slg.LINES["gauge"]({"location.lat": 29.601, "location.lon": -95.70})
 check("08999999 Dry Ck nr Nowhere, TX" in _g2 and "no complete water year of daily flow" in _g2, f"a station without a complete year says so instead of a number: {_g2}")
+_g3 = _slg.LINES["gauge"]({"location.lat": 31.001, "location.lon": -97.5})
+check("08999998 Gap Ck nr Somewhere, TX" in _g3 and ": no annual mean flow figure — USGS's Statistics API holds daily-mean statistics for 1 complete water year here against 4 of the gauge's own daily maximum and minimum" in _g3
+      and "46.6" not in _g3 and "47 cfs" not in _g3 and "median annual mean flow" not in _g3, f"incomplete API intervals give no figure, and say whose gap it is: {_g3}")
 check("no active USGS stream gauge within 25 mi" in _slg.LINES["gauge"]({"location.lat": 31.5, "location.lon": -100.0}) and _slg.LINES["gauge"]({}) is None,
       "none within the radius is said as none; no coordinates is no line")
 _gg.PATH = _gg_path; _gg.reload()
 if os.path.exists(_gg.PATH):
     _gm = _gg.meta()
     check(_gm.get("sites", 0) >= 700 and _gm.get("with_flow", 0) >= 500, f"the committed file holds the state's active gauges with flow records ({_gm.get('sites')}, {_gm.get('with_flow')})")
+
+# ---------------------------------------------------------------- USGS's Water Data APIs (round 6, step 52): the client's rules, the statistics periods, a carried table
+print("usgs_waterdata / build_usgs_statistics_periods / build_gauge_conditions: the Water Data APIs, USGS's statistics periods, tables carried when the retiring service fails")
+import usgs_waterdata as _uwd                                        # noqa: E402
+import urllib.error as _uerr                                         # noqa: E402
+class _UResp:
+    def __init__(self, body, length=None):
+        self.body, self.headers = body, {"Content-Length": str(len(body) if length is None else length)}
+    def read(self):
+        return self.body
+    def __enter__(self):
+        return self
+    def __exit__(self, *a):
+        return False
+def _ustub(answers):
+    calls = []
+    def _open(req, timeout=None):
+        calls.append(req.full_url)
+        a = answers[min(len(calls), len(answers)) - 1]
+        if isinstance(a, BaseException):
+            raise a
+        return a
+    return _open, calls
+_uopen0 = _uwd.urllib.request.urlopen
+_uwd.urllib.request.urlopen, _ucalls = _ustub([_uerr.HTTPError("https://x", 403, "Forbidden", {}, None)])
+try:
+    _uwd.get_json("https://x", pause=0)
+    _ur = None
+except _uwd.Refused as e:
+    _ur = str(e)
+check(_ur and "403" in _ur and len(_ucalls) == 1, f"a 403 is a refusal: raised at once, never retried ({len(_ucalls)} call)")
+_uwd.urllib.request.urlopen, _ucalls = _ustub([ConnectionResetError("reset"), TimeoutError("timed out"), _UResp(b'{"a": 1}', length=99), _UResp(b'{"a": 1}')])
+check(_uwd.get_json("https://x", pause=0) == {"a": 1} and len(_ucalls) == 4, f"a reset, a timeout and a body short of its stated length are each tried again, three more times at most ({len(_ucalls)} calls)")
+_uwd.urllib.request.urlopen, _ucalls = _ustub([_UResp(b'{"a": 1')] * 5)
+try:
+    _uwd.get_json("https://x", pause=0)
+    _ub = False
+except RuntimeError:
+    _ub = True
+check(_ub and len(_ucalls) == 4, f"a body that does not parse as JSON (a cut-off answer sent without a length) is retried, then fails the build ({len(_ucalls)} calls)")
+_uwd.urllib.request.urlopen, _ucalls = _ustub([_uerr.HTTPError("https://x", 404, "Not Found", {}, None)])
+try:
+    _uwd.get_json("https://x", pause=0)
+    _u4 = False
+except RuntimeError:
+    _u4 = True
+check(_u4 and len(_ucalls) == 1, "any other answer outside 200 (a 404) fails at once")
+_uwd.urllib.request.urlopen = _uopen0
+_ue = [{"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "OLD", "values": [
+           {"time_of_year": "01-01", "time_of_year_type": "day_of_year", "computation": "percentile", "percentiles": ["5", "10", "50", "90"], "values": ["1", "2", "5", "9"], "sample_count": 30},
+           {"time_of_year": "01-01", "time_of_year_type": "day_of_year", "computation": "arithmetic_mean", "value": "6.5", "sample_count": 30}]},
+       {"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "NEW", "values": [
+           {"time_of_year": "01-01", "time_of_year_type": "day_of_year", "computation": "percentile", "percentiles": ["10", "50"], "values": ["3", ""], "sample_count": 9}]},
+       {"parameter_code": "00060", "parent_statistic_id": "00001", "parent_time_series_id": "MAX", "values": []}]
+_udt = _uwd.doy_table(_ue[0])
+check(_udt == {"01-01": {"p05": 1.0, "p10": 2.0, "p50": 5.0, "p90": 9.0, "mean": 6.5, "years": 30}} and _uwd.doy_table(_ue[1]) == {"01-01": {"p10": 3.0, "years": 9}},
+      f"doy_table: the percentiles by their own labels, the mean, the years behind the day; a percentile left blank is absent, never a zero ({_udt})")
+check(_uwd.mean_series(_ue, ends={"OLD": "1965-09-30", "NEW": "2026-10-29"})["parent_time_series_id"] == "NEW" and _uwd.mean_series(_ue, prefer="OLD")["parent_time_series_id"] == "OLD"
+      and _uwd.mean_series(_ue, ends={"OLD": "2026-10-30", "NEW": "2026-10-29"})["parent_time_series_id"] == "OLD" and _uwd.mean_series([_ue[2]]) is None,
+      "mean_series: of two daily-mean series with a day each, the one running latest; a preferred one the site publishes wins; the daily maximum is never a mean series")
+_UPT = tempfile.mkdtemp()
+import build_usgs_statistics_periods as _bsp                         # noqa: E402
+with open(os.path.join(_UPT, "fs.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"built": "2026-09-16", "source_url": "https://waterservices.usgs.gov/nwis/stat/"},
+               "sites": {"07228000": {"from": 1965, "to": 2026, "series_kept": "131785", "years_typical": 61, "kind": "stream"}, "x": {"from": None}}}, fh)
+_bspm = _bsp.build(os.path.join(_UPT, "fs.json"), os.path.join(_UPT, "periods.json"))
+_bsps = json.load(open(os.path.join(_UPT, "periods.json"), encoding="utf-8"))["sites"]
+with open(os.path.join(_UPT, "fs2.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"source_url": "https://api.waterdata.usgs.gov/statistics/v0/observationNormals"}, "sites": {}}, fh)
+try:
+    _bsp.build(os.path.join(_UPT, "fs2.json"), os.path.join(_UPT, "periods2.json"))
+    _bsp2 = False
+except SystemExit:
+    _bsp2 = True
+check(_bspm["sites"] == 1 and _bsps == {"07228000": {"from_wy": 1965, "to_wy": 2026, "series": "131785", "years_typical": 61, "kind": "stream"}} and _bspm["service_read"] == "2026-09-16" and _bsp2
+      and _bg.statistics_periods(os.path.join(_UPT, "periods.json")) == {"07228000": 1965} and _bg.statistics_periods(os.path.join(_UPT, "none.json")) == {},
+      "the statistics periods are kept as the retiring service gave them, and only from a store it built (one built on the Statistics API is refused: its periods are whole records)")
+_IVp = {"07228000": {"data": [{"parameter_code": "00060", "parent_statistic_id": "00003", "parent_time_series_id": "A",
+                                "values": [_wy("1962-10-01", "1963-09-30", 300.0, 365), _wy("1964-10-01", "1965-09-30", 60.0, 365), _wy("1965-10-01", "1966-09-30", 70.0, 365)]}]}}
+check(_bg.summarize_annual(_IVp, periods={"07228000": 1965})["07228000"]["years"] == 2 and _bg.summarize_annual(_IVp)["07228000"]["years"] == 3,
+      "a water year before the site's statistics period (Lake Meredith closed in 1965) is not counted, as the retiring service did not count it")
+import build_gauge_conditions as _bgc52                              # noqa: E402
+_GCT = tempfile.mkdtemp()
+with _gz.open(os.path.join(_GCT, "gauge_conditions.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-10-30"}, "sites": [{"no": "08167000", "percentile_series": {"series_kept": "136393", "series_at_site": 1}}, {"no": "2", "percentile_series": None}]}, fh)
+with _gz.open(os.path.join(_GCT, "gauge_conditions_rows.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"sites": [{"no": "08167000", "percentiles_by_day": {"07-16": {"p10": 3.3, "p50": 83.0}}}, {"no": "2", "percentiles_by_day": None}]}, fh)
+_gct52 = _bgc52.carried_tables(os.path.join(_GCT, "gauge_conditions_rows.json.gz"))
+try:
+    _bgc52.carried_tables(os.path.join(_GCT, "none_rows.json.gz"))
+    _gcn52 = False
+except RuntimeError:
+    _gcn52 = True
+check(_gct52 == ({"08167000": {"07-16": {"p10": 3.3, "p50": 83.0}}}, {"08167000": {"series_kept": "136393", "series_at_site": 1}}, "2026-10-30") and _gcn52,
+      "when the retiring statistics service does not answer, the last build's tables are carried forward with the date they were read; with none held the build fails")
+try:
+    _bgc52._page(b"<html>Error report</html>")
+    _gcp52 = False
+except ValueError:
+    _gcp52 = True
+check(_gcp52 and _bgc52._page(b"#rdb") == b"#rdb", "a service error page is refused as a body, so it is retried like a short one")
 
 # ---------------------------------------------------------------- reservoirs: the nearest one's day, said as the reservoir's and not the parcel's
 print("build_reservoirs / reservoirs: TWDB conditions normalised, nearest reservoir at render time")
@@ -8804,15 +8943,19 @@ if os.path.exists(os.path.join(os.path.dirname(BULK), "..", "data", "overlays", 
 print("build_springs / springs: NWIS springs parsed, nearest at render time")
 import build_springs as _bs                                          # noqa: E402
 import springs as _sp                                                # noqa: E402
-_SRDB = ("# c\nagency_cd\tsite_no\tstation_nm\tsite_tp_cd\tdec_lat_va\tdec_long_va\tdec_coord_datum_cd\tcounty_cd\thuc_cd\taqfr_cd\talt_va\n"
-         "5s\t15s\t50s\t7s\t16s\t16s\t10s\t3s\t16s\t8s\t8s\n"
-         "USGS\t08103500\tHanna Spgs at Lampasas, TX\tSP\t31.06888889\t-98.1769444\tNAD83\t281\t12070203\t218GLRSU\t1010\n"
-         "USGS\t08103501\tNo Coords Spg\tSP\t\t\tNAD83\t281\t\t\t\n"
-         "USGS\t08103502\tSecond Spg nr Lampasas, TX\tSP\t31.08\t-98.18\tNAD83\t281\t\t\t\n")
-_ssp = _bs.springs(_SRDB, {"218GLRSU": "Glen Rose (upper)"})
-check([e["no"] for e in _ssp] == ["08103500", "08103502"] and _ssp[0]["aquifer_cd"] == "218GLRSU" and _ssp[0]["aquifer"] == "Glen Rose (upper)" and _ssp[0]["alt_ft"] == 1010.0 and "aquifer_cd" not in _ssp[1],
-      "springs parse with their aquifer code named when the reference knows it; a site without coordinates is dropped")
-check(_bs.aquifer_names("<!DOCTYPE html><html>not rdb</html>") == {}, "an HTML page in place of the code reference names nothing, and nothing breaks")
+_SFEAT = [{"id": "USGS-08103500", "properties": {"monitoring_location_name": "Hanna Spgs at Lampasas, TX", "county_code": "281", "hydrologic_unit_code": "12070203", "aquifer_code": "218GLRSU", "altitude": 1010.0},
+           "geometry": {"type": "Point", "coordinates": [-98.1769444, 31.06888889]}},
+          {"id": "USGS-08103501", "properties": {"monitoring_location_name": "No Coords Spg", "county_code": "281"}, "geometry": None},
+          {"id": "USGS-08103502", "properties": {"monitoring_location_name": "Second Spg nr Lampasas, TX", "county_code": "281", "hydrologic_unit_code": "120702030101"},
+           "geometry": {"type": "Point", "coordinates": [-98.18, 31.08]}},
+          {"id": "TX003-0001", "properties": {"monitoring_location_name": "Another agency's spring"}, "geometry": {"type": "Point", "coordinates": [-98.17, 31.07]}}]
+_ssp = _bs.springs(_SFEAT)
+check([e["no"] for e in _ssp] == ["08103500", "08103502"] and _ssp[0]["aquifer_cd"] == "218GLRSU" and "aquifer" not in _ssp[0] and _ssp[0]["alt_ft"] == 1010.0 and _ssp[0]["datum"] == "NAD83"
+      and "aquifer_cd" not in _ssp[1] and _ssp[1]["huc"] == "12070203" and _ssp[1]["huc12"] == "120702030101",
+      "springs read with their aquifer code kept as the code, the hydrologic unit to 8 digits with the 12 beside it; a site without coordinates, and another agency's site, are dropped")
+_STMPc = tempfile.mkdtemp(); _sp_codes00 = _sp.CODES_PATH; _sp.CODES_PATH = os.path.join(_STMPc, "codes.json")
+with open(_sp.CODES_PATH, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"version": "test"}, "names": {"218GLRSU": "Glen Rose (upper)"}}, fh)
 _STMP = tempfile.mkdtemp(); _spath = os.path.join(_STMP, "springs.json")
 with open(_spath, "w", encoding="utf-8") as fh:
     json.dump({"meta": {"retrieved": "2026-09-15"}, "springs": _ssp}, fh)
@@ -8823,7 +8966,8 @@ _s1 = _slg.LINES["springs"]({"location.lat": 31.07, "location.lon": -98.17, "par
 check(_s1.startswith("nearest USGS-registered spring: Hanna Spgs at Lampasas, TX (site 08103500)") and "USGS local aquifer Glen Rose (upper) (218GLRSU)" in _s1 and "1 other registered spring within 6 mi" in _s1
       and "the district here is Saratoga UWCD" in _s1 and "whether it flows today is unread" in _s1, f"the line names the spring, its aquifer code, the count and what it is not: {_s1}")
 check("no USGS-registered spring within 6 mi" in _slg.LINES["springs"]({"location.lat": 33.0, "location.lon": -98.0}) and _slg.LINES["springs"]({}) is None, "none within the radius is said; no coordinates is no line")
-_ssp2 = _bs.springs(_SRDB, {})                                      # the reference named nothing at build time
+_sp.CODES_PATH = _sp_codes00
+_ssp2 = _bs.springs(_SFEAT)                                         # the build names no code
 with open(_spath, "w", encoding="utf-8") as fh:
     json.dump({"meta": {"retrieved": "2026-09-15"}, "springs": _ssp2}, fh)
 _sp_codes0 = _sp.CODES_PATH; _sp.CODES_PATH = os.path.join(_STMP, "codes.json")
@@ -10601,7 +10745,7 @@ if os.path.exists(_dlh):
     import gzip as _gz24
     import springflow as _sf24
     import build_spring_flow as _bsf24
-    with _gz24.open(os.path.join(_REPO, "data", "water", "spring_flow.json.gz"), "rt", encoding="utf-8") as _fh24:
+    with _gz24.open(_frozen("spring_flow.json.gz", _sf24), "rt", encoding="utf-8") as _fh24:     # pinned figures: the frozen copy (round 6, step 52)
         _sfd = json.load(_fh24)
     _sfm, _sfs = _sfd["meta"], _sfd["sites"]
     _sfby = {x["no"]: x for x in _sfs}
@@ -10638,27 +10782,44 @@ if os.path.exists(_dlh):
     _sfc = _sf24.clause(29.72, -98.10)
     check(_sfc.startswith("; the nearest spring with a USGS daily discharge record is Comal Spgs at New Braunfels, TX (site 08168710, Comal County), 1.7 mi away: 36,011 daily means 1927-12-19 to 2026-09-20")
           and "the record low is no flow on 1956-06-13 (144 days of no flow, all in 1956) and the record high 534 cfs on 1973-10-14" in _sfc and "water year 2025 averaged 82.6 cfs against a median of 296 cfs over 97 complete water years (1929–2025)" in _sfc
-          and _sfc.endswith("not water at this parcel, not a yield, not a recharge estimate and not an entitlement (NWIS daily values, read " + _sfm["retrieved"] + ")")
+          and _sfc.endswith("not water at this parcel, not a yield, not a recharge estimate and not an entitlement (USGS daily values, read " + _sfm["retrieved"] + ")")
           and _sf24.clause(35.2, -101.8) == "" and _sf24.clause(30.98, -103.74, "08429000").startswith("; this spring's own USGS daily discharge record: 640 daily means 1931-12-01 to 1933-08-31")
           and "; the nearest spring with a USGS daily discharge record is Comal Spgs" in (_slg.springs_line({"location.lat": 29.72, "location.lon": -98.10}) or "")
           and (_slg.springs_line({"location.lat": 35.2, "location.lon": -101.8}) or "").endswith("a statement about the register, not about water here"),
           f"  the springs line: a New Braunfels point gets Comal Springs' record with the last complete water year against the record's median; a Balmorhea point whose nearest registered spring IS the gauged one gets 'this spring's own'; Amarillo gets nothing: {_sfc[:120]}")
-    _sft = {"variable": {"variableCode": [{"value": "00060"}], "options": {"option": [{"value": "Mean", "optionCode": "00003"}]}, "noDataValue": -999999.0},
-            "values": [{"value": [{"value": "10.0", "qualifiers": ["A"], "dateTime": "2019-09-29T00:00:00.000"}, {"value": "12.0", "qualifiers": ["A", "e"], "dateTime": "2019-09-30T00:00:00.000"},
-                                  {"value": "0", "qualifiers": ["A"], "dateTime": "2019-10-01T00:00:00.000"}, {"value": "-999999", "qualifiers": ["A"], "dateTime": "2019-10-02T00:00:00.000"}],
-                        "method": [{"methodID": 1}]},
-                       {"value": [{"value": "0", "qualifiers": ["A"], "dateTime": "2019-10-01T00:00:00.000"}, {"value": "3.5", "qualifiers": ["P"], "dateTime": "2019-10-03T00:00:00.000"}], "method": [{"methodID": 2}]}]}
-    _sff = _bsf24.fold(_sft)
+    def _sfv(d, v, ts="S1", ap="Approved", q=None, unit="ft^3/s"):
+        return {"properties": {"time": d, "value": v, "unit_of_measure": unit, "approval_status": ap, "qualifier": q, "time_series_id": ts}}
+    _sfrec = _bsf24.records([_sfv("2019-10-03", "3.5", "S2", "Provisional"), _sfv("2019-09-29", "10.0"), _sfv("2019-09-30", "12.0", q=["ESTIMATED"]), _sfv("2019-10-01", "0"), _sfv("2019-10-02", None),
+                             _sfv("2019-10-01", "0", "S2")], ["S1", "S2"])
+    _sff = _bsf24.fold(_sfrec)
     check(_sff["daily"]["dates"] == ["2019-09-29", "2019-09-30", "2019-10-01", "2019-10-03"] and _sff["daily"]["q"] == ["A", "eA", "A", "P"] and _sff["series"]["duplicate_days_dropped"] == 1
           and [w["wy"] for w in _sff["water_years"]] == [2019, 2020] and _sff["water_years"][0]["mean_cfs"] == 11.0 and all(w["complete"] is False for w in _sff["water_years"])
           and _sff["series"]["zero_days"] == 1 and _sff["series"]["first_zero"] == "2019-10-01" and _sff["series"]["latest"] == {"date": "2019-10-03", "cfs": 3.5, "status": "provisional", "estimated": False}
           and _sff["series"]["estimated_days"] == 1 and [m["complete"] for m in _sff["months"]] == [False, False] and _sff["series"]["min"] == {"cfs": 0.0, "date": "2019-10-01"} and _sff["series"]["complete_water_years"] == 0,
-          "  fold() on fixture blocks: a second method block appended, a day published twice kept once, USGS's no-data sentinel dropped (an absent day, not a zero), the water year turns on October 1, e/A/P qualifiers kept per day, a zero counted as a day of no flow, nothing complete from four days")
-    _sfcat = _bsf24.catalog("# c\nagency_cd\tsite_no\tstation_nm\tsite_tp_cd\tdec_lat_va\tdec_long_va\tcoord_acy_cd\tdec_coord_datum_cd\talt_va\talt_acy_va\talt_datum_cd\thuc_cd\tdata_type_cd\tparm_cd\tstat_cd\tts_id\tloc_web_ds\tmedium_grp_cd\tparm_grp_cd\tsrs_id\taccess_cd\tbegin_date\tend_date\tcount_nu\n5s\t15s\n"
-                            "USGS\t08000000\tTest Spg\tSP\t30.0\t-98.0\tS\tNAD83\t 600\t1\tNAVD88\t12100203\tdv\t00060\t00003\t1\t\twat\tPHY\t1\t0\t2001-01-01\t2002-01-01\t366\n"
-                            "USGS\t08000000\tTest Spg\tSP\t30.0\t-98.0\tS\tNAD83\t 600\t1\tNAVD88\t12100203\tuv\t00060\t00011\t2\t\twat\tPHY\t1\t0\t2001-01-01\t2002-01-01\t9\n")
-    check(list(_sfcat) == ["08000000"] and _sfcat["08000000"]["alt_ft"] == 600.0 and _sfcat["08000000"]["series"] == [{"parm": "00060", "stat": "00003", "begin": "2001-01-01", "end": "2002-01-01", "count": 366}],
-          "  catalog() keeps the daily-value series only, with the site's altitude and the series' window and count")
+          "  records() and fold() on fixture features: the site's second daily-mean series read after the first, a day it repeats kept once, a day with no value dropped (an absent day, not a zero), the water year turns on October 1, USGS's approval and ESTIMATED qualifier kept per day as A/P/e, a zero counted as a day of no flow, nothing complete from four days")
+    try:
+        _bsf24.records([_sfv("2019-10-01", "1", unit="gal/min")], ["S1"])
+        _sfu = False
+    except ValueError:
+        _sfu = True
+    check(_sfu, "  a daily value in another unit is refused, never converted")
+    _SFRAW = tempfile.mkdtemp(); _sfraw0 = _bsf24.RAW; _bsf24.RAW = _SFRAW
+    def _sfw(name, obj):
+        with _gz24.open(os.path.join(_SFRAW, name), "wt", encoding="utf-8") as fh:
+            json.dump(obj, fh)
+    _sfw("latest_daily_sp.json.gz", [{"properties": {"monitoring_location_id": "USGS-08000000"}}, {"properties": {"monitoring_location_id": "USGS-08000000"}}, {"properties": {"monitoring_location_id": "TX003-9"}}])
+    for _no, _tp in (("08000000", "SP"), ("08170000", "ST"), ("08456310", "ST")):
+        _sfw(f"site_{_no}.json.gz", {"id": f"USGS-{_no}", "properties": {"monitoring_location_name": f"Test Spg {_no}", "site_type_code": _tp, "altitude": 600.0, "vertical_datum": "NAVD88", "hydrologic_unit_code": "121002030101"},
+                                     "geometry": {"type": "Point", "coordinates": [-98.0, 30.0]}})
+        _sfw(f"series_{_no}.json.gz", [{"properties": {"id": "D1", "parameter_code": "00060", "statistic_id": "00003", "computation_period_identifier": "Daily", "computation_identifier": "Mean", "begin": "2001-01-01T06:00:00+00:00", "end": "2002-01-01T06:00:00+00:00"}},
+                                       {"properties": {"id": "U1", "parameter_code": "00060", "statistic_id": "00011", "computation_period_identifier": "Points", "computation_identifier": "Instantaneous", "begin": "2001-01-01T06:00:00+00:00", "end": "2002-01-01T06:00:00+00:00"}},
+                                       {"properties": {"id": "X1", "parameter_code": "00060", "statistic_id": "00001", "computation_period_identifier": "Daily", "computation_identifier": "Max", "begin": "2001-01-01T06:00:00+00:00", "end": "2002-01-01T06:00:00+00:00"}}])
+    _sfcat, _sfn = _bsf24.catalog(False)
+    _bsf24.RAW = _sfraw0
+    check(_sfn == 1 and list(_sfcat) == ["08000000", "08170000", "08456310"] and _sfcat["08000000"]["alt_ft"] == 600.0 and _sfcat["08000000"]["huc"] == "12100203" and _sfcat["08170000"]["site_type"] == "ST"
+          and [(x["stat"], x["name"], x["begin"], x["end"], x["count"]) for x in _sfcat["08000000"]["series"]] == [("00001", "Maximum", "2001-01-01", "2002-01-01", None), ("00003", "Mean", "2001-01-01", "2002-01-01", None)],
+          f"  catalog() keeps the daily series only (a continuous one is not), each with its window and USGS's statistic named as before, the day count unpublished; the SP sites latest-daily names (USGS's own) and the two stream-typed spring gauges ({_sfcat.get('08000000', {}).get('series')})")
+    _thaw()
     # Batch 25: Cow Creek GCD's own publications — its Kendall County rainfall table and its annual report's pumped-versus-permitted figures.
     import districtrainfall as _drf
     import build_district_rainfall as _bdr
@@ -11139,7 +11300,7 @@ if os.path.exists(_dlh):
     check("; no USGS field measurement at this spring; the nearest spring USGS has measured is RJ-69-07-201 (site 295939099101801, Kerr County), 4.1 mi away: one field measurement, 0.03 cfs on 1966-09-15 (estimated) — a single visit; 18 other measured springs within 10 mi" in _smkl
           and "whether it flows today is unread, though the visits above say what USGS found when it came, and it says nothing about water under this parcel" in _smkl and _smkl.index("nearest spring USGS has measured") < _smkl.index(" — a registered point")
           and "; USGS's own visits to this spring: 700 field measurements" in _smbl and _smbl.index("USGS's own visits") < _smbl.index(" — a registered point") < _smbl.index("this spring's own USGS daily discharge record")
-          and "though the record above says what it has done" in _smbl and _slg.LINES["springs"]({"location.lat": 35.2, "location.lon": -101.8}) == "no USGS-registered spring within 6 mi of the centroid (NWIS site list, read 2026-09-15) — a statement about the register, not about water here",
+          and "though the record above says what it has done" in _smbl and _slg.LINES["springs"]({"location.lat": 35.2, "location.lon": -101.8}) == f"no USGS-registered spring within 6 mi of the centroid (USGS site list, read {_slg.springs.meta().get('retrieved')}) — a statement about the register, not about water here",
           "  the springs line: a Kerrville point's registered spring has no reading, so the nearest measured spring (a single 1966 visit) is named before the closing sentence, which now says the visits speak; Barton's visits sit between its day-of-year record and its daily record; Amarillo's line is unchanged")
     # Batch 32 fixtures: the local-date rule, a fold with a repeated id, a zero under its procedure, a negative and an impossible value flagged, a provisional reading, another unit refused, the renderer's words.
     check(_bsm.local_when("1986-07-17T05:00:00+00:00", "America/Chicago") == ("1986-07-17", None) and _bsm.local_when("1947-06-05T06:00:00+00:00", "America/Chicago") == ("1947-06-05", None)
@@ -11188,7 +11349,7 @@ if os.path.exists(_dlh):
     _gcm, _gcS, _gcR = _gcs["meta"], _gcs["sites"], _gcr["sites"]
     _gcby = {x["no"]: x for x in _gcS}
     _gcc = _gcm["counts"]
-    _gcflow = {g["no"] for g in json.load(open(os.path.join(_REPO, "data", "water", "gauges.json"), encoding="utf-8"))["gauges"] if g.get("flow")}
+    _gcflow = {g["no"] for g in json.load(open(_frozen("gauges.json"), encoding="utf-8"))["gauges"] if g.get("flow")}      # the gauge store the frozen copy was built on
     _gcfs = json.load(open(os.path.join(_REPO, "data", "water", "flow_stats.json"), encoding="utf-8"))["sites"]
     check(_gcc["gauges"] == len(_gcS) == len(_gcR) == 549 and {x["no"] for x in _gcS} == _gcflow and [x["no"] for x in _gcS] == sorted(_gcflow) and [x["no"] for x in _gcR] == [x["no"] for x in _gcS]
           and _gcc["with_a_daily_value_this_water_year"] == sum(1 for x in _gcS if x["latest"]) == 512 and _gcc["latest_within_7_days"] == sum(1 for x in _gcS if x["latest"] and x["latest"]["days_before_retrieval"] <= 7) == 510
@@ -11227,7 +11388,7 @@ if os.path.exists(_dlh):
           and _gcd.clause("00000000") == "" and _gcd.clause(None) == "",
           "  the clause: Kerrville's latest day, class, percentiles, 30-day and water-year figures in the line's words; a silent gauge's last value; a much-below-normal day under the 10th, and one under the 5th; a day whose 10th percentile USGS never published says so; above normal above the 75th; an unknown site is silent")
     _gcgl = _slg.LINES["gauge"]({"location.lat": 30.05, "location.lon": -99.15, "parcel.stream_name": "Guadalupe River"}) or ""
-    check("day-of-year discharge statistics for the gauge" in _gcgl and _gcgl.index("day-of-year discharge statistics") < _gcgl.index("; the latest daily mean at the gauge 85.2 cfs on 29 October 2026") < _gcgl.index("(USGS NWIS, read ") < _gcgl.index("NWS flood stages"),
+    check("day-of-year discharge statistics for the gauge" in _gcgl and _gcgl.index("day-of-year discharge statistics") < _gcgl.index("; the latest daily mean at the gauge 85.2 cfs on 29 October 2026") < _gcgl.index("(USGS Water Data, read ") < _gcgl.index("NWS flood stages"),
           "  the gauge line: the latest day follows the day-of-year statistics and precedes the line's own source note and the NWS stages")
     # Batch 33 fixtures: WaterWatch's classes at the boundaries and with an unpublished 10th, the percentile table's series choice, a daily fold with a repeated date and a second series, a refused unit, the summary on synthetic days.
     _gcday = {"p05": 1.0, "p10": 2.0, "p25": 4.0, "p50": 6.0, "p75": 8.0, "p95": 20.0}
@@ -12902,6 +13063,43 @@ check(_lr == [{"site": "GREEN VALLEY SUD", "pwsid": "TX0940020", "doc_id": "5002
 _pr = _bpr.pending_report("<tr><td>ALEDO HEIGHTS SUBDIVISION</td><td>1840232</td><td>P-08242026-193</td><td>ERIC SMITH</td><td>(512)239-2288</td><td>08/24/2026</td><td>Oct 23, 2026</td></tr>")
 check(_pr == [{"system": "ALEDO HEIGHTS SUBDIVISION", "pwsid": "TX1840232", "log": "P-08242026-193", "reviewer": "ERIC SMITH", "received": "2026-08-24", "estimated_review": "Oct 23, 2026"}],
       "a plan waiting for review is read with its PWS ID, log number and dates")
+# Round 6, step 53: an incremental refresh fetches a document page only when the document is new, changed in the listing,
+# still open, or in this month's twelfth of the yearly re-read; the rest are carried from the store with the day they were read.
+_o53 = {"doc_id": "500268", "site": "GREEN VALLEY SUD", "pwsid": "TX0940020", "received": "2026-06-17", "final_action": "2026-06-24", "document_status": "Review Completed"}
+_r53 = {"site": "GREEN VALLEY SUD", "pwsid": "TX0940020", "doc_id": "500268", "received": "06/17/2026", "final_action": "06/24/2026"}
+check(_bpr.settled(_o53, _r53, _dt.date(2026, 11, 2)) and not _bpr.settled(_o53, _r53, _dt.date(2026, 12, 2))
+      and not _bpr.settled({**_o53, "final_action": None, "document_status": "Plans Picked up for Review"}, {**_r53, "final_action": ""}, _dt.date(2026, 11, 2))
+      and not _bpr.settled(_o53, {**_r53, "final_action": "07/01/2026"}, _dt.date(2026, 11, 2)) and not _bpr.settled(_o53, {**_r53, "site": "GREEN VALLEY S U D"}, _dt.date(2026, 11, 2)),
+      "a closed document the listing shows unchanged is settled, except in the month its id falls on (500268 % 12 = 0: December); an open one, or one whose final action or site changed, is read again")
+_d53 = _tfsw.mkdtemp()
+_raw53, _get53, _tg53 = _bpr.RAW, _bpr._get, _bpr.targets
+_bpr.RAW = os.path.join(_d53, "raw")
+_calls53 = []
+_list53 = ('<tr><td></td><td>GREEN VALLEY SUD</td><td>PWS ID 0940020</td><td></td><td>500268</td><td>06/17/2026</td><td>06/24/2026</td></tr>'
+           '<tr><td></td><td>GREEN VALLEY SUD</td><td>PWS ID 0940020</td><td></td><td>500301</td><td>10/20/2026</td><td></td></tr>')
+def _fake53(url, data=None, tries=3):
+    _calls53.append(url)
+    if "ListDocumentsByType" in url:
+        return _list53
+    if "DetailDocuments" in url:
+        return "<table><tr><td>LOG-NUM:</td><td>P-10202026-001</td></tr><tr><td>DESCRIPTION:</td><td>0.5 MG GST</td></tr><tr><td>Document Status:</td><td>Plans Not Picked Up</td></tr></table>"
+    return ""
+_bpr._get, _bpr.targets = _fake53, (lambda: {"TX0940020": "GREEN VALLEY SUD"})
+_out53 = os.path.join(_d53, "plan_reviews.json")
+with open(_out53, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"version": _bpr.VERSION, "retrieved": "2026-10-30"}, "by_pws": {"TX0940020": {"documents": [{**_o53, "log": "P-1", "description": "1 MG ELEV TANK"}]}}}, fh)
+try:
+    _m53 = _bpr.build(True, _out53)
+finally:
+    _bpr.RAW, _bpr._get, _bpr.targets = _raw53, _get53, _tg53
+_s53 = json.load(open(_out53, encoding="utf-8"))["by_pws"]["TX0940020"]["documents"]
+_carried53 = next(x for x in _s53 if x["doc_id"] == "500268"); _new53 = next(x for x in _s53 if x["doc_id"] == "500301")
+_month53 = _dt.date.today().month % 12
+check((_m53["documents_carried"], _m53["documents_read"]) == ((1, 1) if _month53 != 0 else (0, 2))
+      and sum(1 for u in _calls53 if "DetailDocuments" in u) == (1 if _month53 != 0 else 2) and any("ID=500301" in u for u in _calls53)
+      and (_month53 == 0 or (_carried53["read"] == "2026-10-30" and _carried53["description"] == "1 MG ELEV TANK"))
+      and _new53["read"] == _dt.date.today().isoformat() and _new53["description"] == "0.5 MG GST" and _new53["document_status"] == "Plans Not Picked Up",
+      f"an incremental build reads the listing, fetches only the new document and carries the settled one with the day it was read ({_m53['documents_read']} read, {_m53['documents_carried']} carried)")
 _pt = _tfsw.mkdtemp()
 _pstore = {"meta": {"retrieved": "2026-09-30", "pending_report_date": "2026-09-29"}, "by_pws": {
     "TX9990041": {"name_used": "FIXTURE SUD", "chains": 2, "chain_members": [["2", "1"]], "first_received": "2010-10-04", "last_received": "2026-06-17",
@@ -20850,12 +21048,15 @@ check(not _badpct, f"no percentage is quoted against a median below the floor ({
 _withheld = [g for g in _gfit if g["flow"]["trend"].get("pct_withheld_small_flow")]
 check(_withheld, f"  and the small-flow gauges are marked as withheld rather than dropped ({len(_withheld)})")
 
-# THE THREE THINGS THE CLAUSE MUST SAY.
-_ped = next((g for g in _gall if g["no"] == "08153500"), None)
+# THE THREE THINGS THE CLAUSE MUST SAY, at a gauge whose fall is detectable. It was the Pedernales near Johnson City
+# (08153500) until 2026-10-31; on water years in place of the retired service's calendar years its fall no longer clears
+# the false-discovery rate (q 0.126 against 0.046), so the gauge is the first detectably falling one the store holds.
+_ped = next((g for g in _gall if ((g.get("flow") or {}).get("trend") or {}).get("detectable") and g["flow"]["trend"]["sen_cfs_yr"] < 0), None)
+check(_ped is not None, "the gauge store holds a detectably falling gauge")
 if _ped:
     _pc = _ga.trend_clause(_ped)
     check("falling" in _pc and "Sen's slope" in _pc and "Mann-Kendall" in _pc,
-          "the Pedernales clause names the direction, the slope and the test")
+          f"a detectably falling gauge's clause names the direction, the slope and the test ({_ped['no']} {_ped['name']})")
     check("regulation is not distinguished" in _pc,
           "  and says regulation is not distinguished, because USGS publishes no flag")
     check("annual mean of daily means" in _pc and "base flow" in _pc,

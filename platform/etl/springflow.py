@@ -119,4 +119,4 @@ def clause(lat, lon, registered_no=None) -> str:
                     + (f" (latest {_cfs(ol['cfs'])}, {ol['status']})" if ol else "") + " — a different point, not merged with this one")
     return (f"; {head}: " + "; ".join(bits)
             + " — a gauged spring's discharge is regional evidence of the aquifer's condition, not water at this parcel, not a yield, not a recharge estimate and not an entitlement"
-            + f" (NWIS daily values, read {m_.get('retrieved') or 'undated'})")
+            + f" (USGS daily values, read {m_.get('retrieved') or 'undated'})")

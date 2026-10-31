@@ -1403,7 +1403,7 @@ branch and opens the pull request, and the issue is closed once a run passes.
 |---|---|---|
 | `conditions` | drought, reservoirs, gauge conditions | weekly, Friday, after the Thursday drought map |
 | `pws` | PWS restrictions | the 1st and the 15th |
-| `plan-reviews` | TCEQ's plan reviews | monthly, the 2nd (about 37 minutes, every document fetched again) |
+| `plan-reviews` | TCEQ's plan reviews | monthly, the 2nd (about 37 minutes, every document fetched again; incremental since round 6, step 53, below) |
 | `levels` | the recorder wells and reservoir history | monthly, the 4th |
 | `climate` | the climate-division series and GHCN | monthly, the 10th |
 | `npdes` | `npdes_permits.json` | monthly, the 24th |
@@ -1730,6 +1730,174 @@ columns are sent, reply_due, reply_received, reply_kind, fee_quoted and notes.
 **Next:** Ethan tells Claude Code the dates he sends, and they go in the log and the request queue. On or after
 2026-11-20, if the first replies raise no problem, the other 24 frac questions are readied the same way.
 
+## Round 6, step 52: off USGS WaterServices (2026-10-31)
+
+**Why.** USGS retires its legacy WaterServices (`waterservices.usgs.gov`: the site, statistics and daily-values services)
+in the first quarter of 2027, and slows them and takes them down for planned outages from November 2026. That is USGS's
+notice as a search found it on 2026-10-31; its blog page refused this reader with a 403, which was not retried.
+
+**What moved.** Four builders now read USGS's Water Data APIs through one client, `platform/bulk/usgs_waterdata.py`:
+- the OGC API (`api.waterdata.usgs.gov/ogcapi/v1`): monitoring-locations, latest-continuous, latest-daily,
+  time-series-metadata and daily;
+- the Statistics API (`api.waterdata.usgs.gov/statistics/v0`, in beta): observationIntervals for water-year means. Its
+  observationNormals (the day-of-year statistics) are in the client for the stores still to move.
+
+The client keeps round 6's network rule. A reset, a timeout, a 429 or a server error is retried three times at most. A
+403 or 407 is raised at once and never retried. A body short of its length, or one that is not JSON, fails the request.
+A statistics request names ten sites or series: one naming fifty (a 2.6 kB address) was refused with a 403 on
+2026-10-31 and not retried, while ten answer in about three seconds.
+
+| Builder | Store | Read until 2026-10-31 | Reads now |
+|---|---|---|---|
+| `build_springs.py` | `springs.json` (springs-2) | NWIS site service, type SP | monitoring-locations, type SP |
+| `build_spring_flow.py` | `spring_flow.json.gz` (spring-flow-2) | NWIS site and daily-values services | latest-daily, time-series-metadata, daily |
+| `build_gauges.py` | `gauges.json` (gauges-2) | NWIS site service (type ST, active) and the statistics service's annual report | latest-continuous and monitoring-locations (stream, canal, ditch and tidal-stream sites with a continuous value in the last 183 days), and the Statistics API's water-year means |
+| `build_gauge_conditions.py` | `gauge_conditions*.json.gz` (gauge-conditions-2) | the OGC API's daily collection, and the statistics service's percentiles | the same collection on the API's v1 path (same schema), and the statistics service's percentiles, still (below) |
+
+New: `build_usgs_statistics_periods.py` → `data/water/usgs_statistics_periods.json`.
+
+**Two findings.**
+1. *The annual means were calendar years.* The retired annual report, asked without `statYearType`, returns calendar
+   years, and `build_gauges.py` stored them as water years. They are water years now.
+   - At the Guadalupe at Comfort (08167000), 1940–2025, the median is 175.3 cfs by calendar year, as the old store held
+     it, and 164.0 by water year.
+   - Across the 540 gauges both builds give a flow record, the median moved by a median 6.7% (90th percentile 29.4%);
+     13 did not move.
+2. *The service's statistics stand on a statistics period, not on the whole record.* At a regulated river USGS starts
+   the period once the dam closed:
+   - water year 1965 on the Canadian near Canadian (07228000), below Lake Meredith;
+   - 1992 on the South Sulphur near Cooper (07342500), below Cooper Lake;
+   - 1960 on the Red near Burkburnett (07308500).
+
+   The Statistics API computes over a site's whole approved record and publishes no period: time-series-metadata's
+   `statistics_begin` is empty, and the normals' start and end dates are days of the year. So:
+   - `usgs_statistics_periods.json` keeps the period for 564 sites, from `flow_stats.json` as the service built it on
+     2026-09-16; its builder refuses any other source. `build_gauges.py` counts a gauge's water years from it, in the
+     series running latest, as the service did;
+   - the day-of-year statistics (`flow_stats.json`, and gauge_conditions' percentiles) would change at every regulated
+     river if they moved now, so they stay on the service (below).
+
+**Each moved store against its last build.**
+- *`springs.json`* (2026-09-15 → 2026-10-31): the same 2,149 springs, with the same site numbers, names, county codes,
+  aquifer codes and altitudes.
+  - Coordinates agree within a ten-millionth of a degree: the API gives full precision where the service rounded.
+  - The hydrologic unit: the service gave 36 sites a 12-digit unit. The store now keeps the 8-digit unit for every
+    site, with the 12-digit one beside it (2,088 sites).
+- *`spring_flow.json.gz`* (2026-09-22 → 2026-10-31): the same 17 sites; 158,571 days before, 158,877 now.
+  - On the 158,538 days both hold: 158,155 identical in value and qualifier; 335 the same value, with USGS's approval
+    moved on (P→A 166, eP→eA 167, eP→P 2); 48 values revised by USGS.
+  - 33 days only the old build holds: Comal 16, San Marcos 9, Giffin 6, San Solomon 2 (21 estimated and approved, 6
+    approved, 6 estimated and provisional). The API's daily collection does not serve them. Asked for directly, it gives
+    Comal's 2018-07-06 and 07-10 but not the days between, and San Solomon's 2026-04-05 and 04-08 but not 04-06 or
+    04-07.
+  - 339 days only the new build holds: 336 after the old build's last day; Comal and San Marcos on 2026-09-21; and San
+    Solomon on 1965-09-30.
+- *`gauges.json`* (2026-09-18 → 2026-10-31): 804 sites → 793; 549 with flow → 545.
+  - *11 left the active list.* 8 have no continuous value in the last 183 days, USGS's own test (07311600's last is
+    from 2010). The other 3 are the LCRA-named Colorado River sites 08161400, 08161500 and 08161950, which
+    monitoring-locations does not hold as USGS sites. Six of the 11 had a flow record: 07312700, 08061750, 08080505,
+    08098300, 08178700 and 08184050.
+  - *3 lost their flow record:* 08061480, 08105872 and 08097000. The service's annual report holds 8, 11 and 16 years
+    for them (re-read 2026-10-31); the Statistics API holds no water-year mean.
+  - *5 gained one:* 08061551, 07344210, 08106350, 08020450 and 08074000. The Statistics API holds their water-year
+    means; the service's annual report holds none (re-read 2026-10-31).
+  - *Years per gauge:* 374 more, 153 the same, 13 fewer.
+    - 10 of the 13 lost one year at the record's start: a calendar year that is not a complete water year.
+    - 2 are fixes. The old build pooled a site's series, so a year counted once for each series. The GBRA Calhoun
+      Canal (08188590), with three series, had 25 "years" over 2017–2025 and has 9. Buffalo Bayou near Addicks
+      (08073500) had 82 over 1946–2025 and has 78.
+    - 1 is an API gap: San Miguel Creek near Tilden (08206700). Its daily mean series runs 1964–2026, but the
+      Statistics API holds that series' water-year means for 1965 and 2026 only, and 2026 is not complete. The site's
+      daily maximum and minimum series hold 23 complete water years, and the service held 33 calendar years.
+      `build_gauges.py` now marks a gauge whose maximum and minimum hold more than twice the mean's complete water years
+      (`api_intervals_incomplete`). It fits no trend there, and the gauge line gives no annual-mean figure, saying the
+      gap is the API's. San Miguel Creek is the only one.
+  - *Trend:* fitted at 341 gauges over 1996–2026 (345 over 1995–2025 before), 15 of them detectable, 13 falling and 2
+    rising (19 before: 17 and 2). The window moves with the latest complete water year.
+- *gauge_conditions* (2026-10-30 → 2026-10-31, read live): it follows the gauge store, so 549 sites → 545.
+  - Daily means on the days both builds hold: 14,578 identical, 83 revised by USGS; 2 days only in each build.
+  - The percentile tables came from the same service both times. They are identical on 197,291 site-days. 347 differ,
+    at five sites (08084000, 08157560, 08154700, 08041700, 08159105), where USGS recomputed between the two reads with
+    one more year behind the day (96 to 97 at 08084000).
+  - The five gauges new to the flow set got their tables by the same series rule: none is missing, and 540 match
+    `flow_stats.json`'s series. 510 are classed (509 before).
+
+**What still calls WaterServices, and when it moves.**
+- `build_flow_stats.py`: the site service (Texas spring sites holding data) and the statistics service (day-of-year
+  statistics). They move together, because the site list only feeds the statistics call.
+- `build_gauge_conditions.py`: the statistics service's day-of-year percentiles.
+
+Both move to the Statistics API's observationNormals **by 2027-01-15**, or sooner if that API publishes the statistics
+period, with a comparison like this one. Until then:
+- `flow_stats.json` (built 2026-09-16, rechecked yearly) needs no rebuild before USGS takes the service down;
+- the weekly conditions refresh asks the service for the percentiles. When the service does not answer, the refresh
+  carries the previous build's tables and says so in the store's meta (`percentiles`), rather than failing the run or
+  dropping the classes;
+- `gaugeconditions.py` can now name a 90th percentile, which the Statistics API publishes and the service does not.
+
+Nothing else in the repository calls WaterServices or NWISWeb. The springs line already named its aquifer codes from
+the OGC API's aquifer-codes collection (`usgs_aquifer_codes.json`). `test_etl.py` and `build_usgs_statistics_periods.py`
+name the service only as a fixture's source address and as the address a check looks for.
+
+**Frozen copies.** None was changed and two were added. The ETL suite pinned figures in `gauges.json` and
+`spring_flow.json.gz`, which the move rewrote, so those checks read copies of the stores as committed before the move:
+`platform/etl/frozen/gauges.json` and `spring_flow.json.gz`. gauge_conditions' format did not change, so its copy
+stands.
+
+**Golden rows.** None changed. The golden set's fifteen oilfield rows read none of the moved stores, and
+`goldenparcels.py --check` holds all 120 rows as checked by hand. The gauge, springs and spring-flow lines are not golden
+rows. Their source labels now name what they read: "USGS Water Data", "USGS site list" and "USGS daily values" in place
+of "NWIS".
+
+**Bookkeeping.**
+- `freshness.yaml`: the four sources, `usgs_statistics_periods.json` as a one-off, and `flow_stats.json`'s move date.
+- `gaps.yaml`: the new store, and gauge_conditions' and the trend's counts.
+- `data-rights.md`: five rows updated and one added. `RUN.md`: the five builders, and the new one.
+- `site-fields.md`: the gauge line's docstring names the periods' builder.
+- `water-coverage.md` and `water-evidence.md`: dated notes.
+- The frac and orphan lines' docstrings now name `build_rrc_api_locations.py` rather than its store. The gaps page counts
+  a file named anywhere in a render module as read, so it had dropped that store from "stores no module reads" when
+  step 44 named it there; both builder-only stores are listed again.
+
+## Round 6, step 53: fewer minutes (2026-10-31)
+
+**Plan reviews, read incrementally.**
+- *Before.* A runner holds no raw cache, so each monthly run fetched every document page again: about 950 requests and
+  37 minutes on 2026-10-30.
+- *Why a narrower read is safe.* Between the 2026-09-30 and 2026-10-30 builds, which read every document, 7 documents
+  were added. The only 4 that changed were open ones getting their final action; none of the 909 closed ones changed.
+- *Now* (`build_plan_reviews.py`):
+  - every listing page (27) and the pending report are read, because they are the only places a new or changed
+    document shows;
+  - a document page is fetched only when the document is new, its listing row (site, received date, final action)
+    differs from the store's, it is still open, or its id falls in this month's twelfth of a yearly re-read;
+  - every other document is carried from the store, with the day its page was read (`read`, new on each document);
+  - `--full` reads them all.
+  - Tests: `settled` on fixture rows, and a fixture build that fetches only the new document and carries the other.
+- *Re-measured on 2026-10-31, with an empty cache as a runner has it:* 114 requests (27 listing pages, the report, and 86
+  documents: the 11 open ones and this month's twelfth) and 834 documents carried, in 644 s.
+  - TCEQ answered slowly today, 5.6 s a request against 2.3 s in the 37-minute run. At that speed this run takes about
+    4.4 minutes.
+  - The one document that had changed since 2026-10-30 (503889, closed that day) was among those read.
+  - The store holds the same 920 documents, and 10 pending for these systems (11 before).
+
+**The checkout was already blobless.** Run 1's log shows actions/checkout@v4 fetching with `--filter=blob:none
+--depth=1`: it applies the blobless filter whenever sparse-checkout is set.
+- So the checkout step's 37 s are the blobs of the 1,387 files under the sparse paths, 775 MB: `data/water` 490,
+  `data/overlays` 158 and `platform` 106 (42 of it `platform/app`, which no refresh reads).
+- Narrowing the paths would save 6% at most. The freshness page, the county coverage and the golden check read nearly
+  every store under `data/water` and the overlays. Not changed.
+- The next lever, not tried: restoring a cached copy of the repository's objects before the checkout, so a run fetches
+  only what changed. It costs a cache save, so it pays only if the cache is saved weekly, not on every run.
+- Run 1 also missed the Python cache (14 s of installing), and could not save it: the cache is saved only when a job
+  passes. The first passing run saves it.
+
+**The daily earthquake run** is re-measured from today's 11:17 UTC run, below.
+
+**The monthly estimate.** The plan-review job now bills about 6 minutes at the earlier speed and 13 at today's, against
+39. That makes about 222 to 229 minutes a month in all, against 255; the daily earthquakes are 90 of them, at 3 billed
+minutes a day.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -1750,6 +1918,8 @@ columns are sent, reply_due, reply_received, reply_kind, fee_quoted and notes.
   is dispatched once and its minutes recorded; until then, step 41's by-hand dates stand. RRC's inactive-well list goes
   to Ethan's computer with the other RRC queries (step 47.4), as do the 23 FracFocus jobs and 197 orphan wells that
   RRC's public map gives no position (step 47.5).
+- **USGS's statistics service** (round 6, step 52): `build_flow_stats.py` and gauge_conditions' percentiles move to the
+  Statistics API by 2027-01-15, or sooner if it publishes the statistics period.
 - **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud
   dates are built, and says so in its own not-held line.
 

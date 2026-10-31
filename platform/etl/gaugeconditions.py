@@ -90,7 +90,7 @@ def clause(no) -> str:
             where = f"above the 95th percentile ({_cfs(p['p95'])})"
         else:
             lo, hi = (lt.get("between") or [None, None])[:2]
-            names = {"p10": "10th", "p25": "25th", "p75": "75th"}
+            names = {"p10": "10th", "p25": "25th", "p75": "75th", "p90": "90th"}
             if lo and hi:
                 where = f"between the {names[lo]} ({_cfs(p[lo])}) and {names[hi]} ({_cfs(p[hi])}) percentiles"
             elif hi:

@@ -1732,15 +1732,16 @@ columns are sent, reply_due, reply_received, reply_kind, fee_quoted and notes.
 
 ## Round 6, step 51: the refreshes, waiting on the Actions setting (2026-10-31)
 
-**The setting is not shown to be on.**
-- The refresh workflow has run once: run 1, dispatched by hand on 2026-10-30. It failed at its pull request ("GitHub
-  Actions is not permitted to create or approve pull requests"). Issue #5 has had no comment since.
-- The first scheduled run, earthquakes at 11:17 UTC on 2026-10-31, did not start. At 15:46 UTC GitHub listed no run but
-  run 1.
-  - The workflow is active, on `main`, the repository's default branch. Ethan's account merged its last change (PR #6).
-  - GitHub says a scheduled run can be delayed, and dropped under heavy load. The daily check-in looks again each day.
-- So no run shows whether the setting is on. Testing it means dispatching a job by hand, which, with the setting off,
-  spends its minutes failing at the same step. That waits for Ethan to say the setting is on.
+**The setting is off, as of 2026-10-31.**
+- Run 1, dispatched by hand on 2026-10-30, failed at its pull request ("GitHub Actions is not permitted to create or
+  approve pull requests").
+- Run 2, the first scheduled run, failed the same way. It is the earthquakes job due at 11:17 UTC on 2026-10-31, and
+  GitHub started it at 16:07 UTC, 4 h 50 min late. (At 15:46 UTC it had listed no run but run 1. GitHub says a scheduled
+  run can be delayed, and dropped under heavy load.)
+  - It did everything up to the pull request: the build, the derived steps, the checks and the push of
+    `refresh/earthquakes`. The golden check flagged the 14 earthquake and disposal-screen rows to re-read, as run 1 did.
+  - Then GitHub refused the pull request, and the workflow added "Failed again" to issue #5.
+- So each run spends its minutes and stops at the same step, until Ethan turns the setting on.
 
 **If it is not on by 2026-11-01** (round 6's decision), the schedules are paused with a workflow-only pull request to
 `main` that keeps `workflow_dispatch`, so failing runs stop billing. They are restored the same way once Ethan says the
@@ -1930,13 +1931,19 @@ of "NWIS".
 - Run 1 also missed the Python cache (14 s of installing), and could not save it: the cache is saved only when a job
   passes. The first passing run saves it.
 
-**The daily earthquake run** is not re-measured yet. Its first scheduled run, at 11:17 UTC on 2026-10-31, did not start
-(step 51), so its figures come from the first scheduled run that does. Until then the estimate below keeps run 1's 3
-billed minutes.
+**The daily earthquake run, re-measured from run 2** (the first scheduled one, 2026-10-31; step 51): 4 min 56 s, which
+GitHub bills as 5 minutes, since it rounds each job up to the minute. Run 1 took 2 min 15 s and billed 3. GitHub's usage
+API reports no billable time for either run, so these are the jobs' own durations.
+- The checkout took 43 s, and the install 15 s: the package cache still misses, because it is saved only when a job
+  passes.
+- The build took 36 s, the county coverage and freshness 30 s, and the checks 13 s.
+- The push of `refresh/earthquakes` took 2 min 30 s, a forced update of the branch run 1 created. Run 1's whole refresh
+  step, its push included, took 74 s. Why this push was slow isn't known yet; the next runs will show whether it
+  repeats, and it is the next thing to cut if it does.
 
 **The monthly estimate.** The plan-review job now bills about 6 minutes at the earlier speed and 13 at today's, against
-39. That makes about 222 to 229 minutes a month in all, against 255; the daily earthquakes are 90 of them, at 3 billed
-minutes a day.
+39. With the daily earthquakes at run 1's 3 billed minutes (90 a month), that makes about 222 to 229 minutes a month in
+all, against 255. At run 2's 5 minutes they are 150 a month, and the total about 282 to 289.
 
 ## Round 6, step 54: a reader for every golden row, and a second completeness check (2026-10-31)
 
@@ -2184,9 +2191,9 @@ account.
   is dispatched once and its minutes recorded; until then, step 41's by-hand dates stand. RRC's inactive-well list goes
   to Ethan's computer with the other RRC queries (step 47.4), as do the 23 FracFocus jobs and 197 orphan wells that
   RRC's public map gives no position (step 47.5).
-- **The refreshes** (round 6, step 51): no run yet shows the Actions setting on, and the first scheduled run did not
-  start. If the setting is not shown on by 2026-11-01, the schedules are paused with a workflow-only pull request to
-  `main` until Ethan says it is, then restored the same way. After that each job runs once, issue #5 closes, the first
+- **The refreshes** (round 6, step 51): the Actions setting is off. Both runs so far, by hand and the first scheduled
+  one, were refused at the pull request. If the setting is not on by 2026-11-01, the schedules are paused with a
+  workflow-only pull request to `main` until Ethan says it is, then restored the same way. After that each job runs once, issue #5 closes, the first
   batch merges, and the weekly merge task shows a batch of its own.
 - **Distances on the ellipsoid** (round 6, step 54), for Ethan to decide: the platform measures on a sphere, which in
   Texas is up to about 30 m out at 5 mi. Two golden rows sit within that of a ring: Reeves's orphan row is one well

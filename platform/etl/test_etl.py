@@ -25247,8 +25247,8 @@ _owchk = _bow.datum_check(_owrec, _owcols, _owspots)
 check(_owchk["matched"] == 4 and _owchk["median_m_moved"] < 2 < 20 < _owchk["median_m_as_listed"],
       f"  the build measures the moved and the listed positions against the Commission's NAD83 bottom spots ({_owchk})")
 _owout = os.path.join(_owd, "orphan_wells.json.gz")
-_owb0 = _bow.BOTTOM_SPOTS
-_bow.BOTTOM_SPOTS = _owspots
+_owb0, _owl0 = _bow.BOTTOM_SPOTS, _bow.RRC_LOCATIONS
+_bow.BOTTOM_SPOTS, _bow.RRC_LOCATIONS = _owspots, os.path.join(_owd, "no_rrc_api_locations.json")
 _owm = _bow.build({"zip": _owzp, "url": "https://example.invalid/orphanwells-test.zip", "page_updated": "2026-10-01"}, _owout)
 _owwellbores([(a, float(y), float(x)) for _d, a, _c, _m, y, x in _owrows if y])
 try:
@@ -25259,10 +25259,36 @@ except SystemExit:
 _bow.BOTTOM_SPOTS = _owb0
 _owstore = json.load(_owgz.open(_owout, "rt", encoding="utf-8"))
 check(_owm["wells"] == 5 and _owm["placed"] == 4 and _owm["unplaced"] == 1 and _owm["by_district"] == {"08": 4, "8A": 1}
-      and set(_owstore) == {"meta", "api", "lat", "lon", "months", "county", "district"} and "NAMEPROBE" not in json.dumps(_owstore)
+      and set(_owstore) == {"meta", "api", "lat", "lon", "placed_by", "months", "county", "district"} and "NAMEPROBE" not in json.dumps(_owstore)
+      and _owstore["placed_by"] == [None] * 5 and _owm["placed_by_api"]["held"] is False
       and _owref and not os.path.exists(os.path.join(_owd, "refused.json.gz")),
       "  the store holds one record a well and nothing of a name, and a list whose positions no longer read as NAD27 is "
       "refused before anything is written")
+# Round 5, step 44: a well the list gives no position is placed at RRC's map position for its API number
+# (rrc_api_locations.json), within a mile of the county the list names or the one its API number codes, and not otherwise.
+_owloc = os.path.join(_owd, "rrc_api_locations.json")
+with open(_owloc, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-10-31"}, "api": ["38999904", "38999905"], "lat": [3182100, 3290000],
+               "lon": [-10393100, -9680000], "from": ["layer1", "layer9"]}, fh)
+_owr1 = _bow.records(_owcols)
+_owp1 = _bow.place_by_api(_owr1, _owloc)
+_owr2 = [dict(r, api="38999905") if r["api"] == "38999904" else r for r in _bow.records(_owcols)]   # Reeves-coded, mapped near Dallas
+_owp2 = _bow.place_by_api(_owr2, _owloc)
+check(_owp1["placed_by_api"] == 1 and _owp1["from"] == {"layer1": 1}
+      and next(r for r in _owr1 if r["api"] == "38999904").get("placed_by") == "rrc_api"
+      and _owp2["placed_by_api"] == 0 and _owp2["outside_its_counties"] == 1
+      and _bow.place_by_api(_bow.records(_owcols), os.path.join(_owd, "none.json"))["held"] is False,
+      "  a well the list gives no position is placed at RRC's map position for its API number within a mile of a county it "
+      f"names, and not otherwise; without the store none is ({_owp1}, {_owp2})")
+_owwellbores([(r["api"], r["lat"], r["lon"]) for r in _owrec if r["lat"] is not None])   # the bottom spots where the moved points lie
+_bow.BOTTOM_SPOTS, _bow.RRC_LOCATIONS = _owspots, _owloc
+_owout2 = os.path.join(_owd, "orphan_wells_placed.json.gz")
+_owm2 = _bow.build({"zip": _owzp, "url": None, "page_updated": "2026-10-01", "fetched": "2026-10-30"}, _owout2)
+_bow.BOTTOM_SPOTS, _bow.RRC_LOCATIONS = _owb0, _owl0
+check(_owm2["placed"] == 5 and _owm2["placed_as_listed"] == 4 and _owm2["unplaced"] == 0 and _owm2["retrieved"] == "2026-10-30"
+      and _owm2["datum_check"]["matched"] == _owm["datum_check"]["matched"],
+      "  the build places it, checks the datum on the listed positions alone, and dates the store by the list's fetch, not the "
+      "rebuild")
 _owpage = ('<p>Excel <a href="/media/abc/orphanwells-09-26.zip">version</a></p><p>This page was last updated on: '
            'Thursday, October 1, 2026</p>')
 check(_bow.find_download(_owpage) == ("https://www.rrc.texas.gov/media/abc/orphanwells-09-26.zip", "2026-10-01"),
@@ -25291,6 +25317,16 @@ check(_owl.startswith("orphan wells: the nearest well on the Railroad Commission
       "  and says the nearest by API number with RRC's count of months, the rings, the county, the list's date and its "
       "definition, and what a listed well is not")
 _owfar = _slg.LINES["orphan_wells"]({"location.lat": 29.95, "location.lon": -98.85, "parcel.county": "Kendall"})
+_oww.PATH = _owout2
+_oww.reload()
+_owl2 = _slg.LINES["orphan_wells"]({"location.lat": 31.82, "location.lon": -103.93, "parcel.county": "Reeves"})
+_oww.PATH = _owout
+_oww.reload()
+check("(API 42-389-99904, its operator's P-5 inactive 80 months by RRC's count, placed at RRC's map position for its API "
+      "number, the list giving none)" in _owl2
+      and "the list places 4 in Reeves County, 1 of them at RRC's map position for their API number, the list giving none" in _owl2
+      and "without a position" not in _owl2,
+      "  a well placed by API number is said to be so, as the nearest and in the county's count")
 check(_owfar.startswith("orphan wells: none of the Railroad Commission's listed orphaned wells lies within 5 mi of the "
                         "centroid in Kendall County; the list places none in Kendall County")
       and _slg.LINES["orphan_wells"]({}) is None,
@@ -25683,7 +25719,8 @@ _ffpj = {"a": {"api10": "4238912347", "county": "Reeves", "lat": 32.02, "lon": -
          "c": {"api10": "4238912354", "county": "Reeves", "lat": 31.80, "lon": -103.90, "off_county_mi": 0.0, "place_conflict": True},
          "d": {"api10": "4238912355", "county": "Reeves", "lat": 32.02, "lon": -102.37, "off_county_mi": 30.0, "place_conflict": None},
          "e": {"api10": "4238912356", "county": "Reeves", "lat": 31.83, "lon": -103.93, "off_county_mi": 0.0, "place_conflict": None}}
-_ffpc, _ffpby, _ffpread = _bff.place_by_api(_ffpj, _ffrrc)
+_ffnone = os.path.join(_ffd, "no_rrc_api_locations.json")       # RRC's viewer store held nowhere here: round 4's rule alone
+_ffpc, _ffpby, _ffpread = _bff.place_by_api(_ffpj, _ffrrc, _ffnone)
 check(_ffpj["a"].get("placed_by") == "rrc_api" and (_ffpj["a"]["lat"], _ffpj["a"]["lon"]) == (31.86, -103.9)
       and (_ffpj["a"]["ff_lat"], _ffpj["a"]["ff_lon"]) == (32.02, -102.37) and _ffpj["a"]["off_county_mi"] == 30.0
       and _ffpj["c"].get("placed_by") == "rrc_api" and _ffpj["c"]["place_conflict"] is True,
@@ -25691,13 +25728,29 @@ check(_ffpj["a"].get("placed_by") == "rrc_api" and (_ffpj["a"]["lat"], _ffpj["a"
       "Commission's location for its API number, with FracFocus's own point and distance kept beside it")
 check(not _ffpj["b"].get("placed_by") and (_ffpj["b"]["lat"], _ffpj["b"]["lon"]) == (32.02, -102.37) and not _ffpj["d"].get("placed_by")
       and not _ffpj["e"].get("placed_by") and (_ffpj["e"]["lat"], _ffpj["e"]["lon"]) == (31.83, -103.93)
-      and dict(_ffpc) == {"placed_by_rrc_location": 2, "rrc_location_outside_too": 1, "no_rrc_location_held": 1}
+      and dict(_ffpc) == {"placed_by_rrc_location": 2, "placed_from_casing_store": 2, "rrc_location_outside_too": 1, "no_rrc_location_held": 1}
       and dict(_ffpby) == {"Reeves": 2} and _ffpread["held"] and _ffpread["wells"] == 4,
       f"  but not where RRC's location lies outside its counties too, or none is held; a job its own point places is left as "
       f"it is, and each outcome is counted ({dict(_ffpc)})")
-_ffdoc2 = _bff.build(_ffz, "2026-11-02", rrc_points=_ffrrc)
+# Round 5, step 44: a job whose well the casing store does not hold is placed from RRC's GIS viewer by API number
+# (rrc_api_locations.json) under the same county rule; where both hold one, the casing store's location stands.
+_ffloc = os.path.join(_ffd, "rrc_api_locations.json")
+with open(_ffloc, "w", encoding="utf-8") as _fh:
+    json.dump({"meta": {"retrieved": "2026-10-31"}, "api": ["38912347", "38912355", "38912357"], "lat": [3100000, 3184000, 3290000],
+               "lon": [-10000000, -10392000, -9680000], "from": ["layer1", "layer9", "layer1"]}, _fh)
+_ffpj2 = {"a": {"api10": "4238912347", "county": "Reeves", "lat": 32.02, "lon": -102.37, "off_county_mi": 30.0, "place_conflict": None},
+          "d": {"api10": "4238912355", "county": "Reeves", "lat": 32.02, "lon": -102.37, "off_county_mi": 30.0, "place_conflict": None},
+          "f": {"api10": "4238912357", "county": "Reeves", "lat": 32.02, "lon": -102.37, "off_county_mi": 30.0, "place_conflict": None}}
+_ffpc2, _ffpby2, _ffpread2 = _bff.place_by_api(_ffpj2, _ffrrc, _ffloc)
+check(_ffpj2["d"].get("placed_by") == "rrc_api" and (_ffpj2["d"]["lat"], _ffpj2["d"]["lon"]) == (31.84, -103.92)
+      and (_ffpj2["a"]["lat"], _ffpj2["a"]["lon"]) == (31.86, -103.9) and not _ffpj2["f"].get("placed_by")
+      and dict(_ffpc2) == {"placed_by_rrc_location": 2, "placed_from_casing_store": 1, "placed_from_viewer": 1, "rrc_location_outside_too": 1}
+      and _ffpread2["viewer_positions"]["held"] and _ffpread2["viewer_positions"]["wells"] == 2,
+      "  a job whose well the casing store lacks is placed from RRC's GIS viewer by API number, under the same county rule; "
+      f"where both hold one the casing store's stands ({dict(_ffpc2)})")
+_ffdoc2 = _bff.build(_ffz, "2026-11-02", rrc_points=_ffrrc, rrc_locations=_ffnone)
 _ffj2 = {j[0]: dict(zip(_ffdoc2["meta"]["fields"], j)) for j in _ffdoc2["jobs"]}
-check(_ffj2["4238912347"]["placed_by"] == "rrc_api" and _ffdoc2["meta"]["placed_by_api"] == {"placed_by_rrc_location": 1}
+check(_ffj2["4238912347"]["placed_by"] == "rrc_api" and _ffdoc2["meta"]["placed_by_api"] == {"placed_by_rrc_location": 1, "placed_from_casing_store": 1}
       and _ffdoc2["meta"]["placed_by_api_by_county"] == {"Reeves": 1} and "placed_by 'rrc_api'" in _ffdoc2["meta"]["placement_rule"]
       and _ffm["placed_by_api"] == {"rrc_locations_not_held": 1} and _ffm["rrc_locations"]["held"] is False,
       "  the build records how many were placed so, by county, and says so when no RRC locations are held")
@@ -26072,19 +26125,29 @@ check(not any(_olpromise.search(w) for w in _olown)
 # assessment units, the outlines of assessed formations, never as the structural basin.
 _olb = {n: lz.get("basin") or {} for n, lz in _olr.items()}
 check(_olb["reeves_orla"].get("basin") == "Delaware Basin" and _olb["martin_stanton"].get("basin") == "Midland Basin"
-      and _olb["reagan_midland_basin"].get("basin") == "Midland Basin" and _olb["pecos_fort_stockton"].get("basin") is None
-      and _olb["kendall_hill_country"].get("basin") is None,
-      "the lens carries a basin label: Orla inside the Delaware Basin's assessment units, Stanton and Reagan inside the Midland "
-      f"Basin's, Fort Stockton and the Hill Country inside neither ({ {n: b.get('basin') for n, b in _olb.items()} })")
+      and _olb["reagan_midland_basin"].get("basin") == "Midland Basin" and _olb["ector_gardendale"].get("basin") == "Midland Basin"
+      and _olb["pecos_fort_stockton"].get("basin") == "Permian Basin Province"
+      and _olb["yoakum_sandy_land"].get("basin") == "Permian Basin Province"
+      and _olb["mcmullen_tilden"].get("basin") == "Eagle Ford" and _olb["kendall_hill_country"].get("basin") is None,
+      "the lens carries a basin label: Orla inside the Delaware Basin's shale units, Gardendale, Stanton and Reagan inside the "
+      "Midland Basin's; Fort Stockton and Yoakum, outside both, inside the Permian Basin Province's 2008 units (round 5); "
+      f"Tilden inside the Eagle Ford's; the Hill Country inside none ({ {n: b.get('basin') for n, b in _olb.items()} })")
 check(all("not the structural basin" in b["label"] or "not the basins" in b["label"] for b in _olb.values())
-      and "does not place the parcel outside either basin" in _olb["pecos_fort_stockton"]["label"]
+      and "does not place the parcel outside any basin" in _olb["kendall_hill_country"]["label"]
+      and "inside 11 of the 33 assessment units USGS drew across the Permian Basin Province (2008)" in _olb["pecos_fort_stockton"]["label"]
+      and "its Eagle Ford Marl Continuous Oil unit" in _olb["mcmullen_tilden"]["label"]
+      and "inside 10 of the 11 assessment units USGS drew for the Delaware Basin's" in _olb["reeves_orla"]["label"]
       and not any(_olpromise.search(b["label"]) for b in _olb.values()),
-      "  and every label says the units outline assessed formations, not the basin; outside them is not outside the basin")
+      "  and every label says the units outline assessed formations, not the basin, the shale releases first and the smallest "
+      "unit named by USGS's own name; outside them is not outside the basin")
 _olaum = json.load(open(os.path.join(_REPO, "data", "overlays", "permian_aus.meta.json"), encoding="utf-8"))
-check(_olaum.get("units") == 17 and [r["units"] for r in _olaum["releases"]] == [6, 11]
-      and all("doi.org/10.5066/" in r["citation"] for r in _olaum["releases"]) and "not the structural basins" in _olaum["is_not"],
-      "  the units are USGS's two releases as published, six for the Midland Basin's Wolfcamp and eleven for the Delaware's, "
-      "each cited by its DOI")
+_olefm = json.load(open(os.path.join(_REPO, "data", "overlays", "eagleford_aus.meta.json"), encoding="utf-8"))
+check(_olaum.get("units") == 50 and _olaum.get("shapes") == 51 and [r["units"] for r in _olaum["releases"]] == [6, 11, 33]
+      and all("doi.org/10.5066/" in r["citation"] for r in _olaum["releases"]) and "not the structural basins" in _olaum["is_not"]
+      and _olefm.get("units") == 7 and "doi.org/10.5066/P9KAMXET" in _olefm["releases"][0]["citation"]
+      and "not a basin or a field" in _olefm["is_not"],
+      "  the units are USGS's releases as published, each cited by its DOI: six for the Midland Basin's Wolfcamp, eleven for "
+      "the Delaware's, thirty-three in 34 shapes for the whole province in 2008, and seven for the Eagle Ford")
 
 
 # ---------------------------------------------------------------- builders that fail loudly (oilfield-water round 5, step 42)
@@ -26343,6 +26406,69 @@ try:
           f"nothing cached; a whole body, or one with no length given, passes ({_cut})")
 finally:
     _t42.sleep = _sleep42
+
+# ---------------------------------------------------------------- RRC positions by API number (oilfield-water round 5, step 44)
+# The wells FracFocus's jobs and the orphan list leave unplaced are looked up at RRC: layer 9's surface hole, then layer 1's
+# well location, then a bottom spot held. Only the API number and the NAD83 position are asked for, and a refusal stops it.
+print("RRC positions by API number: layer 9, then layer 1, then a bottom spot held; nothing but the API and the position")
+import build_rrc_api_locations as _bral                                  # noqa: E402
+_d44 = tempfile.mkdtemp()
+_ff44, _cs44, _bs44 = (os.path.join(_d44, n) for n in ("ff.json.gz", "casing.json.gz", "bottoms.json.gz"))
+with _gz42.open(_ff44, "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"fields": ["api10", "lat", "lon", "off_county_mi", "place_conflict", "ff_lat", "placed_by"]},
+               "jobs": [["4211100001", 32.0, -102.0, 30.0, None, None, None], ["4211100002", 32.0, -102.0, 30.0, None, None, None],
+                        ["4211100003", 32.0, -102.0, 0.0, True, None, None], ["4211100004", 31.9, -103.5, 0.0, None, None, None],
+                        ["4211100005", 32.0, -102.0, 30.0, None, None, None]]}, fh)
+with _gz42.open(_cs44, "wt", encoding="utf-8") as fh:
+    json.dump({"api": [11100005], "lat": [3190000], "lon": [-10350000]}, fh)
+with _gz42.open(_bs44, "wt", encoding="utf-8") as fh:
+    json.dump({"api": [11100001, 11100003], "lat": [3100000, 3185000], "lon": [-10000000, -10355000]}, fh)
+_held44 = {9: {"11100001": (31.9, -103.5)}, 1: {"11100001": (31.0, -100.0), "11100002": (31.8, -103.6)}}
+_urls44 = []
+
+
+def _viewer44(url, tries=3):
+    _urls44.append(url)
+    layer = int(url.split("/MapServer/")[1].split("/")[0])
+    asked = _re.findall(r"'(\d{8})'", _bral.urllib.parse.parse_qs(url.split("?", 1)[1])["where"][0])
+    return {"features": [{"attributes": {"API": a, "GIS_LAT83": _held44[layer][a][0], "GIS_LONG83": _held44[layer][a][1],
+                                         "GIS_LOCATION_SOURCE": "Coordinates - Operator reported"}}
+                         for a in asked if a in _held44[layer]]}
+
+
+_was44 = (_bral._get, _bral.FRACFOCUS, _bral.CASING, _bral.BOTTOM_SPOTS, _bral.wanted_orphans, _bral.time.sleep)
+_bral._get, _bral.FRACFOCUS, _bral.CASING, _bral.BOTTOM_SPOTS = _viewer44, _ff44, _cs44, _bs44
+_bral.wanted_orphans = lambda download: {"11100006"}
+_bral.time.sleep = lambda s: None
+try:
+    _m44 = _bral.build(True, os.path.join(_d44, "rrc_api_locations.json"))
+    _pts44 = _bral.held_points(os.path.join(_d44, "rrc_api_locations.json"))
+    _bral._get = _was44[0]                          # the real one, for the refusal
+    _calls44 = []
+
+    def _refuse44(*a, **k):
+        _calls44.append(1)
+        raise _bral.urllib.error.HTTPError("https://gis.rrc.texas.gov/x", 403, "Forbidden", {}, None)
+
+    _uo44 = _bral.urllib.request.urlopen
+    _bral.urllib.request.urlopen = _refuse44
+    _ref44 = _sysexit(_bral._get, "https://gis.rrc.texas.gov/server/rest/services/x/MapServer/9/query?f=json")
+    _bral.urllib.request.urlopen = _uo44
+finally:
+    _bral._get, _bral.FRACFOCUS, _bral.CASING, _bral.BOTTOM_SPOTS, _bral.wanted_orphans, _bral.time.sleep = _was44
+_order44 = [(int(u.split("/MapServer/")[1].split("/")[0]), sorted(_re.findall(r"'(\d{8})'", _bral.urllib.parse.unquote(u)))) for u in _urls44]
+check(_pts44 == {"11100001": (31.9, -103.5, "layer9"), "11100002": (31.8, -103.6, "layer1"), "11100003": (31.85, -103.55, "bottom")}
+      and _m44["wanted"] == {"fracfocus_jobs": 3, "fracfocus_wells": 3, "orphan_wells": 1, "wells": 4}
+      and _m44["found"] == {"layer9": 1, "layer1": 1, "bottom": 1} and _m44["not_found"] == 1
+      and _order44 == [(9, ["11100001", "11100002", "11100003", "11100006"]), (1, ["11100002", "11100003", "11100006"])],
+      "  each well wanted is asked of layer 9, then the rest of layer 1, then the bottom spots held; a job its own point "
+      f"places, or whose well the casing store holds, is not wanted ({_m44['found']}, {_order44})")
+check(all(_bral.urllib.parse.parse_qs(u.split("?", 1)[1])["outFields"] == ["API,GIS_LAT83,GIS_LONG83,GIS_LOCATION_SOURCE"]
+          for u in _urls44) and not any(w in u.upper() for u in _urls44 for w in ("WELL_NUMBER", "SYMBOL", "OPERATOR", "LEASE")),
+      "  and every query asks for the API number, the NAD83 position and the location source only: no well number, symbol, "
+      "operator or lease")
+check(_ref44 is not None and "refused (403)" in _ref44 and len(_calls44) == 1,
+      f"  a 403 from the viewer stops the build at once, never retried and never worked around ({_ref44})")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

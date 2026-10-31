@@ -1528,6 +1528,14 @@ package it cannot read, in its store and its row, by design.
     NOAA's own revisions.
   - No golden row reads GHCN, and the golden check stays green.
 
+**Where the cuts came from.** The agent proxy this environment's traffic passes through logs its relay failures. It
+records a tunnel to `www.ncei.noaa.gov` "closed (code 1012, server_draining) after 1s; 810 B sent, 44747 B received,
+client reading" at 23:54:35 UTC on 2026-10-30. That is Oak Creek Lake's fold, at the minute it was written: its 38,818
+bytes of body, with the response's headers.
+- The same relay closed a tunnel to `waterdatafortexas.org` at 00:21:00 UTC on 2026-10-31, after 4,365 bytes, during the
+  recorder refresh. The new check retried it: that refresh shows no cut well against September's store.
+- GitHub's runners do not use this proxy, but any network can close a transfer early, and the check covers both.
+
 **Recorder well 5747310, re-read.** TWDB's Water Data for Texas had answered 503 (temporarily unavailable) at 23:42 and
 23:48 UTC on 2026-10-30, and answered again at 00:03 UTC on 2026-10-31.
 - The well's CSV is 698,024 bytes, with the same SHA-256 as September's copy (`124a8cbf…`). It holds 14,415 readings,
@@ -1583,6 +1591,99 @@ derived steps' order (step 42):
 
 `as_of.sh DATE COMMAND...` runs a command as of a later date, through the clock shim (`clock/sitecustomize.py`), as round
 4 did by hand. `water_freshness.py --as-of` is still the way to ask about freshness alone.
+
+## Round 5, step 44: more locations and labels (2026-10-31)
+
+**1–2. FracFocus's unmeasured jobs and the orphaned wells, placed by API number: built.** A new store,
+`data/water/rrc_api_locations.json` (`build_rrc_api_locations.py`), holds RRC's position for the wells these two leave
+unplaced.
+- *Looked up:* 1,218 wells, read in 25 s.
+  - They are 709 wells for FracFocus's 730 unmeasured jobs whose wells the casing store does not hold, and the orphan
+    list's 509 with no position.
+  - RRC's GIS viewer answered for 412 at layer 9 (a horizontal or directional well's surface hole) and 585 at layer 1
+    (a well's location). A held bottom spot placed one more.
+  - RRC's map gives no position for the other 220. Its own orphan layer (layer 2, 12,238 wells) holds none of the 197
+    orphans among them.
+  - Only the API number, the NAD83 position and the layer's location-source code are read: never a well number,
+    symbol, operator or lease.
+- *What was found:* exactly the wells whose bottom spots RRC's digital files already hold (686 of the FracFocus wells,
+  312 of the orphans). So for the 23 jobs and 197 wells left, the public map has nothing. Step 47.5 on Ethan's computer
+  may reach them.
+- *FracFocus:* 707 of the 730 jobs are now measured from RRC's position, none of it outside the job's counties. With
+  round 4's 426 from the casing store, 1,133 of the 1,156 unmeasured jobs are placed by API number; 23 are not.
+  - Martin 109, La Salle 93, Reeves 90, Midland 83 and Karnes 54 lead.
+  - The download is the same one, read again, byte for byte: only the placement changed.
+- *Orphans:* 312 placed (255 at layer 1, 56 at layer 9, one at a bottom spot), none outside its counties, and 197 still
+  without a position.
+  - The store gains a `placed_by` column.
+  - The datum check reads the listed positions only, and is unchanged: 11,676 matched, a median 39.7 m as listed and
+    2.6 m moved.
+  - *A re-dating, caught:* rebuilt from the list held, the store first said it was read on 2026-10-31, the rebuild's
+    day. It now takes the date the list was fetched (2026-10-30), from the list's own record. That is step 42's second
+    pattern in one more builder.
+- *The rows:*
+  - The frac row's counts within 5 and 10 mi rose at six parcels, and so did the jobs it says are placed by RRC's
+    location: Orla 4 to 9, Gardendale 9 to 21, Fort Stockton 0 to 2, Tilden 1 to 5, Stanton 19 to 42, Reagan 3 to 4.
+  - The jobs it names as unmeasured in the parcel's county fell: Reeves 59 to 3, Pecos 4 to 1, and Ector, McMullen,
+    Martin and Reagan to none, so the row no longer names any there.
+  - The orphan row says which wells are placed by API number, in the county's count and when the nearest is one:
+    Reeves 7 of its 7 unplaced, Pecos 9 of 17, McMullen 9 of 11, Reagan all 12. Orla's count within 5 mi rose from 22
+    to 23.
+- *Golden re-reads.* Both readers now place the same jobs and wells themselves, reading RRC's viewer and bottom
+  locations live, apart from the new store.
+  - `fracfocus_check.py` with `rrc_loc_check.py`: the 78 jobs placed so within 10 mi of a golden parcel were found at
+    RRC itself (33 on layer 9, 45 on RRC-Well Bottom Location), within 0.68 m of the store's positions.
+  - `orphan_golden_check.py` placed the same 312 wells.
+  - Every figure agreed, with two notes. At Orla, round 4's boundary well (8,042 m on the ellipsoid, 8,052 m on the
+    sphere the rows measure on) still makes the reader's count one higher, 24 against 23. And the FracFocus reader now
+    counts the jobs with no position at all, as the row does: one each in Reeves, Pecos and Yoakum.
+  - The 30 checked facts that moved were rewritten, with these re-reads as their source. The golden check is green: 120
+    rows.
+- *Refresh:* the `rrc` job now builds the orphans, then this store, then the orphans again from the same list.
+  FracFocus is built on Ethan's computer. After a new download, run this builder and build FracFocus again
+  (`RUN.md`), so the new jobs' wells are looked up.
+- *Registered:* `freshness.yaml` (recheck 45 days), `gaps.yaml` (a store no row reads), data-rights and `RUN.md`. The
+  ETL suite holds the lookup order, the fields asked for, the refusal on a 403, and both placements.
+
+**3–4. The basin label, over the whole Permian and the Eagle Ford: built.**
+- *The province.* `permian_aus.geojson` adds USGS's 2008 assessment of the Permian Basin Province (doi:10.5066/P19COBRF):
+  33 units in 34 shapes across the province, the Central Basin Platform and the shelves included.
+  - USGS's type field gives 26 conventional, 3 continuous gas and 1 continuous oil, and none for three.
+  - The records' resource estimates are not read. The overlay now holds 50 units.
+- *The Eagle Ford.* A new overlay, `eagleford_aus.geojson` (`build_eagleford_aus.py`), holds USGS's seven units for the
+  Eagle Ford Group and associated Cenomanian-Turonian strata (2018; Whidden 2019, doi:10.5066/P9KAMXET). One unit's name
+  is given twice over in the file, and is kept so.
+- *The label.* A shale release (2016 or 2018) that holds the point is said first, unchanged. Otherwise the province's
+  2008 units are said, then the Eagle Ford's, each naming the smallest unit that holds the point by USGS's own name. At
+  the golden parcels:
+  - Orla, Gardendale, Stanton and Reagan read as in round 4;
+  - Fort Stockton: inside 11 of the 33 province units, "the smallest of them its Delaware/Pecos Basins Woodford
+    Continuous Shale Gas unit";
+  - Yoakum: inside 7 of the 33, the smallest its Abo Shelf/Shelf Edge Carbonates unit;
+  - Tilden: inside 1 of the 7 Eagle Ford units, its Eagle Ford Marl Continuous Oil unit;
+  - the Hill Country: outside every unit, which "does not place the parcel outside any basin".
+
+  Every label still says the units are outlines of the formations USGS assessed, not the structural basin.
+- *Checked.* GDAL, through pyogrio and apart from shapely, agrees at all eight on which units hold each centroid.
+- *Registered:* `freshness.yaml` (one-off releases), `gaps.yaml` (water overlays), data-rights and `RUN.md`.
+  - The gaps inventory was rebuilt with `--carry-absent-from` the committed full build, so the three gitignored
+    overlays' rows are kept.
+  - The label is not a row, so it has no golden row: the lens test holds the labels.
+
+**5. Produced-water recycling facilities: not built.** RRC was tried once, three ways, on 2026-10-31.
+- *Its GIS viewer.* Layer 36, "Commercial Waste Disposal Sites", holds 88 commercial sites.
+  - Their permit types are only "RECLAMATION_PLANT" (46) and "STATIONARY TREATMENT FACILITY" (42), with no discharge
+    type on any.
+  - Nothing says which treat or recycle produced water. The query read the type fields alone, never a name.
+- *Its Recycling page* describes the permits: off-lease and stationary fluid recycling (16 TAC Chapter 4, Subchapter B,
+  Divisions 5 and 6), and on-lease fluid recycling, authorized by rule. It lists no facility.
+- *Its list of commercial facility permits* is two PDFs, updated monthly (2026-09-08): the active commercial surface
+  waste disposal facilities, and the active mobile solids recycling permits.
+  - Neither is marked as fluid or produced-water recycling.
+  - Reading them would mean reading the operators' and facilities' names, which this work does not do.
+
+So RRC publishes no list of commercial produced-water recycling facilities that can be read without names. The lens's
+supply part gets no recycling row.
 
 ## Still to do
 

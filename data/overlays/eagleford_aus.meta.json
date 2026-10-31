@@ -1,0 +1,40 @@
+{
+ "version": "eagleford-aus-1",
+ "retrieved": "2026-10-31",
+ "source": "USGS National Oil and Gas Assessment, Eagle Ford Group assessment units (ScienceBase data release)",
+ "releases": [
+  {
+   "basin": "Eagle Ford",
+   "item": "https://www.sciencebase.gov/catalog/item/5d1246c2e4b0941bde56e84f",
+   "assessed": "Eagle Ford Group and associated Cenomanian-Turonian strata",
+   "year": 2018,
+   "citation": "Whidden, K.J., 2019, USGS Gulf Coast Petroleum Systems, and National and Global Oil and Gas Assessment Projects-Eagle Ford Group and Associated Cenomanian-Turonian Strata Assessment Unit Boundaries and Assessment Input Data Forms: U.S. Geological Survey data release, https://doi.org/10.5066/P9KAMXET",
+   "units": 7,
+   "shapes": 7
+  }
+ ],
+ "files": {
+  "EagleFordAUs": {
+   ".shp": {
+    "bytes": 1186420,
+    "sha256": "f43d9aafcf1883bf"
+   },
+   ".shx": {
+    "bytes": 156,
+    "sha256": "a7ee03f2d95609ab"
+   },
+   ".dbf": {
+    "bytes": 3473,
+    "sha256": "e076738085daa73e"
+   },
+   ".prj": {
+    "bytes": 167,
+    "sha256": "84cf5b9a3c1a444f"
+   }
+  }
+ },
+ "units": 7,
+ "shapes": 7,
+ "datum": "NAD83 degrees as published, written unchanged",
+ "is_not": "assessment units outline the formations USGS assessed for undiscovered oil and gas, not a basin or a field; a point outside every unit can still lie over the Eagle Ford, and nothing here says what resources lie under a parcel"
+}

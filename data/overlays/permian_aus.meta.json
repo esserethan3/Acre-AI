@@ -1,6 +1,6 @@
 {
- "version": "permian-aus-1",
- "retrieved": "2026-10-30",
+ "version": "permian-aus-2",
+ "retrieved": "2026-10-31",
  "source": "USGS National Oil and Gas Assessment, Permian Basin Province assessment units (ScienceBase data releases)",
  "releases": [
   {
@@ -9,7 +9,8 @@
    "assessed": "Wolfcamp Shale",
    "year": 2016,
    "citation": "Gaswirth, S.B., 2016, USGS National and Global Oil and Gas Assessment Project-Permian Basin Province, Midland Basin, Wolfcamp Shale Assessment Units: U.S. Geological Survey data release, https://doi.org/10.5066/F72B8W5Q",
-   "units": 6
+   "units": 6,
+   "shapes": 6
   },
   {
    "basin": "Delaware Basin",
@@ -17,7 +18,17 @@
    "assessed": "Wolfcamp Shale and Bone Spring",
    "year": 2018,
    "citation": "Gaswirth, S.B., 2018, USGS National and Global Oil and Gas Assessment Project-Permian Basin Province, Delaware Basin, Wolfcamp Shale and Bone Spring Assessment Units and Input Data: U.S. Geological Survey data release, https://doi.org/10.5066/P9WOUJD3",
-   "units": 11
+   "units": 11,
+   "shapes": 11
+  },
+  {
+   "basin": "Permian Basin Province",
+   "item": "https://www.sciencebase.gov/catalog/item/661460d2d34e633466530441",
+   "assessed": "conventional and continuous oil and gas",
+   "year": 2008,
+   "citation": "United States Geological Survey, 2008, National Assessment of Oil and Gas Project - Permian Basin Province (044) Assessment Units: U.S. Geological Survey data release, https://doi.org/10.5066/P19COBRF",
+   "units": 33,
+   "shapes": 34
   }
  ],
  "files": {
@@ -56,9 +67,14 @@
     "bytes": 167,
     "sha256": "84cf5b9a3c1a444f"
    }
+  },
+  "au44g.zip": {
+   "bytes": 189122,
+   "sha256": "f092db555d79dd7b"
   }
  },
- "units": 17,
+ "units": 50,
+ "shapes": 51,
  "datum": "NAD83 degrees as published, written unchanged",
  "is_not": "assessment units outline the formations USGS assessed for undiscovered oil and gas, not the structural basins; a point outside every unit can lie in the basin, and nothing here says what resources lie under a parcel"
 }

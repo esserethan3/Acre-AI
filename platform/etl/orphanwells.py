@@ -38,20 +38,24 @@ RINGS_MI = (1, 2, 5)
 
 @functools.lru_cache(maxsize=1)
 def _load():
-    """(meta, [well], grid over the placed ones, {county: [listed, unplaced]}); ({}, [], {}, {}) without the store."""
+    """(meta, [well], grid over the placed ones, {county: [listed, unplaced, placed by API number]}); ({}, [], {}, {})
+    without the store. A well the list gives no position may carry RRC's map position for its API number instead
+    (placed_by 'rrc_api', round 5, step 44)."""
     if not os.path.exists(PATH):
         return {}, [], {}, {}
     with gzip.open(PATH, "rt", encoding="utf-8") as fh:
         d = json.load(fh) or {}
     wells, counties = [], {}
-    for api, la, lo, mo, cty, dist in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [], d.get("months") or [],
-                                          d.get("county") or [], d.get("district") or []):
+    by = d.get("placed_by") or [None] * len(d.get("api") or [])
+    for api, la, lo, mo, cty, dist, pb in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [], d.get("months") or [],
+                                              d.get("county") or [], d.get("district") or [], by):
         placed = la is not None and lo is not None
         wells.append({"api": api, "lat": la / 1e5 if placed else None, "lon": lo / 1e5 if placed else None,
-                      "months": mo, "county": cty, "district": dist})
-        c = counties.setdefault((cty or "").upper(), [0, 0])
+                      "months": mo, "county": cty, "district": dist, "placed_by": pb if placed else None})
+        c = counties.setdefault((cty or "").upper(), [0, 0, 0])
         c[0] += 1
         c[1] += 0 if placed else 1
+        c[2] += 1 if placed and pb == "rrc_api" else 0
     placed = [w for w in wells if w["lat"] is not None]
     return d.get("meta") or {}, placed, pointgrid.grid(placed), counties
 
@@ -90,7 +94,13 @@ def county_count(county) -> tuple[int, int] | None:
     m, _w, _g, counties = _load()
     if not m:
         return None
-    return tuple(counties.get(str(county or "").strip().upper(), (0, 0)))
+    return tuple(counties.get(str(county or "").strip().upper(), (0, 0, 0))[:2])
+
+
+def county_placed_by_api(county) -> int:
+    """How many of a county's listed wells carry RRC's map position for their API number, the list giving none."""
+    m, _w, _g, counties = _load()
+    return counties.get(str(county or "").strip().upper(), (0, 0, 0))[2] if m else 0
 
 
 def plugging_reports(apis) -> dict:
@@ -133,7 +143,10 @@ def clause(lat, lon, county=None) -> str | None:
     in_cty = ""
     if cc is not None:
         n, unplaced = cc
-        in_cty = (f"; the list places {n:,} in {cty} County" + (f", {unplaced:,} of them without a position" if unplaced else "")
+        by_api = county_placed_by_api(cty)
+        in_cty = (f"; the list places {n:,} in {cty} County"
+                  + (f", {by_api:,} of them at RRC's map position for their API number, the list giving none" if by_api else "")
+                  + (f", {unplaced:,} {'more ' if by_api else 'of them '}without a position" if unplaced else "")
                   if n else f"; the list places none in {cty} County")
     if not hit["nearest"]:
         return (f"orphan wells: none of the Railroad Commission's listed orphaned wells lies within {RINGS_MI[-1]} mi of "
@@ -143,6 +156,8 @@ def clause(lat, lon, county=None) -> str | None:
     listed_in = _county(w["county"])
     own = f", listed in {listed_in} County" if listed_in and (not cty or listed_in.upper() != cty.upper()) else ""
     months = f", its operator's P-5 inactive {w['months']:,} months by RRC's count" if w.get("months") else ""
+    if w.get("placed_by") == "rrc_api":
+        months += ", placed at RRC's map position for its API number, the list giving none"
     plug = (f"; a W-3 plugging report of {w3[w['api']]} is on file for its API number" if w["api"] in w3 else "")
     n = hit["within"]
     counts = (f"{n[1]:,} within 1 mi, {n[2]:,} within 2 mi and {n[5]:,} within 5 mi" if n[1]

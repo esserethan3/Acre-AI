@@ -33,10 +33,13 @@ case "$SOURCE" in
   texnet)      STORES="data/water/texnet_injection.json.gz"
                build() { $PY platform/bulk/build_texnet_injection.py; } ;;
   rrc)         # The orphan list checks its positions against the wellbore store's bottom spots, so it is built after them.
-               STORES="data/water/uic_wells.json.gz data/water/uic_tests.json data/water/rrc_wellbores.json.gz data/water/surface_casing.json.gz data/water/disposal_wells.json data/water/orphan_wells.json.gz"
+               # Then RRC's positions for the wells the list (and FracFocus) leave unplaced, and the orphans again from the
+               # same list with those positions (round 5, step 44).
+               STORES="data/water/uic_wells.json.gz data/water/uic_tests.json data/water/rrc_wellbores.json.gz data/water/surface_casing.json.gz data/water/disposal_wells.json data/water/orphan_wells.json.gz data/water/rrc_api_locations.json"
                build() { $PY platform/bulk/build_uic.py && $PY platform/bulk/build_uic_tests.py && \
                          $PY platform/bulk/build_rrc_wellbores.py && $PY platform/bulk/build_surface_casing.py && \
-                         $PY platform/bulk/build_disposal.py && $PY platform/bulk/build_orphan_wells.py; } ;;
+                         $PY platform/bulk/build_disposal.py && $PY platform/bulk/build_orphan_wells.py && \
+                         $PY platform/bulk/build_rrc_api_locations.py && $PY platform/bulk/build_orphan_wells.py --no-download; } ;;
   tceq)        STORES="data/water/produced_water_permits.json"
                build() { $PY platform/bulk/build_produced_water_permits.py; } ;;
   twdb)        # water_use.json since round 5: TWDB's survey and projections, on a 45-day recheck and on no schedule before

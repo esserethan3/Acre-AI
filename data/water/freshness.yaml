@@ -254,7 +254,7 @@ stores:
       stores read their units and detection limits through, and well_summary.json
       is the per-well roll-up. Owner, driller and remark columns are never kept.
   overlays/permian_aus.meta.json:
-    source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016) and Delaware Basin Wolfcamp Shale and Bone Spring (2018), ScienceBase data releases"
+    source: "USGS National Oil and Gas Assessment: Permian Basin Province assessment units, Midland Basin Wolfcamp Shale (2016), Delaware Basin Wolfcamp Shale and Bone Spring (2018) and the whole province's 2008 assessment, ScienceBase data releases"
     one_off: true
     superseded_by: >-
       a new USGS assessment of the Permian Basin Province's continuous resources,
@@ -265,8 +265,22 @@ stores:
     also_files:
       - overlays/permian_aus.geojson
     note: >-
-      Seventeen units read by the oilfield lens for its basin label, which says
+      Fifty units (seventeen from the shale releases, thirty-three from 2008's,
+      added in round 5) read by the oilfield lens for its basin label, which says
       they outline assessed formations, not the basins.
+  overlays/eagleford_aus.meta.json:
+    source: "USGS National Oil and Gas Assessment: Eagle Ford Group and associated Cenomanian-Turonian strata assessment units (2018), ScienceBase data release (Whidden, 2019)"
+    one_off: true
+    superseded_by: >-
+      a new USGS assessment of the Eagle Ford Group, published as a new data
+      release; an assessment's units do not change once released
+    basis: source states
+    builder: "python3 platform/bulk/build_eagleford_aus.py"
+    also_files:
+      - overlays/eagleford_aus.geojson
+    note: >-
+      Seven units read by the oilfield lens for its basin label where no Permian
+      unit holds the point; it says they outline assessed formations, not a basin.
   mag/mag.meta.json:
     source: "TWDB modeled available groundwater by county (2021 joint planning summaries)"
     one_off: true
@@ -625,6 +639,19 @@ stores:
       Places vertical wells at their bottom spot from rrc_wellbores.json.gz, so
       rebuild that store first. New completions add wells; a shoe already read
       does not move unless the operator files a corrected record.
+  rrc_api_locations.json:
+    source: Railroad Commission of Texas — the RRC GIS viewer's public map service queried by API number (Horiz/Dir Surface Locations, layer 9; Well Locations, layer 1), with the bottom spots of rrc_wellbores.json.gz
+    source_cadence: "the viewer's layers grow and are corrected as wells are permitted, drilled and located"
+    basis: observed
+    basis_note: "read 2026-10-31: of the 1,218 wells wanted, layer 9 answered for 412 and layer 1 for 585, a bottom spot held placed 1, and RRC's map gave no position for 220"
+    recheck_days: 45
+    builder: "python3 platform/bulk/build_rrc_api_locations.py"
+    note: >-
+      Positions for the wells FracFocus's jobs and RRC's orphan list leave
+      unplaced (round 5, step 44); build_fracfocus.py and build_orphan_wells.py
+      read it. The rrc refresh builds the orphans, then this, then the orphans
+      again from the same list. A job new to FracFocus's download is placed once
+      this has looked its well up and FracFocus is built again.
   produced_water_chem.json.gz:
     source: USGS National Produced Waters Geochemical Database v3.0 (ScienceBase data release, DOI 10.5066/P9DSRCZJ)
     source_cadence: "a new version every one to five years"

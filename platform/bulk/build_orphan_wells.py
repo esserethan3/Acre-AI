@@ -50,6 +50,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "orphan_wells.json.gz")
 RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "rrc_orphan")
 BOTTOM_SPOTS = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
+# RRC's position for an API number, for a well the list gives none (build_rrc_api_locations.py, round 5, step 44).
+RRC_LOCATIONS = os.path.join(ROOT, "data", "water", "rrc_api_locations.json")
+MILE_M = 1609.344
 PAGE_URL = "https://www.rrc.texas.gov/oil-and-gas/research-and-statistics/well-information/orphan-wells-12-months/"
 DEFINITION = ("Orphaned wells are inactive, non-compliant wells that have been inactive a minimum of 12 months and the "
               "responsible operator's Organizational Report (Form P-5) has been delinquent for greater than 12 months.")
@@ -95,7 +98,7 @@ def fetch(raw_dir: str = RAW_DIR) -> dict:
     with open(os.path.join(raw_dir, "source.json"), "w", encoding="utf-8") as fh:
         json.dump({"zip": os.path.basename(path), "url": url, "page_updated": when,
                    "fetched": _dt.date.today().isoformat()}, fh, indent=1)
-    return {"zip": path, "url": url, "page_updated": when}
+    return {"zip": path, "url": url, "page_updated": when, "fetched": _dt.date.today().isoformat()}
 
 
 def held(raw_dir: str = RAW_DIR) -> dict:
@@ -105,7 +108,8 @@ def held(raw_dir: str = RAW_DIR) -> dict:
             s = json.load(fh)
     except OSError:
         raise SystemExit(f"no list held under {raw_dir}; run without --no-download first")
-    return {"zip": os.path.join(raw_dir, s["zip"]), "url": s.get("url"), "page_updated": s.get("page_updated")}
+    return {"zip": os.path.join(raw_dir, s["zip"]), "url": s.get("url"), "page_updated": s.get("page_updated"),
+            "fetched": s.get("fetched")}
 
 
 def read_list(zip_path: str) -> tuple[dict, dict]:
@@ -185,6 +189,43 @@ def datum_check(recs: list[dict], cols: dict, path: str | None = None) -> dict |
             "median_m_moved": round(statistics.median(near_moved), 1)}
 
 
+def place_by_api(recs: list[dict], path: str | None = None) -> dict:
+    """Each well the list gives no position is placed at RRC's position for its API number (rrc_api_locations.json),
+    where that lies inside, or within a mile of, the county the list names or the county its API number codes; it is
+    marked placed_by 'rrc_api'. The rest stay unplaced. {'placed_by_api', 'outside_its_counties', 'not_found', ...}."""
+    path = path or RRC_LOCATIONS
+    want = [r for r in recs if r["lat"] is None]
+    if not os.path.exists(path):
+        return {"store": os.path.relpath(path, ROOT), "held": False, "placed_by_api": 0, "not_found": len(want)}
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    pts = {a: (y / 1e5, x / 1e5, f) for a, y, x, f in zip(d["api"], d["lat"], d["lon"], d["from"])}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import county_shapes                                                   # noqa: E402  (platform/bulk)
+    from build_tx_map import FIPS_NAME                                     # noqa: E402  (Texas API county codes are FIPS's)
+    names = {re.sub(r"[^a-z0-9]", "", n.lower()): n for n in county_shapes.shapes()}
+    by_code = {str(k)[-3:]: v for k, v in FIPS_NAME.items() if v in county_shapes.shapes()}
+    out = {"store": os.path.relpath(path, ROOT), "held": True, "retrieved": (d.get("meta") or {}).get("retrieved"),
+           "placed_by_api": 0, "outside_its_counties": 0, "no_county_to_test": 0, "not_found": 0, "from": {}}
+    for r in want:
+        p = pts.get(r["api"])
+        if p is None:
+            out["not_found"] += 1
+            continue
+        named = [k for k in (names.get(re.sub(r"[^a-z0-9]", "", (r["county"] or "").lower())), by_code.get(r["api"][:3]))
+                 if k is not None]
+        if not named:
+            out["no_county_to_test"] += 1
+            continue
+        if min(county_shapes.distance_m(k, p[1], p[0]) for k in named) / MILE_M > 1.0:
+            out["outside_its_counties"] += 1
+            continue
+        r["lat"], r["lon"], r["placed_by"] = p[0], p[1], "rrc_api"
+        out["placed_by_api"] += 1
+        out["from"][p[2]] = out["from"].get(p[2], 0) + 1
+    return out
+
+
 def _metres(lat1, lon1, lat2, lon2) -> float:
     p1, p2 = math.radians(lat1), math.radians(lat2)
     h = (math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2)
@@ -194,10 +235,12 @@ def _metres(lat1, lon1, lat2, lon2) -> float:
 def build(src: dict, out_path: str = OUT_PATH) -> dict:
     cols, sheet = read_list(src["zip"])
     recs = records(cols)
-    check = datum_check(recs, cols)
+    check = datum_check(recs, cols)                       # over the listed positions only, before any is placed by API
     if check and check.get("matched") and check["median_m_moved"] >= check["median_m_as_listed"]:
         raise SystemExit(f"the list's positions no longer read as NAD27 against the Commission's NAD83 bottom spots "
                          f"({check}); settle the datum before building")
+    as_listed = sum(1 for r in recs if r["lat"] is not None)
+    by_api = place_by_api(recs)
     recs.sort(key=lambda r: r["api"])
     with open(src["zip"], "rb") as fh:
         body = fh.read()
@@ -208,7 +251,7 @@ def build(src: dict, out_path: str = OUT_PATH) -> dict:
     months = sorted(r["months"] for r in recs if r["months"] is not None)
     meta = {
         "version": VERSION,
-        "retrieved": _dt.date.today().isoformat(),
+        "retrieved": src.get("fetched") or _dt.date.today().isoformat(),   # the day the list was fetched, not rebuilt
         "source": "Railroad Commission of Texas: Orphan Wells with Delinquent P-5 Greater Than 12 Months",
         "page_url": PAGE_URL,
         "page_updated": src.get("page_updated"),
@@ -222,6 +265,8 @@ def build(src: dict, out_path: str = OUT_PATH) -> dict:
         "columns_stepped_over": sheet["stepped_over"],
         "wells": len(recs),
         "placed": placed,
+        "placed_as_listed": as_listed,
+        "placed_by_api": by_api,
         "unplaced": len(recs) - placed,
         "by_district": dict(sorted(by_district.items())),
         "months_listed": {"min": months[0], "median": months[len(months) // 2], "max": months[-1]} if months else None,
@@ -229,8 +274,9 @@ def build(src: dict, out_path: str = OUT_PATH) -> dict:
                   "the Commission's NAD83 bottom spots for the same API numbers (rrc_wellbores.json.gz)"),
         "datum_check": check,
         "layout": ("columns, one position per well: api (8-digit, county code and well number), lat and lon (NAD83 "
-                   "degrees x 100,000; null where the list gives no position), months (CALC_MONTHS_P5_INACT, the months "
-                   "RRC counts, 12 or more), county and district (as listed)"),
+                   "degrees x 100,000; null where neither the list nor RRC's map gives one), placed_by (null where the "
+                   "list gives the position, 'rrc_api' where RRC's GIS viewer gives it for the API number), months "
+                   "(CALC_MONTHS_P5_INACT, the months RRC counts, 12 or more), county and district (as listed)"),
         "note": ("a well the Commission lists as orphaned: inactive, with its operator's P-5 delinquent; not a well found "
                  "leaking or scheduled for plugging, and no plugging date is given. The operator, lease, well and field "
                  "names on the list are never read"),
@@ -238,6 +284,7 @@ def build(src: dict, out_path: str = OUT_PATH) -> dict:
     cols_out = {"api": [r["api"] for r in recs],
                 "lat": [None if r["lat"] is None else round(r["lat"] * 1e5) for r in recs],
                 "lon": [None if r["lon"] is None else round(r["lon"] * 1e5) for r in recs],
+                "placed_by": [r.get("placed_by") for r in recs],
                 "months": [r["months"] for r in recs],
                 "county": [r["county"] for r in recs],
                 "district": [r["district"] for r in recs]}
@@ -255,7 +302,8 @@ def main(argv=None) -> int:
     src = held() if a.no_download else fetch()
     m = build(src)
     c = m.get("datum_check") or {}
-    print(f"{m['wells']:,} orphaned wells listed ({m['placed']:,} placed, {m['unplaced']:,} without a position), "
+    print(f"{m['wells']:,} orphaned wells listed ({m['placed']:,} placed, {m['placed_by_api']['placed_by_api']:,} of them "
+          f"by API number, {m['unplaced']:,} without a position), "
           f"page updated {m['page_updated']}, {m['workbook']}; datum check: {c.get('matched', 0):,} matched, median "
           f"{c.get('median_m_as_listed')} m as listed, {c.get('median_m_moved')} m moved → {OUT_PATH}")
     return 0

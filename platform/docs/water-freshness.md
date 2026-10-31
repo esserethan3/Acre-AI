@@ -10,15 +10,15 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 135 declarations naming 147 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 137 declarations naming 150 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | DUE | 2 | past its recheck interval, under twice it |
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 29 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 88 | rechecked inside its interval |
-| ONE_OFF | 8 | a closed archive; never stale, only superseded |
+| FRESH | 89 | rechecked inside its interval |
+| ONE_OFF | 9 | a closed archive; never stale, only superseded |
 | DERIVED | 3 | built here from the other stores |
 | MISSING | 2 | declared but not on disk |
 
@@ -95,7 +95,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 44 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 45 | 180 |
 | `gam_properties.json` | FRESH | these travel with the model itself — a model's properties change only when TWDB publishes a new version of that model, which is years apart per aquifer | observed | — | 2026-09-17 | 44 | 365 |
-| `gaps.json` | FRESH | derived | derived | — | 2026-10-30 | 1 | 180 |
+| `gaps.json` | FRESH | derived | derived | — | 2026-10-31 | 0 | 180 |
 | `gauge_conditions.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October | observed | — | 2026-10-30 | 1 | 7 |
 | `gauge_conditions_rows.json.gz` | FRESH | with gauge_conditions.json.gz | observed | — | 2026-10-30 | 1 | 7 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-09-18 | 43 | 180 |
@@ -127,6 +127,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 43 | 120 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-10-30 | 1 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-10-30 | 1 | 7 |
+| `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-10-31 | 0 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-10-29 | 2 | 90 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-10-30 | 1 | 90 |
 | `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-10-29 | 2 | 30 |
@@ -154,7 +155,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `dfc_county_conditions.json` | ONE_OFF | — | source states | — | 2026-09-18 | 43 | — |
 | `dfc_reports.json` | ONE_OFF | — | source states | — | 2026-09-16 | 45 | — |
 | `mag/mag.meta.json` | ONE_OFF | — | source states | — | 2026-09-15 | 46 | — |
-| `overlays/permian_aus.meta.json` | ONE_OFF | — | source states | — | 2026-10-30 | 1 | — |
+| `overlays/eagleford_aus.meta.json` | ONE_OFF | — | source states | — | 2026-10-31 | 0 | — |
+| `overlays/permian_aus.meta.json` | ONE_OFF | — | source states | — | 2026-10-31 | 0 | — |
 | `swp_2022.json` | ONE_OFF | — | source states | — | 2026-09-16 | 45 | — |
 | `ucmr.json` | ONE_OFF | — | source states | — | 2026-09-16 | 45 | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 45 | — |
@@ -168,6 +170,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `dfc_county_conditions.json` — the next round's explanatory reports; this store is derived from dfc_reports.json's retained texts and goes stale with them
 - `dfc_reports.json` — the next round's explanatory reports
 - `mag/mag.meta.json` — the next round of joint planning, which adopts new desired future conditions and produces new MAG runs under new GAM run numbers; the 2021 cycle's figures do not change retrospectively
+- `overlays/eagleford_aus.meta.json` — a new USGS assessment of the Eagle Ford Group, published as a new data release; an assessment's units do not change once released
 - `overlays/permian_aus.meta.json` — a new USGS assessment of the Permian Basin Province's continuous resources, published as a new data release; an assessment's units do not change once released
 - `swp_2022.json` — already superseded as the current plan by the 2027 cycle; kept because the two cycles are not interchangeable
 - `ucmr.json` — UCMR 6, when EPA publishes its occurrence data; a closed cycle's archive is not revised
@@ -175,7 +178,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-31 of 135. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+31 of 137. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -322,6 +325,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `pws_site_visits.json` | `python3 platform/bulk/build_pws_site_visits.py --force` |
 | `reservoir_history.json` | `python3 platform/bulk/build_reservoir_history.py` |
 | `reservoirs.json` | `python3 platform/bulk/build_reservoirs.py` |
+| `rrc_api_locations.json` | `python3 platform/bulk/build_rrc_api_locations.py` |
 | `rrc_wellbores.json.gz` | `python3 platform/bulk/build_rrc_wellbores.py` |
 | `sdr_tech.json` | `curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py` |
 | `seismicity.json.gz` | `python3 platform/bulk/build_seismicity.py` |
@@ -349,6 +353,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `dfc_county_conditions.json` | `python3 platform/bulk/read_dfc_county_tables.py` |
 | `dfc_reports.json` | `python3 platform/bulk/build_dfc_reports.py && python3 platform/bulk/build_dfc_reports_parse.py` |
 | `mag/mag.meta.json` | `python3 platform/bulk/build_mag.py` |
+| `overlays/eagleford_aus.meta.json` | `python3 platform/bulk/build_eagleford_aus.py` |
 | `overlays/permian_aus.meta.json` | `python3 platform/bulk/build_permian_aus.py` |
 | `swp_2022.json` | `python3 platform/bulk/build_swp_workbook.py --cycle 2022` |
 | `ucmr.json` | `python3 platform/bulk/build_ucmr.py` |

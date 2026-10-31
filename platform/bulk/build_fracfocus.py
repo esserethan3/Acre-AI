@@ -102,6 +102,8 @@ FIELDS = ["api10", "api14", "job_start", "job_end", "lat", "lon", "county", "wat
 # The Railroad Commission's location for a well's API number (build_surface_casing.py): the surface hole of a horizontal
 # or directional well from RRC's GIS viewer, a vertical well's bottom spot. It places a job FracFocus's own point cannot.
 RRC_POINTS = os.path.join(ROOT, "data", "water", "surface_casing.json.gz")
+# For the wells that store does not hold, RRC's GIS viewer by API number (build_rrc_api_locations.py, round 5, step 44).
+RRC_LOCATIONS = os.path.join(ROOT, "data", "water", "rrc_api_locations.json")
 
 
 def _sha(path: str) -> str:
@@ -342,12 +344,14 @@ def _unmeasured(j: dict) -> bool:
                                      or (j["off_county_mi"] is not None and j["off_county_mi"] > CONFLICT_MI))
 
 
-def place_by_api(jobs: dict, path: str | None = None) -> tuple[Counter, Counter, dict]:
+def place_by_api(jobs: dict, path: str | None = None, locations: str | None = None) -> tuple[Counter, Counter, dict]:
     """(how each unmeasured job fared, the jobs placed by county named, what was read): each job place() leaves
     unmeasured is placed instead at the Railroad Commission's location for its API number, where that location lies
-    inside, or within a mile of, either county the job names. FracFocus's own point is kept beside it (ff_lat, ff_lon)
-    and the job is marked placed_by "rrc_api"; off_county_mi stays the distance of FracFocus's point."""
+    inside, or within a mile of, either county the job names: from the casing store, else from RRC's GIS viewer
+    (rrc_api_locations.json). FracFocus's own point is kept beside it (ff_lat, ff_lon) and the job is marked placed_by
+    "rrc_api"; off_county_mi stays the distance of FracFocus's point."""
     path = path or RRC_POINTS
+    locations = locations or RRC_LOCATIONS
     c, by = Counter(), Counter()
     if not os.path.exists(path):
         c["rrc_locations_not_held"] = sum(1 for j in jobs.values() if _unmeasured(j))
@@ -356,6 +360,13 @@ def place_by_api(jobs: dict, path: str | None = None) -> tuple[Counter, Counter,
         d = json.load(fh)
     pts = {f"{a:08d}": (y / 1e5, x / 1e5) for a, y, x in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [])
            if a and a > 0 and y is not None and x is not None}
+    more, more_read = {}, {"store": os.path.relpath(locations, ROOT), "held": os.path.exists(locations)}
+    if more_read["held"]:
+        with open(locations, encoding="utf-8") as fh:
+            lo = json.load(fh)
+        more = {a: (y / 1e5, x / 1e5) for a, y, x in zip(lo.get("api") or [], lo.get("lat") or [], lo.get("lon") or [])
+                if a not in pts and y is not None and x is not None}
+        more_read.update({"sha256": _sha(locations)[:16], "wells": len(more), "retrieved": (lo.get("meta") or {}).get("retrieved")})
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import county_shapes                                                   # noqa: E402  (platform/bulk)
     from build_tx_map import FIPS_NAME                                     # noqa: E402
@@ -364,7 +375,8 @@ def place_by_api(jobs: dict, path: str | None = None) -> tuple[Counter, Counter,
     for j in jobs.values():
         if not _unmeasured(j):
             continue
-        p = pts.get(str(j["api10"] or "")[2:10])
+        key = str(j["api10"] or "")[2:10]
+        p, held_in = (pts[key], "casing_store") if key in pts else (more[key], "viewer") if key in more else (None, None)
         if p is None:
             c["no_rrc_location_held"] += 1
             continue
@@ -379,14 +391,16 @@ def place_by_api(jobs: dict, path: str | None = None) -> tuple[Counter, Counter,
         j["lat"], j["lon"] = round(p[0], 5), round(p[1], 5)
         j["placed_by"] = "rrc_api"
         c["placed_by_rrc_location"] += 1
+        c[f"placed_from_{held_in}"] += 1
         by[named[0]] += 1
-    return c, by, {"store": os.path.relpath(path, ROOT), "held": True, "sha256": _sha(path)[:16], "wells": len(pts)}
+    return c, by, {"store": os.path.relpath(path, ROOT), "held": True, "sha256": _sha(path)[:16], "wells": len(pts),
+                   "viewer_positions": more_read}
 
 
-def build(zip_path: str, downloaded: str | None = None, rrc_points: str | None = None) -> dict:
+def build(zip_path: str, downloaded: str | None = None, rrc_points: str | None = None, rrc_locations: str | None = None) -> dict:
     jobs, counts, tables, export = read_zip(zip_path)
     placed = place(jobs)
-    by_api, by_api_county, rrc_read = place_by_api(jobs, rrc_points)
+    by_api, by_api_county, rrc_read = place_by_api(jobs, rrc_points, rrc_locations)
     rows = sorted(jobs.values(), key=lambda j: (j["county"] or "", j["api10"], j["job_end"] or ""))
     ends = [j["job_end"] for j in rows if j["job_end"]]
     if downloaded:
@@ -424,7 +438,8 @@ def build(zip_path: str, downloaded: str | None = None, rrc_points: str | None =
         "placement_rule": (f"a job more than {CONFLICT_MI:g} mi outside both the county filed with it and the county its "
                            f"API number codes, or whose copies place it more than {CONFLICT_MI:g} mi apart, is kept and "
                            f"flagged; it is measured from the Railroad Commission's location for its API number "
-                           f"(surface_casing.json.gz) where that lies inside, or within {CONFLICT_MI:g} mi of, either "
+                           f"(surface_casing.json.gz, else rrc_api_locations.json from RRC's GIS viewer) where that lies "
+                           f"inside, or within {CONFLICT_MI:g} mi of, either "
                            f"county, marked placed_by 'rrc_api' with FracFocus's own point kept as ff_lat and ff_lon, and "
                            f"otherwise not measured from; off_county_mi is the distance of FracFocus's point outside the "
                            f"nearer of the two"),

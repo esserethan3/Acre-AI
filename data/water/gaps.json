@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-10-30",
+  "built": "2026-10-31",
   "datasets": 136,
   "by_state": {
    "NOT_APPLICABLE": 51,
@@ -9,13 +9,14 @@
    "COMPLETE": 23,
    "PARTIAL": 18
   },
-  "stores_on_disk": 137,
+  "stores_on_disk": 139,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
    "gam_properties.json",
    "gaps.json",
    "gcd_counties.json",
+   "rrc_api_locations.json",
    "wam.json"
   ],
   "stores_unread_and_recorded_as_a_rendering_gap": [],
@@ -45,7 +46,7 @@
    "how": "built on a checkout that lacks these gitignored files; each estate row was written from its declaration and from the code that reads it, as a full build writes it, and the last full build listed every one as present"
   },
   "absence_here_is_not_rot": "Most of this estate is gitignored on purpose \u2014 the GWDB parquet, the 191 MB well register and three of the overlays \u2014 so a checkout without the data legitimately holds four of the ten files and thirty of the thirty-three overlays. A declaration whose file is not present is therefore recorded rather than refused; refusing on it made this builder unrunnable wherever the data does not live. What still refuses is the direction that can hide something: a file PRESENT with no declaration, and an overlay PRESENT that is classified neither way. This list is empty in the committed gaps.json, which is built where the whole estate is on disk, and that is what shows nothing has rotted.",
-  "water_overlays": 25,
+  "water_overlays": 26,
   "overlays_not_water": 11,
   "the_scope_of_this_page": "Every water dataset held, wherever it lives. The datasets table is the county coverage matrix, whose stores are data/water/*.json. Water data also sits in data/mag/ (the modeled available groundwater, a CSV), data/gwdb/ (the observation store, parquet), data/wells/, data/pws/ and the shared overlay directory, and those are enumerated separately below. The first version of this page had only the matrix and so published a dataset count that silently excluded the modeled available groundwater \u2014 acquired, parsed and rendered on the groundwater-planning line the whole time. Nothing in the page disclosed the limit, which is what made it a defect rather than a scope. Each of those directories is now read off disk and every file in it must be declared.",
   "overlay_reach_is_not_measured": "Overlays.where(lat, lon) returns hits from every layer in the directory without naming any of them, so a layer can be read by a module whose source never mentions it; and the layer names are ordinary words, so searching for the name finds text that is not a read. Both errors point the same way \u2014 towards claiming reach that was not established \u2014 so overlay reach is left unmeasured and said to be, rather than guessed.",
@@ -724,8 +725,8 @@
    "key": "permit_flow_outfalls",
    "label": "outfalls with a design flow",
    "store": "npdes_permits.json via outfalls",
-   "counties": 212,
-   "records": 3783,
+   "counties": 213,
+   "records": 3798,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "a permitted flow limit exists on the outfalls that have one",
@@ -738,7 +739,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "drought_history_weeks",
@@ -1397,7 +1398,7 @@
    "records": 122084,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "122,084 hydraulic fracturing jobs disclosed to FracFocus in 197 counties (its download of 2026-10-29, one a job on the well's API number and the job dates; Midland 8,583, Martin 8,313, Reeves 6,445, Karnes 5,858 and Andrews 5,288 lead). Statewide Rule 29 has the job disclosed there for a well whose drilling permit was issued on or after February 1, 2012, so a county with none had no such job disclosed, which is not a county never fractured: earlier jobs appear only where an operator filed them. Of the jobs, 1,067 lie more than a mile outside both the county they name and the county their API number codes (1,333 against the named county alone, 266 of those a neighbouring county typed with the point in the county the API number codes), and 95 are placed more than a mile apart by their own copies; both are kept and counted. Since round 4, 426 of those 1,156 are measured from the Railroad Commission's location for their API number, which lies within a mile of a county they name (Midland 55, Reeves 34, Irion 31, Martin 30 and Webb 20 lead); the other 730, with no such location held, are not measured from. 14,520 state no base-water volume, 13,890 of them on FracFocus's first form (2011-2012). Closes the frac jobs line (fracfocus.py)",
+   "why": "122,084 hydraulic fracturing jobs disclosed to FracFocus in 197 counties (its download of 2026-10-29, one a job on the well's API number and the job dates; Midland 8,583, Martin 8,313, Reeves 6,445, Karnes 5,858 and Andrews 5,288 lead). Statewide Rule 29 has the job disclosed there for a well whose drilling permit was issued on or after February 1, 2012, so a county with none had no such job disclosed, which is not a county never fractured: earlier jobs appear only where an operator filed them. Of the jobs, 1,067 lie more than a mile outside both the county they name and the county their API number codes (1,333 against the named county alone, 266 of those a neighbouring county typed with the point in the county the API number codes), and 95 are placed more than a mile apart by their own copies; both are kept and counted. 1,133 of those 1,156 are measured from the Railroad Commission's location for their API number, which lies within a mile of a county they name: 426 from the casing store (round 4) and 707 from RRC's GIS viewer (round 5; Martin 109, La Salle 93, Reeves 90, Midland 83 and Karnes 54 lead in all). The other 23, which RRC's map does not place either, are not measured from. 14,520 state no base-water volume, 13,890 of them on FracFocus's first form (2011-2012). Closes the frac jobs line (fracfocus.py)",
    "next": null,
    "rendered_by": [
     "fracfocus.py",
@@ -1437,7 +1438,7 @@
    "records": 12228,
    "state": "MEASURE",
    "gap": null,
-   "why": "12,228 wells on the Railroad Commission's orphan list of 2026-10-01 (the workbook named for August), in 203 counties by the county the list names; 89 more lie in its offshore areas (Brazos, Matagorda Island, Mustang Island, High Island). Pecos 838, Milam 533, Frio 454, Hutchinson 365, Palo Pinto and Ward 347 each lead. The count is the finding: RRC lists a well once it has been inactive at least 12 months and its operator's Form P-5 delinquent more than 12, so a county with none has no well listed this month, which is not a county without old or unplugged wells (rrc_wellbores_no_record counts those the digital files cannot place). 509 listed wells carry no position and are counted here but never measured from. Closes the orphan wells line (orphanwells.py)",
+   "why": "12,228 wells on the Railroad Commission's orphan list of 2026-10-01 (the workbook named for August), in 203 counties by the county the list names; 89 more lie in its offshore areas (Brazos, Matagorda Island, Mustang Island, High Island). Pecos 838, Milam 533, Frio 454, Hutchinson 365, Palo Pinto and Ward 347 each lead. The count is the finding: RRC lists a well once it has been inactive at least 12 months and its operator's Form P-5 delinquent more than 12, so a county with none has no well listed this month, which is not a county without old or unplugged wells (rrc_wellbores_no_record counts those the digital files cannot place). 509 listed wells carry no position on the list: since round 5, 312 are placed at RRC's map position for their API number, and the other 197, which RRC's map does not place either, are counted here but never measured from. Closes the orphan wells line (orphanwells.py)",
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
@@ -1472,7 +1473,8 @@
     "ocr_mgmt_plans.py",
     "prepare_district_requests.py",
     "read_eaa_program.py",
-    "read_oilfield_rules.py"
+    "read_oilfield_rules.py",
+    "source_check.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -1501,7 +1503,8 @@
     "ocr_mgmt_plans.py",
     "prepare_district_requests.py",
     "read_eaa_program.py",
-    "read_oilfield_rules.py"
+    "read_oilfield_rules.py",
+    "source_check.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -2163,7 +2166,7 @@
    "label": "TWDB's automated water-level recorder wells (Water Data for Texas: hourly readings folded to daily highs; the well's county as the site records it, else its position)",
    "store": "twdb_recorder_wells.json.gz",
    "counties": 126,
-   "records": 406,
+   "records": 408,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "TWDB's automated recorder network (Water Data for Texas) is 408 wells in 126 counties \u2014 305 active \u2014 placed where the Board and 23 co-operating entities (districts, USGS, a university, two cities) chose to install a datalogger; a county without one has no recorder, which is a fact about the network. The GWDB's measured wells (gwdb_levels, 254 counties) are the statewide layer; this column is the hourly network beside it, each well's whole record folded to days.\n",
@@ -2174,7 +2177,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "district_rainfall_tables",
@@ -2210,7 +2213,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "nclimdiv_county",
@@ -2235,7 +2238,7 @@
    "label": "CoCoRaHS volunteer rain gauges read from GHCN-Daily (the US1 stations that still report and have spanned five years; the other volunteer gauges are inventoried, not read) \u2014 a volunteer's daily totals as the county's rainfall context, never rain at a parcel",
    "store": "ghcn_precip.json.gz",
    "counties": 197,
-   "records": 1875,
+   "records": 1878,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "CoCoRaHS gauges are where volunteers keep them: of the 5,092 Texas gauges in NCEI's PRCP inventory, the 1,875 that still report (a value in 2024 or later) and have spanned five years are read (197 counties, 4.75 million daily values 1998\u20132026); the rest are inventoried and not read. A volunteer's record has gaps a paid observer's does not \u2014 1,443 of the 1,875 hold no complete calendar year and 126 hold five (61 counties, five of them without a still-reporting NWS station) \u2014 so the rainfall line names a volunteer gauge only where no NWS station within 25 mi still reports with five complete years, and otherwise counts the gauges within 25 mi as context. A county without a volunteer gauge has nothing to record; the NWS stations (ghcn_precip_stations) reach all 254.\n",
@@ -2246,7 +2249,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "dfc_non_relevant_via_district",
@@ -2689,6 +2692,10 @@
   }
  ],
  "stores_without_a_coverage_row": {
+  "rrc_api_locations.json": {
+   "state": "NOT_APPLICABLE",
+   "why": "RRC's map position, by API number, for the wells FracFocus's jobs and the orphan list leave unplaced (build_rrc_api_locations.py, round 5, step 44): the RRC GIS viewer's horizontal and directional surface holes, then its well locations, then a bottom spot held. No row reads it: build_fracfocus.py and build_orphan_wells.py place their jobs and wells from it, and the frac jobs and orphan wells lines report what those stores hold, saying when a job or well is placed this way.\n"
+  },
   "provider_costs.json": {
    "state": "PARTIAL",
    "gap": "acquisition",
@@ -2979,6 +2986,13 @@
    "next": null
   },
   {
+   "layer": "eagleford_aus",
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "USGS's seven assessment units for the Eagle Ford Group and associated Cenomanian-Turonian strata (2018), the outlines of formations it assessed for undiscovered oil and gas. A point outside them has nothing to record; the oilfield lens's basin label names them where no Permian unit holds the centroid, as assessment units and never as a basin.",
+   "next": null
+  },
+  {
    "layer": "edwards_zones",
    "state": "COMPLETE",
    "gap": null,
@@ -3045,7 +3059,7 @@
    "layer": "permian_aus",
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "USGS's assessment units for the Midland Basin's Wolfcamp Shale (2016, six units) and the Delaware Basin's Wolfcamp Shale and Bone Spring (2018, eleven), the outlines of formations it assessed for undiscovered oil and gas. A point outside them has nothing to record; the oilfield lens's basin label says which release's units hold the centroid, as assessment units and never as the structural basin.",
+   "why": "USGS's assessment units for the Midland Basin's Wolfcamp Shale (2016, six units), the Delaware Basin's Wolfcamp Shale and Bone Spring (2018, eleven) and the Permian Basin Province as a whole (2008, thirty-three, added in round 5), the outlines of formations it assessed for undiscovered oil and gas. A point outside them has nothing to record; the oilfield lens's basin label says which release's units hold the centroid, the shale releases first, as assessment units and never as the structural basin.",
    "next": null
   },
   {

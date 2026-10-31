@@ -14,8 +14,9 @@ the reach the line measures over and the date each store under it was read (data
 a rules file's own date); the fact is dated by its oldest store. A line with nothing to say is said as an absence within
 its reach, never left out, and a line whose store is not built yet says so. The lens adds no figure the rows do not
 carry: the only facts of its own are which groundwater district the parcel's point lies in, from TWDB's district map,
-that district's own rules where the supply row is silent, and a basin label: which of USGS's assessment units for the
-Midland and Delaware Basins hold the point (build_permian_aus.py), said as assessment units, never as the basin itself.
+that district's own rules where the supply row is silent, and a basin label: which of USGS's assessment units hold the
+point (build_permian_aus.py: the Midland and Delaware Basins' shale releases, then the Permian Basin Province's 2008
+assessment; build_eagleford_aus.py: the Eagle Ford Group), said as assessment units, never as the basin itself.
 
 THE PARTS.
   supply    water an oilfield draws near here and the rules on drawing it
@@ -43,6 +44,12 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 FRESHNESS = os.path.join(ROOT, "data", "water", "freshness.json")
 GCD_LAYER = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
 AU_LAYER = os.path.join(ROOT, "data", "overlays", "permian_aus.geojson")
+EF_LAYER = os.path.join(ROOT, "data", "overlays", "eagleford_aus.geojson")
+# The releases the basin label draws on, most particular first: the two shale releases (round 4), then the Permian Basin
+# Province's own 2008 assessment, then the Eagle Ford Group's (round 5, step 44).
+SHALE_BASINS = ("Midland Basin", "Delaware Basin")
+BROAD = (("Permian Basin Province", "across the Permian Basin Province"),
+         ("Eagle Ford", "for the Eagle Ford Group and associated Cenomanian-Turonian strata"))
 
 # (key, title, what the part is about, its rows). Each row: (site-line key, the reach the line measures over, the stores it
 # reads — paths under the repository, a per-county directory named by the directory — and what its silence means).
@@ -185,19 +192,21 @@ def _districts():
 
 @functools.lru_cache(maxsize=1)
 def _units():
-    """[(shapely geometry, properties)] over USGS's Midland and Delaware Basin assessment units; [] without the layer."""
-    if not os.path.exists(AU_LAYER):
-        return []
+    """[(shapely geometry, properties)] over USGS's assessment units in both overlays; [] without either layer."""
     from shapely.geometry import shape
-    with open(AU_LAYER, encoding="utf-8") as fh:
-        feats = json.load(fh).get("features") or []
-    return [(shape(f["geometry"]), f.get("properties") or {}) for f in feats]
+    out = []
+    for layer in (AU_LAYER, EF_LAYER):
+        if os.path.exists(layer):
+            with open(layer, encoding="utf-8") as fh:
+                out += [(shape(f["geometry"]), f.get("properties") or {}) for f in json.load(fh).get("features") or []]
+    return out
 
 
 def basin_of(record: dict) -> dict | None:
     """The basin label: {"basin", "units", "of", "label"} — which release's assessment units hold the centroid, how many of
-    them, and the sentence the lens card shows; the label says these outline assessed formations, not the basin. None
-    without the layer or a point."""
+    them, and the sentence the lens card shows; the label says these outline assessed formations, not the basin. A shale
+    release that holds the point is said first; else the Permian Basin Province's 2008 units, then the Eagle Ford's, with
+    the smallest unit holding the point named by USGS's own name. None without the layers or a point."""
     lat, lon = record.get("location.lat"), record.get("location.lon")
     units = _units()
     if lat is None or lon is None or not units:
@@ -207,8 +216,10 @@ def basin_of(record: dict) -> dict | None:
     releases: dict = {}
     for _g, p in units:
         releases.setdefault(p.get("basin"), p)
-    hits = [p for g, p in units if g.contains(pt)]
+    held = [(g, p) for g, p in units if g.contains(pt)]
+    hits = [p for _g, p in held if p.get("basin") in SHALE_BASINS]
     basins = sorted({p.get("basin") for p in hits})
+    shale = {b: p for b, p in releases.items() if b in SHALE_BASINS}
     if len(basins) == 1:
         b = basins[0]
         r = releases[b]
@@ -216,13 +227,27 @@ def basin_of(record: dict) -> dict | None:
         return {"basin": b, "units": n, "of": of,
                 "label": (f"inside {n} of the {of} assessment units USGS drew for the {b}'s {r.get('assessed')} "
                           f"({r.get('year')}): outlines of the formations it assessed, not the structural basin")}
-    named = " and ".join(f"the {b}'s {p.get('assessed')} ({p.get('year')})" for b, p in sorted(releases.items()))
-    if not basins:
-        return {"basin": None, "units": 0, "of": len(units),
-                "label": (f"outside every assessment unit USGS drew for {named}; those outline the formations it "
-                          "assessed, not the basins, so this does not place the parcel outside either basin")}
-    return {"basin": " / ".join(basins), "units": len(hits), "of": len(units),
-            "label": f"inside assessment units USGS drew for {named}: outlines of assessed formations, not the basins"}
+    if basins:
+        named = " and ".join(f"the {b}'s {p.get('assessed')} ({p.get('year')})" for b, p in sorted(shale.items()))
+        return {"basin": " / ".join(basins), "units": len(hits), "of": sum(1 for _g, p in units if p.get("basin") in SHALE_BASINS),
+                "label": f"inside assessment units USGS drew for {named}: outlines of assessed formations, not the basins"}
+    for b, drawn in BROAD:
+        mine = [(g, p) for g, p in held if p.get("basin") == b]
+        if not mine:
+            continue
+        n = len({p.get("au_code") for _g, p in mine})
+        of = len({p.get("au_code") for _g, p in units if p.get("basin") == b})
+        smallest = min(mine, key=lambda gp: gp[0].area)[1].get("au_name")
+        which = f"the smallest of them its {smallest} unit" if n > 1 else f"its {smallest} unit"
+        return {"basin": b, "units": n, "of": of,
+                "label": (f"inside {n} of the {of} assessment units USGS drew {drawn} ({releases[b].get('year')}), {which}: "
+                          "outlines of the formations it assessed, not the structural basin")}
+    names = [f"the {b}'s {p.get('assessed')} ({p.get('year')})" for b, p in sorted(shale.items())]
+    names += [f"{drawn.split(' ', 1)[1]} ({releases[b].get('year')})" for b, drawn in BROAD if b in releases]
+    named = ", ".join(names[:-1]) + f" and {names[-1]}" if len(names) > 1 else "".join(names)
+    return {"basin": None, "units": 0, "of": len({p.get("au_code") for _g, p in units}),
+            "label": (f"outside every assessment unit USGS drew for {named}; those outline the formations it assessed, "
+                      "not the basins, so this does not place the parcel outside any basin")}
 
 
 def district_of(record: dict) -> tuple[str | None, str]:

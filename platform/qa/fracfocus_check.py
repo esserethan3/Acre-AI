@@ -1,8 +1,16 @@
 """An independent count of the FracFocus jobs near two golden parcels, read straight from DisclosureList_1.csv, apart from
 build_fracfocus.py: Texas disclosures, NAD27 moved to NAD83, one per (API-10, start date, end date), the job's point
 within 1 mi of the county it names or of the county its API number codes (county polygons read with shapely, the API
-county by its FIPS code), then counts within 5 and 10 mi, base water, the jobs with none, and the parcel county's unplaced jobs."""
-import csv, io, json, math, statistics, sys, zipfile, datetime as dt, re
+county by its FIPS code), then counts within 5 and 10 mi, base water, the jobs with none, and the parcel county's unplaced jobs.
+
+A job outside both counties by more than a mile, or whose copies lie more than a mile apart, is placed at the Railroad
+Commission's location for its API number where that lies within a mile of either county: the casing store's (argv[3]),
+else, since round 5 step 44, RRC's GIS viewer read live here, apart from the builder's rrc_api_locations.json (layer 9's
+surface hole, then layer 1's well location, then the bottom spot on data.texas.gov, uumf-5r4y; API and NAD83 position
+only). The jobs so placed within 10 mi of a parcel are written to argv[4] for rrc_loc_check.py.
+
+    python3 platform/qa/fracfocus_check.py data/water/raw/fracfocus/FracFocusCSV.zip data/boundaries/tx_counties.geojson data/water/surface_casing.json.gz PLACED.json"""
+import csv, io, json, math, statistics, sys, zipfile, datetime as dt, re, urllib.parse, urllib.request
 from pyproj import Transformer
 from shapely.geometry import shape, Point
 from shapely.ops import transform
@@ -32,7 +40,7 @@ src = {}
 with zipfile.ZipFile(Z).open("WaterSource_1.csv") as raw:
     for r in csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline="")):
         src.setdefault(r["DisclosureId"], []).append((r["Description"].strip(), float(r["Percent"] or 0)))
-jobs = {}
+jobs, nopos = {}, {}
 with zipfile.ZipFile(Z).open("DisclosureList_1.csv") as raw:
     for r in csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline="")):
         if r["StateName"].strip().lower() != "texas": continue
@@ -41,10 +49,50 @@ with zipfile.ZipFile(Z).open("DisclosureList_1.csv") as raw:
         except ValueError: continue
         if e > "2026-10-29" or len(api) < 10: continue
         try: lon, lat = float(r["Longitude"]), float(r["Latitude"])
-        except ValueError: continue
+        except ValueError:                                  # a job with no position is counted unplaced in its county
+            nopos.setdefault((api, s, e), re.sub(r"(?i)\s+county$", "", r["CountyName"].strip()).upper()); continue
         if "27" in r["Projection"]: lon, lat = t27.transform(lon, lat)
         w = float(r["TotalBaseWaterVolume"]) if r["TotalBaseWaterVolume"].strip() else None
         jobs.setdefault((api, s, e), []).append((lat, lon, re.sub(r"(?i)\s+county$", "", r["CountyName"].strip()).upper(), w if w and w > 0 else None, r["FFVersion"], src.get(r["DisclosureId"])))
+VIEWER = "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/{}/query"
+def rrc_get(url, tries=3):
+    """A reset or timeout is tried again; a 403 or 407 is a refusal, raised at once."""
+    import time, urllib.error
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ACRE AI golden check"}), timeout=120) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 407) or i == tries - 1:
+                raise
+        except OSError:
+            if i == tries - 1:
+                raise
+        time.sleep(5 * (i + 1))
+def unmeasured(k, copies):
+    lat, lon, c = copies[0][:3]
+    apart = max(hav(a[0], a[1], b[0], b[1]) for a in copies for b in copies) > MI
+    gs = [g for g in (cty.get(c), by_fips.get("48" + k[0][2:5])) if g is not None]
+    outside = not gs or min(g.distance(Point(*alb.transform(lon, lat))) for g in gs) > MI
+    return apart or outside
+want = sorted({k[0][2:10] for k, copies in jobs.items() if k[0][2:10] not in RRCPT and unmeasured(k, copies)})
+VIEWERPT = {}
+for layer in (9, 1):
+    rest = [a for a in want if a not in VIEWERPT]
+    for i in range(0, len(rest), 100):
+        q = urllib.parse.urlencode({"where": "API IN (" + ",".join(f"'{a}'" for a in rest[i:i + 100]) + ")",
+                                    "outFields": "API,GIS_LAT83,GIS_LONG83", "orderByFields": "OBJECTID", "returnGeometry": "false", "f": "json"})
+        for f in rrc_get(VIEWER.format(layer) + "?" + q).get("features") or []:
+            a = f["attributes"]
+            if a.get("API") not in VIEWERPT and a.get("GIS_LAT83") and a.get("GIS_LONG83"):
+                VIEWERPT[a["API"]] = (float(a["GIS_LAT83"]), float(a["GIS_LONG83"]))
+rest = [a for a in want if a not in VIEWERPT]
+for i in range(0, len(rest), 100):
+    w = "api in (" + ",".join(f"'{a}'" for a in rest[i:i + 100]) + ")"
+    for b in rrc_get("https://data.texas.gov/resource/uumf-5r4y.json?" + urllib.parse.urlencode({"$select": "api,gis_lat83,gis_long83", "$where": w, "$limit": 5000})):
+        if b.get("gis_lat83") and b["api"] not in VIEWERPT:
+            VIEWERPT[b["api"]] = (float(b["gis_lat83"]), float(b["gis_long83"]))
+print(f"{len(want)} unmeasured jobs' wells not in the casing store; RRC answered for {len(VIEWERPT)} of them, read here")
 for name, (la, lo) in P.items():
     out = {"5": 0, "10": 0, "vols": [], "years": {}, "offcounty": 0, "near": None, "latest": None, "f4": 0, "share": {}, "sgal": 0.0,
            "unplaced_in_county": 0}
@@ -56,7 +104,7 @@ for name, (la, lo) in P.items():
         outside = not gs or min(g.distance(pt) for g in gs) > MI
         byrrc = False
         if apart or outside:
-            q = RRCPT.get(k[0][2:10])
+            q = RRCPT.get(k[0][2:10]) or VIEWERPT.get(k[0][2:10])
             if q is not None and gs and min(g.distance(Point(*alb.transform(q[1], q[0]))) for g in gs) <= MI:
                 lat, lon, byrrc = q[0], q[1], True      # placed at RRC's location for the API number
         if c == PCTY[name] and (apart or outside) and not byrrc:
@@ -91,6 +139,7 @@ for name, (la, lo) in P.items():
     print(name, "nearest", out["near"][1], f"{out['near'][0] / MI:.2f} mi", "| latest", out["latest"][1], f"{out['latest'][0] / MI:.2f} mi")
     tot = out["sgal"]
     print(name, "form-4 jobs", out["f4"], "| sources by volume:", sorted(((k, f"{v / tot:.0%}") for k, v in out["share"].items()), key=lambda kv: -out["share"][kv[0]]) if tot else None)
+    out["unplaced_in_county"] += sum(1 for k, c in nopos.items() if k not in jobs and c == PCTY[name])
     print(name, "within 5 mi", out["5"], "within 10 mi", out["10"], "| with a volume", len(v), f"acre-ft {sum(v) / 325851.43:,.0f}", f"median {statistics.median(v):,.0f} gal",
           "| last years", sorted(out["years"].items())[-5:], "| off-county within reach", out["offcounty"],
           "| with no volume", out["10"] - len(v), "| unplaced in the parcel's county", out["unplaced_in_county"], "| placed by RRC", out.get("byrrc", 0))

@@ -1051,7 +1051,7 @@ partway, after 1,709 of its 2,805 stations, and wrote nothing. (This record firs
 All three were read on 2026-09-22. As of 2026-11-13 they are DUE, not STALE. They turn STALE on 2026-11-21 (the
 recorder wells and GHCN) and on 2026-12-01 (the climate divisions, rechecked every 35 days). Today's recorder run found
 410 inventoried wells, 408 read and 305 active. One well, 5747310, has a first reading that differs from TWDB's
-download table; it is kept in the scratchpad for that re-read.
+download table; it is kept in the scratchpad for that re-read. (It was this run's own cut-off download; see round 5, step 42.)
 
 Two of the kept refreshes needed more than a rebuild:
 - *The gauge refresh moved figures the ETL suite pins.* The class counts, Kerrville's and Austin's flows and their
@@ -1432,11 +1432,157 @@ minutes a month:
 - the six new ones, about 105 (plan reviews 39, levels 25, conditions 17, climate 15, npdes 5, PWS 4);
 - the weekly merges' smoke runs on PR #2, about 17.
 
+**The merge rule, as a weekly scheduled task.** "Weekly oilfield refresh merge" (created 2026-10-31) runs Mondays at
+18:23 UTC, first on 2026-11-02, each time in a fresh session in this environment.
+- It merges the open `refresh/*` pull requests into the working branch once their stale golden rows are re-read at
+  source (by `platform/qa/` or the golden file's queries) and `checks.sh` passes. Then it pushes once, and records the
+  batch at the end of this file under "Weekly refresh merges".
+- It never touches `main` or PR #2, and posts nothing.
+- *Its approval setting:* its sessions run in auto permission mode, so no tool call waits for Ethan.
+- *Two limits, seen on a test firing:* it carries no connectors (this session had none to pass on), and its sessions
+  start with no repository attached, so each run attaches and clones the repository itself.
+  - The test ran 26 s, and its answer can't be read from here. Ethan can open it in claude.ai, as "Weekly oilfield
+    refresh merge".
+  - If a run can't reach the repository, the task can be made again from claude.ai's routines page with the repository
+    attached.
+
 **Until the jobs run, the by-hand dates stand:**
 - the weekly stores before 2026-11-13;
-- the recorder wells and GHCN by 11-21;
+- the recorder wells and GHCN by 12-30 (refreshed on 2026-10-31 in step 42; 11-21 before);
 - the climate divisions by 12-01;
 - `water-freshness.md` by 12-14.
+
+## Round 5, step 42: builders that fail loudly (2026-10-30)
+
+**The audit.** The 33 builders the refresh workflow runs were read for a fetch that fails, or is passed over, without
+failing the build. Three patterns showed, in ten of them. The first reading found two patterns in six builders. The GHCN
+refresh then showed a third, and a second reading found five more caches of the second kind.
+- *A failed fetch passed over.*
+  - `build_water_use.py` and `build_reservoirs.py` printed "download failed; using the copy on disk if any" and rebuilt
+    the old copy under today's date.
+  - `build_reservoir_history.py` did the same for each reservoir, and left out a reservoir with no copy (Conroe, on
+    2026-10-30).
+  - `build_plan_reviews.py` listed a failed page under the store's `problems` and wrote the rest.
+    `build_twdb_recorder_wells.py` and `build_ghcn_precip.py` listed a refused well or station and wrote the rest.
+  - In each case the store said so, but nothing above it did: not the freshness page, and not a refresh run.
+- *An old cache read as a refresh.* Run again on a machine that holds their caches, eight builders read the cache
+  instead of the source:
+  - the plan reviews' listing pages;
+  - each reservoir's series, unless `--refresh` was given, and the statewide page that lists the reservoirs;
+  - the recorder wells' and GHCN's per-item folds, unless `--refetch` was given, and their list files (the well list,
+    download table and recent conditions; the station list, inventory and readme);
+  - RRC's disposal-layer pages;
+  - NCEI's climate-division index, which names the latest county files, so an old copy kept a refresh on an old release;
+  - the years of TWDB's two annual reports, pumpage and water-use sources. A year once fetched was kept for good, and a
+    year found empty was never asked for again.
+
+  The caches live under `data/water/raw/`, which git ignores. GitHub's runners and a fresh clone start without them, so
+  only a refresh by hand, in a session that had already fetched, was affected. The plan reviews' read date also stayed
+  at the day the cache was first made. A cache keyed by its source's period or release is reused, rightly: the drought
+  maps, the climate-division files, the SWP workbook.
+- *A cut-off download read as whole.*
+  - The recorder wells and GHCN read each CSV with `r.read(n)` in a loop. When a server closes early, Python's
+    `http.client` ends that read with an empty chunk rather than an error. So a cut-off body was folded as if whole, on
+    GitHub's runners as much as here.
+  - The other builders read a body whole with `r.read()`, which raises on a short body, or through `requests`, whose
+    urllib3 2 checks the Content-Length.
+
+The other 23 retry and then raise, or skip only a single unreadable value. The produced-water permits builder lists any
+package it cannot read, in its store and its row, by design.
+
+**The fixes,** each held by a test in the ETL suite, with the fetches stubbed so nothing downloads:
+- *A failed download fails the build, and the store on disk is kept:*
+  - water use and reservoir conditions (`--no-download` still builds from the copy on disk);
+  - each reservoir's series, after three tries;
+  - each plan-review page, after three tries;
+  - each recorder well and GHCN station, after their four.
+- *A cache is reused only within three days,* so a stopped run resumes and a later run reads the source again. This
+  covers:
+  - the plan reviews' listing and report pages (a document page, fixed by its id, is still reused);
+  - the reservoir series and the reservoir list;
+  - the recorder wells' and GHCN's folds and list files;
+  - the disposal pages, the climate-division index, and the two reports' years, empty ones included.
+
+  The plan reviews' read date is now the day a build read the listings.
+- *A body short of its Content-Length is an error,* so it is retried, and after four tries the build fails. This
+  covers the recorder wells and GHCN.
+
+**GHCN, refreshed, and the cut-off downloads it showed.**
+- *The run resumed.* Round 4's stopped run had fetched 1,710 stations on 2026-10-30, from 20:19 UTC. This one reused
+  them and fetched the other 1,095 in 591 s, from 23:47 to 23:57 UTC. All 2,805 selected stations were read, and none
+  was refused.
+- *Two came back cut off,* and were folded as if whole:
+  - Oak Creek Lake (Coke County, `USC00416495`) got 38,818 of its 2,721,590 bytes, in this run. Its 59-year record read
+    as 258 days of 1962.
+  - Wimberley 3.6 N (Hays County, `US1TXHYS250`) got 38,820 of 108,400 bytes, in round 4's run.
+- *How it showed.* Against September's store, Oak Creek Lake's 39 complete years had dropped to none.
+  - Every fold was then checked against NCEI's Content-Length, by 2,805 HEAD requests in 278 s, at 00:03 UTC on
+    2026-10-31. NCEI's files had last changed between 13:08 and 14:43 UTC on 2026-10-30, before every fetch. Only those
+    two differed.
+  - Their folds were set aside in the scratchpad and fetched again under the new check. Both came back whole, and the
+    rebuild took 18 s.
+- *The store* holds 2,805 stations in 254 counties. Three CoCoRaHS stations newly qualify, in Bexar, Guadalupe and Hays.
+  - It has 23,878,427 days with a value, from 1877-11-01 to 2026-10-28 (September's ran to 2026-09-20), and 34,872
+    complete years (September's had 34,865).
+  - Four stations hold slightly fewer bytes than in September. Their files match NCEI's current sizes, so these are
+    NOAA's own revisions.
+  - No golden row reads GHCN, and the golden check stays green.
+
+**Recorder well 5747310, re-read.** TWDB's Water Data for Texas had answered 503 (temporarily unavailable) at 23:42 and
+23:48 UTC on 2026-10-30, and answered again at 00:03 UTC on 2026-10-31.
+- The well's CSV is 698,024 bytes, with the same SHA-256 as September's copy (`124a8cbf…`). It holds 14,415 readings,
+  newest first, from 2017-11-07 to 2019-07-09. That is the download table's period.
+- So the difference round 4 recorded was round 4's own cut-off download: 196,708 of the 698,024 bytes. The file runs
+  newest first, so the cut kept the latest readings and lost the oldest. That read as a later first reading, 2019-01-13.
+- Round 4's refresh stays set aside. Two other wells in it also start later than in September: 5801202 (2013, not 2012)
+  and 6820110 (2003, not 2001). Those are TWDB's own changes, not cuts. TWDB serves both files at exactly those sizes
+  (5,802,873 and 7,202,599 bytes), 5801202's ends on a whole row, and the checked refresh below read the same bytes.
+
+**The recorder wells, refreshed under the new check.** Every well was fetched again (`--refetch`), so none of round 4's
+folds was reused. The run took 752 s, from 00:10 to 00:23 UTC on 2026-10-31.
+- *The store:* 410 inventoried wells (September's 408), 408 read (406) and 305 active (303), none refused. The readings
+  run from 1978-01-15 to 2026-10-30. The two new wells are 4657503 and 6742503.
+- *Against September's store:*
+  - No well's first reading is earlier now. A cut in September's copy would show that way, since the files run newest
+    first.
+  - Two start later (5801202 and 6820110, above).
+  - Two hold slightly fewer bytes, from TWDB's revisions: 5512134 (343 bytes) and 6913802, whose last reading is now
+    2026-09-16, not 09-21.
+- The ETL suite reads its frozen copy, and no golden row reads this store.
+
+**The refresh driver's derived steps ran in the wrong order.** `refresh.sh` wrote the freshness page, then rebuilt the
+county coverage. The page dates every store, the coverage store among them, so it kept the coverage store's previous
+date. The ETL suite's check that the page matches the stores then failed: it did here, on this step's first run of
+`checks.sh`. Every refresh pull request would have failed it too, and the weekly merge with it.
+- The driver now rebuilds the coverage first, then the freshness page.
+- Case 9 of `platform/qa/driver_cases.sh` holds the order, and fails on the old one.
+- The workflow on `main` runs the working branch's `refresh.sh`, so `main` needs no change.
+
+**`reclaimed_auth.json` stays missing, by design.** It is built from TCEQ's answer to a records request
+(`platform/docs/reclaimed-water-request.md`) that has not been sent. Sending it is Ethan's decision: round 5 approves only
+the oil-set letters. The import path is built and tested, so the answer drops in when it comes.
+
+## Round 5, step 43: the QA tools in the repository (2026-10-30)
+
+`platform/qa/` holds the separate readers from rounds 3 and 4, apart from the builders. Its `README.md` says what each one
+reads and how to run it.
+- *The golden re-reads, for five of the fifteen rows:* `sdr_check.py`, `casing_check.py`, `viewer_check.py`,
+  `fracfocus_check.py` with `rrc_loc_check.py`, and `orphan_golden_check.py`.
+- *Seven internal checks behind recorded results:* the orphan store, its datum, USGS's Permian release, the Stanton
+  test, FracFocus's county key, the wrong-county audit, and GHCN's file sizes against NCEI's (step 42).
+- Three of them carried this machine's own paths; they now resolve from the repository.
+
+The other ten golden rows were re-read by hand in rounds 2 to 4, by the queries the golden file names in each fact's
+`source`. They have no reader script yet, and the README lists them.
+
+`driver_cases.sh` runs `platform/refresh.sh` through round 3's eight cases on a stand-in repository, and a ninth, the
+derived steps' order (step 42):
+- it builds the stand-in in a temporary folder, so it needs nothing outside the checkout;
+- it now judges each case itself, and exits 1 on any that comes out otherwise;
+- all nine came out as expected on the committed driver, and case 9 fails on the old order.
+
+`as_of.sh DATE COMMAND...` runs a command as of a later date, through the clock shim (`clock/sitecustomize.py`), as round
+4 did by hand. `water_freshness.py --as-of` is still the way to ask about freshness alone.
 
 ## Still to do
 

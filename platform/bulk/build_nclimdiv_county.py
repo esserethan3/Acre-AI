@@ -49,6 +49,7 @@ import os
 import re
 import statistics
 import sys
+import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -274,19 +275,28 @@ def index_series(years: dict[int, list], classed: bool = True, classify=palmer_c
     return {"rows": rows, "facts": facts}
 
 
+REUSE_DAYS = 3   # the index read within three days is reused; an older one is read again, since it names the latest files
+
+
+def _index(download: bool) -> str:
+    """NCEI's directory listing, which names the latest county files: from disk, or, when downloading, fetched again unless
+    read within REUSE_DAYS, so a refresh by hand sees a new release (round 5, step 42; the copy on disk was kept for good)."""
+    idx_path = os.path.join(RAW, "index.html")
+    if os.path.exists(idx_path) and (not download or time.time() - os.path.getmtime(idx_path) < REUSE_DAYS * 86400):
+        with open(idx_path, encoding="utf-8", errors="replace") as fh:
+            return fh.read()
+    if not download:
+        raise FileNotFoundError(idx_path)
+    html = _get(INDEX_URL).decode("utf-8", "replace")
+    with open(idx_path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    return html
+
+
 def build(download: bool = True, log=print) -> tuple[dict, dict]:
     today = dt.date.today().isoformat()
     os.makedirs(RAW, exist_ok=True)
-    idx_path = os.path.join(RAW, "index.html")
-    if os.path.exists(idx_path):
-        with open(idx_path, encoding="utf-8", errors="replace") as fh:
-            html = fh.read()
-    elif download:
-        html = _get(INDEX_URL).decode("utf-8", "replace")
-        with open(idx_path, "w", encoding="utf-8") as fh:
-            fh.write(html)
-    else:
-        raise FileNotFoundError(idx_path)
+    html = _index(download)
     files = latest_files(html)
     missing_files = sorted(set(ELEMENTS) - set(files))
     if missing_files:

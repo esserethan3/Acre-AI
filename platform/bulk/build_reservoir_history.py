@@ -61,16 +61,26 @@ PAUSE_S = 0.5
 RECENT_YEARS = 10
 
 
-def _get(url: str, timeout: int = 180) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+REUSE_DAYS = 3   # a series fetched within three days is reused, so a stopped run resumes; an older one is fetched again
+
+
+def _get(url: str, timeout: int = 180, tries: int = 3) -> bytes:
+    last: Exception | None = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except OSError as e:                     # TWDB answered HTTP 500 for Conroe once on 2026-10-30, and the next try read it
+            last = e
+            time.sleep(5 * (i + 1))
+    raise OSError(f"{url}: {last}")
 
 
 def slugs(raw_dir: str = RAW_DIR, do_download: bool = True) -> list[str]:
     """The reservoir slugs the statewide page links, cached beside the series."""
     path = os.path.join(raw_dir, "statewide.html")
-    if do_download and not os.path.exists(path):
+    if do_download and not _recent(path):                 # a list from an earlier refresh is fetched again (round 5, step 42)
         os.makedirs(raw_dir, exist_ok=True)
         with open(path + ".part", "wb") as fh:
             fh.write(_get(STATEWIDE_URL))
@@ -92,9 +102,15 @@ def match_slugs(keys: list[str], slug_list: list[str]) -> dict[str, str]:
     return {k: by[_alnum(k)] for k in keys if _alnum(k) in by}
 
 
+def _recent(path: str) -> bool:
+    return os.path.exists(path) and time.time() - os.path.getmtime(path) < REUSE_DAYS * 86400
+
+
 def fetch_series(slug: str, raw_dir: str = RAW_DIR, do_download: bool = True, refresh: bool = False) -> str | None:
+    """The series' path. Downloading, a copy older than REUSE_DAYS is fetched again, and a download that fails after its
+    retries raises (round 5, step 42): the copy on disk is never passed off as today's read."""
     path = os.path.join(raw_dir, slug + ".csv")
-    if do_download and (refresh or not os.path.exists(path)):
+    if do_download and (refresh or not _recent(path)):
         try:
             data = _get(SERIES_URL.format(slug=slug))
             if b"date,water_level" not in data:
@@ -105,7 +121,7 @@ def fetch_series(slug: str, raw_dir: str = RAW_DIR, do_download: bool = True, re
             os.replace(path + ".part", path)
             time.sleep(PAUSE_S)
         except (OSError, ValueError) as exc:
-            print(f"  {slug}: download failed ({exc}); using the copy on disk if any", file=sys.stderr)
+            raise RuntimeError(f"{slug}: {exc}") from exc
     return path if os.path.exists(path) else None
 
 
@@ -176,9 +192,13 @@ def build(out_path: str = OUT_PATH, do_download: bool = True, refresh: bool = Fa
     slug_list = slugs(raw_dir, do_download)
     mapping = match_slugs(keys, slug_list)
     unmatched = sorted(set(keys) - set(mapping))
-    res, missing, empty = {}, [], []
+    res, missing, empty, failed = {}, [], [], []
     for key in sorted(mapping):
-        path = fetch_series(mapping[key], raw_dir, do_download, refresh)
+        try:
+            path = fetch_series(mapping[key], raw_dir, do_download, refresh)
+        except RuntimeError as exc:
+            failed.append(f"{key} ({exc})")
+            continue
         if path is None:
             missing.append(key)
             continue
@@ -188,6 +208,10 @@ def build(out_path: str = OUT_PATH, do_download: bool = True, refresh: bool = Fa
             continue
         s["slug"] = mapping[key]
         res[key] = s
+    if failed:
+        # A reservoir whose series failed is never left out of a store that says it was read today (round 5, step 42).
+        raise SystemExit(f"{len(failed)} series did not download: {'; '.join(failed)}. The store on disk is kept; "
+                         "the ones read are cached, so a re-run fetches only these.")
     firsts = sorted(s["first"] for s in res.values())
     lasts = sorted(s["last"] for s in res.values())
     meta = {"version": VERSION, "retrieved": _dt.date.today().isoformat(),

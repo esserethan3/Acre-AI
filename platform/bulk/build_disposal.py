@@ -42,6 +42,7 @@ RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "rrc_disposal")
 BASE = "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/{layer}/query"
 LAYERS = ((4, "injection"), (3, "commercial"))
 PAGE = 1000
+REUSE_DAYS = 3   # a page fetched within three days is reused, so a stopped run resumes; an older one is fetched again
 
 
 def _get(url: str) -> dict:
@@ -56,8 +57,8 @@ def pull(layer: int, raw_dir: str, do_download: bool) -> list[dict]:
     offset = 0
     while True:
         path = os.path.join(raw_dir, f"layer{layer}_{offset}.json")
-        if os.path.exists(path) and os.path.getsize(path) > 0:
-            with open(path, encoding="utf-8") as fh:
+        if os.path.exists(path) and os.path.getsize(path) > 0 and (not do_download or time.time() - os.path.getmtime(path) < REUSE_DAYS * 86400):
+            with open(path, encoding="utf-8") as fh:              # a page from an earlier refresh is fetched again (round 5, step 42)
                 d = json.load(fh)
         elif do_download:
             q = {"where": "1=1", "outFields": "OBJECTID,API", "returnGeometry": "true", "outSR": "4326", "orderByFields": "OBJECTID",

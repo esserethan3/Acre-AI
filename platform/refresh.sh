@@ -84,9 +84,12 @@ esac
 
 echo "=== $SOURCE: builders"
 build
-echo "=== derived: freshness and county coverage"
-$PY platform/bulk/water_freshness.py
+echo "=== derived: county coverage and freshness"
+# Coverage first: the freshness page dates every store, the coverage store among them. Run the other way round, the page
+# kept the coverage store's previous date, and the ETL suite's check that the page matches the stores failed (round 5,
+# step 42; held by case 9 of platform/qa/driver_cases.sh).
 $PY platform/bulk/build_water_county_coverage.py
+$PY platform/bulk/water_freshness.py
 
 echo "=== checks"
 FAILED=""

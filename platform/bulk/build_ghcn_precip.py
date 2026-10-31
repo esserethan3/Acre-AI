@@ -83,7 +83,9 @@ def _get(url: str, tries: int = 4, timeout: int = 300) -> bytes:
 
 
 def _cached(path: str, url: str, download: bool) -> bytes:
-    if os.path.exists(path) and os.path.getsize(path) > 0:
+    """The station list, inventory and readme, from disk; when downloading, only a copy fetched within REUSE_DAYS, so a later
+    refresh reads them again rather than the first copy cached (round 5, step 42)."""
+    if os.path.exists(path) and os.path.getsize(path) > 0 and (not download or time.time() - os.path.getmtime(path) < REUSE_DAYS * 86400):
         with open(path, "rb") as fh:
             return fh.read()
     if not download:
@@ -226,14 +228,40 @@ def fold_bytes(data: bytes) -> dict:
     return folded
 
 
+REUSE_DAYS = 3   # a station fetched within three days is reused, so a stopped run resumes; an older fold is fetched again
+
+
+def _recent(retrieved: str | None) -> bool:
+    try:
+        return (dt.date.today() - dt.date.fromisoformat(retrieved)).days < REUSE_DAYS
+    except (TypeError, ValueError):
+        return False
+
+
+def refused_fails(refused: list, what: str) -> None:
+    """A station that would not download fails the build (round 5, step 42): the store on disk is kept, and the folds
+    read are cached, so a re-run fetches only the rest."""
+    if refused:
+        raise SystemExit(f"{len(refused)} {what} refused: " + ", ".join(str(r.get("swn") or r.get("id")) for r in refused[:10])
+                         + ". The store on disk is kept; a re-run fetches only these.")
+
+
+def _whole(got: int, length: str | None, url: str) -> None:
+    """A body cut off before its Content-Length is an error, and so a retry (round 5, step 42). http.client's r.read(n)
+    ends a cut-off body with b"" rather than raising: GHCN's Oak Creek Lake station came back with 38,818 of its 2,721,590
+    bytes on 2026-10-30, and was folded as if whole."""
+    if length is not None and got != int(length):
+        raise OSError(f"{url}: {got:,} of {int(length):,} bytes arrived")
+
+
 def fetch_fold(sid: str, refetch: bool, download: bool) -> dict:
     os.makedirs(os.path.join(RAW, "stations"), exist_ok=True)
     path = os.path.join(RAW, "stations", f"{sid}.json.gz")
     if os.path.exists(path) and not refetch:
         with gzip.open(path, "rt", encoding="utf-8") as fh:
             cached = json.load(fh)
-        if cached.get("fold_version") == FOLD_VERSION or not download:
-            return cached                                   # a fold made under an older rule is refetched (the csv is not kept)
+        if not download or (cached.get("fold_version") == FOLD_VERSION and _recent(cached.get("retrieved"))):
+            return cached                                   # a fold made under an older rule, or before this refresh, is refetched
     if not download:
         raise FileNotFoundError(path)
     url = STATION_CSV.format(id=sid)
@@ -247,6 +275,7 @@ def fetch_fold(sid: str, refetch: bool, download: bool) -> dict:
                     if not chunk:
                         break
                     buf.write(chunk)
+                _whole(buf.tell(), r.headers.get("Content-Length"), url)
                 folded = fold_bytes(buf.getvalue())
                 del buf
                 folded["retrieved"] = dt.date.today().isoformat()
@@ -381,6 +410,7 @@ def build(only: list[str] | None = None, limit: int | None = None, refetch: bool
     inv_by_net: dict[str, int] = {}
     for sid in inv:
         inv_by_net[sid[:3]] = inv_by_net.get(sid[:3], 0) + 1
+    refused_fails(refused, "stations")
     meta = {
         "version": VERSION, "built": today, "retrieved": today,
         "publisher": "NOAA National Centers for Environmental Information — Global Historical Climatology Network – Daily (GHCN-Daily)",

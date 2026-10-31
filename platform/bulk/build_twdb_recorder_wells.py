@@ -82,7 +82,9 @@ def _get(url: str, tries: int = 4, timeout: int = 300) -> bytes:
 
 
 def _cached(path: str, url: str, download: bool) -> bytes:
-    if os.path.exists(path) and os.path.getsize(path) > 0:
+    """The well list, download table and recent conditions, from disk; when downloading, only a copy fetched within REUSE_DAYS, so a later
+    refresh reads them again rather than the first copy cached (round 5, step 42)."""
+    if os.path.exists(path) and os.path.getsize(path) > 0 and (not download or time.time() - os.path.getmtime(path) < REUSE_DAYS * 86400):
         with open(path, "rb") as fh:
             return fh.read()
     if not download:
@@ -179,13 +181,41 @@ def fold_bytes(data: bytes) -> dict:
     return folded
 
 
+REUSE_DAYS = 3   # a well fetched within three days is reused, so a stopped run resumes; an older fold is fetched again
+
+
+def _recent(retrieved: str | None) -> bool:
+    try:
+        return (dt.date.today() - dt.date.fromisoformat(retrieved)).days < REUSE_DAYS
+    except (TypeError, ValueError):
+        return False
+
+
+def refused_fails(refused: list, what: str) -> None:
+    """A well that would not download fails the build (round 5, step 42): the store on disk is kept, and the folds
+    read are cached, so a re-run fetches only the rest."""
+    if refused:
+        raise SystemExit(f"{len(refused)} {what} refused: " + ", ".join(str(r.get("swn") or r.get("id")) for r in refused[:10])
+                         + ". The store on disk is kept; a re-run fetches only these.")
+
+
+def _whole(got: int, length: str | None, url: str) -> None:
+    """A body cut off before its Content-Length is an error, and so a retry (round 5, step 42). http.client's r.read(n)
+    ends a cut-off body with b"" rather than raising: GHCN's Oak Creek Lake station came back with 38,818 of its 2,721,590
+    bytes on 2026-10-30, and was folded as if whole."""
+    if length is not None and got != int(length):
+        raise OSError(f"{url}: {got:,} of {int(length):,} bytes arrived")
+
+
 def fetch_fold(swn: str, refetch: bool, download: bool) -> dict:
     """The folded days for a well, from the per-well cache or a fresh streamed download (hourly rows never kept)."""
     os.makedirs(RAW, exist_ok=True)
     path = os.path.join(RAW, f"{swn}.json")
     if os.path.exists(path) and not refetch:
         with open(path, encoding="utf-8") as fh:
-            return json.load(fh)
+            cached = json.load(fh)
+        if not download or _recent(cached.get("retrieved")):
+            return cached                                   # a fold from an earlier refresh is fetched again (round 5, step 42)
     if not download:
         raise FileNotFoundError(path)
     url = WELL_CSV.format(swn=swn)
@@ -199,6 +229,7 @@ def fetch_fold(swn: str, refetch: bool, download: bool) -> dict:
                     if not chunk:
                         break
                     buf.write(chunk)
+                _whole(buf.tell(), r.headers.get("Content-Length"), url)
                 folded = fold_bytes(buf.getvalue())
                 del buf
                 folded["retrieved"] = dt.date.today().isoformat()
@@ -359,6 +390,7 @@ def build(only: list[str] | None = None, limit: int | None = None, refetch: bool
     entities: dict[str, int] = {}
     for w in wells:
         entities[w["entity"]] = entities.get(w["entity"], 0) + 1
+    refused_fails(refused, "wells")
     meta = {
         "version": VERSION, "built": today, "retrieved": today,
         "publisher": "Texas Water Development Board — Water Data for Texas, Automated Groundwater Level Wells",

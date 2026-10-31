@@ -68,15 +68,28 @@ WORDS = (("elevated storage", r"\bELEV(?:ATED)?\b"), ("ground storage", r"\bGST\
          ("subdivision unit or phase", r"\bUNIT\b|\bPHASE\b|\bPH\.?\s*\d"), ("interconnect", r"\bINTERCONNECT"))
 
 
-def _get(url: str, data: bytes | None = None) -> str:
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read().decode("utf-8", "replace")
+REUSE_DAYS = 3   # a listing page fetched within three days is reused, so a stopped run resumes; an older one is fetched again
+
+
+def _get(url: str, data: bytes | None = None, tries: int = 3) -> str:
+    last: Exception | None = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read().decode("utf-8", "replace")
+        except OSError as e:                     # document 368958 dropped its connection once on 2026-10-30; a re-run read it
+            last = e
+            time.sleep(5 * (i + 1))
+    raise OSError(f"{url}: {last}")
 
 
 def _cached(name: str, url: str, download: bool, data: bytes | None = None) -> str | None:
+    """A page from the cache or the site. A document page, fixed by its id, is reused; a listing or report page changes,
+    so downloading, one older than REUSE_DAYS is fetched again (round 5, step 42)."""
     path = os.path.join(RAW, name)
-    if os.path.exists(path):
+    stale = download and not name.startswith("doc_") and os.path.exists(path) and time.time() - os.path.getmtime(path) >= REUSE_DAYS * 86400
+    if os.path.exists(path) and not stale:
         with open(path, encoding="utf-8") as fh:
             return fh.read()
     if not download:
@@ -261,12 +274,17 @@ def build(download: bool = True, out_path: str = OUT) -> dict:
         report_date = _iso(m.group(1)) if m else None
     # The day the pages were fetched, kept beside them so a rebuild from the
     # cache says when the evidence was read, not when the builder last ran.
+    if problems:
+        # Never a store that leaves out what failed and says it was read whole (round 5, step 42).
+        raise SystemExit(f"{len(problems)} page(s) not read: {'; '.join(problems[:5])}. The store on disk is kept; "
+                         "the pages read are cached, so a re-run fetches only the rest.")
+    # A downloading build reads the listing pages again (none older than REUSE_DAYS), so its stamp is today; it used
+    # to keep the first build's date for good (round 5, step 42).
     stamp = os.path.join(RAW, "_retrieved.json")
     if download:
         os.makedirs(RAW, exist_ok=True)
-        if not os.path.exists(stamp):
-            with open(stamp, "w", encoding="utf-8") as fh:
-                json.dump({"retrieved": _dt.date.today().isoformat()}, fh)
+        with open(stamp, "w", encoding="utf-8") as fh:
+            json.dump({"retrieved": _dt.date.today().isoformat()}, fh)
     retrieved = None
     if os.path.exists(stamp):
         with open(stamp, encoding="utf-8") as fh:

@@ -130,11 +130,22 @@ def parse_csv(b: bytes) -> list[dict]:
     return rows
 
 
+REUSE_DAYS = 3   # a year fetched (or found empty) within three days is reused, so a stopped run resumes; an older one is read again
+
+
+def _due(todo, offered, m: dict) -> list:
+    """The years to fetch: offered by the report, and not fetched or found empty within REUSE_DAYS (round 5, step 42: a
+    year was kept for good, and a year found empty was never asked for again)."""
+    since = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(days=REUSE_DAYS)).strftime("%Y-%m-%dT%H:%MZ")
+    recent = lambda e: bool(e) and (e.get("fetched") or "") >= since                       # noqa: E731
+    return [y for y in todo if y in offered and not recent(m["years"].get(str(y))) and not recent((m.get("empty") or {}).get(str(y)))]
+
+
 def fetch(years=None, limit=None, pause=PAUSE_S) -> dict:
     m = _manifest()
     v = Viewer()
     todo = sorted((years or v.years), reverse=True)
-    missing = [y for y in todo if y in v.years and str(y) not in m["years"] and str(y) not in (m.get("empty") or {})]
+    missing = _due(todo, v.years, m)
     print(f"report offers {min(v.years)}–{max(v.years)}; {len(m['years'])} cached; {len(missing)} to fetch", flush=True)
     n = 0
     for y in missing:

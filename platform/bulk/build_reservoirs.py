@@ -53,7 +53,9 @@ def fetch(raw_path: str = RAW_PATH, do_download: bool = True) -> dict:
                 fh.write(data)
             os.replace(raw_path + ".part", raw_path)
         except (OSError, ValueError) as exc:
-            print(f"  download failed ({exc}); using the copy on disk if any", file=sys.stderr)
+            # Never the copy on disk instead: it would be rebuilt under today's date (round 5, step 42).
+            raise SystemExit(f"TWDB's reservoir conditions did not download ({exc}); the store on disk is kept. "
+                             "Build from the copy on disk with --no-download.")
     with open(raw_path, encoding="utf-8") as fh:
         return json.load(fh)
 

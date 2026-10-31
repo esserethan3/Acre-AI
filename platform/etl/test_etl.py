@@ -26086,6 +26086,264 @@ check(_olaum.get("units") == 17 and [r["units"] for r in _olaum["releases"]] == 
       "  the units are USGS's two releases as published, six for the Midland Basin's Wolfcamp and eleven for the Delaware's, "
       "each cited by its DOI")
 
+
+# ---------------------------------------------------------------- builders that fail loudly (oilfield-water round 5, step 42)
+# A refresh that cannot read part of its source fails, and the store on disk stays as it was. It never writes a store that
+# says it was read today and leaves out what failed, and never passes an old copy off as today's read. A per-item cache
+# (a series, a well, a station, a listing page) is reused only from the same refresh, within three days, so a stopped run
+# resumes and a later one reads the source again.
+print("builders that fail loudly: a failed fetch fails the build; a cache from an earlier refresh is read again")
+import datetime as _dt42                                                   # noqa: E402
+import gzip as _gz42                                                       # noqa: E402
+import time as _t42                                                        # noqa: E402
+import build_water_use as _bwu42                                           # noqa: E402
+import build_reservoirs as _brs42                                          # noqa: E402
+import build_reservoir_history as _brh42                                   # noqa: E402
+import build_plan_reviews as _bpr42                                        # noqa: E402
+import build_twdb_recorder_wells as _btw42                                 # noqa: E402
+import build_ghcn_precip as _bgp42                                         # noqa: E402
+import build_disposal as _bdi42                                            # noqa: E402
+import build_nclimdiv_county as _bnc42                                     # noqa: E402
+import build_gw_pumpage as _bgw42                                          # noqa: E402
+import build_water_use_sources as _bws42                                   # noqa: E402
+import contextlib as _cl42                                                 # noqa: E402
+_d42 = tempfile.mkdtemp()
+_NOWHERE = "http://127.0.0.1:9/never"
+_sleep42 = _t42.sleep
+_t42.sleep = lambda s: None                     # the retries' waits are skipped here, never their count
+
+
+def _sysexit(fn, *a, **k):
+    try:
+        fn(*a, **k)
+    except SystemExit as x:
+        return str(x)
+    return None
+
+
+try:
+    # Water use and reservoir conditions: a failed download is the build's failure, never the copy on disk re-dated.
+    _wu_url, _rs_url = _bwu42.URL, _brs42.URL
+    _bwu42.URL = _brs42.URL = _NOWHERE
+    _wu_raw, _rs_raw = os.path.join(_d42, "wus.xlsx"), os.path.join(_d42, "res.json")
+    with open(_wu_raw, "wb") as fh:
+        fh.write(b"PK an older workbook")
+    with open(_rs_raw, "w", encoding="utf-8") as fh:
+        fh.write("{}")
+    _e42 = [_sysexit(_bwu42.fetch, _wu_raw, True), _sysexit(_brs42.fetch, _rs_raw, True)]
+    _bwu42.URL, _brs42.URL = _wu_url, _rs_url
+    check(all(_x and "did not download" in _x and "--no-download" in _x for _x in _e42)
+          and open(_wu_raw, "rb").read() == b"PK an older workbook" and _brs42.fetch(_rs_raw, False) == {},
+          "  water use and reservoir conditions: a failed download fails the build and leaves the copy on disk as it was; "
+          "--no-download still builds from it")
+
+    # Reservoir history: a series fetched within three days is reused and an older one fetched again; a series that fails
+    # after its retries fails the build, with nothing written.
+    _rh_dir = os.path.join(_d42, "wdft")
+    os.makedirs(_rh_dir)
+    _rh_csv = (b"# disclaimer\ndate,water_level,surface_area,reservoir_storage,conservation_storage,percent_full,"
+               b"conservation_capacity,dead_pool_capacity\n2024-01-01,1,1,1,1,50.0,2,0\n")
+    _rh_calls = []
+
+    def _rh_get(url, timeout=180, tries=3):
+        _rh_calls.append(url.rsplit("/", 1)[-1])
+        if "bad" in url:
+            raise OSError("HTTP Error 500: Internal Server Error")
+        return _rh_csv
+
+    _rh_get0, _rh_res0, _rh_slugs0 = _brh42._get, _brh42.RESERVOIRS, _brh42.slugs
+    _brh42._get = _rh_get
+    for _slug, _age in (("fresh", 0), ("old", 10)):
+        _p = os.path.join(_rh_dir, _slug + ".csv")
+        with open(_p, "wb") as fh:
+            fh.write(_rh_csv)
+        os.utime(_p, (_t42.time() - _age * 86400,) * 2)
+    _brh42.fetch_series("fresh", _rh_dir)
+    _brh42.fetch_series("old", _rh_dir)
+    try:
+        _brh42.fetch_series("bad", _rh_dir)
+        _rh_bad = None
+    except RuntimeError as x:
+        _rh_bad = str(x)
+    _brh42.RESERVOIRS = os.path.join(_d42, "reservoirs.json")
+    with open(_brh42.RESERVOIRS, "w", encoding="utf-8") as fh:
+        json.dump({"reservoirs": [{"key": "Fresh"}, {"key": "Bad"}]}, fh)
+    _brh42.slugs = lambda raw_dir, do_download: ["fresh", "bad"]
+    _rh_out = os.path.join(_d42, "reservoir_history.json")
+    _rh_sys = _sysexit(_brh42.build, out_path=_rh_out, raw_dir=_rh_dir)
+    _brh42._get, _brh42.RESERVOIRS, _brh42.slugs = _rh_get0, _rh_res0, _rh_slugs0
+    check(_rh_calls[:2] == ["old.csv", "bad.csv"] and _rh_bad and _rh_bad.startswith("bad:") and not os.path.exists(os.path.join(_rh_dir, "bad.csv"))
+          and _rh_sys and "1 series did not download: Bad" in _rh_sys and not os.path.exists(_rh_out),
+          "  reservoir history: a series cached today is reused, one ten days old fetched again; a series that will not "
+          "download fails the build and no store is written, rather than one leaving the reservoir out")
+
+    # Plan reviews: a listing page older than three days is fetched again and a document page, fixed by its id, is reused;
+    # a page that fails fails the build.
+    _pr_raw0, _pr_get0, _pr_t0, _pr_c0 = _bpr42.RAW, _bpr42._get, _bpr42.targets, _bpr42._cached
+    _bpr42.RAW = os.path.join(_d42, "plan_reviews")
+    os.makedirs(_bpr42.RAW)
+    _pr_calls = []
+    _bpr42._get = lambda url, data=None, tries=3: (_pr_calls.append(url), "fetched")[1]
+    for _n in ("list_TX0000001_X_0.html", "doc_1.html"):
+        _p = os.path.join(_bpr42.RAW, _n)
+        with open(_p, "w", encoding="utf-8") as fh:
+            fh.write("cached")
+        os.utime(_p, (_t42.time() - 10 * 86400,) * 2)
+    _pr_list = _bpr42._cached("list_TX0000001_X_0.html", "u-list", True)
+    _pr_doc = _bpr42._cached("doc_1.html", "u-doc", True)
+    _pr_off = _bpr42._cached("list_TX0000001_X_0.html", "u-list", False)
+    _bpr42.targets = lambda: {"TX0000001": "SOME SYSTEM"}
+
+    def _pr_fail(name, url, download, data=None):
+        raise OSError("Remote end closed connection without response")
+
+    _bpr42._cached = _pr_fail
+    _pr_out = os.path.join(_d42, "plan_reviews.json")
+    _pr_sys = _sysexit(_bpr42.build, True, _pr_out)
+    _bpr42.RAW, _bpr42._get, _bpr42.targets, _bpr42._cached = _pr_raw0, _pr_get0, _pr_t0, _pr_c0
+    check(_pr_list == "fetched" and _pr_doc == "cached" and _pr_calls == ["u-list"] and _pr_off == "fetched"
+          and _pr_sys and "page(s) not read" in _pr_sys and "listing page 0 failed" in _pr_sys and not os.path.exists(_pr_out),
+          "  plan reviews: a listing page ten days old is fetched again, a document page reused; a page that fails fails the "
+          "build and nothing is written")
+
+    # Recorder wells and GHCN: a fold from this refresh (retrieved within three days) is reused, an older one fetched
+    # again; --no-download reads any; a well or station refused fails the build.
+    _today42 = _dt42.date.today()
+    _rr = {}
+    for _m, _key, _tpl, _sub, _ext in ((_btw42, "swn", "WELL_CSV", "", ".json"), (_bgp42, "id", "STATION_CSV", "stations", ".json.gz")):
+        _raw0, _tpl0 = _m.RAW, getattr(_m, _tpl)
+        _m.RAW = os.path.join(_d42, _m.__name__)
+        os.makedirs(os.path.join(_m.RAW, _sub), exist_ok=True)
+        setattr(_m, _tpl, _NOWHERE + "/{" + _key + "}.csv")
+        _out = []
+        for _id, _age in (("A1", 1), ("B2", 10)):
+            _fold = {"retrieved": (_today42 - _dt42.timedelta(days=_age)).isoformat(), "fold_version": getattr(_m, "FOLD_VERSION", 1), "rows": 1}
+            _p = os.path.join(_m.RAW, _sub, _id + _ext)
+            with (_gz42.open(_p, "wt", encoding="utf-8") if _ext.endswith(".gz") else open(_p, "w", encoding="utf-8")) as fh:
+                json.dump(_fold, fh)
+            try:
+                _out.append(_m.fetch_fold(_id, False, True)["retrieved"] == _fold["retrieved"])
+            except RuntimeError:
+                _out.append("refetched")
+            _out.append(_m.fetch_fold(_id, False, False)["retrieved"] == _fold["retrieved"])
+        _rr[_m.__name__] = _out + [_sysexit(_m.refused_fails, [], "x") is None, _sysexit(_m.refused_fails, [{_key: "B2"}], "x") or ""]
+        _m.RAW = _raw0
+        setattr(_m, _tpl, _tpl0)
+    check(all(v[:4] == [True, True, "refetched", True] and v[4] is True and "1 x refused: B2" in v[5] for v in _rr.values()),
+          f"  recorder wells and GHCN: a fold retrieved yesterday is reused, one ten days old fetched again (here, refused); "
+          f"--no-download reads either; a refused well or station fails the build ({_rr})")
+
+    # Their list files (stations, inventory, well list, download table, recent conditions) follow the same rule: a copy
+    # fetched within three days is read, an older one fetched again; --no-download reads any.
+    _lists = {}
+    for _m in (_btw42, _bgp42):
+        _lp = os.path.join(_d42, _m.__name__ + "_list.txt")
+        with open(_lp, "wb") as fh:
+            fh.write(b"a list")
+        _got = []
+        for _age in (1, 10):
+            os.utime(_lp, (_t42.time() - _age * 86400,) * 2)
+            try:
+                _got.append(_m._cached(_lp, _NOWHERE, True))
+            except RuntimeError:
+                _got.append("refetched")
+            _got.append(_m._cached(_lp, _NOWHERE, False))
+        _lists[_m.__name__] = _got
+    check(all(v == [b"a list", b"a list", "refetched", b"a list"] for v in _lists.values()),
+          f"  recorder wells and GHCN: a list file fetched yesterday is read, one ten days old fetched again (here, refused); "
+          f"--no-download reads either ({_lists})")
+
+    # The other caches the refresh builders keep, found after the first audit, follow the same rule: RRC's disposal pages,
+    # the statewide reservoir list, NCEI's climate-division index (it names the latest files, so an old copy kept a refresh
+    # on an old release), and the years of TWDB's two annual reports (a year found empty was never asked for again).
+    def _aged(path, fresh, stale):
+        _got = []
+        for _age in (1, 10):
+            os.utime(path, (_t42.time() - _age * 86400,) * 2)
+            try:
+                _got.append(fresh())
+            except (OSError, RuntimeError):
+                _got.append("refetched")
+            _got.append(stale())
+        return _got
+
+    _more = {}
+    _dd = os.path.join(_d42, "disposal")
+    os.makedirs(_dd)
+    with open(os.path.join(_dd, "layer4_0.json"), "w", encoding="utf-8") as fh:
+        json.dump({"features": [{"attributes": {"API": "1"}, "geometry": {"x": -100.0, "y": 31.0}}]}, fh)
+    _base0, _bdi42.BASE = _bdi42.BASE, _NOWHERE + "/{layer}/query"
+    with _cl42.redirect_stderr(io.StringIO()):                # its retries print to stderr
+        _more["disposal pages"] = _aged(os.path.join(_dd, "layer4_0.json"), lambda: len(_bdi42.pull(4, _dd, True)) == 1,
+                                        lambda: len(_bdi42.pull(4, _dd, False)) == 1)
+    _bdi42.BASE = _base0
+    _rd = os.path.join(_d42, "reservoir_list")
+    os.makedirs(_rd)
+    with open(os.path.join(_rd, "statewide.html"), "w", encoding="utf-8") as fh:
+        fh.write('<a href="/reservoirs/individual/canyon">Canyon</a>')
+    _sw0, _brh42.STATEWIDE_URL = _brh42.STATEWIDE_URL, _NOWHERE
+    _more["reservoir list"] = _aged(os.path.join(_rd, "statewide.html"), lambda: _brh42.slugs(_rd, True) == ["canyon"], lambda: _brh42.slugs(_rd, False) == ["canyon"])
+    _brh42.STATEWIDE_URL = _sw0
+    _nraw0, _niu0 = _bnc42.RAW, _bnc42.INDEX_URL
+    _bnc42.RAW, _bnc42.INDEX_URL = os.path.join(_d42, "nclimdiv"), _NOWHERE
+    os.makedirs(_bnc42.RAW)
+    with open(os.path.join(_bnc42.RAW, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write("an index")
+    _more["climate-division index"] = _aged(os.path.join(_bnc42.RAW, "index.html"), lambda: _bnc42._index(True) == "an index", lambda: _bnc42._index(False) == "an index")
+    _bnc42.RAW, _bnc42.INDEX_URL = _nraw0, _niu0
+    _now42 = _dt42.datetime.now(_dt42.timezone.utc)
+    _stamp42 = lambda days: (_now42 - _dt42.timedelta(days=days)).strftime("%Y-%m-%dT%H:%MZ")          # noqa: E731
+    _man42 = {"years": {"2023": {"fetched": _stamp42(1)}, "2022": {"fetched": _stamp42(10)}},
+              "empty": {"2024": {"fetched": _stamp42(10)}, "2021": {"fetched": _stamp42(1)}}}
+    for _m in (_bgw42, _bws42):
+        _more[_m.__name__ + " years"] = _m._due([2025, 2024, 2023, 2022, 2021, 2020], [2024, 2023, 2022, 2021, 2020], _man42)
+    check(all(_more[_k] == [True, True, "refetched", True] for _k in ("disposal pages", "reservoir list", "climate-division index"))
+          and all(_more[_m.__name__ + " years"] == [2024, 2022, 2020] for _m in (_bgw42, _bws42)),
+          f"  disposal pages, the reservoir list and the climate-division index: a copy from yesterday is read, one ten days "
+          f"old fetched again (here, refused), --no-download reads either; TWDB's reports fetch a year offered and not read "
+          f"(or found empty) within three days ({_more})")
+
+    # A body cut off before its Content-Length: r.read(n) ends it with b"" rather than raising, so each fold checks the
+    # count. Here a server promises 100 bytes and sends 40, four times; nothing is folded and nothing cached.
+    class _Cut:
+        headers = {"Content-Length": "100"}
+
+        def __init__(self):
+            self._left = [b"x" * 40]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self, n=-1):
+            return self._left.pop() if self._left else b""
+
+    _ur42 = _bgp42.urllib.request                  # the one urllib.request both builders call
+    _uo42, _cuts = _ur42.urlopen, []
+    _ur42.urlopen = lambda *a, **k: _cuts.append(1) or _Cut()
+    _cut = {}
+    try:
+        for _m, _sub in ((_btw42, ""), (_bgp42, "stations")):
+            _raw0, _cuts[:] = _m.RAW, []
+            _m.RAW = os.path.join(_d42, _m.__name__ + "_cut")
+            try:
+                _m.fetch_fold("C3", False, True)
+                _cut[_m.__name__] = "folded"
+            except RuntimeError as _x:
+                _cut[_m.__name__] = [str(_x).endswith("40 of 100 bytes arrived"), len(_cuts),
+                                     os.listdir(os.path.join(_m.RAW, _sub)) if os.path.isdir(os.path.join(_m.RAW, _sub)) else []]
+            _cut[_m.__name__ + " whole"] = [_m._whole(100, "100", "u"), _m._whole(40, None, "u")]
+            _m.RAW = _raw0
+    finally:
+        _ur42.urlopen = _uo42
+    check(all(_cut[_m.__name__] == [True, 4, []] and _cut[_m.__name__ + " whole"] == [None, None] for _m in (_btw42, _bgp42)),
+          f"  recorder wells and GHCN: a body cut off before its Content-Length is retried four times and then fails, "
+          f"nothing cached; a whole body, or one with no length given, passes ({_cut})")
+finally:
+    _t42.sleep = _sleep42
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

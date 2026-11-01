@@ -47,7 +47,9 @@ field.
 | $100 or more | it sends an estimate and an invoice for a 50% deposit, payable within 10 business days, or the request is withdrawn |
 
 The letter asks for an estimate before any charge at all, so no invoice should arrive unasked. An estimate comes to
-Ethan, and only he accepts, narrows or lets it lapse.
+Ethan, and only he accepts, narrows or lets it lapse. Since 2026-11-01, when he said "i dont care what it cost", an
+acceptance is drafted the same day in TCEQ's thread for him to send, and a deposit or invoice goes to him to pay (the
+status doc, round 6 step 55, "Fees").
 
 ## The letter
 
@@ -103,7 +105,8 @@ Thank you.
 2. **The reply date:** `python3 records_requests/water/pia_due.py --log records_requests/water/tceq_reclaimed_request_log.csv`
    sets it to the tenth business day after sending. By then the Act expects the records, or a written date for them.
 3. **When TCEQ answers:**
-   - an estimate goes to Ethan, and none is accepted without him;
+   - an estimate goes to Ethan, and none is accepted without him (since 2026-11-01: an acceptance is drafted the same
+     day for him to send, and a deposit or invoice goes to him to pay);
    - a statement that no list exists is logged as TCEQ's, dated, with the record series it names;
    - a list goes in with `python3 platform/bulk/import_reclaimed_auth.py --file <the file> --received YYYY-MM-DD
      --request-ref <TCEQ's reference>`. That joins each authorization on its permit or PWS number, never on a name,

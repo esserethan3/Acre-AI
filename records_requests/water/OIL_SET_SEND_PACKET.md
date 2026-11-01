@@ -25,10 +25,13 @@ none of the nine has been written to, and none would be asked twice.
 4. Tell Claude Code the date sent. It goes in `oil_set_reply_log.csv` and `data/water/district_request_queue.json`,
    and `python3 records_requests/water/pia_due.py --log` sets the reply date: ten business days later.
 
-**When a district answers:** a charge estimate comes back to Ethan, and none is accepted without him. A reply is
-logged in `oil_set_reply_log.csv`, apart from rule text; records are read by hand into the district's `oilfield:`
-block with the record and its date, and a statement that none exists is kept as the district's, dated. The other
-24 frac questions are readied the same way on or after 2026-11-20, if these first replies raise no problem.
+**When a district answers:** a charge estimate came back to Ethan, and none was accepted without him. Since
+2026-11-01, when he said "i dont care what it cost", an acceptance is drafted the same day in the district's thread for
+him to send, and any bill goes to him to pay (the status doc, round 6 step 55, "Fees"). A reply is logged in
+`oil_set_reply_log.csv`, apart from rule text; records are read by hand into the district's `oilfield:` block with the
+record and its date, and a statement that none exists is kept as the district's, dated. The other 24 frac questions
+were to be readied the same way on or after 2026-11-20; at Ethan's word they went on the evening of 2026-10-31
+(`frac24_reply_log.csv`).
 
 ## 1. Santa Rita Underground Water Conservation District
 

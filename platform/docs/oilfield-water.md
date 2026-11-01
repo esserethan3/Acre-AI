@@ -1750,6 +1750,12 @@ columns are sent, reply_due, reply_received, reply_kind, fee_quoted and notes.
 `main` that keeps `workflow_dispatch`, so failing runs stop billing. They are restored the same way once Ethan says the
 setting is on. The daily check-in does this on 2026-11-01, and records it here.
 
+**Not paused (2026-11-01).** That day Ethan said "i dont care what it cost". The pause existed only so that failing runs
+stop billing, so the schedules keep running until the setting is on. Each run still refreshes, checks and pushes its
+branch before GitHub refuses the pull request, so step 53's push times keep coming, and the first run after the setting
+goes on opens its pull request with nothing to restore. Each failing run also adds "Failed again" to issue #5, and
+GitHub e-mails Ethan that it failed. If he wants them paused after all, it is the same workflow-only pull request.
+
 **Not done, waiting on the setting:**
 - each of the 18 jobs run once, with its minutes;
 - issue #5 closed;
@@ -2204,8 +2210,22 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   `records_requests/water/sent/2026-10-31/`. The replies are due 2026-11-17, as are the oil set's: 33 district requests
   and TCEQ's, all out.
 - *Watching for replies:* the daily check-in (step 51) searches Ethan's Gmail each day for replies and bounces to all 34.
-  It records each reply in its log and here, and brings Ethan anything that needs him. It sends nothing and accepts no
-  charge; from 2026-11-18 it lists any request still unanswered.
+  It records each reply in its log and here, and brings Ethan anything that needs him. It sends nothing: an acceptance
+  of a quoted charge is drafted for Ethan (below). From 2026-11-18 it lists any request still unanswered.
+
+**Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
+care what it cost". So for these 34 requests no quote waits on a question to him:
+- *An estimate or a quoted charge* gets an acceptance the same day, as a Gmail draft in that office's own thread: a
+  short reply saying he accepts the estimated charges and asking it to go ahead, repeating nothing of the request. The
+  daily check-in drafts it, logs it (`fee_quoted`, `notes`), and tells Ethan the amount and the date it is due: ten
+  business days after the estimate, or the request is withdrawn (§ 552.2615(b)).
+- *Sending it stays with Ethan.* Claude Code's permission check would not let an unattended check-in commit his money,
+  so the check-in drafts and does not send. Ethan sends the draft, or tells Claude Code in the session to send it.
+- *Paying is Ethan's.* An invoice, a deposit request or payment instructions go to him with the amount, how to pay and
+  the date due: TCEQ asks a 50% deposit on an estimate of $100 or more, payable within 10 business days or the request
+  is withdrawn. No card or bank details are entered anywhere, and no form or portal is submitted.
+- *Anything else a reply needs*, such as a clarification or a narrowing, is drafted in Gmail for Ethan, as before.
+- The county clerks' deed-records campaign is not changed: it stays in its quoting phase (`EMAIL_RULES.md`).
 
 **A size, corrected later.** This step's commit wrote `freshness.json` before the gaps inventory's last rebuild, so it
 gave `gaps.json` as 187,519 bytes; the file is 187,857. No check reads that figure. It was regenerated with the round-6
@@ -2232,9 +2252,9 @@ account.
   to Ethan's computer with the other RRC queries (step 47.4), as do the 23 FracFocus jobs and 197 orphan wells that
   RRC's public map gives no position (step 47.5).
 - **The refreshes** (round 6, step 51): the Actions setting is off. Both runs so far, by hand and the first scheduled
-  one, were refused at the pull request. If the setting is not on by 2026-11-01, the schedules are paused with a
-  workflow-only pull request to `main` until Ethan says it is, then restored the same way. After that each job runs
-  once, issue #5 closes, the first batch merges, and the weekly merge task shows a batch of its own.
+  one, were refused at the pull request. The schedules are not paused, at Ethan's word on 2026-11-01 that cost
+  doesn't matter: they run, and stop at the pull request, until the setting is on. After that each job runs once,
+  issue #5 closes, the first batch merges, and the weekly merge task shows a batch of its own.
 - **Distances on the ellipsoid** (round 6, step 54), for Ethan to decide: the platform measures on a sphere, which in
   Texas is up to about 30 m out at 5 mi. Two golden rows sit within that of a ring: Reeves's orphan row is one well
   short on the ground, and Reagan's brackish row is right only because of a rounding. Measuring on the ellipsoid moves

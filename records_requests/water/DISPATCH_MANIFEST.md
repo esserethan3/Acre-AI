@@ -1,19 +1,22 @@
 # Records requests — water (dispatch manifest, 2026-09-22)
 
-**Nothing on this page has been sent.** Sending, accepting a fee, buying data
-or licensing a feed is a decision a person makes; this manifest exists so that
-decision can be made with the letter, the recipient and the reason in front of
-it. Every letter asks for the charge estimate FIRST.
+**Sent so far:** the 33 district letters and TCEQ's reclaimed-water request, on
+2026-10-31 at Ethan's instruction (`sent/2026-10-31/`); nothing else on this page
+has been sent. Sending, accepting a fee, buying data or licensing a feed is a
+decision a person makes; this manifest exists so that decision can be made with
+the letter, the recipient and the reason in front of it. Every letter asks for
+the charge estimate FIRST. For the 34 that went, Ethan has said cost doesn't
+matter (2026-11-01; "When a district answers", below).
 
 | Bin | Requests | Meaning |
 |---|---:|---|
 | quote_first | 2 | ready: a recipient is on file, no fee has been quoted, the letter asks for the estimate first (the TCEQ crosswalk letter of 2026-09-21 is withdrawn and replaced by the PUCT letter — see the table) |
 | prepared_as_a_document | 1 | ready in prose rather than as a letter: `platform/docs/reclaimed-water-request.md` (Chapter 210 authorisations); its import path is built. Since round 6, step 55 (2026-10-31), a send packet for the channel TCEQ designates: `TCEQ_RECLAIMED_WATER_PACKET.md`, logged in `tceq_reclaimed_request_log.csv`. **Sent 2026-10-31** by e-mail to openrecs@tceq.texas.gov, by Claude Code from Ethan's Gmail at his instruction (the text sent: `sent/2026-10-31/`); reply due 2026-11-17 |
-| district_letters_prepared | 64 letters · 0 sent | one quote-first letter per authority under `districts/` (`prepare_district_requests.py`, from the template): the 58 the locator found without a published record (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE 7, NO_WEBSITE 7) and the six DATABASE_APP_ONLY districts, each reconciled against what public services have since supplied — readiness READY_TO_SEND 26, NEEDS_HUMAN_LOOK_FIRST 15, NEEDS_CONTACT_ROUTE 6, NARROWED 17 (see the table below) |
+| district_letters_prepared | 64 letters · 21 sent (2026-10-31) | one quote-first letter per authority under `districts/` (`prepare_district_requests.py`, from the template): the 58 the locator found without a published record (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE 7, NO_WEBSITE 7) and the six DATABASE_APP_ONLY districts, each reconciled against what public services have since supplied — readiness READY_TO_SEND 26, NEEDS_HUMAN_LOOK_FIRST 15, NEEDS_CONTACT_ROUTE 6, NARROWED 17 (see the table below) |
 | hand_prepared_district_letters | 1 · 0 sent | written by hand outside the template, because the ask is not the permit register: Kinney County GCD's monitor-well levels and rain-gauge readings (`districts/kinney_county_groundwater_conservation_district_water_level_request.txt`, 2026-09-23); the District publishes its permitted production, and its network's positions are already held |
 | district_oilfield_questions | 32 · 32 sent (2026-10-31) | the frac-water question (2026-10-29, `prepare_district_requests.py`): every district whose rules, read by hand into its `oilfield:` block, are SILENT on a well supplying water for hydraulic fracturing is asked for its existing records on such a well — inside its permit-register letter as item 3 where it has one (20), in a short letter of its own from `district_oilfield_question_TEMPLATE.txt` otherwise (12), so no district is written to twice; reworded 2026-10-30 to ask only for the records that govern such a well, never a yes or no; the eight with the most frac-supply reports, with Duval, were readied as the oil set and the other 24 held (see the checklist below); all 32 were sent on 2026-10-31, at Ethan's instruction |
-| district_rules_questions | 1 · 0 sent | Duval County GCD's rules as adopted (2026-10-29): its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, before Rule 13 on oil, gas and mining wells; asked as item 3 of its permit-register letter |
-| sent | 0 | already sent — awaiting a response |
+| district_rules_questions | 1 · 1 sent (2026-10-31) | Duval County GCD's rules as adopted (2026-10-29): its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, before Rule 13 on oil, gas and mining wells; asked as item 3 of its permit-register letter |
+| sent | 34 | already sent — awaiting a response: the 33 district e-mails and TCEQ's, on 2026-10-31 (`sent/2026-10-31/`; replies due 2026-11-17) |
 
 ## quote_first (2)
 
@@ -23,7 +26,10 @@ it. Every letter asks for the charge estimate FIRST.
 | Utility registry identifiers (CCN number ↔ PWS id) | PUCT Central Records (Public Information Act) | https://www.puc.texas.gov/agency/about/contact/pia/ (centralrecords@puc.texas.gov) | the pairing from a parcel's CCN number to the PWS id every SDWIS, water-loss, compliance and enforcement store is keyed by; one-to-many and historical rows kept with dates; imported by `platform/etl/import_provider_links.py` with accepted / unresolved / rejected accounting | the PUC's CCN mapping data and its investor-owned register carry no PWS id, the TWDB service-area layer no CCN, EPA's SDWIS neither; the PUC has been the CCN custodian since 2014 and its CCN application form asks for the PWS id, so the registry or the application records are where the pairing exists. **Replaces** `tceq_water_utility_database_request.txt` (withdrawn 2026-09-29: TCEQ's guidance states CCN information was removed from its database in the 2014 transfer) | `puct_ccn_pws_identifiers_request.txt` |
 
 
-## District letters (64, none sent) — `districts/`
+## District letters (64; 21 sent on 2026-10-31) — `districts/`
+
+Sent on 2026-10-31: the oil set's five (Santa Rita, Glasscock, Mesa, Pecan Valley and Duval) and 16 of the other 24;
+`sent/2026-10-31/README.md` names each. The readiness column below is as prepared.
 
 Each letter is the template filled for one authority, with a block at the top (not part of the letter) that states its readiness, the counties the TWDB boundary touches, the website on record, what the locator read and when, what is already held and NOT asked for, the fields, periods and formats asked, the reason, the retention rule on receipt, and that the charge estimate comes first. The contact route is the district's own website, its TWDB directory entry and TCEQ's GCD contact list; a person confirms the officer and address from those before sending, and this project stores no officer's name or address.
 
@@ -101,9 +107,9 @@ Each letter is the template filled for one authority, with a block at the top (n
 | Uvalde County Underground Water Conservation District | REACHED_NO_PERMIT_RECORD | READY_TO_SEND |  | the permit register and five years of reported production (the template's two records) | `uvalde_county_underground_water_conservation_district_permit_register_request.txt` |
 | Wes-Tex Groundwater Conservation District | REACHED_NO_PERMIT_RECORD | READY_TO_SEND |  | the permit register and five years of reported production (the template's two records) | `wes_tex_groundwater_conservation_district_permit_register_request.txt` |
 
-The queue itself is `data/water/district_request_queue.json` (sent, fee_quoted and response are recorded per row, all empty). Nothing here sends.
+The queue itself is `data/water/district_request_queue.json` (sent, fee_quoted and response are recorded per row, all empty: its tests hold the prepared queue to that, so the reply logs are the record of what went). Nothing here sends.
 
-## The frac-water question (32, none sent)
+## The frac-water question (32, all sent on 2026-10-31)
 
 Each district below has rules that, as read by hand, say nothing either way about a well that supplies water for hydraulic fracturing. SILENT is not NO: the statute's rig-supply exemption (Water Code § 36.117(b)(2)) is all such rules offer, and whether a frac-supply well fits it is the district's to say. The letter asks for the existing records that govern such a well — any rule, board order or resolution, written policy or guidance, notice, or permit or registration form that applies to it, including any record that applies or declines to apply the rig-supply exemption — and accepts a statement that none exists, or a link, as a complete answer. Reworded 2026-10-30 so that no letter asks a yes-or-no question: the Public Information Act reaches records that exist and does not require a district to answer questions or create information. The charge estimate comes first. An answer is read by hand into the district's `oilfield:` block with the record it rests on.
 
@@ -191,8 +197,10 @@ Act request about groundwater. None of them has been written to, so none would b
 2026-10-31 for the packet: still none (the threads the names turn up are the county clerks' deed-records campaign, a
 different office).
 
-**When a district answers:** a charge estimate comes back to Ethan, and no charge is accepted without him. Records are
-read by hand into the district's `oilfield:` block in `data/water/district_rules.yaml`, with the record each answer rests
+**When a district answers:** a charge estimate came back to Ethan, and no charge was accepted without him. Since
+2026-11-01, when Ethan said "i dont care what it cost", an estimate is answered the same day with an acceptance drafted
+in the district's own thread for him to send, and any invoice or deposit goes to him to pay (the status doc, round 6
+step 55, "Fees"). Records are read by hand into the district's `oilfield:` block in `data/water/district_rules.yaml`, with the record each answer rests
 on and its date; a statement that no record exists is kept as the district's statement, dated, apart from rule text, and
 the row stays SILENT. The response is noted in the queue (`response`, `fee_quoted`).
 

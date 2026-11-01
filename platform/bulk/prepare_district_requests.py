@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """One quote-first Public Information Act letter per groundwater authority
 whose permit register and reported production this project could not read
-from a published record — filled from the stores, tracked for readiness, and
-NEVER sent → records_requests/water/districts/<slug>.txt and
-data/water/district_request_queue.json
+from a published record — filled from the stores and tracked for readiness →
+records_requests/water/districts/<slug>.txt and
+data/water/district_request_queue.json. This sends nothing. A letter the send
+logs record as sent (oil_set_reply_log.csv, frac24_reply_log.csv) is marked
+so, in the queue and in its own header, with the copy as sent and the reply's
+due date (round 7, step 64), so no store contradicts what went.
 
     python3 platform/bulk/prepare_district_requests.py
 
@@ -35,10 +38,11 @@ letter is asked inside that letter, as item 3, so no district is written to twic
 the rest get a short letter of their own from district_oilfield_question_TEMPLATE.txt.
 
 Nothing here sends, accepts a fee or enters an agreement. Requester name and
-address are placeholders. No officer's name or address is stored.
+address are placeholders in the drafts. No officer's name or address is stored.
 """
 from __future__ import annotations
 
+import csv
 import datetime as _dt
 import gzip
 import json
@@ -81,6 +85,8 @@ FRAC_ASK = ("the District's existing records that govern a water well supplying 
             "apply, the exemption in Water Code § 36.117(b)(2) for a well supplying a rig drilling an oil or gas well")
 OUT_DIR = os.path.join(ROOT, "records_requests", "water", "districts")
 OUT = os.path.join(W, "district_request_queue.json")
+REQ = os.path.join(ROOT, "records_requests", "water")
+SEND_LOGS = (os.path.join(REQ, "oil_set_reply_log.csv"), os.path.join(REQ, "frac24_reply_log.csv"))   # round 7, step 64
 TCEQ_CONTACTS = "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf"
 ASK_FINDINGS = ("REACHED_NO_PERMIT_RECORD", "SITE_REFUSED", "SITE_UNREACHABLE", "NO_WEBSITE", "DATABASE_APP_ONLY")
 
@@ -298,6 +304,47 @@ def oilfield_letter(name: str, key: str, o: dict, rec: dict, d: dict, template: 
     return body.replace("\n---\n", "\n" + "\n".join(lines) + "\n---\n", 1)
 
 
+def sends() -> dict:
+    """{letter path from the repository root: what its send log records} for each letter a log records as sent."""
+    out = {}
+    for p in SEND_LOGS:
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                if not (r.get("sent") or "").strip():
+                    continue
+                m = re.search(r"text sent: (\S+?\.txt)", r.get("notes") or "")
+                v = lambda k: (r.get(k) or "").strip() or None
+                out[os.path.relpath(os.path.join(REQ, r["letter"]), ROOT)] = {
+                    "sent": v("sent"), "reply_due": v("reply_due"), "reply_received": v("reply_received"),
+                    "reply_kind": v("reply_kind"), "fee_quoted": v("fee_quoted"),
+                    "sent_copy": os.path.relpath(os.path.join(REQ, m.group(1)), ROOT) if m else None,
+                    "log": os.path.relpath(p, ROOT)}
+    return out
+
+
+def mark_sent(text: str, s: dict) -> str:
+    """The draft of a letter its log records as sent says so where it said NOT SENT. The copy as sent stays the record;
+    this file is still the draft, rebuilt from the stores, and may come to differ from it."""
+    t = text.replace("\nPrepared by ACRE AI for submission by a person. NOT SENT.",
+                     f"\nSent: {s['sent']}, at Ethan's instruction; the text as sent: {s['sent_copy'] or '(no copy recorded)'}; "
+                     f"a reply is due {s['reply_due'] or '(no date recorded)'} ({s['log']})"
+                     f"\nPrepared by ACRE AI for submission by a person. SENT {s['sent']}.", 1)
+    t = t.replace("Status: DRAFT — NOT SENT; a person reviews it and decides whether to send",
+                  f"Status: SENT {s['sent']}; this is the draft, and the text as sent is {s['sent_copy'] or '(no copy recorded)'}", 1)
+    t = t.replace("; nothing is owed on sending; nothing has been sent", f"; nothing is owed on sending; sent {s['sent']}", 1)
+    if "NOT SENT" in t or "nothing has been sent" in t:
+        raise SystemExit("a letter the logs record as sent still says it was not: the template has moved; fix mark_sent")
+    return t
+
+
+def _sent_fields(s: dict | None) -> dict:
+    return {"sent": s["sent"] if s else False, "reply_due": s["reply_due"] if s else None,
+            "reply_received": s["reply_received"] if s else None, "sent_copy": s["sent_copy"] if s else None,
+            "fee_quoted": s["fee_quoted"] if s else None, "response": s["reply_kind"] if s else None}
+
+
 def build() -> dict:
     loc = _load(LOCATOR)["districts"]
     dirm = {x["name"]: x for x in _load(DIRECTORY).get("districts", [])}
@@ -307,6 +354,7 @@ def build() -> dict:
     with open(OILFIELD_TEMPLATE, encoding="utf-8") as fh:
         oil_template = fh.read()
     frac = frac_silent()
+    sent = sends()
     os.makedirs(OUT_DIR, exist_ok=True)
     rows = []
     for name in sorted(loc):
@@ -335,6 +383,9 @@ def build() -> dict:
         text = letter(name, rec, d, held, ready, template, frac.get(name, (None, None))[1], RULES_ASKS.get(name))
         slug = _slug(name)
         path = os.path.join(OUT_DIR, f"{slug}_permit_register_request.txt")
+        s = sent.get(os.path.relpath(path, ROOT))
+        if s:
+            text = mark_sent(text, s)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(text)
         rows.append({"district": name, "finding": rec["finding"], "readiness": ready[0], "why": ready[1],
@@ -342,10 +393,10 @@ def build() -> dict:
                      "counties_by_boundary": (d.get("overlay") or {}).get("counties") or rec.get("counties") or [],
                      "already_held": held.get("held") or "", "ask": held.get("ask") or "the permit register and five years of reported production (the template's two records)",
                      "letter": os.path.relpath(path, ROOT), "contact_route": [rec.get("website") or d.get("website"), d.get("twdb_page"), d.get("contact_list") or TCEQ_CONTACTS],
-                     "sent": False, "fee_quoted": None, "response": None})
+                     **_sent_fields(s)})
     asked = {r["district"]: r for r in rows}
     rules_questions = [{"district": name, "ask": q["ask"], "why": q["why"], "read_on": q["read_on"], "letter": asked[name]["letter"],
-                        "joined_to_permit_register_letter": True, "sent": False, "response": None}
+                        "joined_to_permit_register_letter": True, "sent": asked[name]["sent"], "response": asked[name]["response"]}
                        for name, q in sorted(RULES_ASKS.items()) if name in asked]
     questions = []
     for name in sorted(frac):
@@ -355,31 +406,38 @@ def build() -> dict:
             path = os.path.join(ROOT, asked[name]["letter"])
         else:
             path = os.path.join(OUT_DIR, f"{_slug(name)}_oilfield_water_question.txt")
+            text = oilfield_letter(name, key, o, loc.get(name) or {}, dirm.get(name) or {}, oil_template)
+            if sent.get(os.path.relpath(path, ROOT)):
+                text = mark_sent(text, sent[os.path.relpath(path, ROOT)])
             with open(path, "w", encoding="utf-8") as fh:
-                fh.write(oilfield_letter(name, key, o, loc.get(name) or {}, dirm.get(name) or {}, oil_template))
+                fh.write(text)
+        s = sent.get(os.path.relpath(path, ROOT))
         questions.append({"district": name, "rules_key": key, "question": "frac_supply_requires_permit",
                           "why": "the District's rules, read by hand, are SILENT on a well supplying water for hydraulic fracturing",
                           "rules_read_from": o.get("read_from"), "rules_read_on": o.get("read_on"), "rules_source_url": o.get("source_url"),
                           "letter": os.path.relpath(path, ROOT), "joined_to_permit_register_letter": joined,
-                          "sent": False, "response": None})
+                          **_sent_fields(s)})
     from collections import Counter
     by = Counter(r["readiness"] for r in rows)
     meta = {"version": "district-request-queue-1", "built": _dt.date.today().isoformat(), "requests": len(rows),
-            "by_readiness": dict(sorted(by.items())), "sent": 0,
+            "by_readiness": dict(sorted(by.items())), "sent": sum(1 for r in rows if r["sent"]),
+            "send_logs": [os.path.relpath(p, ROOT) for p in SEND_LOGS],
             "template": os.path.relpath(TEMPLATE, ROOT), "letters": os.path.relpath(OUT_DIR, ROOT),
             "who": "the locator's REACHED_NO_PERMIT_RECORD, SITE_REFUSED, SITE_UNREACHABLE and NO_WEBSITE authorities, plus the six DATABASE_APP_ONLY "
                    "districts, each reconciled against what public services have since supplied",
-            "nothing_sent": "sending, accepting a fee or entering an agreement is a person's decision; every letter asks for the charge estimate first "
-                            "and accepts a link as a complete answer; requester name and address are placeholders",
+            "sending": "sending, accepting a fee or entering an agreement is a person's decision, and this builder does none of them; every "
+                       "letter asks for the charge estimate first and accepts a link as a complete answer; what went is what the send logs "
+                       "record, each sent at Ethan's instruction, with its copy as sent",
             "retention": "no officer's name or address is stored; on receipt the aggregate-only importer keeps counts, sums and a size distribution and "
                          "drops holder name, permit number and per-permit volume at the row",
-            "oilfield_questions": len(questions),
+            "oilfield_questions": len(questions), "oilfield_questions_sent": sum(1 for q in questions if q["sent"]),
             "oilfield_questions_joined": sum(1 for q in questions if q["joined_to_permit_register_letter"]),
             "oilfield_questions_separate": sum(1 for q in questions if not q["joined_to_permit_register_letter"]),
             "oilfield_who": "every district whose oilfield: block in district_rules.yaml answers frac_supply_requires_permit SILENT; a "
                             "district with a permit-register letter is asked there as item 3, the rest by a short letter of their own, "
                             "so no district is written to twice; SILENT is not NO, which is why the question is asked"}
     meta["rules_questions"] = len(rules_questions)
+    meta["rules_questions_sent"] = sum(1 for q in rules_questions if q["sent"])
     meta["rules_who"] = ("a district whose posted rulebook could not be read as adopted law (no effective date, or not the whole "
                          "document) is asked for it inside its permit-register letter")
     return {"meta": meta, "requests": rows, "oilfield_questions": questions, "rules_questions": rules_questions}
@@ -390,8 +448,9 @@ def main() -> int:
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(d, fh, indent=1, ensure_ascii=False)
     m = d["meta"]
-    print(f"{m['requests']} requests prepared, none sent: {m['by_readiness']}; {m['oilfield_questions']} frac-water questions "
-          f"({m['oilfield_questions_joined']} inside a permit-register letter, {m['oilfield_questions_separate']} on their own); "
+    print(f"{m['requests']} requests prepared, {m['sent']} sent by the logs: {m['by_readiness']}; {m['oilfield_questions']} frac-water questions "
+          f"({m['oilfield_questions_joined']} inside a permit-register letter, {m['oilfield_questions_separate']} on their own; "
+          f"{m['oilfield_questions_sent']} sent); "
           f"letters under {m['letters']}; wrote {OUT}")
     return 0
 

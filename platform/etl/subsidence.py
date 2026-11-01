@@ -112,8 +112,7 @@ def edge_distance(lat, lon, limit_m: float = EDGE_M) -> tuple | None:
         x, y = float(lon), float(lat)
     except (TypeError, ValueError):
         return None
-    ky = 111_320.0
-    kx = ky * math.cos(math.radians(y))
+    kx, ky = pointgrid.local_m_per_deg(y)          # GRS80's radii of curvature at the point (round 7, step 62)
     pad = limit_m / ky * 1.5
     best = None
     for a in _load()[1]:

@@ -2286,16 +2286,17 @@ keep five decimals; every golden row the change moves is re-read at its source.
 algorithm). Until now the water layers measured on a sphere of the mean radius. In Texas that sphere makes north-south
 distances 0.21–0.37% too long and east-west ones 0.18–0.23% too short: up to about 30 m at 5 mi. The positions are NAD83
 or WGS84, whose ellipsoids differ by a tenth of a millimetre, so GRS80 serves both.
-- **Moved onto it:** the 26 layer modules that measure a distance:
+- **Moved onto it:** the 27 layer modules that measure a distance:
   - `desalsupply`, `wastesites` and `producedwaterpermits`, which called pointgrid's old sphere;
-  - the seven that kept points in radians: `gauges`, `ghcnprecip`, `reservoirs`, `springflow`, `springmeasure`, `springs`,
-    `twdbrecorders`;
+  - the seven that kept points in radians: `gauges`, `ghcnprecip`, `reservoirs`, `springflow`, `springmeasure`,
+    `springs`, `twdbrecorders`;
   - `disposal`, `impaired`, `swdscreen`, `waterinfra`, `reclaimedauth`, `protectiondepths`;
   - `wellbores` and `surfacecasing`, which measure numpy arrays at once;
-  - the seven district modules (`districtatlas`, `districtlevels`, `districtquality`, `districtregisters`, `districtunits`,
-    `eaawells`, `subsidencewells`), and `waterplan`, which measures to a boundary on a flat frame now scaled by GRS80's
-    radii of curvature at the point, as `districtatlas` does to a line (within a fraction of a metre of the geodesic a few
-    miles out).
+  - the seven district modules (`districtatlas`, `districtlevels`, `districtquality`, `districtregisters`,
+    `districtunits`, `eaawells`, `subsidencewells`);
+  - `waterplan` and `subsidence`, which measure to a boundary on a flat frame, now scaled by GRS80's radii of curvature
+    at the point, as `districtatlas` measures to a line: within a fraction of a metre of the geodesic a few miles out.
+    (`subsidence` moved in step 64's commit, found by a last search.)
 - **Also moved:** two builders' distances (`build_fracfocus.py`'s copies-apart test, `build_orphan_wells.py`'s check
   against RRC's bottom spots), and the readers (`qa_common.hav`, and the five readers that measured for themselves).
 - **The search boxes.** Before measuring, several layers cut a box sized at 111,320 m to a degree of latitude. In Texas
@@ -2335,7 +2336,7 @@ each:
 
 The store was rebuilt by the refresh driver's by-hand path (`sh platform/refresh.sh earthquakes`), which also rewrote
 the county coverage and freshness files: 42,568 events of 83,672 read, 0.8 MB, retrieved 2026-11-01. The earthquake
-reader then agreed at all eight parcels.
+reader then agreed at all eight parcels. The rebuild moves the store's STALE date from 2026-12-29 to 2027-01-01.
 
 **The golden rows, re-read.** After the change `goldenparcels.py --check` found 25 rows differing with their stores
 unchanged and 22 stale (the brackish, earthquake and disposal-screen rows, whose stores were rebuilt). The rows carried
@@ -2373,6 +2374,46 @@ settle all three:
   builders and a QA script, so its scale and all six change together, and the store grows about 3 MB a copy.
 
 Recommended, not done here: for Ethan, with the round-7 account.
+
+## Round 7, step 64: the request queue as sent, and an Access reader for the QA (2026-11-01)
+
+**The queue says what went.** The send logs record 33 district letters sent on 2026-10-31, but
+`data/water/district_request_queue.json` counted none sent, and every letter under
+`records_requests/water/districts/` said NOT SENT. `prepare_district_requests.py` now reads the two logs,
+`oil_set_reply_log.csv` and `frac24_reply_log.csv`:
+- **The rows.** A request or question whose letter a log records as sent carries:
+  - the date it went and the date its reply is due;
+  - any reply and quoted fee;
+  - its copy as sent, under `records_requests/water/sent/2026-10-31/`.
+
+  The rest stay `sent: false`.
+- **The letters.** A sent letter's header says "SENT 2026-10-31", with its copy as sent and the reply's due date, where
+  it said NOT SENT. The copy as sent stays the record. The file under `districts/` is still the draft, rebuilt from the
+  stores.
+- **The counts.** The meta counts what went: 21 of the 64 permit-register letters, all 32 frac-water questions (20
+  inside a permit-register letter, 12 on their own) and Duval's rules question. Its `nothing_sent` note becomes
+  `sending`: the builder sends nothing, and what went is what the logs record, each sent at Ethan's instruction.
+- **The tests.** The suite holds the queue to the logs:
+  - each row's sent date is its log's, and no other row is sent;
+  - each sent letter's copy as sent exists, and its header says SENT;
+  - an unsent letter still says NOT SENT.
+
+Nothing was sent, accepted or changed in Gmail for this.
+
+**An Access reader for the QA.** mdbtools 1.0 is installed (`apt-get install mdbtools`) for `platform/qa` only. The
+builder keeps its own reader, access_parser.
+- **The reader.** `platform/qa/brackish_zones_check.py` reads `tblWell_Location` (position and state) and
+  `tblWell_Geology` (the salinity-zone picks) through `mdb-sql`.
+  - It names the columns it asks for, so the owner, address, directions and remarks columns are never read.
+  - Each read is held to the table's own row count (`mdb-count`): 94,493 location rows and 547,636 geology rows.
+  - The database is unzipped to a temporary folder (721 MB) and deleted after. A run takes about 9 s.
+- **The method.** It merges each well's picks by itself, measures on GRS80, and writes the row's zone figures as the row
+  phrases them.
+- **The result.** At the eight golden parcels it agrees with every zone figure. Four have wells with zones within 5 mi:
+  Reeves 1, Pecos 2, McMullen 4 and Kendall 1. At the other four, the row rightly says nothing of zones.
+
+So the brackish row's zones by depth are re-read at their source by a reader of their own. Until now they rested on the
+golden file's notes.
 
 ## Round 7, step 66: Part B's second route, tested (2026-11-01)
 

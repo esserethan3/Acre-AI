@@ -12463,7 +12463,7 @@ else:
 
 
 # ---------------------------------------------------------------- district records-request queue: one letter per authority, readiness tracked, nothing sent
-print("\ndistrict request queue: the letters exist, say what is held and what is asked, carry no officer, and none has been sent")
+print("\ndistrict request queue: the letters exist, say what is held and what is asked, carry no officer, and say what went as the send logs record it")
 _drq = os.path.join(_REPO, "data", "water", "district_request_queue.json")
 if os.path.exists(_drq):
     with open(_drq, encoding="utf-8") as _fh:
@@ -12472,8 +12472,20 @@ if os.path.exists(_drq):
     with open(os.path.join(_REPO, "data", "water", "district_permit_registers.json"), encoding="utf-8") as _fh:
         _drl = json.load(_fh)["districts"]
     _ask = {n for n, r in _drl.items() if r["finding"] in ("REACHED_NO_PERMIT_RECORD", "SITE_REFUSED", "SITE_UNREACHABLE", "NO_WEBSITE", "DATABASE_APP_ONLY")}
-    check(_drm["requests"] == len(_drr) == len(_ask) and {r["district"] for r in _drr} == _ask and _drm["sent"] == 0 and not any(r["sent"] for r in _drr),
-          f"{_drm['requests']} letters, one per authority the locator could not read a record from, and none sent")
+    # Round 7, step 64: what went is what the send logs record, and nothing else; each sent letter's copy as sent exists.
+    import csv as _csv64                                                  # noqa: E402
+    _sl64 = {}
+    for _lg64 in ("oil_set_reply_log.csv", "frac24_reply_log.csv"):
+        with open(os.path.join(_REPO, "records_requests", "water", _lg64), encoding="utf-8", newline="") as _fh:
+            for _r64 in _csv64.DictReader(_fh):
+                if _r64["sent"].strip():
+                    _sl64[os.path.join("records_requests", "water", _r64["letter"])] = _r64["sent"].strip()
+    check(_drm["requests"] == len(_drr) == len(_ask) and {r["district"] for r in _drr} == _ask
+          and all(r["sent"] == _sl64.get(r["letter"], False) for r in _drr) and _drm["sent"] == sum(1 for r in _drr if r["sent"])
+          and all(os.path.exists(os.path.join(_REPO, r["sent_copy"])) and r["reply_due"] for r in _drr if r["sent"])
+          and _drm["send_logs"] == ["records_requests/water/oil_set_reply_log.csv", "records_requests/water/frac24_reply_log.csv"],
+          f"{_drm['requests']} letters, one per authority the locator could not read a record from; {_drm['sent']} sent, each as its "
+          f"send log records, with its copy as sent and the reply's due date, and no other")
     import gzip as _gz
     with _gz.open(os.path.join(_REPO, "data", "water", "district_well_registers.json.gz"), "rt", encoding="utf-8") as _fh:
         _drq_reg = {v["district"] for k, v in json.load(_fh)["meta"]["sources"].items() if k not in ("prairielands", "kinney")}
@@ -12506,22 +12518,26 @@ if os.path.exists(_drq):
             continue
         with open(_lp, encoding="utf-8") as _fh:
             _lt = _fh.read()
-        if not ("552.2615" in _lt and "{REQUESTER NAME}" in _lt and "NOT SENT" in _lt and r["district"] in _lt and "Readiness: " + r["readiness"] in _lt
+        _st64 = (f"SENT {r['sent']}." in _lt and r["sent_copy"] in _lt and "NOT SENT" not in _lt) if r["sent"] else "NOT SENT" in _lt
+        if not ("552.2615" in _lt and "{REQUESTER NAME}" in _lt and _st64 and r["district"] in _lt and "Readiness: " + r["readiness"] in _lt
                 and "stores no officer's name or address" in _lt and "no holder's name,\npermit number or individual volume will be published" in _lt):
             _bad.append(r["district"])
-    check(not _missing and not _bad, f"every letter exists, asks for the estimate first, keeps the requester placeholders and stores no officer ({len(_missing)} missing, {len(_bad)} short)")
+    check(not _missing and not _bad, f"every letter exists, asks for the estimate first, keeps the requester placeholders, says whether it went "
+          f"and stores no officer ({len(_missing)} missing, {len(_bad)} short)")
     with open(os.path.join(_REPO, _hg["letter"]), encoding="utf-8") as _fh:
         _hgl = _fh.read()
     check("Chapter 36" not in _hgl and "Special District Local Laws Code" in _hgl and "WHAT THIS REQUEST DOES NOT COVER" in _hgl,
           "  a subsidence district is asked under its own enabling act, and told what is not being asked for")
-    check("nothing is sent" in json.dumps(_drm).lower() or "person's decision" in _drm["nothing_sent"],
-          "  the store says sending is a person's decision")
+    check("person's decision" in _drm["sending"] and "this builder does none of them" in _drm["sending"] and "nothing_sent" not in _drm,
+          "  the store says sending is a person's decision, which the builder never takes")
     # Next-steps step 7: the frac-water question, for every district whose rules are SILENT on it — never two letters to one.
     import districtoilfield as _dofq                                      # noqa: E402
     _oq = _drqd.get("oilfield_questions") or []
     _oq_sil = {k for k, b in _dofq.blocks().items() if str((b.get("frac_supply_requires_permit") or {}).get("value")).upper() == "SILENT"}
-    check(_oq and {q["rules_key"] for q in _oq} == _oq_sil and _drm["oilfield_questions"] == len(_oq) and not any(q["sent"] for q in _oq),
-          f"{len(_oq)} frac-water questions, one per district whose rules are SILENT on frac water, none sent")
+    check(_oq and {q["rules_key"] for q in _oq} == _oq_sil and _drm["oilfield_questions"] == len(_oq)
+          and all(q["sent"] == _sl64.get(q["letter"], False) for q in _oq) and _drm["oilfield_questions_sent"] == sum(1 for q in _oq if q["sent"]),
+          f"{len(_oq)} frac-water questions, one per district whose rules are SILENT on frac water, {_drm['oilfield_questions_sent']} sent "
+          f"as the logs record")
     _oq_req = {r["district"]: r["letter"] for r in _drr}
     check(all((q["letter"] == _oq_req.get(q["district"])) if q["joined_to_permit_register_letter"] else (q["district"] not in _oq_req) for q in _oq)
           and len({q["letter"] for q in _oq}) == len(_oq)
@@ -12532,7 +12548,8 @@ if os.path.exists(_drq):
         with open(os.path.join(_REPO, q["letter"]), encoding="utf-8") as _fh:
             _qt = " ".join(_fh.read().split())      # the letters are wrapped at 79 columns; a phrase may break across lines
         _mark = "3. WATER FOR HYDRAULIC FRACTURING" if q["joined_to_permit_register_letter"] else "DISTRICT RECORDS ON WATER FOR HYDRAULIC FRACTURING"
-        if not (_qt.count(_mark) == 1 and "§ 36.117(b)(2)" in _qt and "552.2615" in _qt and "{REQUESTER NAME}" in _qt and "NOT SENT" in _qt
+        _qs64 = (f"SENT {q['sent']}." in _qt and "NOT SENT" not in _qt) if q["sent"] else "NOT SENT" in _qt
+        if not (_qt.count(_mark) == 1 and "§ 36.117(b)(2)" in _qt and "552.2615" in _qt and "{REQUESTER NAME}" in _qt and _qs64
                 and q["district"] in _qt and "no provision on such a well was found" in _qt and str(q["rules_read_on"]) in _qt
                 # round 2: the Act reaches records that exist, not answers — the ask names the records, never a yes or no
                 and "existing records that govern a water well supplying water for the hydraulic fracturing" in _qt
@@ -12540,11 +12557,11 @@ if os.path.exists(_drq):
                 and " whether " not in " " + _qt.split("existing records that govern", 1)[-1].split("rig drilling an oil or gas well", 1)[0] + " "):
             _oq_bad.append(q["district"])
     check(not _oq_bad, f"  each letter asks for the existing records that govern such a well (the rule, order, policy, notice or form), "
-          f"never a yes or no, names the rules read and when, asks the estimate first and stays unsent ({_oq_bad[:3]})")
+          f"never a yes or no, names the rules read and when, asks the estimate first and says whether it went ({_oq_bad[:3]})")
     _rq = _drqd.get("rules_questions") or []
     _dvq = next((q for q in _rq if q["district"].startswith("Duval")), None)
     _dvt = " ".join(open(os.path.join(_REPO, _dvq["letter"]), encoding="utf-8").read().split()) if _dvq else ""
-    check(_dvq and not _dvq["sent"] and _drm["rules_questions"] == len(_rq) and _dvq["letter"] == _oq_req.get(_dvq["district"])
+    check(_dvq and _dvq["sent"] == _sl64.get(_dvq["letter"], False) and _drm["rules_questions"] == len(_rq) and _dvq["letter"] == _oq_req.get(_dvq["district"])
           and "3. THE DISTRICT'S RULES AS ADOPTED" in _dvt and "July 29, 2026" in _dvt and "printed page 75" in _dvt,
           "  Duval, whose posted 2026 rules leave the effective date blank and stop before Rule 13, is asked for its rules as "
           "adopted inside its permit-register letter")

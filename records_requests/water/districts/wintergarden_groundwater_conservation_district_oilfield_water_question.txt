@@ -5,7 +5,8 @@ Contact: the District's website (https://wgcd.net/), its TWDB directory entry (h
           (https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15) — a person confirms the officer and address from those before sending;
           this project stores no officer's name or address
 Prepared: 2026-10-29; revised 2026-10-30 to ask only for existing records
-Prepared by ACRE AI for submission by a person. NOT SENT. A TEMPLATE: one copy
+Sent: 2026-10-31, at Ethan's instruction; the text as sent: records_requests/water/sent/2026-10-31/04_wintergarden_groundwater_conservation_district.txt; a reply is due 2026-11-17 (records_requests/water/oil_set_reply_log.csv)
+Prepared by ACRE AI for submission by a person. SENT 2026-10-31. A TEMPLATE: one copy
 per district whose rules, as read by hand into the oilfield: block of
 data/water/district_rules.yaml, say nothing either way about a well that
 supplies water for hydraulic fracturing. A district that already has a
@@ -14,12 +15,12 @@ district is written to twice.
 
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
-Status: DRAFT — NOT SENT; a person reviews it and decides whether to send
+Status: SENT 2026-10-31; this is the draft, and the text as sent is records_requests/water/sent/2026-10-31/04_wintergarden_groundwater_conservation_district.txt
 Why this district: its rules (Wintergarden GCD Official District Rules and Regulations, adopted May 13, 2026, read by hand 2026-10-29) are SILENT on a well supplying water for hydraulic fracturing (the oilfield: block under 'Wintergarden Groundwater Conservation District' in data/water/district_rules.yaml)
 Rules read from: https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf
 Website on record: https://wgcd.net/
 Locator finding: PRODUCTION_REPORT_PUBLISHED — not one the permit-register letter is prepared for, so this is the only letter prepared for the District
-Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; nothing has been sent
+Charges: an itemised estimate is asked for first (§ 552.2615); nothing is owed on sending; sent 2026-10-31
 On receipt: the answer is read by hand into the District's oilfield: block with the record it rests on; no officer's name or address is stored
 -----------------------------------------------------------
 

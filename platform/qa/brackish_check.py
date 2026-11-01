@@ -7,8 +7,7 @@ release, apart from the builders (round 6, step 54).
 
 Within 5 mi of the centroid, by each well's position: how many analyses and interpreted figures there are, how many fall
 in TWDB's 1,000–9,999 mg/L band, and the nearest in the band. The row's other part, TWDB's salinity zones by depth, comes
-from the BRACS Access database's tblWell_Geology, which this reader does not open: no Access reader is installed here, and
-one is not installed to read it. Those zone figures are re-read as the golden file's sources say.
+from the BRACS Access database's tblWell_Geology, which brackish_zones_check.py reads through mdbtools (round 7, step 64).
 
     python3 platform/qa/brackish_check.py platform/etl/golden/oilfield_parcels.json data/water/raw/bracs_gis OUT.json
 """

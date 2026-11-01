@@ -5,14 +5,14 @@
 "datasets":{
 "qxfy-wcfs":{
 "name":"RRC-UIC Bottom Hole Pressure Test Results",
-"rows_updated":"2026-10-20"
+"rows_updated":"2026-11-01"
 },
 "h54t-xnbi":{
 "name":"RRC-UIC Step Rate Test Results",
-"rows_updated":"2026-10-01"
+"rows_updated":"2026-11-01"
 }
 },
-"retrieved":"2026-10-29",
+"retrieved":"2026-11-01",
 "pull_sha256":"617754588722e566dc0de98da67b5238b9824bd8204fd4c3a0e801f31f3fb457",
 "bhp_reports":581,
 "srt_reports":337,

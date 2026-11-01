@@ -125,7 +125,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws_connections.json` | FRESH | annual | source states | — | 2026-09-18 | 44 | 180 |
 | `pws_enforcement.json` | FRESH | quarterly | source states | — | 2026-09-18 | 44 | 120 |
 | `pws_lcr.json` | FRESH | quarterly | source states | — | 2026-09-18 | 44 | 120 |
-| `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-10-30 | 2 | 14 |
+| `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-11-01 | 0 | 14 |
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 44 | 120 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-10-30 | 2 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-10-30 | 2 | 7 |

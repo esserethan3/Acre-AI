@@ -1730,6 +1730,9 @@ columns are sent, reply_due, reply_received, reply_kind, fee_quoted and notes.
 **Next:** Ethan tells Claude Code the dates he sends, and they go in the log and the request queue. On or after
 2026-11-20, if the first replies raise no problem, the other 24 frac questions are readied the same way.
 
+*Since then:* at Ethan's instruction, Claude Code sent the oil set, TCEQ's request and the other 24 from his Gmail on
+2026-10-31. The logs are the record of what went, not the queue (round 6, step 55).
+
 ## Round 6, step 51: the refreshes, waiting on the Actions setting (2026-10-31)
 
 **The setting is off, as of 2026-10-31.**
@@ -2184,8 +2187,25 @@ the same instruction (`records_requests/water/TCEQ_RECLAIMED_WATER_PACKET.md`; t
   But its tracker, `clerk_replies_tracker.csv`, is the county campaign's, and the portal's records status reads it
   county by county. So this request is logged with the other water requests, as the oil set's letters are.
 
-**6. The other 24 letters: not yet.** Their packet waits for 2026-11-20 and for the oil set's first replies, due
-2026-11-17, unless Ethan says to send them sooner.
+**6. The other 24 letters: sent on 2026-10-31**, that evening (about 19:00 Central), when Ethan said "yes send the
+other 24 now too". They went from his Gmail the same way as the oil set.
+- *The letters:* 16 permit-register letters carrying the frac question as item 3, and 8 short frac-water letters, from
+  their files under `records_requests/water/districts/`, with the same changes. Gmail held no thread with any of the
+  24, sent or received.
+- *The addresses:* each district's own published address, cross-checked against TCEQ's GCD contact list.
+  - Sutton County's went to the address its own Open Records Request page names.
+  - South Plains' site refused this reader with a 403 (not retried), so its request went to the address in TCEQ's list.
+  - Six districts publish only a named staff member's mailbox: Colorado County, High Plains, Jeff Davis, Lone Wolf,
+    Mid-East Texas and Southeast Texas. Their requests went there, and the repository records only each mailbox's
+    domain, keeping no officer's name or address.
+  - Llano Estacado's general address bounced (its own mail server refused it). The two Gmail addresses for it, as its
+    site and TCEQ's list spell them, were copied and neither bounced.
+- *Logged* in `records_requests/water/frac24_reply_log.csv`, each text as sent in
+  `records_requests/water/sent/2026-10-31/`. The replies are due 2026-11-17, as are the oil set's: 33 district requests
+  and TCEQ's, all out.
+- *Watching for replies:* the daily check-in (step 51) searches Ethan's Gmail each day for replies and bounces to all 34.
+  It records each reply in its log and here, and brings Ethan anything that needs him. It sends nothing and accepts no
+  charge; from 2026-11-18 it lists any request still unanswered.
 
 **A size, corrected later.** This step's commit wrote `freshness.json` before the gaps inventory's last rebuild, so it
 gave `gaps.json` as 187,519 bytes; the file is 187,857. No check reads that figure. It was regenerated with the round-6
@@ -2198,8 +2218,8 @@ account.
   County, Northern Trinity, Guadalupe County, San Patricio, Refugio, Kenedy County and Prairielands, whose rules are
   held, and Brush Country and Garza County, whose rules are not. The 32 frac-water letters and Duval's were reworded on
   2026-10-30 to ask only for the records that govern a frac-supply well. The oil set (eight districts and Duval) was
-  sent on 2026-10-31 at Ethan's instruction; replies are due 2026-11-17. The other 24 are readied on or after
-  2026-11-20 if the first replies raise no problem, and Ethan decides whether they are sent.
+  sent on 2026-10-31 at Ethan's instruction, and the other 24 that evening at his word; all the replies are due
+  2026-11-17 (`oil_set_reply_log.csv`, `frac24_reply_log.csv`).
 - **New sources** (`oilfield-water-new-sources.md`): RRC's permits and spud dates (§7) for the
   forward look at demand, and its bulk files, through RRC's GoAnywhere web client, which a build must drive — the Full
   Wellbore file among them, whose WBFRESH segment gives the protection depth per API number (§9); TCEQ's

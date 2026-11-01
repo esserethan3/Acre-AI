@@ -11,7 +11,7 @@ it. Every letter asks for the charge estimate FIRST.
 | prepared_as_a_document | 1 | ready in prose rather than as a letter: `platform/docs/reclaimed-water-request.md` (Chapter 210 authorisations); its import path is built. Since round 6, step 55 (2026-10-31), a send packet for the channel TCEQ designates: `TCEQ_RECLAIMED_WATER_PACKET.md`, logged in `tceq_reclaimed_request_log.csv`. **Sent 2026-10-31** by e-mail to openrecs@tceq.texas.gov, by Claude Code from Ethan's Gmail at his instruction (the text sent: `sent/2026-10-31/`); reply due 2026-11-17 |
 | district_letters_prepared | 64 letters · 0 sent | one quote-first letter per authority under `districts/` (`prepare_district_requests.py`, from the template): the 58 the locator found without a published record (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE 7, NO_WEBSITE 7) and the six DATABASE_APP_ONLY districts, each reconciled against what public services have since supplied — readiness READY_TO_SEND 26, NEEDS_HUMAN_LOOK_FIRST 15, NEEDS_CONTACT_ROUTE 6, NARROWED 17 (see the table below) |
 | hand_prepared_district_letters | 1 · 0 sent | written by hand outside the template, because the ask is not the permit register: Kinney County GCD's monitor-well levels and rain-gauge readings (`districts/kinney_county_groundwater_conservation_district_water_level_request.txt`, 2026-09-23); the District publishes its permitted production, and its network's positions are already held |
-| district_oilfield_questions | 32 · 8 sent (2026-10-31) | the frac-water question (2026-10-29, `prepare_district_requests.py`): every district whose rules, read by hand into its `oilfield:` block, are SILENT on a well supplying water for hydraulic fracturing is asked for its existing records on such a well — inside its permit-register letter as item 3 where it has one (20), in a short letter of its own from `district_oilfield_question_TEMPLATE.txt` otherwise (12), so no district is written to twice; reworded 2026-10-30 to ask only for the records that govern such a well, never a yes or no; the eight with the most frac-supply reports, with Duval, are readied as the oil set and the other 24 held (see the checklist below) |
+| district_oilfield_questions | 32 · 32 sent (2026-10-31) | the frac-water question (2026-10-29, `prepare_district_requests.py`): every district whose rules, read by hand into its `oilfield:` block, are SILENT on a well supplying water for hydraulic fracturing is asked for its existing records on such a well — inside its permit-register letter as item 3 where it has one (20), in a short letter of its own from `district_oilfield_question_TEMPLATE.txt` otherwise (12), so no district is written to twice; reworded 2026-10-30 to ask only for the records that govern such a well, never a yes or no; the eight with the most frac-supply reports, with Duval, were readied as the oil set and the other 24 held (see the checklist below); all 32 were sent on 2026-10-31, at Ethan's instruction |
 | district_rules_questions | 1 · 0 sent | Duval County GCD's rules as adopted (2026-10-29): its posted 2026 rules leave the effective date blank under a file named proposed and stop at printed page 75, before Rule 13 on oil, gas and mining wells; asked as item 3 of its permit-register letter |
 | sent | 0 | already sent — awaiting a response |
 
@@ -149,7 +149,8 @@ Duval County GCD is asked for its rules as adopted, as item 3 of `duval_county_g
 **Sent on 2026-10-31**, all nine, by Claude Code from Ethan's Gmail (esserethan3@gmail.com) at his instruction that day: "gather
 the drafts and send the emails ... I want them to provide everything." The texts sent, each recipient, where its address came
 from and the Gmail id are in `sent/2026-10-31/`; the replies are due 2026-11-17 (`oil_set_reply_log.csv`). The other 24 frac
-questions are still held. The paragraph below is the checklist as prepared.
+questions went the same evening, at Ethan's word, the same way (`frac24_reply_log.csv`; replies due 2026-11-17). The
+paragraph below is the checklist as prepared.
 
 **The send packet** is `OIL_SET_SEND_PACKET.md` (round 5, step 45, 2026-10-31): for each of the nine, the District's
 office contact as its own website published it, its TWDB and TCEQ entries, a subject line, and the letter as
@@ -195,10 +196,12 @@ read by hand into the district's `oilfield:` block in `data/water/district_rules
 on and its date; a statement that no record exists is kept as the district's statement, dated, apart from rule text, and
 the row stays SILENT. The response is noted in the queue (`response`, `fee_quoted`).
 
-**Held:** the other 24 frac questions — Bee, Brewster, Coastal Bend, Coastal Plains, Colorado, Crockett, Culberson,
-High Plains, Jeff Davis, Lipan-Kickapoo, Llano Estacado, Lone Wolf, Lost Pines, Lower Trinity, Mid-East Texas, Neches and
-Trinity Valleys, North Plains, North Texas, Panhandle, Pineywoods, South Plains, Southeast Texas, Sutton and Terrell —
-each with from 0 to 22 frac-supply reports since 2016.
+**Held, then sent:** the other 24 frac questions — Bee, Brewster, Coastal Bend, Coastal Plains, Colorado, Crockett,
+Culberson, High Plains, Jeff Davis, Lipan-Kickapoo, Llano Estacado, Lone Wolf, Lost Pines, Lower Trinity, Mid-East Texas,
+Neches and Trinity Valleys, North Plains, North Texas, Panhandle, Pineywoods, South Plains, Southeast Texas, Sutton and
+Terrell — each with from 0 to 22 frac-supply reports since 2016. They were sent on the evening of 2026-10-31, at Ethan's
+word, from his Gmail the same way as the oil set: the texts are in `sent/2026-10-31/` (11 to 34), the log is
+`frac24_reply_log.csv`, and the replies are due 2026-11-17.
 
 ## What arrives, and where it goes
 

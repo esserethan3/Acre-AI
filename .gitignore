@@ -88,3 +88,6 @@ data/water/raw/
 platform/video/audio/
 platform/video/take*/
 platform/video/out/
+
+# replies to the water records requests, while they are worked on: the records stay in Gmail; only the stores built from them enter git (round 7, step 65)
+records_requests/water/replies/

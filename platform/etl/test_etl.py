@@ -27030,6 +27030,22 @@ check(bool(_bx62) and "is missing" in _bx62,
       "the BRACS builder stops at a missing table instead of writing an empty store (a build pointed at the wrong folder wrote "
       "0 wells over it)")
 
+# ---------------------------------------------------------------- round 7, step 65: a reply logged, into copies of the logs
+import importlib.util as _ilu65                                          # noqa: E402
+_sp65 = _ilu65.spec_from_file_location("log_reply", os.path.join(_REPO, "records_requests", "water", "log_reply.py"))
+_lr65 = _ilu65.module_from_spec(_sp65)
+_sp65.loader.exec_module(_lr65)
+check(_lr65.self_test() == 0,
+      "the reply logger writes a reply's date, kind and fee into a copy of its request's log and each attachment's size and "
+      "sha256, puts a second reply after the first, and refuses an unknown kind, an e-mail address and a file outside the "
+      "git-ignored replies folder")
+with open(os.path.join(_REPO, "records_requests", "water", "reply_attachments.csv"), encoding="utf-8") as _fh:
+    _ra65 = _fh.readline().strip()
+with open(os.path.join(_REPO, ".gitignore"), encoding="utf-8") as _fh:
+    _gi65 = _fh.read().split("\n")
+check(_ra65 == ",".join(_lr65.ATTACH_COLS) and "records_requests/water/replies/" in _gi65,
+      "  the attachments log starts from its header, and the replies folder is kept out of git")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

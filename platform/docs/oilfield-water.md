@@ -2415,6 +2415,35 @@ builder keeps its own reader, access_parser.
 So the brackish row's zones by depth are re-read at their source by a reader of their own. Until now they rested on the
 golden file's notes.
 
+## Round 7, step 65: the replies, from Gmail to the stores (2026-11-01)
+
+The replies to the 34 requests are due 2026-11-17. The routine for them is ready before the first one comes:
+- **The routine.** `records_requests/water/REPLIES.md` covers each step:
+  - saving a reply: its records stay in Gmail, and in the git-ignored `records_requests/water/replies/` while worked
+    on;
+  - logging it;
+  - what it needs back: an acceptance, an answer to a question, or nothing. Each goes in a draft for Ethan to send;
+  - which store its records go into, and by which tool;
+  - the follow-through: golden rows, `gaps.yaml`, step 55's section, the checks.
+
+  A reply that comes as a Google Drive link goes to Ethan to download.
+- **The logger.** `records_requests/water/log_reply.py` writes a reply's date, kind and any fee into its request's log,
+  and each attachment's name, size and sha256 into `reply_attachments.csv`.
+  - The kinds are records, partial, estimate, clarification, no records, or a request for an Attorney General ruling.
+  - A second reply goes after the first, never over it.
+  - It refuses an e-mail address in a note or a file name, so no personal address is stored, and a file outside the
+    git-ignored folder.
+  - Its self-test runs in the ETL suite, on copies of the logs.
+- **The ingest routes**, each an existing tool:
+  - rules and frac answers are read by hand into the district's `oilfield:` block. An answer that isn't rule text
+    goes under the block's `responses`, apart from the rule values;
+  - a permit register goes through `import_district_permit_register.py`, which keeps aggregates only;
+  - TCEQ's list goes through `import_reclaimed_auth.py`.
+
+  TCEQ's volume reports and Chapter 321 facilities get a store of their own when they come.
+- **The check-in.** Its item 6 follows `REPLIES.md`. From 2026-11-18 it drafts a follow-up in each unanswered request's
+  own thread, for Ethan to send. It still sends nothing.
+
 ## Round 7, step 66: Part B's second route, tested (2026-11-01)
 
 **Route B works.** Ethan downloads the files in his browser, attaches them to a private draft release, and the cloud

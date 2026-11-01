@@ -19,7 +19,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pointgrid import MILE_M, haversine_m                                  # noqa: E402
+from pointgrid import MILE_M, distance_m                                  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "produced_water_permits.json")
@@ -62,7 +62,7 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> list:
         return []
     out = []
     for k, p in permits().items():
-        ds = [haversine_m(la, lo, a, b) for a, b in _points(p)]
+        ds = [distance_m(la, lo, a, b) for a, b in _points(p)]
         if ds and min(ds) < radius_m:
             out.append((k, p, min(ds)))
     return sorted(out, key=lambda t: t[2])

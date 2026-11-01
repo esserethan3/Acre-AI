@@ -9,11 +9,14 @@ import functools
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "springs.json")
 RADIUS_M = 10_000.0
-EARTH_M = 6_371_008.8
 
 
 @functools.lru_cache(maxsize=1)
@@ -48,12 +51,6 @@ def meta() -> dict:
     return _load().get("meta") or {}
 
 
-def _haversine_m(lat1, lon1, lat2, lon2) -> float:
-    dlat, dlon = lat2 - lat1, lon2 - lon1
-    a = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
-    return 2 * EARTH_M * math.asin(math.sqrt(a))
-
-
 def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     """{"spring": {...}, "m": metres, "within": count within the radius} or None."""
     try:
@@ -62,9 +59,9 @@ def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
         return None
     best, best_m, within = None, radius_m, 0
     for s in _load().get("springs", []):
-        if abs(s["_lat"] - la) * EARTH_M > radius_m:
+        if abs(s["_lat"] - la) * pointgrid.MERIDIAN_MIN_M > radius_m:
             continue
-        d = _haversine_m(la, lo, s["_lat"], s["_lon"])
+        d = pointgrid.distance_rad_m(la, lo, s["_lat"], s["_lon"])
         if d < radius_m:
             within += 1
         if d < best_m:

@@ -24,6 +24,10 @@ import functools
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "district_aquifer_atlas.json")
@@ -49,9 +53,7 @@ def meta() -> dict:
 
 
 def _km(lat1, lon1, lat2, lon2) -> float:
-    p = math.pi / 180.0
-    a = 0.5 - math.cos((lat2 - lat1) * p) / 2 + math.cos(lat1 * p) * math.cos(lat2 * p) * (1 - math.cos((lon2 - lon1) * p)) / 2
-    return 12742.0 * math.asin(math.sqrt(a))
+    return pointgrid.distance_m(lat1, lon1, lat2, lon2) / 1000.0   # along the GRS80 ellipsoid (round 7, step 62)
 
 
 def _coords(lat, lon):
@@ -64,10 +66,12 @@ def _coords(lat, lon):
 
 
 def _seg_km(y, x, a, b) -> float:
-    """Distance from a point to a segment, in km, on a local flat projection (fine at the few-mile scale used here)."""
-    kx = 111.32 * math.cos(math.radians(y))
-    ax, ay = (a[0] - x) * kx, (a[1] - y) * 111.32
-    bx, by = (b[0] - x) * kx, (b[1] - y) * 111.32
+    """Distance from a point to a segment, in km, on a local flat frame scaled by GRS80's radii of curvature at the
+    point (within a fraction of a metre of the geodesic at the few-mile scale used here; round 7, step 62)."""
+    ex, ny = pointgrid.local_m_per_deg(y)
+    kx, ky = ex / 1000.0, ny / 1000.0
+    ax, ay = (a[0] - x) * kx, (a[1] - y) * ky
+    bx, by = (b[0] - x) * kx, (b[1] - y) * ky
     dx, dy = bx - ax, by - ay
     if dx == 0 and dy == 0:
         return math.hypot(ax, ay)

@@ -22,12 +22,15 @@ import functools
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "disposal_wells.json")
 MILE_M = 1609.344
 RADIUS_M = 5 * MILE_M
-EARTH_M = 6_371_008.8
 CELL = 0.1                      # degrees; the bucket grid over the points
 
 
@@ -51,13 +54,6 @@ def reload() -> None:
 
 def meta() -> dict:
     return _load()[0]
-
-
-def _haversine_m(lat1, lon1, lat2, lon2) -> float:
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dphi, dl = math.radians(lat2 - lat1), math.radians(lon2 - lon1)
-    a = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * EARTH_M * math.asin(math.sqrt(a))
 
 
 def api_text(api: str) -> str:
@@ -90,7 +86,7 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
         for c in range(c0 - span, c0 + span + 1):
             for i in grid.get((r, c), ()):
                 w = wells[i]
-                d = _haversine_m(la, lo, w["lat"], w["lon"])
+                d = pointgrid.distance_m(la, lo, w["lat"], w["lon"])
                 if d >= radius_m:
                     continue
                 key = w.get("api") or (w["lat"], w["lon"])

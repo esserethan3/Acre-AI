@@ -4,6 +4,8 @@ measured here; envelope query). The figures: WellLevels.txt and WellTest.txt of 
 (WellData, which carries names, is never opened). Per report, the latest-dated depth to water; per test, its type and
 yield, a yield read as one figure (a plain number, '~n', 'n+-', 'n+', zero) or a band ('a-b'). No name is read."""
 import csv, io, json, math, statistics, sys, time, urllib.parse, urllib.request, zipfile, re
+from pyproj import Geod as _Geod  # distances on the GRS80 ellipsoid, as the platform measures (round 7, step 62)
+_GEOD = _Geod(ellps="GRS80")
 
 MILE = 1609.344
 LAYER = "https://services.twdb.texas.gov/arcgis/rest/services/Public/WellReports/MapServer/0/query"
@@ -22,10 +24,7 @@ def get(url):
 
 
 def hav(a, b, c, d):
-    r = 6371008.8
-    p1, p2 = math.radians(a), math.radians(c)
-    x = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(d - b) / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(x))
+    return _GEOD.inv(b, a, d, c)[2]     # metres along the GRS80 ellipsoid
 
 
 def reports(lat, lon):

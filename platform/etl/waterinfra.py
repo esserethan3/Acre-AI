@@ -40,6 +40,10 @@ import functools
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 WATER = os.path.join(ROOT, "data", "water")
@@ -208,11 +212,7 @@ def puc_clause(county) -> str:
 
 # ----------------------------------------------------------- alternative supply
 def _km(a_lat, a_lon, b_lat, b_lon) -> float:
-    r = 6371.0088
-    p1, p2 = math.radians(a_lat), math.radians(b_lat)
-    dp, dl = p2 - p1, math.radians(b_lon - a_lon)
-    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(h))
+    return pointgrid.distance_m(a_lat, a_lon, b_lat, b_lon) / 1000.0     # along the GRS80 ellipsoid (round 7, step 62)
 
 
 def desal_plants(county, lat=None, lon=None, within_km: float = 80.0) -> list:

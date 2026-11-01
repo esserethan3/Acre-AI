@@ -32,7 +32,8 @@ for every Texas well with at least one of these:
             estimated from a geophysical log by a stated method.
 
 Owner names, addresses, directions to the site, remarks and initials are
-not extracted. Coordinates are rounded to four decimals.
+not extracted. Coordinates keep five decimals, TWDB's own (about a metre;
+round 7, step 62).
 
 What it is not. A BRACS record is TWDB's evidence and interpretation at
 that well: not a measurement of water under any other parcel, not a
@@ -155,7 +156,9 @@ def _i(v):
 def _rows(tables_dir: str, name: str):
     p = os.path.join(tables_dir, name + ".csv")
     if not os.path.exists(p):
-        return []
+        # every table comes from one extract; a missing one is a broken extract, never an empty table (round 7: a build
+        # pointed at the wrong folder wrote 0 wells over the store)
+        raise SystemExit(f"{p} is missing: run the extract first (build_bracs.py --zip <the dbBracs zip>)")
     with open(p, encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh))
 
@@ -251,7 +254,7 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
             continue
         if not (TX_BOX[0] <= lat <= TX_BOX[1] and TX_BOX[2] <= lon <= TX_BOX[3]):
             continue
-        wells[wid] = {"id": wid, "lat": round(lat, 4), "lon": round(lon, 4), "county": (r.get("COUNTY_NAME") or "").strip().title() or None,
+        wells[wid] = {"id": wid, "lat": round(lat, 5), "lon": round(lon, 5), "county": (r.get("COUNTY_NAME") or "").strip().title() or None,
                       "depth_ft": _i(r.get("DEPTH_WELL")) or _i(r.get("DEPTH_TOTAL")), "type": (r.get("WELL_TYPE") or "").strip() or None,
                       "use": (r.get("WELL_USE") or "").strip() or None, "source": (r.get("SOURCE_WELL_DATA") or "").strip() or None}
     gwdb_ids = set()
@@ -306,7 +309,7 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
             if lat is None or lon is None or not (TX_BOX[0] <= lat <= TX_BOX[1] and TX_BOX[2] <= lon <= TX_BOX[3]):
                 continue
             swn = str(r.get("STATE_WELL_NUMBER") or "").strip()
-            w = {"id": extra_id, "lat": round(lat, 4), "lon": round(lon, 4), "county": None, "depth_ft": _i(r.get("DEPTH_WELL")), "type": None, "use": None,
+            w = {"id": extra_id, "lat": round(lat, 5), "lon": round(lon, 5), "county": None, "depth_ft": _i(r.get("DEPTH_WELL")), "type": None, "use": None,
                  "source": "Gulf Coast salinity-zone determination"}
             if swn and swn not in ("0", "-99999"):
                 w["state_well"] = swn.zfill(7)
@@ -340,7 +343,10 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
             ex = json.load(fh)
     m = re.search(r"(\d{2})(\d{2})(\d{4})", ex.get("zip") or os.path.basename(SOURCE_URL))
     release = f"{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else None
-    meta = {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "release": release, "source_url": SOURCE_URL, "extracted": ex.get("extracted"),
+    zips = sorted(glob.glob(os.path.join(RAW_DIR, "dbBracs_Public_*.zip")))
+    # the day the database was downloaded (the zip's own date), not the day of a rebuild from it
+    retrieved = (_dt.date.fromtimestamp(os.path.getmtime(zips[-1])) if zips else _dt.date.today()).isoformat()
+    meta = {"version": VERSION, "retrieved": retrieved, "release": release, "source_url": SOURCE_URL, "extracted": ex.get("extracted"),
             "wells": len(keep), "with_samples": sum(1 for w in keep if "samples" in w), "samples": sum(len(w.get("samples") or []) for w in keep),
             "with_zones": sum(1 for w in keep if "zones" in w), "with_gc_zones": sum(1 for w in keep if "gc_zones" in w),
             "with_log_tds": sum(1 for w in keep if "log_tds" in w), "sample_wells_also_in_gwdb": sum(1 for w in keep if w.get("in_gwdb")),

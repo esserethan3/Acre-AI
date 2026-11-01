@@ -3,6 +3,8 @@
 against RRC itself: the GIS viewer's Horiz/Dir Surface Locations (layer 9) for a horizontal or directional well, else
 RRC-Well Bottom Location on the Texas Open Data Portal for a vertical one."""
 import json, math, sys, time, urllib.error, urllib.parse, urllib.request
+from pyproj import Geod as _Geod  # distances on the GRS80 ellipsoid, as the platform measures (round 7, step 62)
+_GEOD = _Geod(ellps="GRS80")
 rec = json.load(open(sys.argv[1]))
 UA = {"User-Agent": "ACRE AI golden check"}
 def get(url):
@@ -22,9 +24,7 @@ def get(url):
                 raise
         time.sleep(2 ** (i + 1))
 def hav(a, b, c, d):
-    p1, p2 = math.radians(a), math.radians(c)
-    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(d - b) / 2) ** 2
-    return 2 * 6371008.8 * math.asin(math.sqrt(h))
+    return _GEOD.inv(b, a, d, c)[2]     # metres along the GRS80 ellipsoid
 apis = sorted({a[2:10] for a in rec})
 inlist = ",".join(f"'{a}'" for a in apis)
 q = urllib.parse.urlencode({"where": f"API IN ({inlist})", "outFields": "API,GIS_LAT83,GIS_LONG83", "returnGeometry": "false", "f": "json"})

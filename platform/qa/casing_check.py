@@ -5,6 +5,8 @@ else layer 1 (Well Locations) -- not the bottom-spot store the builder uses for 
 RRC-Wellbore Casing (data.texas.gov u9m4-xnh6): current record, completed 2014-01-01 or later, strings 100 ft or deeper.
 The surface string is chosen by the rule the builder's docstring states, re-coded here. No operator or lease is read."""
 import json, math, sys, time, urllib.parse, urllib.request, statistics, datetime
+from pyproj import Geod as _Geod  # distances on the GRS80 ellipsoid, as the platform measures (round 7, step 62)
+_GEOD = _Geod(ellps="GRS80")
 
 MILE = 1609.344
 GIS = "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/{}/query"
@@ -24,10 +26,7 @@ def get(url):
 
 
 def hav(a, b, c, d):
-    r = 6371008.8
-    p1, p2 = math.radians(a), math.radians(c)
-    x = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(d - b) / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(x))
+    return _GEOD.inv(b, a, d, c)[2]     # metres along the GRS80 ellipsoid
 
 
 def layer_points(layer, lat, lon, miles):

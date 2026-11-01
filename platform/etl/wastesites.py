@@ -67,7 +67,7 @@ def nearby(lat, lon) -> dict | None:
         la, lo = float(lat), float(lon)
     except (TypeError, ValueError):
         return None
-    hits = sorted(((s, pointgrid.haversine_m(la, lo, s["lat"], s["lon"])) for s in sites), key=lambda t: t[1])
+    hits = sorted(((s, pointgrid.distance_m(la, lo, s["lat"], s["lon"])) for s in sites), key=lambda t: t[1])
     return {"nearest": {"site": hits[0][0], "m": hits[0][1]},
             "within": {r: [(s, d) for s, d in hits if d < r * MILE_M] for r in RINGS_MI}, "sites": len(sites)}
 

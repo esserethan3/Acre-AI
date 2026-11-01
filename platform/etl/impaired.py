@@ -11,11 +11,15 @@ import functools
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "impaired.json")
 RADIUS_M = 10_000.0
-M_PER_DEG_LAT = 111_320.0
+M_PER_DEG_LAT = pointgrid.M_PER_DEG_LAT_MIN       # the box always reaches the radius (round 7, step 62)
 
 
 @functools.lru_cache(maxsize=1)
@@ -72,7 +76,7 @@ def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
         dd = g.distance(pt)                       # degrees; convert with the local scale
         near = g.interpolate(g.project(pt)) if g.geom_type in ("LineString", "MultiLineString") else g.exterior.interpolate(g.exterior.project(pt)) if g.geom_type == "Polygon" else None
         if near is not None:
-            m = _haversine_m(la, lo, near.y, near.x)
+            m = pointgrid.distance_m(la, lo, near.y, near.x)
         else:
             m = dd * M_PER_DEG_LAT
         if m < best_m:
@@ -80,11 +84,3 @@ def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     if best is None:
         return None
     return {"segment": {k: v for k, v in best.items() if k != "geometry"}, "m": round(best_m, 1)}
-
-
-def _haversine_m(lat1, lon1, lat2, lon2) -> float:
-    r = 6_371_008.8
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dphi, dl = math.radians(lat2 - lat1), math.radians(lon2 - lon1)
-    a = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(a))

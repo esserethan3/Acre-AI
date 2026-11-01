@@ -2,9 +2,9 @@
 
 TWDB's Desalination Plants map service, read live by named fields: County, WaterSource, OperationalStatus,
 TotalDissolvedSolids, PlantProduction, Latitude and Longitude (PlantName is never asked for). The read is held to the
-layer's own count. Distances on the same sphere as the platform (qa_common.hav). The reader writes the row's figures as the
-row phrases them: the nearest plant's distance, its county where it is not the parcel's, its status and source water, and
-TWDB's figure.
+layer's own count. Distances along the GRS80 ellipsoid, as the platform measures (qa_common.hav; round 7, step 62). The
+reader writes the row's figures as the row phrases them: the nearest plant's distance, its county where it is not the
+parcel's, its status and source water, and TWDB's figure.
 
     python3 platform/qa/desal_check.py platform/etl/golden/oilfield_parcels.json OUT.json"""
 import os

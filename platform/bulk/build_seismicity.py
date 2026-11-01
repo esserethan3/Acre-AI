@@ -9,10 +9,11 @@ as catalog "tx": 41,134 events since 2017 inside a Texas bounding box, 38,175 of
 ComCat's FDSN event service is a documented, scripted route; TexNet's own hosts fail TLS verification from where this
 runs, and verification is not turned off. ComCat's preferred origin is kept, whichever network contributed it.
 
-WHAT IS KEPT, per event: the ComCat id, origin time (UTC, to the second), latitude, longitude, depth in km, magnitude
-and its type, the contributing network, and the review status. Only eventtype=earthquake is asked for (quarry blasts and
-explosions are ComCat's other types), and only events within 25 km of the state — an event across the line in New
-Mexico's Delaware Basin is as near to a Reeves County tract as one inside Texas. Nothing else is read.
+WHAT IS KEPT, per event: the ComCat id, origin time (UTC, to the second), latitude and longitude as ComCat publishes
+them (unrounded since round 7, step 62), depth in km, magnitude and its type, the contributing network, and the review
+status. Only eventtype=earthquake is asked for (quarry blasts and explosions are ComCat's other types), and only events
+within 25 km of the state — an event across the line in New Mexico's Delaware Basin is as near to a Reeves County tract
+as one inside Texas. Nothing else is read.
 
 WHAT A RECORD IS NOT. A catalogue of located events: not a hazard rating, a ground-motion estimate, or an attribution
 of any event to injection or to anything else. Completeness changes with time — before TexNet (2017) the catalogue
@@ -115,7 +116,9 @@ def row(r: dict) -> list | None:
         except (TypeError, ValueError):
             return None
     t = (r.get("time") or "")[:19]
-    return [r.get("id"), t, round(lat, 4), round(lon, 4), num("depth"), num("mag"), (r.get("magType") or None),
+    # The position as ComCat publishes it, unrounded (round 7, step 62): rounded to four decimals, about 11 m, an event
+    # 4.5 m inside a parcel's 25 km ring sat 1.7 m outside it, and the store and a reader of ComCat disagreed by one.
+    return [r.get("id"), t, lat, lon, num("depth"), num("mag"), (r.get("magType") or None),
             (r.get("net") or None), (r.get("status") or None)]
 
 

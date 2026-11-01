@@ -1,10 +1,10 @@
 """Re-read the earthquakes row at each golden parcel from USGS ComCat, apart from the builder (round 6, step 54).
 
 ComCat's FDSN event service is asked for every earthquake within 25 km of the centroid (1900 to the day after the row's
-read date), and for those of M3 or more within 100 km; distances are measured here, by great circle, and each answer is
-held to ComCat's own count of the same query. The reader writes the row's figures as the row phrases them — the count,
-how many since 2017, the largest, the latest, the count of M3 or more, and the nearest of M3 or more — and says which the
-row as rendered carries. Reads time, position and magnitude only.
+read date), and for those of M3 or more within 100 km; distances are measured here, along the GRS80 ellipsoid
+(qa_common.hav), and each answer is held to ComCat's own count of the same query. The reader writes the row's figures as
+the row phrases them — the count, how many since 2017, the largest, the latest, the count of M3 or more, and the nearest
+of M3 or more — and says which the row as rendered carries. Reads time, position and magnitude only.
 
     python3 platform/qa/seismicity_check.py platform/etl/golden/oilfield_parcels.json OUT.json
 """

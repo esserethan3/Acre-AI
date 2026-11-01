@@ -57,7 +57,7 @@ def nearest(lat, lon) -> dict | None:
         la, lo = float(lat), float(lon)
     except (TypeError, ValueError):
         return None
-    p, d = min(((p, pointgrid.haversine_m(la, lo, p["lat"], p["lon"])) for p in plants), key=lambda t: t[1])
+    p, d = min(((p, pointgrid.distance_m(la, lo, p["lat"], p["lon"])) for p in plants), key=lambda t: t[1])
     return {"plant": p, "m": d}
 
 

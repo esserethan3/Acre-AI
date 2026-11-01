@@ -14,10 +14,13 @@ import gzip
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water", "spring_flow.json.gz")
 RADIUS_MI = 30.0
-EARTH_M = 6_371_000.0
 MI = 1609.344
 
 
@@ -45,12 +48,6 @@ def site(no) -> dict | None:
     return next((s for s in _load().get("sites", []) if s["no"] == n), None) if n else None
 
 
-def _haversine_m(la1, lo1, la2, lo2) -> float:
-    dlat, dlon = la2 - la1, lo2 - lo1
-    a = math.sin(dlat / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dlon / 2) ** 2
-    return 2 * EARTH_M * math.asin(math.sqrt(a))
-
-
 def nearest(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     """{"site": {...}, "m": metres} for the nearest gauged spring within the radius, or None."""
     try:
@@ -59,7 +56,7 @@ def nearest(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
         return None
     best, best_m = None, radius_mi * MI
     for s in _load().get("sites", []):
-        d = _haversine_m(la, lo, s["_lat"], s["_lon"])
+        d = pointgrid.distance_rad_m(la, lo, s["_lat"], s["_lon"])
         if d < best_m:
             best, best_m = s, d
     return {"site": best, "m": best_m} if best else None
@@ -111,7 +108,7 @@ def clause(lat, lon, registered_no=None) -> str:
         bits.append(f"the record low is {_cfs(lo['cfs'])} on {lo['date']}{zero}" + (f" and the record high {_cfs(hi['cfs'])} on {hi['date']}" if hi else ""))
     # a second gauging point of the same springs within a mile whose record runs later (Las Moras: the SP site's series ended
     # in 2014, the ST site below the pool continues it) is named, never merged
-    later = [o for o in _load().get("sites", []) if o["no"] != s["no"] and _haversine_m(s["_lat"], s["_lon"], o["_lat"], o["_lon"]) < MI
+    later = [o for o in _load().get("sites", []) if o["no"] != s["no"] and pointgrid.distance_rad_m(s["_lat"], s["_lon"], o["_lat"], o["_lon"]) < MI
              and (o["series"].get("to") or "") > (se.get("to") or "")]
     for o in sorted(later, key=lambda o: o["series"]["to"], reverse=True)[:1]:
         ol = o["series"].get("latest") or {}

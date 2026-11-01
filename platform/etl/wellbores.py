@@ -25,11 +25,11 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 from pointgrid import MILE_M                                               # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "rrc_wellbores.json.gz")
-EARTH_M = 6_371_008.8
 
 
 @functools.lru_cache(maxsize=1)
@@ -68,15 +68,12 @@ def within(lat, lon, radius_m: float):
     if not (math.isfinite(la) and math.isfinite(lo)):
         return None
     import numpy as np
-    dlat = radius_m / 111_320.0
+    dlat = radius_m / pointgrid.M_PER_DEG_LAT_MIN          # a box that always reaches the ring (round 7, step 62)
     dlon = radius_m / (111_320.0 * max(0.2, math.cos(math.radians(la))))
     box = np.nonzero((np.abs(c["lat_deg"] - la) <= dlat) & (np.abs(c["lon_deg"] - lo) <= dlon))[0]
     if not len(box):
         return box, np.asarray([], dtype=float)
-    p1, p2 = math.radians(la), np.radians(c["lat_deg"][box])
-    a = (np.sin((p2 - p1) / 2) ** 2
-         + math.cos(p1) * np.cos(p2) * np.sin(np.radians(c["lon_deg"][box] - lo) / 2) ** 2)
-    dist = 2 * EARTH_M * np.arcsin(np.sqrt(a))
+    dist = pointgrid.distances_m(la, lo, c["lat_deg"][box], c["lon_deg"][box])   # along the GRS80 ellipsoid
     keep = dist < radius_m
     idx, dist = box[keep], dist[keep]
     order = np.argsort(dist, kind="stable")

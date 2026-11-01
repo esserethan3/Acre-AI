@@ -16,10 +16,13 @@ import gzip
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water", "twdb_recorder_wells.json.gz")
 RADIUS_MI = 15.0
-EARTH_M = 6_371_000.0
 MI = 1609.344
 
 
@@ -47,12 +50,6 @@ def well(swn) -> dict | None:
     return next((w for w in _load().get("wells", []) if w["swn"] == s), None) if s else None
 
 
-def _haversine_m(la1, lo1, la2, lo2) -> float:
-    dlat, dlon = la2 - la1, lo2 - lo1
-    a = math.sin(dlat / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dlon / 2) ** 2
-    return 2 * EARTH_M * math.asin(math.sqrt(a))
-
-
 def nearest(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     """{"well": {...}, "m": metres, "within": count within the radius} or None."""
     try:
@@ -63,7 +60,7 @@ def nearest(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     for w in _load().get("wells", []):
         if not w.get("series") or not w["series"].get("days"):
             continue
-        d = _haversine_m(la, lo, w["_lat"], w["_lon"])
+        d = pointgrid.distance_rad_m(la, lo, w["_lat"], w["_lon"])
         if d < radius_mi * MI:
             within += 1
         if d < best_m:

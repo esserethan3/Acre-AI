@@ -10,7 +10,8 @@ second round named (step 19) — the Hill Country, where the rows should say abs
 for a frac-supply well; and the Midland Basin outside Martin County. For each of the
 seventeen rows the file keeps the text as rendered, the data files the row read while rendering (sha256, first 16 hex), the facts
 that were checked against a source by hand — API, UIC and permit numbers, distances and dates, each with the source record
-it was checked against — the facts that hold whatever a refresh brings (a ring the parcel lies in, its RRC district), and
+it was checked against, and a `differs` note where a store's rounding of a position leaves the row one off its source at a
+ring's edge (round 7, step 62) — the facts that hold whatever a refresh brings (a ring the parcel lies in, its RRC district), and
 the rows that must stay silent there (at a control, with what each silence was checked against).
 
 HOW A CHECK READS. While a row's stores are byte for byte the ones it was checked against, the row must be the checked text

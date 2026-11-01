@@ -199,13 +199,11 @@ def _ver(v) -> int:
 
 
 def _apart_mi(a: dict, b: dict) -> float:
-    """Miles between two copies' points (haversine); 0.0 where either has none."""
+    """Miles between two copies' points; 0.0 where either has none."""
     if None in (a["lat"], a["lon"], b["lat"], b["lon"]):
         return 0.0
-    p1, p2 = math.radians(a["lat"]), math.radians(b["lat"])
-    h = (math.sin((p2 - p1) / 2) ** 2
-         + math.cos(p1) * math.cos(p2) * math.sin(math.radians(b["lon"] - a["lon"]) / 2) ** 2)
-    return 2 * 6_371_008.8 * math.asin(math.sqrt(h)) / MILE_M
+    from pyproj import Geod                       # along the GRS80 ellipsoid, as the rows measure (round 7, step 62)
+    return Geod(ellps="GRS80").inv(a["lon"], a["lat"], b["lon"], b["lat"])[2] / MILE_M
 
 
 def settle(copies: list[dict]) -> dict:

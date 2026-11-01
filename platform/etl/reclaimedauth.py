@@ -42,6 +42,10 @@ import functools
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "reclaimed_auth.json")
@@ -78,9 +82,7 @@ def held() -> bool:
 
 
 def _m(a_lat, a_lon, b_lat, b_lon) -> float:
-    dy = (a_lat - b_lat) * 110540.0
-    dx = (a_lon - b_lon) * 111320.0 * math.cos(math.radians(a_lat))
-    return math.hypot(dx, dy)
+    return pointgrid.distance_m(a_lat, a_lon, b_lat, b_lon)        # along the GRS80 ellipsoid (round 7, step 62)
 
 
 def near(lat, lon, radius_m: float = RADIUS_M, pwsids=None) -> list:

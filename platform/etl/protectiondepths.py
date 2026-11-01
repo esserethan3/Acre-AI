@@ -23,10 +23,13 @@ import json
 import math
 import os
 import statistics
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "protection_depths.json.gz")
-EARTH_M = 6_371_008.8
 MILE_M = 1609.344
 RADIUS_MI = 2.0
 
@@ -52,9 +55,7 @@ def meta() -> dict:
 
 
 def _hav(la1, lo1, la2, lo2) -> float:
-    p1, p2 = math.radians(la1), math.radians(la2)
-    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lo2 - lo1) / 2) ** 2
-    return 2 * EARTH_M * math.asin(math.sqrt(a))
+    return pointgrid.distance_m(la1, lo1, la2, lo2)        # along the GRS80 ellipsoid (round 7, step 62)
 
 
 def summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
@@ -68,7 +69,7 @@ def summary(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     except (TypeError, ValueError):
         return None
     r = radius_mi * MILE_M
-    dlat = r / 111_320.0
+    dlat = r / pointgrid.M_PER_DEG_LAT_MIN
     dlon = r / (111_320.0 * max(0.2, math.cos(math.radians(la))))
     near = []
     for wla, wlo, api, iv in rows:

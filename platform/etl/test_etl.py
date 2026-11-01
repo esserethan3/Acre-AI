@@ -9317,7 +9317,8 @@ _ph = _pws.nearby(29.7604, -95.3698)
 check(_ph["nearest"]["source"]["pws_id"] == "TX1010013" and 600 < _ph["nearest"]["m"] < 650 and _ph["within_1mi"] == 1 and _ph["systems"] == 1 and _ph["within"] == 1,
       f"the nearest source, its distance and the counts: {_ph}")
 _pl = _slg.LINES["pws_sources"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
-check(_pl.startswith("public water sources: nearest TCEQ-mapped source 623 m of the centroid in Harris County is a well of TX1010013 CITY OF FIXTURE (aquifer 121EVGL, 2,025 ft deep, drilled 1970, status A); 1 source of 1 system within 1 mi; 1 of 1 within 5 mi")
+# 621 m along the GRS80 ellipsoid, 0.0056° due north; the sphere made it 623 m (round 7, step 62)
+check(_pl.startswith("public water sources: nearest TCEQ-mapped source 621 m of the centroid in Harris County is a well of TX1010013 CITY OF FIXTURE (aquifer 121EVGL, 2,025 ft deep, drilled 1970, status A); 1 source of 1 system within 1 mi; 1 of 1 within 5 mi")
       and "not a yield, not spare capacity" in _pl and "not a statement about water under this parcel" in _pl and "owner" not in _pl.lower(), f"the line names the system's well and says what it is not: {_pl}")
 check(_slg.LINES["pws_sources"]({"location.lat": 31.0, "location.lon": -100.0}).startswith("public water sources: no TCEQ-mapped public water system well or intake within 5 mi of the centroid (TCEQ SWAP source layer, read 2026-09-16)")
       and _slg.LINES["pws_sources"]({}) is None and _pws.nearby(None, 1) is None, "none within the radius is said so; no coordinates is no line")
@@ -9605,7 +9606,7 @@ with open(os.path.join(_wtmp, "outfalls.json"), "w", encoding="utf-8") as fh:
     _jw.dump({"meta": {"retrieved": "2026-09-16", "dtype_names": {"W": "wastewater"}}, "outfalls": _or}, fh)
 _ofl_path = _ofl.PATH; _ofl.PATH = os.path.join(_wtmp, "outfalls.json"); _ofl.reload()
 _ol = _slg.LINES["outfalls"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
-check(_ol.startswith("wastewater outfalls: nearest TCEQ-mapped permitted outfall 623 m of the centroid in Harris County is CITY OF FIXTURE's (permit 10495-090 outfall 002; wastewater; status C; to segment 1007); 1 within 1 mi, 1 under 1 permit within 5 mi")
+check(_ol.startswith("wastewater outfalls: nearest TCEQ-mapped permitted outfall 621 m of the centroid in Harris County is CITY OF FIXTURE's (permit 10495-090 outfall 002; wastewater; status C; to segment 1007); 1 within 1 mi, 1 under 1 permit within 5 mi")
       and "carries no flow" in _ol and "not a sewer connection" in _ol and "the permit (NPDES" not in _ol, f"the outfall line names the permit and says what the layer lacks; an id the permit store lacks adds nothing: {_ol}")
 check(_slg.LINES["outfalls"]({"location.lat": 31.0, "location.lon": -100.0}).startswith("wastewater outfalls: no TCEQ-mapped permitted outfall within 5 mi of the centroid") and _ofl.dtype_name("W") == "wastewater" and _ofl.dtype_name("ZZ") == "discharge type code ZZ" and _ofl.dtype_name("") == "discharge type not coded",
       "none within the radius is said so; an unknown code stays the code")
@@ -9618,7 +9619,7 @@ with open(os.path.join(_wtmp, "gw_contamination.json"), "w", encoding="utf-8") a
     _jw.dump({"meta": {"retrieved": "2026-09-16", "active_as_of": 2023}, "cases": _cr}, fh)
 _gwc_path = _gwc.PATH; _gwc.PATH = os.path.join(_wtmp, "gw_contamination.json"); _gwc.reload()
 _gl = _slg.LINES["gw_contamination"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
-check(_gl.startswith("groundwater contamination: nearest active case 623 m of the centroid in Harris County (TCEQ file 221; FIXTURE FACILITY; VOCS; case dated 1996-06-15") and "1 active and 0 inactive within 1 mi, 1 active and 1 inactive within 2 mi" in _gl
+check(_gl.startswith("groundwater contamination: nearest active case 621 m of the centroid in Harris County (TCEQ file 221; FIXTURE FACILITY; VOCS; case dated 1996-06-15") and "1 active and 0 inactive within 1 mi, 1 active and 1 inactive within 2 mi" in _gl
       and "not shown clean" in _gl and "not a measurement under this parcel" in _gl, f"the contamination line names the file and says what a case is not: {_gl}")
 _gl2 = _slg.LINES["gw_contamination"]({"location.lat": 29.7604, "location.lon": -95.42})
 check(_gl2.startswith("groundwater contamination: no active case within 2 mi of the centroid; nearest inactive case ") and "(RRC file 9, CRUDE)" in _gl2, f"with only an inactive case near, the line says so: {_gl2}")
@@ -11074,7 +11075,7 @@ if os.path.exists(_dlh):
     check(_ghmc.startswith("; NOAA's GHCN-Daily record at THORNDALE 8.8 N (a CoCoRaHS volunteer station, US1TXMLM001), 15.8 mi away in Milam County, 2007-10-01 to 2026-09-17 (6,879 days with a value) — a volunteer's gauge, read because no National Weather Service station within 25 mi holding 5 complete years has reported since 2024: ") and _ghmh["tier"] == 1 and _ghmh["station"]["id"] == "US1TXMLM001" and _ghmh["station"]["network"] == "US1" and _ghmh["current"] is True
           and "2025 totalled 35.81 in against a median of 36.80 in over 8 complete years" in _ghmc
           and "10 NWS stations and 20 other CoCoRaHS volunteer gauges within 25 mi — a station's observed totals" in _ghmc and "observation time" not in _ghmc and _ghmh["within_nws"] == 10 and _ghmh["within_volunteer"] == 21
-          and all(s_["series"]["to"] < "2024-01-01" or s_["series"]["complete_years"] < 5 for s_ in _ghs if s_["network"] != "US1" and _ghp._haversine_m(_ghp.math.radians(30.85), _ghp.math.radians(-96.98), _ghp.math.radians(s_["lat"]), _ghp.math.radians(s_["lon"])) < 25 * _ghp.MI),
+          and all(s_["series"]["to"] < "2024-01-01" or s_["series"]["complete_years"] < 5 for s_ in _ghs if s_["network"] != "US1" and _ghp.pointgrid.distance_rad_m(_ghp.math.radians(30.85), _ghp.math.radians(-96.98), _ghp.math.radians(s_["lat"]), _ghp.math.radians(s_["lon"])) < 25 * _ghp.MI),
           "  a Milam County point: no NWS station within 25 mi still reports with five complete years, so the nearest volunteer gauge that does (THORNDALE 8.8 N, 8 complete years since 2007) is named, said to be a volunteer's and why; no observation-time sentence (NCEI carries none for CoCoRaHS); the NWS stations and other gauges within 25 mi counted apart")
     check(_ghp.clause(26.0, -95.0) == "" and _ghp.clause(None, None) == "" and _ghp.clause("x", 1) == "" and _ghp.station("USC00410902")["county"] == "Kendall" and _ghp.station("nope") is None
           and "month_rows" not in _ghp.station("USC00410902")["series"] and _ghp.meta()["retrieved"] == "2026-09-22",
@@ -13658,7 +13659,7 @@ check(_bb._zones_of([_bzr(122, 358, "Glen Rose Formation, Upper"), _bzr(358, 549
       "  well 24056's four slightly saline picks merge into 122-695 ft carrying its top and bottom units, not the top piece's name alone; "
       "one unit throughout stays one unit; a top piece that names none no longer borrows the name of the piece below it")
 check(_bw[-1]["gc_zones"] == [[0, 322, "Slightly Saline"], [322, 738, "Moderately Saline"], [738, 1969, "Very Saline"], [1969, None, "Brine"]] and _bw[-1]["state_well"] == "8710901"
-      and _bw[-1]["lat"] == 26.7842 and _bw[-1]["gc_zone_at_screen"] == "B",
+      and _bw[-1]["lat"] == 26.78417 and _bw[-1]["gc_zone_at_screen"] == "B",     # five decimals, TWDB's own (round 7, step 62)
       f"a Gulf Coast determination without a BRACS well id becomes its own point with zone tops and bottoms ({_bw[-1]})")
 check(_bw[4]["log_tds"] == [{"depth_ft": 870, "thickness_ft": 40, "tds_mgl": 1250, "class": "Slightly Saline", "method": "SP Method", "unit": "Carrizo Sand"}],
       f"a log-interpreted TDS keeps its depth, thickness, method and unit ({_bw[4].get('log_tds')})")
@@ -26977,6 +26978,40 @@ _l55rows = {pt["part"]: [f["row"] for f in pt["facts"]] for pt in _l55["parts"]}
 check("desal_plant" in _l55rows["supply"] and "commercial_waste_sites" in _l55rows["disposal"]
       and "commercial_waste_sites" in _pso.OILGAS_KEYS and "desal_plant" in _pso.OILGAS_KEYS,
       f"  the lens carries the desalination plant in its supply part and the waste sites in its disposal part, and the developer presentation leaves both out ({_l55rows})")
+
+# ---------------------------------------------------------------- round 7, step 62: the ellipsoid, and positions as their sources give them
+import pointgrid as _pg62                                                # noqa: E402
+import build_bracs as _bb62                                              # noqa: E402
+import tempfile as _tf62                                                 # noqa: E402
+import math as _mt62                                                     # noqa: E402
+_ns62 = _pg62.distance_m(30.5, -100.0, 31.5, -100.0)
+_ew62 = _pg62.distance_m(31.0, -100.5, 31.0, -99.5)
+check(abs(_ns62 - 110_869.5) < 1.0 and abs(_ew62 - 95_503.9) < 1.0,
+      f"every water layer measures along the GRS80 ellipsoid, not a sphere: a degree north-south at 31° N is {_ns62:,.1f} m "
+      f"(111,195 m on the sphere), a degree east-west {_ew62:,.1f} m (95,312 m on the sphere)")
+check(all(_pg62.distance_m(_la, -100.0, _la + 1.0, -100.0) >= _pg62.M_PER_DEG_LAT_MIN for _la in (25.8, 31.0, 36.5))
+      and _pg62.distance_rad_m(_mt62.radians(31.0), _mt62.radians(-102.0), _mt62.radians(31.05), _mt62.radians(-102.05))
+      == _pg62.distance_m(31.0, -102.0, 31.05, -102.05),
+      "  a search box padded by the smallest meridian degree always reaches the ring, and the radians form is the same distance")
+_kx62, _ky62 = _pg62.local_m_per_deg(31.0)
+_fl62 = _mt62.hypot(0.03 * _kx62, 0.03 * _ky62)
+_gd62 = _pg62.distance_m(31.0, -102.0, 31.03, -101.97)
+check(abs(_fl62 - _gd62) < 0.5,
+      f"  the flat frame from GRS80's radii of curvature is within a fraction of a metre of the geodesic a few miles out "
+      f"({abs(_fl62 - _gd62):.2f} m at {_gd62:,.0f} m)")
+_er62 = _bs54.row({"id": "tx2023mdzj", "time": "2023-06-22T22:38:57.071Z", "latitude": "32.02055034", "longitude": "-103.8093296",
+                   "depth": "6.9", "mag": "2", "magType": "ml", "net": "tx", "status": "reviewed"})
+check(_er62 is not None and _er62[2] == 32.02055034 and _er62[3] == -103.8093296,
+      "the earthquake builder keeps ComCat's position as published: rounded to four decimals, an event 4.5 m inside a parcel's "
+      "25 km ring sat 1.7 m outside it")
+try:
+    _bb62._rows(_tf62.mkdtemp(), "tblWell")
+    _bx62 = None
+except SystemExit as e:
+    _bx62 = str(e)
+check(bool(_bx62) and "is missing" in _bx62,
+      "the BRACS builder stops at a missing table instead of writing an empty store (a build pointed at the wrong folder wrote "
+      "0 wells over it)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

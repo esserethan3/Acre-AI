@@ -231,9 +231,8 @@ def place_by_api(recs: list[dict], path: str | None = None) -> dict:
 
 
 def _metres(lat1, lon1, lat2, lon2) -> float:
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    h = (math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2)
-    return 2 * 6_371_008.8 * math.asin(math.sqrt(h))
+    from pyproj import Geod                       # along the GRS80 ellipsoid, as the rows measure (round 7, step 62)
+    return Geod(ellps="GRS80").inv(lon1, lat1, lon2, lat2)[2]
 
 
 def build(src: dict, out_path: str = OUT_PATH) -> dict:

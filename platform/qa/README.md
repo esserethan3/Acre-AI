@@ -13,8 +13,11 @@ They keep the oilfield work's rules:
 ## The golden rows, re-read at source
 
 When `python3 platform/etl/goldenparcels.py --check` lists a row as stale (a store it reads was refreshed), re-read the row
-at its source. Rewrite the facts with `goldenparcels.py --write` only when every figure agrees. Each reader takes the golden
-file (`platform/etl/golden/oilfield_parcels.json`) for the parcel records, and writes what it read to `OUT.json`.
+at its source. Rewrite the facts with `goldenparcels.py --write` only when every figure agrees. The one exception, since
+round 7, step 62: a figure that differs from its source only because a store rounds a position more coarsely than the
+source gives it, at a ring's edge, is written as the row gives it with the difference stated in the fact's `differs`
+note (three such, each under a metre). Each reader takes the golden file (`platform/etl/golden/oilfield_parcels.json`) for
+the parcel records, and writes what it read to `OUT.json`.
 
 | Row | Reader | What it reads | Run |
 |---|---|---|---|
@@ -48,10 +51,10 @@ never worked around. Certificate checks stay on (TexNet's chain ends at a root i
 `qa_common.mozilla_context()` adds to the proxy's CA). The portal and ComCat send their answers with no stated length,
 so their rows are held to the count each publishes.
 
-**Distances.** Every reader but `orphan_golden_check.py` measures on the same sphere as the platform (mean radius
-6,371,008.8 m), so it checks the sources' data, not the distance model. The orphan reader measures on the GRS80
-ellipsoid, and so can disagree with a row over a well within about 30 m of a ring: in Texas the sphere is up to that
-far out at 5 mi (round 6, step 54, in `platform/docs/oilfield-water.md`).
+**Distances.** Since round 7, step 62, the platform and every reader measure along the GRS80 ellipsoid: the platform
+through `pointgrid.distance_m`, each reader through pyproj's `Geod` on its own. Until then both measured on a sphere of
+the mean radius, except the orphan reader, and in Texas the sphere is up to about 30 m out at 5 mi. So a reader checks
+the sources' data, not the distance model (round 6, step 54, and round 7, step 62, in `platform/docs/oilfield-water.md`).
 
 ## Internal checks behind recorded results
 

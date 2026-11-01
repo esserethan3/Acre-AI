@@ -34,6 +34,9 @@ import sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 import landoverlay  # noqa: E402
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "water_plan.json")
 TYPE_WORDS = {"MUNICIPAL": "municipal", "IRRIGATION": "irrigation", "MANUFACTURING": "manufacturing", "MINING": "mining",
@@ -198,11 +201,11 @@ def parcel_radius_m(acres) -> float | None:
 
 def _local(lat0: float, lon0: float):
     """A transform to metres about the point: x east, y north."""
-    kx = M_PER_DEG_LAT * math.cos(math.radians(lat0))
+    kx, ky = pointgrid.local_m_per_deg(lat0)          # GRS80's radii of curvature at the point (round 7, step 62)
     def fn(coords):
         coords = coords.copy()
         coords[:, 0] = (coords[:, 0] - lon0) * kx
-        coords[:, 1] = (coords[:, 1] - lat0) * M_PER_DEG_LAT
+        coords[:, 1] = (coords[:, 1] - lat0) * ky
         return coords
     return fn
 
@@ -255,7 +258,7 @@ def planning_area_at(lat, lon, county=None, acres=None, cycle: str = "2027") -> 
     r = parcel_radius_m(acres)
     near = []
     if r:
-        dlat = r / M_PER_DEG_LAT
+        dlat = r / pointgrid.M_PER_DEG_LAT_MIN
         dlon = r / (M_PER_DEG_LAT * max(math.cos(math.radians(lat)), 0.2))
         for f in ov.near(lat, lon, WUG_LAYER, dlat, dlon):
             eid = (f.get("properties") or {}).get("ENTITY_ID")

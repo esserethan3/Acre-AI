@@ -24,6 +24,10 @@ import gzip
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water", "ghcn_precip.json.gz")
 RADIUS_MI = 25.0
@@ -31,7 +35,6 @@ MIN_COMPLETE_YEARS = 5
 CURRENT_FROM = "2024-01-01"      # a station whose last value is on or after this date still reports, for the purpose of choosing one
 NWS = ("USC", "USW")
 VOLUNTEER = ("US1",)
-EARTH_M = 6_371_000.0
 MI = 1609.344
 MM_PER_IN = 25.4
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
@@ -64,12 +67,6 @@ def station(sid) -> dict | None:
     return next((s for s in _load().get("stations", []) if s["id"] == k), None) if k else None
 
 
-def _haversine_m(la1, lo1, la2, lo2) -> float:
-    dlat, dlon = la2 - la1, lo2 - lo1
-    a = math.sin(dlat / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dlon / 2) ** 2
-    return 2 * EARTH_M * math.asin(math.sqrt(a))
-
-
 def nearest(lat, lon, radius_mi: float = RADIUS_MI, min_complete_years: int = MIN_COMPLETE_YEARS, current_from: str = CURRENT_FROM) -> dict | None:
     """The nearest station within the radius holding min_complete_years complete years, by tier — a still-reporting NWS station,
     a still-reporting volunteer gauge, a closed NWS record, a closed volunteer record: {"station", "m", "current", "tier",
@@ -82,7 +79,7 @@ def nearest(lat, lon, radius_mi: float = RADIUS_MI, min_complete_years: int = MI
     best: list = [[None, lim] for _ in range(4)]           # tier 0 NWS current, 1 volunteer current, 2 NWS closed, 3 volunteer closed
     within = within_cur = within_nws = within_vol = 0
     for s in _load().get("stations", []):
-        d = _haversine_m(la, lo, s["_lat"], s["_lon"])
+        d = pointgrid.distance_rad_m(la, lo, s["_lat"], s["_lon"])
         if d >= lim:
             continue
         within += 1

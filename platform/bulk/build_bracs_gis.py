@@ -61,7 +61,8 @@ IDENTIFIERS ARE NOT UNIQUE. 120 BRACS_IDs appear on more than one row of the
 well file. The first is kept, the rest counted, and the count published.
 
 WHAT IS NOT EXTRACTED. OWNER, REMARKS, INITIALS and COMMENTS are dropped — the
-same rule the Access builder follows. Coordinates are rounded to four decimals.
+same rule the Access builder follows. Coordinates keep five decimals, TWDB's own
+(round 7, step 62).
 """
 from __future__ import annotations
 import argparse, json, os, sys, time, urllib.request, zipfile
@@ -311,8 +312,8 @@ def build() -> dict:
         lon = None if lon is None else float(lon)
         wells[bid] = {
             "id": bid,
-            "lat": round(lat, 4) if lat is not None else None,
-            "lon": round(lon, 4) if lon is not None and lon > -180 else None,
+            "lat": round(lat, 5) if lat is not None else None,
+            "lon": round(lon, 5) if lon is not None and lon > -180 else None,
             "county": _county(w["COUNTY"][i]),
             # Two different depths, never merged: see the module docstring.
             "hole_depth_ft": _depth(w["DEPTHTOTAL"][i], ref, "DEPTHTOTAL"),
@@ -474,11 +475,12 @@ def build() -> dict:
     return {
         "meta": {
             "version": "bracs-geology-1",
-            "retrieved": time.strftime("%Y-%m-%d"),
+            # the day the six zips were downloaded, not the day of a rebuild from them
+            "retrieved": time.strftime("%Y-%m-%d", time.localtime(max(os.path.getmtime(os.path.join(RAW, n + ".zip")) for n in SETS))),
             "release": _release_dates(),
             "page": PAGE,
             "source_urls": {n: f"{BASE}/{n}.zip" for n in SETS},
-            "crs": "EPSG:4269 (NAD83); coordinates rounded to 4 decimals",
+            "crs": "EPSG:4269 (NAD83); coordinates kept to 5 decimals, TWDB's own",
             "units": "depths in feet below land surface; TDS and ions in mg/L; elevation in feet",
             "wells": len(wells),
             "non_texas_rows_dropped": non_tx,

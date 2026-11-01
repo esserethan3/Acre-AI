@@ -2,17 +2,15 @@
 Disposal) and 3 (Commercial Disposal), distances measured here. Prints, per parcel: nearest layer-4 API and metres,
 counts within 1 and 2 mi, nearest layer-3 API and miles. No names are read (only OBJECTID, API, geometry)."""
 import json, math, sys, time, urllib.parse, urllib.request
+from pyproj import Geod as _Geod  # distances on the GRS80 ellipsoid, as the platform measures (round 7, step 62)
+_GEOD = _Geod(ellps="GRS80")
 
 BASE = "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/{layer}/query"
 MILE = 1609.344
 
 
 def hav(lat1, lon1, lat2, lon2):
-    r = 6371008.8
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dp, dl = p2 - p1, math.radians(lon2 - lon1)
-    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(a))
+    return _GEOD.inv(lon1, lat1, lon2, lat2)[2]     # metres along the GRS80 ellipsoid
 
 
 def envelope(layer, lat, lon, miles):

@@ -16,6 +16,8 @@ from shapely.geometry import shape, Point
 from shapely.ops import transform
 Z, COUNTIES, RRC = sys.argv[1], sys.argv[2], sys.argv[3]
 import gzip
+from pyproj import Geod as _Geod  # distances on the GRS80 ellipsoid, as the platform measures (round 7, step 62)
+_GEOD = _Geod(ellps="GRS80")
 _sc = json.load(gzip.open(RRC, "rt", encoding="utf-8"))
 RRCPT = {f"{a:08d}": (y / 1e5, x / 1e5) for a, y, x in zip(_sc["api"], _sc["lat"], _sc["lon"]) if a > 0}
 RECOVERED = {}
@@ -32,9 +34,7 @@ for f in json.load(open(COUNTIES))["features"]:
 PCTY = {"orla": "REEVES", "gardendale": "ECTOR", "fort_stockton": "PECOS", "tilden": "MCMULLEN", "stanton": "MARTIN",
         "kendall": "KENDALL", "yoakum": "YOAKUM", "reagan": "REAGAN"}
 def hav(a, b, c, d):
-    R = 6371008.8; p1, p2 = math.radians(a), math.radians(c)
-    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(d - b) / 2) ** 2
-    return 2 * R * math.asin(math.sqrt(h))
+    return _GEOD.inv(b, a, d, c)[2]     # metres along the GRS80 ellipsoid
 day = lambda s: dt.datetime.strptime(s.strip(), "%m/%d/%Y %I:%M:%S %p").date().isoformat()
 src = {}
 with zipfile.ZipFile(Z).open("WaterSource_1.csv") as raw:

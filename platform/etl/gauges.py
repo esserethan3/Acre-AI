@@ -15,11 +15,14 @@ import functools
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "gauges.json")
 RADIUS_M = 40_000.0        # the farthest gauge worth naming; beyond it the line says none
-EARTH_M = 6_371_008.8
 
 
 @functools.lru_cache(maxsize=1)
@@ -41,12 +44,6 @@ def meta() -> dict:
     return _load().get("meta") or {}
 
 
-def _haversine_m(lat1, lon1, lat2, lon2) -> float:
-    dlat, dlon = lat2 - lat1, lon2 - lon1
-    a = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
-    return 2 * EARTH_M * math.asin(math.sqrt(a))
-
-
 def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     """{"gauge": {...}, "m": metres} for the nearest gauge within the radius, else None;
     the gauge dict is the file's entry (no, name, lat, lon, huc, flow?)."""
@@ -58,9 +55,9 @@ def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     for g in _load().get("gauges", []):
         # a cheap box first: a degree of latitude is ~111 km, so anything a
         # radius away in latitude alone is out before the trigonometry
-        if abs(g["_lat"] - la) * EARTH_M > best_m:
+        if abs(g["_lat"] - la) * pointgrid.MERIDIAN_MIN_M > best_m:
             continue
-        d = _haversine_m(la, lo, g["_lat"], g["_lon"])
+        d = pointgrid.distance_rad_m(la, lo, g["_lat"], g["_lon"])
         if d < best_m:
             best, best_m = g, d
     if best is None:

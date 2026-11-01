@@ -18,10 +18,13 @@ import gzip
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water", "usgs_spring_measurements.json.gz")
 RADIUS_MI = 10.0
-EARTH_M = 6_371_000.0
 MI = 1609.344
 RATINGS = {"E": "excellent", "G": "good", "F": "fair", "P": "poor", "U": None, "X": None}
 PROCEDURES = {"Mid-section": "by the mid-section method", "Flume": "by flume", "Weir": "by weir", "Volumetric": "volumetric", "Mixed": "by mixed methods",
@@ -52,12 +55,6 @@ def record(no) -> dict | None:
     return next((s for s in _load().get("sites", []) if s["no"] == n), None) if n else None
 
 
-def _haversine_m(la1, lo1, la2, lo2) -> float:
-    dlat, dlon = la2 - la1, lo2 - lo1
-    a = math.sin(dlat / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(dlon / 2) ** 2
-    return 2 * EARTH_M * math.asin(math.sqrt(a))
-
-
 def nearest(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     """{"site": {...}, "m": metres, "within": measured springs inside the radius} for the nearest spring with a reading in its
     statistics (a site whose only published values are flagged is skipped), or None."""
@@ -69,7 +66,7 @@ def nearest(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     for s in _load().get("sites", []):
         if not s["summary"].get("in_statistics"):
             continue                                       # a site whose only published values are flagged is no context
-        d = _haversine_m(la, lo, s["_lat"], s["_lon"])
+        d = pointgrid.distance_rad_m(la, lo, s["_lat"], s["_lon"])
         if d < radius_mi * MI:
             within += 1
         if d < best_m:

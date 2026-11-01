@@ -21,6 +21,10 @@ import json
 import re
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "district_water_levels.json")
@@ -44,9 +48,7 @@ def meta() -> dict:
 
 
 def _km(lat1, lon1, lat2, lon2) -> float:
-    p = math.pi / 180.0
-    a = 0.5 - math.cos((lat2 - lat1) * p) / 2 + math.cos(lat1 * p) * math.cos(lat2 * p) * (1 - math.cos((lon2 - lon1) * p)) / 2
-    return 12742.0 * math.asin(math.sqrt(a))
+    return pointgrid.distance_m(lat1, lon1, lat2, lon2) / 1000.0   # along the GRS80 ellipsoid (round 7, step 62)
 
 
 def nearest(lat, lon, radius_km: float = RADIUS_KM) -> dict | None:

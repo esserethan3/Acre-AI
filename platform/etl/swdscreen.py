@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seismicity                                                          # noqa: E402
 import uic                                                                 # noqa: E402
 import wellbores                                                           # noqa: E402
+import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RULES = os.path.join(ROOT, "data", "water", "rrc_swd_rules.yaml")
@@ -72,10 +73,7 @@ def split_of(county) -> dict:
 
 
 def _km(lat, lon, la, lo) -> float:
-    import math
-    p1, p2 = math.radians(lat), math.radians(la)
-    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lo - lon) / 2) ** 2
-    return 2 * 6371.0088 * math.asin(math.sqrt(a))
+    return pointgrid.distance_m(lat, lon, la, lo) / 1000.0     # along the GRS80 ellipsoid (round 7, step 62)
 
 
 def plan_text(area: str, lat, lon) -> str:

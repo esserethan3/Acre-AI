@@ -2277,6 +2277,152 @@ STALE from 2026-12-28, and the check-in refreshes each by hand the week before, 
 
 FracFocus, also due 12-31, is Part B's (step 68).
 
+## Round 7, step 62: distances on the ellipsoid (2026-11-01)
+
+Approved in round 7's plan: every water layer and every reader measures along the GRS80 ellipsoid; the BRACS builders
+keep five decimals; every golden row the change moves is re-read at its source.
+
+**The one distance.** `platform/etl/pointgrid.py` now measures metres along GRS80 with pyproj's `Geod` (Karney's
+algorithm). Until now the water layers measured on a sphere of the mean radius. In Texas that sphere makes north-south
+distances 0.21–0.37% too long and east-west ones 0.18–0.23% too short: up to about 30 m at 5 mi. The positions are NAD83
+or WGS84, whose ellipsoids differ by a tenth of a millimetre, so GRS80 serves both.
+- **Moved onto it:** the 26 layer modules that measure a distance:
+  - `desalsupply`, `wastesites` and `producedwaterpermits`, which called pointgrid's old sphere;
+  - the seven that kept points in radians: `gauges`, `ghcnprecip`, `reservoirs`, `springflow`, `springmeasure`, `springs`,
+    `twdbrecorders`;
+  - `disposal`, `impaired`, `swdscreen`, `waterinfra`, `reclaimedauth`, `protectiondepths`;
+  - `wellbores` and `surfacecasing`, which measure numpy arrays at once;
+  - the seven district modules (`districtatlas`, `districtlevels`, `districtquality`, `districtregisters`, `districtunits`,
+    `eaawells`, `subsidencewells`), and `waterplan`, which measures to a boundary on a flat frame now scaled by GRS80's
+    radii of curvature at the point, as `districtatlas` does to a line (within a fraction of a metre of the geodesic a few
+    miles out).
+- **Also moved:** two builders' distances (`build_fracfocus.py`'s copies-apart test, `build_orphan_wells.py`'s check
+  against RRC's bottom spots), and the readers (`qa_common.hav`, and the five readers that measured for themselves).
+- **The search boxes.** Before measuring, several layers cut a box sized at 111,320 m to a degree of latitude. In Texas
+  a degree of latitude measures 110,793–110,978 m on the ellipsoid, so those boxes stopped 0.3–0.5% short of the ring
+  north and south, and could miss a point inside it (0.1% short even on the sphere). Each box is now sized by the
+  smallest meridian degree, `pointgrid.M_PER_DEG_LAT_MIN` (110,574 m), which no ellipsoidal distance undercuts.
+- **Not moved:** the statewide parcel pipeline (`platform/bulk/*_bulk.py`, `county_shapes.py`), the non-water layers
+  (`hazards`, `programgeo`, `power_econ`, the portal's `locate`, the tax-sale list) and the planar tools
+  (`assembly`, `lead_clusters`, `regrid_pull`, `well_depth_surface`). Their figures aren't golden rows, and moving the
+  pipeline would re-score every parcel: not part of this step.
+- **Time:** the same 300-point render (the eight golden parcels and 292 points drawn inside Texas, every row) took 240 s
+  before and 211 s after; the processor time was the same (3 min 32 s), so the ellipsoid costs nothing measurable.
+
+**What moved, over those 300 points.** 32 of the 101 row types changed somewhere. Most moves are a tenth of a mile in a
+distance printed to a tenth (commercial waste sites at 183 points, desalination plants at 179, earthquakes at 161,
+driller's reports at 131) or a few metres where a row prints metres (planning-area boundaries at 69). The rest are a
+point at a ring's edge crossing it, or one of two near-equal "nearest" items taking the other's place: two gauges both
+5.0 mi away, two springs 28.5 and 28.6 mi away, a 203-interval BRACS well at the 5-mi edge. I read the large moves in
+context, with names masked; each had one of those causes.
+
+**BRACS, five decimals.** Both builders round positions to five decimals (TWDB's own) instead of four. Rebuilt from the
+held release: 8,000 of the 8,269 wells and 84,376 of the 86,724 geology rows moved, each by at most 0.00005°, and
+nothing else changed. Two more fixes came out of the rebuild:
+- **Fails loudly.** A rebuild pointed at the wrong folder wrote 0 wells over `bracs.json`. The store was restored from
+  the commit at once, and `build_bracs.py` now stops at a missing table instead of writing an empty store (test added).
+- **Dated by the download.** `retrieved` is the downloaded zips' date, not the day of the rebuild.
+
+The eight brackish rows read the same text from the rebuilt stores, and the brackish reader agrees at all eight.
+
+**The earthquake store, rebuilt.** At the golden parcels the earthquake reader found two disagreements of one event
+each:
+- **Reeves.** Event tx2023mdzj lies 4.5 m inside the 25 km ring at ComCat's position, but the store rounded positions to
+  four decimals (about 11 m), which put it 1.7 m outside. `build_seismicity.py` now keeps ComCat's position as published
+  (test added).
+- **Martin.** Event tx2026ungobm (2026-10-18) was added to ComCat at 21:12 UTC on 10-29, after the store's read at 00:32
+  that morning.
+
+The store was rebuilt by the refresh driver's by-hand path (`sh platform/refresh.sh earthquakes`), which also rewrote
+the county coverage and freshness files: 42,568 events of 83,672 read, 0.8 MB, retrieved 2026-11-01. The earthquake
+reader then agreed at all eight parcels.
+
+**The golden rows, re-read.** After the change `goldenparcels.py --check` found 25 rows differing with their stores
+unchanged and 22 stale (the brackish, earthquake and disposal-screen rows, whose stores were rebuilt). The rows carried
+41 hand-checked facts that no longer read the same. Each was re-read at its source on the ellipsoid:
+- **Reader runs.** All 18 readers ran against the new rows (the three that take their window from the row's text, on a
+  copy of the golden file carrying the new rows).
+- **Direct reads.** The moved figures no reader prints whole: a driller's report's distance, a UIC well's position on
+  `givw-z9t4`, TWDB's report counts by kind and year around Reagan, and FracFocus's water-source counts.
+
+38 of the 41 agree. Some of the moves:
+- Reeves's orphan row counts 24 wells within 5 mi, where round 4 found it one short on the ground. The 24th lies 8,042 m
+  out, inside the 8,047 m line.
+- Yoakum's disposal row loses one W-14 well, 7.8 m outside 5 mi at RRC's position. With it go 1,955,889 bbl from the
+  H-10 total, which falls to 3,889,260. TexNet's daily row loses the same well.
+- Pecos's nearest supply report moves from 3.5 to 3.6 mi (3.553 mi).
+
+Each fact's source now ends with a dated note of the re-read. `goldenparcels.py --write`, then `--check`: 136 rows as
+checked, none stale, none different.
+
+**Three differ by one at a ring's edge,** each because a store keeps positions to five decimals (about 1 m) where its
+source gives eight:
+
+| Row | The row | The source | Why |
+|---|---|---|---|
+| Pecos, oil and gas wellbores | the nearest 0.79 mi away | 0.80 | the nearest spot is 1,279.19 m away at the store's position and 1,279.61 m at RRC's, either side of 0.795 mi |
+| Yoakum, disposal screen | the 2-mile ring holds 1,272 | 1,273 | API 42-501-00720 lies 0.06 m inside at RRC's position, 0.19 m outside at the store's |
+| Martin, frac activity | 539 jobs within 5 mi | 538 | job 42-329-45427 lies 0.03 m inside at the store's position, 0.31 m outside at FracFocus's own |
+
+They are written as the rows give them, with the difference in each fact's new `differs` note, and the readers'
+README says when that's allowed. Five decimals is the precision the plan set for BRACS, and FracFocus's WGS84 points
+are filed as NAD83, 1–1.5 m apart, so the rows are as right as their data. Keeping the sources' eight digits would
+settle all three:
+- **FracFocus:** a rounding removed in `build_fracfocus.py`, free at the next build from Ethan's download (step 68).
+- **The wellbore store:** its positions are integers in units of 0.00001°, read in that unit by the layer, four
+  builders and a QA script, so its scale and all six change together, and the store grows about 3 MB a copy.
+
+Recommended, not done here: for Ethan, with the round-7 account.
+
+## Round 7, step 66: Part B's second route, tested (2026-11-01)
+
+**Route B works.** Ethan downloads the files in his browser, attaches them to a private draft release, and the cloud
+session builds from them. Tested on 2026-11-01:
+- `.github/workflows/partb-handoff.yml` (PR #7, workflow-only, merged into `main` under round 7's rule) is run by hand.
+  Its first run (41325864134, 14 s, `mode=test`):
+  - made the draft release `raw-downloads`. A draft is seen only by people with write access, and nothing on it
+    enters git;
+  - attached a 1 MiB file of random bytes;
+  - downloaded the release's assets on the runner, with each one's size and sha256;
+  - handed them on as a workflow artifact kept 7 days.
+- The cloud session fetched the artifact through its GitHub tools, which give a short-lived signed link to GitHub's
+  artifact storage (`*.blob.core.windows.net`, reachable here). The zip's sha256 matched GitHub's digest (`2323a437…`).
+  The file's matched the hash taken when it was made, before the upload: `1abb710c…`.
+- *Why not straight from the release.* GitHub's release-asset hosts answer from here. But a private draft's asset is
+  reached only through GitHub's API with a token, which this session's GitHub tools don't offer. The workflow's own
+  token does that part, on the runner.
+
+**Limits.**
+- An artifact counts against the account's Actions storage until it expires: 500 MB on GitHub's free plan for private
+  repositories. A file larger than what is left won't hand on. Then either Ethan raises the limit, or the build runs on
+  the runner and only the built store comes back.
+- This session had 1.4 GB of disk free on 2026-11-01: enough for the FracFocus zip and RRC's files one at a time. The
+  PDQ dump stays with route A, as the plan says.
+- The test file stays on the draft (`roundtrip-test.bin`). A handoff run's `pattern` input leaves it out.
+
+**Ethan's download list.** Download each in a browser, keeping its name, then attach it to the draft release "Raw
+downloads (Part B)": the repository's Releases page, the draft's Edit button, then attach. RRC's links open its
+GoAnywhere file pages. Their file names couldn't be read from here, since RRC's download server refuses this
+environment, so the session records each file's name, size and sha256 when it is handed on.
+1. FracFocus, monthly, first by 2026-11-29: https://www.fracfocus.org/data-download, `FracFocusCSV.zip`. Clicking the
+   link accepts FracFocus's terms.
+2. RRC Full Wellbore, the ASCII file: https://mft.rrc.texas.gov/link/b070ce28-5c58-4fe2-9eb7-8b70befb7af9 (manual
+   `wba091`; weekly).
+3. RRC Oil Well Status, the 26-month W-10 (EBCDIC):
+   https://mft.rrc.texas.gov/link/af355cae-e78b-4337-aba8-7ce57073dba3 (`ola001k`; monthly).
+4. RRC Gas Well Status, the 26-month G-10 (EBCDIC):
+   https://mft.rrc.texas.gov/link/1363c373-fe71-4044-aa23-3c90cd162ff9 (`gsa018k`; monthly).
+5. RRC Drilling Permit Master and Trailer, the end-of-month file with latitudes and longitudes (ASCII):
+   https://mft.rrc.texas.gov/link/f5dfea9c-bb39-4a5e-a44e-fb522e088cba (`oga049m`). Also the horizontal permits:
+   https://mft.rrc.texas.gov/link/c725637f-6748-47b9-ad74-e0396879d88b.
+6. RRC Oil/ICE inspections (TXT, weekly): https://mft.rrc.texas.gov/link/c7c28dc9-b218-4f0a-8278-bf15d009def1.
+7. RRC inactive wells: the EWA Inactive Well Query, https://webapps2.rrc.texas.gov/EWA/inactiveWellAllQueryAction.do.
+   Run it statewide and save the results in the download format the form offers. If it offers none, say so, and the
+   session plans another way.
+
+Then the session runs `part B handoff` with `mode=handoff` and builds (steps 67 and 68). Under route A, the same files
+go into `data/water/raw/` on Ethan's computer instead.
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;
@@ -2301,11 +2447,9 @@ FracFocus, also due 12-31, is Part B's (step 68).
   one, were refused at the pull request. The schedules are not paused, at Ethan's word on 2026-11-01 that cost
   doesn't matter: they run, and stop at the pull request, until the setting is on. After that each job runs once,
   issue #5 closes, the first batch merges, and the weekly merge task shows a batch of its own.
-- **Distances on the ellipsoid** (round 6, step 54), for Ethan to decide: the platform measures on a sphere, which in
-  Texas is up to about 30 m out at 5 mi. Two golden rows sit within that of a ring: Reeves's orphan row is one well
-  short on the ground, and Reagan's brackish row is right only because of a rounding. Measuring on the ellipsoid moves
-  ring counts in every water layer that uses `pointgrid`. If approved, the BRACS builders keep five decimals in the same
-  change, and every golden row it moves is re-read.
+- **Distances on the ellipsoid**: done in round 7, step 62 (above). Left for Ethan: keeping the sources' eight digits
+  in the FracFocus and RRC wellbore stores, which would settle the three golden rows that read one off their sources at
+  a ring's edge. FracFocus's costs nothing at its next build; the wellbore store's changes its unit for six modules.
 - **TCEQ's reclaimed-water request** (round 6, step 55): sent 2026-10-31; the reply is due 2026-11-17. A list goes in
   with `import_reclaimed_auth.py`; the volume reports and production facilities, if sent, are read by hand first.
 - **USGS's statistics service** (round 6, step 52): `build_flow_stats.py` and gauge_conditions' percentiles move to the

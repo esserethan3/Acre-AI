@@ -1,9 +1,10 @@
 """The commercial_waste_sites row re-read at each golden parcel, apart from build_rrc_waste_sites.py and wastesites.py.
 
-RRC's GIS viewer, layer 36 ("Commercial Waste Disposal Sites"), read live: PERMIT_TYPE and the point only, by named fields
-(the operator, facility-name, permit-number and URL columns are never asked for). The read is held to the layer's own count.
-Distances on the same sphere as the platform (qa_common.hav). The reader writes the row's figures as the row phrases them:
-the nearest site's distance and RRC type, the counts within 5 and 10 mi by type, and the statewide totals.
+RRC's GIS viewer, layer 36 ("Commercial Waste Disposal Sites"), read live: PERMIT_TYPE and the point only, by named
+fields (the operator, facility-name, permit-number and URL columns are never asked for). The read is held to the layer's
+own count. Distances along the GRS80 ellipsoid, as the platform measures (qa_common.hav; round 7, step 62). The reader
+writes the row's figures as the row phrases them: the nearest site's distance and RRC type, the counts within 5 and 10
+mi by type, and the statewide totals.
 
     python3 platform/qa/waste_sites_check.py platform/etl/golden/oilfield_parcels.json OUT.json"""
 import os

@@ -114,7 +114,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `npdes_sics.json` | FRESH | weekly | source states | — | 2026-11-01 | 0 | 30 |
 | `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-10-30 | 2 | 90 |
 | `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-10-30 | 2 | 45 |
-| `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-10-31 | 1 | 30 |
+| `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-11-01 | 0 | 30 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 41 | 365 |
 | `produced_water_chem.json.gz` | FRESH | a new version every one to five years | observed | — | 2026-10-29 | 3 | 365 |
 | `produced_water_permits.json` | FRESH | the page changes as applications are filed and move through notice; it carries its own modified date | observed | — | 2026-10-29 | 3 | 30 |

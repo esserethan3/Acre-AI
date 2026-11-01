@@ -1,16 +1,16 @@
 {
  "meta": {
   "version": "plan-reviews-1",
-  "built": "2026-10-31",
-  "retrieved": "2026-10-31",
+  "built": "2026-11-01",
+  "retrieved": "2026-11-01",
   "source": "TCEQ Water District Database — List Documents by Type: WATER SYSTEM PLAN REVIEW, and the PTR Plan Review Report",
   "source_url": "https://www14.tceq.texas.gov/iwud/document/index.cfm?fuseaction=listdocumentsbytype&Command=LIST",
-  "pending_report_date": "2026-10-31",
+  "pending_report_date": "2026-11-01",
   "systems": 16,
   "documents": 920,
   "chains": 858,
   "pending_for_these_systems": 10,
-  "pending_statewide": 343,
+  "pending_statewide": 342,
   "coverage": {
    "TX0150018": {
     "jumped_to": "SAN ANTONIO WATER SYSTEM",
@@ -110,11 +110,11 @@
    }
   },
   "problems": [],
-  "documents_read": 86,
-  "documents_carried": 834,
+  "documents_read": 91,
+  "documents_carried": 829,
   "incremental": "every listing page and the pending report are read; a document page is fetched only when the document is new, its listing row differs from the store's, it is still open, or its id falls in this month's twelfth of a yearly re-read; every other document is carried from the previous store with the day its page was read",
-  "raw_files": 114,
-  "raw_sha256": "e66b3fd2345f63e31594e389e74bdad7f90ed6ec25ce16c83610b982c55d5c5a",
+  "raw_files": 119,
+  "raw_sha256": "a01722321a77e2c2eb82fb38218bbbd475150e26c059f43de9224ab7367c8919",
   "scope": "the PWS IDs of the providers with curated charges in provider_costs.yaml plus the extra pilot systems named in the builder — not statewide",
   "codes": "review type and status codes are TCEQ's; their legend is not published with the record, so they are carried raw",
   "not": "a plan review is TCEQ checking a design before it is built: not a capacity figure, not what is built or in service, not available connections, and not an approval to serve any tract; sizes are kept only where a description states one, as the size of a submitted design"
@@ -617,7 +617,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "471139",
@@ -1426,7 +1426,7 @@
      "description_words": [
       "ground storage"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "426454",
@@ -1526,7 +1526,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "425716",
@@ -1625,7 +1625,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "418809",
@@ -1725,7 +1725,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "417743",
@@ -1750,7 +1750,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "416710",
@@ -1798,7 +1798,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "408225",
@@ -1851,7 +1851,7 @@
       "well",
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "405127",
@@ -1901,7 +1901,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "403182",
@@ -1949,7 +1949,7 @@
      "description_words": [
       "elevated storage"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "401316",
@@ -2439,7 +2439,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "369033",
@@ -2585,7 +2585,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "366991",
@@ -2681,7 +2681,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "363331",
@@ -2783,7 +2783,7 @@
      "description_words": [
       "plant"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "362841",
@@ -3002,7 +3002,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "343840",
@@ -3294,7 +3294,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "334794",
@@ -3847,7 +3847,7 @@
      "description_words": [
       "ground storage"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "293469",
@@ -4017,7 +4017,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "270795",
@@ -4164,7 +4164,7 @@
       "well",
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "255677",
@@ -4294,7 +4294,7 @@
      "description_words": [
       "ground storage"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "249064",
@@ -4933,7 +4933,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "205820",
@@ -5560,7 +5560,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "165970",
@@ -5833,7 +5833,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "177977",
@@ -5986,7 +5986,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "176052",
@@ -6331,7 +6331,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "170672",
@@ -6413,7 +6413,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     }
    ],
    "chains": 234,
@@ -6650,7 +6650,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "168236",
@@ -6813,7 +6813,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "500047",
@@ -6965,7 +6965,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "494677",
@@ -7084,7 +7084,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "492243",
@@ -7968,7 +7968,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "445820",
@@ -8089,7 +8089,7 @@
      "description_words": [
       "plant"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "438351",
@@ -8557,7 +8557,7 @@
       "distribution system",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "434571",
@@ -8712,7 +8712,7 @@
       "distribution system",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "434475",
@@ -8787,7 +8787,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "434413",
@@ -8921,7 +8921,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "428443",
@@ -9252,7 +9252,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "413553",
@@ -9694,7 +9694,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "386316",
@@ -9814,7 +9814,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "353427",
@@ -10145,7 +10145,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "312658",
@@ -10429,7 +10429,7 @@
      "description_words": [
       "plant"
      ],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "503453",
@@ -10454,7 +10454,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "502534",
@@ -11244,7 +11244,7 @@
       "distribution system",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "434505",
@@ -11374,7 +11374,7 @@
       "distribution system",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "430438",
@@ -11769,7 +11769,7 @@
      "description_words": [
       "plant"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "379506",
@@ -11938,7 +11938,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "333942",
@@ -12013,7 +12013,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "312120",
@@ -12363,7 +12363,7 @@
      "description_words": [
       "elevated storage"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "212924",
@@ -12436,7 +12436,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "169404",
@@ -12641,7 +12641,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "502476",
@@ -12714,7 +12714,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "499998",
@@ -12866,7 +12866,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "499266",
@@ -14202,7 +14202,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "226679",
@@ -14227,7 +14227,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "223522",
@@ -14300,7 +14300,7 @@
      "description_words": [
       "plant"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "166465",
@@ -14574,7 +14574,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "174726",
@@ -14879,7 +14879,7 @@
       "pump station",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "503452",
@@ -14902,7 +14902,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "499745",
@@ -15678,7 +15678,7 @@
      "description_words": [
       "ground storage"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "275586",
@@ -15877,7 +15877,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "172311",
@@ -15991,7 +15991,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "500232",
@@ -16041,7 +16041,7 @@
      "description_words": [
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "500230",
@@ -16341,7 +16341,7 @@
      "description_words": [
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "498950",
@@ -16768,7 +16768,7 @@
      "description_words": [
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "447030",
@@ -17306,7 +17306,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "394951",
@@ -17356,7 +17356,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "383553",
@@ -17406,7 +17406,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "381661",
@@ -17456,7 +17456,7 @@
      "description_words": [
       "transmission line"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "379344",
@@ -18031,7 +18031,7 @@
       "distribution system",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "191466",
@@ -18234,7 +18234,7 @@
      "description_words": [
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "169318",
@@ -18332,7 +18332,7 @@
      "description_words": [
       "ground storage"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "174718",
@@ -18552,7 +18552,7 @@
      "description_words": [
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "474045",
@@ -19274,7 +19274,7 @@
      "description_words": [
       "pump station"
      ],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "501792",
@@ -19299,7 +19299,7 @@
      "description_words": [
       "plant"
      ],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "501332",
@@ -19525,7 +19525,7 @@
      "description_words": [
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "482201",
@@ -19777,7 +19777,7 @@
      "description_words": [
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "449671",
@@ -20083,7 +20083,7 @@
       "distribution system",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "419396",
@@ -20440,7 +20440,7 @@
       "distribution system",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "362869",
@@ -21418,7 +21418,7 @@
      "description_words": [
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "457608",
@@ -21514,7 +21514,7 @@
      "description_words": [
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "446012",
@@ -21565,7 +21565,7 @@
       "distribution system",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "438187",
@@ -21895,7 +21895,7 @@
       "distribution system",
       "subdivision unit or phase"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "342441",
@@ -22093,7 +22093,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "169912",
@@ -22157,7 +22157,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-31"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "503020",
@@ -22207,7 +22207,7 @@
      "description_words": [
       "ground storage"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "499615",
@@ -22329,7 +22329,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "374912",
@@ -22698,7 +22698,7 @@
       "ground storage",
       "pump station"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "483483",
@@ -22944,7 +22944,7 @@
      "description_words": [
       "well"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "269529",
@@ -23040,7 +23040,7 @@
      "wastewater_review_needed": null,
      "stated_sizes": [],
      "description_words": [],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "246826",
@@ -23406,7 +23406,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "165188",
@@ -23456,7 +23456,7 @@
      "description_words": [
       "distribution system"
      ],
-     "read": "2026-10-30"
+     "read": "2026-11-01"
     },
     {
      "doc_id": "165070",

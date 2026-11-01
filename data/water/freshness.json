@@ -2061,7 +2061,7 @@
    "version":"orphan-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the database states no as-of date; the store records its retrieval date and the pending report's printed run date",
@@ -2074,8 +2074,8 @@
    "present":true,
    "published":"",
    "recheck_days":30,
-   "refreshed":"2026-10-31",
-   "retrieved":"2026-10-31",
+   "refreshed":"2026-11-01",
+   "retrieved":"2026-11-01",
    "source":"TCEQ Water District Database \u2014 water system plan review documents and the PTR Plan Review Report",
    "source_cadence":"continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request)",
    "status":"FRESH",

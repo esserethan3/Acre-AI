@@ -111,7 +111,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 47 | 365 |
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 44 | 180 |
 | `npdes_permits.json` | FRESH | weekly | source states | — | 2026-10-30 | 2 | 30 |
-| `npdes_sics.json` | FRESH | weekly | source states | — | 2026-10-28 | 4 | 30 |
+| `npdes_sics.json` | FRESH | weekly | source states | — | 2026-11-01 | 0 | 30 |
 | `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-10-30 | 2 | 90 |
 | `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-10-30 | 2 | 45 |
 | `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-10-31 | 1 | 30 |

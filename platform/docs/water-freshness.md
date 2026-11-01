@@ -50,7 +50,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gwdb_construction.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 46 | 180 |
 | `gwdb_lithology.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 44 | 180 |
 | `gwdb_welltest.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 46 | 180 |
-| `outfalls.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 46 | 180 |
+| `outfalls.json` | UNDECLARED | undeclared | undeclared | — | 2026-11-01 | 0 | 180 |
 | `production_report_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 40 | 180 |
 | `puc_water_utilities.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 45 | 180 |
 | `pws_sources.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 44 | 180 |
@@ -105,7 +105,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-09-18 | 44 | 180 |
 | `ghcn_precip.json.gz` | FRESH | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-10-31 | 1 | 30 |
 | `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-10-31 | 1 | 30 |
-| `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-09-16 | 46 | 180 |
+| `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-11-01 | 0 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-10-29 | 2026-10-30 | 2 | 45 |
 | `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-10-27 | 5 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 47 | 365 |

@@ -63,7 +63,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_districts.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 45 | 180 |
 | `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 47 | 180 |
 | `watershed_plans.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 45 | 180 |
-| `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-10-30 | 2 | 120 |
+| `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-11-01 | 0 | 120 |
 | `bgpz.json` | FRESH | on designation | a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date | 2026-09-10 | 2026-09-21 | 41 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-10-30 | 2 | 365 |
 | `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-10-30 | 2 | 90 |
@@ -112,7 +112,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 44 | 180 |
 | `npdes_permits.json` | FRESH | weekly | source states | — | 2026-10-30 | 2 | 30 |
 | `npdes_sics.json` | FRESH | weekly | source states | — | 2026-10-28 | 4 | 30 |
-| `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-10-30 | 2 | 90 |
+| `oilfield_supply_wells.json.gz` | FRESH | continuous: drillers file reports as wells are completed, and the layer carries each one once TWDB posts it | observed | — | 2026-11-01 | 0 | 90 |
 | `orphan_wells.json.gz` | FRESH | monthly: the page offers the list 'for the current month' | source states | — | 2026-10-30 | 2 | 45 |
 | `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-10-31 | 1 | 30 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 41 | 365 |
@@ -131,7 +131,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-10-30 | 2 | 7 |
 | `rrc_api_locations.json` | FRESH | the viewer's layers grow and are corrected as wells are permitted, drilled and located | observed | — | 2026-10-31 | 1 | 45 |
 | `rrc_wellbores.json.gz` | FRESH | the portal's copies are refreshed as RRC updates them, row updates recorded within the week of reading | observed | — | 2026-10-29 | 3 | 90 |
-| `sdr_tech.json` | FRESH | nightly | source states | — | 2026-10-30 | 2 | 90 |
+| `sdr_tech.json` | FRESH | nightly | source states | — | 2026-11-01 | 0 | 90 |
 | `seismicity.json.gz` | FRESH | continuous: events are added within minutes and revised as they are reviewed | source states | — | 2026-11-01 | 0 | 30 |
 | `spring_flow.json.gz` | FRESH | a day is added each day; provisional days are revised when USGS approves them | observed | — | 2026-10-31 | 1 | 90 |
 | `sso.json` | FRESH | undeclared | incident start date | — | 2026-09-17 | 45 | 90 |

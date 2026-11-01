@@ -2231,6 +2231,52 @@ care what it cost". So for these 34 requests no quote waits on a question to him
 gave `gaps.json` as 187,519 bytes; the file is 187,857. No check reads that figure. It was regenerated with the round-6
 account.
 
+## Round 7, step 61: keeping the refreshes moving (2026-11-01)
+
+Round 7's plan (`oilfield-water-next-steps-7.md`, written 2026-11-01 from round 6's account) approves, among the rest: the
+check-in dispatches any scheduled run that hasn't started within 6 hours of its slot, and the slow push is found and cut.
+The Actions setting is still off, so every run still stops at its pull request.
+
+**The slow push, found.** Run 2's push of `refresh/earthquakes` took 2 min 30 s; run 1's took 1.8 s. Run 1 made the
+branch; run 2 replaced it.
+- To replace a branch, `git push` reads the branch's old tip. The job's checkout is one commit deep and blobless (a sparse
+  `actions/checkout`), so that tip isn't in it, and git fetched it on demand from GitHub, with its whole history of
+  commits and trees.
+- Reproduced in a clone made the same way (blobless, one commit deep, sparse), pushing to a local copy of the
+  repository, with git's defaults (no `push.negotiate`):
+  - replacing a branch whose tip the clone lacked, git fetched 13,871 objects in the middle of the push;
+  - with the old tip fetched first, one commit deep, that fetch was 6 objects, and the push fetched only 5 more: the old
+    copies of the five files it replaced, which it deltas against.
+
+  Locally both pushes take under a second, since the "remote" is on the same disk. On the runner, the full-history
+  fetch is the 2 min 30 s.
+- **Cut:** `platform/refresh.sh` now fetches an existing refresh branch's tip, one commit deep, before it pushes, and
+  prints the push's time ("pushed refresh/SOURCE in N s, replacing TIP" or "new branch"). If that fetch fails it says so,
+  and the push fetches the tip itself, slowly, as before.
+- The minutes: the next run that replaces a branch shows the new push time, recorded here.
+
+**Dropped runs.** GitHub started run 2 4 h 50 min after its slot, and says scheduled runs may be dropped under heavy
+load. So the daily check-in moves from 11:47 to 17:47 UTC, six and a half hours after the earthquake slot (11:17). Each
+day it looks at every slot from 11:47 UTC the day before to 11:47 UTC that day. Where no run of the slot's source has
+started since the slot, it dispatches that source on `main` (`workflow_dispatch`) and records it here. A slot later than
+11:47 UTC is looked at the next day.
+
+**No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
+- 2026-11-14: drought and reservoirs;
+- 2026-11-15: the gauge conditions and their rows;
+- 2026-11-28: the PWS restrictions;
+- 2026-12-02: the nClimDiv county series and its rows.
+
+That is the seven STALE by 2026-12-08. The by-hand dates cover each before its day: the conditions group on 2026-11-12
+and every 7 days after, the PWS restrictions on 11-26, and the nClimDiv series by 12-01. The other eleven of the year's 18 go
+STALE from 2026-12-28, and the check-in refreshes each by hand the week before, while no refresh pull request can open:
+- the recorder wells and GHCN precipitation (by 12-30);
+- the NPDES SIC table, the produced-water permits and the earthquakes;
+- the NPDES permits, the reservoir history and TexNet's injection;
+- the plan reviews.
+
+FracFocus, also due 12-31, is Part B's (step 68).
+
 ## Still to do
 
 - **Held-data item 4, the next districts**: Duval County once it answers the letter asking for its rules as adopted;

@@ -153,7 +153,17 @@ done
 git commit -q -m "Refresh $SOURCE ($(date -u +%Y-%m-%d))" -m "Scheduled by .github/workflows/oilfield-refresh.yml. The golden rows the refresh leaves to re-read are listed in the pull request."
 # A shallow, single-branch checkout tracks no refresh branch, so a bare --force-with-lease would refuse to replace one
 # that exists. The lease names the tip read just above instead (empty: the branch must not exist yet).
+# Replacing a branch that exists, the push reads its old tip. This checkout is blobless and one commit deep, so git
+# fetched that tip on demand with its whole history of commits and trees: 2 min 30 s of run 2's 4 min 56 s, against
+# 1.8 s for run 1, which made the branch new (round 7, step 61). Fetched first, one commit deep, it is a handful of
+# objects, and the push then fetches only the old copies of the files it replaces, to delta against.
+T_PUSH=$(date +%s)
+if [ -n "$OLD" ]; then
+  git fetch -q --no-tags --depth=1 --filter=blob:none origin "+refs/heads/$BR:refs/remotes/origin/$BR" ||
+    echo "=== $SOURCE: could not fetch $BR's tip first; the push will fetch it itself, slowly"
+fi
 git push --force-with-lease="refs/heads/$BR:$OLD" origin "HEAD:refs/heads/$BR"
+echo "=== $SOURCE: pushed $BR in $(( $(date +%s) - T_PUSH )) s ($([ -n "$OLD" ] && echo "replacing $OLD" || echo "new branch"))"
 {
   printf 'Scheduled refresh of **%s**, %s.\n\nStores: %s\n\n' "$SOURCE" "$(date -u +%Y-%m-%d)" "$STORES"
   [ -z "$FAILED" ] || printf '**Failed:%s.** The run is marked failed; see below.\n\n' "$FAILED"

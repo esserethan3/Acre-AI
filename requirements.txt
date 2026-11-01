@@ -11,3 +11,8 @@ PyYAML==6.0.1
 scipy==1.17.1
 pyshp==3.1.6            # StratMap shapefile converter (platform/etl/stratmap_convert.py); pure Python, no GDAL
 pillow==12.3.0            # the aerial: the parcel-sized circle, the outline and the caption drawn on the NAIP window
+requests==2.34.2          # TWDB's SSRS viewer (build_gw_pumpage.py, build_water_use_sources.py): the twdb refresh job failed without it
+access-parser==0.0.6      # BRACS's Access database (build_bracs.py): the bracs refresh job failed without it. An sdist only;
+                          # pip's isolated build (the runners, any venv) builds it. Debian's patched system setuptools does not
+construct==2.10.70        # access-parser's two needs, pinned here so the runners' stack is the one the store was built on
+tabulate==0.10.0

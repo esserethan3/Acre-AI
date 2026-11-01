@@ -13772,6 +13772,24 @@ if os.path.exists(_bwc.COUNTIES):
     _cs = _bwc.Counties()
     check(len(_cs.names) == 254 and _cs.at(30.2672, -97.7431) == "Travis" and _cs.at(29.7604, -95.3698) == "Harris" and _cs.at(35.0, -110.0) is None and _cs.named("de witt") == "DeWitt"
           and _cs.by_code["453"] == "Travis" and _cs.at(None, 1) is None, "the Census boundaries place Austin in Travis and Houston in Harris, name lookups ignore spelling, a point outside Texas finds nothing")
+# Round 7, the check-in of 2026-11-01: a refresh on GitHub's runners has no GWDB parquet (gitignored), and wrote its two
+# rows as zeros into every refresh pull request. They are carried from the coverage file on disk instead.
+_T7c = tempfile.mkdtemp()
+with open(os.path.join(_T7c, "prev.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"built": "2026-10-31", "notes": {}}, "counties": {"Travis": {"gwdb_wells": 7, "gwdb_quality": 3}, "Kerr": {"gwdb_wells": 2, "gwdb_quality": 0}}}, fh)
+with open(os.path.join(_T7c, "prev2.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"built": "2026-11-02", "notes": {"gwdb_wells": _bwc.CARRIED_NOTE + " 2026-10-31"}}, "counties": {"Travis": {"gwdb_wells": 7}, "Kerr": {"gwdb_wells": 2}}}, fh)
+_t7c, _n7c = {"Travis": {"gwdb_wells": 0, "gwdb_quality": 0}, "Kerr": {"gwdb_wells": 0, "gwdb_quality": 0}}, {"gwdb_wells": "store absent"}
+_k7c = _bwc.carry_absent(_t7c, _n7c, os.path.join(_T7c, "prev.json"), {"gwdb_wells": os.path.join(_T7c, "none.parquet"), "gwdb_quality": os.path.join(_T7c, "none.parquet")})
+_t7d, _n7d = {"Travis": {"gwdb_wells": 0}, "Kerr": {"gwdb_wells": 0}}, {}
+_k7d = _bwc.carry_absent(_t7d, _n7d, os.path.join(_T7c, "prev2.json"), {"gwdb_wells": os.path.join(_T7c, "none.parquet")})
+_t7e = {"Travis": {"gwdb_wells": 5}}
+check(_k7c == ["gwdb_wells", "gwdb_quality"] and _t7c == {"Travis": {"gwdb_wells": 7, "gwdb_quality": 3}, "Kerr": {"gwdb_wells": 2, "gwdb_quality": 0}}
+      and _n7c["gwdb_wells"] == _bwc.CARRIED_NOTE + " 2026-10-31" and _k7d == ["gwdb_wells"] and _n7d["gwdb_wells"] == _bwc.CARRIED_NOTE + " 2026-10-31"
+      and _bwc.carry_absent(_t7e, {}, os.path.join(_T7c, "prev.json"), {"gwdb_wells": os.path.join(_T7c, "prev.json")}) == [] and _t7e["Travis"]["gwdb_wells"] == 5
+      and _bwc.carry_absent({"Travis": {"gwdb_wells": 0}}, {}, os.path.join(_T7c, "missing.json"), {"gwdb_wells": os.path.join(_T7c, "none.parquet")}) == [],
+      "without the gitignored GWDB parquet, its two coverage rows are carried from the file on disk with a note, a carried row keeps the full build's date, "
+      "and nothing is carried where the input is present or no earlier file is held")
 if os.path.exists(_bwc.OUT_JSON):
     _cc = json.load(open(_bwc.OUT_JSON, encoding="utf-8"))
     _pd = _cc["meta"]["per_dataset"]
@@ -20322,12 +20340,13 @@ _hf_spec = _ilu4.spec_from_file_location(
 _hfmod = _ilu4.module_from_spec(_hf_spec)
 _hf_spec.loader.exec_module(_hfmod)
 
-# CI INSTALLS requirements.txt AND `requests` IS NOT IN IT. A module-level
+# CI INSTALLS requirements.txt, AND UNTIL 2026-11-01 `requests` WAS NOT IN IT
+# (it went in when the twdb refresh job needed it). A module-level
 # `import requests` in httpfile made every builder that reads it unloadable on
 # the runner: nine green steps here and a red one there, for a dependency
 # nothing in the tested surface needs. Opening a remote file needs requests;
-# importing the module does not, and this proves it by loading these three
-# modules with `requests` BLOCKED — which is what the runner looks like.
+# importing the module does not, and this proves it by loading these
+# modules with `requests` BLOCKED — a stack without it.
 class _NoRequests:
     """An import hook that makes `requests` unavailable, as CI's stack does."""
 
@@ -20357,11 +20376,10 @@ try:
         _m = _ilu4.module_from_spec(_s)
         try:
             _s.loader.exec_module(_m)
-            check(True, f"{_relpath} imports with `requests` unavailable — the runner's stack")
+            check(True, f"{_relpath} imports with `requests` unavailable — a stack without it")
         except ImportError as _e:
-            check(False, f"{_relpath} needs `requests` at import time ({_e}); CI installs "
-                         "requirements.txt, which does not carry it, so this module cannot load "
-                         "there")
+            check(False, f"{_relpath} needs `requests` at import time ({_e}); a stack "
+                         "without it cannot load this module")
 finally:
     sys.meta_path.remove(_blocked)
     sys.modules.update(_saved_requests)

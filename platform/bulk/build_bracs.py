@@ -45,10 +45,11 @@ Source (read 2026-09-16):
   https://www.twdb.texas.gov/groundwater/bracs/doc/dbBracs_Public_01272025.zip   (Last-Modified 2026-01-27)
   https://www.twdb.texas.gov/groundwater/bracs/                                  (program page)
 
-Reader: access_parser 0.0.6 (pure Python; its sdist's setup.py trips on
-newer setuptools, so vendor the package directory and point
-ACRE_ACCESS_PARSER at its parent, or install it where it builds) plus
-`construct` and `tabulate`.
+Reader: access_parser 0.0.6 (pure Python) plus `construct` and `tabulate`,
+all three in requirements.txt. Its sdist's setup.py trips on Debian's
+patched system setuptools ("install_layout") but builds under pip's
+isolated build (a venv, the runners); where it won't build, vendor the
+package directory and point ACRE_ACCESS_PARSER at its parent.
 
 Usage:
   python3 platform/bulk/build_bracs.py [--zip PATH] [--extract-only] [--no-extract]

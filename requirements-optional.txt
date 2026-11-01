@@ -10,11 +10,10 @@ uvicorn==0.52.4
 python-multipart==0.0.32
 httpx2==2.12.0          # starlette's TestClient (platform/portal/test_portal.py)
 
-# TWDB BRACS Access database reader (build_bracs.py): pure Python, no ODBC. access-parser 0.0.6 is the
-# reader; its sdist setup.py fails on setuptools >= 70 ("install_layout"), so vendor its package directory
-# and point ACRE_ACCESS_PARSER at the parent, or pip install it where it builds. These two are its needs.
-construct==2.10.70
-tabulate==0.10.0
+# TWDB BRACS Access database reader (build_bracs.py): access-parser 0.0.6 and its two needs, construct and
+# tabulate, moved to requirements.txt on 2026-11-01, when the bracs refresh job failed without them. Its sdist's
+# setup.py fails under Debian's patched system setuptools ("install_layout"), not under pip's isolated build:
+# install it in a venv, or vendor its package directory and point ACRE_ACCESS_PARSER at the parent.
 
 # Brotli, for the district-rules crawler only. Some districts' fronting proxies
 # return content-encoding: br whether or not the client advertises it — Sucuri

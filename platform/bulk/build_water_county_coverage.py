@@ -1207,9 +1207,42 @@ def count(cs: Counties) -> tuple[dict, dict]:
     return tally, notes
 
 
+# The GWDB parquet is gitignored, so a checkout without it (a refresh run on GitHub's runners, a fresh session) would
+# write these two rows as zeros, and a refresh pull request would carry the zeros into the working branch. They are
+# carried from the coverage file on disk instead, and say so; they move only when a build with the parquet on disk
+# rewrites them (oilfield-water round 7, the check-in of 2026-11-01).
+CARRIED_WHEN_ABSENT = {"gwdb_wells": GWDB_WELLS, "gwdb_quality": GWDB_WELLS}
+CARRIED_NOTE = "the GWDB parquet is not in this checkout (gitignored); carried from county_coverage.json as built"
+
+
+def carry_absent(tally: dict, notes: dict, previous_path: str, inputs: dict | None = None) -> list[str]:
+    """Carry each dataset whose gitignored input is absent from the coverage file at previous_path, county by county,
+    into tally; note it, keeping a carried row's first note so its date stays the full build's. Returns the keys
+    carried; none where the previous file is missing or never held the dataset."""
+    inputs = CARRIED_WHEN_ABSENT if inputs is None else inputs
+    absent = [k for k, path in inputs.items() if not os.path.exists(path)]
+    if not absent or not os.path.exists(previous_path):
+        return []
+    with open(previous_path, encoding="utf-8") as fh:
+        prev = json.load(fh)
+    pc = prev.get("counties") or {}
+    pm = prev.get("meta") or {}
+    carried = []
+    for k in absent:
+        if not any(k in (pc.get(n) or {}) for n in tally):
+            continue
+        for n in tally:
+            tally[n][k] = int((pc.get(n) or {}).get(k) or 0)
+        was = str((pm.get("notes") or {}).get(k) or "")
+        notes[k] = was if was.startswith(CARRIED_NOTE) else f"{CARRIED_NOTE} {pm.get('built')}"
+        carried.append(k)
+    return carried
+
+
 def build(out_json: str = OUT_JSON, out_md: str = OUT_MD) -> dict:
     cs = Counties()
     tally, notes = count(cs)
+    carry_absent(tally, notes, out_json)
     keys = [k for k, *_ in DATASETS]
     per_ds = {k: {"counties": sum(1 for n in cs.names if tally[n][k] > 0), "records": sum(tally[n][k] for n in cs.names)} for k in keys}
     covered = {n: sum(1 for k in keys if tally[n][k] > 0) for n in cs.names}

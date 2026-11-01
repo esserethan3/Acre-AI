@@ -244,6 +244,28 @@ def _gc_zones_of(r: dict) -> list[list]:
     return out
 
 
+# The GWDB parquet is gitignored, so a checkout without it (a refresh run on GitHub's runner) marked no sample well as also
+# in the GWDB: the first bracs refresh pull request (2026-11-01) dropped all 1,435 marks, and with them the brackish line's
+# "also in TWDB's Groundwater Database". The marks are carried from the store on disk instead, by state well number.
+CARRIED_MARKS = "carried from bracs.json as built"
+
+
+def carried_gwdb_marks(previous_path: str) -> tuple[set, str]:
+    """(the state well numbers the store at previous_path marks as also in the GWDB, the note the meta keeps), for a build
+    without the GWDB parquet; a carried store's note is kept, so its date stays the full build's."""
+    try:
+        with open(previous_path, encoding="utf-8") as fh:
+            prev = json.load(fh)
+    except (OSError, ValueError):
+        return set(), "none: the GWDB parquet is not in this checkout and no earlier store was on disk to carry from"
+    ids = {w["state_well"] for w in prev.get("wells") or [] if w.get("in_gwdb") and w.get("state_well")}
+    pm = prev.get("meta") or {}
+    was = str(pm.get("gwdb_marks") or "")
+    note = was if was.startswith(CARRIED_MARKS) else (f"{CARRIED_MARKS} {pm.get('retrieved')}: the GWDB parquet is not in "
+                                                      "this checkout (gitignored)")
+    return ids, note
+
+
 def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
     classes = tds_classes(tables_dir)
     sources = {(r.get("SOURCE_WELL_DATA") or "").strip(): (r.get("AGENCY") or "").strip() for r in _rows(tables_dir, "tblLkSourceWellData")}
@@ -258,13 +280,15 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
         wells[wid] = {"id": wid, "lat": round(lat, 5), "lon": round(lon, 5), "county": (r.get("COUNTY_NAME") or "").strip().title() or None,
                       "depth_ft": _i(r.get("DEPTH_WELL")) or _i(r.get("DEPTH_TOTAL")), "type": (r.get("WELL_TYPE") or "").strip() or None,
                       "use": (r.get("WELL_USE") or "").strip() or None, "source": (r.get("SOURCE_WELL_DATA") or "").strip() or None}
-    gwdb_ids = set()
+    gwdb_ids, gwdb_marks = set(), "the GWDB wells table (data/gwdb/wells.parquet)"
     if os.path.exists(GWDB_WELLS):
         try:
             import pyarrow.parquet as pq
             gwdb_ids = {str(w).strip().zfill(7) for w in pq.read_table(GWDB_WELLS, columns=["well"]).column("well").to_pylist() if w}
         except Exception:  # noqa: BLE001 — the GWDB store is optional context
             gwdb_ids = set()
+    else:
+        gwdb_ids, gwdb_marks = carried_gwdb_marks(out_path)
     # samples
     for r in _rows(tables_dir, "tblBracsWaterQuality"):
         wid = _i(r.get("WELL_ID")); w = wells.get(wid)
@@ -351,6 +375,7 @@ def build(tables_dir: str = TABLES_DIR, out_path: str = OUT_PATH) -> dict:
             "wells": len(keep), "with_samples": sum(1 for w in keep if "samples" in w), "samples": sum(len(w.get("samples") or []) for w in keep),
             "with_zones": sum(1 for w in keep if "zones" in w), "with_gc_zones": sum(1 for w in keep if "gc_zones" in w),
             "with_log_tds": sum(1 for w in keep if "log_tds" in w), "sample_wells_also_in_gwdb": sum(1 for w in keep if w.get("in_gwdb")),
+            "gwdb_marks": gwdb_marks,
             "counties": len({w["county"] for w in keep if w.get("county")}), "tds_classes": classes, "units": "TDS and chloride in mg/L; depths in feet below land surface",
             "note": ("TWDB's BRACS records at each well: samples TWDB gathered beyond its Groundwater Database (source cited per sample), its salinity "
                      "zone by depth interval interpreted from logs and samples, the Gulf Coast study's zone tops and bottoms, and TDS figures estimated "

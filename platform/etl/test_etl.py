@@ -13790,6 +13790,21 @@ check(_k7c == ["gwdb_wells", "gwdb_quality"] and _t7c == {"Travis": {"gwdb_wells
       and _bwc.carry_absent({"Travis": {"gwdb_wells": 0}}, {}, os.path.join(_T7c, "missing.json"), {"gwdb_wells": os.path.join(_T7c, "none.parquet")}) == [],
       "without the gitignored GWDB parquet, its two coverage rows are carried from the file on disk with a note, a carried row keeps the full build's date, "
       "and nothing is carried where the input is present or no earlier file is held")
+# The same check-in: the bracs job, without the parquet, marked no BRACS sample well as also in the GWDB (1,435 marks lost).
+import build_bracs as _bb7c                                              # noqa: E402
+with open(os.path.join(_T7c, "bracs.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-10-30"}, "wells": [{"id": 1, "state_well": "2737601", "in_gwdb": True},
+                                                              {"id": 2, "state_well": "2737602"}, {"id": 3, "in_gwdb": True}]}, fh)
+with open(os.path.join(_T7c, "bracs2.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-11-01", "gwdb_marks": _bb7c.CARRIED_MARKS + " 2026-10-30: kept"},
+               "wells": [{"id": 1, "state_well": "2737601", "in_gwdb": True}]}, fh)
+_m7c, _w7c = _bb7c.carried_gwdb_marks(os.path.join(_T7c, "bracs.json"))
+_m7d, _w7d = _bb7c.carried_gwdb_marks(os.path.join(_T7c, "bracs2.json"))
+_m7e, _w7e = _bb7c.carried_gwdb_marks(os.path.join(_T7c, "missing.json"))
+check(_m7c == {"2737601"} and _w7c.startswith(_bb7c.CARRIED_MARKS + " 2026-10-30") and _m7d == {"2737601"}
+      and _w7d == _bb7c.CARRIED_MARKS + " 2026-10-30: kept" and _m7e == set() and _w7e.startswith("none"),
+      "  and BRACS's marks of the sample wells also in the GWDB are carried from the store on disk by state well number, "
+      "a carried store keeping the full build's note, none where no store is held")
 if os.path.exists(_bwc.OUT_JSON):
     _cc = json.load(open(_bwc.OUT_JSON, encoding="utf-8"))
     _pd = _cc["meta"]["per_dataset"]
@@ -25881,6 +25896,46 @@ _bpw_doc = _bpw.document({"url": "https://www.tceq.texas.gov/downloads/x/wq00012
 check(_bpw_doc == {"package": "adminpackage", "bytes": 10, "sha256": "0" * 64}
       and _bpw.package_kind("https://x/y/abc-technicalpackage.pdf?v=2") == "technicalpackage",
       "  and the builder drops the URL the same way, keeping the package's kind from the last word of its file name")
+# The first scheduled run had no pdftotext on GitHub's runner: all 91 candidates' packages went into `unreadable`, none was
+# confirmed, and the store was written with no applications over a page unchanged since 2026-10-21 (the check-in of
+# 2026-11-01). The builder now stops before fetching when the reader is missing, and stops when a package is not read.
+import tempfile as _tf_bpw                                         # noqa: E402
+_bpw_out = os.path.join(_tf_bpw.mkdtemp(), "produced_water_permits.json")
+_bpw_which = _bpw.shutil.which
+_bpw.shutil.which = lambda name: None
+try:
+    _bpw.build(out_path=_bpw_out)
+    _bpw_stop = None
+except SystemExit as _e:
+    _bpw_stop = str(_e)
+finally:
+    _bpw.shutil.which = _bpw_which
+check(_bpw_stop is not None and "pdftotext" in _bpw_stop and not os.path.exists(_bpw_out),
+      "  with no pdftotext the builder stops before it fetches anything, and writes no store")
+_bpw_saved = (_bpw._get, _bpw.rows, _bpw.west_counties, _bpw.package_text, _bpw.RAW, _bpw.shutil.which)
+_bpw.RAW = _tf_bpw.mkdtemp()
+_bpw._get = lambda url: b"<html></html>"
+_bpw.rows = lambda page: (["Applicant Name", "Facility Name", "Authorization Number", "County"],
+                          [{"cells": ["A", "B", "WQ0009999000", "Reeves", "", ""], "links": ["https://x/y/a-adminpackage.pdf"]}])
+_bpw.west_counties = lambda: {"Reeves"}
+_bpw.shutil.which = lambda name: "/usr/bin/" + name
+
+
+def _bpw_unread(url, pause):
+    raise RuntimeError("pdftotext wrote no text")
+
+
+_bpw.package_text = _bpw_unread
+try:
+    _bpw.build(pause=0, out_path=_bpw_out)
+    _bpw_stop = None
+except SystemExit as _e:
+    _bpw_stop = str(_e)
+finally:
+    _bpw._get, _bpw.rows, _bpw.west_counties, _bpw.package_text, _bpw.RAW, _bpw.shutil.which = _bpw_saved
+check(_bpw_stop is not None and "1 package(s) not read" in _bpw_stop and "WQ0009999000 adminpackage" in _bpw_stop
+      and "store on disk is kept" in _bpw_stop and not os.path.exists(_bpw_out),
+      "  and a package it cannot read stops the build, the store on disk kept, never a store short of that package")
 check("WQ0005488000" not in _ppp and "WQ0005474000" in _ppp,
       "  a desalination plant whose 'produced water' is seawater is not one; the plan's unnamed second Solaris facility is")
 _ppl = _slg.LINES["produced_water_permits"]({"location.lat": 31.95, "location.lon": -103.95, "parcel.county": "Reeves"})

@@ -39,6 +39,7 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -131,7 +132,9 @@ def package_text(url: str, pause: float) -> tuple[str, dict]:
     info = {"url": url, "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest()}
     if not os.path.exists(txt):
         subprocess.run(["pdftotext", "-layout", pdf, txt], check=False, timeout=600)
-    text = open(txt, encoding="utf-8", errors="replace").read() if os.path.exists(txt) else ""
+    if not os.path.exists(txt):                                  # a package pdftotext could not read is said, not an empty text
+        raise RuntimeError("pdftotext wrote no text")
+    text = open(txt, encoding="utf-8", errors="replace").read()
     with open(man, "w", encoding="utf-8") as fm:
         json.dump(info, fm)
     os.remove(pdf)
@@ -179,6 +182,13 @@ def facts(text: str) -> dict:
 
 
 def build(pause: float = 0.5, out_path: str = OUT) -> dict:
+    # The first scheduled run (2026-11-01) had no pdftotext on GitHub's runner: every one of the 91 candidates' packages
+    # went into `unreadable`, none was confirmed, and the store was written with no applications at all, over a page
+    # unchanged since 2026-10-21. The reader is checked before anything is fetched, and a package not read now stops the
+    # build with the store on disk kept, as round 5, step 42 has the other builders do.
+    if shutil.which("pdftotext") is None:
+        raise SystemExit("pdftotext (poppler-utils) is not installed, so no application package can be read. Nothing is "
+                         "written; the store on disk is kept")
     os.makedirs(RAW, exist_ok=True)
     body = _get(PAGE)
     with open(os.path.join(RAW, "tpdes_applications.html"), "wb") as fh:
@@ -210,6 +220,11 @@ def build(pause: float = 0.5, out_path: str = OUT) -> dict:
                "second_notice": _date(c[5]) if len(c) > 5 else None, "public_meeting": _date(c[6]) if len(c) > 6 else None,
                "documents": docs, "confirmed_by": ev, **facts(text)}
         permits.setdefault(c[2], rec)
+    if unreadable:
+        # Never a store that leaves out what failed and says it was read whole (round 5, step 42).
+        raise SystemExit(f"{len(unreadable)} package(s) not read: "
+                         + "; ".join(f"{u['authorization']} {u['package']}: {u['why']}" for u in unreadable[:5])
+                         + ". The store on disk is kept; the packages read are cached as text, so a re-run fetches only the rest.")
     meta = {
         "version": "produced-water-permits-1",
         "source": "TCEQ, Pending TPDES Applications (the page's one table), and each confirmed application's notice packages",

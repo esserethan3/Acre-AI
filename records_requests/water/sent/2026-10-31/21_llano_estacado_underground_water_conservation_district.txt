@@ -4,7 +4,7 @@ Address from: the District's site; the two cc addresses are its Gmail address as
 Subject: Public Information Act request: records on water wells supplying hydraulic fracturing
 Letter file: districts/llano_estacado_underground_water_conservation_district_oilfield_water_question.txt
 Gmail message id: 1a194685b3b92cb0
-Bounced: info@llanoestacadouwcd.org (the District's mail server refused it: 550, relaying not permitted without authentication). Delivered to the two cc addresses; neither bounced.
+Bounced: info@llanoestacadouwcd.org (the District's mail server refused it: 550, relaying not permitted without authentication), and lewcdlb@gmail.com (550 5.1.1, no such account; found by the check-in of 2026-11-01). Delivered to leuwcdlb@gmail.com only, which did not bounce.
 
 -------------------------------------------------------------------------------
 To the Public Information Officer:

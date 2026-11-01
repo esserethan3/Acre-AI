@@ -41,17 +41,26 @@ case "$SOURCE" in
                          $PY platform/bulk/build_rrc_wellbores.py && $PY platform/bulk/build_surface_casing.py && \
                          $PY platform/bulk/build_disposal.py && $PY platform/bulk/build_rrc_waste_sites.py && $PY platform/bulk/build_orphan_wells.py && \
                          $PY platform/bulk/build_rrc_api_locations.py && $PY platform/bulk/build_orphan_wells.py --no-download; } ;;
-  tceq)        STORES="data/water/produced_water_permits.json"
-               build() { $PY platform/bulk/build_produced_water_permits.py; } ;;
+  tceq)        # Each candidate's notice packages are read with pdftotext, which GitHub's runner lacks: the first run there
+               # read none and wrote an empty store (the check-in of 2026-11-01). On a runner it is installed first;
+               # anywhere else the builder stops, saying so, when it is missing.
+               STORES="data/water/produced_water_permits.json"
+               build() { if ! command -v pdftotext >/dev/null 2>&1 && [ -n "${GITHUB_ACTIONS:-}" ]; then
+                           sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq poppler-utils
+                         fi
+                         $PY platform/bulk/build_produced_water_permits.py; } ;;
   twdb)        # water_use.json since round 5: TWDB's survey and projections, on a 45-day recheck and on no schedule before
                STORES="data/water/gw_pumpage.json data/water/water_use_sources.json data/water/water_use.json"
                build() { $PY platform/bulk/build_gw_pumpage.py --fetch && $PY platform/bulk/build_gw_pumpage.py --build && \
                          $PY platform/bulk/build_water_use_sources.py --fetch && $PY platform/bulk/build_water_use_sources.py --build && \
                          $PY platform/bulk/build_water_use.py; } ;;
   bracs)       STORES="data/water/bracs.json data/water/bracs_geology.json data/water/bgpz.json"
+               # The zip keeps TWDB's own name (dbBracs_Public_MMDDYYYY.zip): the builder reads the release date from it,
+               # and the first run, which saved it as bracs.zip, wrote no release date (the check-in of 2026-11-01).
                build() { mkdir -p data/water/raw/bracs && \
-                         curl -fsSL -o data/water/raw/bracs/bracs.zip "$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_bracs; print(build_bracs.SOURCE_URL)')" && \
-                         $PY platform/bulk/build_bracs.py --zip data/water/raw/bracs/bracs.zip && $PY platform/bulk/build_bracs_gis.py --fetch; } ;;
+                         u="$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_bracs; print(build_bracs.SOURCE_URL)')" && \
+                         curl -fsSL -o "data/water/raw/bracs/${u##*/}" "$u" && \
+                         $PY platform/bulk/build_bracs.py --zip "data/water/raw/bracs/${u##*/}" && $PY platform/bulk/build_bracs_gis.py --fetch; } ;;
   sra)         STORES="data/overlays/sra.geojson data/overlays/sra.meta.json data/water/source_checks.json"
                build() { $PY platform/bulk/build_sra.py && $PY platform/bulk/source_check.py rrc; } ;;
   rulebooks)   # With them, quarterly, TWDB's MAGs: a MAG document the 2026 joint-planning page adds is the next cycle's,
@@ -61,10 +70,15 @@ case "$SOURCE" in
   # Round 4, step 31: the oilfield rows' other inputs.
   sdr)         # The SDR technical tables place each report through the well-point store, which is gitignored, so it is
                # rebuilt first; then TWDB's nightly export, then the Rig Supply and Fracking Supply reports.
+               # build_sdr_tech.py removes the occupied-cell index beside the shards as stale (sdr_tech/_cells.json,
+               # which sdrwell.py builds on first use), and nothing in a refresh used it, so the first sdr pull request
+               # deleted the committed index. It is rebuilt from the new shards here (the check-in of 2026-11-01).
                STORES="data/wells/wells.meta.json data/water/sdr_tech.json data/water/sdr_tech data/water/oilfield_supply_wells.json.gz"
                build() { $PY platform/bulk/build_wells.py && mkdir -p data/sdr/raw && \
                          curl -fsSL -o data/sdr/raw/SDRDownload.zip "$($PY -c 'import sys; sys.path.insert(0, "platform/bulk"); import build_sdr_tech; print(build_sdr_tech.URL)')" && \
-                         $PY platform/bulk/build_sdr_tech.py && $PY platform/bulk/build_oilfield_supply_wells.py; } ;;
+                         $PY platform/bulk/build_sdr_tech.py && \
+                         $PY -c 'import sys; sys.path.insert(0, "platform/etl"); import sdrwell; print(f"occupied-cell index: {len(sdrwell._cells()):,} cells")' && \
+                         $PY platform/bulk/build_oilfield_supply_wells.py; } ;;
   epa)         STORES="data/water/npdes_sics.json"           # one member of ECHO's 358 MB zip, read by range requests
                build() { $PY platform/bulk/build_npdes_sics.py; } ;;
   tceq-quality) STORES="data/water/gw_contamination.json data/water/outfalls.json"

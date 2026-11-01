@@ -1756,10 +1756,59 @@ branch before GitHub refuses the pull request, so step 53's push times keep comi
 goes on opens its pull request with nothing to restore. Each failing run also adds "Failed again" to issue #5, and
 GitHub e-mails Ethan that it failed. If he wants them paused after all, it is the same workflow-only pull request.
 
-**Not done, waiting on the setting:**
-- each of the 18 jobs run once, with its minutes;
-- issue #5 closed;
-- the first batch of refresh pull requests, re-read and merged before 2026-11-13.
+**Waiting on the setting until 2026-11-01, and done that day:** each of the 18 jobs has run once, with its minutes; issue
+#5 is closed; the first batch of refresh pull requests is re-read and merged (under "Weekly refresh merges" at the end
+of this file).
+
+**The setting is on (the check-in of 2026-11-01).** That day's check-in, due at 17:47 UTC, ran at about 20:05 and found
+it on.
+- *Run 3*, the earthquake job due at 11:17 UTC, started at 17:08 (5 h 51 min late) and opened pull request #8. So the
+  setting was on by 17:10. *Run 4*, PWS (due 13:19 UTC, started 18:27), opened #9.
+- *Issue #5* is closed: a run passed.
+- *The 16 jobs that had never run* were dispatched on `main` at 20:09 UTC (runs 5 to 20). Fourteen passed and opened
+  pull requests #12 to #25. Two failed in their first seconds:
+  - twdb (issue #10): `requests`, which TWDB's SSRS viewer needs, was not in the runner's stack;
+  - bracs (issue #11): neither was `access_parser`, the Access reader.
+  Both are now in `requirements.txt`, with access-parser's two needs (610fb917). Re-dispatched on that commit at 20:35
+  UTC, both passed: twdb (run 21) opened #27 and bracs (run 22) #26, and issues #10 and #11 are closed.
+- *Every refresh pull request zeroed two rows of the county coverage*: the GWDB wells and the GWDB quality samples. The
+  GWDB parquet is gitignored, so the runner's checkout lacks it. `build_water_county_coverage.py` now carries those two
+  rows from the coverage file when the parquet is absent, and says so in each row's note (610fb917). The first batch's
+  coverage was rebuilt here, where the parquet is on disk.
+
+**The minutes, each job's first run.** GitHub bills a job by the minute, rounded up. The 16 started within 45 s of each
+other; their checkouts took 11 to 52 s, against 40 s for run 1 alone. Runs 21 and 22 missed the package cache, since
+`requirements.txt` had changed: each installed the stack (21 and 19 s) and saved it afterwards (49 s).
+
+| Job | Run | The job | Its refresh step | Billed |
+|---|---|---|---|---|
+| texnet | 5 | 2 min 44 s | 1 min 36 s | 3 |
+| rrc | 6 | 9 min 2 s | 7 min 55 s | 10 |
+| tceq | 7 | 3 min 33 s | 2 min 54 s | 4 |
+| twdb | 8 | 1 min 2 s | failed at 1 s | 2 |
+| bracs | 9 | 1 min 1 s | failed at 4 s | 2 |
+| sra | 10 | 1 min 27 s | 53 s | 2 |
+| rulebooks | 11 | 2 min 9 s | 1 min 14 s | 3 |
+| sdr | 12 | 10 min 39 s | 9 min 49 s | 11 |
+| epa | 13 | 1 min 24 s | 50 s | 2 |
+| tceq-quality | 14 | 1 min 17 s | 45 s | 2 |
+| swp | 15 | 1 min 33 s | 52 s | 2 |
+| conditions | 16 | 1 min 28 s | 53 s | 2 |
+| plan-reviews | 17 | 9 min 50 s | 9 min 11 s | 10 |
+| levels | 18 | 21 min 12 s | 20 min 41 s | 22 |
+| climate | 19 | 13 min 43 s | 13 min 16 s | 14 |
+| npdes | 20 | 1 min 34 s | 1 min 8 s | 2 |
+| twdb, again | 21 | 12 min 10 s | 10 min 12 s | 13 |
+| bracs, again | 22 | 5 min 53 s | 3 min 55 s | 6 |
+| earthquakes | 3 | 2 min 43 s | | 3 |
+| pws | 4 | 1 min 58 s | | 2 |
+
+The day's 18 dispatched runs billed 112 minutes. At their schedules the jobs come to about 206 minutes a month: the
+daily earthquake run 91, levels 22, TCEQ's weekly pending applications 17, climate 14, twdb 12, plan reviews 10, RRC
+10, the weekly conditions 9, and the rest 21. With the weekly merges' smoke runs (about 17), that is about 223 a month
+against round 5's estimate of 255. Round 5 estimated the levels job at 25 a month and the plan reviews at 39 (they are
+incremental since step 53).
+
 
 **Round 5's by-hand dates hold meanwhile** (step 41). With no refresh, drought and reservoirs go STALE on 2026-11-14,
 gauge conditions by 11-20 and the PWS restrictions by 12-01. So until a refresh run passes, the daily check-in refreshes
@@ -2205,13 +2254,18 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     Mid-East Texas and Southeast Texas. Their requests went there, and the repository records only each mailbox's
     domain, keeping no officer's name or address.
   - Llano Estacado's general address bounced (its own mail server refused it). The two Gmail addresses for it, as its
-    site and TCEQ's list spell them, were copied and neither bounced.
+    site and TCEQ's list spell them, were copied. One of them bounced too (no such account), which the check-in of
+    2026-11-01 found, so the request reached the District at the other Gmail address only.
 - *Logged* in `records_requests/water/frac24_reply_log.csv`, each text as sent in
   `records_requests/water/sent/2026-10-31/`. The replies are due 2026-11-17, as are the oil set's: 33 district requests
   and TCEQ's, all out.
 - *Watching for replies:* the daily check-in (step 51) searches Ethan's Gmail each day for replies and bounces to all 34.
   It records each reply in its log and here, and brings Ethan anything that needs him. It sends nothing: an acceptance
   of a quoted charge is drafted for Ethan (below). From 2026-11-18 it lists any request still unanswered.
+- *The check-in of 2026-11-01:* no office has replied. The 34 threads hold only the requests, and the inbox holds
+  nothing from any of the offices. One record was wrong: Llano Estacado's thread holds a second bounce, from one of the
+  two Gmail addresses (no such account), so the request reached the District at the other only. Its log row and sent
+  file now say so. The other address did not bounce, so the request stands, and nothing is sent again.
 
 **Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
 care what it cost". So for these 34 requests no quote waits on a question to him:
@@ -2253,7 +2307,10 @@ branch; run 2 replaced it.
 - **Cut:** `platform/refresh.sh` now fetches an existing refresh branch's tip, one commit deep, before it pushes, and
   prints the push's time ("pushed refresh/SOURCE in N s, replacing TIP" or "new branch"). If that fetch fails it says so,
   and the push fetches the tip itself, slowly, as before.
-- The minutes: the next run that replaces a branch shows the new push time, recorded here.
+- The minutes: run 3, the earthquake run of 2026-11-01 (started 17:08 UTC), replaced `refresh/earthquakes`, and its
+  push took 3 s, against run 2's 2 min 30 s. The job billed 3 minutes (2 min 43 s). The day's other first runs made new
+  branches. The next two that replace one are tceq's and bracs's re-runs on their fixes (see "Weekly refresh merges"),
+  then the earthquake run of 11-02; the check-in records each here.
 
 **Dropped runs.** GitHub started run 2 4 h 50 min after its slot, and says scheduled runs may be dropped under heavy
 load. So the daily check-in moves from 11:47 to 17:47 UTC, six and a half hours after the earthquake slot (11:17). Each
@@ -2652,10 +2709,10 @@ go into `data/water/raw/` on Ethan's computer instead.
   is dispatched once and its minutes recorded; until then, step 41's by-hand dates stand. RRC's inactive-well list goes
   to Ethan's computer with the other RRC queries (step 47.4), as do the 23 FracFocus jobs and 197 orphan wells that
   RRC's public map gives no position (step 47.5).
-- **The refreshes** (round 6, step 51): the Actions setting is off. Both runs so far, by hand and the first scheduled
-  one, were refused at the pull request. The schedules are not paused, at Ethan's word on 2026-11-01 that cost
-  doesn't matter: they run, and stop at the pull request, until the setting is on. After that each job runs once,
-  issue #5 closes, the first batch merges, and the weekly merge task shows a batch of its own.
+- **The refreshes** (round 6, step 51; the check-in of 2026-11-01): the setting is on, all 18 jobs have run, and the
+  first batch of 15 pull requests is merged ("Weekly refresh merges", at the end of this file). Left: tceq's and
+  bracs's re-runs on their fixes, and #8, which the earthquake run of 11-02 rebuilds; the weekly merge task's first
+  batch of its own (Monday 2026-11-02, confirmed by the Tuesday check-in); and Ethan's word on TexNet's window.
 - **Distances on the ellipsoid**: done in round 7, step 62 (above). Left for Ethan: keeping the sources' eight digits
   in the FracFocus and RRC wellbore stores, which would settle the three golden rows that read one off their sources at
   a ring's edge. FracFocus's costs nothing at its next build; the wellbore store's changes its unit for six modules.
@@ -2687,3 +2744,68 @@ go into `data/water/raw/` on Ethan's computer instead.
   off. ComCat carries TexNet's catalog as `catalog=tx`: 41,134 events since 2017 inside a Texas bounding box, 38,175
   of them below M2.5, so the small events are there. A query returns at most 20,000 events, so the pull pages by
   time. The TexNet injection tool's export stays unverified for the same reason.
+
+## Weekly refresh merges
+
+Each batch of `refresh/*` pull requests merged into the working branch under round 5's rule: every stale golden row
+re-read at source, `checks.sh` passing, one push.
+
+### 2026-11-01: the first batch (the check-in, by hand)
+
+**Merged (15):** #9 pws, #12 sra, #13 tceq-quality, #14 epa, #15 conditions, #16 swp, #17 npdes, #18 rulebooks,
+#19 texnet, #21 rrc, #22 plan-reviews, #23 sdr, #24 climate, #25 levels and #27 twdb.
+- Each was merged as a merge commit, its stores taken as the runner built them: all 290 store files are byte for byte
+  the pull request's.
+- The derived files were rebuilt here after the last merge, where the GWDB parquet is on disk. The county coverage moves
+  only in the refreshed columns (the SDR wells, outfalls, TexNet reporting, disposal wells and supply reports). On the
+  freshness page the nClimDiv county series and its rows, DUE before, are FRESH again: 92 stores FRESH in all.
+- TWDB's change was real: it revised the 2023 water-use survey in nine counties (Dallas's municipal use from 509,918 to
+  510,200 acre-feet among them), none of them a golden parcel's.
+
+**Held back (3):**
+- *#8 earthquakes* was built before step 62 unrounded the positions. The earthquake run of 11-02 rebuilds it.
+- *#20 tceq* wrote a store with no applications at all. GitHub's runner has no `pdftotext`, so none of the 91
+  candidates' packages could be read. The builder listed each as unreadable and wrote the rest, which was nothing. TCEQ's
+  page was the one read on 2026-10-29 (the same sha256, modified 2026-10-21), whose packages confirm 7 applications.
+  `build_produced_water_permits.py` now stops before it fetches when `pdftotext` is missing, and stops when any package
+  is not read, keeping the store on disk (round 5, step 42's rule), with two tests. The driver installs poppler-utils
+  first on a runner.
+- *#26 bracs* lost two things on the runner:
+  - all 1,435 marks of the sample wells also in the GWDB, which the builder reads from the gitignored GWDB parquet. With
+    them the brackish line's "also in TWDB's Groundwater Database" would have gone. `build_bracs.py` now carries the marks
+    from the store on disk, by state well number, when the parquet is absent, and says so in the meta's `gwdb_marks`,
+    with a test. Rebuilt here with the parquet hidden, the store's 8,269 wells are the committed ones exactly, all 1,435
+    marks among them;
+  - its release date: the driver saved TWDB's zip as `bracs.zip`, and the builder reads the date from TWDB's own file
+    name. The driver now keeps the name.
+
+Both are dispatched again on this push's fixes. The check-in records their runs, and the next batch takes their pull
+requests once their rows are re-read.
+
+**The SDR cell index.** The sdr pull request deleted `data/water/sdr_tech/_cells.json`, the occupied-cell index that
+`sdrwell.py` builds on first use: `build_sdr_tech.py` removes it as stale, and nothing in a refresh used it. Rebuilt
+here from the new shards, it is byte for byte the committed index (6,322 cells), and the driver now rebuilds it after
+the SDR tables.
+
+**The golden rows.** After the merges 96 rows were stale: twelve rows at all eight parcels (supply wells, demand, water
+quality, disposal wells, wellbores, the usable-water bound, the response area, the disposal screen, daily injection,
+orphan wells, waste sites and desalination plants). Each was re-read at source on 2026-11-01 by its `platform/qa/`
+reader, against the rows as the merged stores render them:
+- TWDB's SDR zip was downloaded again for `sdr_check.py`: 152,226,938 bytes, with the sha256 the runner read
+  (`7ffc9cd5…`).
+- Every figure agreed, but for three differences already on record. Two rows read one off their source where a
+  five-decimal position sits at a ring's edge: Yoakum's 2-mile ring (1,272 against RRC's 1,273) and Pecos's nearest
+  bottom spot (0.79 mi against 0.80; round 7, step 62). The third is Stanton's yields, where the reader counts round
+  4's "80-40" test.
+- 18 hand-checked facts moved with their rows and were rewritten with the new words and a dated note. Twelve are
+  TexNet figures, the window having rolled to November 2025–October 2026; six are SDR read dates.
+- `goldenparcels.py --write`, then `--check`: 136 rows as checked by hand, none stale.
+
+**For Ethan: TexNet's window.** The builder takes the last twelve full calendar months before the month it runs in.
+Run early in a month, as the schedule has it (the 3rd), that window ends on the month just past, which no well near the
+golden parcels has reported yet. So each row now counts 334 days, to 2026-09-30, and the window's statewide total reads
+about a twelfth short: 1,639 million bbl, against 1,772 million for October 2025 to September 2026. The rows say so
+("reported 334 days to 2026-09-30"). It could close two ways: end the window at the last month TexNet holds, or move
+the monthly run to the 20th. Neither is done without his word, since it changes what the row measures.
+
+**Pushed once,** after `checks.sh` passed: the merges, the fixes above and the check-in's records.

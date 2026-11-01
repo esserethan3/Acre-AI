@@ -1,0 +1,79 @@
+# Part B, route B (oilfield-water round 7, step 66): Ethan's browser downloads, kept on a private draft release, handed
+# to the cloud session.
+#
+# Ethan downloads RRC's and FracFocus's files in his browser (their hosts refuse automated clients) and attaches them to
+# the draft release this workflow keeps, "raw-downloads". A draft is seen only by people with write access to the
+# repository, and nothing on it enters git: it is the raw downloads' lasting home, in place of Google Drive. A run
+# downloads the assets on GitHub's runner, records each one's size and sha256, and hands them on as a workflow artifact,
+# which the cloud session reads through its GitHub tools and builds from. mode=test first makes the draft if it is
+# missing and attaches a 1 MiB file of random bytes, so one run proves the whole round trip.
+#
+# By hand only (workflow_dispatch): it never runs on a schedule and opens no pull request.
+name: part B handoff
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test: attach a test file first; handoff: hand on what Ethan attached"
+        type: choice
+        options: [test, handoff]
+        default: test
+      pattern:
+        description: which assets to hand on (a glob, as gh release download --pattern reads it)
+        type: string
+        default: "*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: partb-handoff
+  cancel-in-progress: false
+
+env:
+  TAG: raw-downloads
+
+jobs:
+  handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: The draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --title "Raw downloads (Part B)" \
+              --notes "Ethan's browser downloads for the oilfield-water builds (round 7, step 66): RRC's data sets and FracFocus's zip, attached here as downloaded. A draft is visible only to people with write access, and its files never enter git. The workflow 'part B handoff' hands them to the cloud session."
+          fi
+          gh release view "$TAG" --json isDraft,assets --jq '{draft: .isDraft, assets: [.assets[] | {name, size}]}'
+      - name: Attach a test file
+        if: inputs.mode == 'test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          head -c 1048576 /dev/urandom > roundtrip-test.bin
+          sha256sum roundtrip-test.bin
+          gh release upload "$TAG" roundtrip-test.bin --clobber
+      - name: Download the assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PATTERN: ${{ inputs.pattern }}
+        run: |
+          df -h .
+          mkdir -p handoff
+          gh release download "$TAG" --dir handoff --pattern "$PATTERN" --clobber
+          cd handoff
+          ls -la
+          sha256sum -- * | tee ../SHA256SUMS
+          mv ../SHA256SUMS .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-downloads
+          path: handoff/
+          retention-days: 7
+          compression-level: 0

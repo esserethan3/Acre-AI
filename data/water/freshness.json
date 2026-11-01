@@ -3273,7 +3273,7 @@
    "basis":"not a source \u2014 each recorded document's sha256 now and each recorded page's linked documents. Written only when a result moves, so its changed_on dates say when something last changed, never when the check last ran; .github/workflows/oilfield-refresh.yml runs the rrc part monthly, and the rulebooks and the MAGs quarterly",
    "basis_note":"",
    "builder":"python3 platform/bulk/source_check.py rrc && python3 platform/bulk/source_check.py rulebooks && python3 platform/bulk/source_check.py mag",
-   "bytes":29082,
+   "bytes":28992,
    "derived":true,
    "failures":{},
    "note":"",

@@ -1,8 +1,8 @@
 {
  "changed_on": {
-  "mag": "2026-10-31",
+  "mag": "2026-11-01",
   "rrc": "2026-10-30",
-  "rulebooks": "2026-10-30"
+  "rulebooks": "2026-11-01"
  },
  "mag": {
   "GMA 10: GMA10_MAGsbyCounty_2021.pdf": {
@@ -96,6 +96,7 @@
    "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA9_MAGsbyCounty_2021.pdf"
   },
   "TWDB 2026 joint planning: the MAG documents it links": {
+   "added": [],
    "documents": [
     "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_1/2021_Model_Files_GMA1.zip",
     "https://gw-models.s3.amazonaws.com/MAG_Files/GMA_12/2021_Model_Files_GMA12.zip",
@@ -154,7 +155,8 @@
     "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-020_MAG.pdf",
     "https://www.twdb.texas.gov/groundwater/docs/GAMruns/GR21-021_MAG.pdf"
    ],
-   "status": "first look: its documents recorded",
+   "gone": [],
+   "status": "same",
    "url": "https://www.twdb.texas.gov/groundwater/dfc/2026jointplanning.asp"
   }
  },
@@ -536,10 +538,8 @@
    "url": "https://www.santaritauwcd.org/files/1a02fd570/Santa+Rita+UWCD+Rules+as+of+November+28%2C+2023.pdf"
   },
   "South Plains Underground Water Conservation District": {
-   "bytes": 130835,
    "read_on": "2026-10-29",
-   "sha256_now": "81b58987bf987bacdb2e84d0f5dc5e63ddecddfb72e1c24689e27151d8a1128c",
-   "status": "same",
+   "status": "refused (HTTP 403)",
    "url": "https://spuwcd.org/wp-content/uploads/2018/10/2009_Rules.pdf"
   },
   "Southeast Texas Groundwater Conservation District": {

@@ -2,10 +2,11 @@
 time from data/water/flow_stats.json (build_flow_stats.py) by the USGS
 site number the gauge or springs line already cites.
 
-USGS's own percentiles of daily mean discharge over the site's period of
-record: what a normal year's low and high look like, what a dry year
-looks like, how many days of the year the channel is dry, and the lowest
-daily flow ever recorded there. A climatology over the record — not a
+The percentiles of USGS's approved daily mean discharge over the site's
+statistics period, computed by the method of WaterServices' statistics
+service (build_usgs_doy_stats.py; round 7, step 63): what a normal year's
+low and high look like, what a dry year looks like, how many days of the
+year the channel is dry, and the lowest daily flow recorded there. A climatology over the record — not a
 forecast, not today's flow, not a yield, not water available to any
 parcel. The clause says so.
 """
@@ -78,5 +79,5 @@ def clause(no, what: str = "the gauge") -> str:
         yr = f" ({s['record_min_year']})" if s.get("record_min_year") else ""
         bits.append(f"the lowest daily flow on record is {_cfs(s['record_min_cfs'])}{yr}")
     yrs = f", {s['years_typical']} years behind a typical day" if s.get("years_typical") else ""
-    return (f"; over {span}{yrs} USGS's day-of-year discharge statistics for {what} say " + "; ".join(bits)
+    return (f"; over {span}{yrs}, day-of-year discharge statistics computed from USGS's approved daily flows for {what} say " + "; ".join(bits)
             + " — a climatology over the record, not a forecast, not today's flow and not water available to this parcel")

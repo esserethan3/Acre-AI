@@ -60,7 +60,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("wqp_stations", "Water Quality Portal stations with results", "wqp_stations.json", "county field"),
     ("wqp_measured", "portal stations with a screened measurement", "wqp_results.json via wqp_stations", "county field"),
     ("flow_sites", "gauges and springs with flow statistics", "flow_stats.json", "point"),
-    ("gauge_conditions", "gauges with a daily mean this water year set against USGS's day-of-year percentiles (current conditions — the record is gauges.json, the climatology flow_stats.json)", "gauge_conditions.json.gz", "point"),
+    ("gauge_conditions", "gauges with a daily mean this water year set against the day-of-year percentiles of USGS's approved daily means (current conditions — the record is gauges.json, the climatology flow_stats.json)", "gauge_conditions.json.gz", "point"),
     ("spring_flow_sites", "springs with a USGS daily discharge record (the record itself — daily means back to 1927 at Comal Springs — not the day-of-year climatology in flow_stats)", "spring_flow.json.gz", "point"),
     ("usgs_spring_measurements", "registered springs USGS has measured on a visit (field discharge measurements 1894 on — a visit's reading, not the gauged springs' daily record)", "usgs_spring_measurements.json.gz", "USGS county field, else point"),
     ("subsidence_gnss", "GNSS monuments with a measured subsidence rate", "subsidence.json", "point"),

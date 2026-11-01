@@ -2375,6 +2375,129 @@ settle all three:
 
 Recommended, not done here: for Ethan, with the round-7 account.
 
+## Round 7, step 63: the last two USGS statistics, computed (2026-11-01)
+
+**Why.** WaterServices' statistics service was the repository's last WaterServices call: `build_flow_stats.py` and the
+gauge conditions' percentiles read it. USGS retires it in the first quarter of 2027. The Water Data Statistics API that
+replaces it computes over a site's whole approved record and publishes no statistics period, while the service's period
+starts once a dam closed at a regulated river (round 6, step 52). So the statistics are now computed from USGS's daily
+values by the service's own method, over its periods.
+
+**The method** (`platform/bulk/build_usgs_doy_stats.py` → `data/water/usgs_doy_stats.json.gz`, 566 sites, 4.6 MB):
+- *The values.* Every daily mean of discharge (00060, statistic 00003) at the sites in `usgs_statistics_periods.json`,
+  from the Water Data OGC API's daily collection: 562 sites in 2,799 s, about 5 s a site, none failed. They are cached
+  under `data/water/raw/usgs_daily/` (git-ignored, 54 MB).
+- *Which values.* Approved values only, from the period's first water year, grouped by month and day (29 February is
+  its own day), by water year.
+- *One series per site:* the one with the most approved days in the period.
+  - Counted over the whole record, a discontinued series can win. At 07342470 the 1979–1991 series has 4,382 approved
+    days against the current one's 2,961, and the period starts in 2018.
+  - Four sites hold more than one series in the period. At three, the rule picks the service's. At the GBRA Calhoun
+    Canal near Long Mott (08188590), three velocity-meter series run side by side and the service used the left
+    meter's. The builder names it: it reproduces all 1,824 of the service's figures there, against 359 for the series
+    with the most approved days.
+- *The statistics.*
+  - Percentiles at the Weibull rank p(n+1), read between ranks, and published only where the rank falls inside the
+    record (a 5th needs 19 years, a 10th 9, a 25th 3).
+  - The mean, the minimum and maximum with their water years (a tie goes to the earliest), and the count of years.
+- *USGS's rounding:* two decimals under 1 cfs, two significant figures under 100, three from 100 up. The binary value
+  is rounded as computed; of the rules tried, that settles the most half-ties the service's way.
+- *Three sites are left out*, each named in the store's meta: the new API holds no approved daily mean in their
+  periods.
+  - 08105872 (Brushy Creek at Cedar Park) holds daily means only from 2026-07-16, and 08061480 (Squabble Creek near
+    Rockwall) from 2026-07-04. The service's statistics stood on 12 and 9 years.
+  - 08097000 (Cow Bayou near Mooreville, 1958–1976) holds none.
+  - The Statistics API holds no daily-mean statistics for them either, only 08105872's daily maximum and minimum.
+  - None is a flow gauge or a spring in the current stores, so no line read them. A yearly rebuild picks them up if USGS
+    fills them in.
+
+**The periods.** Five gauges new to the flow set in round 6 (07344210, 08020450, 08061551, 08074000, 08106350) had no
+period: `usgs_statistics_periods.json` was built from September's flow statistics, which lacked them.
+- `build_usgs_statistics_periods.py --conditions` takes theirs from the last conditions build on the service's tables
+  (2026-10-31): each table's first and last year and its series. It refuses a conditions store on computed tables.
+- The 564 earlier periods are unchanged.
+- Buffalo Bayou at Houston (08074000) runs from 1988 to 2023 on the service's tables. That end is where approval
+  stands (to 2023-05-26), not a period end, so only the first year is used.
+- At its next build by hand, `build_gauges.py` counts these five gauges' annual means from their periods.
+
+**Against WaterServices' tables** (`platform/qa/usgs_doy_compare.py`, run before either store was rebuilt):
+- *The 366-day tables* at all 545 gauges, as the service gave them on 2026-10-31, hold 1,285,474 figures (5th to 95th
+  percentiles and the mean).
+  - 1,249,645 (97.2%) are equal.
+  - 35,775 lie one unit in the last place. Each is a half at the rounding place (35.5 published as 35 or as 36), which
+    the service settles by digits it holds and does not publish.
+  - 40 are on days that stand on one more approved year here, and 14 on two days that stand on one fewer.
+  - None differs otherwise.
+- *The years behind each day*:
+  - The same at 199,423 of 199,467 site-days.
+  - One more here at 42: a year approved since.
+  - One fewer at 2: a day at the edge of a gap in the record, which the service counted and the daily collection does
+    not hold (08088000 on 6 April, 08158860 on 27 July).
+- *The first runs found two faults*, both fixed above. Before the series rule counted the period and the canal's series
+  was named, 1,447 figures differed at 08188590 and three gauges had no table.
+- *The summaries* in `flow_stats.json`, as the service gave them on 2026-09-16, at 561 sites. The first year of the
+  span agrees at all 561, and the record low at all 561. Every other difference has one of five causes, each named in
+  the comparison's output:
+  - *309 record-low years: ties.* The record low, mostly no flow, was reached in more than one water year. The service
+    picks one by digits it does not publish; the store takes the earliest.
+  - *132 figures: the service itself moved* between its readings of 2026-09-16 and 2026-10-31. Its own October tables
+    give the computed figure: 58 highest medians, 22 lowest, 8 dry-year medians, 22 and 21 counts of zero-median and
+    zero-tenth days. Comfort's (08167000) last year, 2026 in September and 2025 in October, is the 132nd.
+  - *15 last years one later:* a water year approved since.
+  - *2 zero-day counts* (08087300, 08158600): on three days the tenth percentile is 0.01 here and 0.00 at the service,
+    one unit in the last place.
+  - *4 figures at two springs*, which have no table in the conditions reading: Hueco Springs (08168000) and Jacob's Well
+    (08170990). The frozen spring-flow copy (2026-09-22) gives the service's figures exactly.
+    - Hueco's 29 August median was 12.0 over 23 approved years then, and is 14.0 over 24 now.
+    - Jacob's Well's 12 June median was 6.91 over 21 years then (6.9 at the service). It is 5.2 over 22 now, because
+      2026's value of 1.3 cfs has been approved since.
+  - Nothing is unexplained.
+
+**The switch.**
+- *`build_flow_stats.py --build`* reads the computed store (flow-stats-2): 566 sites, 551 streams and 15 springs.
+  - Names and positions come from the gauge store and the spring-flow store. Six sites neither lists any longer (gauges
+    discontinued since) keep the previous build's, counted in `positions_carried`.
+  - Its statistics and site-service calls and its RDB parser are gone.
+  - Austin's clause is unchanged but for one figure: 2,120 cfs around June 11, against the service's 2,130.
+- *`build_gauge_conditions.py`* sets each gauge's latest day against the computed tables (`doy_tables`). Without the
+  store the build fails, and the stores on disk are kept.
+  - Gone: the statistics-service call, its RDB parser, the table reader, and the carry-forward for a service that does
+    not answer.
+  - Rebuilt from the 2026-10-31 daily pull (`--no-download`), so that only the tables changed.
+  - 510 gauges classed, 51, 108, 308 and 43 by class, exactly as on the service's tables. No gauge's class, bounds or
+    5th and 95th marks moved.
+  - 78 latest-day percentile figures moved one unit in the last place, at 63 gauges.
+  - The 30-day typical figure moved at 157 gauges, by a median 0.085% and at most 1.12%. The days below the 10th moved
+    at one gauge.
+- *The lines say what the figures are.*
+  - The gauge line: "day-of-year discharge statistics computed from USGS's approved daily flows for the gauge".
+  - The conditions clause: "the percentiles of USGS's approved daily means for 29 October over 40 years", cited as
+    "(USGS daily values, read …; day-of-year statistics computed from its approved daily means)".
+  - A day without a 10th percentile says that too few years stand behind it.
+- *The frozen copy.* `platform/etl/frozen/flow_stats.json` freezes September's flow statistics, because the frozen
+  conditions copy's series are theirs.
+
+**Nothing in the repository calls WaterServices.** `waterservices.usgs.gov` appears only as history:
+- `build_usgs_statistics_periods.py`'s check that a source was the service's;
+- a test fixture's source address;
+- the docstrings and pages that say what was read before.
+
+**Left for Ethan.** The computed store also holds the 20th, 80th and 90th percentiles, which the service never published
+for these sites. So the gauge conditions could now assign WaterWatch's top class, "much above normal" above the 90th,
+and count the window's days above the 90th. Neither is switched on, so a class still means what it meant.
+
+**Bookkeeping.**
+- *freshness:* `usgs_doy_stats.json.gz`, rechecked yearly; `flow_stats.json`'s source.
+- *gaps:* the new store; the conditions row's words.
+- *data-rights:* two rows.
+- *RUN.md, the QA README, water-coverage and water-evidence.*
+- *Regenerated:* the freshness, gaps, county-coverage and site-fields pages. The gaps page carries the three gitignored
+  overlays from the last full build, and its earthquake count catches up with step 62's rebuild (41,441 → 41,484).
+- *County coverage:* the flow-statistics row holds 563 sites, in 179 counties as before. Rockwall loses its only one
+  (Squabble Creek, above).
+- *Golden rows:* none reads these stores; `goldenparcels.py --check` holds 136 rows as checked.
+- *The check-in's by-hand list* says the conditions build reads the committed store.
+
 ## Round 7, step 64: the request queue as sent, and an Access reader for the QA (2026-11-01)
 
 **The queue says what went.** The send logs record 33 district letters sent on 2026-10-31, but
@@ -2522,8 +2645,8 @@ go into `data/water/raw/` on Ethan's computer instead.
   a ring's edge. FracFocus's costs nothing at its next build; the wellbore store's changes its unit for six modules.
 - **TCEQ's reclaimed-water request** (round 6, step 55): sent 2026-10-31; the reply is due 2026-11-17. A list goes in
   with `import_reclaimed_auth.py`; the volume reports and production facilities, if sent, are read by hand first.
-- **USGS's statistics service** (round 6, step 52): `build_flow_stats.py` and gauge_conditions' percentiles move to the
-  Statistics API by 2027-01-15, or sooner if it publishes the statistics period.
+- **USGS's statistics service**: done in round 7, step 63 (above). Nothing calls WaterServices. Left for Ethan: whether
+  the gauge conditions use the computed 90th percentile for WaterWatch's top class.
 - **The lens's demand part** holds FracFocus's jobs now; it is thin on the forward look until RRC's permits and spud
   dates are built, and says so in its own not-held line.
 

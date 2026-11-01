@@ -43,7 +43,7 @@ datasets:
   gauges:                {state: NOT_APPLICABLE, why: "USGS gauges sit on streams worth gauging; absence is the absence of a gauged stream, not of data"}
   flood_gauges:          {state: NOT_APPLICABLE, why: "NWS publishes stages only where it forecasts a stage"}
   flow_sites:            {state: NOT_APPLICABLE, why: "day-of-year statistics need a long record; sites without one are not gauged long enough, which the gauge row already says"}
-  gauge_conditions:      {state: NOT_APPLICABLE, why: "the gauge store's 545 flow sites (active stream gauges with a complete water year of daily flow), 513 of them with a daily mean since the water year began on 2026-10-01 and 510 classed against USGS's percentiles for the date; a county without one has no such gauge, which the gauges row already says — the class is a reading of the day against the site's own record, not coverage of the county"}
+  gauge_conditions:      {state: NOT_APPLICABLE, why: "the gauge store's 545 flow sites (active stream gauges with a complete water year of daily flow), 513 of them with a daily mean since the water year began on 2026-10-01 and 510 classed against the day-of-year percentiles of USGS's approved daily means for the date (computed since round 7, step 63); a county without one has no such gauge, which the gauges row already says — the class is a reading of the day against the site's own record, not coverage of the county"}
   usgs_spring_measurements: {state: NOT_APPLICABLE, why: "USGS measured the springs it visited: 1,124 of the 2,149 Texas spring sites it registers carry at least one field discharge measurement (11,528 readings 1894–2026, 85 counties; 896 sites a single visit, 38 with ten or more, 18 with a reading since 2020). A county without one has no registered spring USGS ever measured — the register (springs.json) is the 254-county layer and already says where the springs are; the readings behind USGS's fifteen daily records are in this store too, kept apart from spring_flow.json.gz."}
   spring_flow_sites:     {state: NOT_APPLICABLE, why: "USGS publishes a daily discharge series at the 15 Texas spring sites it gauges, plus two spring records it files as stream sites (San Marcos Springs; Las Moras below its pool) — 17 records in 10 counties, Comal Springs since 1927; the other 2,134 registered springs are points without a gauge, which the springs row already says. Four more spring sites hold daily temperature, conductance or pH and no discharge, and are listed as such in the store."}
   desal_plants:          {state: NOT_APPLICABLE, why: "59 plants exist in Texas and the other 211 counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement."}
@@ -1461,6 +1461,14 @@ stores_without_a_coverage_row:
       reads it: build_gauges.py counts a gauge's annual means from the period's first water year, as the service
       did, because the Water Data Statistics API that replaces the service publishes no period. The gauges row
       reports what gauges.json holds.
+  usgs_doy_stats.json.gz:
+    state: NOT_APPLICABLE
+    why: >
+      The day-of-year statistics behind the flow_sites and gauge_conditions rows, computed from USGS's approved daily
+      means over each site's statistics period by the method of WaterServices' statistics service, which USGS
+      retires in 2027 (build_usgs_doy_stats.py; round 7, step 63). No row reads it directly: build_flow_stats.py
+      summarises it into flow_stats.json and build_gauge_conditions.py sets each gauge's latest day against it, and
+      those rows report what their stores hold.
   rrc_api_locations.json:
     state: NOT_APPLICABLE
     why: >

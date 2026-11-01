@@ -463,7 +463,7 @@ stores:
     recheck_days: 90
     builder: "python3 platform/bulk/build_usgs_spring_measurements.py"
   gauge_conditions.json.gz:
-    source: "USGS Water Data OGC API daily and latest-daily collections (every Texas daily mean discharge since the water year began) with the legacy NWIS daily-statistics service's day-of-year percentiles for the gauge store's flow sites; the percentiles move to the Water Data Statistics API by 2027-01-15, and a build the service does not answer carries the previous build's tables and says so"
+    source: "USGS Water Data OGC API daily and latest-daily collections (every Texas daily mean discharge since the water year began), set against the day-of-year percentiles in usgs_doy_stats.json.gz: computed from the same collection's approved daily means by the method of WaterServices' statistics service, which they replace (round 7, step 63). A build without that store fails and keeps the stores on disk"
     source_cadence: "a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October"
     basis: observed
     recheck_days: 7
@@ -475,19 +475,24 @@ stores:
     recheck_days: 7
     builder: "python3 platform/bulk/build_gauge_conditions.py"
   flow_stats.json:
-    source: USGS daily statistics service
-    source_cadence: "recomputed as the period of record grows"
+    source: "the per-site summaries of usgs_doy_stats.json.gz: day-of-year statistics of USGS's approved daily mean discharge over each site's statistics period"
+    source_cadence: "with usgs_doy_stats.json.gz, as approved years are added to the record"
     basis: observed
     recheck_days: 365
-    builder: "python3 platform/bulk/build_flow_stats.py"
+    builder: "python3 platform/bulk/build_flow_stats.py --build"
     note: >-
-      Still read from the legacy statistics service (waterservices.usgs.gov),
-      which USGS retires in 2027. It moves to the Water Data Statistics API by
-      2027-01-15, or sooner if that API publishes the statistics period: the
-      service computes a site's day-of-year statistics over USGS's statistics
-      period, which starts once a dam closed at a regulated river, and the API
-      computes over the whole approved record and publishes no period (round 6,
-      step 52).
+      Read from WaterServices' statistics service until round 7, which USGS
+      retires in 2027. Since step 63 it is built from usgs_doy_stats.json.gz,
+      computed by that service's method over its statistics periods and checked
+      against its tables, so the regulated rivers keep their post-dam periods;
+      the Water Data Statistics API computes over the whole approved record and
+      publishes no period (round 6, step 52). Rebuild it after that store.
+  usgs_doy_stats.json.gz:
+    source: "USGS Water Data OGC API daily collection: the approved daily means of discharge at the 564 sites in usgs_statistics_periods.json, from each site's first statistics water year, with day-of-year percentiles, means, minima and maxima computed by the method of WaterServices' statistics service (round 7, step 63)"
+    source_cadence: "USGS approves a water year's daily values in the months after it ends on 30 September, so the tables gain a year once a year"
+    basis: observed
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_usgs_doy_stats.py (delete data/water/raw/usgs_daily/ first, so every site is fetched again)"
   usgs_statistics_periods.json:
     source: "USGS's statistics period per Texas gauge and spring, as the legacy statistics service gave it to build_flow_stats.py on 2026-09-16 (read from flow_stats.json)"
     one_off: true

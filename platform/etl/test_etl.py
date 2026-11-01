@@ -8709,7 +8709,7 @@ if os.path.exists(_gg.PATH):
     check(_gm.get("sites", 0) >= 700 and _gm.get("with_flow", 0) >= 500, f"the committed file holds the state's active gauges with flow records ({_gm.get('sites')}, {_gm.get('with_flow')})")
 
 # ---------------------------------------------------------------- USGS's Water Data APIs (round 6, step 52): the client's rules, the statistics periods, a carried table
-print("usgs_waterdata / build_usgs_statistics_periods / build_gauge_conditions: the Water Data APIs, USGS's statistics periods, tables carried when the retiring service fails")
+print("usgs_waterdata / build_usgs_statistics_periods / build_usgs_doy_stats / build_gauge_conditions: the Water Data APIs, USGS's statistics periods, the day-of-year statistics computed from the daily values")
 import usgs_waterdata as _uwd                                        # noqa: E402
 import urllib.error as _uerr                                         # noqa: E402
 class _UResp:
@@ -8781,6 +8781,23 @@ try:
     _bsp2 = False
 except SystemExit:
     _bsp2 = True
+with _gz.open(os.path.join(_UPT, "gc.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"built": "2026-10-31", "percentiles": "read from the statistics service", "percentiles_read": "2026-10-31"},
+               "sites": [{"no": "07228000", "percentile_series": {"begin": 1990, "end": 2026, "series_kept": "X"}},
+                         {"no": "08074000", "percentile_series": {"begin": 1988, "end": 2023, "series_kept": "134419", "series_at_site": 1}},
+                         {"no": "9", "percentile_series": None}]}, fh)
+_bspc = _bsp.build(os.path.join(_UPT, "fs.json"), os.path.join(_UPT, "periods3.json"), os.path.join(_UPT, "gc.json.gz"))
+_bspcs = json.load(open(os.path.join(_UPT, "periods3.json"), encoding="utf-8"))["sites"]
+with _gz.open(os.path.join(_UPT, "gc2.json.gz"), "wt", encoding="utf-8") as fh:
+    json.dump({"meta": {"percentiles": "computed 2026-11-01 from USGS's approved daily means"}, "sites": []}, fh)
+try:
+    _bsp.build(os.path.join(_UPT, "fs.json"), os.path.join(_UPT, "periods4.json"), os.path.join(_UPT, "gc2.json.gz"))
+    _bsp3 = False
+except SystemExit:
+    _bsp3 = True
+check(_bspcs["07228000"]["from_wy"] == 1965 and _bspcs["08074000"] == {"from_wy": 1988, "to_wy": 2023, "series": "134419", "years_typical": None, "kind": "stream"} and set(_bspcs) == {"07228000", "08074000"}
+      and _bspc["added_from_conditions"]["sites"] == ["08074000"] and _bspc["added_from_conditions"]["service_read"] == "2026-10-31" and _bsp3,
+      "a gauge the flow statistics lack takes its period from a conditions store whose tables the service gave (round 7, step 63), a site the flow statistics hold keeps theirs, and a conditions store on computed tables is refused")
 check(_bspm["sites"] == 1 and _bsps == {"07228000": {"from_wy": 1965, "to_wy": 2026, "series": "131785", "years_typical": 61, "kind": "stream"}} and _bspm["service_read"] == "2026-09-16" and _bsp2
       and _bg.statistics_periods(os.path.join(_UPT, "periods.json")) == {"07228000": 1965} and _bg.statistics_periods(os.path.join(_UPT, "none.json")) == {},
       "the statistics periods are kept as the retiring service gave them, and only from a store it built (one built on the Statistics API is refused: its periods are whole records)")
@@ -8789,19 +8806,61 @@ _IVp = {"07228000": {"data": [{"parameter_code": "00060", "parent_statistic_id":
 check(_bg.summarize_annual(_IVp, periods={"07228000": 1965})["07228000"]["years"] == 2 and _bg.summarize_annual(_IVp)["07228000"]["years"] == 3,
       "a water year before the site's statistics period (Lake Meredith closed in 1965) is not counted, as the retiring service did not count it")
 import build_gauge_conditions as _bgc52                              # noqa: E402
-_GCT = tempfile.mkdtemp()
-with _gz.open(os.path.join(_GCT, "gauge_conditions.json.gz"), "wt", encoding="utf-8") as fh:
-    json.dump({"meta": {"retrieved": "2026-10-30"}, "sites": [{"no": "08167000", "percentile_series": {"series_kept": "136393", "series_at_site": 1}}, {"no": "2", "percentile_series": None}]}, fh)
-with _gz.open(os.path.join(_GCT, "gauge_conditions_rows.json.gz"), "wt", encoding="utf-8") as fh:
-    json.dump({"sites": [{"no": "08167000", "percentiles_by_day": {"07-16": {"p10": 3.3, "p50": 83.0}}}, {"no": "2", "percentiles_by_day": None}]}, fh)
-_gct52 = _bgc52.carried_tables(os.path.join(_GCT, "gauge_conditions_rows.json.gz"))
+import build_usgs_doy_stats as _bud63                                # noqa: E402
+# Round 7, step 63: the day-of-year statistics computed from USGS's daily values by WaterServices' own method, which the
+# gauge conditions and the flow statistics read in place of the retiring service.
+check(_bud63.weibull(list(range(1, 20)), 5) == 1 and _bud63.weibull(list(range(1, 19)), 5) is None and _bud63.weibull(list(range(1, 10)), 10) == 1
+      and _bud63.weibull(list(range(1, 9)), 10) is None and _bud63.weibull([10.0, 20.0, 30.0], 25) == 10.0 and _bud63.weibull([10.0, 20.0], 25) is None
+      and _bud63.weibull([10.0, 20.0, 30.0, 40.0], 50) == 25.0 and _bud63.weibull(list(range(1, 20)), 95) == 19
+      and [_bud63.usgs_round(x) for x in (0.333, 0.004, 0.005, 1.6667, 35.5, 46.5, 99.96, 121.5, 1234.5, 6450.2, -1.234, 0)] == [0.33, 0.0, 0.01, 1.7, 36.0, 46.0, 100.0, 122.0, 1230.0, 6450.0, -1.2, 0.0]
+      and _bud63.usgs_round(None) is None,
+      "weibull: the p-th percentile at rank p(n+1), read between ranks, none where the rank falls outside 1..n (a 5th needs 19 years, a 10th 9, a 25th 3); "
+      "USGS's rounding as WaterServices published it: two decimals under 1 cfs, two figures under 100, three from 100, the binary value rounded as computed")
+_T63 = tempfile.mkdtemp()
+_rows63 = ([("A", "1999-10-01", "5.0", "A"),                         # water year 2000: before the statistics period, left out
+            ("A", "2000-10-01", "1.0", "A"), ("A", "2001-10-01", "3.0", "A"), ("A", "2002-10-01", "1.0", "A"),
+            ("A", "2003-10-01", "9.0", "P"),                         # provisional: left out
+            ("A", "2001-01-15", "2.0", "A"), ("A", "2002-01-15", "2.0", "A"), ("A", "2004-02-29", "7.0", "A")]
+           + [("B", f"2020-01-{_d:02d}", "4.0", "P") for _d in range(1, 11)] + [("B", "2020-02-01", "4.0", "A")]
+           + [("C", f"1960-03-{_d:02d}", "8.0", "A") for _d in range(1, 21)])   # a discontinued series: more approved days, none in the period
+with _gz.open(os.path.join(_T63, "1.csv.gz"), "wt", encoding="utf-8", newline="") as fh:
+    csv.writer(fh).writerows(_rows63)
+_s63 = _bud63.site_stats(os.path.join(_T63, "1.csv.gz"), 2001)
+_d63 = {md: dict(zip(_bud63.FIELDS, v)) for md, v in _s63["days"].items()}
+check(_s63["series"] == "A" and _s63["series_at_site"] == 3 and _s63["approved_days"] == 6 and _s63["approved_through"] == "2004-02-29"
+      and set(_d63) == {"10-01", "01-15", "02-29"}
+      and _d63["10-01"] == {"years": 3, "begin_wy": 2001, "end_wy": 2003, "mean": 1.7, "min": 1.0, "min_wy": 2001, "max": 3.0, "max_wy": 2002,
+                            "p05": None, "p10": None, "p20": None, "p25": 1.0, "p50": 1.0, "p75": 3.0, "p80": None, "p90": None, "p95": None}
+      and _d63["01-15"]["min_wy"] == _d63["01-15"]["max_wy"] == 2001 and _d63["01-15"]["p50"] == 2.0 and _d63["01-15"]["p25"] is None
+      and _d63["02-29"]["years"] == 1 and _d63["02-29"]["p50"] == 7.0 and _bud63.site_stats(os.path.join(_T63, "1.csv.gz"), 2030) is None
+      and _s63["series_in_period"] == 2 and _s63["series_preferred"] is False
+      and _bud63.site_stats(os.path.join(_T63, "1.csv.gz"), 2001, "B")["series"] == "B" and _bud63.site_stats(os.path.join(_T63, "1.csv.gz"), 2001, "B")["series_preferred"] is True
+      and _bud63.site_stats(os.path.join(_T63, "1.csv.gz"), 2001, "C")["series"] == "A" and _bud63.site_stats(os.path.join(_T63, "1.csv.gz"), 2001, "Z")["series"] == "A",
+      "site_stats: approved daily means only, from the period's first water year, October counted in the next water year, 29 February its own day; the series with the most approved days IN THE PERIOD kept (not the most days, nor a discontinued series' older approved days); a tied minimum or maximum goes to the earliest water year; a period after the record holds nothing; a named series is kept where it holds days in the period, else the rule")
+_raw63 = _bud63.RAW
 try:
-    _bgc52.carried_tables(os.path.join(_GCT, "none_rows.json.gz"))
-    _gcn52 = False
-except RuntimeError:
-    _gcn52 = True
-check(_gct52 == ({"08167000": {"07-16": {"p10": 3.3, "p50": 83.0}}}, {"08167000": {"series_kept": "136393", "series_at_site": 1}}, "2026-10-30") and _gcn52,
-      "when the retiring statistics service does not answer, the last build's tables are carried forward with the date they were read; with none held the build fails")
+    _bud63.RAW = _T63
+    try:
+        _bud63.build({"2": {"from_wy": 2001}, "3": {"from_wy": 2001}}, os.path.join(_T63, "out.json.gz"))
+        _bb63 = False
+    except SystemExit:
+        _bb63 = not os.path.exists(os.path.join(_T63, "out.json.gz"))
+    _st63 = _bud63.build({"1": {"from_wy": 2001, "kind": "stream"}}, os.path.join(_T63, "doy.json.gz"))
+finally:
+    _bud63.RAW = _raw63
+_t63, _m63, _b63 = _bgc52.doy_tables(["1", "9"], os.path.join(_T63, "doy.json.gz"))
+try:
+    _bgc52.doy_tables(["1"], os.path.join(_T63, "none.json.gz"))
+    _gcn63 = False
+except FileNotFoundError:
+    _gcn63 = True
+check(set(_t63) == {"1"} and _t63["1"]["10-01"] == {"p05": None, "p10": None, "p25": 1.0, "p50": 1.0, "p75": 3.0, "p95": None, "mean": 1.7, "years": 3}
+      and _m63["1"] == {"series_at_site": 3, "series_kept": "A", "begin": 2001, "end": 2004, "approved_through": "2004-02-29"} and _b63 == _st63["meta"]["built"]
+      and _bb63 and _st63["meta"]["sites"] == 1 and _st63["sites"]["1"]["kind"] == "stream" and _gcn63
+      and _bud63.why_missing(os.path.join(_T63, "1.csv.gz"), 2030) == "39 daily means 1960-03-01 to 2020-02-01, 28 approved, 0 of them from water year 2030 on"
+      and _bud63.why_missing(os.path.join(_T63, "none.csv.gz"), 2001) == "not fetched",
+      "doy_tables: the gauge conditions read the computed tables' six percentiles, the mean and the years (the 20th, 80th and 90th are not carried), the series and span and the date computed; "
+      "a statistics build with more than a tenth of its sites uncached fails and writes nothing, and without the computed store the conditions build fails")
 try:
     _bgc52._page(b"<html>Error report</html>")
     _gcp52 = False
@@ -11339,7 +11398,7 @@ if os.path.exists(_dlh):
           == "2 field measurements 1960-01-01 to 1961-01-01 (2 years); the latest 4 cfs on 1961-01-01 (rated poor by USGS, by acoustic Doppler current profiler); the median reading 4 cfs; the lowest 4 cfs (1960-01-01) and the highest 4 cfs (1961-01-01); 1 published value outside any spring's range (50,000 cfs on 1962-01-01) kept as USGS prints it and left out of these statistics",
           "  describe on synthetic summaries: a no-flow latest under its procedure, a single visit with USGS's rating, a single visit of no flow, a flagged value named beside the statistics it is left out of")
 
-    # Batch 33: current conditions at every gauge the gauge line names — the latest daily mean against USGS's day-of-year percentiles, the last thirty days, the water year so far.
+    # Batch 33: current conditions at every gauge the gauge line names — the latest daily mean against the day-of-year percentiles of USGS's approved daily means, the last thirty days, the water year so far.
     import gzip as _gz33
     import gaugeconditions as _gcd
     import build_gauge_conditions as _bgc
@@ -11351,7 +11410,7 @@ if os.path.exists(_dlh):
     _gcby = {x["no"]: x for x in _gcS}
     _gcc = _gcm["counts"]
     _gcflow = {g["no"] for g in json.load(open(_frozen("gauges.json"), encoding="utf-8"))["gauges"] if g.get("flow")}      # the gauge store the frozen copy was built on
-    _gcfs = json.load(open(os.path.join(_REPO, "data", "water", "flow_stats.json"), encoding="utf-8"))["sites"]
+    _gcfs = json.load(open(_frozen("flow_stats.json"), encoding="utf-8"))["sites"]      # the flow statistics the frozen conditions copy was built beside (WaterServices', read 2026-09-16)
     check(_gcc["gauges"] == len(_gcS) == len(_gcR) == 549 and {x["no"] for x in _gcS} == _gcflow and [x["no"] for x in _gcS] == sorted(_gcflow) and [x["no"] for x in _gcR] == [x["no"] for x in _gcS]
           and _gcc["with_a_daily_value_this_water_year"] == sum(1 for x in _gcS if x["latest"]) == 512 and _gcc["latest_within_7_days"] == sum(1 for x in _gcS if x["latest"] and x["latest"]["days_before_retrieval"] <= 7) == 510
           and _gcc["with_a_percentile_table"] == sum(1 for x in _gcS if x["percentile_series"]) == 549 and _gcc["classed"] == sum(1 for x in _gcS if x["latest"] and x["latest"].get("class")) == 509
@@ -11379,19 +11438,19 @@ if os.path.exists(_dlh):
           "  the Guadalupe at Kerrville: 85.2 cfs on 2026-10-29, normal for the date between the 25th (35) and 75th (113) percentiles over 40 years, the 29 days since the water year began averaging 79.1 against 64.5 for the same dates' medians, the water year's 29 days peaking at 387 cfs on 1 October; the Colorado at Austin 287 cfs, normal, 128 years behind the day (re-read at USGS NWIS on 2026-10-30, daily values and day-of-year statistics)")
     _gcrd = _gcm.get("retrieved") or "undated"
     _gckc = _gcd.clause("08166200")
-    check(_gckc.startswith("; the latest daily mean at the gauge 85.2 cfs on 29 October 2026 (provisional): normal for the date by USGS WaterWatch's classes — between the 25th (35 cfs) and 75th (113 cfs) percentiles, the median for the date 73 cfs (USGS's percentiles for 29 October over 40 years); the 29 days to 29 October averaged 79.1 cfs against 64.5 cfs for the same dates' medians; 0 of 29 below the date's 10th percentile; the water year since 1 October 2026 (29 of 29 days with a value) averaged 79.1 cfs, lowest 30.5 cfs (18 October 2026) and highest 387 cfs (1 October 2026) — the measured flow at the gauge on those days, provisional values open to USGS's revision, a class against the site's own record and not a forecast, and not water available to this parcel")
-          and _gckc.endswith(f"(USGS daily values and day-of-year statistics, read {_gcrd})")
+    check(_gckc.startswith("; the latest daily mean at the gauge 85.2 cfs on 29 October 2026 (provisional): normal for the date by USGS WaterWatch's classes — between the 25th (35 cfs) and 75th (113 cfs) percentiles, the median for the date 73 cfs (the percentiles of USGS's approved daily means for 29 October over 40 years); the 29 days to 29 October averaged 79.1 cfs against 64.5 cfs for the same dates' medians; 0 of 29 below the date's 10th percentile; the water year since 1 October 2026 (29 of 29 days with a value) averaged 79.1 cfs, lowest 30.5 cfs (18 October 2026) and highest 387 cfs (1 October 2026) — the measured flow at the gauge on those days, provisional values open to USGS's revision, a class against the site's own record and not a forecast, and not water available to this parcel")
+          and _gckc.endswith(f"(USGS daily values, read {_gcrd}; day-of-year statistics computed from its approved daily means)")
           and _gcd.clause(next(x["no"] for x in _gcS if not x["latest"])).startswith("; no daily mean published at this gauge since the water year began on 1 October 2026 — its last daily value ")
           and "much below normal for the date by USGS WaterWatch's classes — below the 10th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("class") == "much below normal" and not x["latest"].get("below_p05")))
           and "much below normal for the date by USGS WaterWatch's classes — below the 5th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("below_p05")))
-          and "(no 10th percentile is published for the date, so 'much below normal' cannot be told apart) — below the 25th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("p10_unpublished")))
+          and "(no 10th percentile for the date: too few years stand behind it, so 'much below normal' cannot be told apart) — below the 25th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("p10_unpublished")))
           and "above normal for the date by USGS WaterWatch's classes — above the 75th percentile (" in _gcd.clause(next(x["no"] for x in _gcS if x["latest"] and x["latest"].get("class") == "above normal" and not x["latest"].get("above_p95")))
           and _gcd.clause("00000000") == "" and _gcd.clause(None) == "",
-          "  the clause: Kerrville's latest day, class, percentiles, 30-day and water-year figures in the line's words; a silent gauge's last value; a much-below-normal day under the 10th, and one under the 5th; a day whose 10th percentile USGS never published says so; above normal above the 75th; an unknown site is silent")
+          "  the clause: Kerrville's latest day, class, percentiles, 30-day and water-year figures in the line's words; a silent gauge's last value; a much-below-normal day under the 10th, and one under the 5th; a day without a 10th percentile (too few years behind it) says so; above normal above the 75th; an unknown site is silent")
     _gcgl = _slg.LINES["gauge"]({"location.lat": 30.05, "location.lon": -99.15, "parcel.stream_name": "Guadalupe River"}) or ""
-    check("day-of-year discharge statistics for the gauge" in _gcgl and _gcgl.index("day-of-year discharge statistics") < _gcgl.index("; the latest daily mean at the gauge 85.2 cfs on 29 October 2026") < _gcgl.index("(USGS Water Data, read ") < _gcgl.index("NWS flood stages"),
+    check("day-of-year discharge statistics computed from USGS's approved daily flows for the gauge" in _gcgl and _gcgl.index("day-of-year discharge statistics") < _gcgl.index("; the latest daily mean at the gauge 85.2 cfs on 29 October 2026") < _gcgl.index("(USGS Water Data, read ") < _gcgl.index("NWS flood stages"),
           "  the gauge line: the latest day follows the day-of-year statistics and precedes the line's own source note and the NWS stages")
-    # Batch 33 fixtures: WaterWatch's classes at the boundaries and with an unpublished 10th, the percentile table's series choice, a daily fold with a repeated date and a second series, a refused unit, the summary on synthetic days.
+    # Batch 33 fixtures: WaterWatch's classes at the boundaries and with an unpublished 10th, a daily fold with a repeated date and a second series, a refused unit, the summary on synthetic days.
     _gcday = {"p05": 1.0, "p10": 2.0, "p25": 4.0, "p50": 6.0, "p75": 8.0, "p95": 20.0}
     check([(_bgc.classify(v, _gcday)["class"], _bgc.classify(v, _gcday)["between"]) for v in (0.5, 1.99, 2.0, 3.9, 4.0, 8.0, 8.01, 25.0)]
           == [("much below normal", [None, "p10"]), ("much below normal", [None, "p10"]), ("below normal", ["p10", "p25"]), ("below normal", ["p10", "p25"]), ("normal", ["p25", "p75"]), ("normal", ["p25", "p75"]), ("above normal", ["p75", None]), ("above normal", ["p75", None])]
@@ -11399,15 +11458,6 @@ if os.path.exists(_dlh):
           and _bgc.classify(3.0, {"p25": 4.0, "p75": 8.0}) == {"p10_unpublished": True, "class": "below normal", "between": [None, "p25"]} and _bgc.classify(5.0, {"p25": 4.0, "p75": 8.0})["class"] == "normal"
           and _bgc.classify(5.0, {"p10": 2.0, "p75": 8.0})["class"] is None and "not both published" in _bgc.classify(5.0, {})["why"],
           "classify: WaterWatch's boundaries (under the 10th, to under the 25th, to the 75th, beyond), the 5th and 95th marked where passed, a day without a published 10th classed 'below normal' and marked, a day without the 25th or 75th unclassed")
-    def _gcrow(ts, m, d, p50, p10="", count="50", end="2026", p05=""):
-        return {"agency_cd": "USGS", "site_no": "1", "parameter_cd": "00060", "ts_id": ts, "month_nu": m, "day_nu": d, "begin_yr": "1970", "end_yr": end, "count_nu": count, "mean_va": str(float(p50) + 1), "p05_va": p05, "p10_va": p10, "p25_va": "", "p50_va": p50, "p75_va": "", "p95_va": ""}
-    _gcrows = [_gcrow("A", "1", "1", "10", "3"), _gcrow("A", "1", "2", "11"), _gcrow("A", "12", "31", "12", end="2020"), _gcrow("B", "2", "29", "5", end="2026"), _gcrow("B", "3", "1", "6", end="2026"),
-               {**_gcrow("C", "1", "1", "99"), "parameter_cd": "00065"}]
-    _gct, _gctm = _bgc.percentile_table(_gcrows)
-    _gct2, _gctm2 = _bgc.percentile_table(_gcrows, "B")
-    check(_gctm == {"series_at_site": 2, "series_kept": "A", "begin": 1970, "end": 2026} and set(_gct) == {"01-01", "01-02", "12-31"} and _gct["01-01"] == {"p05": None, "p10": 3.0, "p25": None, "p50": 10.0, "p75": None, "p95": None, "mean": 11.0, "years": 50}
-          and _gctm2["series_kept"] == "B" and set(_gct2) == {"02-29", "03-01"} and _bgc.percentile_table(_gcrows, "Z")[1]["series_kept"] == "A" and _bgc.percentile_table([_gcrows[-1]]) == (None, {"series_at_site": 0}),
-          "percentile_table: the series with most days is kept (then the latest end), a preferred series that the site publishes wins, one it does not is ignored, a gage-height series is not a discharge table, blanks are None and the day key is MM-DD")
     def _gcf(no, ts, t, v, appr="Provisional", unit="ft^3/s", stat="00003"):
         return {"properties": {"monitoring_location_id": f"USGS-{no}", "time_series_id": ts, "time": t, "value": str(v), "approval_status": appr, "unit_of_measure": unit, "parameter_code": "00060", "statistic_id": stat, "qualifier": None}}
     _gcfold = _bgc.fold_daily([_gcf("1", "X", "2026-09-03", 3), _gcf("1", "X", "2026-09-01", 1, "Approved"), _gcf("1", "X", "2026-09-01", 1.5), _gcf("1", "X", "2026-09-02", 2), _gcf("1", "Y", "2026-09-04", 9), _gcf("2", "Q", "2026-09-01", 7), _gcf("2", "Q", "2026-09-02", 8, stat="00001")])
@@ -14714,25 +14764,27 @@ if os.path.exists(_wq.PATH):
           and all(x.get("lat") is not None and x.get("results", 0) >= 0 and (x.get("first_year") or 0) <= (x.get("last_year") or 0) for x in _wq._load()[0]["stations"][:5000]),
           f"the committed portal store holds stations with coordinates, counts and ordered years ({_wqm.get('stations')} stations, {_wqm.get('counties_fetched')} counties)")
 
-# ---------------------------------------------------------------- flow statistics: USGS day-of-year percentiles, said as a climatology and never as today's flow
-print("build_flow_stats / flowstats: rdb parse, per-site summary, the gauge and spring clauses")
+# ---------------------------------------------------------------- flow statistics: day-of-year percentiles of USGS's approved daily flows, said as a climatology and never as today's flow
+print("build_flow_stats / flowstats: per-site summary from the computed day-of-year store, the gauge and spring clauses")
 import build_flow_stats as _bfs                                      # noqa: E402
+import build_usgs_doy_stats as _bud                                  # noqa: E402
 import flowstats as _fs                                               # noqa: E402
-_FSR = ("# a comment line\nagency_cd\tsite_no\tparameter_cd\tts_id\tloc_web_ds\tmonth_nu\tday_nu\tbegin_yr\tend_yr\tcount_nu\tmax_va_yr\tmax_va\tmin_va_yr\tmin_va\tp05_va\tp10_va\tp50_va\tp90_va\n"
-        "5s\t15s\t5s\t10n\t15s\t3n\t3n\t6n\t6n\t8n\t5n\t12s\t5n\t12s\t12s\t12s\t12s\t12s\n"
-        "USGS\t08158000\t00060\t1\t\t1\t1\t1899\t2026\t128\t1992\t30200\t1991\t24.0\t68\t106\t357\t900\n"
-        "USGS\t08158000\t00060\t1\t\t8\t15\t1899\t2026\t126\t1980\t900\t1956\t0.0\t0\t0\t41\t200\n"
-        "USGS\t08158000\t00065\t9\t\t8\t15\t1899\t2026\t126\t1980\t9\t1956\t1\t1\t1\t1\t1\n"
-        "USGS\t08168000\t00060\t2\t\t3\t1\t2003\t2026\t24\t2007\t400\t2014\t5.0\t9\t12\t120\t200\n"
-        "USGS\t08158000\t00060\t7\t\t5\t1\t1960\t1975\t15\t1965\t50\t1970\t2.0\t3\t4\t9\t20\n")
-_fsr = _bfs.rdb(_FSR)
-check(len(_fsr) == 5 and _fsr[0]["site_no"] == "08158000" and _fsr[0]["p50_va"] == "357", "the rdb reader drops comments and the format line and keys by the header")
-_fss = _bfs.summarise(_fsr)
-check(set(_fss) == {"08158000", "08168000"} and _fss["08158000"]["days"] == 2 and _fss["08158000"]["p50_low_cfs"] == 41.0 and _fss["08158000"]["p50_low_when"] == "08-15"
-      and _fss["08158000"]["p50_high_cfs"] == 357.0 and _fss["08158000"]["p10_zero_days"] == 1 and _fss["08158000"]["p50_zero_days"] == 0
+def _fsday(years, b, e, mn, mny, p10, p50):
+    return dict(zip(_bud.FIELDS, [years, b, e, None, mn, mny, None, None, None, p10, None, None, p50, None, None, None, None]))
+def _fsrec(series, n, days):
+    return {"series": series, "series_at_site": n, "days": {md: [d[k] for k in _bud.FIELDS] for md, d in days.items()}}
+_fss = {"08158000": _bfs.summarise(_fsrec("1", 2, {"01-01": _fsday(128, 1899, 2026, 24.0, 1991, 106.0, 357.0), "08-15": _fsday(126, 1899, 2026, 0.0, 1956, 0.0, 41.0)}), _bud.FIELDS),
+        "08168000": _bfs.summarise(_fsrec("2", 1, {"03-01": _fsday(24, 2003, 2026, 5.0, 2014, 12.0, 120.0)}), _bud.FIELDS)}
+check(_fss["08158000"]["days"] == 2 and _fss["08158000"]["p50_low_cfs"] == 41.0 and _fss["08158000"]["p50_low_when"] == "08-15"
+      and _fss["08158000"]["p50_high_cfs"] == 357.0 and _fss["08158000"]["p50_high_when"] == "01-01" and _fss["08158000"]["p10_zero_days"] == 1 and _fss["08158000"]["p50_zero_days"] == 0
       and _fss["08158000"]["record_min_cfs"] == 0.0 and _fss["08158000"]["record_min_year"] == 1956 and _fss["08158000"]["from"] == 1899 and _fss["08158000"]["to"] == 2026
       and _fss["08168000"]["years_typical"] == 24 and _fss["08158000"]["series_at_site"] == 2 and _fss["08158000"]["series_kept"] == "1" and _fss["08168000"]["series_at_site"] == 1,
-      f"summaries take the lowest and highest day-of-year median with their days, count the zero-percentile days, keep the record minimum with its year, ignore other parameters and keep ONE series per site rather than merging two: {_fss['08158000']}")
+      f"summaries take the lowest and highest day-of-year median with their days, count the zero-percentile days, keep the record minimum with its water year and the store's one series per site: {_fss['08158000']}")
+_fst = _bfs.summarise(_fsrec("1", 1, {"06-01": _fsday(30, 1950, 2026, 0.0, 1971, 0.0, 5.0), "07-01": _fsday(30, 1950, 2026, 0.0, 1956, 0.0, 5.0),
+                                      "08-01": _fsday(30, 1950, 2026, 1.0, 1999, None, 9.0)}), _bud.FIELDS)
+check(_fst["record_min_year"] == 1956 and _fst["p50_low_when"] == "06-01" and _fst["p50_high_when"] == "08-01" and _fst["p10_zero_days"] == 2 and _fst["p10_median_cfs"] == 0.0
+      and _bfs.summarise(_fsrec("1", 1, {"06-01": _fsday(2, 2025, 2026, 0.0, 2025, None, None)}), _bud.FIELDS) is None,
+      "a record minimum reached in more than one water year takes the earliest (WaterServices' pick among tied years cannot be reproduced from the published values), a tied median the earliest day; a site with no median has no summary")
 _fs_path0 = _fs.PATH
 with open(os.path.join(_wtmp, "flow_stats.json"), "w", encoding="utf-8") as fh:
     _jw.dump({"meta": {"version": "test", "built": "2026-09-16"},
@@ -14741,7 +14793,7 @@ with open(os.path.join(_wtmp, "flow_stats.json"), "w", encoding="utf-8") as fh:
                         "09999999": {"kind": "stream", "name": "no stats", "days": 0, "p50_low_cfs": None}}}, fh)
 _fs.PATH = os.path.join(_wtmp, "flow_stats.json"); _fs.reload()
 _fsc = _fs.clause("08158000", "the gauge")
-check(_fsc == ("; over 1899–2026, 127 years behind a typical day USGS's day-of-year discharge statistics for the gauge say a normal year runs from a median of 41 cfs around August 15 to 357 cfs around January 1; "
+check(_fsc == ("; over 1899–2026, 127 years behind a typical day, day-of-year discharge statistics computed from USGS's approved daily flows for the gauge say a normal year runs from a median of 41 cfs around August 15 to 357 cfs around January 1; "
                "a dry year's typical day is 53 cfs (the median of the day-by-day tenth percentiles); on 1 day of the year the tenth percentile is zero, so a dry year can leave it dry; "
                "the lowest daily flow on record is no flow (1956) — a climatology over the record, not a forecast, not today's flow and not water available to this parcel"),
       f"the gauge clause reads the normal-year span with its days, the dry-year typical day, the dry days and the record low: {_fsc}")
@@ -14751,7 +14803,8 @@ check(_fsg is None or "day-of-year discharge statistics" in _fsg or "no active U
 _fs.PATH = _fs_path0; _fs.reload()
 if os.path.exists(_fs.PATH):
     _fsm = _fs.meta()
-    check(_fsm.get("version") == "flow-stats-1" and _fsm.get("sites", 0) >= 100 and _fsm.get("unit") == "cubic feet per second"
+    check(_fsm.get("version") == "flow-stats-2" and _fsm.get("from_store") == "data/water/usgs_doy_stats.json.gz" and "waterservices.usgs.gov" not in json.dumps(_fsm)
+          and _fsm.get("sites", 0) >= 100 and _fsm.get("unit") == "cubic feet per second"
           and all((x.get("p50_low_cfs") is None or x["p50_low_cfs"] <= x["p50_high_cfs"]) and (x.get("p10_zero_days") or 0) <= 366 and (x.get("days") or 0) <= 366 for x in list(_fs._load()["sites"].values())[:2000]),
           f"the committed flow-statistics store holds day-of-year lows at or below highs and sane zero-day counts ({_fsm.get('sites')} sites, {_fsm.get('by_kind')})")
 

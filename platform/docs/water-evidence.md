@@ -356,30 +356,29 @@ from a different gauge nearby. Stages are gauge datum feet, not elevations.
 
 ### What a normal and a dry year look like there
 
-**Still the legacy statistics service (round 6, step 52, 2026-10-31).** Its "whole period of record" below is USGS's
-*statistics period*, which at a regulated river starts once the dam closed (water year 1965 on the Canadian below Lake
-Meredith, 1992 on the South Sulphur below Cooper Lake, 1960 on the Red at Arthur City). The Water Data Statistics API that
-replaces the service computes over the whole approved record and publishes no period, so moving these figures would change
-them at every regulated river; they move by 2027-01-15, or sooner if the API publishes the period.
+**Computed since round 7, step 63 (2026-11-01).** These figures were read from WaterServices' statistics service, which
+USGS retires in 2027, until round 7. They are now computed from USGS's approved daily means by that service's own method,
+over each site's *statistics period* as the service set it, which at a regulated river starts once the dam closed (water
+year 1965 on the Canadian below Lake Meredith, 1992 on the South Sulphur below Cooper Lake, 1960 on the Red at Arthur
+City). The Water Data Statistics API that replaces the service computes over the whole approved record and publishes no
+period, so it is not used for them. Held to the service's own tables at 545 gauges before the switch, the computed figures
+equal its figures at 97.2% of 1.29 million and lie one unit in the last place from the rest (status doc, step 63).
 
-**Source.** The USGS statistics service
-(`https://waterservices.usgs.gov/nwis/stat/`, `statReportType=daily`,
-parameter 00060) publishes, for each site and each day of the year, the
-percentiles of daily mean discharge over the site's whole period of
-record, plus the record minimum and maximum with their years and how
-many years went into that day. `build_flow_stats.py` pulls them ten
-sites at a time (the service's own cap), for every gauge carrying a flow
-record and every Texas spring site the NWIS site service lists as
-holding data, and summarises each site into `data/water/flow_stats.json`:
-the period of record, the lowest and highest day-of-year median with the
-days they fall on, the median across days of the tenth percentile, how
-many days of the year have a zero tenth percentile or a zero median, and
-the record minimum with its year.
+**Source.** `build_usgs_doy_stats.py` reads every daily mean of discharge (parameter 00060, statistic 00003) at the 569
+sites in `data/water/usgs_statistics_periods.json` from the Water Data OGC API's daily collection, and computes, for each
+site and each day of the year, the percentiles of the approved daily means from the period's first water year on (the
+Weibull rank p(n+1), published only where it falls inside the record), the mean, the record minimum and maximum with their
+water years and how many years went into that day, rounded as USGS rounds discharge statistics
+(`data/water/usgs_doy_stats.json.gz`). `build_flow_stats.py` summarises each site into `data/water/flow_stats.json`: the
+span of water years, the lowest and highest day-of-year median with the days they fall on, the median across days of the
+tenth percentile, how many days of the year have a zero tenth percentile or a zero median, and the record minimum with its
+water year.
 
 **What a parcel gets.** The gauge line gains, at the Colorado River at
-Austin gauge: "over 1898–2026, 128 years behind a typical day USGS's
-day-of-year discharge statistics for the gauge say a normal year runs
-from a median of 304 cfs around November 23 to 2,130 cfs around June 11;
+Austin gauge: "over 1898–2026, 128 years behind a typical day, day-of-year
+discharge statistics computed from USGS's approved daily flows for the
+gauge say a normal year runs from a median of 304 cfs around November 23
+to 2,120 cfs around June 11 (2,130 on WaterServices' own reading);
 a dry year's typical day is 184 cfs (the median of the day-by-day tenth
 percentiles); no day of the year has a zero tenth percentile; the lowest
 daily flow on record is no flow (1914) — a climatology over the record,

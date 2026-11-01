@@ -2206,8 +2206,8 @@ def gauge_line(r: dict) -> str | None:
     the median, lowest and highest annual mean discharge over its complete
     water years (USGS's Water Data APIs, counted from USGS's statistics period
     as build_usgs_statistics_periods.py kept it from the retired statistics
-    service), USGS's day-of-year statistics for normal and dry years
-    (flowstats.py), and the latest daily mean set against them with the last
+    service), day-of-year statistics of USGS's approved daily flows for normal
+    and dry years (flowstats.py), and the latest daily mean set against them with the last
     thirty days and the water year so far (gaugeconditions.py). The river's
     measured flow at the gauge, which may not be
     the parcel's stream and is already appropriated to the rights TCEQ

@@ -8,7 +8,9 @@ not against this month's. The live stores are still checked, against their sourc
 
 Each copy is the store as committed on 2026-10-30 (oilfield-water round 5, step 41), byte for byte. `gauges.json` and
 `spring_flow.json.gz` were added in round 6, step 52, as committed before the move to USGS's Water Data APIs (built
-2026-09-18 and 2026-09-22): the move rewrote both stores, and the checks that pin their figures read these. In the suite,
+2026-09-18 and 2026-09-22): the move rewrote both stores, and the checks that pin their figures read these.
+`flow_stats.json` was added in round 7, step 63, as committed before the switch to the computed day-of-year statistics
+(built 2026-09-16 on WaterServices' tables): the frozen conditions copy's percentile series are that store's. In the suite,
 `_frozen(name, module)` opens a copy and points the store's reader module at it, and `_thaw()` points the module back
 at the live store once the pinned block is done.
 
@@ -22,6 +24,7 @@ at the live store once the pinned block is done.
 | `bgpz.json` | `data/water/bgpz.json` | the check that TWDB's 2026 zone release keeps the 2019 one's designations |
 | `sra.geojson` | `data/overlays/sra.geojson` | the Seismic Response Area checks (the rings, a point's distance outside them) |
 | `gauges.json` | `data/water/gauges.json` | the gauge-condition checks' flow sites (the gauge store the frozen conditions copy was built on) |
+| `flow_stats.json` | `data/water/flow_stats.json` | the gauge-condition checks' series (each frozen table's series is the one this copy kept) |
 | `spring_flow.json.gz` | `data/water/spring_flow.json.gz` | the springflow checks (the 17 records and their catalogued days, Comal Springs' record and days of no flow, San Solomon's two series, the springs-line clause) |
 
 Refreshing a copy is a choice, not upkeep: copy the live store over it when the pinned figures should move. Then re-read

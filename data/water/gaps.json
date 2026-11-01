@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-10-31",
+  "built": "2026-11-01",
   "datasets": 137,
   "by_state": {
    "NOT_APPLICABLE": 52,
@@ -354,7 +354,7 @@
    "label": "gauges and springs with flow statistics",
    "store": "flow_stats.json",
    "counties": 179,
-   "records": 561,
+   "records": 563,
    "state": "NOT_APPLICABLE",
    "gap": null,
    "why": "day-of-year statistics need a long record; sites without one are not gauged long enough, which the gauge row already says",
@@ -369,13 +369,13 @@
   },
   {
    "key": "gauge_conditions",
-   "label": "gauges with a daily mean this water year set against USGS's day-of-year percentiles (current conditions \u2014 the record is gauges.json, the climatology flow_stats.json)",
+   "label": "gauges with a daily mean this water year set against the day-of-year percentiles of USGS's approved daily means (current conditions \u2014 the record is gauges.json, the climatology flow_stats.json)",
    "store": "gauge_conditions.json.gz",
    "counties": 173,
    "records": 510,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "the gauge store's 545 flow sites (active stream gauges with a complete water year of daily flow), 513 of them with a daily mean since the water year began on 2026-10-01 and 510 classed against USGS's percentiles for the date; a county without one has no such gauge, which the gauges row already says \u2014 the class is a reading of the day against the site's own record, not coverage of the county",
+   "why": "the gauge store's 545 flow sites (active stream gauges with a complete water year of daily flow), 513 of them with a daily mean since the water year began on 2026-10-01 and 510 classed against the day-of-year percentiles of USGS's approved daily means for the date (computed since round 7, step 63); a county without one has no such gauge, which the gauges row already says \u2014 the class is a reading of the day against the site's own record, not coverage of the county",
    "next": null,
    "rendered_by": [
     "gaugeconditions.py"
@@ -1250,7 +1250,7 @@
    "label": "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
    "store": "seismicity.json.gz",
    "counties": 110,
-   "records": 41441,
+   "records": 41484,
    "state": "MEASURE",
    "gap": null,
    "why": "41,441 earthquakes located inside Texas counties (42,520 within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding \u2014 Culberson 16,820, Reeves 5,586 and Martin 5,292, then Frio, Karnes and Howard \u2014 not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)",
@@ -2722,6 +2722,10 @@
   "usgs_statistics_periods.json": {
    "state": "NOT_APPLICABLE",
    "why": "USGS's statistics period for 564 Texas gauges and springs, as the legacy statistics service gave it on 2026-09-16 (build_usgs_statistics_periods.py from flow_stats.json; round 6, step 52): the first and last water year a site's day-of-year statistics stand on, which at a regulated river starts once the dam closed. No row reads it: build_gauges.py counts a gauge's annual means from the period's first water year, as the service did, because the Water Data Statistics API that replaces the service publishes no period. The gauges row reports what gauges.json holds.\n"
+  },
+  "usgs_doy_stats.json.gz": {
+   "state": "NOT_APPLICABLE",
+   "why": "The day-of-year statistics behind the flow_sites and gauge_conditions rows, computed from USGS's approved daily means over each site's statistics period by the method of WaterServices' statistics service, which USGS retires in 2027 (build_usgs_doy_stats.py; round 7, step 63). No row reads it directly: build_flow_stats.py summarises it into flow_stats.json and build_gauge_conditions.py sets each gauge's latest day against it, and those rows report what their stores hold.\n"
   },
   "rrc_api_locations.json": {
    "state": "NOT_APPLICABLE",

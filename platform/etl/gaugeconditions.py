@@ -1,8 +1,10 @@
 """Current conditions at a USGS stream gauge, read at render time from
 data/water/gauge_conditions.json.gz (build_gauge_conditions.py) by the site
 number the gauge line already cites: the latest daily mean discharge
-against USGS's percentiles for that day of the year (USGS WaterWatch's
-classes), the last thirty days, and the water year so far.
+against the percentiles of USGS's approved daily means for that day of
+the year (USGS WaterWatch's classes; the percentiles computed by
+build_usgs_doy_stats.py, round 7, step 63), the last thirty days, and the
+water year so far.
 
 A daily mean is the river's measured flow at the gauge on that day,
 provisional until USGS approves it; a day-of-year percentile is a
@@ -83,7 +85,8 @@ def clause(no) -> str:
     p = lt.get("percentiles") or {}
     if lt.get("class"):
         yrs = lt.get("years_behind_the_day")
-        ref = f"USGS's percentiles for {_date(lt['date'])[:-5]} over {yrs} years" if yrs else "USGS's percentiles for that day of the year"
+        ref = (f"the percentiles of USGS's approved daily means for {_date(lt['date'])[:-5]} over {yrs} years" if yrs
+               else "the percentiles of USGS's approved daily means for that day of the year")
         if lt.get("below_p05"):
             where = f"below the 5th percentile ({_cfs(p['p05'])})"
         elif lt.get("above_p95"):
@@ -99,7 +102,7 @@ def clause(no) -> str:
                 where = f"above the {names[lo]} percentile ({_cfs(p[lo])})"
             else:
                 where = "against the day's percentiles"
-        note = " (no 10th percentile is published for the date, so 'much below normal' cannot be told apart)" if lt.get("p10_unpublished") else ""
+        note = " (no 10th percentile for the date: too few years stand behind it, so 'much below normal' cannot be told apart)" if lt.get("p10_unpublished") else ""
         bits.append(f"{lt['class']} for the date by USGS WaterWatch's classes{note} — {where}, the median for the date {_cfs(p['p50'])} ({ref})" if p.get("p50") is not None
                     else f"{lt['class']} for the date by USGS WaterWatch's classes{note} — {where} ({ref})")
     elif lt.get("why"):
@@ -121,4 +124,4 @@ def clause(no) -> str:
                     + (f", {_n(wy['zero_days'], 'day')} of no flow" if wy.get("zero_days") else ""))
     return (head + ": " + "; ".join(bits)
             + " — the measured flow at the gauge on those days, provisional values open to USGS's revision, a class against the site's own record and not a forecast, and not water available to this parcel"
-            + f" (USGS daily values and day-of-year statistics, read {rd})")
+            + f" (USGS daily values, read {rd}; day-of-year statistics computed from its approved daily means)")

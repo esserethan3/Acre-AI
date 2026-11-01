@@ -68,6 +68,7 @@ the sources' data, not the distance model (round 6, step 54, and round 7, step 6
 | FracFocus: the county each job names against the county its API number codes | `ff_county.py` | `python3 platform/qa/ff_county.py OUT.json` |
 | The parcel pipeline's wrong-county test, before and after the county-distance fix, over the county files held | `wrongcounty_rerun.py` | `python3 platform/qa/wrongcounty_rerun.py <county_shapes.py as of 22fe00e3^>` (Martin skipped) |
 | GHCN's station files as read, against the sizes NCEI serves now (valid until NCEI's next daily rewrite) | `ghcn_size_check.py` | `python3 platform/qa/ghcn_size_check.py data/water/ghcn_precip.json.gz OUT.json` |
+| The day-of-year statistics computed from USGS's approved daily means against WaterServices' own tables, as the gauge-condition and flow-statistics stores held them before the switch (round 7, step 63): each difference with its cause (rounding, a year approved since, a tie in the record-low year) | `usgs_doy_compare.py` | `git show bcd729b9:data/water/gauge_conditions_rows.json.gz > WS_ROWS.json.gz` (the last build on WaterServices' tables, read 2026-10-31), then `python3 platform/qa/usgs_doy_compare.py data/water/usgs_doy_stats.json.gz WS_ROWS.json.gz platform/etl/frozen/flow_stats.json OUT.json [data/water/raw/usgs_daily]` |
 
 ## The refresh driver's cases
 

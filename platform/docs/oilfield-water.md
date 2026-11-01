@@ -2613,6 +2613,22 @@ environment, so the session records each file's name, size and sha256 when it is
    Run it statewide and save the results in the download format the form offers. If it offers none, say so, and the
    session plans another way.
 
+For step 69 (added 2026-11-01, after step 63):
+8. TexNet's earthquake catalog for one month, to compare with ComCat: https://catalog.texnet.beg.utexas.edu/. Choose
+   October 2026 and every magnitude, and export the results as CSV.
+9. TexNet's High Resolution Catalog: https://hirescatalog.texnet.beg.utexas.edu/, its catalog download.
+10. An OpenStreetMap extract of Texas, for the haul distance to commercial disposal:
+    https://download.geofabrik.de/north-america/us/texas-latest.osm.pbf. It is likely larger than the 500 MB of
+    artifact storage the free plan leaves, so its build would run on the runner (step 66's limits).
+11. New Mexico's side of the Delaware Basin: the Oil Conservation Division's statewide well data (API number,
+    location, type and status), from its data pages on emnrd.nm.gov.
+12. The county parcel files for the county audit: all 253 `cad_local/*.json` files. This session holds 24. A file
+    over 2 GiB can't go on a release; it waits for route A.
+
+None of items 8 to 11 answers from here. On 2026-11-01, TexNet's two hosts gave no response, and Geofabrik's and
+Overpass's tunnels closed within 3 s; none was tried again. Round 3 had found the same on 2026-10-30, with TexNet's
+catalog host failing certificate checks then. The OCD's image server refused with a 403 on 2026-10-30, not retried.
+
 Then the session runs `part B handoff` with `mode=handoff` and builds (steps 67 and 68). Under route A, the same files
 go into `data/water/raw/` on Ethan's computer instead.
 

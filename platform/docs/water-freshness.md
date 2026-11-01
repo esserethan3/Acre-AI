@@ -106,7 +106,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `ghcn_precip.json.gz` | FRESH | daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value | observed | — | 2026-10-31 | 1 | 30 |
 | `ghcn_precip_rows.json.gz` | FRESH | daily — rebuilt with ghcn_precip.json.gz by the same builder | observed | — | 2026-10-31 | 1 | 30 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-09-16 | 46 | 180 |
-| `gw_pumpage.json` | FRESH | annual | observed | 2026-10-29 | 2026-10-30 | 2 | 45 |
+| `gw_pumpage.json` | FRESH | annual | observed | 2026-11-01 | 2026-11-01 | 0 | 45 |
 | `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-10-27 | 5 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 47 | 365 |
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 44 | 180 |
@@ -150,8 +150,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `wam.json` | FRESH | irregular. Every deck held carries a run date of 10/1/2023, so the suite is restated together rather than basin by basin; several decks say in their own title lines that revisions are pending — Cypress states the period of record is being extended and a revised version will be posted, and two say they are subject to revision as new permits and amendments are added | source states | — | 2026-09-18 | 44 | 180 |
 | `water_loss.json` | FRESH | audits are filed on a statutory cycle; the published set grows each year | source states | — | 2026-09-16 | 46 | 180 |
 | `water_rights_use.json` | FRESH | closed | source states | — | 2026-09-18 | 44 | 365 |
-| `water_use.json` | FRESH | annual | observed | — | 2026-10-30 | 2 | 45 |
-| `water_use_sources.json` | FRESH | annual | observed | — | 2026-10-30 | 2 | 45 |
+| `water_use.json` | FRESH | annual | observed | — | 2026-11-01 | 0 | 45 |
+| `water_use_sources.json` | FRESH | annual | observed | — | 2026-11-01 | 0 | 45 |
 | `wqp_results.json` | FRESH | continuous; agencies submit on their own schedules | source states | — | 2026-09-16 | 46 | 180 |
 | `wqp_stations.json` | FRESH | continuous | source states | — | 2026-09-16 | 46 | 180 |
 | `dfc_2021.json` | ONE_OFF | — | source states | — | 2026-09-16 | 46 | — |

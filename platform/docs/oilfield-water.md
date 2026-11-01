@@ -1800,14 +1800,16 @@ other; their checkouts took 11 to 52 s, against 40 s for run 1 alone. Runs 21 an
 | npdes | 20 | 1 min 34 s | 1 min 8 s | 2 |
 | twdb, again | 21 | 12 min 10 s | 10 min 12 s | 13 |
 | bracs, again | 22 | 5 min 53 s | 3 min 55 s | 6 |
+| tceq, again | 23 | 7 min 28 s | 6 min 24 s | 8 |
+| bracs, a third time | 24 | 4 min 51 s | 3 min 46 s | 5 |
 | earthquakes | 3 | 2 min 43 s | | 3 |
 | pws | 4 | 1 min 58 s | | 2 |
 
-The day's 18 dispatched runs billed 112 minutes. At their schedules the jobs come to about 206 minutes a month: the
-daily earthquake run 91, levels 22, TCEQ's weekly pending applications 17, climate 14, twdb 12, plan reviews 10, RRC
-10, the weekly conditions 9, and the rest 21. With the weekly merges' smoke runs (about 17), that is about 223 a month
-against round 5's estimate of 255. Round 5 estimated the levels job at 25 a month and the plan reviews at 39 (they are
-incremental since step 53).
+The day's 18 dispatched runs billed 112 minutes, and the two re-runs on the batch's fixes (runs 23 and 24) 13 more. At
+their schedules the jobs come to about 206 minutes a month: the daily earthquake run 91, levels 22, TCEQ's weekly
+pending applications 17, climate 14, twdb 12, plan reviews 10, RRC 10, the weekly conditions 9, and the rest 21. With
+the weekly merges' smoke runs (about 17), that is about 223 a month against round 5's estimate of 255. Round 5 estimated
+the levels job at 25 a month and the plan reviews at 39 (they are incremental since step 53).
 
 
 **Round 5's by-hand dates hold meanwhile** (step 41). With no refresh, drought and reservoirs go STALE on 2026-11-14,
@@ -2309,8 +2311,8 @@ branch; run 2 replaced it.
   and the push fetches the tip itself, slowly, as before.
 - The minutes: run 3, the earthquake run of 2026-11-01 (started 17:08 UTC), replaced `refresh/earthquakes`, and its
   push took 3 s, against run 2's 2 min 30 s. The job billed 3 minutes (2 min 43 s). The day's other first runs made new
-  branches. The next two that replace one are tceq's and bracs's re-runs on their fixes (see "Weekly refresh merges"),
-  then the earthquake run of 11-02; the check-in records each here.
+  branches. The next two that replaced one were tceq's and bracs's re-runs on their fixes, the same evening: tceq's
+  push took 1 s and bracs's 6 s. So the three pushes since the cut that replaced a branch took 1 to 6 s.
 
 **Dropped runs.** GitHub started run 2 4 h 50 min after its slot, and says scheduled runs may be dropped under heavy
 load. So the daily check-in moves from 11:47 to 17:47 UTC, six and a half hours after the earthquake slot (11:17). Each
@@ -2779,8 +2781,13 @@ re-read at source, `checks.sh` passing, one push.
   - its release date: the driver saved TWDB's zip as `bracs.zip`, and the builder reads the date from TWDB's own file
     name. The driver now keeps the name.
 
-Both are dispatched again on this push's fixes. The check-in records their runs, and the next batch takes their pull
-requests once their rows are re-read.
+Both were dispatched again on the batch's fixes (3b93269f) that evening, and both passed:
+- *tceq* (run 23) installed poppler-utils and read all 92 packages. It confirmed the same 7 applications, and its
+  permits are the committed store's exactly (#20 now holds this run).
+- *bracs* (run 24) kept the release date and all 1,435 marks, carried and saying so. Its 8,269 wells are the
+  committed ones exactly, and its coverage carried both GWDB rows (#26 now holds this run).
+Their pull requests, with #8, are left for the weekly merge task's first batch of its own (Monday 2026-11-02), once
+their rows are re-read; the Tuesday check-in confirms it.
 
 **The SDR cell index.** The sdr pull request deleted `data/water/sdr_tech/_cells.json`, the occupied-cell index that
 `sdrwell.py` builds on first use: `build_sdr_tech.py` removes it as stale, and nothing in a refresh used it. Rebuilt
